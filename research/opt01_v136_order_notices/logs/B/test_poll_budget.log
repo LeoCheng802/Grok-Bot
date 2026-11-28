@@ -1,0 +1,11 @@
+test_poll_call_in_main_is_not_inside_a_try (__main__.LongTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.LongTests.test_poll_failure_returns_and_is_read_only) ... ok
+test_three_timeouts_stay_within_round_limit (__main__.LongTests.test_three_timeouts_stay_within_round_limit) ... ok
+test_poll_call_in_main_is_not_inside_a_try (__main__.ShortTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.ShortTests.test_poll_failure_returns_and_is_read_only) ... ok
+test_three_timeouts_stay_within_round_limit (__main__.ShortTests.test_three_timeouts_stay_within_round_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.094s
+
+OK

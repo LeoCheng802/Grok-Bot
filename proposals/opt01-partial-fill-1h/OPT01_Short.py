@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-A"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-B-POLL-BUDGET"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -327,7 +327,7 @@ class OkxClient:
         return {"code": "error", "msg": "unknown", "data": []}
 
     def private_req(self, method: str, path: str, params: Optional[Dict[str, Any]] = None,
-                    body_dict: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                    body_dict: Optional[Dict[str, Any]] = None, timeout: Any = 15) -> Dict[str, Any]:
         if not self.has_auth:
             return {"code": "no_auth", "msg": "config.json 未設定 API 憑證", "data": []}
         method = method.upper()
@@ -348,7 +348,7 @@ class OkxClient:
             headers["x-simulated-trading"] = "1"
         try:
             r = self.session.request(method, BASE_URL + req_path, headers=headers,
-                                     data=body if method == "POST" else None, timeout=15)
+                                     data=body if method == "POST" else None, timeout=timeout)
             r.raise_for_status()
             return r.json()
         except Exception as e:
@@ -2894,10 +2894,22 @@ def _init_telegram(worker=True):
     return TG_REPORTER
 
 
+# 通知補查只做唯讀查單，在主執行緒同步執行；限制單次逾時與每輪總時間，避免拖慢下一輪管理。
+TG_POLL_REQUEST_TIMEOUT_SECONDS = 2.0   # 單次查單：連線、讀取各自上限
+TG_POLL_ROUND_BUDGET_SECONDS = 6.0      # 每輪補查總時間上限；用完即停，剩餘留待之後的輪次
+_tg_poll_clock = time.monotonic
+
+
 def _telegram_poll_orders(client):
+    deadline = _tg_poll_clock() + TG_POLL_ROUND_BUDGET_SECONDS
     def fetch(identity):
+        remaining = deadline - _tg_poll_clock()
+        if remaining <= 0:
+            raise TimeoutError('telegram poll budget exhausted')
+        per = min(TG_POLL_REQUEST_TIMEOUT_SECONDS, remaining / 2.0)
         response = client.private_req('GET','/api/v5/trade/order',
-                                      {'instId':identity['instId'],'ordId':identity['ordId']})
+                                      {'instId':identity['instId'],'ordId':identity['ordId']},
+                                      timeout=(per, per))
         rows = response.get('data') or []
         if response.get('code') != '0' or len(rows) != 1:
             raise ValueError('order query unavailable')

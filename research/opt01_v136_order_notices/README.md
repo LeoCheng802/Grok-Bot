@@ -3,7 +3,7 @@
 研究編號：2026-11-29-001｜OPT01-PARTIAL-1H-STATIC-01（GPT v1.14 交辦）
 分支：`research/opt01-v136-order-notices`，兩個 commit：
 - **commit A**（本 commit）：在 `2ca570c0` 上忠實移植 PR #9 head `018f41ea` 的通知差異，不改邏輯。版本 `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-A`。
-- **commit B**（下一個 commit）：只處理 `_telegram_poll_orders` 主執行緒同步補查的時間上限，見該 commit 的 README 更新。
+- **commit B**（下一個 commit）：只處理 `_telegram_poll_orders` 主執行緒同步補查的時間上限（OPT01 與 Long02），見下方 commit B 段。
 
 狀態：研究分支，非 PR head；未合併、未部署、未帳戶實測、未真實送達 Telegram。
 
@@ -34,8 +34,8 @@
 - Long02：新增同名 5 個；修改 `Manager.cancel／enter／protect／sync`、`_TelegramReporter.__init__`、`_telegram_order`、`main`。
 
 ## 已核實的待處理問題（commit A 照原樣保留）
-- OPT01（A 檔）：`main` 第 2956–2957 行 `--live` 時在 `run_cycle` 之後於主執行緒同步呼叫 `_telegram_poll_orders(client)`（第 2897 行）。`poll_orders` 第 2742 行 `limit 3`；每筆經 `private_req` 第 351 行 `timeout=15`（不重試）。最壞約 3×15＝45 秒（requests 的單一 timeout 分別套用連線與讀取，實際可能更長），之後才 `sleep(MANAGE_INTERVAL_SECONDS)`（第 123 行，30 秒）。
-- Long02（018f41ea 原檔）：`main` 第 1738 行每輪同步呼叫 `_telegram_poll_orders(api)`（第 1626 行），`limit 3`（第 1486 行），每筆 `urlopen(timeout=10)`（第 274 行），最壞約 30 秒。
+- OPT01（A 檔）：`main` 第 2956–2957 行 `--live` 時在 `run_cycle` 之後於主執行緒同步呼叫 `_telegram_poll_orders(client)`（第 2897 行）。`poll_orders` 第 2742 行 `limit 3`；每筆經 `private_req` 第 351 行 `timeout=15`（不重試）。每筆查前先把 `next_check` 設成 60 秒後（第 2745 行）；逾時時 `private_req` 回 transport_error（第 354–356 行），`fetch` 丟 ValueError，在 `poll_orders` 內被接住（第 2753–2754 行）。最壞約 3×15＝45 秒（requests 的 timeout 是單次 socket 等待，實際可能更長），之後才 `sleep(MANAGE_INTERVAL_SECONDS)`（第 2960 行，30 秒）。被延後的是**下一輪**的管理（保護確認、對帳、日虧檢查），當輪不會被跳過。018f41ea 原檔對應行號：呼叫 2873–2874、limit 3 在 2659、next_check 2661–2662、例外 2670–2673、sleep 2877。
+- Long02（018f41ea 原檔）：`main` 第 1738 行每輪同步呼叫 `_telegram_poll_orders(api)`（第 1626 行），`limit 3`（第 1486 行），每筆 `urlopen(timeout=10)`（第 274 行），最壞約 30 秒，之後 `sleep(2)`；同樣是延後下一輪。
 
 ## 離線測試（commit A 與 018f41ea 對照；以測試方法計）
 執行 2026-11-28T21:56:48Z–21:56:53Z（UTC）。外層 `tools/sitecustomize.py` 於 import 前封網、`env -i`、無憑證、無 config、不跑 `main`、不發 Telegram、不連 OKX；Long02 旁放 344df680 的 long02_risk（非 stub）。輸入 SHA 見 `logs/*/inputs.sha256`。
@@ -50,3 +50,41 @@
 
 ## 限制
 私人 14 項未公開，不算覆核。API ACK 不等於保護已驗證。保護空窗長度未知，失敗時可能持續。150／600 不是虧損上限。真實帳戶未知。「保護未確認／日虧停機／主迴圈失敗」仍沒有 Telegram 告警，這次不修。不含 config.json、憑證、帳戶資料、long02_risk 本體、PR #9 inbox 檔。
+
+---
+
+## commit B：主迴圈補查時間上限（OPT01 與 Long02）
+最小改動：不改成背景執行，不動鎖、state、送單／撤單路徑；補查仍在原位置（`run_cycle`／管理之後、`try` 之外）同步執行，只限制它最多佔用多久。
+
+| 檔案 | 版本 | bytes | SHA-256 | diff |
+|---|---|---|---|---|
+| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-B-POLL-BUDGET` | 154,480 | `6220242ff0677ad330a086ab0499529d4286b38f1732c4606cef8c24aec3b44f` | `DIFF_B_vs_A_OPT01_poll_budget.patch` 4 hunk +16／−4 |
+| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-POLL-BUDGET` | 92,380 | `c4c49a4f736126405e1e8db7dae8fd36e737467e9625d186e5dad17bc9614df2` | `DIFF_B_vs_A_Long02_poll_budget.patch` 4 hunk +15／−4 |
+| test_poll_budget.py（新） | — | 5,964 | `fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0` | — |
+
+改動：
+- OPT01：`OkxClient.private_req` 加 `timeout` 參數，預設仍 15（第 330、351 行），其他呼叫端不變。`_telegram_poll_orders`（第 2903 行）設每輪上限 `TG_POLL_ROUND_BUDGET_SECONDS = 6.0`（第 2899 行）、單次 `TG_POLL_REQUEST_TIMEOUT_SECONDS = 2.0`（第 2898 行），以 `(連線, 讀取)` 傳入，且不超過剩餘時間的一半。
+- Long02：`API.call` 加 `timeout` 參數，預設仍 10（第 257、274 行）。`_telegram_poll_orders`（第 1632 行）同樣 6 秒／2 秒（第 1627–1628 行）。
+- 上限用完就丟 `TimeoutError`，由原有 `poll_orders` 的例外處理接住；該筆維持未結（terminal=0），照原邏輯 60 秒後再查。時間來源 `_tg_poll_clock = time.monotonic`，測試可注入固定時鐘。
+
+殘餘（未解決）：requests／urlopen 的 timeout 是單次 socket 等待，不是整個請求的總時長；DNS 解析也不受管控。所以 6 秒是在「每次 socket 等待不超過設定值」前提下的上限，不是硬性牆鐘保證。
+
+### 固定回歸 `proposals/telegram-notifications/test_poll_budget.py`
+用法 `python test_poll_budget.py OPT01_Short.py [Long02.py]`。虛構 client、固定時鐘、3 筆到期掛單全部逾時；驗收上限 6 秒寫死在測試內。OPT01 與 Long02 各 3 個方法：
+- `test_three_timeouts_stay_within_round_limit`：A／018f41ea 的 OPT01 累計 45.0 秒、Long02 累計 30.0 秒，FAIL（舊行為重現）；B 通過。
+- `test_poll_failure_returns_and_is_read_only`：補查失敗不拋例外到主迴圈、只有 GET 查單、3 筆仍未結、不產生撤單結論。
+- `test_poll_call_in_main_is_not_inside_a_try`：AST 確認 `main` 裡的補查呼叫不在任何 `try` 內（在管理流程之後）。
+
+### 離線測試（以測試方法計；2026-11-28T21:59:28Z–21:59:33Z UTC，同上隔離條件；log 在 `logs/B/`、`logs/A/test_poll_budget.log`、`logs/gpt/test_poll_budget.log`、`logs/*/rerun_2159Z/`）
+| 測試 | 018f41ea | commit A | commit B |
+|---|---|---|---|
+| test_regress_v135_neg | 2/8 | 8/8 | 8/8 |
+| test_regress_v135 | 10/26（含 ValueError） | 26/26 | 26/26 |
+| test_order_notices | 22/22 | 22/22 | 22/22 |
+| test_poll_budget | 4/6 | 4/6 | 6/6 |
+| test_partial_fill | — | — | 33/33 |
+| test_telegram | — | — | 20/20 |
+
+B 多跑 partial_fill 和 test_telegram 的理由：B 改了共用的 `private_req`／`API.call` 簽名，要確認沒有打壞下單管理和既有通知。其他舊測試依指示未跑。
+
+缺口照舊：「保護未確認／日虧停機／主迴圈失敗」仍沒有 Telegram 告警，這次不修。

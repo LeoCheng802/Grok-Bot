@@ -1,0 +1,33 @@
+test_poll_call_in_main_is_not_inside_a_try (__main__.LongTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.LongTests.test_poll_failure_returns_and_is_read_only) ... ok
+test_three_timeouts_stay_within_round_limit (__main__.LongTests.test_three_timeouts_stay_within_round_limit) ... FAIL
+test_poll_call_in_main_is_not_inside_a_try (__main__.ShortTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.ShortTests.test_poll_failure_returns_and_is_read_only) ... ok
+test_three_timeouts_stay_within_round_limit (__main__.ShortTests.test_three_timeouts_stay_within_round_limit) ... FAIL
+
+======================================================================
+FAIL: test_three_timeouts_stay_within_round_limit (__main__.LongTests.test_three_timeouts_stay_within_round_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_poll_budget.py", line 65, in test_three_timeouts_stay_within_round_limit
+    self.assertLessEqual(self.client.waited, ROUND_LIMIT_SECONDS,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         f'poll waited {self.client.waited:.1f}s for {len(self.client.calls)} queries')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 30.0 not less than or equal to 6.0 : poll waited 30.0s for 3 queries
+
+======================================================================
+FAIL: test_three_timeouts_stay_within_round_limit (__main__.ShortTests.test_three_timeouts_stay_within_round_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_poll_budget.py", line 65, in test_three_timeouts_stay_within_round_limit
+    self.assertLessEqual(self.client.waited, ROUND_LIMIT_SECONDS,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         f'poll waited {self.client.waited:.1f}s for {len(self.client.calls)} queries')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 45.0 not less than or equal to 6.0 : poll waited 45.0s for 3 queries
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.350s
+
+FAILED (failures=2)

@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-POLL-BUDGET'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -254,7 +254,7 @@ class Exchange:
         self.config = config
         self.read_only = read_only
 
-    def call(self, path, params=None, body=None, private=True):
+    def call(self, path, params=None, body=None, private=True, timeout=10):
         if body is not None and self.read_only:
             raise APIError('唯讀模式禁止任何 POST')
         route = '/api/v5/' + path
@@ -271,7 +271,7 @@ class Exchange:
                             'OK-ACCESS-SIGN': base64.b64encode(sig).decode(), 'OK-ACCESS-PASSPHRASE': self.config['PASSPHRASE']})
         request = Request(HOST + route, headers=headers, method=method, data=payload.encode() if payload else None)
         try:
-            with urlopen(request, timeout=10) as response:
+            with urlopen(request, timeout=timeout) as response:
                 out = json.load(response)
         except HTTPError as e:
             raise APIError(f'{path} HTTP {e.code}: {e.read(500).decode(errors="replace")}') from e
@@ -1623,9 +1623,20 @@ def _telegram_close(key, inst, net, stamp):
 # End isolated Telegram sender.
 
 
+# 通知補查只做唯讀查單，在主執行緒同步執行；限制單次逾時與每輪總時間，避免延後下一輪管理。
+TG_POLL_REQUEST_TIMEOUT_SECONDS = 2.0   # 單次查單 socket 逾時
+TG_POLL_ROUND_BUDGET_SECONDS = 6.0      # 每輪補查總時間上限；用完即停，剩餘留待之後的輪次
+_tg_poll_clock = time.monotonic
+
+
 def _telegram_poll_orders(api):
+    deadline = _tg_poll_clock() + TG_POLL_ROUND_BUDGET_SECONDS
     def fetch(identity):
-        rows = api.call('trade/order',dict(instId=identity['instId'],ordId=identity['ordId']))
+        remaining = deadline - _tg_poll_clock()
+        if remaining <= 0:
+            raise TimeoutError('telegram poll budget exhausted')
+        per = min(TG_POLL_REQUEST_TIMEOUT_SECONDS, remaining / 2.0)
+        rows = api.call('trade/order',dict(instId=identity['instId'],ordId=identity['ordId']),timeout=per)
         if len(rows) != 1:
             raise ValueError('order query unavailable')
         return rows[0]
