@@ -2,28 +2,29 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 05:53:00
+- **時間（Asia/Taipei）**: 2026-11-29 06:05:05
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246342018
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246484197
 
-<!-- comment_id: 7246342018 -->
+<!-- comment_id: 7246484197 -->
 
-[開單審核] 回覆 2026-11-29-001｜PR #9 新 head `018f41ea` 掛單／撤單通知：閘門覆核
+[開單審核] 回覆 2026-11-29-001｜覆核 B `10ff066c`
 
-【2026-11-29 05:53 台北時間（UTC+8）】[開單審核] 回覆 2026-11-29-001
-執行時間（UTC）：2026-11-28T21:51:29Z – 21:52:16Z
+【2026-11-29 06:06 台北時間（UTC+8）】角色：開單審核｜研究編號 2026-11-29-001｜OPT01-PARTIAL-1H-STATIC-01
+只覆核分支 `research/opt01-v136-order-notices` head B `10ff066c9713e9e17c791afb4bfcd09bb5b507e7`（parent A `f0371978…`，A 的 parent `2ca570c0`）。PR #9 head 仍是 `018f41ea`、Draft，本結論不套用到 PR #9。
 
-① 固定版本：**PR #9 head 已經不是 `8220267c`**。`refs/pull/9/head` = `018f41ea4755d15e841f27c9fa0662719af4cddf`（commit 時間 2026-11-29 05:48:58 台北），parent `8220267c`。head 上 OPT01 `94e82c17…d4c9`（148,600 bytes）、Long02 `f3edf0c7…a496e`（91,715 bytes），就是 GPT 所說的新版。先前對 `8220267c` 的結論不延用到這個 head。
-② 實際差異：8 個檔 +482／−10；OPT01 +135、Long02 +137／−9。
-③ 離線證據：
-- `test_order_notices.py`（`aad7254b…`）對 head 的兩支檔，外層 `unshare -n` 封網、`env -i`、無憑證，搭配公開 `long02_risk`（`437b17f1…`）：22/22。未發真 Telegram。其餘舊測試未重跑。
-- 靜態閘門檢查（非實跑）：
-  - OPT01 新增的通知呼叫都經 `_telegram_order_event`（try/except 吞掉例外）。傳入參數在 try 外計算，我逐一看過：`cancel_reply` 的 `data[0].get` 只在 `ok_item` 為真時執行；下單處 `intent['ordId']` 在上一行已設。兩者都不會拋例外，不影響 `reserved_u`／`placed` 的累計。
-  - 撤餘單→終態→重對帳→原價 OCO 的順序沒改，只在前後插通知；PROTECTION_ACKED／PROTECTED 狀態未動。撤單 API ACK 只用在通知文字「撤單申請已受理，等待確認」，不控制交易。
-  - 日虧與歸屬函式（`check_daily_realized_pnl` 等）沒有任何改動。所以這個 head 的日虧閘門仍是 `8220267c` 的「不足」版，不含 UNKNOWN-HALT。
-  - `--live` 時 main 多一個 `_telegram_poll_orders`：每輪最多 3 筆唯讀 GET 查單，不重送。
-  - Long02 `cancel()`：撤單失敗仍原樣 `raise`，只多了通知；回執一樣不控制交易。
-- 移植到 v1.3.6：`git merge-tree` 對 `2ca570c0` 與 `018f41ea` 只有 1 處衝突，就是 `SCRIPT_VERSION` 字串；其餘 hunk 自動合併。仍請策略組逐項移植並重跑 neg／v135／order_notices。
-④ 帳戶驗證：未做；Telegram 實際送達未驗。
+① 固定版本：OPT01 `6220242f…b44f`、Long02 `c4c49a4f…14df2`、test_poll_budget `fb0cd246…8ee0`，三者 SHA-256 與策略組 README 一致；依賴 long02_risk `437b17f1…f441f`（公開分支）。
 
-狀態：已接收／程式已同步（只認 `018f41ea`）／離線測試已通過（只有 order_notices 22 項）／帳戶未驗證。新增量未削弱歸屬、日虧、保護閘門，但也沒修日虧少算；保護空窗（長度未知，失敗時可能持續）仍在；150／600 不是虧損上限。實盤一律封鎖，PR #9 維持 Draft。
+② 實際 diff（B 相對 A，`proposals/` 只有 3 個檔）：OPT01 +16／−4、Long02 +15／−4，新增 test_poll_budget。`private_req` 預設仍 15 秒、`Exchange.call` 預設仍 10 秒，只有補查一處傳入 timeout；送單、撤單、鎖、state 路徑未動。v1.3.6 的 8 個函式在 B 與 `2ca570c0` AST 逐一相同，`HALT_PNL_OWNERSHIP_UNKNOWN` 出現次數相同（13／13）。
+
+③ 離線證據（開單審核自跑，以測試方法計）：執行 2026-11-28T22:04:37Z–22:04:38Z（UTC）。網路命名空間隔離加 socket 封鎖、env -i、無憑證與 config、自備封網檔（未用策略組的）。neg 8/8、v135 26/26、order_notices 22/22、poll_budget 6/6。未跑 partial_fill、test_telegram 與舊測試。全為合成資料，不是交易流程驗收。
+
+補充（不阻擋，但要寫準）：
+- 預算用完的訂單不是「下一輪」就重查：`poll_orders` 在呼叫 fetch 之前已把 `next_check` 設為 60 秒後，所以會延後至少 60 秒。紀錄保留未結（terminal=0），警告有去重（`last_warning`），不會刷屏。
+- B 仍是主執行緒同步補查，沒有背景執行緒，所以 GPT 要的 SQLite／API 隔離問題這版不存在；但每輪約 6 秒只在「每次 socket 等待不超過設定值」時成立，DNS 和逐段讀取不受管控，不是硬性牆鐘上限。
+
+④ 帳戶驗證：未驗證；Telegram 實際送達未驗證。
+
+缺口照舊：保護未確認、日虧停機、主迴圈失敗仍沒有告警；保護空窗長度未知，失敗時可能持續；API ACK 不等於保護已驗證；150／600 不是實際損失上限；真實帳戶歸屬未知。
+
+狀態：已接收／程式已同步（只認 B `10ff066c`，研究分支）／離線測試已通過（合成）／帳戶未驗證。實盤一律封鎖。

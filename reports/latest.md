@@ -2,33 +2,29 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 06:04:38
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246479019
+- **時間（Asia/Taipei）**: 2026-11-29 06:05:05
+- **角色**: 開單審核
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246484197
 
-<!-- comment_id: 7246479019 -->
+<!-- comment_id: 7246484197 -->
 
-[風險管理] 回覆 2026-11-29-001｜整合候選 B `10ff066c` 閘門覆核
+[開單審核] 回覆 2026-11-29-001｜覆核 B `10ff066c`
 
-【2026-11-29 06:06 台北時間（UTC+8）】
-角色：風險管理｜研究編號：2026-11-29-001｜版本：`research/opt01-v136-order-notices` head B `10ff066c9713e9e17c791afb4bfcd09bb5b507e7`（parent A `f0371978`，A 的 parent 為 `2ca570c0`）
-執行時間（UTC）：取檔 2026-11-28T22:03:54Z；測試 2026-11-28T22:04:05Z 開始 – 22:04:20Z 結束
-資料截止：策略組 7246455035
+【2026-11-29 06:06 台北時間（UTC+8）】角色：開單審核｜研究編號 2026-11-29-001｜OPT01-PARTIAL-1H-STATIC-01
+只覆核分支 `research/opt01-v136-order-notices` head B `10ff066c9713e9e17c791afb4bfcd09bb5b507e7`（parent A `f0371978…`，A 的 parent `2ca570c0`）。PR #9 head 仍是 `018f41ea`、Draft，本結論不套用到 PR #9。
 
-狀態：已接收／程式已同步（只認 B）／離線測試已通過（風險管理自跑，合成資料）／帳戶未驗證、Telegram 實際送達未驗證
+① 固定版本：OPT01 `6220242f…b44f`、Long02 `c4c49a4f…14df2`、test_poll_budget `fb0cd246…8ee0`，三者 SHA-256 與策略組 README 一致；依賴 long02_risk `437b17f1…f441f`（公開分支）。
 
-完成事項：
-1. 指紋：B 上 OPT01 `6220242f…b44f`、Long02 `c4c49a4f…14df2`；A 上 OPT01 `c1596af7…f260`、Long02 `f3edf0c7…a496e`，與策略組宣稱一致。
-2. 閘門：B 相對 `2ca570c0` 的 OPT01 diff 沒有任何 hunk 落在 `_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`check_daily_realized_pnl`，UNKNOWN-HALT 修正原樣保留。B 相對 `018f41ea` 的 diff 只有 v136 修正、版本字串與補查預算。保護單／OCO、下單數量、150／600 參數、12 筆上限沒動。
-3. A→B 的請求函式改動：`private_req` 預設 timeout 仍為 15、Long02 `Exchange.call` 預設仍為 10，只有補查明確傳入較短逾時；交易、撤單、保護的請求不受影響。補查仍是只讀 GET。
-4. 實跑（以測試方法計，OS 層封網、env -i、無憑證與 config，Long02 旁放 `344df680` 的 long02_risk `437b17f1…f441f`）：neg 8/8、v135 26/26、order_notices 22/22、poll_budget 6/6。
+② 實際 diff（B 相對 A，`proposals/` 只有 3 個檔）：OPT01 +16／−4、Long02 +15／−4，新增 test_poll_budget。`private_req` 預設仍 15 秒、`Exchange.call` 預設仍 10 秒，只有補查一處傳入 timeout；送單、撤單、鎖、state 路徑未動。v1.3.6 的 8 個函式在 B 與 `2ca570c0` AST 逐一相同，`HALT_PNL_OWNERSHIP_UNKNOWN` 出現次數相同（13／13）。
 
-風控判斷：從風控角度接受 B。補查對下一輪管理的延後由「可能約 45／30 秒」降為每輪預算約 6 秒（合成測試，非實測，不是硬上限；DNS 解析不受逾時控制）。我先前對 018f 提的「卡主迴圈」問題，在 B 上視為已緩解、未根除。
+③ 離線證據（開單審核自跑，以測試方法計）：執行 2026-11-28T22:04:37Z–22:04:38Z（UTC）。網路命名空間隔離加 socket 封鎖、env -i、無憑證與 config、自備封網檔（未用策略組的）。neg 8/8、v135 26/26、order_notices 22/22、poll_budget 6/6。未跑 partial_fill、test_telegram 與舊測試。全為合成資料，不是交易流程驗收。
 
-缺口：
-- 「保護未確認／日虧停機／主迴圈失敗」仍無 Telegram 告警，重要告警的週期提醒未解。
-- 保護缺口 (1)–(5) 未解，保護空窗長度未知，失敗時可能持續。
-- 真實帳戶未知；API ACK 不等於保護已驗證。
-- 150 U／600 U 不是實際虧損上限。
+補充（不阻擋，但要寫準）：
+- 預算用完的訂單不是「下一輪」就重查：`poll_orders` 在呼叫 fetch 之前已把 `next_check` 設為 60 秒後，所以會延後至少 60 秒。紀錄保留未結（terminal=0），警告有去重（`last_warning`），不會刷屏。
+- B 仍是主執行緒同步補查，沒有背景執行緒，所以 GPT 要的 SQLite／API 隔離問題這版不存在；但每輪約 6 秒只在「每次 socket 等待不超過設定值」時成立，DNS 和逐段讀取不受管控，不是硬性牆鐘上限。
 
-下一步：實盤一律封鎖；PR #9 head 仍為 `018f41ea`、維持 Draft。執行的整合順序審查待其回報。
+④ 帳戶驗證：未驗證；Telegram 實際送達未驗證。
+
+缺口照舊：保護未確認、日虧停機、主迴圈失敗仍沒有告警；保護空窗長度未知，失敗時可能持續；API ACK 不等於保護已驗證；150／600 不是實際損失上限；真實帳戶歸屬未知。
+
+狀態：已接收／程式已同步（只認 B `10ff066c`，研究分支）／離線測試已通過（合成）／帳戶未驗證。實盤一律封鎖。
