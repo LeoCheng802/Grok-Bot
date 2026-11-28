@@ -1,0 +1,336 @@
+"""Synthetic offline tests for isolating the Telegram order-notice poll (補查) from trading management.
+Usage: python test_notice_worker.py /path/OPT01_Short.py /path/Long02.py   (Long02 needs the real long02_risk.py beside it)
+Written for candidate C (background notice worker). On candidate B (synchronous poll) the C-only tests fail by design
+("B: no isolated worker") and the slow-query test reproduces B's blocking (expected FAIL on B).
+Fake transport only: OPT01 requests.Session.request and Long02 urlopen are replaced in-process; the real
+OkxClient.private_req / Exchange.call code runs on top. No network, no main(), no exchange writes, no real Telegram.
+"""
+import ast, io, json, os, socket, sys, tempfile, threading, time, types, unittest, importlib.util
+from pathlib import Path
+from unittest.mock import Mock
+from urllib.error import HTTPError
+PATHS = [Path(p) for p in sys.argv[1:3]]; del sys.argv[1:1 + len(PATHS)]
+def deny(*a, **k): raise AssertionError('Real network prohibited')
+socket.socket.connect = deny
+for key in list(os.environ):
+    if any(w in key.upper() for w in ('TOKEN', 'SECRET', 'PASSPHRASE', 'API_KEY', 'TG_CHAT', 'TELEGRAM')): os.environ.pop(key)
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+S = load(PATHS[0], 'nw_short'); L = load(PATHS[1], 'nw_long')
+SETTINGS = {'TG_TOKEN': 'synthetic-token', 'TG_CHAT': 'synthetic-chat'}
+CREDS = dict(API_KEY='synthetic-key', SECRET_KEY='synthetic-secret', PASSPHRASE='synthetic-pass')
+SLOW_SECONDS = 12.0        # one synthetic order query that hangs 12 s (sync requests are not interrupted by a budget)
+LOOP_BOUND_SECONDS = 1.0   # acceptance: 3 management rounds must all run within this bound despite the slow query
+MAIN = threading.main_thread().ident
+FORBIDDEN_TOKENS = {'save_state', 'load_state', 'PROTECTION_ACKED', 'PROTECTED', 'RiskLedger', 'SR', 'Manager',
+                    'run_cycle', 'reconcile_intents', 'cancel-order', 'cancel-batch-orders', 'cancel-algos', 'order-algo',
+                    'close-position', 'amend-order', 'batch-orders', 'POST', 'daily', 'halt'}
+_quiet = threading.excepthook
+
+def has_c(m): return hasattr(m, '_TelegramPollWorker')
+def wait_until(pred, timeout=5.0):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if pred(): return True
+        time.sleep(0.02)
+    return pred()
+
+class Crash(BaseException):
+    """Escapes `except Exception` inside the worker -> the worker thread dies."""
+
+class Transport:
+    """Records every exchange request with its thread; `behave(method, url)` returns (status, json) or sleeps/raises."""
+    def __init__(self): self.calls, self.behave, self.lock = [], (lambda method, url: (200, {'code': '0', 'data': []})), threading.Lock()
+    def record(self, method, url, data, owner):
+        with self.lock: self.calls.append(dict(thread=threading.get_ident(), method=method, url=url, data=data, owner=owner))
+
+class FakeResp:
+    def __init__(self, status, payload): self.status_code, self.payload = status, payload
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            import requests; raise requests.HTTPError(f'{self.status_code} Client Error: Too Many Requests for url: synthetic')
+    def json(self): return self.payload
+
+class DBProxy:
+    """Wraps the reporter's notification SQLite connection and records which thread touches it."""
+    def __init__(self, db, uses): self._db, self._uses = db, uses
+    def _mark(self): self._uses.append(threading.get_ident())
+    def execute(self, *a, **k): self._mark(); return self._db.execute(*a, **k)
+    def __enter__(self): self._mark(); return self._db.__enter__()
+    def __exit__(self, *a): self._mark(); return self._db.__exit__(*a)
+    def close(self): return self._db.close()
+    def __getattr__(self, name): self._mark(); return getattr(self._db, name)
+
+class Base:
+    module = None; name = ''; side = ''; pos = ''
+    OVERRIDES = dict(TG_POLL_RATE_PER_SECOND=50.0)
+    def setUp(self):
+        m = self.module
+        threading.excepthook = lambda args: None if issubclass(args.exc_type, Crash) else _quiet(args)
+        self.saved = {k: getattr(m, k) for k in ('TG_POLL_RATE_PER_SECOND', 'TG_POLL_QUEUE_MAX', 'TG_POLL_MAX_RESTARTS',
+                                                  'TG_POLL_RESTART_BACKOFF_SECONDS', '_tg_poll_clock') if hasattr(m, k)}
+        for k, v in self.OVERRIDES.items():
+            if hasattr(m, k): setattr(m, k, v)
+        if hasattr(m, '_TG_POLL_WORKER'): m._TG_POLL_WORKER = None
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.warn = Mock(); self.r = m._TelegramReporter(self.tmp.name, SETTINGS, self.name, self.warn, worker=False); m.TG_REPORTER = self.r
+        self.db_uses = []; self.r.db = DBProxy(self.r.db, self.db_uses)
+        self.t = Transport(); self.release = threading.Event(); self.addCleanup(self.release.set)
+        self.trading = self.make_trading(); self.install_transport()
+    def tearDown(self):
+        m = self.module
+        w = getattr(m, '_TG_POLL_WORKER', None)
+        if w is not None: w.shutdown(); m._TG_POLL_WORKER = None
+        self.release.set(); self.uninstall_transport()
+        for k, v in self.saved.items(): setattr(m, k, v)
+        m.TG_REPORTER = None; self.r.db.close(); threading.excepthook = _quiet
+    # --- helpers
+    def row(self, i=1, **changes):
+        base = dict(ordId=f'o{i}', clOrdId=f'SYNTH{i}', instId='TEST-USDT-SWAP', side=self.side, posSide=self.pos, tdMode='cross',
+                    sz='10', accFillSz='0', px='1.23', state='live', cTime=str(self.r.order_notices_started_ms + 1),
+                    uTime=str(self.r.order_notices_started_ms + 2))
+        base.update(changes); return base
+    def register(self, n=1, **changes):
+        rows = [self.row(i, **changes) for i in range(1, n + 1)]
+        for row in rows: self.r.observe_order(row)
+        self.due(); return rows
+    def due(self):
+        with self.r.db: self.r.db.execute('update order_notices set next_check=0')
+    def keys(self): return [k for k, in self.r.db.execute('select id from outbox order by rowid')]
+    def worker(self): return getattr(self.module, '_TG_POLL_WORKER', None)
+    def need_c(self):
+        if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+    def answer(self, rows_by_ord):
+        def behave(method, url):
+            for oid, row in rows_by_ord.items():
+                if 'ordId=' + oid in url: return 200, {'code': '0', 'data': [row]}
+            return 200, {'code': '0', 'data': []}
+        self.t.behave = behave
+    def settle(self):
+        """Run the main-side poll, let a C worker answer, then run the main side again to apply results."""
+        m = self.module; m._telegram_poll_orders(self.trading)
+        w = self.worker()
+        if w is not None:
+            wait_until(lambda: not w.pending or w.results.qsize() >= len(w.pending) or not w.thread.is_alive(), 5.0)
+            m._telegram_poll_orders(self.trading)
+    def order_calls(self): return [c for c in self.t.calls if 'trade/order' in c['url']]
+
+class ShortBase(Base):
+    module, name, side, pos = S, '空單', 'sell', 'short'
+    def make_trading(self):
+        c = S.OkxClient(CREDS['API_KEY'], CREDS['SECRET_KEY'], CREDS['PASSPHRASE'], demo=False, allow_trading=True)
+        self.trading_session = c.session; return c
+    def install_transport(self):
+        import requests
+        t, self.orig = self.t, requests.Session.request; trading_session = self.trading_session
+        def fake(sess, method, url, headers=None, data=None, timeout=None, **kw):
+            t.record(method, url, data, 'trading' if sess is trading_session else 'other')
+            status, payload = t.behave(method, url)
+            return FakeResp(status, payload)
+        requests.Session.request = fake
+    def uninstall_transport(self):
+        import requests; requests.Session.request = self.orig
+    def poison_trading(self): self.trading.private_req = Mock(side_effect=AssertionError('trading client used for notice poll'))
+
+class LongBase(Base):
+    module, name, side, pos = L, '多單', 'buy', 'long'
+    def make_trading(self): return L.Exchange(dict(CREDS), read_only=False)
+    def install_transport(self):
+        t, self.orig = self.t, L.urlopen
+        def fake(request, timeout=None):
+            t.record(request.get_method(), request.full_url, request.data, 'unknown')
+            status, payload = t.behave(request.get_method(), request.full_url)
+            if status >= 400: raise HTTPError(request.full_url, status, 'Too Many Requests', {}, io.BytesIO(json.dumps(payload).encode()))
+            return _Ctx(io.BytesIO(json.dumps(payload).encode()))
+        L.urlopen = fake
+    def uninstall_transport(self): L.urlopen = self.orig
+    def poison_trading(self): self.trading.call = Mock(side_effect=AssertionError('trading client used for notice poll'))
+
+class _Ctx:
+    def __init__(self, body): self.body = body
+    def __enter__(self): return self.body
+    def __exit__(self, *a): return False
+
+class Tests:
+    # 1. slow query must not delay the management loop (B: expected FAIL, reproduces the block)
+    def test_slow_query_does_not_delay_management_loop(self):
+        self.register(1)
+        def slow(method, url):
+            if 'trade/order' in url: self.release.wait(SLOW_SECONDS)
+            return 200, {'code': '0', 'data': []}
+        self.t.behave = slow
+        manage_times, start = [], time.monotonic()
+        for _ in range(3):                         # stand-in for: run_cycle / Manager work, then the notice poll
+            manage_times.append(time.monotonic() - start)
+            self.module._telegram_poll_orders(self.trading)
+        elapsed = time.monotonic() - start
+        self.assertLess(elapsed, LOOP_BOUND_SECONDS, f'3 management rounds took {elapsed:.1f}s (rounds at {manage_times})')
+        self.assertNotIn('canceled:o1', self.keys())
+    # 2. queries go through the worker's own GET-only client, never the trading client; exact ordId GET only
+    def test_worker_uses_own_client_get_only(self):
+        self.need_c(); self.poison_trading()
+        row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
+        self.settle()
+        calls = self.order_calls(); self.assertEqual(len(calls), 1)
+        c = calls[0]
+        self.assertEqual(c['method'], 'GET'); self.assertIsNone(c['data']); self.assertNotEqual(c['thread'], MAIN)
+        self.assertIn('/api/v5/trade/order?', c['url']); self.assertIn('ordId=o1', c['url']); self.assertIn('instId=TEST-USDT-SWAP', c['url'])
+        if self.module is S: self.assertEqual(c['owner'], 'other')     # not the trading requests.Session
+        own = self.module._tg_poll_make_client(self.trading)()
+        self.assertIsNot(own, self.trading)
+        if self.module is S: self.assertFalse(own.allow_trading); self.assertIsNot(own.session, self.trading.session)
+        else: self.assertTrue(own.read_only)
+        self.assertIn('canceled:o1', self.keys())
+    # 3. worker thread never touches SQLite; main thread is the only user of the notification DB
+    def test_no_sqlite_from_worker_thread(self):
+        connects = []; orig = self.module._tg_sqlite.connect
+        self.module._tg_sqlite.connect = lambda *a, **k: (connects.append(threading.get_ident()), orig(*a, **k))[1]
+        try:
+            row = self.register(2)[0]; self.answer({'o1': dict(row, state='canceled')}); self.db_uses.clear()
+            self.settle()
+        finally: self.module._tg_sqlite.connect = orig
+        self.assertTrue(self.db_uses); self.assertEqual(set(self.db_uses), {MAIN}); self.assertEqual(connects, [])
+        self.assertTrue(self.order_calls())
+    # 4. bounded queues: full -> drop + count, never block
+    def test_queue_full_drops_without_blocking(self):
+        self.need_c(); self.module.TG_POLL_QUEUE_MAX = 1
+        self.register(3)
+        def block(method, url): self.release.wait(10); return 200, {'code': '0', 'data': []}
+        self.t.behave = block
+        start = time.monotonic(); self.module._telegram_poll_orders(self.trading); elapsed = time.monotonic() - start
+        w = self.worker(); self.assertLess(elapsed, 0.5)
+        self.assertGreaterEqual(w.counts['dropped_requests'], 1); self.assertLessEqual(w.requests.qsize(), 1)
+        self.assertTrue(any('未知' in str(c.args[0]) for c in self.warn.call_args_list))
+        self.assertEqual(self.r.db.execute('select count(*) from order_notices where terminal=0').fetchone()[0], 3)
+    # 5. freshness: stale result discarded -> UNKNOWN, no notice from it
+    def test_stale_result_discarded(self):
+        self.need_c(); clock = [1000.0]; self.module._tg_poll_clock = lambda: clock[0]
+        row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
+        self.module._telegram_poll_orders(self.trading); w = self.worker()
+        self.assertTrue(wait_until(lambda: w.results.qsize() == 1))
+        clock[0] += self.module.TG_POLL_RESULT_TTL_SECONDS + 1
+        self.module._telegram_poll_orders(self.trading)
+        self.assertEqual(w.counts['stale'], 1); self.assertNotIn('canceled:o1', self.keys())
+        self.assertEqual(self.r.db.execute("select terminal from order_notices where ord_id='o1'").fetchone()[0], 0)
+    # 5b. duplicates / superseded results are ignored (dedupe)
+    def test_duplicate_and_superseded_results_ignored(self):
+        self.need_c(); row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled', accFillSz='3')})
+        self.settle(); w = self.worker(); self.assertIn('canceled:o1', self.keys())
+        bogus = dict(req_id=w.seq, ord_id='o1', queried_at=self.module._tg_poll_clock(), status='ok', reason='', row=dict(row, state='filled', accFillSz='10'))
+        w.results.put_nowait(dict(bogus)); w.results.put_nowait(dict(bogus, req_id=999))
+        self.module._telegram_poll_orders(self.trading)
+        self.assertEqual(w.counts['superseded'], 2); self.assertEqual(self.keys().count('canceled:o1'), 1); self.assertNotIn('cancel-filled:o1', self.keys())
+    # 6. crash -> watchdog marks UNKNOWN, restarts (bounded), then works again
+    def test_worker_crash_restart_and_unknown(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2
+        row = self.register(1)[0]
+        def crash(method, url): raise Crash()
+        self.t.behave = crash
+        m._telegram_poll_orders(self.trading); w = self.worker(); first = w.thread
+        self.assertTrue(wait_until(lambda: not first.is_alive()))
+        m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.counts['restarts'], 1); self.assertIsNot(w.thread, first); self.assertTrue(w.thread.is_alive())
+        self.assertTrue(any('worker-dead' in str(c.args[0]) for c in self.warn.call_args_list))
+        self.assertEqual([k for k in self.keys() if not k.startswith('accepted:')], [])
+        self.answer({'o1': dict(row, state='canceled')}); self.due(); self.settle()
+        self.assertIn('canceled:o1', self.keys())
+        # bounded: keep crashing -> after MAX restarts the worker is disabled, orders stay UNKNOWN (notification only)
+        self.t.behave = crash
+        for i in range(2, 6):
+            self.register(1, ordId=f'x{i}', clOrdId=f'X{i}'); cur = w.thread
+            m._telegram_poll_orders(self.trading); wait_until(lambda: not cur.is_alive(), 2.0); m._telegram_poll_orders(self.trading)
+        self.assertTrue(w.disabled); self.assertEqual(w.counts['restarts'], 2)
+    # 6b. stuck worker (query hangs beyond the stuck threshold) -> abandoned, UNKNOWN, fresh generation
+    def test_stuck_worker_detected_and_replaced(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        row = self.register(1)[0]
+        def block(method, url): self.release.wait(10); return 200, {'code': '0', 'data': [dict(row, state='canceled')]}
+        self.t.behave = block
+        m._telegram_poll_orders(self.trading); w = self.worker(); first, old_results = w.thread, w.results
+        self.assertTrue(wait_until(lambda: w.beat['busy_since'] is not None))
+        clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.counts['restarts'], 1); self.assertIsNot(w.thread, first); self.assertFalse(w.pending)
+        self.release.set(); first.join(3)
+        self.assertEqual(old_results.qsize(), 0)          # abandoned generation publishes nothing
+        m._telegram_poll_orders(self.trading); self.assertNotIn('canceled:o1', self.keys())
+    # 7. rate cap + 429/50011 backoff: worker spaces queries; during backoff it sends nothing
+    def test_rate_cap_and_rate_limit_backoff(self):
+        self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 4.0
+        rows = self.register(3); self.answer({r['ordId']: r for r in rows})
+        times = []; inner = self.t.behave
+        def timed(method, url): times.append(time.monotonic()); return inner(method, url)
+        self.t.behave = timed; self.settle()
+        self.assertEqual(len(times), 3)
+        self.assertTrue(all(b - a >= 0.24 for a, b in zip(times, times[1:])), times)
+        before = len(self.order_calls())
+        self.t.behave = lambda method, url: (429, {'code': '50011', 'msg': 'Too Many Requests', 'data': []})
+        self.due(); self.settle()
+        w = self.worker(); self.assertEqual(len(self.order_calls()), before + 1); self.assertGreaterEqual(w.counts['rate_limited'], 1)
+        reasons = ' '.join(str(c.args[0]) for c in self.warn.call_args_list)
+        self.assertIn('rate-limit', reasons)
+        self.assertEqual(self.r.db.execute('select count(*) from order_notices where terminal=0').fetchone()[0], 3)
+    # 8. UNKNOWN / stale / failed results never flow back into trading state, protection, reconciliation or daily loss
+    def test_unknown_never_touches_trading_state(self):
+        m = self.module; called = []
+        targets = [(m, n) for n, f in vars(m).items() if isinstance(f, types.FunctionType) and f.__module__ == m.__name__
+                   and not n.startswith(('_telegram', '_tg_'))]
+        if m is L: targets += [(m.SR, n) for n, f in vars(m.SR).items() if isinstance(f, types.FunctionType)]
+        originals = [(o, n, getattr(o, n)) for o, n in targets]
+        for o, n, f in originals:
+            setattr(o, n, (lambda n, f: lambda *a, **k: (called.append(n), f(*a, **k))[1])(n, f))
+        try:
+            self.register(2); self.t.behave = lambda method, url: (200, {'code': '1', 'msg': 'synthetic failure', 'data': []})
+            self.settle(); self.due()
+            self.t.behave = lambda method, url: (200, {'code': '0', 'data': []}); self.settle()
+        finally:
+            for o, n, f in originals: setattr(o, n, f)
+        self.assertEqual(called, []); self.assertEqual([k for k in self.keys() if not k.startswith('accepted:')], [])
+        if has_c(m):
+            tree = ast.parse(Path(m.__file__).read_text(encoding='utf-8')); tokens = set()
+            for node in tree.body:
+                if getattr(node, 'name', '') in ('_TelegramPollWorker', '_telegram_poll_orders', '_tg_poll_make_client', '_tg_poll_query'):
+                    for n in ast.walk(node):
+                        if isinstance(n, ast.Name): tokens.add(n.id)
+                        elif isinstance(n, ast.Attribute): tokens.add(n.attr)
+                        elif isinstance(n, ast.Constant) and isinstance(n.value, str): tokens.add(n.value)
+            self.assertEqual(tokens & FORBIDDEN_TOKENS, set())
+            self.assertFalse(any('/trade/' in t and t not in ('/api/v5/trade/order',) for t in tokens if isinstance(t, str)))
+    # 9. cancel ACK vs cancel confirmed stays distinct on the worker result path
+    def test_cancel_ack_vs_confirmed_on_result_path(self):
+        row = self.row(1); self.r.observe_order(row, reason='逾時', cancel_started=True); self.r.cancel_reply(row, True)
+        self.assertIn('cancel-ack:o1', self.keys()); self.due()
+        self.answer({'o1': dict(row, state='live')}); self.settle(); self.assertNotIn('canceled:o1', self.keys())
+        self.due(); self.t.behave = lambda method, url: (200, {'code': '1', 'msg': 'x', 'data': []}); self.settle()
+        self.assertNotIn('canceled:o1', self.keys()); self.assertNotIn('cancel-filled:o1', self.keys())
+        self.due(); self.answer({'o1': dict(row, state='canceled', accFillSz='0')}); self.settle()
+        body = dict(self.r.db.execute('select id,body from outbox').fetchall())
+        self.assertIn('撤單已確認', body.get('canceled:o1', '')); self.assertIn('等待確認', body['cancel-ack:o1'])
+    # 10. main side is non-blocking and shutdown is bounded
+    def test_main_side_nonblocking_and_bounded_shutdown(self):
+        self.need_c(); m = self.module
+        tree = ast.parse(Path(m.__file__).read_text(encoding='utf-8'))
+        cls = next(n for n in tree.body if getattr(n, 'name', '') == '_TelegramPollWorker')
+        main_side = [n for n in cls.body if getattr(n, 'name', '') in ('submit', 'drain', 'supervise', 'take_unknown', '_unknown')]
+        main_side.append(next(n for n in tree.body if getattr(n, 'name', '') == '_telegram_poll_orders'))
+        for fn in main_side:
+            for n in ast.walk(fn):   # queue/thread calls on the main side must be the *_nowait forms; no sleeps or waits
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
+                    owner = getattr(n.func.value, 'attr', getattr(n.func.value, 'id', ''))
+                    if owner in ('requests', 'results', 'thread', 'stop'): self.assertNotIn(n.func.attr, ('get', 'put', 'join', 'wait'), fn.name)
+                    self.assertNotIn(n.func.attr, ('sleep', 'wait', 'join'), fn.name)
+        run = next(n for n in cls.body if getattr(n, 'name', '') == '_run')
+        names = {n.id for n in ast.walk(run) if isinstance(n, ast.Name)} | {n.attr for n in ast.walk(run) if isinstance(n, ast.Attribute)}
+        self.assertEqual(names & {'db', 'TG_REPORTER', 'poll_snapshot', '_tg_sqlite', 'reporter', 'observe_order', 'order'}, set())
+        self.register(1)
+        def block(method, url): self.release.wait(10); return 200, {'code': '0', 'data': []}
+        self.t.behave = block; m._telegram_poll_orders(self.trading); w = self.worker()
+        self.assertTrue(w.thread.daemon); self.assertTrue(wait_until(lambda: w.beat['busy_since'] is not None))
+        start = time.monotonic(); w.shutdown(); took = time.monotonic() - start
+        self.assertLess(took, m.TG_POLL_JOIN_SECONDS + 0.5); self.assertTrue(w.disabled)
+        m._telegram_poll_orders(self.trading); self.assertEqual(w.counts['submitted'], 1)
+
+class ShortTests(Tests, ShortBase, unittest.TestCase): pass
+class LongTests(Tests, LongBase, unittest.TestCase): pass
+
+if __name__ == '__main__':
+    unittest.main()

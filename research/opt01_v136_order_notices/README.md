@@ -69,6 +69,12 @@
 
 殘餘（未解決）：requests／urlopen 的 timeout 是單次 socket 等待，不是整個請求的總時長；DNS 解析也不受管控。所以 6 秒是在「每次 socket 等待不超過設定值」前提下的上限，不是硬性牆鐘保證。
 
+**文字更正（commit C 時補記，B 程式不變）：**
+- 預算：撤回「每輪最多 6 秒」的寫法。6 秒只是假模型下的預算行為，不是硬上限；同步請求不會被整輪 deadline 中斷，DNS 與分段讀取都可能超過。45／30 秒是每次逾時都用滿時的最壞估算，程式本身沒有每輪硬上限。
+- 退避：`next_check` 在查單前就設成 60 秒後，所以預算用完、沒查到的單至少等 60 秒才會再查，不是「下一輪立即重查」。
+- 證據層級：各角色的測試結果只算各自的證據，不加總，也不代表 GPT 端已通過或已獨立驗證。
+- 後續隔離方案見 `research/opt01_v138/`（commit C）。
+
 ### 固定回歸 `proposals/telegram-notifications/test_poll_budget.py`
 用法 `python test_poll_budget.py OPT01_Short.py [Long02.py]`。虛構 client、固定時鐘、3 筆到期掛單全部逾時；驗收上限 6 秒寫死在測試內。OPT01 與 Long02 各 3 個方法：
 - `test_three_timeouts_stay_within_round_limit`：A／018f41ea 的 OPT01 累計 45.0 秒、Long02 累計 30.0 秒，FAIL（舊行為重現）；B 通過。

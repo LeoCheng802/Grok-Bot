@@ -53,7 +53,7 @@
 | `test_regress_v135`（26，按測試方法計） | 10 PASS／16 失敗（含 2 個 `ValueError`；unittest 另計 17 failures＋2 errors，因 1 個測試含 4 個 subTest） | 26／26 PASS |
 | `test_partial_fill`（33）／`test_time_diagnostics`（16）／`test_regress_notify`（12） | 全過 | 全過 |
 | `test_regress_v133`（16） | 16／16 | 15 PASS＋**1 項預期翻轉** |
-| `test_regress_1ms`（13，v1.3.2 時代，已不適用）／`test_regress_gaps`（5，缺口 R1–R3，設計即 FAIL） | 11／2 失敗；2 PASS／3 FAIL | 與舊 head 相同 |
+| `test_regress_1ms`（13，v1.3.2 時代，已不適用）／`test_regress_gaps`（5，缺口 R1–R3，設計即 FAIL） | 8 PASS／5 FAIL（更正：原寫「11／2 失敗」有誤，依 `logs/*_test_regress_1ms.log` 的 `Ran 13`、`failures=5`）；2 PASS／3 FAIL | 與舊 head 相同 |
 | `test_telegram` | **未跑**（缺 `long02_risk`，不用 stub 湊結果） | 同左 |
 
 - **v133 預期翻轉**：`test_info_foreign_fill_missing_filltime_and_utime_falls_back_to_early_ctime`。舊行為「僅有早期 cTime 的外部成交被當成視窗外而放行」，候選改為保守拒絕（回 None，不是 0）；新行為由 `test_missing_filltime_and_utime_early_ctime_rejects`（v135）覆蓋。舊測試檔刻意不改。

@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-POLL-BUDGET'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -1499,6 +1499,44 @@ class _TelegramReporter:
         except Exception as exc:
             self._warn('Telegram 掛撤單核對失敗：'+type(exc).__name__)
 
+    def poll_snapshot(self, limit=3):
+        """Main thread only (C): snapshot of own registered open orders due for a read-only check.
+        next_check is pushed +60 s before the query, as in B; an order not answered waits >= 60 s."""
+        if not self.enabled:
+            return []
+        out = []
+        try:
+            with self.lock:
+                due = self.db.execute('select ord_id,identity from order_notices where terminal=0 and next_check<=? order by next_check limit ?',(time.time(),int(limit))).fetchall()
+            for oid, raw in due:
+                with self.lock, self.db:
+                    self.db.execute('update order_notices set next_check=? where ord_id=?',(time.time()+60,oid))
+                try:
+                    out.append((oid, dict(json.loads(raw))))
+                except Exception:
+                    self._warn('Telegram 掛撤單紀錄無法解析；保留紀錄，稍後重查。')
+        except Exception as exc:
+            self._warn('Telegram 掛撤單核對失敗：'+type(exc).__name__)
+        return out
+
+    def poll_apply(self, identity, row):
+        """Main thread only (C): apply one exact-ordId worker result to notification records only."""
+        if not self.enabled:
+            return
+        try:
+            if not isinstance(row,dict) or any(str(row.get(k) or ('net' if k=='posSide' else '')) != str(identity.get(k) or ('net' if k=='posSide' else '')) for k in ('ordId','instId','clOrdId','side','posSide')):
+                raise ValueError('order identity mismatch')
+            self.observe_order(row)
+            self.order(row)
+        except Exception:
+            self._warn('Telegram 掛撤單狀態暫未確認；保留紀錄，稍後重查。')
+
+    def poll_unknown(self, oid, reason):
+        """Notification layer only (C): state UNKNOWN -> no guessed cancel/fill notice, no trading-state write."""
+        if not self.enabled:
+            return
+        self._warn('Telegram 掛撤單狀態未知（'+str(reason)+'）；不推測撤單或成交，稍後重查。')
+
     def closed(self, key, inst, net, stamp):
         try:
             from decimal import Decimal
@@ -1623,24 +1661,225 @@ def _telegram_close(key, inst, net, stamp):
 # End isolated Telegram sender.
 
 
-# 通知補查只做唯讀查單，在主執行緒同步執行；限制單次逾時與每輪總時間，避免延後下一輪管理。
-TG_POLL_REQUEST_TIMEOUT_SECONDS = 2.0   # 單次查單 socket 逾時
-TG_POLL_ROUND_BUDGET_SECONDS = 6.0      # 每輪補查總時間上限；用完即停，剩餘留待之後的輪次
+# 通知補查（C）：唯讀查單移到背景 worker，主迴圈只做不等待的交接，不再於主執行緒等查單回覆。
+# 1. 隔離：worker 在自己的執行緒內自建唯讀 client（獨立 HTTP 連線、只准 GET），不共用交易 client 與其鎖，
+#    也不開、不讀 SQLite；通知 SQLite 只由主執行緒讀寫（既有 Telegram 發送執行緒照舊，與本 worker 無關）。
+#    主迴圈把自己已登記的單做成快照交給 worker；worker 不選單。
+# 2. 佇列：請求與結果佇列都有上限；主執行緒只用 put_nowait／get_nowait，滿了就丟棄並計數、該單標成未知。
+# 3. 新鮮度：結果帶 req_id 與查詢時間；超過 TTL、已被取代或重複的結果一律丟棄。
+# 4. 逾時與重啟：單次查單逾時 2 秒，但它不是硬上限（DNS、分段讀取可超過）；watchdog 偵測卡住或死掉的 worker，
+#    有限次、遞增間隔重啟。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
+#    不回寫保護、對帳、日虧或任何交易狀態，也不觸發任何交易動作。
+# 5. 速率：worker 每秒最多 1 筆查單（遠低於 OKX 查單限額），遇 429／50011／50061 遞增退避，避免擠占交易請求。
+import queue as _tg_queue
+import atexit as _tg_atexit
+
+TG_POLL_REQUEST_TIMEOUT_SECONDS = 2.0     # 單次查單 socket 逾時；不是整筆請求的硬上限
+TG_POLL_SNAPSHOT_LIMIT = 3                # 每輪最多交出幾筆到期的單
+TG_POLL_QUEUE_MAX = 8                     # 請求／結果佇列上限
+TG_POLL_RESULT_TTL_SECONDS = 120.0        # 結果查詢時間超過此值即視為過期
+TG_POLL_PENDING_TIMEOUT_SECONDS = 150.0   # 交出後久未回覆即標未知
+TG_POLL_STUCK_SECONDS = 30.0              # 單筆查詢超過此值視為 worker 卡住
+TG_POLL_RATE_PER_SECOND = 1.0             # worker 查單速率上限
+TG_POLL_RATE_BACKOFF_MAX_SECONDS = 60.0   # 限流退避上限
+TG_POLL_MAX_RESTARTS = 5                  # watchdog 最多重啟次數，用完即停用補查（通知標未知）
+TG_POLL_RESTART_BACKOFF_SECONDS = 5.0     # 重啟間隔起點，每次加倍
+TG_POLL_JOIN_SECONDS = 1.0                # 關閉時最多等 worker 多久
 _tg_poll_clock = time.monotonic
+_TG_POLL_WORKER = None
 
 
-def _telegram_poll_orders(api):
-    deadline = _tg_poll_clock() + TG_POLL_ROUND_BUDGET_SECONDS
-    def fetch(identity):
-        remaining = deadline - _tg_poll_clock()
-        if remaining <= 0:
-            raise TimeoutError('telegram poll budget exhausted')
-        per = min(TG_POLL_REQUEST_TIMEOUT_SECONDS, remaining / 2.0)
-        rows = api.call('trade/order',dict(instId=identity['instId'],ordId=identity['ordId']),timeout=per)
-        if len(rows) != 1:
-            raise ValueError('order query unavailable')
-        return rows[0]
-    _telegram_order_event('poll_orders', fetch)
+class _TgPollRateLimited(RuntimeError):
+    pass
+
+
+def _tg_poll_is_rate_limited(text):
+    return bool(_tg_re.search(r'(?:HTTP |^)429\b|Too Many Requests|(?:^|: )(?:50011|50061)\b', str(text or '')))
+
+
+class _TelegramPollWorker:
+    """Read-only order lookups for Telegram notices. Never trades, never touches SQLite or trading state."""
+    def __init__(self, make_client, query, name):
+        self.make_client, self.query, self.name = make_client, query, name
+        self.seq = 0
+        self.pending = {}      # main thread only: ord_id -> (req_id, identity, submitted_at)
+        self.unknown = []      # main thread only: (ord_id, reason)
+        self.counts = dict(submitted=0, dropped_requests=0, superseded=0, stale=0, duplicate=0,
+                           unknown=0, restarts=0, rate_limited=0)
+        self.restarts, self.next_restart, self.disabled = 0, 0.0, False
+        self.thread = None
+        self._start()
+
+    def _start(self):
+        self.stop = _tg_threading.Event()
+        self.requests = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
+        self.results = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
+        self.beat = {'busy_since': None, 'dropped_results': 0}
+        self.thread = _tg_threading.Thread(target=self._run, args=(self.stop, self.requests, self.results, self.beat),
+                                           daemon=True, name='telegram-poll-'+str(self.name))
+        self.thread.start()
+
+    def _run(self, stop, requests, results, beat):
+        try:
+            client = self.make_client()   # own instance, created in this thread
+        except Exception:
+            client = None
+        next_slot, backoff, blocked_until = 0.0, 0.0, 0.0
+        while not stop.is_set():
+            try:
+                item = requests.get(timeout=0.5)
+            except _tg_queue.Empty:
+                continue
+            if item is None or stop.is_set():
+                break
+            req_id, oid, identity = item
+            queried_at, status, reason, row = _tg_poll_clock(), 'unknown', 'client-unavailable', None
+            if client is not None and queried_at < blocked_until:
+                reason = 'rate-limit-backoff'
+            elif client is not None:
+                wait = next_slot - queried_at
+                if wait > 0 and stop.wait(wait):
+                    break
+                queried_at = _tg_poll_clock()
+                next_slot = queried_at + 1.0 / TG_POLL_RATE_PER_SECOND
+                beat['busy_since'] = queried_at
+                try:
+                    row = self.query(client, identity, TG_POLL_REQUEST_TIMEOUT_SECONDS)
+                    status, reason, backoff = 'ok', '', 0.0
+                except _TgPollRateLimited:
+                    backoff = min(TG_POLL_RATE_BACKOFF_MAX_SECONDS, max(2.0, backoff * 2))
+                    blocked_until, reason = _tg_poll_clock() + backoff, 'rate-limited'
+                except Exception:
+                    reason = 'query-failed'
+                finally:
+                    beat['busy_since'] = None
+            if stop.is_set():
+                break
+            try:
+                results.put_nowait(dict(req_id=req_id, ord_id=oid, queried_at=queried_at, status=status, reason=reason, row=row))
+            except _tg_queue.Full:
+                beat['dropped_results'] += 1
+
+    def _unknown(self, oid, reason):
+        self.pending.pop(oid, None)
+        self.unknown.append((oid, reason))
+        self.counts['unknown'] += 1
+
+    def supervise(self):
+        """Main thread watchdog: never joins or waits on the worker."""
+        now = _tg_poll_clock()
+        dead = self.thread is None or not self.thread.is_alive()
+        busy = self.beat.get('busy_since')
+        stuck = busy is not None and now - busy > TG_POLL_STUCK_SECONDS
+        for oid, (_req, _identity, sent) in list(self.pending.items()):
+            if dead or stuck or now - sent > TG_POLL_PENDING_TIMEOUT_SECONDS:
+                self._unknown(oid, 'worker-dead' if dead else 'worker-stuck' if stuck else 'no-result')
+        if self.disabled or not (dead or stuck):
+            return
+        self.stop.set()            # abandon this generation; its queues are dropped with it
+        if self.restarts >= TG_POLL_MAX_RESTARTS:
+            self.disabled = True
+            return
+        if now < self.next_restart:
+            return
+        self.restarts += 1
+        self.counts['restarts'] += 1
+        self.next_restart = now + TG_POLL_RESTART_BACKOFF_SECONDS * (2 ** (self.restarts - 1))
+        self._start()
+
+    def submit(self, oid, identity):
+        if oid in self.pending:
+            self.counts['duplicate'] += 1
+            return
+        if self.disabled or self.stop.is_set():
+            self._unknown(oid, 'worker-unavailable')
+            return
+        self.seq += 1
+        try:
+            self.requests.put_nowait((self.seq, oid, dict(identity)))
+        except _tg_queue.Full:
+            self.counts['dropped_requests'] += 1
+            self._unknown(oid, 'queue-full')
+            return
+        self.pending[oid] = (self.seq, dict(identity), _tg_poll_clock())
+        self.counts['submitted'] += 1
+
+    def drain(self):
+        out = []
+        while True:
+            try:
+                res = self.results.get_nowait()
+            except _tg_queue.Empty:
+                return out
+            oid = res.get('ord_id')
+            slot = self.pending.get(oid)
+            if slot is None or slot[0] != res.get('req_id'):
+                self.counts['superseded'] += 1
+                continue
+            if res.get('reason') == 'rate-limited':
+                self.counts['rate_limited'] += 1
+            if _tg_poll_clock() - float(res.get('queried_at') or 0) > TG_POLL_RESULT_TTL_SECONDS:
+                self.counts['stale'] += 1
+                self._unknown(oid, 'stale')
+            elif res.get('status') != 'ok':
+                self._unknown(oid, res.get('reason') or 'query-failed')
+            else:
+                self.pending.pop(oid, None)
+                out.append((oid, slot[1], res.get('row')))
+
+    def take_unknown(self):
+        items, self.unknown = self.unknown, []
+        return items
+
+    def shutdown(self):
+        self.disabled = True
+        self.stop.set()
+        try:
+            self.requests.put_nowait(None)
+        except _tg_queue.Full:
+            pass
+        if self.thread is not None and self.thread is not _tg_threading.current_thread():
+            self.thread.join(TG_POLL_JOIN_SECONDS)
+
+
+def _tg_poll_make_client(trading):
+    """Copy config in the main thread; the worker builds its own read-only Exchange (own urlopen calls, POST refused)."""
+    config = dict(trading.config)
+    return lambda: Exchange(config, read_only=True)
+
+
+def _tg_poll_query(api, identity, timeout):
+    try:
+        rows = api.call('trade/order',dict(instId=identity['instId'],ordId=identity['ordId']),timeout=timeout)
+    except Exception as exc:
+        if _tg_poll_is_rate_limited(exc):
+            raise _TgPollRateLimited('rate limited') from None
+        raise
+    if len(rows) != 1:
+        raise ValueError('order query unavailable')
+    return rows[0]
+
+
+def _telegram_poll_orders(client):
+    """Main loop (C): hand off and collect only; never waits for an order query."""
+    global _TG_POLL_WORKER
+    reporter = TG_REPORTER
+    if reporter is None or not getattr(reporter, 'enabled', False):
+        return
+    try:
+        worker = _TG_POLL_WORKER
+        if worker is None:
+            worker = _TG_POLL_WORKER = _TelegramPollWorker(_tg_poll_make_client(client), _tg_poll_query, reporter.name)
+            _tg_atexit.register(worker.shutdown)
+        worker.supervise()
+        for _oid, identity, row in worker.drain():
+            reporter.poll_apply(identity, row)
+        for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
+            worker.submit(oid, identity)
+        for oid, reason in worker.take_unknown():
+            reporter.poll_unknown(oid, reason)
+    except Exception as exc:
+        _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+type(exc).__name__+'；交易流程不受影響。')
 
 
 def main():
