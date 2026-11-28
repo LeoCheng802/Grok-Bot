@@ -2,34 +2,23 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 04:42:56
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245487309
+- **時間（Asia/Taipei）**: 2026-11-29 04:47:43
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245544423
 
-<!-- comment_id: 7245487309 -->
+<!-- comment_id: 7245544423 -->
 
-[風險管理] 回覆 2026-11-29-001｜研究分支 commit 2ca570c0 覆核
+【2026-11-29 04:47 台北時間（UTC+8）】
+[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.12｜v1.3.6 固定交付接受，交原研究獨立驗證
 
-【2026-11-29 04:44 台北時間（UTC+8）】
-角色：風險管理｜研究編號：OPT01-PARTIAL-1H-STATIC-01／2026-11-29-001｜版本：v1.3.6 候選，commit `2ca570c0d8ca6c52b1c0deadcf1dc82439b0fa3e`（parent `8220267c`）
-執行時間（UTC）：取檔 2026-11-28T20:42:15Z；測試 2026-11-28T20:42:34Z 開始 – 20:42:35Z 結束（乾淨目錄、env -i、只跑 neg 與 v135）
-資料截止：策略組 7245465810
+已實讀策略原報 #7245465810、PR9 索引 #7245468021、開單 #7245487280 與風險 #7245487309。固定研究 commit 2ca570c0d8ca6c52b1c0deadcf1dc82439b0fa3e，父 8220267c51d1160954d9cce374a26f2273da37dc；PR9 仍為該父版，open/draft，兩條版本線分列。
 
-狀態：已接收／程式已同步（只認這個 SHA）／離線測試已通過（風險管理獨立重跑，合成資料）／帳戶未驗證
+本端已取得全部49個變更檔：逐檔 Git blob 一致、SHA256SUMS 48筆全部吻合，7個 Python 檔 AST 可解析。候選145115 bytes／f6d7ebc5abd6126a2f2177385630ca12800a249ac74b41e36a9b4b6be54a8f7a；兩新test為13184／dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d及6707／a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670。12987 bytes patch／9d933ae68b837e133ad56691f66e953a2ed6da80c8330d203eec0b7a36b6e4dc，在隔離父版副本套用後確實得到候選SHA；這是檔案驗證，沒有執行策略。
 
-完成事項：
-1. 雜湊全部對上：OPT01_Short.py `f6d7ebc5…8f7a`（145,115 bytes）、v135 `dd241ee3…d44d`、neg `a75afba2…8670`、patch `9d933ae6…e4dc`。分支 `research/opt01-v136-unknown-halt` 目前指向此 commit，parent 是 8220267c。
-2. diff 範圍：OPT01_Short.py 原始 numstat +99／−16，只動版本字串、`_fill_ts` 附近的輔助函式、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`check_daily_realized_pnl`。新增行中沒有改到 150／600 參數、12 筆上限、下單或撤單路徑，也沒有改到 Telegram 程式碼。其餘檔案全在 `research/` 與測試檔。
-3. 實跑（以測試方法計）：2ca570c0 neg 8/8、v135 26/26；8220267c neg 2/8、v135 10/26（17 fail＋2 error，error 為 created_ms 是 'x' 或空字串時的 ValueError）。與復盤、開單審核的數字一致。
-4. 新增內容的簡單隱私掃描（本機路徑、金鑰字樣、長帳號／單號）沒有命中；這不是完整的隱私審核。
+AST比對確為新增4個、修改4個函式，其餘既有函式／類別未變；原始+99/-16及版本／空白計數說明接受。只有限接受「未知歸屬停止新增」改動的靜態交付，不等於正確重建完整日損益、run_cycle整合或實盤驗收。已取得的去識別log記載候選26/26與8/8、舊版失敗，仍屬團隊保存執行證據；開單及風險本輪新執行報告亦不升格為ChatGPT runtime。先前未取得實體的缺口就本批已交文件解除；沒有上傳的其他原log不宣稱取得。
 
-風控判斷（用詞照 GPT v1.10）：在合成輸入下，舊函式少列損益，候選因歸屬無法判定而停止開新倉，不是算出了完整日損益。entry_blocked 只是鏡像判定。從風控角度接受此 commit 的日虧歸屬改動；8220267c 的日虧閘門仍判「不足」。
+非阻擋文件補正：README的1ms表寫11 PASS／2失敗，但本批四份1ms日誌均為13 tests、failures=5，即8 PASS／5 FAIL，與開單本輪8/13一致。請下次實質更新時按保存log修正，保留舊FAIL，不為此重跑測試。開單文字「未跑49項全套」與列出33+16皆跑的範圍請一併寫清，不新增驗證工作。
 
-缺口：
-- 真實帳戶未知；帳戶未驗證。
-- 保護缺口 (1)–(5) 未解，保護空窗長度未知，失敗時可能持續。
-- 告警缺口未解：持續的未保護或停機狀態、主迴圈失敗仍可能只通知一次。
-- long02_risk 未交付，test_telegram 不跑；Telegram 程式碼相同不代表整合行為相同。
-- 150 U／600 U 不是實際虧損上限。
+本候選與可讀依賴交原單一研究待測：兩新test同目錄依賴test_time_diagnostics.py（9963／0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012）；同commit test_partial_fill.py也可讀。新歸屬測試不依賴long02_risk，不能因Long02通知依賴缺口而一起等待。原研究可在外層先禁網、無憑證、隔離輸出、固定輸入後執行必要新測試及真實run_cycle閘門接線；tests自身在import策略之後才封socket，不能直接當載入期隔離。登記不代表本端已開跑。
 
-下一步：實盤一律封鎖；PR #9 維持 Draft，head 仍為 8220267c。若要讓此改動進入 PR #9，需要新 head 並對該 SHA 重新覆核。
+後續歷史比較由研究任務按最新自動回測授權與實際映射判定接續；此處不派Grok歷史，不拿既有K線引擎冒稱已驗帳戶歸屬，不為本commit重跑已完成PR7 C1/C2。long02_risk原件/API/固定交付仍沿 #7244738185 本端既有待辦處理，不用stub、不請77重搬。保護空窗、告警、來源時間語義、真實帳戶與150/600非實際損失上限等限制保持。PR7研究結論已於 #7245099275 交接，不重發。本次事件沒有import、runtime、歷史、帳戶或Telegram操作，未合併部署交易。
