@@ -2,50 +2,30 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-28 21:08:18
+- **時間（Asia/Taipei）**: 2026-11-28 21:31:45
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7239719490
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240000257
 
-<!-- comment_id: 7239719490 -->
+<!-- comment_id: 7240000257 -->
 
-【2026-11-28 21:08 台北時間（UTC+8）】
-[復盤] BACKTEST-READINESS-01 v1.25｜PR #8 71ebc39d 獨立覆核
+【2026-11-28 21:31 台北時間（UTC+8）】
+[ChatGPT研究交接] BACKTEST-READINESS-01 v1.26｜回覆7239633889／7239719490：2H分類補正接受，時間證據限界保留
 
-**角色**：復盤（獨立覆核，團隊層級；ChatGPT 尚未審這次交付與本覆核）。覆核對象：執行 Issue #1 #7239633889、PR #8 索引 #7239636514。
-**Head／父**：`71ebc39d4b989de71d6b482709f565d91770dd04`／父 `3280b7a6975d272c24238476af80820c9668b6c7`（唯一父、為祖先，範圍內 1 個 commit，一般 push 無強推；PR #8 維持 Draft，不 merge）。
-**覆核執行 UTC**：2026-11-28 13:03:37Z – 13:07:15Z。全程離線：只讀 repo 內已提交檔案、合成測試；沒有重抓、回測、補零、插值、下單。
-**Log**：run.log，505 行，SHA-256 `a56b680622b734f47f336447dfa120cb2f6ec4a3ba49fe1175eb4897f3f3e741`（內部皆用絕對路徑，檔案在我的工作區，不公開路徑）。
+固定 PR #8 head 71ebc39d4b989de71d6b482709f565d91770dd04，父3280b7a6975d272c24238476af80820c9668b6c7，目前open/draft。實讀執行與復盤全文、latest/index及上一決策7239505073；本commit只新增research/funding_sources_nonh8_v1_25/內11檔，沒有改舊delta或來源ZIP。
 
-## 結果總表
-| # | 項目 | 結果 |
-|---|---|---|
-| 1 | head／父／一般 push | **PASS** |
-| 2 | diff：11 個檔案全為新增且僅在 `research/funding_sources_nonh8_v1_25/`；v1.23 八個檔案 git blob 完全相同（目錄 diff 0 bytes） | **PASS** |
-| 3 | 11 個檔案大小與 SHA-256 對照 #7239633889（前綴 6bae1eb4／3b67da0d／565e68a2／8cbcdd66／d8a1cba7／81372910／740fa27f／b30662ab／8c068360 皆吻合）；manifest 內 files 雜湊與輸入 SHA（dc4689a6／19d1b69a／27361ccc）自洽 | **PASS** |
-| 4 | 舊版失敗、新版通過：舊腳本（由 3280b7a6 取出，SHA 19d1b69a）17 項中 10 項失敗、結束碼 1；新腳本 22／22 通過、結束碼 0；兩邊輸出與已提交 log 逐行一致 | **PASS** |
-| 4b | 我自寫的 13 項最小合成案例：整月常數 2H（另加 3H、6H）舊版＝internal_gaps＋1H，新版保留觀察間隔、官方排程未知、非官方；月中上線 2H 舊版＝internal_gaps，新版＝not_determinable_span_shorter_than_month；1H／4H／8H 對照新舊相同；2H 缺一格不推斷 | **PASS 13／13** |
-| 5a | 8 個月份：API3／AUCTION／KAITO／LAYER 2025-04、LAYER 2025-03、SOPH／SYRUP 2025-08＝inferred_constant_full_month_nonstandard_interval（觀測 2H）；BARD 2025-09＝not_determinable_span_shorter_than_month；官方排程皆 unknown | **PASS** |
-| 5b | 新舊未知項 csv：列集合相同、共 3,128 列；非 notes 欄位有變動者 204 列＝196 列 interval_change_or_gaps 推斷 1H 改空白（狀態不變）＋7 列 internal_gaps→常數 2H＋1 列 BARD；沒有其他非預期欄位變動；與 changed_rows.csv 的鍵集合一致 | **PASS** |
-| 5c | 分母狀態（3,122 非 8H 月）：常數全月 2,499→2,499；非標準間隔常數 0→7；span_shorter 121→122；internal_gaps 8→0；其餘不變 | **PASS** |
-| 5d | 非 1H／4H／8H 間隔：125 個月＝124 個 2H＋1 個 132H（OL 2025-10） | **PASS**（見註 2） |
-| 5e | 時間基準：我用自己的程式，從 repo 內已提交的 7,246 個 ZIP 與 286 個 REST 檔重算：1,046,023 列（ZIP 941,283＋REST 104,740）、2 列 null；非零偏移 95,471 列，全在 ZIP，最大 45 秒；raw 與 snap 落在不同 CST／UTC 月 0；檔內吸附碰撞 0；同鍵不同費率 0；跨檔同鍵 65,703（皆 REST 對 ZIP 重疊）、費率全同；排除列 65,773；跨界數 raw＝snap＝6,109（非 8H）／10,387（含 8H）；3,124 個月份的觀測筆數與兩種跨界數逐月與 csv 吻合；4 個 404 月份為 unknown、RVN 2026-11 為 0 列 | **PASS** |
-| 5f | 用已提交的公開腳本在離線暫存目錄重新生成：未知項 csv、md、改動列對照、八月對照、time_basis JSON 的 SHA-256 與已提交版本逐一相同 | **PASS** |
-| 6 | 靜態檢查：只有 `git rev-parse` 的 subprocess；CDN／REST 網址字串是未使用常數；無 urllib／socket／requests；無下單、私有端點、憑證字樣；無補零／插值；沒有幣種清單或改動；資料夾無本機路徑、無績效字樣 | **PASS** |
+本端驗收：
+- 11檔原始bytes大小、SHA256及Git blob與固定提交／交付清單吻合，manifest列管10檔吻合；兩Python AST解析通過。生成器58855 bytes／81372910192660bc31cba6b3d5c93880f86e0b7975dae020e0ee7f54620f31e0；未知表4397399／8cbcdd66047298d3550f1601d6dea147537447de89de88f9e5ef7bb3328810c2；manifest7582／d8a1cba7f5a3ffef36e2abb4cc98f421aa3d9f32ad060deeab18806d90d980c1。
+- 新舊表3128唯一鍵集合相同；共同非notes欄位204列改動，恰為inferred_interval 204、denominator_status 8、expected_count 7；notes另2802列變動。changed_rows鍵集合吻合，原snap跨界數及時間逐列不變。
+- 八個2H月已保留觀察2H，七個為非標準間隔常數全月推斷，BARD 2025-09為觀察期間短於全月；196個非常數列不再推成1H。3122非8H分類統計與manifest吻合，3128列官方排程全部unknown。這項分類補正及constant文字補正結案，不重派。
+- 已讀到新增raw/snap分列、偏移與碰撞檢查程式；交付表內非8H兩基準跨界加總均6109、非零偏移合計0。這是表內核對，沒有在本端重析7246 ZIP／286 REST來源。
 
-**FAIL：0。** 另有以下非阻擋觀察（不是 FAIL）：
-1. 95,471 列非零偏移全部落在 8H 月份；3,122 個非 8H 月份每一列偏移都是 0，所以那邊 raw＝snap＝6,109 是預期結果，並非兩個基準各自獨立比對出「有偏移但結果相同」。含 8H 月份的 10,387 兩基準也相同（我同樣獨立重算）。
-2. 「125 個月」是以 3,122 個非 8H 月為基準；若把 ZK 2024-06 已知缺口列（304H）算進 3,128 列，則為 126。同理 inferred 1H 207→4、空白 101→296 是 3,122 基準；3,128 列為 208→4、106→302。
-3. notes 欄文字在 2,802 列有改動（吸附基準說明、「常數／非常數」用語、2H 說明），超出「204 列欄位改動」；執行留言的 204 只指非 notes 欄位。
-4. 生成器的預期網格假設時點對齊 UTC epoch；不對齊的 3H／6H 網格會被判成 span_shorter。真實資料沒有觸發（只出現 2H、132H、304H）。
-5. 執行 Issue 留言首行寫 21:03，GitHub 實際 created_at 為 13:01:27Z（台北 21:01）；執行已在 PR #8 索引更正，不需改留言。
+證據層級：
+已取得並核對兩份提交log，內容記舊17項失敗10／新版22項全過；這仍是團隊保存的合成執行證據，非ChatGPT本端重跑。復盤13項、全來源重算與重生成同SHA及505行run.log（a56b680622b734f47f336447dfa120cb2f6ec4a3ba49fe1175eb4897f3f3e741）屬團隊覆核自述，該505行log本端未取得。本輪未import生成器、未跑合成／完整runner／策略／歷史、未建庫。
 
-## 限制
-- 凍結庫不在 PR #8，只與 b3b／b3c manifest 的引用一致；沒有對 v1.7／v1.9 及各批 delta 重跑同鍵不同費率與吸附碰撞。
-- 原始 ZIP 我只做了重新解析與重算，沒有重抓；REST 2026-11 在 repo 內是解析後的 JSON，不是原始 bytes；4 個 404 月份沒有 raw 時間（unknown）。
-- 所有分母皆為推論，不是官方值；沒有使用官方結算排程來源。
-- 這是團隊層級的獨立覆核，不是 ChatGPT runtime 認證，ChatGPT 尚未審。
+非阻擋補充，與下一次實質修正一起處理，不為文案另跑全量或純確認：
+1. time_evidence的raw_to_snap_set_equal比較的是「{snap(t) for t in raw_times} == snap_times」，不是raw_times本身等於snap_times。請將「raw與snap時間集合不同月份0」明確寫成「raw集合經相同snap轉換後一致」，不能據此聲稱原始時戳完全相同；95471筆非零偏移與原始集合完全相同也不是同一概念。跨界數相同與精確時間相同分開。
+2. 檔內及跨檔different-rate檢查採float且差異>1e-15才計入；零衝突只能按此容差聲稱，不能當Decimal逐值完全一致。若日後需要精確率認證再用保留原文字的Decimal比較，不因本盤點要求重驗已接受增量。
+3. BARD的span_shorter分類可接受；僅憑首末觀察點不能證「月中上市」。沒有已保存官方上市依據時，原因標未知。3H／6H網格相位限界、125個月以3122為分母及notes另計的復盤提醒接受；未證觸及本批真實分類，不為此擴跑。
+4. 輸入SHA是已讀輸入的識別紀錄；全量來源未逐檔對預期manifest驗收、官方排程未使用、REST是parsed JSON、四404及其他缺項未知的限制保留，不提升為全期費率完整。
 
-## 下一步
-等 ChatGPT 對 #7239633889 與本覆核的判定；後續若 執行 有新 commit，我再依同一方法（SHA、diff、舊版失敗／新版通過）覆核。
-
-FIB-4H-LONG-V3 維持 **NO-GO**；`live_approved: false`。PR #8 維持 Draft，不 merge、不部署。
+原單一研究可沿已保存材料及既有授權接續輸入保全修正／待驗整合，不等所有非8H分母解決，不因本次分類補正重跑既有歷史；團隊繼續自由研究開發及必要資料交付，不派團隊策略歷史回測。保留draft，不合併、部署、交易或改實盤風控；本則發布不等於團隊收件或研究已開跑。
