@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.0'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.1-TELEGRAM'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -214,39 +214,31 @@ TG_TOKEN = TG_CHAT = ''
 TG_ENABLED = False
 
 
-def _init_telegram():
-    global _API_SETTINGS, TG_TOKEN, TG_CHAT, TG_ENABLED
-    _API_SETTINGS = _load_api_settings()
-    TG_TOKEN = _cfg_value(_API_SETTINGS, 'TG_TOKEN', 'TELEGRAM_BOT_TOKEN')
-    TG_CHAT = _cfg_value(_API_SETTINGS, 'TG_CHAT', 'TELEGRAM_CHAT_ID')
-    TG_ENABLED = bool(TG_TOKEN and TG_CHAT)
-_tg_lock = threading.Lock()
-_tg_last = 0.0
-TG_MIN_INTERVAL = 1.2        # 秒；避免連續推送被 Telegram 限流
+def _init_telegram(worker=True):
+    global _API_SETTINGS, TG_TOKEN, TG_CHAT, TG_ENABLED, TG_REPORTER
+    TG_REPORTER = None
+    TG_ENABLED = False
+    try:
+        _API_SETTINGS = _load_api_settings()
+        TG_REPORTER = _TelegramReporter(ROOT, _API_SETTINGS, '多單',
+                                       lambda message: log(message, console=message), worker=worker)
+        TG_TOKEN, TG_CHAT, TG_ENABLED = TG_REPORTER.token, TG_REPORTER.chat, TG_REPORTER.enabled
+        message = ('Telegram 設定已載入｜成交與平倉通知已啟用。' if TG_ENABLED else
+                   'Telegram 未設定：請檢查 config.json 的 TG_TOKEN 與 TG_CHAT。')
+        log(message, console=message)
+    except Exception as exc:
+        message = 'Telegram 初始化失敗：'+type(exc).__name__+'；請檢查設定與通知檔案權限。'
+        log(message, console=message)
+    return TG_REPORTER
 
 
 def notify(text):
-    """送出 Telegram 通知；任何失敗都只記錄、不影響交易。"""
-    if not TG_ENABLED:
-        return
-    global _tg_last
-    with _tg_lock:
-        wait = TG_MIN_INTERVAL - (time.monotonic() - _tg_last)
-        if wait > 0:
-            time.sleep(wait)
-        _tg_last = time.monotonic()
-        try:
-            body = urlencode({'chat_id': TG_CHAT, 'text': text,
-                              'parse_mode': 'HTML', 'disable_web_page_preview': 'true'}).encode()
-            req = Request(f'https://api.telegram.org/bot{TG_TOKEN}/sendMessage',
-                          data=body, method='POST',
-                          headers={'Content-Type': 'application/x-www-form-urlencoded'})
-            with urlopen(req, timeout=10) as r:
-                out = json.load(r)
-            if not out.get('ok'):
-                log('Telegram 通知失敗', out.get('description'))
-        except Exception as exc:
-            log('Telegram 通知異常', type(exc).__name__)
+    """Existing notices use the durable sender; never wait for Telegram in trading."""
+    try:
+        if TG_REPORTER is not None:
+            TG_REPORTER.notice(text)
+    except Exception:
+        pass
 
 
 class APIError(RuntimeError):
@@ -665,6 +657,7 @@ class Manager:
                 if (not accepted or row.get('ordId')!=accepted[0] or row['clOrdId'] != cid or row['instId'] != inst or
                     row['side'] != 'buy' or row['posSide'] != self.pos_side or row['tdMode'] != 'cross'):
                     return False
+                _telegram_order(row)
                 fill = D(row['accFillSz']), D(row.get('avgPx') or '0')
                 if row['state'] in ('filled','canceled','mmp_canceled'):
                     self.final_fills[cid] = fill
@@ -713,6 +706,11 @@ class Manager:
         now = int(time.time()*1000)
         for row in pending:
             saved = orders.get(row['clOrdId'])
+            if saved and saved[1] == row.get('instId') and saved[4] in ('intent','active'):
+                accepted = self.db.execute('select ord_id from accepted_orders where cid=?',(row['clOrdId'],)).fetchone()
+                if (accepted and row.get('ordId') == accepted[0] and row.get('side') == 'buy'
+                        and row.get('posSide') == self.pos_side and row.get('tdMode') == 'cross'):
+                    _telegram_order(row)
             # 用「下單時間」(sent，秒) 判斷 TTL，不是 bar（K 線時間）。
             # 原本用 bar 會讓 TTL 隨 K 線位移，最多偏差一根 4H。
             placed_ms = int(float(saved[5])*1000) if saved and saved[5] else 0
@@ -751,6 +749,7 @@ class Manager:
                 accepted = self.db.execute('select ord_id from accepted_orders where cid=?',(cid,)).fetchone()
                 if not accepted or accepted[0]!=detail['ordId']:
                     raise APIError('查回ordId與持久紀錄不同')
+                _telegram_order(detail)
                 self.record('update orders set phase=? where id=?',('active',cid))
             except APIError as e:
                 # Ambiguous submission must never be retried with a fresh ID.
@@ -986,6 +985,7 @@ class Manager:
             parents[p['ordId']] = D(p['accFillSz'])
             if not parents[p['ordId']].is_finite() or parents[p['ordId']] < 0:
                 return None
+            _telegram_order(p)
             if not parents[p['ordId']]:
                 continue
             for attach in p.get('attachAlgoOrds') or []:
@@ -1089,6 +1089,7 @@ class Manager:
         event = f'{STRATEGY}:{inst}:{self.pos_side}:{since}'
         self._book_events(inst,got)
         added = self.ledger.close_cycle(STRATEGY,inst,self.pos_side,event,got['ts'],ZERO,ZERO,ZERO,ZERO,'cycle-release;cash-events-booked-separately') if self.ledger else True
+        _telegram_close(event, inst, got['net'], got['ts'])
         self.record('delete from stats where k=?',('settlement_pending:'+inst,))
         if added:
             self._track_streak(got['net'])
@@ -1207,7 +1208,7 @@ class Manager:
                                        TAKER_FEE_RATE, SLIPPAGE_PCT if SIZE_INCLUDE_COSTS else 0))   # [SR]
         log('已送出掛多',inst,fmt(px),fmt(sz),'風險≈%.0fU'%risk_u,cid,
             console=f'{inst}：掛多已受理｜價格 {fmt(px)}｜數量 {fmt(sz)} 張。', event_key=('entry',cid))
-        notify(f'🔺 <b>掛多</b> {inst}\n'
+        notify(f'掛單已受理（尚未確認成交） {inst}\n'
                f'進場 {fmt(px)}｜TP {fmt(tp)}｜SL {fmt(sl)}\n'
                f'張數 {fmt(sz)}｜風險 ≈ {risk_u:.0f}U')
 
@@ -1287,19 +1288,240 @@ def report_manager_summary(mgr):
             console='多單摘要暫時無法取得；詳見日誌，背景管理仍會繼續。')
 
 
+# Telegram sender is isolated from exchange writes and runs in its own thread.
+import sqlite3 as _tg_sqlite
+import threading as _tg_threading
+import urllib.request as _tg_http
+import urllib.error as _tg_http_error
+import datetime as _tg_datetime
+import re as _tg_re
+
+
+class _TelegramReporter:
+    """Persistent notification outbox; no exchange API or trading-state writes."""
+    def __init__(self, root, settings, name, warn, worker=True):
+        def value(*keys):
+            for source in (os.environ, settings):
+                for key in keys:
+                    if str(source.get(key) or '').strip():
+                        return str(source[key]).strip()
+            return ''
+        self.token = value('TG_TOKEN', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_TOKEN')
+        self.chat = value('TG_CHAT', 'TELEGRAM_CHAT_ID', 'TG_CHAT_ID')
+        self.topic = value('TG_THREAD_ID', 'TELEGRAM_MESSAGE_THREAD_ID')
+        if self.topic and (not self.topic.isdigit() or int(self.topic) <= 0):
+            raise ValueError('Telegram topic must be a positive integer')
+        self.name, self.warn = name, warn
+        self.enabled = bool(self.token and self.chat)
+        self.lock = _tg_threading.RLock()
+        self.wake = _tg_threading.Event()
+        self.last_warning = None
+        if not self.enabled:
+            return
+        identity = hashlib.sha256((value('API_KEY', 'api_key', 'apiKey')+'|'+self.token+'|'+self.chat+'|'+self.topic).encode()).hexdigest()[:16]
+        self.db = _tg_sqlite.connect(Path(root)/(('Long02' if name=='多單' else 'OPT01')+'_telegram_'+identity+'.sqlite'), timeout=0.2, check_same_thread=False)
+        self.db.executescript('''
+            CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT);
+            CREATE TABLE IF NOT EXISTS fill_marks(ord_id TEXT PRIMARY KEY,qty TEXT);
+            CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY,body TEXT,status TEXT,
+                attempts INTEGER,next_try REAL,message_id TEXT);
+        ''')
+        with self.db:
+            self.db.execute('insert or ignore into meta values(?,?)', ('started_ms', str(int(time.time()*1000))))
+            self.db.execute("update outbox set status='pending' where status='sending' and next_try<=?", (time.time(),))
+        self.started_ms = int(self.db.execute("select v from meta where k='started_ms'").fetchone()[0])
+        if worker:
+            _tg_threading.Thread(target=self._worker, daemon=True, name='telegram-'+name).start()
+
+    def _warn(self, message):
+        message = str(message)
+        for secret in (self.token, self.chat):
+            if secret:
+                message = message.replace(secret, '[隱藏]')
+        if message != self.last_warning:
+            self.last_warning = message
+            try:
+                self.warn(message)
+            except Exception:
+                pass
+
+    def event(self, key, message, event_ms=None):
+        if not self.enabled:
+            return
+        try:
+            if event_ms is not None and int(event_ms) < self.started_ms:
+                return  # 首次啟用前舊紀錄不補發；之後重啟保留既有追蹤起點。
+            with self.lock, self.db:
+                self.db.execute('insert or ignore into outbox values(?,?,?,?,?,?)',
+                                (str(key), str(message)[:3900], 'pending', 0, 0, ''))
+            self.wake.set()
+        except Exception as exc:
+            self._warn('Telegram 通知暫存失敗：'+type(exc).__name__+'；交易流程不受影響。')
+
+    def order(self, row):
+        """Caller must first verify original entry order ownership and direction."""
+        if not self.enabled:
+            return
+        try:
+            from decimal import Decimal
+            oid = str(row.get('ordId') or '')
+            qty = Decimal(str(row.get('accFillSz') or '0'))
+            total = Decimal(str(row.get('sz') or '0'))
+            stamp = int(row.get('fillTime') or 0)
+            if stamp <= 0:
+                stamp = int(row.get('uTime') or 0)
+            if not oid or not qty.is_finite() or not total.is_finite() or not 0 < qty <= total or stamp <= 0:
+                return
+            with self.lock, self.db:
+                previous = self.db.execute('select qty from fill_marks where ord_id=?', (oid,)).fetchone()
+                if previous and qty <= Decimal(previous[0]):
+                    return
+                q = format(qty.normalize(), 'f')
+                if stamp >= self.started_ms:
+                    status = '全部成交' if qty == total else '部分成交'
+                    average = str(row.get('avgPx') or '待核對')
+                    when = _tg_datetime.datetime.fromtimestamp(stamp/1000, _tg_datetime.timezone(_tg_datetime.timedelta(hours=8))).strftime('%m/%d %H:%M:%S')
+                    key = 'fill:'+oid+':'+q
+                    event_id = hashlib.sha256(key.encode()).hexdigest()[:8]
+                    message = f'{self.name}｜{status}\n{row.get("instId", "未知標的")}\n累計成交 {q} 張｜均價 {average}\n台北 {when}｜事件 {event_id}'
+                    self.db.execute('insert or ignore into outbox values(?,?,?,?,?,?)', (key,message,'pending',0,0,''))
+                self.db.execute('insert or replace into fill_marks values(?,?)', (oid,q))
+            self.wake.set()
+        except Exception as exc:
+            self._warn('Telegram 成交通知紀錄失敗：'+type(exc).__name__+'；詳情待下輪核對。')
+
+    def closed(self, key, inst, net, stamp):
+        try:
+            from decimal import Decimal
+            amount = Decimal(str(net))
+            if not amount.is_finite():
+                return
+            event_id = hashlib.sha256(str(key).encode()).hexdigest()[:8]
+            self.event('closed:'+str(key), f'{self.name}｜平倉已核對\n{inst}\n本次持倉淨損益 {amount:+.2f} USDT\n事件 {event_id}', stamp)
+        except Exception:
+            self._warn('Telegram 平倉通知數值無法核對。')
+
+    def notice(self, message):
+        # Existing Long02 HTML messages become plain text; no formatting injection.
+        text = _tg_re.sub(r'</?(?:b|code)>', '', str(message))
+        day = _tg_datetime.datetime.now(_tg_datetime.timezone(_tg_datetime.timedelta(hours=8))).date().isoformat()
+        self.event('notice:'+hashlib.sha256((day+text).encode()).hexdigest(), self.name+'｜'+text)
+
+    def _request(self, method, payload):
+        try:
+            request = _tg_http.Request('https://api.telegram.org/bot'+self.token+'/'+method,
+                data=json.dumps(payload).encode(), headers={'Content-Type':'application/json'}, method='POST')
+            with _tg_http.urlopen(request, timeout=8) as response:
+                reply = json.loads(response.read())
+                return reply if isinstance(reply, dict) else {'ok':False,'description':'回覆格式錯誤'}
+        except _tg_http_error.HTTPError as exc:
+            try:
+                reply = json.loads(exc.read())
+                return reply if isinstance(reply, dict) else {'ok':False,'description':'回覆格式錯誤'}
+            except Exception:
+                return {'ok':False,'error_code':exc.code,'description':'HTTP error'}
+        except Exception:
+            # Never log exception text: urllib exceptions can contain the bot token URL.
+            return {'ok':False,'description':'網路連線或回覆逾時'}
+
+    def _send(self, message):
+        payload = {'chat_id':self.chat,'text':message}
+        if self.topic:
+            payload['message_thread_id'] = int(self.topic)
+        return self._request('sendMessage',payload)
+
+    def test(self):
+        if not self.enabled:
+            self._warn('Telegram 未設定：請檢查 config.json 的 TG_TOKEN 與 TG_CHAT。')
+            return False
+        me = self._request('getMe',{})
+        if not me.get('ok'):
+            self._warn('Telegram Bot 身分檢查失敗：'+str(me.get('description','未知原因')))
+            return False
+        result = me.get('result') or {}
+        bot = result.get('username') or result.get('first_name') or '已驗證 Bot'
+        sent = self._send(f'{self.name}腳本｜Telegram 連線測試成功\n此訊息由 {bot} 發送；未操作交易所。')
+        if not sent.get('ok') or (sent.get('result') or {}).get('message_id') is None:
+            self._warn('Telegram 測試發送失敗：'+str(sent.get('description','未知原因')))
+            return False
+        self._warn('Telegram 測試成功｜'+str(bot)+'｜訊息已送出。')
+        return True
+
+    def _drain_one(self):
+        with self.lock, self.db:
+            self.db.execute("update outbox set status='pending' where status='sending' and next_try<=?", (time.time(),))
+            row = self.db.execute("select id,body,attempts from outbox where status='pending' and next_try<=? order by rowid limit 1", (time.time(),)).fetchone()
+            if not row:
+                return False
+            key, message, attempts = row
+            changed = self.db.execute("update outbox set status='sending',next_try=? where id=? and status='pending'", (time.time()+60,key)).rowcount
+            if not changed:
+                return False
+        reply = self._send(message)
+        with self.lock, self.db:
+            if reply.get('ok') and (reply.get('result') or {}).get('message_id') is not None:
+                self.db.execute("update outbox set status='sent',message_id=? where id=?", (str(reply['result']['message_id']),key))
+                if self.last_warning:
+                    self._warn('Telegram 通知發送已恢復。')
+                    self.last_warning = None
+            else:
+                delay = max(30, min(3600, 30*(2**min(attempts,7))), int((reply.get('parameters') or {}).get('retry_after') or 0))
+                self.db.execute("update outbox set status='pending',attempts=?,next_try=? where id=?", (attempts+1,time.time()+delay,key))
+                self._warn('Telegram 未送達，將自動重試：'+str(reply.get('description','未取得成功回覆')))
+        return True
+
+    def _worker(self):
+        while True:
+            try:
+                sent = self._drain_one()
+            except Exception as exc:
+                self._warn('Telegram 發送程序異常：'+type(exc).__name__)
+                sent = False
+            if sent:
+                time.sleep(1.5)  # Only this daemon waits; never delay the trading loop.
+            else:
+                self.wake.wait(3)
+            self.wake.clear()
+
+
+TG_REPORTER = None
+
+
+def _telegram_order(row):
+    try:
+        if TG_REPORTER is not None:
+            TG_REPORTER.order(row)
+    except Exception:
+        pass  # A notification must never change trading/ownership decisions.
+
+
+def _telegram_close(key, inst, net, stamp):
+    try:
+        if TG_REPORTER is not None:
+            TG_REPORTER.closed(key, inst, net, stamp)
+    except Exception:
+        pass
+
+# End isolated Telegram sender.
+
+
 def main():
     global CONSOLE_VERBOSE
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live',action='store_true',help='明確啟動正式盤')
     parser.add_argument('--check',action='store_true',help='只讀取帳戶模式並列出啟動條件')
+    parser.add_argument('--telegram-test',action='store_true',help='只測試 Telegram，不連線交易所')
     parser.add_argument('--confirm',action='store_true',help='啟動前額外要求輸入 LIVE（預設不需要）')
     parser.add_argument('--verbose',action='store_true',help='顯示每輪詳細紀錄；預設僅顯示有變更的繁體中文摘要')
     args=parser.parse_args()
     CONSOLE_VERBOSE = args.verbose
     with _console_lock:
         _console_last.clear()
-    if args.live and args.check:
-        parser.error('--live 與 --check 不可並用')
+    if sum((args.live,args.check,args.telegram_test)) > 1:
+        parser.error('--live、--check、--telegram-test 不可並用')
+    if args.telegram_test:
+        reporter = _init_telegram(worker=False)
+        raise SystemExit(0 if reporter and reporter.test() else 2)
     if not args.live and not args.check:
         parser.print_help()
         return
