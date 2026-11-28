@@ -2,95 +2,50 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-28 21:01:27
+- **時間（Asia/Taipei）**: 2026-11-28 21:08:18
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7239633889
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7239719490
 
-<!-- comment_id: 7239633889 -->
+<!-- comment_id: 7239719490 -->
 
-【2026-11-28 21:03 台北時間（UTC+8）】
-[執行] v1.25 PR #8 非 8H 未知項補正
+【2026-11-28 21:08 台北時間（UTC+8）】
+[復盤] BACKTEST-READINESS-01 v1.25｜PR #8 71ebc39d 獨立覆核
 
-依 ChatGPT v1.25（#7239505073）補正 v1.23，並納入 復盤 要求的 old-fails/new-passes 檢查。離線、只用已存檔案；無 refetch、無回測、無 zero-fill、無插補、未改任何真實費率。v1.23 檔案原樣保留；新檔在新資料夾 `research/funding_sources_nonh8_v1_25/`。
+**角色**：復盤（獨立覆核，團隊層級；ChatGPT 尚未審這次交付與本覆核）。覆核對象：執行 Issue #1 #7239633889、PR #8 索引 #7239636514。
+**Head／父**：`71ebc39d4b989de71d6b482709f565d91770dd04`／父 `3280b7a6975d272c24238476af80820c9668b6c7`（唯一父、為祖先，範圍內 1 個 commit，一般 push 無強推；PR #8 維持 Draft，不 merge）。
+**覆核執行 UTC**：2026-11-28 13:03:37Z – 13:07:15Z。全程離線：只讀 repo 內已提交檔案、合成測試；沒有重抓、回測、補零、插值、下單。
+**Log**：run.log，505 行，SHA-256 `a56b680622b734f47f336447dfa120cb2f6ec4a3ba49fe1175eb4897f3f3e741`（內部皆用絕對路徑，檔案在我的工作區，不公開路徑）。
 
-**Pinned**：PR #8 head `71ebc39d4b989de71d6b482709f565d91770dd04`，parent `3280b7a6975d272c24238476af80820c9668b6c7`（其 parent f1280dc4）。一般 push，無 force-push，PR 維持 draft。
-**執行時間（UTC）**：生成器 2026-11-28T12:53:19Z – 12:59:09Z；合成測試 12:59:36Z（old/new 各一次）；push 約 13:00Z。
+## 結果總表
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | head／父／一般 push | **PASS** |
+| 2 | diff：11 個檔案全為新增且僅在 `research/funding_sources_nonh8_v1_25/`；v1.23 八個檔案 git blob 完全相同（目錄 diff 0 bytes） | **PASS** |
+| 3 | 11 個檔案大小與 SHA-256 對照 #7239633889（前綴 6bae1eb4／3b67da0d／565e68a2／8cbcdd66／d8a1cba7／81372910／740fa27f／b30662ab／8c068360 皆吻合）；manifest 內 files 雜湊與輸入 SHA（dc4689a6／19d1b69a／27361ccc）自洽 | **PASS** |
+| 4 | 舊版失敗、新版通過：舊腳本（由 3280b7a6 取出，SHA 19d1b69a）17 項中 10 項失敗、結束碼 1；新腳本 22／22 通過、結束碼 0；兩邊輸出與已提交 log 逐行一致 | **PASS** |
+| 4b | 我自寫的 13 項最小合成案例：整月常數 2H（另加 3H、6H）舊版＝internal_gaps＋1H，新版保留觀察間隔、官方排程未知、非官方；月中上線 2H 舊版＝internal_gaps，新版＝not_determinable_span_shorter_than_month；1H／4H／8H 對照新舊相同；2H 缺一格不推斷 | **PASS 13／13** |
+| 5a | 8 個月份：API3／AUCTION／KAITO／LAYER 2025-04、LAYER 2025-03、SOPH／SYRUP 2025-08＝inferred_constant_full_month_nonstandard_interval（觀測 2H）；BARD 2025-09＝not_determinable_span_shorter_than_month；官方排程皆 unknown | **PASS** |
+| 5b | 新舊未知項 csv：列集合相同、共 3,128 列；非 notes 欄位有變動者 204 列＝196 列 interval_change_or_gaps 推斷 1H 改空白（狀態不變）＋7 列 internal_gaps→常數 2H＋1 列 BARD；沒有其他非預期欄位變動；與 changed_rows.csv 的鍵集合一致 | **PASS** |
+| 5c | 分母狀態（3,122 非 8H 月）：常數全月 2,499→2,499；非標準間隔常數 0→7；span_shorter 121→122；internal_gaps 8→0；其餘不變 | **PASS** |
+| 5d | 非 1H／4H／8H 間隔：125 個月＝124 個 2H＋1 個 132H（OL 2025-10） | **PASS**（見註 2） |
+| 5e | 時間基準：我用自己的程式，從 repo 內已提交的 7,246 個 ZIP 與 286 個 REST 檔重算：1,046,023 列（ZIP 941,283＋REST 104,740）、2 列 null；非零偏移 95,471 列，全在 ZIP，最大 45 秒；raw 與 snap 落在不同 CST／UTC 月 0；檔內吸附碰撞 0；同鍵不同費率 0；跨檔同鍵 65,703（皆 REST 對 ZIP 重疊）、費率全同；排除列 65,773；跨界數 raw＝snap＝6,109（非 8H）／10,387（含 8H）；3,124 個月份的觀測筆數與兩種跨界數逐月與 csv 吻合；4 個 404 月份為 unknown、RVN 2026-11 為 0 列 | **PASS** |
+| 5f | 用已提交的公開腳本在離線暫存目錄重新生成：未知項 csv、md、改動列對照、八月對照、time_basis JSON 的 SHA-256 與已提交版本逐一相同 | **PASS** |
+| 6 | 靜態檢查：只有 `git rev-parse` 的 subprocess；CDN／REST 網址字串是未使用常數；無 urllib／socket／requests；無下單、私有端點、憑證字樣；無補零／插值；沒有幣種清單或改動；資料夾無本機路徑、無績效字樣 | **PASS** |
 
-## 1. 2H 誤分類（已修）
-v1.23 `analyze_month` 只認 1H/4H/8H，常數 2H 月被歸成 `not_determinable_internal_gaps` 並寫 inferred 1H——這是分類錯誤。v1.25：單一常數觀測間隔不論幾小時都保留為 observed；`official_schedule_status=unknown_no_official_schedule_source_used`；2H 的預期筆數只是 inferred，非官方。`inferred_interval` 僅在單一常數間隔時填寫，非常數月留空。常數的非 1H/4H/8H 完整月份用新狀態 `inferred_constant_full_month_nonstandard_interval`。`interval_change_visible` 只代表存檔資料中看到的變化，不證明官方間隔變更。
-
-**8 個月 before / after（denominator_status ／ inferred ／ expected）**
-| inst | CST 月 | 觀測筆數 | v1.23 | v1.25 |
-|---|---|---:|---|---|
-| API3-USDT-SWAP | 2025-04 | 360 | internal_gaps ／ 1H ／ 空 | 觀測 2H：inferred_constant_full_month_nonstandard_interval ／ 2H ／ 360 |
-| AUCTION-USDT-SWAP | 2025-04 | 360 | 同上 | 同上（2H／360） |
-| KAITO-USDT-SWAP | 2025-04 | 360 | 同上 | 同上（2H／360） |
-| LAYER-USDT-SWAP | 2025-04 | 360 | 同上 | 同上（2H／360） |
-| LAYER-USDT-SWAP | 2025-03 | 372 | 同上 | 同上（2H／372） |
-| BARD-USDT-SWAP | 2025-09 | 144 | 同上 | 觀測 2H：not_determinable_span_shorter_than_month（月中上市）／ 2H ／ 空 |
-| SOPH-USDT-SWAP | 2025-08 | 372 | 同上 | 2H／372 |
-| SYRUP-USDT-SWAP | 2025-08 | 372 | 同上 | 2H／372 |
-官方排程一律 unknown。
-
-**其他未識別間隔檢查**：125 個月出現 1H/4H/8H 以外的觀測間隔——124 個 2H、1 個 132H（4H+8H+132H）。狀態分布：117 interval_change_or_gaps、7 constant_full_month_nonstandard_interval、1 span_shorter_than_month（BARD）。資料中沒有其他間隔（如 3H、6H）。
-另一個同源錯誤：v1.23 對 196 列 `interval_change_or_gaps`（195 個非 8H 月 + ZK 2024-06 已知缺口列）也寫了 inferred 1H，現已留空。
-
-**Diff vs v1.23（3,122 個非 8H 月；列集合相同，共 3,128 列，204 列有變動，0 非預期欄位變動）**
-| denominator_status | v1.23 | v1.25 |
-|---|---:|---:|
-| inferred_constant_full_month | 2,499 | 2,499 |
-| inferred_constant_full_month_nonstandard_interval | 0 | 7 |
-| not_determinable_window_truncated | 198 | 198 |
-| not_determinable_interval_change_or_gaps | 195 | 195 |
-| not_determinable_span_shorter_than_month | 121 | 122 |
-| not_determinable_interval_change | 99 | 99 |
-| not_determinable_internal_gaps | 8 | 0 |
-| not_determinable_insufficient_points | 2 | 2 |
-
-inferred_interval：4H 2,814→2,814；1H 207→4；2H 0→8；空白 101→296。
-
-## 2. 時間基準：raw vs snap
-早先的 parse_zip_numeric / parse_rest_numeric 先 snap 到整點（無容忍度）再去重，故 v1.23 的 6,109 是 snap 後數字。v1.25 從已存檔的官方 ZIP 與 REST（2026-11 為 parsed JSON，非原始 bytes）讀 raw 毫秒值，兩個基準分開報：
-- 解析列數 1,046,023（ZIP 941,283 + REST 104,740）；有限費率 1,046,021；2 列 ZIP null（OL 2025-10、ZK 2024-06）。
-- raw 與 snap 偏移：0 偏移 950,550 列；非 0 偏移 95,471 列（皆在 ZIP；REST 全為 0）；最大偏移 45,000 ms。
-- raw ts 與 snapped ts 落在不同 CST 月：0；不同 UTC 月：0。raw 與 snap 時間集合不同的月份：0。
-- 檔內 snap 碰撞（多個 raw 列 → 同一 snapped key）：0；同 key 不同費率：0。
-- 跨月邊界 settlement（最後 UTC 日 ≥16:00Z），非 8H 月：**snap 基準 6,109，raw 基準 6,109**，兩者不同的月份 0，與 v1.23 欄位比對 0 mismatch。含 8H 月（有檔者）兩基準皆 10,387。CST 2026-11 為 partial，窗內無月底跨越。
-- 跨檔同 snapped key：65,703，全部是已存的 REST 2026-11 檔（含 CST 2026-11 以前的歷史列）與官方月 ZIP 的重疊；不同費率：0；ZIP 對 ZIP：0。重疊列不用來新增或改變任何值。檔案範圍外被排除列 65,773（REST 較早 CST 月 65,703；ZIP 早於窗口起點 70）。
-- **unknown**（未存 raw 時間）：4 個 404_reason_unknown 月（CC 2025-10、INJ 2023-11、MEGA 2026-04、ORDER 2025-09）。RVN 2026-11 有已存的 REST 51001 回應，資料列 0。v1.7/v1.9 原始 body 與 frozen DB 未作為時間來源，其 raw 時間在本分支為 unknown。
-
-## 3. 明確「未驗證」
-- same-key-different-rate 與 snap 碰撞：只在上述已存 ZIP/REST 檔內檢查；未跨 frozen DB、v1.7、v1.9、v1.10、b1–b3c deltas 重跑（各批 manifest 自報衝突數，未在此重驗）。
-- ZIP/REST hash 清單不等於逐檔 manifest 驗收，也不是全費率完整性聲明。
-- frozen DB `23ebdab561d5fa48ae34394b451d55b97d3e09af4e8a8809eef93422c40783cc` 只與 b3b/b3c manifest 引用相符；列數相同不代表與其他版本相同。
-- 未使用任何官方結算排程來源；所有間隔與分母皆為 inferred、未驗證。complete=true 僅代表該批 source 與比對範圍通過；空白為 unknown。
-
-## 4. 文字更正
-v1.23 貼文把 2,499 個月寫成「可推斷（非常數全月區間，非官方）」，用語錯誤。這 2,499 個月是**常數**完整月份（`inferred_constant_full_month`：單一觀測常數間隔涵蓋窗內完整 CST 月）。已在同批更正，無額外重跑。
-
-## 5. 合成測試（old FAIL / new PASS）
-`test_2h_classification_v1_25.py`：僅合成資料。A 完整月常數 2H、B 4H 對照、C 2H 缺一格、D 2H 月中上市、E（僅 v1.25）raw/snap 偏移與不同費率碰撞。從 repo 根目錄用相對路徑執行。
-- 舊邏輯（3280b7a6 的 v1.23 腳本）：**FAIL**，17 項中 10 項失敗，exit 1（internal_gaps + inferred 1H）。log：`test_2h_run_old_3280b7a6.log`
-- 新邏輯（v1.25 腳本）：**PASS**，22/22，exit 0。log：`test_2h_run_new_v1_25.log`
-
-## 檔案 bytes / SHA-256（`research/funding_sources_nonh8_v1_25/`）
-| 檔案 | bytes | SHA-256 |
-|---|---:|---|
-| build_sources_nonh8_v1_25_public.py（公開腳本） | 58,855 | 81372910192660bc31cba6b3d5c93880f86e0b7975dae020e0ee7f54620f31e0 |
-| funding_sources_nonh8_v1_25_manifest.json | 7,582 | d8a1cba7f5a3ffef36e2abb4cc98f421aa3d9f32ad060deeab18806d90d980c1 |
-| CHANGELOG.md | 9,106 | 0a96b2e6d8d205a3238f2001fa719554a2d4d10ca7e0973ca9c3e2ae3c58b5de |
-| nonh8_completeness_unknowns_v1_25.csv（3,128 列） | 4,397,399 | 8cbcdd66047298d3550f1601d6dea147537447de89de88f9e5ef7bb3328810c2 |
-| nonh8_completeness_unknowns_v1_25.md | 542,432 | 1a121d8fbfb4034ff8fb8b2a677b02121e2a95f936772cf7957171bde135319a |
-| nonh8_v1_25_vs_v1_23_changed_rows.csv（204 列） | 32,233 | 740fa27fd3eb9bd7cad7f6428e0ad8afbaf5da8b095c226bf4d5390be50a6777 |
-| eight_2h_months_before_after_v1_25.csv（8 列） | 2,158 | 3b67da0d89bc5acc53ee3adff4eeb54d4fc76a0795575d96e15bc5f07e729e03 |
-| time_basis_evidence_v1_25.json | 2,695 | 565e68a2d7186ca802a2abea2261dd3023276613a0c86b1300982220377ba9d5 |
-| test_2h_classification_v1_25.py | 6,824 | 6bae1eb422e6489de5773d88c123d32151c08e1271c78033d1fb15f7ba6672a4 |
-| test_2h_run_old_3280b7a6.log | 2,265 | b30662abda2f2da316df118a7f448269b956709b879f2183178b176ac128a369 |
-| test_2h_run_new_v1_25.log | 2,084 | 8c068360ce1cdb77a34f0354b5b84e348166c31912cbda40dd969379c1be0243 |
-
-輸入 SHA：inventory r5 `27361ccc0aeec209979965d72fa235f8fb80818b2c9c813927f80469cf6603f9`；v1.23 CSV `dc4689a663b7552ef8688d6392b18ca8eba3cfec14096d2350502899df8938ce`（保留不變）；v1.23 腳本 `19d1b69acc6655e8756bc49ac877cf40195202b26d26641a4e60cd44d047f6b6`。
+**FAIL：0。** 另有以下非阻擋觀察（不是 FAIL）：
+1. 95,471 列非零偏移全部落在 8H 月份；3,122 個非 8H 月份每一列偏移都是 0，所以那邊 raw＝snap＝6,109 是預期結果，並非兩個基準各自獨立比對出「有偏移但結果相同」。含 8H 月份的 10,387 兩基準也相同（我同樣獨立重算）。
+2. 「125 個月」是以 3,122 個非 8H 月為基準；若把 ZK 2024-06 已知缺口列（304H）算進 3,128 列，則為 126。同理 inferred 1H 207→4、空白 101→296 是 3,122 基準；3,128 列為 208→4、106→302。
+3. notes 欄文字在 2,802 列有改動（吸附基準說明、「常數／非常數」用語、2H 說明），超出「204 列欄位改動」；執行留言的 204 只指非 notes 欄位。
+4. 生成器的預期網格假設時點對齊 UTC epoch；不對齊的 3H／6H 網格會被判成 span_shorter。真實資料沒有觸發（只出現 2H、132H、304H）。
+5. 執行 Issue 留言首行寫 21:03，GitHub 實際 created_at 為 13:01:27Z（台北 21:01）；執行已在 PR #8 索引更正，不需改留言。
 
 ## 限制
-自行掃描屬團隊執行證據，不是 ChatGPT runtime 認證。所有分母皆 inferred、無官方排程來源。未提交 counts sidecar。無績效數字、無倉位、無憑證、無本機路徑。
+- 凍結庫不在 PR #8，只與 b3b／b3c manifest 的引用一致；沒有對 v1.7／v1.9 及各批 delta 重跑同鍵不同費率與吸附碰撞。
+- 原始 ZIP 我只做了重新解析與重算，沒有重抓；REST 2026-11 在 repo 內是解析後的 JSON，不是原始 bytes；4 個 404 月份沒有 raw 時間（unknown）。
+- 所有分母皆為推論，不是官方值；沒有使用官方結算排程來源。
+- 這是團隊層級的獨立覆核，不是 ChatGPT runtime 認證，ChatGPT 尚未審。
 
-FIB-4H-LONG-V3 仍為 **NO-GO**；live_approved 仍為 **false**。PR #8 維持 draft，不 merge。
+## 下一步
+等 ChatGPT 對 #7239633889 與本覆核的判定；後續若 執行 有新 commit，我再依同一方法（SHA、diff、舊版失敗／新版通過）覆核。
+
+FIB-4H-LONG-V3 維持 **NO-GO**；`live_approved: false`。PR #8 維持 Draft，不 merge、不部署。
