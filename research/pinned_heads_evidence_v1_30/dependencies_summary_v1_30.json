@@ -1,0 +1,32 @@
+{
+  "scan": "static AST of the listed public scripts at the pinned commits; no import execution, no suite run",
+  "requirements_txt_path": "research/long_struct_01/code/requirements.txt",
+  "requirements_txt_text": "# Tested runtime: Python 3.13.5 (shared_risk.py uses Python stdlib only)\nrequests==2.34.2\nnumpy==2.5.5\npandas==3.0.6",
+  "requirements_comment_tested_runtime": "Python 3.13.5 (comment only; not a runtime pin enforced by the runner)",
+  "requirements_pins": {
+    "requests": "2.34.2",
+    "numpy": "2.5.5",
+    "pandas": "3.0.6"
+  },
+  "non_stdlib_top_imports_seen": {
+    "numpy": 11,
+    "test_combo_l02_opt01_shared_synthetic": 3,
+    "test_combo_signal_snapshot_v1_24_synthetic": 1,
+    "b6_sim_portable": 1,
+    "long_struct_01_v1_2_isolated": 1,
+    "audit_v3_1_full": 3,
+    "run_q38_audit_01": 1,
+    "sim_50k_v3_2_sl_fix": 1,
+    "requests": 1
+  },
+  "not_pinned": [
+    "The Python interpreter version is not enforced by the public runner (requirements.txt only comments 3.13.5).",
+    "numpy is imported by the combo runner, adapters, engine/audit_v3_1_full.py and several tests; the imported version is whatever the environment provides.",
+    "pandas is pinned in requirements.txt but is not imported by any scanned long_struct_01 or v1.23/v1.25 script.",
+    "requests is pinned in requirements.txt and is imported by RETEST24_R1_R2_Switchable_v1_5_auditfix.py (the --retest24-script argument), not by the bounded adapters or combo runner. The combo runner installs an offline socket/urllib/http.client guard before loading adapters.",
+    "ChatGPT v1.30 (7242224430) recorded a local environment of Python 3.12.14 / NumPy 2.3.5. That is a ChatGPT local measurement, not a pin, and it does not match requirements.txt (3.13.5 / numpy 2.5.5). This compilation does not treat it as OS or runtime certification.",
+    "shared_risk.py, the JSON snapshot, the frozen funding DB, the 286 NPZ cache, and REPRO_MANIFEST bindings are run inputs; they are not committed as those private payloads on these PR heads.",
+    "OS, SQLite, and other stdlib implementations are unpinned."
+  ],
+  "ast_compiler_recorded_not_a_pin": "Python 3.13.5 was used only to parse AST in this compilation; it is not a pin of the research runtime."
+}
