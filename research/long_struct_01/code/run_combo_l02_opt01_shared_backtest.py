@@ -1,5 +1,28 @@
 #!/usr/bin/env python3
-"""BACKTEST-READINESS-01 v1.21 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+"""BACKTEST-READINESS-01 v1.24 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+
+v1.24 (ChatGPT Issue #1 #7239422691 G1-G9; opt-in only, defaults and trading formulas unchanged):
+  * --signal-snapshot PATH --signal-snapshot-sha256 HEX --signal-snapshot-size N  (all three or none):
+    candidates come from a versioned PURE-JSON snapshot (schema grokbot.combo_signal_snapshot v1.0, see
+    COMBO_SIGNAL_SNAPSHOT_SCHEMA_v1.0.json) instead of the adapter builders. Pickle / non-JSON bytes are refused;
+    the file is read once, size + SHA-256 verified BEFORE parsing, and re-hashed after the run. Rows need explicit
+    side + strategy_id (legacy "leg" fields are refused, never trusted), 4H-aligned UTC open ms keys, instruments in
+    the exact universe (ordered symbol list + cache manifest SHA-256), no missing values, no duplicate
+    (decision_ts, side, inst_id), taker_flag false, limit_px used as-is (no re-rounding), tie_break_seq in source
+    (cache-manifest traversal) order. Rows become the same per-leg structure the builders return, so the existing
+    stable sort (long -dist, short -RSI) and the same-rank long-first interleave apply unchanged (G3).
+  * G7: --slip-mkt is refused if any candidate is a taker entry, so the override can only act on model exits
+    (stop, take-profit, same-bar stop, liquidation); notional stays risk / sl_pct.
+
+v1.23 (opt-in only; every program default and every trading rule is unchanged):
+  * --slip-mkt X        overrides the shared fair-cost slippage for BOTH legs (default: adapter value 0.0003);
+  * --long-max-slots N  overrides the long leg max_slots (default: adapter value 24; short stays 12);
+  * pre-placement margin/equity skips (signal stage, before a resting order exists) are now COUNTED per leg in
+    combo_gates.pre_place_margin_skips; they were silent before, so orders_margin_rej (fill stage only) = 0 could
+    not show the absence of shared-capital competition. Counting does not change any order or trade.
+  * scope.original_research_alignment reports the effective slip / long slots / short slots against the
+    original-research wrapper settings (0.0005 / 12 / 12). Even when they match, the candidate source is still the
+    adapter builders, NOT the original-research signal snapshot, so a run must not be called same-basis.
 
 One shared account, NOT two independent 50,000 USDT books added together:
   * leg 0 (long)  = LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT  (run_long_struct_bounded_backtest.py, unchanged rules/defaults)
@@ -70,7 +93,7 @@ from pathlib import Path
 
 import numpy as np
 
-RUNNER_VERSION = "v1.21"
+RUNNER_VERSION = "v1.24"
 TARGET_BAND_CLOSED_PER_MONTH = (100, 200)
 STUDY_ID = "BACKTEST-READINESS-01"
 COMBO_ID = "COMBO_L02_OPT01_SHARED_50K_10X"
@@ -92,6 +115,14 @@ PINNED_ADAPTERS = {
 LEG_DAY_OFFSETS = {"taipei": 8 * 3600000, "utc": 0}
 CROSS_LEG_ORDERS = ("rank_interleave", "direction_block")
 INVENTORY_REQUIRED_COLS = ("inst_id", "month_cst", "complete")
+ORIGINAL_RESEARCH_WRAPPER_SETTINGS = (("slip_mkt", 0.0005), ("long_max_slots", 12), ("short_max_slots", 12))
+PREREG_V1_0_COSTS = (("slip_mkt", 0.0003), ("long_max_slots", 24))
+ALIGNMENT_NOTE = (
+    "original_research_alignment compares ONLY slip_mkt / long_max_slots / short_max_slots with the ChatGPT original-research "
+    "wrapper settings (Issue #1 #7239218755: 0.0005, long 12, short 12). The candidates in this runner still come from the "
+    "adapter builders, not from the original-research Long02/OPT01 signal snapshot, so settings_match=true does NOT make "
+    "this a same-basis run."
+)
 
 H1, H4, H8, DAY = 3600000, 14400000, 28800000, 86400000
 TZ_UTC = timezone.utc
@@ -388,6 +419,249 @@ def list_prereg_deviations(args):
     return out
 
 
+SNAPSHOT_SCHEMA_ID = "grokbot.combo_signal_snapshot"
+SNAPSHOT_SCHEMA_VERSION = "1.0"
+SNAPSHOT_TOP_KEYS = ("schema", "schema_version", "study_id", "combo_id", "source", "universe", "trade_window",
+                     "warmup_start_utc", "ordering", "price_policy", "legs", "rows")
+SNAPSHOT_SOURCE_KEYS = ("generator", "generator_version", "source_snapshot_sha256", "input_hashes")
+SNAPSHOT_UNIVERSE_KEYS = ("id", "symbols", "cache_manifest_sha256")
+SNAPSHOT_ROW_KEYS = ("decision_ts_ms", "side", "strategy_id", "inst_id", "limit_px", "taker_flag", "sort_key", "tie_break_seq")
+SNAPSHOT_ORDERING = {"within_leg": "sort_key_stable_ascending_ties_keep_tie_break_seq_source_order",
+                     "cross_leg": "runner_flags_rank_interleave_equal_rank_leg_priority"}
+SNAPSHOT_PRICE_POLICY = "snapshot_limit_px_final_no_rerounding"
+SNAPSHOT_SIDES = {"long": (0, LONG_CANDIDATE), "short": (1, SHORT_CANDIDATE)}
+SNAPSHOT_REFUSED_SUFFIXES = (".pkl", ".pickle", ".npz", ".npy", ".joblib")
+SNAPSHOT_WARMUP_MAX_MS = 60 * 86400000
+
+
+class SnapshotError(RuntimeError):
+    pass
+
+
+def _hex64(v):
+    return isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+
+
+def read_verified_snapshot(path, exp_size, exp_sha):
+    """Read the snapshot ONCE, refuse non-JSON / pickle bytes, verify size + SHA-256 before any parsing."""
+    if not _hex64(exp_sha) or isinstance(exp_size, bool) or not isinstance(exp_size, int) or exp_size <= 0:
+        raise SnapshotError("signal snapshot needs --signal-snapshot-size > 0 and a lowercase 64-hex --signal-snapshot-sha256")
+    if path.suffix.lower() in SNAPSHOT_REFUSED_SUFFIXES:
+        raise SnapshotError("signal snapshot refused: binary/pickle container suffix " + path.suffix + " (pure JSON only)")
+    data = path.read_bytes()
+    if len(data) != exp_size:
+        raise SnapshotError("signal snapshot size mismatch: expected %d, got %d" % (exp_size, len(data)))
+    got = hashlib.sha256(data).hexdigest()
+    if got != exp_sha:
+        raise SnapshotError("signal snapshot SHA-256 mismatch: expected " + exp_sha + ", got " + got)
+    head = data.lstrip(b" \t\r\n")[:1]
+    if data[:1] == b"\x80" or head != b"{":
+        raise SnapshotError("signal snapshot refused: not a JSON object (pickle or other binary input is never loaded)")
+    return data, got
+
+
+def _no_dup_pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise SnapshotError("signal snapshot has a duplicate JSON key: " + str(k))
+        out[k] = v
+    return out
+
+
+def _no_const(c):
+    raise SnapshotError("signal snapshot contains a non-finite JSON number: " + c)
+
+
+def _exact_keys(obj, keys, where):
+    if not isinstance(obj, dict):
+        raise SnapshotError(where + " must be a JSON object")
+    if "leg" in obj and "leg" not in keys:
+        raise SnapshotError(where + ": legacy 'leg' field refused (never trusted; use explicit side + strategy_id)")
+    missing = [k for k in keys if k not in obj]
+    extra = sorted(k for k in obj if k not in keys)
+    if missing or extra:
+        raise SnapshotError(where + ": missing keys %r, unknown keys %r" % (missing, extra))
+    for k in keys:
+        if obj[k] is None:
+            raise SnapshotError(where + ": missing value (null) for " + k)
+
+
+def _num(v, where):
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v in (float("inf"), float("-inf")):
+        raise SnapshotError(where + " must be a finite number")
+    return float(v)
+
+
+def _int(v, where):
+    if isinstance(v, bool) or not isinstance(v, int):
+        raise SnapshotError(where + " must be an integer")
+    return v
+
+
+def _str(v, where):
+    if not isinstance(v, str) or not v.strip():
+        raise SnapshotError(where + " must be a non-empty string")
+    return v
+
+
+def parse_signal_snapshot(data, ordered_syms, tick_by_inst, cache_manifest_sha, start_ts, end_ts, parse_utc_ms):
+    """Validate a v1.0 snapshot and return (long_cands, short_cands, diag) in the builders' per-leg structure."""
+    try:
+        doc = json.loads(data.decode("utf-8"), object_pairs_hook=_no_dup_pairs, parse_constant=_no_const)
+    except SnapshotError:
+        raise
+    except (UnicodeDecodeError, ValueError) as e:
+        raise SnapshotError("signal snapshot is not valid UTF-8 JSON: " + str(e)[:120])
+    _exact_keys(doc, SNAPSHOT_TOP_KEYS, "snapshot")
+    if doc["schema"] != SNAPSHOT_SCHEMA_ID or doc["schema_version"] != SNAPSHOT_SCHEMA_VERSION:
+        raise SnapshotError("unsupported snapshot schema %r version %r" % (doc["schema"], doc["schema_version"]))
+    if doc["study_id"] != STUDY_ID or doc["combo_id"] != COMBO_ID:
+        raise SnapshotError("snapshot study_id / combo_id do not match this runner")
+    src = doc["source"]
+    _exact_keys(src, SNAPSHOT_SOURCE_KEYS, "source")
+    _str(src["generator"], "source.generator")
+    _str(src["generator_version"], "source.generator_version")
+    if not _hex64(src["source_snapshot_sha256"]):
+        raise SnapshotError("source.source_snapshot_sha256 must be lowercase 64-hex")
+    if not isinstance(src["input_hashes"], dict) or not src["input_hashes"] or not all(_hex64(v) for v in src["input_hashes"].values()):
+        raise SnapshotError("source.input_hashes must be a non-empty object of lowercase 64-hex values")
+    uni = doc["universe"]
+    _exact_keys(uni, SNAPSHOT_UNIVERSE_KEYS, "universe")
+    syms = uni["symbols"]
+    if not isinstance(syms, list) or not all(isinstance(x, str) for x in syms) or len(set(syms)) != len(syms):
+        raise SnapshotError("universe.symbols must be a list of unique strings")
+    if syms != list(ordered_syms):
+        miss = sorted(set(ordered_syms) - set(syms))
+        extra = sorted(set(syms) - set(ordered_syms))
+        raise SnapshotError("universe.symbols differs from this run's universe (set or traversal order); missing %r extra %r"
+                            % (miss[:5], extra[:5]))
+    if _str(uni["id"], "universe.id") == "EX_USDC_286" and (len(syms) != 286 or "USDC-USDT-SWAP" in syms):
+        raise SnapshotError("universe.id EX_USDC_286 needs exactly 286 symbols without USDC-USDT-SWAP")
+    if uni["cache_manifest_sha256"] != cache_manifest_sha:
+        raise SnapshotError("universe.cache_manifest_sha256 does not match the cache manifest of this run")
+    tw = doc["trade_window"]
+    _exact_keys(tw, ("start_utc", "end_utc"), "trade_window")
+    if parse_utc_ms(_str(tw["start_utc"], "trade_window.start_utc")) != start_ts or parse_utc_ms(_str(tw["end_utc"], "trade_window.end_utc")) != end_ts:
+        raise SnapshotError("trade_window differs from --start-utc / --end-utc")
+    warm = parse_utc_ms(_str(doc["warmup_start_utc"], "warmup_start_utc"))
+    if warm > start_ts or start_ts - warm > SNAPSHOT_WARMUP_MAX_MS:
+        raise SnapshotError("warmup_start_utc must be <= trade window start and within 60 days of it")
+    if doc["ordering"] != SNAPSHOT_ORDERING:
+        raise SnapshotError("ordering must be exactly %r" % (SNAPSHOT_ORDERING,))
+    if doc["price_policy"] != SNAPSHOT_PRICE_POLICY:
+        raise SnapshotError("price_policy must be " + SNAPSHOT_PRICE_POLICY)
+    legs = doc["legs"]
+    _exact_keys(legs, ("long", "short"), "legs")
+    for side, (_li, cand) in SNAPSHOT_SIDES.items():
+        _exact_keys(legs[side], ("strategy_id", "source_version"), "legs." + side)
+        if legs[side]["strategy_id"] != cand:
+            raise SnapshotError("legs.%s.strategy_id must be %s" % (side, cand))
+        _str(legs[side]["source_version"], "legs.%s.source_version" % side)
+    rows = doc["rows"]
+    if not isinstance(rows, list):
+        raise SnapshotError("rows must be a list")
+    pos = {s: i for i, s in enumerate(syms)}
+    seen, groups = set(), {}
+    warm_rows = {"long": 0, "short": 0}
+    for n, r in enumerate(rows):
+        w = "rows[%d]" % n
+        _exact_keys(r, SNAPSHOT_ROW_KEYS, w)
+        ts = _int(r["decision_ts_ms"], w + ".decision_ts_ms")
+        side = r["side"]
+        if side not in SNAPSHOT_SIDES:
+            raise SnapshotError(w + ".side must be long or short")
+        if r["strategy_id"] != SNAPSHOT_SIDES[side][1]:
+            raise SnapshotError(w + ": side / strategy_id inconsistent (%s vs %r)" % (side, r["strategy_id"]))
+        inst = _str(r["inst_id"], w + ".inst_id")
+        if inst not in pos:
+            raise SnapshotError(w + ".inst_id not in the run universe: " + inst)
+        px = _num(r["limit_px"], w + ".limit_px")
+        if px <= 0.0:
+            raise SnapshotError(w + ".limit_px must be > 0")
+        tk = float(tick_by_inst[inst])
+        q = px / tk if tk > 0 else 0.0
+        if tk > 0 and abs(q - round(q)) > 1e-6 * max(1.0, abs(q)):
+            raise SnapshotError(w + ".limit_px is not a multiple of the snapshot tick (snapshot prices are never re-rounded)")
+        if r["taker_flag"] is not False:
+            raise SnapshotError(w + ".taker_flag must be false (all candidates are limit orders, G4)")
+        sk = _num(r["sort_key"], w + ".sort_key")
+        seq = _int(r["tie_break_seq"], w + ".tie_break_seq")
+        if seq < 0:
+            raise SnapshotError(w + ".tie_break_seq must be >= 0")
+        if ts % H4 != 0:
+            raise SnapshotError(w + ".decision_ts_ms is not a 4H UTC bar open")
+        if ts > end_ts or ts < warm:
+            raise SnapshotError(w + ".decision_ts_ms outside [warmup_start_utc, trade_window.end_utc]")
+        key = (ts, side, inst)
+        if key in seen:
+            raise SnapshotError(w + ": duplicate (decision_ts_ms, side, inst_id)")
+        seen.add(key)
+        if ts < start_ts:
+            warm_rows[side] += 1
+            continue
+        groups.setdefault((ts, side), []).append((seq, pos[inst], sk, inst, px))
+    out = {"long": {}, "short": {}}
+    for (ts, side), lst in sorted(groups.items()):
+        lst.sort(key=lambda x: x[0])
+        seqs = [x[0] for x in lst]
+        if len(set(seqs)) != len(seqs):
+            raise SnapshotError("tie_break_seq not unique within decision_ts %d side %s" % (ts, side))
+        idx = [x[1] for x in lst]
+        if idx != sorted(idx):
+            raise SnapshotError("tie_break_seq must keep source (cache manifest traversal) order at decision_ts %d side %s; "
+                                "no alphabetical or post-hoc re-ordering" % (ts, side))
+        out[side][ts] = [(sk, 0, inst, px, False) for (_seq, _p, sk, inst, px) in lst]
+    diag = {"candidate_source": "signal_snapshot", "schema": SNAPSHOT_SCHEMA_ID, "schema_version": SNAPSHOT_SCHEMA_VERSION,
+            "source": {k: src[k] for k in SNAPSHOT_SOURCE_KEYS}, "legs": legs, "universe_id": uni["id"],
+            "rows_total": len(rows), "warmup_rows_excluded": warm_rows,
+            "rows_in_trade_window": {sd: sum(len(v) for v in out[sd].values()) for sd in out}}
+    return out["long"], out["short"], diag
+
+
+def assert_slip_exit_only(args, *cand_sets):
+    """G7: an explicit --slip-mkt must only act on model exits; refuse if any candidate is a taker entry."""
+    if getattr(args, "slip_mkt", None) is None:
+        return
+    for cs in cand_sets:
+        for lst in cs.values():
+            for x in lst:
+                if x[4]:
+                    raise RuntimeError("--slip-mkt applies to model exits only (G7); taker entry candidates present")
+
+
+def effective_alignment(args, adapter_slip, adapter_long_slots, adapter_short_slots):
+    """v1.23: effective slip / slots of this run vs the original-research wrapper settings (settings only)."""
+    slip = adapter_slip if getattr(args, "slip_mkt", None) is None else float(args.slip_mkt)
+    lslots = adapter_long_slots if getattr(args, "long_max_slots", None) is None else int(args.long_max_slots)
+    eff = {"slip_mkt": float(slip), "long_max_slots": int(lslots), "short_max_slots": int(adapter_short_slots)}
+    mism = [{"item": k, "original_research_wrapper": v, "this_run": eff[k]}
+            for k, v in ORIGINAL_RESEARCH_WRAPPER_SETTINGS if float(eff[k]) != float(v)]
+    return {
+        "effective": eff,
+        "source": {"slip_mkt": "adapter_default" if getattr(args, "slip_mkt", None) is None else "cli_override",
+                   "long_max_slots": "adapter_default" if getattr(args, "long_max_slots", None) is None else "cli_override",
+                   "short_max_slots": "adapter_frozen"},
+        "settings_match_original_research_wrapper": not mism,
+        "settings_mismatches": mism,
+        "candidate_source": ("adapter_builders (NOT the original-research signal snapshot)" if not getattr(args, "signal_snapshot", None)
+                             else "signal_snapshot schema v1.0 (original-research equivalence check of the converted snapshot is pending)"),
+        "candidate_source_mode": "signal_snapshot" if getattr(args, "signal_snapshot", None) else "adapter_builders",
+        "same_basis_claim_allowed": False,
+        "note": ALIGNMENT_NOTE,
+    }
+
+
+def list_cost_slot_deviations(args):
+    """v1.23: opt-in slip / long-slot overrides that differ from frozen PREREG v1.0 (0.0003 / 24)."""
+    out = []
+    for name, expected in PREREG_V1_0_COSTS:
+        actual = getattr(args, name, None)
+        if actual is not None and float(actual) != float(expected):
+            out.append({"item": name, "prereg_v1_0": expected, "this_run": actual, "status": "DEVIATION_FROM_PREREG_V1_0"})
+    return out
+
+
 def describe_controls(args):
     """Texts for limitations / model-vs-live diff, derived from the ACTUAL parameters of this run (v1.20 item 4)."""
     if args.leg_daily_loss_day == "utc":
@@ -479,6 +753,7 @@ def _combo_init(ctrl):
         "gday": {},
         "blocked": {},
         "events": [],
+        "preplace": {},
     }
 
 
@@ -513,6 +788,13 @@ def _combo_gate(cb, li, inst, t30, pos, pend, legs):
     return False
 
 
+def _combo_preplace_skip(cb, li, inst, t30):
+    """v1.23: count a signal-stage skip for insufficient free margin / non-positive equity (no order is placed)."""
+    if cb is None:
+        return
+    cb["preplace"][str(li)] = cb["preplace"].get(str(li), 0) + 1
+
+
 def _combo_book(cb, t30, pnl):
     if cb is None:
         return
@@ -526,6 +808,9 @@ def _combo_export(cb):
     return {
         "blocked_counts": cb["blocked"],
         "blocked_events": cb["events"],
+        "pre_place_margin_skips": dict(cb["preplace"]),
+        "pre_place_margin_skips_note": ("signal-stage skips (free margin < required IM + est. fee, or equity/notional <= 0) "
+                                        "BEFORE any resting order; not in the order log; orders_margin_rej counts the fill stage only"),
         "taipei_day_realised_net_u": {
             datetime.fromtimestamp(d * DAY / 1000.0, tz=TZ_UTC).strftime("%Y-%m-%d"): round(v, 6)
             for d, v in sorted(cb["gday"].items())
@@ -553,6 +838,10 @@ _PATCHES = (
      'dpnl[(li, ud)] = dpnl.get((li, ud), 0.0) + pnl;',
      'dpnl[(li, ud)] = dpnl.get((li, ud), 0.0) + pnl; _combo_book(_cb, t30, pnl);',
      2),
+    ("preplace_margin",
+     '                if eq_now <= 0.0 or nt <= 0.0 or (eq_now - used_im) < (req_im + est_fee): continue\n',
+     '                if eq_now <= 0.0 or nt <= 0.0 or (eq_now - used_im) < (req_im + est_fee): _combo_preplace_skip(_cb, li, inst, t30); continue\n',
+     1),
     ("leg_expired", '"outcome": "expired"', '"outcome": "expired", "leg": k[0]', 1),
     ("leg_margin_rej", '"outcome": "margin_rej"', '"outcome": "margin_rej", "leg": li', 1),
     ("leg_filled", '"outcome": "filled"', '"outcome": "filled", "leg": li', 1),
@@ -576,7 +865,8 @@ def _build_combo_sim(b6mod):
             raise RuntimeError("combo engine patch anchor mismatch: " + name)
         src = src.replace(old, new)
     ns = dict(q38a.__dict__)
-    ns.update({"_combo_init": _combo_init, "_combo_gate": _combo_gate, "_combo_book": _combo_book, "_combo_export": _combo_export})
+    ns.update({"_combo_init": _combo_init, "_combo_gate": _combo_gate, "_combo_book": _combo_book, "_combo_export": _combo_export,
+               "_combo_preplace_skip": _combo_preplace_skip})
     exec(compile(src, "<run_audit_sim_combo>", "exec"), ns)
     return ns["run_audit_sim_combo"], hashlib.sha256(src.encode("utf-8")).hexdigest(), src
 
@@ -697,6 +987,14 @@ def parse_args(argv=None):
                    help="rank_interleave: same-scale rank interleave, equal rank -> --leg-priority; direction_block: v1.17 whole-direction order (sensitivity)")
     p.add_argument("--leg-daily-loss-day", choices=tuple(LEG_DAY_OFFSETS), default="taipei",
                    help="per-leg daily-loss day boundary: taipei (Asia/Taipei 00:00, default; deviation from PREREG v1.0) or utc (PREREG v1.0)")
+    p.add_argument("--signal-snapshot", default=None,
+                   help="v1.24 opt-in: versioned pure-JSON candidate snapshot (schema grokbot.combo_signal_snapshot v1.0)")
+    p.add_argument("--signal-snapshot-sha256", default=None, help="v1.24: expected SHA-256 of --signal-snapshot (required with it)")
+    p.add_argument("--signal-snapshot-size", type=int, default=None, help="v1.24: expected size in bytes of --signal-snapshot (required with it)")
+    p.add_argument("--slip-mkt", type=float, default=None,
+                   help="v1.23 opt-in: shared slippage for both legs (default None = adapter 0.0003; original research uses 0.0005)")
+    p.add_argument("--long-max-slots", type=int, default=None,
+                   help="v1.23 opt-in: long leg max_slots (default None = adapter 24; original research uses 12)")
     p.add_argument("--long-adapter-size", type=int, default=None)
     p.add_argument("--long-adapter-sha256", default=None)
     p.add_argument("--short-adapter-size", type=int, default=None)
@@ -755,6 +1053,17 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             raise RuntimeError("global-max-slots must be >= 0 (0 = research control off)")
         if not (args.global_daily_loss_u >= 0):
             raise RuntimeError("global-daily-loss-u must be >= 0 (0 = research control off)")
+        _snap_flags = (args.signal_snapshot, args.signal_snapshot_sha256, args.signal_snapshot_size)
+        if any(v is not None for v in _snap_flags) and not all(v is not None for v in _snap_flags):
+            raise RuntimeError("--signal-snapshot, --signal-snapshot-sha256 and --signal-snapshot-size must be given together")
+        if args.slip_mkt is not None and not (0.0 <= args.slip_mkt <= 0.01):
+            raise RuntimeError("slip-mkt must be within [0, 0.01]")
+        if args.long_max_slots is not None and args.long_max_slots < 1:
+            raise RuntimeError("long-max-slots must be >= 1")
+        _ldef0 = long_mod.DEFAULT_EXIT_BY_CANDIDATE[LONG_CANDIDATE]
+        _sspec0 = short_mod.make_retest24_spec("R1", 150.0, 600.0)
+        _lspec0 = long_mod.make_sim_spec(LONG_CANDIDATE, _ldef0["tp_pct"], _ldef0["sl_pct"], _ldef0["ttl_hours"], _ldef0["max_slots"], _ldef0["risk_per_trade"])
+        alignment = effective_alignment(args, float(_lspec0["slip_mkt"]), int(_ldef0["max_slots"]), int(_sspec0["legs"][0]["max_slots"]))
         start_ts = short_mod.parse_utc_ms(args.start_utc)
         end_ts = short_mod.parse_utc_ms(args.end_utc)
         if end_ts < start_ts:
@@ -769,7 +1078,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             "universe": requested_symbols if requested_symbols else "ALL_CACHE_EX_USDC (EX_USDC_286)",
             "established_combo_basis": {
                 "capital": "one shared 50,000U / 10x account, both legs in one engine call",
-                "per_leg_rules": "each leg keeps its own frozen rules (long 24 slots / 600U / 3-loss pause; short 12 slots / R1 600U or R2-sizing 400U); per-leg day boundary = " + args.leg_daily_loss_day,
+                "per_leg_rules": "each leg keeps its own frozen rules (long %d slots / 600U / 3-loss pause; short %d slots / R1 600U or R2-sizing 400U); per-leg day boundary = " % (alignment["effective"]["long_max_slots"], alignment["effective"]["short_max_slots"]) + args.leg_daily_loss_day,
                 "leg_daily_loss_day": args.leg_daily_loss_day,
                 "leg_daily_loss_day_meaning": ("Asia/Taipei 00:00 reset (DEVIATION from PREREG v1.0 UTC day; NOT the ChatGPT v1.20 main-comparison basis, which passes utc explicitly)"
                                                if args.leg_daily_loss_day == "taipei" else "UTC 00:00 reset (PREREG v1.0 basis)"),
@@ -789,7 +1098,11 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             "global_daily_loss_day": "Asia/Taipei (UTC+8) calendar day, realised net incl. fee and booked funding",
             "same_inst_policy": args.same_inst_policy, "leg_priority": args.leg_priority,
             "cross_leg_order": args.cross_leg_order, "leg_daily_loss_day": args.leg_daily_loss_day,
-            "prereg_deviations": list_prereg_deviations(args),
+            "prereg_deviations": list_prereg_deviations(args) + list_cost_slot_deviations(args),
+            "original_research_alignment": alignment,
+            "signal_snapshot": ({"supplied": False} if not args.signal_snapshot else
+                                {"supplied": True, "expected_sha256": args.signal_snapshot_sha256, "expected_size": args.signal_snapshot_size,
+                                 "schema": SNAPSHOT_SCHEMA_ID, "schema_version": SNAPSHOT_SCHEMA_VERSION}),
             **main_comparison_control_flags(args),
             "r2_naming": R2_ARM_NOTE,
             "adapter_verification": adapter_verification,
@@ -845,12 +1158,22 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             fixed_inputs.append(("uncomputable_windows", unc_path))
         if input_manifest_path is not None:
             fixed_inputs.append(("input_manifest", input_manifest_path))
+        snap_path = Path(args.signal_snapshot).expanduser().resolve() if args.signal_snapshot else None
+        if snap_path is not None:
+            fixed_inputs.append(("signal_snapshot", snap_path))
         for rel, pth in bound["files"].items():
             fixed_inputs.append(("manifest entry " + rel, pth))
         for inst in ordered_syms:
             fixed_inputs.append(("symbol npz " + inst, (cache_dir / (inst + ".npz")).resolve()))
         short_mod._verify_output_paths_disjoint(outputs, fixed_inputs)
         npz_paths, npz_records = short_mod._verify_and_record_npz_inputs(ordered_syms, cache_dir, symbols_dict, input_manifest_entries)
+        snap = None
+        if snap_path is not None:
+            snap_bytes, snap_sha_before = read_verified_snapshot(snap_path, args.signal_snapshot_size, args.signal_snapshot_sha256)
+            snap = parse_signal_snapshot(snap_bytes, ordered_syms, {i: symbols_dict[i]["spec"]["tickSz"] for i in ordered_syms},
+                                         sha(cache_manifest_path), start_ts, end_ts, short_mod.parse_utc_ms)
+            snap[2]["snapshot_sha256"] = snap_sha_before
+            snap[2]["snapshot_size"] = len(snap_bytes)
 
         inv, inv_unc, inv_stats = (None, {}, None)
         if inv_path is not None:
@@ -903,8 +1226,15 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             if not bars:
                 raise RuntimeError("no 30m bars inside the window")
 
-            l_cands, l_lev, l_diag = long_mod.build_cands_long_struct_02_temporal_split(raw, ordered_syms, start_ts, end_ts)
-            s_cands, s_lev, s_diag = short_mod.build_cands_retest24(raw, start_ts, end_ts, SHORT_CANDIDATE)
+            if snap is None:
+                l_cands, l_lev, l_diag = long_mod.build_cands_long_struct_02_temporal_split(raw, ordered_syms, start_ts, end_ts)
+                s_cands, s_lev, s_diag = short_mod.build_cands_retest24(raw, start_ts, end_ts, SHORT_CANDIDATE)
+            else:  # v1.24: same per-leg structure and the same max-leverage rule as the builders (min(10, maxLever))
+                l_cands, s_cands = snap[0], snap[1]
+                l_lev = {inst: min(10.0, float(raw[inst]["maxLever"])) for inst in ordered_syms if inst in raw}
+                s_lev = dict(l_lev)
+                l_diag = s_diag = snap[2]
+            assert_slip_exit_only(args, l_cands, s_cands)
             max_lev = {}
             for inst in set(l_lev) | set(s_lev):
                 vals = [v[inst] for v in (l_lev, s_lev) if inst in v]
@@ -922,7 +1252,8 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                     contested_bars += 1
 
             ldef = long_mod.DEFAULT_EXIT_BY_CANDIDATE[LONG_CANDIDATE]
-            lspec = long_mod.make_sim_spec(LONG_CANDIDATE, ldef["tp_pct"], ldef["sl_pct"], ldef["ttl_hours"], ldef["max_slots"], ldef["risk_per_trade"])
+            lspec = long_mod.make_sim_spec(LONG_CANDIDATE, ldef["tp_pct"], ldef["sl_pct"], ldef["ttl_hours"],
+                                           alignment["effective"]["long_max_slots"], ldef["risk_per_trade"])
             arms, details = {}, {}
             leg_names = {0: LONG_CANDIDATE, 1: SHORT_CANDIDATE}
             for name in scen:
@@ -933,6 +1264,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                     if float(lspec[k]) != float(sspec[k]):
                         raise RuntimeError("fair-cost mismatch between legs on " + k)
                 spec = {k: lspec[k] for k in COST_KEYS}
+                spec["slip_mkt"] = alignment["effective"]["slip_mkt"]  # v1.23: same value for both legs (default = adapter)
                 spec["legs"] = [dict(lspec["legs"][0]), dict(sspec["legs"][0])]
                 sides = ["long" if lg["mode"] == "fib_long" else "short" for lg in spec["legs"]]
                 if sides != ["long", "short"]:
@@ -996,6 +1328,8 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                 after["uncomputable_windows"] = sha(unc_path)
             if after != sha_before or sha(long_path) != long_sha_before or sha(short_path) != short_sha_before or sha(engine_src_file) != combo_src_sha:
                 raise RuntimeError("fixed input modified during run")
+            if snap_path is not None and sha(snap_path) != snap[2]["snapshot_sha256"]:
+                raise RuntimeError("signal snapshot modified during run")
             for inst, pth in npz_paths.items():
                 if sha(pth) != npz_records[inst]["sha256"]:
                     raise RuntimeError("symbol npz modified during run: " + inst)
@@ -1038,7 +1372,12 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                     "缺資金費維持未知、未入帳；非 8H 結算應有分母未知；complete=true 只代表該批來源核對口徑",
                     "REST 51001（例如 RVN 2026-11）只代表該次資金費查詢未列出；母體保留、不擋進場，該月資金費維持未知並逐筆註記",
                     "只有必要價格確實缺且有證據（--uncomputable-windows 的 evidence）才列不可計算",
-                    "候選映射、滑價對齊（原研究 0.0005 vs 目前 0.0003）、原 24 槽與隔離修正由 ChatGPT 原研究完成，不在本次範圍",
+                    ("本次有效滑價 %g、多單槽 %d、空單槽 %d（原研究 wrapper 為 0.0005／12／12）；候選仍來自 adapter builders，"
+                     "不是原研究 Long02／OPT01 訊號快照，不能稱同口徑" % (alignment["effective"]["slip_mkt"], alignment["effective"]["long_max_slots"],
+                                                        alignment["effective"]["short_max_slots"])) if snap is None else
+                    ("本次有效滑價 %g、多單槽 %d、空單槽 %d（原研究 wrapper 為 0.0005／12／12）；候選來自 JSON 訊號快照 v1.0（SHA-256 %s），"
+                     "轉換快照與原研究私有快照的等價核對由原研究處理，未核對前不能稱同口徑" % (alignment["effective"]["slip_mkt"],
+                                                        alignment["effective"]["long_max_slots"], alignment["effective"]["short_max_slots"], snap[2]["snapshot_sha256"])),
                 ],
                 "arms": arms,
             }

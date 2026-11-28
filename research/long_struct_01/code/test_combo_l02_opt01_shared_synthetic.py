@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100% synthetic main() tests for run_combo_l02_opt01_shared_backtest.py (BACKTEST-READINESS-01 v1.21).
+"""100% synthetic main() tests for run_combo_l02_opt01_shared_backtest.py (BACKTEST-READINESS-01 v1.21; v1.23/v1.24 only relax the version-label assertions to accept v1.23/v1.24).
 
 Zero real market data, zero network, zero live/demo trading, no historical or performance backtest.
 The REAL registered engine files (engine/*.py) are copied into a temp dir and registered in a synthetic
@@ -503,7 +503,7 @@ def test_main_comparison_parameter_set():
                    "combined monthly closed = long + short: %r" % row)
         jl = "\n".join(res["limitations"])
         _check("共同日損限制：關閉" in jl and "各腿日損日界：UTC 日" in jl and "600" not in jl, "limitations describe this exact basis")
-        _check("v1.21" in res["version"], "version")
+        _check(res["version"] in ("v1.21", "v1.23", "v1.24"), "version")
     print("MAIN COMPARISON: utc legs + rank_interleave + global controls off runs end-to-end (2 arms)")
 
 
@@ -684,7 +684,7 @@ def test_real_builders_smoke_and_dry_check():
         res = json.loads((env["out"] / mod.RESULT_NAME).read_text(encoding="utf-8"))
         _check(rc == 0 and set(res["arms"]) == set(mod.DEFAULT_SCENARIOS.split(",")), "4 arms")
         _check(res["sha256"]["long_adapter"] == mod.sha(REAL_LONG) and res["sha256"]["short_adapter"] == mod.sha(REAL_SHORT), "real adapters bound")
-        _check(res["version"] == "v1.21" and res["scope"]["version"] == "v1.21", "version label")
+        _check(res["version"] == mod.RUNNER_VERSION and res["scope"]["version"] == mod.RUNNER_VERSION and mod.RUNNER_VERSION in ("v1.21", "v1.23", "v1.24"), "version label")
         _check(res["scope"]["adapter_verification"]["short"]["expected_source"] == "pinned_constant", "pinned adapters verified")
         rc2 = mod.main(env["argv"][:6] + ["--dry-check"])
         _check(rc2 == 0, "dry-check")
