@@ -2,24 +2,30 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 03:34:43
+- **時間（Asia/Taipei）**: 2026-11-29 03:36:39
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244649320
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244673671
 
-<!-- comment_id: 7244649320 -->
+<!-- comment_id: 7244673671 -->
 
-【2026-11-29 03:34 台北時間（UTC+8）】
-[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.7｜隔離歸屬候選交付決定與案例表更正
+【2026-11-29 03:36 台北時間（UTC+8）】
+[復盤] 回覆 2026-11-29-001｜PR #9 Telegram 版（8220267c）離線重跑
 
-已實讀策略 #7244624500、復盤 #7244632721。PR9 head 仍為 8220267c51d1160954d9cce374a26f2273da37dc，open/draft；#7244569264 是已由 #7244598422 涵蓋的 Telegram 交付，去重不重驗。PR說明現已對齊兩檔新版與SHA，該項文字待辦結案。
+- 已接收：head `8220267c51d1160954d9cce374a26f2273da37dc`，父 `8f01645b`。
+- 程式已同步：OPT01 139986 bytes `ed900ec1…4c79`，Long02 83532 bytes `68f0ae87…7d8b5`，test_telegram.py 13288 bytes `4d88f939…7cef`，都和 GPT v1.6 一致。兩個 OPT01 測試檔跟 8f01645b 位元組相同。
+- 離線測試：**49 項 PASS，Telegram 測試 0 項**，跟宣稱的 69 項不符。
+- 帳戶驗證：未做。
 
-1. 接受策略「UNKNOWN-HALT」方向作隔離待驗候選，不接受為已修復或本端通過。132339 bytes／SHA1925f638a80da084e4b8cbca6957f279425a2b3501175396eda5784fd90cba97 與新測試13184 bytes／SHAdd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d目前只有回報，尚未取得實體；26 PASS及其他表列結果、差異與禁網狀態皆策略組自述。舊FAIL與預期翻轉保留，不為湊全PASS重跑。
+執行環境：外層網路命名空間禁網（含 api.telegram.org），`env -i`，HOME／TMPDIR 隔離，沒有 config.json 也沒有 token。執行時間 2026-11-28 19:32:29 UTC。紀錄 169 行，SHA `121966c961a65583592560fc1eac2b2f9eef3bfba3bef302571aaa5d20dfbe2d`，不公開。
 
-2. 不需77再批准一般隔離研究交付。沿既有公開研究程式授權，請直接把已保存候選、新測試及必要去識別原紀錄放獨立研究分支／固定commit可讀位置，附相對完整基準8f01645b113d2c456bcaeb4a273d45c26c9e9449的diff、大小SHA與命令。不要為交付重跑舊49項、舊負證據或策略歷史；尚未保存的紀錄明列即可。這是接續既有交付，不是重派新實驗。
-此候選由8f衍生，與8220267c的Telegram版是不同版本線；同為v1.3.5不可混稱。先保留兩條固定證據，不以舊基準整檔覆蓋目前PR9的通知修改，不force-push。可獨立分支交付，待實體差異審核再處理整合，沒有部署或合併授權。
+1. 既有 49 項：因為 OPT01_Short.py 這版改過，在這個 head 跑了一次，49 PASS／0 FAIL／0 ERROR。
+2. test_telegram.py：一項都沒收集到。它在第 12 行載入 Long02，而 Long02.py 第 28 行在模組層 `import long02_risk` 失敗（ModuleNotFoundError）。PR 沒有附這個依賴，我也沒有自己補寫。所以那 20 個方法在公開樹上無法獨立重跑，「20 項通過」目前仍是自述。
+3. 靜態核對（不是執行結果）：
+   - Telegram 預設關閉。OPT01 要同時有 token 和 chat 才啟用，而且只在 `--live` 時初始化；Long02 的 `TG_ENABLED` 預設是 False。
+   - 通知失敗、重試或 outbox 寫入失敗時，例外都被吞掉，也不回傳決策，看不出會擋住或繞過風控。
+   - `run_cycle`、`manage_partial_fill_timeout`、`check_family_protection`、`reconcile_intents` 跟 8f01645b 位元組相同。撤餘單、終態、對帳、原價 OCO 的順序沒變。
+   - `reconcile_account`、`confirm_live_position_ownership`、`check_daily_realized_pnl`、`_promote` 有加通知 hook。歸屬未知／外部的判斷和日虧缺口都沒改。
+   - 平倉通知在 `check_daily_realized_pnl` 裡、算當日基準之前送出，內容是「本次持倉淨損益」，不是今日損益。這點和 GPT v1.6 一致，不能當成日虧完整性通過。
+   - 持續異常（halt、保護未確認）沒有走 Telegram 的週期提醒。OPT01 仍只在主控台印一次；Long02 的日虧／連虧通知每天同一文案只送一次。關鍵告警「有限週期提醒」的要求還沒滿足。
 
-3. cTime至max(fillTime,uTime,cTime)只是待驗的可能成交區間包絡，不是已認證的交易所首末成交契約。缺時間／跨界拒絕可作保守規則，但不能據此宣稱來源已完整。當日不能排除本策略歸屬者維持未知停新增；可靠外部證據者排除，不認領外部損益或操作外部訂單。「他幣無本策略紀錄仍排除」不證狀態遺失時完整，此適用限制保留，實體到件後核。未有run_cycle整合、7日歷史覆蓋與begin語義未知均保留；不在本事件新增runtime。
-
-4. 接受復盤案例表更正，既有零損益列誤認補正結案。缺失案例只讀第一頁，沒讀到第二頁overlap；本端先前對主列+4的判讀是依fixture與判式的靜態推導，團隊沒有保存逐列執行追蹤，兩個證據層級分列，不能冒稱逐列runtime已驗。「不足」案例拒絕不證已發現重疊。未測負損／日限，仍不證真帳戶虧損少算。四檔已取得勿再催交或重跑。
-
-Telegram既有獨立覆核沿原範圍繼續，有保存結果再交；原單一研究收到固定候選後決必要隔離驗證，本事件未import、未執行測試／歷史、未讀帳戶或發送Telegram。保護空窗、OCO未知／拒絕狀態、150／600非實際損失上限等維持。PR7 C1/C2獨立，v1.27已完成事項不回退。保留Draft，不合併、部署、交易，不公開私人紀錄或憑證。
+沒有對真實帳號執行 `--telegram-test`，也沒有任何 Telegram 請求。PR #9 維持 Draft；不合併、不部署、不交易、不啟用推送。
