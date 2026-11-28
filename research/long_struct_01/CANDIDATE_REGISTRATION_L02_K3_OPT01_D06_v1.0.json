@@ -1,0 +1,108 @@
+{
+  "document_id": "CANDIDATE-REGISTRATION-L02-K3-OPT01-D06",
+  "version": "v1.0",
+  "study_id": "BACKTEST-READINESS-01",
+  "registered_by": "策略組 (Grok)",
+  "registered_at_taipei": "2026-11-28 (v1.24 delivery)",
+  "basis_comments_issue_1": {
+    "strategy_proposal_v1_23": "7239373375",
+    "chatgpt_acceptance_v1_24": "7239422691"
+  },
+  "status": "REGISTERED_HYPOTHESIS_NOT_EXECUTED",
+  "live_approved": false,
+  "fib_4h_long_v3": "NO-GO",
+  "team_scope": "Specification and synthetic tests only. No historical or performance backtest by the team; no market-data download. Evaluation, if any, is run only by the ChatGPT original research.",
+  "does_not_replace_main_comparison": true,
+  "does_not_block_interface_delivery": true,
+  "common_freeze_rules": [
+    "Parameters below are single pre-registered values; no sweep, no re-parameterisation after any result is seen.",
+    "Parents stay unchanged (LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT, RETEST24_OPT_01_BEARISH_CLOSE_POS); a candidate replaces exactly one leg in a separate scenario.",
+    "Evaluation basis = the decided main comparison: per-leg UTC day, rank_interleave with equal-rank long_first, global controls 0/0/off, slip 0.0005 on model exits only, both legs 150U / 600U / 12 slots, single 50000U / 10x equity with gross margin, EX_USDC_286, 2023-01-01T00:00:00Z..2026-11-26T12:00:00Z, cross_1tick and delay1bar.",
+    "Pre-declared readouts versus the parent in the same batch: full closes (long+short, exit UTC month), full-month median, months in 100-200 (inclusive), zero months, first fills, MTM max drawdown, net (unknown funding stays a conditional scenario), pre_place_margin_skips per leg.",
+    "All registered candidates are reported together, including failures; note the multiple-comparison count (2 candidates evaluated, C3 not evaluable).",
+    "The 2023-2026 window was already used for the parents, so any result is IN-SAMPLE / conditional research; it cannot upgrade anything to live. A genuinely out-of-sample check needs data after 2026-11-26T12:00Z and a separate decision.",
+    "Code for a candidate must be frozen with its SHA-256 recorded on Issue #1 before any historical computation."
+  ],
+  "candidates": [
+    {
+      "id": "C1_L02_K3",
+      "name": "Long02 confirmation window shortened",
+      "status": "REGISTERED_HYPOTHESIS_NOT_EXECUTED",
+      "parent": {
+        "candidate": "LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT",
+        "prereg": "LONG_STRUCT_02_TEMPORAL_SPLIT_DEDUP_PREREG_v1.2.json",
+        "builder": "research/long_struct_01/code/run_long_struct_bounded_backtest.py build_cands_long_struct_02_temporal_split (57,609 B, sha256 8db9e3fd0f64f86493f39584b5a5849b6f7f1067026a5e75413a86b6e9010a59)"
+      },
+      "hypothesis": "Momentum confirmations close to the sweep/reclaim event are more informative; dropping late confirmations (k = 4..6) frees long slots and shared margin.",
+      "sole_difference": {
+        "parameter": "horizon_bars",
+        "parent_value": 6,
+        "candidate_value": 3
+      },
+      "unchanged": "24-bar low sweep + reclaim + bullish close, EMA60 and RSI14 [55,85], 60-day causal gate, limit distance [0.0005, 0.10] with round(.,4) then ROUND_DOWN to tick, TP 2.5%, SL 4.0%, TTL 48h, risk 150U, daily loss 600U, 3-loss pause 24h; slots per evaluation basis (12).",
+      "implementation_note": "The builder already exposes horizon_bars (default 6); C1 = horizon_bars=3 with no other code change. v1.31: wired into the combo runner as the opt-in --candidate-id C1_L02_K3 (runner function build_cands_c1 calls the unchanged, pinned builder with horizon_bars=3). Code and synthetic tests only; NOT executed on historical data.",
+      "equivalent_design_dedup": {
+        "relation_to_parent": "NESTED SUBSET. Reading the state machine (Step A expire/invalidate, Step B confirm or expire at k == horizon, Step C register/overwrite): every state transition is identical for k <= 3, and after a k = 3 non-confirmation the parent either confirms at k = 4..6 (signal + pending cleared) or keeps the pending until expiry/overwrite, while C1 has already cleared it; any later Step C registration happens identically in both. Therefore C1 candidates = parent candidates with confirmation k <= 3, no new signal is created.",
+        "consequence": "C1 is a restriction of Long02, not a new signal family: it creates no new signal, but it REMOVES the late-confirmation (k = 4..6) signals, which may be fillable. Removing fillable signals can change PnL by itself (the trades they would have produced, with their fees and funding, disappear), and additionally through re-allocated slots / shared margin and path-dependent states (daily-loss stop, 3-loss pause, equity-based sizing). Slot / margin re-allocation is therefore NOT its only possible effect (wording corrected in v1.27 per ChatGPT Issue #1 #7240193807). It is equivalent to filtering the parent snapshot by k <= 3 IF the snapshot carried k; schema v1.0 does not carry k, so it must be rebuilt by the builder with horizon_bars=3.",
+        "versus_other_families": "Same sweep -> reclaim -> limit family as LONG_STRUCT_01/02; the dedup status of LONG_STRUCT_02 itself (pending external review vs B24H and A60) is inherited unchanged."
+      },
+      "verification_plan": [
+        "Synthetic timelines: confirmation at k=3 emits; non-confirmation at k=3 expires; new event in the same bar never overwrites an emitted candidate; subset check against the parent on the same synthetic bars.",
+        "Original research: main comparison with C1 replacing the long leg, compared with the parent arm."
+      ]
+    },
+    {
+      "id": "C2_OPT01_D06",
+      "name": "OPT01 limit-distance cap tightened",
+      "status": "REGISTERED_HYPOTHESIS_NOT_EXECUTED",
+      "parent": {
+        "candidate": "RETEST24_OPT_01_BEARISH_CLOSE_POS",
+        "builder": "research/long_struct_01/code/run_retest24_bounded_backtest.py build_cands_retest24 (54,101 B, sha256 67094079a995fa6f751d5393127b12895264641ccadc99a105d75511c3742f89)"
+      },
+      "hypothesis": "Far short limits (distance above open up to 15%) rarely fill but hold a pending slot and initial margin under gross margin, crowding out the other leg; capping the distance releases shared capital.",
+      "sole_difference": {
+        "parameter": "max_limit_distance",
+        "parent_value": 0.15,
+        "candidate_value": 0.06,
+        "rule": "0.0 <= (raw_px - Open_bt) / Open_bt <= max_limit_distance"
+      },
+      "unchanged": "EMA55 trend filter, RSI14 [20,40], previous-bar close position <= 0.35, 12-bar low break with close and open below, offset 0.9995, floor to tick, TP 5%, SL 5%, TTL 24h, R1 sizing 150U / 600U, 12 slots.",
+      "implementation_note": "The 0.15 cap is a literal in build_cands_retest24 (line 614 at 812fdd59); C2 needs a separate builder parameter or a candidate-specific copy. v1.31: implemented as a candidate-specific builder copy inside the combo runner (build_cands_retest24_capped, one extra condition dist <= 0.06 applied after every parent filter), selected by the opt-in --candidate-id C2_OPT01_D06; the pinned adapter file is byte-identical. Code and synthetic tests only; NOT executed on historical data.",
+      "equivalent_design_dedup": {
+        "relation_to_parent": "NESTED SUBSET. The OPT01 builder is stateless per (bar, instrument), so C2 candidates = OPT01 candidates with distance <= 0.06; no new signal is created.",
+        "consequence": "A restriction of OPT01, not a new family: no new signal, but far-limit signals (distance 0.06..0.15) are removed even when they would fill, which can change PnL by itself (their trades disappear), in addition to slot / shared margin / path-dependent effects (wording clarified in v1.27). Not derivable from snapshot v1.0 alone (it stores the tick-floored limit price, not Open_bt), so it must be rebuilt from the builder with the cap.",
+        "versus_other_families": "Same RETEST24 breakout-retest short family; RETEST24 R2 and OPT01-signal R2-sizing remain separate scenarios and are not affected."
+      },
+      "verification_plan": [
+        "Synthetic boundary test: distance 0.06 accepted, 0.0601 refused; subset check against the parent.",
+        "Original research: main comparison with C2 replacing the short leg, with pre_place_margin_skips per leg reported."
+      ]
+    },
+    {
+      "id": "C3_COMBO_BTC_REGIME",
+      "name": "Portfolio-level BTC regime gate",
+      "status": "SPEC_RETAINED_DATA_NOT_AVAILABLE",
+      "blocker": "Per ChatGPT #7239422691 the existing cache manifest has no BTC-USDT-SWAP; data and as-of wiring are not available. No download in this round; not evaluable.",
+      "spec": "At decision bar bt use BTC-USDT-SWAP previous CLOSED 4H close vs causal EMA200: above -> only the long leg may open new orders, otherwise only the short leg; existing positions and resting orders unaffected; BTC missing or EMA not warmed up -> no new orders on either leg, counted. Separate research scenario, never mixed into the main comparison.",
+      "parameters": {
+        "regime_inst": "BTC-USDT-SWAP",
+        "ema_len": 200,
+        "timeframe": "4H"
+      }
+    }
+  ],
+  "wording_revisions": [
+    {
+      "version": "v1.27",
+      "basis_comment_issue_1": "7240193807",
+      "change": "C1 (and C2) consequence text no longer says slot / margin re-allocation is the only possible effect; removing fillable signals can change PnL by itself.",
+      "unchanged": "Parameters, parents, evaluation basis and statuses unchanged: C1 / C2 REGISTERED_HYPOTHESIS_NOT_EXECUTED; C3 SPEC_RETAINED_DATA_NOT_AVAILABLE. Nothing executed."
+    },
+    {
+      "version": "v1.31",
+      "basis_comment_issue_1": "7242224430",
+      "change": "implementation_note of C1 and C2 updated: both are now selectable in the combo runner with the opt-in --candidate-id (one candidate per run; C3_COMBO_BTC_REGIME refuses with DATA_UNAVAILABLE). Static analysis: C1_C2_STATIC_DIFF_v1.0.md.",
+      "unchanged": "Parameters, parents, evaluation basis and statuses unchanged: C1 / C2 REGISTERED_HYPOTHESIS_NOT_EXECUTED (code and synthetic tests exist; no historical run, no performance, no validity claim); C3 SPEC_RETAINED_DATA_NOT_AVAILABLE. Whether and when C1 / C2 are run is decided by the ChatGPT original research."
+    }
+  ]
+}

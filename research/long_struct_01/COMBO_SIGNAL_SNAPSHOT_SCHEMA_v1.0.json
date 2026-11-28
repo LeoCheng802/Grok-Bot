@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grokbot.combo_signal_snapshot/1.0",
+  "title": "COMBO_L02_OPT01 signal snapshot v1.0 (pure JSON; BACKTEST-READINESS-01 v1.24; v1.27 text)",
+  "description": "Candidate snapshot for run_combo_l02_opt01_shared_backtest.py --signal-snapshot. Pure JSON only (pickle or other binary never loaded). Candidates are UNGATED signals (no slot / daily-loss / margin gate applied; the engine applies them). The runner additionally enforces checks JSON Schema cannot express: file size + SHA-256 before parsing and after the run; universe.symbols equal to the run universe in cache-manifest traversal order; universe.cache_manifest_sha256 equal to the cache manifest; EX_USDC_286 = exactly 286 symbols without USDC-USDT-SWAP; trade_window equal to --start-utc/--end-utc; warmup_start_utc <= trade start (<= 60 days before); decision_ts_ms % 14400000 == 0 and inside [warmup_start_utc, trade_window.end_utc]; rows before the trade start are counted and excluded; strategy_id consistent with side (long=LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT, short=RETEST24_OPT_01_BEARISH_CLOSE_POS); inst_id in the universe; limit_px on the snapshot tick grid (v1.27: exact residual |px - n*tick| <= 4 ulp(px), refused when 4 ulp(px) > 0.001 tick; the tolerance never grows with px/tick; tick must be a finite number > 0, otherwise refused; prices never re-rounded); unique (decision_ts_ms, side, inst_id); tie_break_seq unique per (decision_ts_ms, side) and following cache-manifest traversal order (no alphabetical or post-hoc re-ordering); duplicate JSON keys and NaN/Infinity refused. source.source_snapshot_sha256, source.input_hashes and legs.*.source_version are FORMAT-CHECKED AND RECORDED ONLY (v1.27): the runner cannot verify them against the actual original-research source; the original research must privately compare the fixed source, per-row candidates / limit_px / ordering / side, bars and max_lev, and that no gate was pre-applied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "study_id",
+    "combo_id",
+    "source",
+    "universe",
+    "trade_window",
+    "warmup_start_utc",
+    "ordering",
+    "price_policy",
+    "legs",
+    "rows"
+  ],
+  "properties": {
+    "schema": {
+      "const": "grokbot.combo_signal_snapshot"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "study_id": {
+      "const": "BACKTEST-READINESS-01"
+    },
+    "combo_id": {
+      "const": "COMBO_L02_OPT01_SHARED_50K_10X"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "generator_version",
+        "source_snapshot_sha256",
+        "input_hashes"
+      ],
+      "properties": {
+        "generator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_hashes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "description": "Recorded as declared; format-checked only, NOT verified against the actual source by the runner (v1.27)."
+    },
+    "universe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "symbols",
+        "cache_manifest_sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "cache_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "trade_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_utc",
+        "end_utc"
+      ],
+      "properties": {
+        "start_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end_utc": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "warmup_start_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ordering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "within_leg",
+        "cross_leg"
+      ],
+      "properties": {
+        "within_leg": {
+          "const": "sort_key_stable_ascending_ties_keep_tie_break_seq_source_order"
+        },
+        "cross_leg": {
+          "const": "runner_flags_rank_interleave_equal_rank_leg_priority"
+        }
+      }
+    },
+    "price_policy": {
+      "const": "snapshot_limit_px_final_no_rerounding"
+    },
+    "legs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "long",
+        "short"
+      ],
+      "properties": {
+        "long": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy_id",
+            "source_version"
+          ],
+          "properties": {
+            "strategy_id": {
+              "const": "LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT"
+            },
+            "source_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "short": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy_id",
+            "source_version"
+          ],
+          "properties": {
+            "strategy_id": {
+              "const": "RETEST24_OPT_01_BEARISH_CLOSE_POS"
+            },
+            "source_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision_ts_ms",
+          "side",
+          "strategy_id",
+          "inst_id",
+          "limit_px",
+          "taker_flag",
+          "sort_key",
+          "tie_break_seq"
+        ],
+        "properties": {
+          "decision_ts_ms": {
+            "type": "integer",
+            "description": "4H bar UTC OPEN time in ms (source ts4[i]); not the previous close, not a measured available_after"
+          },
+          "side": {
+            "enum": [
+              "long",
+              "short"
+            ]
+          },
+          "strategy_id": {
+            "enum": [
+              "LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT",
+              "RETEST24_OPT_01_BEARISH_CLOSE_POS"
+            ]
+          },
+          "inst_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit_px": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "final limit price from the source builder; never re-rounded"
+          },
+          "taker_flag": {
+            "const": false
+          },
+          "sort_key": {
+            "type": "number",
+            "description": "long: -dist; short: -RSI14; stable ascending within (decision_ts_ms, side)"
+          },
+          "tie_break_seq": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "source list order (cache-manifest traversal order) within (decision_ts_ms, side)"
+          }
+        },
+        "not": {
+          "required": [
+            "leg"
+          ]
+        }
+      }
+    }
+  }
+}
