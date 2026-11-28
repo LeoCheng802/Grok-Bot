@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""BACKTEST-READINESS-01 v1.24 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+"""BACKTEST-READINESS-01 v1.27 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+
+v1.27 (ChatGPT Issue #1 #7240193807; snapshot path only, defaults and trading formulas unchanged):
+  * limit_px tick-grid check is now exact-decimal with a tolerance that never grows with px/tick: the residual
+    |px - n*tick| is computed exactly (Decimal of the binary float px vs the decimal tick) and must be <= 4 ulp(px);
+    the check also refuses when 4 ulp(px) exceeds 1e-3 tick (float cannot resolve the grid). The old relative
+    tolerance 1e-6*max(1,|q|) let half-tick prices through at large q (tick 0.0001, px 100.00005). Ticks that are
+    bool / non-finite / <= 0 / unparsable are refused instead of silently skipping the check. Prices are never changed.
+  * source.source_snapshot_sha256 / input_hashes / legs.*.source_version are format-checked and RECORDED ONLY; the
+    result now says so (source_verification) and lists what the original research must compare privately.
+  * original_research_alignment.note follows candidate_source_mode (adapter_builders vs signal_snapshot).
 
 v1.24 (ChatGPT Issue #1 #7239422691 G1-G9; opt-in only, defaults and trading formulas unchanged):
   * --signal-snapshot PATH --signal-snapshot-sha256 HEX --signal-snapshot-size N  (all three or none):
@@ -79,6 +89,8 @@ Zero network, zero credentials, no order/exchange API. Results are always labell
 from __future__ import annotations
 
 import argparse
+import math
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
 import csv
 import hashlib
 import json
@@ -93,7 +105,7 @@ from pathlib import Path
 
 import numpy as np
 
-RUNNER_VERSION = "v1.24"
+RUNNER_VERSION = "v1.27"
 TARGET_BAND_CLOSED_PER_MONTH = (100, 200)
 STUDY_ID = "BACKTEST-READINESS-01"
 COMBO_ID = "COMBO_L02_OPT01_SHARED_50K_10X"
@@ -123,6 +135,27 @@ ALIGNMENT_NOTE = (
     "adapter builders, not from the original-research Long02/OPT01 signal snapshot, so settings_match=true does NOT make "
     "this a same-basis run."
 )
+ALIGNMENT_NOTE_SNAPSHOT = (
+    "original_research_alignment compares ONLY slip_mkt / long_max_slots / short_max_slots with the ChatGPT original-research "
+    "wrapper settings (Issue #1 #7239218755: 0.0005, long 12, short 12). candidate_source_mode = signal_snapshot: the "
+    "candidates come from the supplied JSON signal snapshot v1.0, not from the adapter builders. The snapshot's "
+    "source hashes / source_version are format-checked and recorded only (not verified against the original-research "
+    "source), and the conversion equivalence check is pending, so settings_match=true does NOT make this a same-basis run."
+)
+SOURCE_VERIFICATION = {
+    "status": "RECORDED_FORMAT_CHECKED_NOT_VERIFIED",
+    "fields": ["source.source_snapshot_sha256", "source.input_hashes", "legs.long.source_version", "legs.short.source_version"],
+    "runner_checks": "format only (lowercase 64-hex / non-empty string); values are copied into the result as declared",
+    "not_checked_by_runner": "that these hashes / versions belong to the actual original-research source, or that the rows equal it",
+    "original_research_must_compare_privately": [
+        "fixed source: the private original-research snapshot and inputs whose SHA-256 are declared here",
+        "per row: candidate set, limit_px, ordering (sort_key / tie_break_seq), side / strategy_id",
+        "bars and max_lev used by the engine equal those of the original research",
+        "the snapshot has no pre-applied gate (slot / daily-loss / margin / pause): rows are ungated signals",
+    ],
+}
+SNAPSHOT_TICK_ULPS = 4
+SNAPSHOT_TICK_MIN_RESOLUTION = Decimal("0.001")
 
 H1, H4, H8, DAY = 3600000, 14400000, 28800000, 86400000
 TZ_UTC = timezone.utc
@@ -505,6 +538,44 @@ def _str(v, where):
     return v
 
 
+def _snapshot_tick(tick, where):
+    """Snapshot tick as an exact Decimal; refuses bool / non-numeric / non-finite / <= 0 (never skips the grid check)."""
+    if isinstance(tick, bool):
+        raise SnapshotError(where + ": tick must be a finite number > 0 (bool refused)")
+    try:
+        if isinstance(tick, str):
+            d = Decimal(tick.strip())
+        elif isinstance(tick, int):
+            d = Decimal(tick)
+        elif isinstance(tick, float):
+            d = Decimal(repr(tick))
+        else:
+            raise SnapshotError(where + ": tick must be a finite number > 0, got %r" % (tick,))
+    except InvalidOperation:
+        raise SnapshotError(where + ": tick must be a finite number > 0, got %r" % (tick,))
+    if not d.is_finite() or d <= 0:
+        raise SnapshotError(where + ": tick must be a finite number > 0, got %r" % (tick,))
+    return d
+
+
+def snapshot_px_on_tick_grid(px, tick, where):
+    """True iff px lies on the tick grid. Exact residual |Decimal(px) - n*tick| (n = nearest integer) in price units
+    must be <= SNAPSHOT_TICK_ULPS ulp(px) (float representation noise only); refuses when that bound would exceed
+    SNAPSHOT_TICK_MIN_RESOLUTION * tick, so the accepted residual is always < 0.1% of one tick, independent of px/tick."""
+    tk = _snapshot_tick(tick, where)
+    if isinstance(px, bool) or not isinstance(px, (int, float)) or not math.isfinite(px) or px <= 0:
+        raise SnapshotError(where + ".limit_px must be a finite number > 0")
+    dp = Decimal(px)  # exact binary value of the parsed JSON number
+    tol = Decimal(math.ulp(float(px))) * SNAPSHOT_TICK_ULPS
+    if tol > tk * SNAPSHOT_TICK_MIN_RESOLUTION:
+        raise SnapshotError(where + ".limit_px: float resolution at this price cannot verify the tick grid (tick %s)" % tk)
+    with localcontext() as ctx:
+        ctx.prec = 200  # every operation below is exact at this precision (float px has <= ~1100 binary digits only
+        q = dp / tk     # for subnormals, which the resolution guard above already refuses)
+        n = q.to_integral_value(rounding=ROUND_HALF_EVEN)
+        return abs(dp - n * tk) <= tol
+
+
 def parse_signal_snapshot(data, ordered_syms, tick_by_inst, cache_manifest_sha, start_ts, end_ts, parse_utc_ms):
     """Validate a v1.0 snapshot and return (long_cands, short_cands, diag) in the builders' per-leg structure."""
     try:
@@ -579,9 +650,7 @@ def parse_signal_snapshot(data, ordered_syms, tick_by_inst, cache_manifest_sha, 
         px = _num(r["limit_px"], w + ".limit_px")
         if px <= 0.0:
             raise SnapshotError(w + ".limit_px must be > 0")
-        tk = float(tick_by_inst[inst])
-        q = px / tk if tk > 0 else 0.0
-        if tk > 0 and abs(q - round(q)) > 1e-6 * max(1.0, abs(q)):
+        if not snapshot_px_on_tick_grid(px, tick_by_inst[inst], w):
             raise SnapshotError(w + ".limit_px is not a multiple of the snapshot tick (snapshot prices are never re-rounded)")
         if r["taker_flag"] is not False:
             raise SnapshotError(w + ".taker_flag must be false (all candidates are limit orders, G4)")
@@ -614,6 +683,7 @@ def parse_signal_snapshot(data, ordered_syms, tick_by_inst, cache_manifest_sha, 
         out[side][ts] = [(sk, 0, inst, px, False) for (_seq, _p, sk, inst, px) in lst]
     diag = {"candidate_source": "signal_snapshot", "schema": SNAPSHOT_SCHEMA_ID, "schema_version": SNAPSHOT_SCHEMA_VERSION,
             "source": {k: src[k] for k in SNAPSHOT_SOURCE_KEYS}, "legs": legs, "universe_id": uni["id"],
+            "source_verification": SOURCE_VERIFICATION,
             "rows_total": len(rows), "warmup_rows_excluded": warm_rows,
             "rows_in_trade_window": {sd: sum(len(v) for v in out[sd].values()) for sd in out}}
     return out["long"], out["short"], diag
@@ -648,7 +718,7 @@ def effective_alignment(args, adapter_slip, adapter_long_slots, adapter_short_sl
                              else "signal_snapshot schema v1.0 (original-research equivalence check of the converted snapshot is pending)"),
         "candidate_source_mode": "signal_snapshot" if getattr(args, "signal_snapshot", None) else "adapter_builders",
         "same_basis_claim_allowed": False,
-        "note": ALIGNMENT_NOTE,
+        "note": ALIGNMENT_NOTE_SNAPSHOT if getattr(args, "signal_snapshot", None) else ALIGNMENT_NOTE,
     }
 
 
@@ -1376,7 +1446,8 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                      "不是原研究 Long02／OPT01 訊號快照，不能稱同口徑" % (alignment["effective"]["slip_mkt"], alignment["effective"]["long_max_slots"],
                                                         alignment["effective"]["short_max_slots"])) if snap is None else
                     ("本次有效滑價 %g、多單槽 %d、空單槽 %d（原研究 wrapper 為 0.0005／12／12）；候選來自 JSON 訊號快照 v1.0（SHA-256 %s），"
-                     "轉換快照與原研究私有快照的等價核對由原研究處理，未核對前不能稱同口徑" % (alignment["effective"]["slip_mkt"],
+                     "轉換快照與原研究私有快照的等價核對由原研究處理，未核對前不能稱同口徑；"
+                     "source_snapshot_sha256／input_hashes／source_version 只核格式並照錄，未與實際來源逐項核對" % (alignment["effective"]["slip_mkt"],
                                                         alignment["effective"]["long_max_slots"], alignment["effective"]["short_max_slots"], snap[2]["snapshot_sha256"])),
                 ],
                 "arms": arms,

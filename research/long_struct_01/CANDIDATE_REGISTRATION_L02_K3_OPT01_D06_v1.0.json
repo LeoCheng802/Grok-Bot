@@ -43,7 +43,7 @@
       "implementation_note": "The builder already exposes horizon_bars (default 6); C1 = horizon_bars=3 with no other code change. Not wired into the combo runner in this delivery.",
       "equivalent_design_dedup": {
         "relation_to_parent": "NESTED SUBSET. Reading the state machine (Step A expire/invalidate, Step B confirm or expire at k == horizon, Step C register/overwrite): every state transition is identical for k <= 3, and after a k = 3 non-confirmation the parent either confirms at k = 4..6 (signal + pending cleared) or keeps the pending until expiry/overwrite, while C1 has already cleared it; any later Step C registration happens identically in both. Therefore C1 candidates = parent candidates with confirmation k <= 3, no new signal is created.",
-        "consequence": "C1 is a restriction of Long02, not a new signal family; its only possible effect is re-allocating slots / shared margin. It is equivalent to filtering the parent snapshot by k <= 3 IF the snapshot carried k; schema v1.0 does not carry k, so it must be rebuilt by the builder with horizon_bars=3.",
+        "consequence": "C1 is a restriction of Long02, not a new signal family: it creates no new signal, but it REMOVES the late-confirmation (k = 4..6) signals, which may be fillable. Removing fillable signals can change PnL by itself (the trades they would have produced, with their fees and funding, disappear), and additionally through re-allocated slots / shared margin and path-dependent states (daily-loss stop, 3-loss pause, equity-based sizing). Slot / margin re-allocation is therefore NOT its only possible effect (wording corrected in v1.27 per ChatGPT Issue #1 #7240193807). It is equivalent to filtering the parent snapshot by k <= 3 IF the snapshot carried k; schema v1.0 does not carry k, so it must be rebuilt by the builder with horizon_bars=3.",
         "versus_other_families": "Same sweep -> reclaim -> limit family as LONG_STRUCT_01/02; the dedup status of LONG_STRUCT_02 itself (pending external review vs B24H and A60) is inherited unchanged."
       },
       "verification_plan": [
@@ -70,7 +70,7 @@
       "implementation_note": "The 0.15 cap is a literal in build_cands_retest24 (line 614 at 812fdd59); C2 needs a separate builder parameter or a candidate-specific copy. Not implemented in this delivery (spec only).",
       "equivalent_design_dedup": {
         "relation_to_parent": "NESTED SUBSET. The OPT01 builder is stateless per (bar, instrument), so C2 candidates = OPT01 candidates with distance <= 0.06; no new signal is created.",
-        "consequence": "A restriction of OPT01, not a new family; effect only through slots / shared margin / fills. Not derivable from snapshot v1.0 alone (it stores the tick-floored limit price, not Open_bt), so it must be rebuilt from the builder with the cap.",
+        "consequence": "A restriction of OPT01, not a new family: no new signal, but far-limit signals (distance 0.06..0.15) are removed even when they would fill, which can change PnL by itself (their trades disappear), in addition to slot / shared margin / path-dependent effects (wording clarified in v1.27). Not derivable from snapshot v1.0 alone (it stores the tick-floored limit price, not Open_bt), so it must be rebuilt from the builder with the cap.",
         "versus_other_families": "Same RETEST24 breakout-retest short family; RETEST24 R2 and OPT01-signal R2-sizing remain separate scenarios and are not affected."
       },
       "verification_plan": [
@@ -89,6 +89,14 @@
         "ema_len": 200,
         "timeframe": "4H"
       }
+    }
+  ],
+  "wording_revisions": [
+    {
+      "version": "v1.27",
+      "basis_comment_issue_1": "7240193807",
+      "change": "C1 (and C2) consequence text no longer says slot / margin re-allocation is the only possible effect; removing fillable signals can change PnL by itself.",
+      "unchanged": "Parameters, parents, evaluation basis and statuses unchanged: C1 / C2 REGISTERED_HYPOTHESIS_NOT_EXECUTED; C3 SPEC_RETAINED_DATA_NOT_AVAILABLE. Nothing executed."
     }
   ]
 }

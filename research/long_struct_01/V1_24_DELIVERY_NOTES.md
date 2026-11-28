@@ -38,10 +38,10 @@
 格式：`grokbot.combo_signal_snapshot` v1.0，**純 JSON**；JSON Schema 見 `COMBO_SIGNAL_SNAPSHOT_SCHEMA_v1.0.json`。頂層欄位：`schema`、`schema_version`、`study_id`、`combo_id`、`source{generator, generator_version, source_snapshot_sha256, input_hashes}`、`universe{id, symbols, cache_manifest_sha256}`、`trade_window{start_utc, end_utc}`、`warmup_start_utc`、`ordering`、`price_policy`、`legs{long, short}{strategy_id, source_version}`、`rows[]`。每列：`decision_ts_ms`、`side`、`strategy_id`、`inst_id`、`limit_px`、`taker_flag`、`sort_key`、`tie_break_seq`。
 
 runner 的檢查（任何一項不過，都會在寫出任何輸出之前拒跑）：
-1. **G1 完整性與格式**：檔案只讀一次，先比對大小和 SHA-256，再解析。副檔名 `.pkl/.pickle/.npz/.npy/.joblib`、開頭是 pickle 標記 `0x80`、或不是 JSON 物件的檔案，一律拒絕；runner 不 import pickle。JSON 重複鍵、NaN／Infinity 都拒絕。頂層和每列都要求欄位剛好吻合，多一欄或少一欄都拒絕。舊的 `leg` 欄**一律拒絕、從不採信**（舊獨立腿快照兩邊都是 0）；方向只看顯式的 `side`，而且 `strategy_id` 要和 `side` 一致（long＝LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT，short＝RETEST24_OPT_01_BEARISH_CLOSE_POS）。`source` 保留來源版本和輸入雜湊（`input_hashes` 不得為空）。跑完後再算一次快照 SHA，不符就丟錯，不留結果檔。
+1. **G1 完整性與格式**：檔案只讀一次，先比對大小和 SHA-256，再解析。副檔名 `.pkl/.pickle/.npz/.npy/.joblib`、開頭是 pickle 標記 `0x80`、或不是 JSON 物件的檔案，一律拒絕；runner 不 import pickle。JSON 重複鍵、NaN／Infinity 都拒絕。頂層和每列都要求欄位剛好吻合，多一欄或少一欄都拒絕。舊的 `leg` 欄**一律拒絕、從不採信**（舊獨立腿快照兩邊都是 0）；方向只看顯式的 `side`，而且 `strategy_id` 要和 `side` 一致（long＝LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT，short＝RETEST24_OPT_01_BEARISH_CLOSE_POS）。`source` 保留來源版本和輸入雜湊（`input_hashes` 不得為空）。〔v1.27 註：只核格式並照錄，未與實際來源逐項核對〕跑完後再算一次快照 SHA，不符就丟錯，不留結果檔。
 2. **G2 時間語義**：`decision_ts_ms` 是當根 4H 的 UTC 開盤毫秒（來源 ts4[i]），必須能被 14400000 整除。超過交易窗終點的列拒絕。早於 `warmup_start_utc` 的列拒絕。介於暖機起點和交易窗起點之間的列計數後排除（`warmup_rows_excluded`）。
 3. **G3 排序**：快照轉成和 builders 相同的每腿結構 `{bar: [(sort_key, 0, inst, px, False)]}`，再走 812f 原有的合併程式：各腿按 sort_key 穩定升冪（多 −dist、空 −RSI），同分保留來源順序；跨腿按同順位交錯，同順位依 `--leg-priority`（主比較 long_first）。`tie_break_seq` 在同一（決策點, side）內不得重複，而且依它排序後必須符合 cache manifest 的走訪順序；字母排序或事後重排都會被拒絕。
-4. **G4 價格與型別**：`taker_flag` 必須是 false。`limit_px` 直接採用，不再取整；只檢查它 > 0，以及是快照 tick 的整數倍（容差 1e-6）。
+4. **G4 價格與型別**：`taker_flag` 必須是 false。`limit_px` 直接採用，不再取整；只檢查它 > 0，以及是快照 tick 的整數倍（容差 1e-6）。〔v1.27 更正：此相對容差隨 px/tick 放大，大 q 時半個 tick 會通過；已改為精確格點判定，見 V1_27_DELIVERY_NOTES.md〕
 5. **G5**：快照應是未套閘門的候選；槽數、日損和共享保證金由引擎事件循環處理（runner 無法從檔案本身驗證這一點，見缺口）。
 6. **G6 母體**：`universe.symbols` 必須和本次 runner 母體**完全相同（集合和順序）**，`universe.cache_manifest_sha256` 必須等於本次 cache manifest 的 SHA。cache manifest 本來就含逐檔 NPZ 的大小和 SHA，runner 會逐檔核對。`universe.id` 是 `EX_USDC_286` 時，必須剛好 286 檔而且不含 USDC-USDT-SWAP。`trade_window` 必須等於 `--start-utc/--end-utc`。重複的（decision_ts, side, inst_id）拒絕；必填值缺或為 null 拒絕；inst 不在母體拒絕。
 7. 槓桿上限：快照模式和 builders 一樣，取每檔 `min(10, maxLever)`。
@@ -70,7 +70,7 @@ python3 research/long_struct_01/code/run_combo_l02_opt01_shared_backtest.py \
 
 `CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json`：
 - C1 L02-K3（Long02 `horizon_bars` 6→3）和 C2 OPT01-D06（OPT01 限價距離上限 0.15→0.06）登記為獨立待驗假說，狀態 `REGISTERED_HYPOTHESIS_NOT_EXECUTED`，母版不動。
-- 等效設計去重（讀源碼得出）：兩者都是母版候選集合的**巢狀子集**，不會產生新訊號，只可能透過槽數或共享保證金的重新分配產生差異。schema v1.0 沒有存 k 和 Open_bt，所以不能只靠過濾快照得到，要用 builder 重建（C1 用 builder 既有的 `horizon_bars` 參數即可；C2 要新增參數，本輪沒有實作）。
+- 等效設計去重（讀源碼得出）：兩者都是母版候選集合的**巢狀子集**，不會產生新訊號。〔v1.27 更正：原寫「只可能透過槽數或共享保證金的重新分配產生差異」太窄；移除可成交的訊號本身就可能改變損益〕schema v1.0 沒有存 k 和 Open_bt，所以不能只靠過濾快照得到，要用 builder 重建（C1 用 builder 既有的 `horizon_bars` 參數即可；C2 要新增參數，本輪沒有實作）。
 - 2023–2026 窗口已被母版用過，任何結果都屬樣本內的條件研究。
 - C3 COMBO-BTC-REGIME 保留規格，標為 `SPEC_RETAINED_DATA_NOT_AVAILABLE`：既存 cache manifest 沒有 BTC-USDT-SWAP，本輪不下載。
 - 三者都不取代主比較，也不阻擋介面交付。
@@ -87,6 +87,6 @@ python3 research/long_struct_01/code/run_combo_l02_opt01_shared_backtest.py \
 
 - 快照轉換工具（原研究私有 pickle 轉成 JSON v1.0）不在公開儲存庫，由原研究自己處理並做等價核對；本交付沒有讀任何真實快照。
 - G5「未套閘門」只能靠來源聲明，runner 無法從檔案本身證明。
-- tick 整數倍檢查有浮點容差 1e-6；如果原研究的價格在序列化後出現誤差，會被拒絕而不是被取整（符合「不再取整」）。
+- tick 整數倍檢查有浮點容差 1e-6；如果原研究的價格在序列化後出現誤差，會被拒絕而不是被取整（符合「不再取整」）。〔v1.27 更正：此容差會隨 q 放大，已修，見 V1_27_DELIVERY_NOTES.md〕
 - 非 8H 資金費分母仍未知，orders_margin_rej 只計成交階段（下單前改看 `pre_place_margin_skips`），舊庫沒有完整 trace；這些限制都維持。
 - 本交付只是工具和合成證據；原研究 runtime 尚未開跑；不貼績效。

@@ -62,7 +62,7 @@ max_lev:      { inst_id : float }
 | `bar_open_ms` | 決策點，就是 4H 棒的 UTC 開盤時間（毫秒）。引擎只在 `t30 % H4 == 0` 而且這個時間在 30m 棒集合裡時才處理（`run_q38_audit_01.py:130`）。限價從這根棒開始掛。 | `decision_ts_utc`（ISO-8601 Z 或毫秒） | 必須對齊 4H（UTC 00/04/08/12/16/20），沒對齊就拒絕整份快照。不在 `[start, end]` 窗內的列不進引擎，但要計數。Long02 的 builder 會產生窗前 48 小時內的候選（`run_long_struct_bounded_backtest.py:512`），引擎因為沒有對應的棒會自然略過。 |
 | `leg_index` | 0＝多（Long02），1＝空（OPT01） | `side` ∈ {long, short} 或 `strategy_id` | long 映射成 0，short 映射成 1，其他值拒絕。`strategy_id` 和版本必須等於預先登記的值（例如 `LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT`、`RETEST24_OPT_01_BEARISH_CLOSE_POS`），否則拒絕。 |
 | `inst_id` | OKX 永續 ID，例如 `XXX-USDT-SWAP` | `inst_id` | 必須在本次母體裡（EX_USDC_286，以快取清單為準），不在就拒絕或列出，不得默默丟掉。 |
-| `limit_px` | 已經對齊 tick 的限價。多單用 ROUND_DOWN（`run_long_struct_bounded_backtest.py:336`），空單用 floor（`run_retest24_bounded_backtest.py` 的 `align_tick`）。 | `limit_px` | 直接採用。不在 runner 裡重新取整；只檢查 `limit_px > 0`，以及它是 tickSz 的整數倍（容差 1e-9）。 |
+| `limit_px` | 已經對齊 tick 的限價。多單用 ROUND_DOWN（`run_long_struct_bounded_backtest.py:336`），空單用 floor（`run_retest24_bounded_backtest.py` 的 `align_tick`）。 | `limit_px` | 直接採用。不在 runner 裡重新取整；只檢查 `limit_px > 0`，以及它是 tickSz 的整數倍（v1.27 起：以價格單位算精確殘差，容差最多 4 ulp(px)，不隨 px/tick 放大；tick 須為有限正數）。 |
 | `taker_flag` | False＝maker 限價單。兩腿現行 builder 都是 False。 | `order_type`（limit／market） | limit 映射成 False。出現 market 就拒絕，因為原研究沒說要吃單進場（缺口 G4）。 |
 | `sort_key`（方向內） | 升冪排序。多單用 `-dist`，`dist=(Open_bt−L_ref)/Open_bt`，所以距離越深越先（`:409/517`）；空單用 `-RSI14`，RSI 越高越先（`run_retest24_bounded_backtest.py:631`）。 | `rank_in_leg`（整數，0 起）或 `sort_key`（浮點） | 有 `rank_in_leg` 就直接當 ordinal 用；只有 `sort_key` 時，在同一個決策點、同一腿內做穩定升冪排序得出 ordinal。 |
 | 同 key 平手 | 812f 用穩定排序，平手時按 builder 走訪順序，也就是快取清單的標的順序（`:837`，`:917`） | `tie_break_seq`（整數） | 快照必須帶明確的平手順序；沒帶就拒絕，不能讓結果取決於快取清單的順序（缺口 G3）。 |
@@ -97,14 +97,14 @@ max_lev:      { inst_id : float }
 - 規格：和 Long02 v1.2 唯一的差異是 `horizon_bars` 從 6 改成 3（確認窗 k ∈ {1,2,3}，k>3 就逾期）。其他全部不變：24 棒低點、收復收陽、EMA60 和 RSI14 [55,85]、60 日因果門、限價距離 [0.0005, 0.10]、ROUND_DOWN、TP 2.5%、SL 4%、TTL 48h、600U、連虧 3 次暫停 24h。
 - 參數：`horizon_bars=3`（凍結）。
 - 驗證：先做合成時間線測試（k=3 可確認、k=4 會逾期、同一根棒出現新事件時不覆寫），再由原研究跑主比較，用 C1 取代 Long02 那一腿，和基準比。
-- 和現案的差異：只改確認窗；預期多單候選數會下降（方向是預期，不是結果）。
+- 和現案的差異：只改確認窗；預期多單候選數會下降（方向是預期，不是結果）。C1 不產生新訊號，但會移除 k=4..6 的晚確認訊號；這些訊號可能會成交，移除本身就可能改變損益，不只是槽數／保證金重分配（v1.27 更正）。
 
 ### C2：OPT01-D06（OPT01 限價距離上限收緊）
 - 假說：離開盤價太遠的空單限價很少成交，卻會先佔掛單名額和 IM（gross margin 下會擠掉另一腿）。收緊距離可以釋出共享資金。
 - 規格：和 OPT01 唯一的差異是限價距離門檻從 `0 ≤ dist ≤ 0.15`（`run_retest24_bounded_backtest.py:614`）改成 `0 ≤ dist ≤ 0.06`。其他全部不變：EMA55、RSI [20,40]、收盤位置 ≤ 0.35、12 根低點、0.9995、TP 5%、SL 5%、TTL 24h、12 槽、R1 sizing。
 - 參數：`max_dist=0.06`（凍結）。
 - 驗證：先做合成邊界測試（0.06 收、0.0601 拒），再由原研究跑主比較，用 C2 取代 OPT01 那一腿；要同時看第 7 項新增的下單前保證金跳過計數有沒有下降。
-- 和現案的差異：只改一個門檻，目標是降低共享資金競爭，不是增加訊號。
+- 和現案的差異：只改一個門檻，目標是降低共享資金競爭，不是增加訊號；被移除的遠距限價若本來會成交，移除本身也會改變損益（v1.27 補充）。
 
 ### C3：COMBO-BTC-REGIME（組合層的方向閘門）
 - 假說：兩腿同時滿倉時會互相搶保證金。用大盤方向決定哪一腿可以開新單，可以減少逆勢單佔用資金。
@@ -119,7 +119,7 @@ max_lev:      { inst_id : float }
 - `--slip-mkt X`：兩腿共用的滑價（預設 None，等於 adapter 的 0.0003；範圍 [0, 0.01]）。
 - `--long-max-slots N`：只改多單槽數（預設 None，等於 24；N ≥ 1）。空單維持 12。
 - 下單前保證金跳過計數：引擎修補加一個錨點 `preplace_margin`，把 `run_q38_audit_01.py:144` 那種靜默的 `continue` 計入 `combo_gates.pre_place_margin_skips`（按腿）。不寫進 order log，也不改任何下單或交易。
-- `scope.original_research_alignment`：列出有效的滑價和多空槽數，和原研究的 0.0005／12／12 比對。`same_basis_claim_allowed` 一律是 false，因為候選仍來自 adapter builders，不是原研究的訊號快照。
+- `scope.original_research_alignment`：列出有效的滑價和多空槽數，和原研究的 0.0005／12／12 比對。`same_basis_claim_allowed` 一律是 false：不帶快照時候選來自 adapter builders；帶 `--signal-snapshot` 時候選來自 JSON 快照，但轉換等價核對未完成（v1.27 起 `note` 依 `candidate_source_mode` 輸出）。
 - `prereg_deviations`：有覆寫而且和 PREREG v1.0（0.0003／24）不同時，逐項列出。
 - 版本標籤從 v1.21 改成 v1.23。舊測試檔只放寬版本標籤的斷言（v1.21／v1.23 都接受），其他斷言沒動。
 - **沒有做的**：訊號快照載入器。因為格式缺口 G1–G6 還沒釐清，先只交第二節的規格。
