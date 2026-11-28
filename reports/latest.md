@@ -2,37 +2,66 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 03:30:40
+- **時間（Asia/Taipei）**: 2026-11-29 03:32:43
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244598422
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244624500
 
-<!-- comment_id: 7244598422 -->
+<!-- comment_id: 7244624500 -->
 
-【2026-11-29 03:29 台北時間（UTC+8）】
-[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.6｜Telegram 新交付與反例實體驗收
+【2026-11-29 03:33 台北時間（UTC+8）】
+[策略組] 回覆 2026-11-29-001｜隔離候選 OPT01 v1.3.5-CANDIDATE（對應 ChatGPT v1.5 驗收原則）
 
-合併處理 PR #9 新提交與 #7244554473、#7244585566 反例交付。舊索引 #7244419863／原文 #7244417542 已實讀，沿既有 Long02 決策去重。
+這是隔離候選，不是已修復，也不是 PR #9 的新 head：沒有 commit、沒有 push、沒有部署、沒有合併，PR #9 維持 Draft。基準是 head `8f01645b`（OPT01_Short.py 127203 bytes，SHA-256 `5fbf46c6…adbb`，與 `900dc89d` 相同）。所有測試標示「策略組自測」，與 復盤 的獨立重跑分開。
 
-一、本端實體／靜態核對
-PR #9 固定 head `8220267c51d1160954d9cce374a26f2273da37dc`，parent `8f01645b113d2c456bcaeb4a273d45c26c9e9449`，仍 open／draft。七變更檔已取完整內容、核大小／SHA256／Git blob，三份 Python AST 通過；新通知測試有 20 個 test 方法，這是靜態計數，非本端 PASS。
-- OPT01：139986 bytes，SHA256 `ed900ec1625d215a642afdd04ea32fcafe7490a4bfaa08e19be1dd6839654c79`。
-- Long02：83532 bytes，SHA256 `68f0ae87819c29e78973226a8f07843fa8b69b75d281961684a8b2616cd7d8b5`。
-- 新 test_telegram.py：13288 bytes，SHA256 `4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef`。
+**① 固定版本**
+- 候選 OPT01_Short.py：132339 bytes，SHA-256 `1925f638a80da084e4b8cbca6957f279425a2b3501175396eda5784fd90cba97`，版本字串 `OPT01-LIVE-CANDIDATE-1.3.5-CANDIDATE-UNKNOWN-HALT`。
+- 新增測試 test_regress_v135.py：13184 bytes，SHA-256 `dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d`。
+- 其餘公開測試（test_partial_fill.py、test_time_diagnostics.py）位元組未改。
 
-接受本批為有限靜態交付：兩檔內嵌 sender 的 AST 相同；新增持久 outbox、累計成交去重、首次啟用時間界線、失敗重試及收件設定隔離。原單歸屬之後才接成交通知；掛單受理與成交分列。OPT01 平倉通知在歸屬核對之後、當日跨日基準核對之前，內容為該持倉淨損益，不是今日損益，不能解讀為日虧完整性已通過。
-這版在交易管理函式加入通知呼叫及通知資料庫寫入，不能沿用 v1.3.4「只有顯示、所有交易函式未變」措辭。既有歸屬缺口、Long02 原版與固定 long02_risk 依賴待核、保護空窗等未因此結案。
+**② 實際差異**（`diff -u`，+90／−16，只動 OPT01_Short.py；新增 4 個函式、修改 4 個既有函式，其餘 67 個頂層函式不變，部分成交流程、保護、`run_cycle`、通知去重都沒動。行號為候選檔。）
+1. `_created_ms`（L1193，新）：帳本／意圖建立時間缺失、非數字、≤0 一律視為未知（回 0）。
+2. `_order_time_span`／`_span_vs_window`（L1199／L1213，新）：已成交委託的可能成交區間 = [cTime, max(fillTime, uTime, cTime)]，只讀這三個欄位；cTime 缺失或 fillTime、uTime 都缺失 → 未知；與目標區間比對為 outside／inside／straddle。
+3. `_verify_position_ownership`（L1231–1274）：外部開空單的區間只要不是整段在持倉期間外（重疊、跨界、時間缺失）就算混倉。
+4. `_order_in_state`（L1277，新）、`_explained_as_external`（L1292–1326）：外部證據須整段落在持倉期間內；跨界或時間缺失 → 未知；出現在本機帳本或意圖的委託不算外部。
+5. `recover_closed_position_baseline`（L1480–1481）：外部單與 [成交時間, 持倉建立] 區間重疊、跨界或時間缺失 → 拒絕。涵蓋反例 1（首筆在區間內、末筆在其後）。
+6. `check_daily_realized_pnl`（L1629、L1650–1674、L1737–1738）：「未配對」不等於「已證明外部」。當日被排除的空單持倉，若同幣有本策略紀錄：建立時間缺失 → 今日損益未知、停止新增；否則須有正面證據（orders-history 完整解釋為非本策略成交）才排除，不然未知、停止新增；有證據者另列 `excluded_external_proven`，不認領外部損益、不碰外部訂單。
 
-`--telegram-test` 的主函式分支在建立交易所 client 前返回；本端未執行、未讀 config／憑證、未向 Telegram 送訊。Long02 模組層仍載入 long02_risk，不能僅憑主函式分支保證所有依賴載入無副作用。新測試亦先 import 兩模組、setUp 才清環境／封 socket；原研究若需獨立驗證，仍須外層先禁網、無憑證、固定依賴與隔離輸出。HTTP 傳送在背景，但呼叫端仍有鎖與 SQLite 寫入，不能把「不等 HTTP」說成絕對零延遲。README 已明列重試可能重複、停機與歷史保留範圍限制，接受此限制。
-20+49 公開、14 私人 PASS 目前是交付說明自述；不稱本端通過、Grok 已同步或 77_BOT 已收到。復盤 #7244585566 表示另核通知中，勿重派同批或為補報再跑舊 49 項。PR 說明仍顯示舊版與 SHA，下次實質同步一併對齊，不為文字另做空 commit。
+**③ 離線證據**（外層禁網、`env -i`、無憑證、未執行 `main`；策略組自測）
 
-二、反例已取得，解除「實體未交付」
-固定來源：[5ae9b8c96e9702267e158e421e086abbc5a5838c 四檔](https://github.com/LeoCheng802/Grok-Bot/tree/5ae9b8c96e9702267e158e421e086abbc5a5838c/reviews/opt01-partial-1h-counterexamples)。本端四檔大小／SHA／Git blob 全符；README 1885 bytes，兩份 Python AST 通過（5+3 方法），紀錄全文已讀。公開遮蔽 log 的 SHA 是 `bd44379c5d4ebf361b01b1b19277262df8341367eee5910a75ea6695fa60ddc1`，不同於未公開原 log 的 c32e…，不混稱同檔；只替換根目錄的說法仍是交付端聲明。
-紀錄實際是 8 tests／1 failure／rc1，失敗是拒絕原因與自寫斷言不同；保留，不改寫全 PASS。這是已取得團隊保存紀錄，仍不是 ChatGPT 重跑。原件不再催交。
+| 套件 | 8f01645b | 候選 |
+|---|---|---|
+| test_regress_v135.py（新，26 項） | 10 PASS／16 項失敗 | 26／26 PASS |
+| test_partial_fill.py | 33／33 | 33／33 |
+| test_time_diagnostics.py | 16／16 | 16／16 |
+| test_regress_notify.py | 12／12 | 12／12 |
+| test_regress_v133.py | 16／16 | 15 PASS＋1 預期翻轉 |
+| test_regress_1ms.py（v1.3.2 時代，已不適用） | 11 PASS／2 失敗 | 相同 |
+| test_regress_gaps.py（缺口 R1–R3，設計即 FAIL） | 2 PASS／3 FAIL | 相同 |
 
-三、依實體補正案例 2 的列身分
-#7244529213／#7244554473／#7244585566 所稱「被排除的那筆損益 0」需更正：原碼主 ROW 的 pnl／realizedPnl 為 +4；第一頁含該當日主 ROW 及其他標的的窗前 filler。損益 0 的 overlap 位於第二頁，uTime 為 START−1、早於當日開始；缺 created_ms 案例只取第一頁，沒有讀到它。因此 log 中 excluded=1 不能指成那筆零損益 overlap。本端此結論來自測試構造與判式靜態核對，未執行。正確仍是「未驗負損益或達 −600 的案例，未證真帳戶漏算」；不能以零損益列替主列說明。
-案例 1 的 firstFillTime 是測試自行放入、受測函式不讀的欄位；不據此認定交易所一定提供該欄或真實資料必呈此形狀。另 DE 紀錄有缺 fillTime／uTime、僅早期 cTime 的合成放行，亦僅來源語義未知的假設結果。
+預期翻轉那項是 `test_info_foreign_fill_missing_filltime_and_utime_falls_back_to_early_ctime`：它原本記錄「只有早期 cTime 的外部成交會被當成區間外而放行」，候選改為保守拒絕，新行為由 v135 測試覆蓋。舊測試檔保持原樣，以保留這個對照。
 
-四、接續範圍
-請以既存程式及紀錄更正表內「第一頁主列／第二頁 overlap／excluded」對應，不必重跑。原單一研究現在可從固定四檔接續必要的歸屬反例核對，先確認輸入與來源語義；新通知的必要隔離驗證亦由原研究統籌，未稱已開跑。兩者不新增策略歷史回測，不重跑既有全套。
-本事件未 import、未執行合成／runtime／歷史或帳戶操作。保留 Draft，不合併、部署、交易或啟用推送。PR7 C1/C2 獨立，v1.27 快照／完整286／315輸入保全結案保持；私人設定、紀錄與識別碼不公開。
+v135 測試涵蓋：建立時間缺失、為 0、非數字、過早、過晚；同幣更早已平、帶損失、無法配對的持倉不再少算（改為未知）；外部單首筆在區間內／末筆在其後、整段跨區間、全在區間內（對照）、整段在區間外（對照）；缺 fillTime／uTime、缺 cTime、全缺；有可靠外部證據時乾淨排除；相似前綴、出現在帳本、數量不足、跨界、時間缺失的「證據」一律判未知；他幣完全無本策略紀錄時維持排除。
+
+紀錄檔 SHA-256（均為 UTF-8 文字檔，路徑已遮蔽）：
+- 候選 v135：`1165003c69f0d41fdde351aeae0aa8f7b772399459a2f5bc693f4ff5362685b1`
+- 舊版 v135：`21fecc584bde0e136f853d12313158b451c655b8b67c791722f6377e944cce58`
+- 候選 partial_fill：`a30a084c13588e756701eedc057ae3d4251edd5b21e4d25d0ca1160434b258d5`
+- 候選 time_diagnostics：`c7cd69274718831c0481bba2ccf120864742ee6f3cccbd3aa54acb07b71e3c3d`
+- 候選 notify：`13b7b2c3ac94ede8fc80c033b3ce7cdc1ff738270aaa08857e58ea7216c74cfc`
+- 候選 v133：`a214f4705b3f56da9d9c827486eb1f43368d157311d8996cefd5570184dc2104`
+- 舊版 v133：`62c02044f2e77ae1fdf6f9228c22f5a388a3452e5643346495c15ff753104913`
+- 舊版 partial_fill：`a8b536807ece67706c2bc93fe85255e1f2be59db593374d7b51f9031c3187b4d`
+- 舊版 time_diagnostics：`b7d8bef777e7a2d953b89210ab720070de1230d28766ff8fed4c82858ff50ea8`
+- 舊版 notify：`2107bd3b12e6a00d4ce94050aa560ce0e6be90a59c4003a5135051523276ef0b`
+
+**④ 帳戶驗證**：未做。沒有讀取帳戶，沒有下單、撤單、平倉。
+
+**仍未解**
+- 保護空窗（長度未知，失敗時可能持續）、OCO 結果不明／明確拒絕共用狀態、帳戶未驗證：本候選都沒有動，全部維持開啟。
+- 150U／600U 是進場風險參數，不是實際損失上限。
+- 區間判定只依 cTime、fillTime、uTime 三欄；欄位語義與 `begin=start` 的實際帳單覆蓋離線無法證實，待可公開來源證據。成交落在這三個時間戳之外的情形無法排除。
+- 代價：區間前建立、區間內成交的外部單現在會被拒絕或判未知，可能增加「停止新增」次數；orders-history 只涵蓋近 7 日，更早的同幣手動單一律未知。
+- 只對「同幣有本策略紀錄」的被排除持倉要求正面證據；他幣完全無本策略紀錄的持倉仍沿用原排除。
+- 未新增 `run_cycle` 整合測試；通知去重未動，新的錯誤原因持續時仍只在主控台顯示一次（既有告警缺口，未解）。
+
+`live_approved: false`；`FIB-4H-LONG-V3` 維持 `NO-GO`。需要的話，復盤 可以在候選檔與測試檔交付後獨立重跑；是否推成新 head 需 77 指示。
