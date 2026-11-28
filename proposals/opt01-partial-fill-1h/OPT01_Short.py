@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.2-VERIFIED-1MS"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.3-ORDER-VERIFIED-TIMING"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -1373,9 +1373,9 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                 ft = int(dec(bill.get("fillTime")))
                 if ft > stop:
                     continue                         # 已平倉後的另一輪成交，不屬本生命週期
-                # 僅開空成交可早於倉位建立 1ms，且不得跨台北日期。
-                # 這是針對已觀察案例的有限容許，不是交易所時間差保證。
-                opening_offset = (subtype == "4" and start - ft == 1 and
+                # 持倉建立不是成交事件本身，不用毫秒差門檻判斷歸屬。
+                # 開空成交若較早，需同台北日期、原單及擴展區間核對，且完整金額數量相符。
+                opening_offset = (subtype == "4" and 0 < ft < start and
                                   (ft + H8_MS) // DAY_MS == (start + H8_MS) // DAY_MS)
                 if (ft < start and not opening_offset) or ts < ft:
                     # 保留原始診斷；不輸出完整帳戶/API 回應。
@@ -1405,10 +1405,26 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                     order_created = dec(order.get("cTime"))
                     if order_created != order_created.to_integral_value() or not 0 < order_created <= ft:
                         return fail("opening_order_time_unverified")
+                    # 較早成交不能落入另一輪持倉；原先只檢查 start..stop，這裡補 ft..start。
+                    for previous in history:
+                        if previous.get("instId") != inst:
+                            continue
+                        pc = int(_f(previous.get("cTime")) or 0)
+                        pu = int(_f(previous.get("uTime")) or 0)
+                        if str(previous.get("posId")) == pos_id and pc == start:
+                            continue
+                        if pc <= start and pu >= ft:
+                            return fail("opening_window_overlaps_position")
+                    for other in orders:
+                        if (other.get("instId") == inst and _is_short_open(other) and
+                                (_f(other.get("accFillSz")) or 0) > 0 and not owns_order(state, other)):
+                            other_fill = _fill_ts(other)
+                            if other_fill <= 0 or ft <= other_fill <= start:
+                                return fail("opening_window_foreign_fill")
                     verified_time_offsets.append({
                         "billId": bid, "ordId": oid, "fill_time_ms": ft,
                         "position_created_ms": start, "order_created_ms": int(order_created),
-                        "fill_minus_position_created_ms": -1,
+                        "fill_minus_position_created_ms": ft - start,
                     })
                 p, fee, qty = dec(bill.get("pnl")), dec(bill.get("fee")), dec(bill.get("sz"))
                 if qty <= 0 or (subtype == "4" and p != 0):
@@ -1518,7 +1534,14 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
         floor = begin_ms
         for r in rows:
             if int(_f(r.get("uTime")) or 0) >= begin_ms and attributable(r):
-                floor = min(floor, int(_f(r.get("cTime")) or begin_ms))
+                opened_at = int(_f(r.get("cTime")) or begin_ms)
+                floor = min(floor, opened_at)
+                # 需涵蓋原進場單建立起的其他持倉，才能核對早於持倉建立的成交歸屬。
+                for e in entries:
+                    created = int(e.get("created_ms", 0))
+                    if (e.get("instId") == r.get("instId") and created > 0 and
+                            created - 5000 <= opened_at <= created + TTL_MS + 60_000):
+                        floor = min(floor, created)
         if oldest < floor:
             complete = True
             break
@@ -2354,6 +2377,8 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
                     "bill_order_identity_unverified": "帳單與訂單身分尚未核對成功",
                     "bill_time_unverified": "帳單、成交與持倉時間核對未通過",
                     "opening_order_time_unverified": "原開倉單建立時間無法核對",
+                    "opening_window_overlaps_position": "較早成交與另一輪持倉時間重疊",
+                    "opening_window_foreign_fill": "較早成交期間有外部成交或歸屬不明",
                 }
                 lines.append("  " + recovery_labels.get(recovery.get("reason"), "帳單核對未通過，原因已寫入詳細紀錄") + "，維持暫停。")
                 timing = recovery.get("time_diagnostic") or {}
@@ -2369,6 +2394,11 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
     if prot.get("verified"):
         names = "、".join(str(x.get("instId", "未知標的")) for x in prot["verified"])
         lines.append(f"• {names}：止盈、止損保護已確認。")
+    if pnl.get("ok"):
+        for position in pnl.get("positions") or []:
+            offsets = (position.get("recovery") or {}).get("verified_time_offsets") or []
+            if offsets:
+                lines.append(f"• {position.get('instId', '未知標的')}：成交與持倉建立有時間差；訂單及帳單已核對一致，不因此停單。")
     facts = []
     slots = result.get("active_slots_after_halt_cancel", result.get("active_slots_after_reconcile"))
     if slots is not None:

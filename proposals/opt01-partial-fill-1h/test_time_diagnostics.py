@@ -1,5 +1,6 @@
 """Synthetic timestamp diagnostics; no account files, credentials or network."""
 import copy
+import datetime
 import importlib.util
 import socket
 import unittest
@@ -29,6 +30,7 @@ REC = dict(ok=True, positions=[], ownership_unknown=[])
 
 class Client:
     def __init__(self, fill_time, bill_time):
+        self.orders = copy.deepcopy([OPEN, CLOSE])
         self.bills = [
             dict(billId='1', instId=INST, instType='SWAP', ccy='USDT', ts=str(bill_time),
                  fillTime=str(fill_time), subType='4', ordId='synthetic-open', pnl='0', fee='0', balChg='0', sz='10'),
@@ -38,7 +40,7 @@ class Client:
     def private_req(self, method, path, params):
         assert method == 'GET'
         if path.endswith('/orders-history'):
-            data = [OPEN, CLOSE]
+            data = self.orders
         elif path.endswith('/bills'):
             data = self.bills
         else:
@@ -50,14 +52,12 @@ class Tests(unittest.TestCase):
         return m.recover_closed_position_baseline(Client(fill_time, bill_time), copy.deepcopy(STATE),
                                                    ROW, BEGIN, [ROW], REC, {})
 
-    def test_fill_precedes_position_reports_exact_difference_and_halts(self):
+    def test_three_ms_owned_opening_records_offset_without_halt(self):
         value, detail = self.recover(START - 3, START)
-        self.assertIsNone(value)
-        self.assertEqual(detail['reason'], 'bill_time_unverified')
-        d = detail['time_diagnostic']
-        self.assertEqual(d['violations'], ['fill_before_position_creation'])
+        self.assertEqual(value, 0)
+        self.assertTrue(detail['ok'])
+        d = detail['verified_time_offsets'][0]
         self.assertEqual(d['fill_minus_position_created_ms'], -3)
-        self.assertEqual(d['bill_time_ms'], START)
         self.assertEqual(d['fill_time_ms'], START - 3)
         self.assertEqual(d['position_created_ms'], START)
         self.assertEqual(d['billId'], '1')
@@ -87,10 +87,64 @@ class Tests(unittest.TestCase):
         self.assertEqual(detail['component_totals']['realizedPnl'], '10')
         self.assertEqual(detail['verified_time_offsets'][0]['fill_minus_position_created_ms'], -1)
 
-    def test_two_ms_still_halts(self):
+    def test_two_ms_owned_opening_no_longer_halts(self):
         value, detail = self.recover(START - 2, START)
+        self.assertEqual(value, 0)
+        self.assertTrue(detail['ok'])
+
+    def test_no_arbitrary_millisecond_cutoff_after_identity_and_totals_match(self):
+        for offset in (1, 2, 3, 50, 1000, 5000, 60000, 1800000):
+            with self.subTest(offset=offset):
+                client = Client(START-offset, START)
+                client.orders[0]['cTime'] = str(START-offset-1000)
+                value, detail = m.recover_closed_position_baseline(client, STATE, ROW, BEGIN, [ROW], REC, {})
+                self.assertEqual(value, 0)
+                self.assertTrue(detail['ok'])
+                self.assertEqual(detail['verified_time_offsets'][0]['fill_minus_position_created_ms'], -offset)
+
+    def test_extended_opening_window_cannot_overlap_another_position(self):
+        previous = dict(ROW, posId='other-pos', cTime=str(START-1000), uTime=str(START-1))
+        value, detail = m.recover_closed_position_baseline(Client(START-3, START), STATE,
+                                                          ROW, BEGIN, [previous, ROW], REC, {})
         self.assertIsNone(value)
-        self.assertEqual(detail['reason'], 'bill_time_unverified')
+        self.assertEqual(detail['reason'], 'opening_window_overlaps_position')
+
+    def test_extended_opening_window_cannot_include_foreign_open_fill(self):
+        client = Client(START-3, START)
+        client.orders.append(dict(OPEN, ordId='foreign', clOrdId='', accFillSz='1', fillTime=str(START-2)))
+        value, detail = m.recover_closed_position_baseline(client, STATE, ROW, BEGIN, [ROW], REC, {})
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'opening_window_foreign_fill')
+
+    def test_successful_offset_summary_is_nonblocking(self):
+        _, detail = self.recover(START-3, START)
+        summary = m.format_cycle_summary(dict(status='WAIT_NEXT_BAR', daily_pnl=dict(ok=True, pnl=10,
+            positions=[dict(instId=INST, recovery=detail)])))
+        self.assertIn('訂單及帳單已核對一致，不因此停單', summary)
+
+    def test_history_pagination_covers_original_entry_creation(self):
+        state = copy.deepcopy(STATE)
+        state['ledger'][CL]['created_ms'] = START-60000
+        class Pages(Client):
+            pages = 0
+            def private_req(self, method, path, params):
+                if path.endswith('/positions-history'):
+                    self.pages += 1
+                    if self.pages == 1:
+                        filler = dict(ROW, instId='OTHER-USDT-SWAP', posSide='long',
+                                      cTime=str(START-10000), uTime=str(START-10000))
+                        return dict(code='0', data=[ROW]+[filler]*99)
+                    return dict(code='0', data=[])
+                return super().private_req(method, path, params)
+        client = Pages(START-3, START)
+        previous_clock, previous_log = m.now_taipei, m.log
+        try:
+            m.now_taipei = lambda: datetime.datetime.fromtimestamp((BEGIN+60000)/1000, m.TZ_TAIPEI)
+            m.log = lambda *args, **kwargs: None
+            m.check_daily_realized_pnl(client, state, REC)
+            self.assertEqual(client.pages, 2)
+        finally:
+            m.now_taipei, m.log = previous_clock, previous_log
 
     def test_one_ms_crosses_taipei_midnight_still_halts(self):
         start = BEGIN - m.DAY_MS
