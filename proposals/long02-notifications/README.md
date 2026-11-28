@@ -1,3 +1,5 @@
+> 最新掛單／撤單通知交付：OPT01 `1.3.5-TELEGRAM-ORDER-NOTICES`、Long02 `Long02-QUIET-ZH-1.2-ORDER-NOTICES`。本次91項離線測試通過，詳見[新增行為、版本雜湊與驗證](../telegram-notifications/ORDER_NOTICES.md)。下方保留此前成交／平倉通知交付紀錄供追溯；目前檔案以新增說明的版本及SHA為準。
+
 # Long02 簡短繁體中文與 Telegram 成交回報
 
 版本 `Long02-QUIET-ZH-1.1-TELEGRAM`，SHA-256 `68f0ae87819c29e78973226a8f07843fa8b69b75d281961684a8b2616cd7d8b5`。交易策略版本仍來自原 `long02_risk.py`。

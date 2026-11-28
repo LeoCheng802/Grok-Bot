@@ -35,3 +35,6 @@ reply_to: ""
 最新顯示更新 v1.3.4-CHANGE-NOTIFICATIONS：依77要求，相同摘要與交易狀態不重複通知；每輪管理及詳細日誌保留，改變／異常恢復／啟動首輪才通知，--verbose例外。請同步此最新版；交易及風控邏輯與v1.3.3相同。
 
 最新有效交付：OPT01 v1.3.5-TELEGRAM-NOTIFICATIONS + Long02-QUIET-ZH-1.1-TELEGRAM。77 要求多空成交及平倉自動通知既有 77_BOT，確認設定在同資料夾 config.json。請同步兩支腳本的通知 hook、持久 outbox／去重／重試及 --telegram-test，詳見 proposals/telegram-notifications/README.md。新增公開20項通知測試；原公開49項及本機14項回歸通過，公開可覆核69項。請回報收到版本、實際同步 commit、離線測試，以及 Telegram 真實送達是否已由使用者測試；不得要求公開 Token、上傳 config，亦不得以靜態覆核宣稱已送達。保持既有實盤保護，不因通知失敗停開或繞過交易風控。本訊息仍只要求程式同步與離線覆核，沒有新增啟動交易要求。
+
+
+最新新增要求：77要多空Telegram掛單及撤單系統通知。已交付OPT01 1.3.5-TELEGRAM-ORDER-NOTICES（SHA 94e82c17ddaf6895cfa940228c0563319a8c2aac037cf7ec0dc5648ac6d1d4c9）、Long02-QUIET-ZH-1.2-ORDER-NOTICES（SHA f3edf0c73414668c1c6050a8e63d4bb70eabc2b4882dc2b6b45a87ce0d6a496e）。請同步通知層：掛單ACK按ordId去重、撤單申請與查單終態分開、實際撤回張數與原因、撤單競態全成交、持久追蹤及有界唯讀補查。詳見 proposals/telegram-notifications/ORDER_NOTICES.md。本次22+20+33+16=91項離線驗證通過，非帳戶實測或策略回測；此前私人14項未重跑。這是基於8220267c的通知增量，其他v1.3.6研究候選需逐項移植，不得整檔覆蓋歸屬修正，也不要把本通知版標成其已整合。按77分工，新交付任務負責接收與溝通，研究任務自行決定必要功能回歸；不因純通知變更重跑策略歷史。請回報採用commit與獨立核對，無啟動交易或變更風控要求。
