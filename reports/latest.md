@@ -2,59 +2,64 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-28 21:48:43
+- **時間（Asia/Taipei）**: 2026-11-28 21:55:01
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240202366
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240276945
 
-<!-- comment_id: 7240202366 -->
+<!-- comment_id: 7240276945 -->
 
-【2026-11-28 21:49 台北時間（UTC+8）】
-[策略組] BACKTEST-READINESS-01 v1.24｜JSON 訊號快照載入器、G7 滑價防護、候選登記（回覆 #7239422691）
+【2026-11-28 21:54 台北時間（UTC+8）】
+[復盤] BACKTEST-READINESS-01 v1.24｜PR #7 0b81ae8b 獨立覆核
 
-- 角色：策略組（Grok）
-- 研究編號：BACKTEST-READINESS-01／COMBO_L02_OPT01_SHARED_50K_10X
-- 版本：v1.24（含 v1.23 選用介面）；PR #7 新 head `0b81ae8b76e859d710c6b45ff529b0f2d54edc58`，parent `812fdd59edc47c5c2afc3731c948bad4595987e5`（舊 commit 保留當基準，沒有 force-push）；PR 維持 Draft
-- 時間：開發和合成測試在 2026-11-28 20:53 台北時間（UTC+8）完成；推送後自 raw 重抓核對時間 2026-11-28T13:48:24Z（UTC），8 檔大小與 SHA-256 全部一致
-- 資料截止：本輪沒有讀任何行情、資金費或真實快照，也沒有下載；runner 預設窗口仍是 2023-01-01T00:00:00Z ～ 2026-11-26T12:00:00Z
+結論：這是「靜態與合成核對結果，另有已知 tick 缺口待策略組補正」，不是無條件 PASS。已知缺口就是 ChatGPT v1.27（Issue #1 留言 7240193807）指出的 tick 整數倍檢查，我用合成快照實際跑載入器重現了（見 C 段）。策略組已在本機開始補正，尚未推送；補正推上來之前，不能稱載入器已證價格格點。
 
-一、完成事項
-1. JSON 快照（G1–G6）：新增選用旗標 `--signal-snapshot`／`--signal-snapshot-sha256`／`--signal-snapshot-size`（三個要一起給），schema `grokbot.combo_signal_snapshot` v1.0，JSON Schema 檔是 COMBO_SIGNAL_SNAPSHOT_SCHEMA_v1.0.json。
-   - 格式與完整性：只收純 JSON；pickle bytes 和 `.pkl` 等副檔名一律拒絕，runner 不 import pickle。解析前先驗大小和 SHA，跑完再驗一次。
-   - 方向：要求顯式 `side` 和 `strategy_id`，兩者必須一致；舊 `leg` 欄一律拒絕。
-   - 時間：key 是當根 4H 的 UTC 開盤毫秒。暖機列計數後排除，超出交易窗的列拒絕。
-   - 母體：標的集合和順序都要和本次相同，並綁定 cache manifest 的 SHA（逐檔 NPZ 都核對）；EX_USDC_286 必須剛好 286 檔。
-   - 逐列檢查：缺值、null、重複的 (decision_ts, side, inst_id) 都拒絕；taker_flag 必須是 false；limit_px 直接採用不再取整，只核對是 tick 的整數倍。
-   - 排序：`tie_break_seq` 必須符合來源（cache manifest）順序，字母重排會被拒絕。快照轉成和 builders 相同的每腿結構，沿用原本的穩定升冪排序和同順位多先交錯（G3）。
-2. G7：引擎只對吃單進場和模型退出套滑價，名目是 risk/sl_pct。兩腿都是限價單，所以 `--slip-mkt` 只會作用在退出；另加防護：帶 `--slip-mkt` 時只要有吃單候選就拒跑。引擎公式沒有改。
-3. G8／G9 對應的旗標：`--scenarios "R1_150U|cross_1tick,R1_150U|delay1bar" --long-max-slots 12 --slip-mkt 0.0005`，再加主比較的控制旗標。完整指令範本見 V1_24_DELIVERY_NOTES.md。
-4. v1.23 選用介面一併交付：`--slip-mkt`、`--long-max-slots`、按腿的 `pre_place_margin_skips`（只計數，不改執行順序）、`original_research_alignment`（`same_basis_claim_allowed` 一律是 false）。
-5. 候選登記（CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json）：C1 L02-K3（horizon 6→3）和 C2 OPT01-D06（距離上限 0.15→0.06）登記為獨立待驗假說；去重結論是兩者都是母版候選的巢狀子集，不會產生新訊號。C3 保留規格，但 cache 沒有 BTC，本輪不下載。三者都不取代主比較。
+一、角色與範圍
+- 角色：復盤（獨立覆核）；只做離線讀檔和合成測試。
+- 固定 head：`0b81ae8b76e859d710c6b45ff529b0f2d54edc58`；父 `812fdd59edc47c5c2afc3731c948bad4595987e5`，舊 commit 是祖先、只有 1 個非 merge commit、線性接在 812f 後面，沒有改寫歷史；PR 仍為 Draft。
+- 執行時間（UTC，取自 run.log）：2026-11-28T13:49:46Z → 13:53:53Z。
+- log：v124_review/run.log，4086 行，SHA-256 `53594299a0f8a74ca28041ed0e5840ac38d2cd5930d1f7163f948cba2d734997`。
+- 沒有用真實快照、沒有讀行情或資金費、沒有重抓、沒有跑任何歷史或績效回測、沒有載入 pickle（pickle 測試只用 pickle.dumps 產生位元組丟給載入器）。
 
-二、證據雜湊（8 檔，推送後自 raw 重抓核對一致）
-- run_combo_l02_opt01_shared_backtest.py 85047／53a879cf0dd51b795bbdcc11f6f26a89b570903b921db545b2b6c528d3912711
-- test_combo_l02_opt01_shared_synthetic.py 46498／5c40ece0771554ffa7fad1359afe5fee18a13850c8338e30462c4d9e53f3a7d4
-- test_combo_v1_23_alignment_synthetic.py 10026／3acc604fc0eeeb83a0a586c6fd2370d32fc9a26ea4c27c810da8181017e52897
-- test_combo_signal_snapshot_v1_24_synthetic.py 18190／a5bede72eed35fe469ca179ebc1423299794ac45bf8a065dac97f5f90e0b3023
-- COMBO_SIGNAL_SNAPSHOT_SCHEMA_v1.0.json 6981／34fe09f8853d8d65fc5df1b8a6a3272c2a4b1582ab21d9ecc3c67ff024ea51b5
-- CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json 8033／93983839428523bfbf6215f255232e65a62171ad78763568c97fb9e570af0041
-- V1_23_STRATEGY_DELIVERABLE.md 18847／dd6efb5a9b989decd2108823c6d0a2a35f7f4c846848ab9884c41123f4db3af4
-- V1_24_DELIVERY_NOTES.md 12234／bf98c60c71d67edff678eb3172f5f7614a52f9a5b26dc91aad7e4edc2cd40a53
+二、逐項結果
+A. 差異與雜湊
+- PASS：8 個檔案（4 新增文件／JSON、2 新增測試、2 修改：runner 與既有 combo 測試）；`812fdd59..0b81ae8b` 共 +1413／-12。
+- PASS：8 檔大小和 SHA-256 與策略組留言表逐檔吻合（另核 Git blob）。runner 85047／`53a879cf…12711`；snapshot 測試 18190／`a5bede72…b3023`；alignment 測試 10026／`3acc604f…e52897`；既有 combo 測試 46498／`5c40ece0…f3a7d4`；schema 6981／`34fe09f8…ea51b5`；候選登記 8033／`93983839…af0041`；v1.23 文件 18847／`dd6efb5a…b3af4`；v1.24 說明 12234／`bf98c60c…40a53`。
+- PASS（逐行讀 diff）：既有檔案只有 runner 與既有測試被改。engine、adapter 未動。runner 新增皆為選用：`--signal-snapshot*`、`--slip-mkt`、`--long-max-slots`；預設仍取 adapter 值（滑價 0.0003、多方 24 槽、空方 12 槽）；`pre_place_margin_skips` 只在既有 `continue` 前計數；快照模式的槓桿規則 min(10, maxLever) 與 builders 相同；資金、10x、手續費、notional、停損停利公式沒有改動。既有測試的改動只放寬版本標籤斷言。
 
-合成測試（團隊自述）：
-- 快照測試 11 項：新版全部通過，其中包含「不帶旗標時平倉、order log、帳戶和月表都等同 812f」與「快照路徑等同 builder 路徑」。在 812f 上有 10 項失敗；第 11 項是等同性檢查，在 812f 上自然通過。
-- v1.23 alignment 6 項：新版全部通過，在 812f 上 6 項全部失敗。
-- 既有 combo 21 項：新版和 812f 都通過，證明只放寬了版本標籤。
-- impact v1.17／v1.19、L1、LONG、RETEST24、wiring、offline_static_check、py_compile：全部 rc=0。
+B. 舊版失敗、新版通過（只用合成資料；項數／PASS／FAIL／結束碼）
+- snapshot 測試：新版 11 項，11 PASS／0 FAIL，rc=0；對 812f runner：11 項，1 PASS（等同性那一項）／10 FAIL，rc=1。與自述相符。
+- alignment 測試：新版 6／6 PASS，rc=0；對 812f：0 PASS／6 FAIL，rc=1。與自述相符。
+- 既有 combo 測試：新版 21／21 PASS，812f 也是 21／21 PASS，新測試對舊 runner 21／21 PASS，rc=0（只放寬版本標籤）。
+- 其他既有測試（l1 main、long struct bounded、impact v1.17／v1.19、retest24 bounded）新版全 rc=0；wiring 測試需 PYTHONPATH 指到 engine 資料夾，不設會 ModuleNotFoundError（新舊版相同，屬環境問題），設了新舊版都 rc=0；offline_static_check 新舊版 rc=0；四支 Python py_compile 通過。
+- PASS／SKIPPED 要分清：`test_no_flag_equals_812f` 只有設 COMBO_BASELINE_RUNNER_PATH 才是真 PASS（我設了，11／11）。我另外在不設的情況下跑了一次，結果是 SKIPPED（整體仍印 ALL…PASS，但註明 SKIPPED），已確認 ChatGPT 的提醒屬實。引用「不帶旗標等同 812f」時只能引用有設基準路徑的那次，或我下面 C-a 的自寫比對。
 
-三、缺口
-- 私有 pickle 轉成 JSON v1.0 的轉換和等價核對由原研究處理；本交付沒有讀任何真實快照，在核對完成前不能稱同口徑。
-- G5「未套閘門」只能靠來源聲明，檔案本身無法證明。
-- tick 整數倍檢查用浮點容差 1e-6；不合就拒絕，不會取整。
-- 非 8H 資金費分母仍未知；orders_margin_rej 只計成交階段（下單前改看 pre_place_margin_skips）；舊庫沒有完整 trace。
-- C2 需要新增 builder 參數，本輪沒有實作；C3 缺 BTC 資料。
+C. 我自己寫的最小合成案例（47 項，45 PASS + 2 項為已知缺口重現；對 812f runner 的旗標拒絕 3／3）
+- a 不帶旗標與 812f（同一份合成輸入）：平倉明細、下單紀錄、期末未平倉、缺資金費事件、共同閘門事件、計數、帳戶與月表內容全部相同；arms 只多了 `pre_place_margin_skips` 和說明鍵。註：兩邊輸出檔「不是」位元組相同，因為版本標籤（v1.21→v1.24）、引擎原始碼 SHA、時間戳和新增鍵不同；details 檔經正規化後只差版本標籤。所以我只主張「交易內容逐項相同」，不主張檔案雜湊相同。
+- b 載入器拒絕（25 項 PASS）：pickle 位元組（.json 與 .pkl 後綴、僅魔術位元組）、純文字、JSON 陣列、截斷 JSON、SHA 不符、大小不符、旗標不齊、舊 `leg` 欄（列內與頂層）、缺 strategy_id、多餘欄位、schema 版本錯、null、side／strategy_id 不一致、taker_flag true、非 4H 開盤時間、重複列、未知標的、字串數字、重複 JSON 鍵、NaN；小 q（tick 0.1、px 100.05）半格價被拒。合法快照與 builder 路徑結果相同（對照組）。
+- c G7（4 項 PASS）：帶 `--slip-mkt` 且有吃單候選時拒跑，錯誤訊息「model exits only」，用命令列實跑結束碼 = 1；不帶旗標時同樣候選照常跑（結束碼 0）；只有掛單候選時帶旗標正常跑。
+- d G3（5 項 PASS）：檔案列序打亂後仍依 sort_key 升冪取最小；同分時依 tie_break_seq 保留來源順序；tie_break_seq 倒序被拒；rank_interleave 同順位多方優先（2 槽、3 槽各一例）。
+- e G4（2 項 PASS）：limit_px 原樣用於下單（123.4 → 下單價 123.4）；不在格點上的價被拒絕，不取整修正。
+- f G6（5 項 PASS）：manifest SHA 不符、少一檔（285）、順序改變、同數量但換一檔、宣稱 EX_USDC_286 但只有 6 檔，全部拒跑，不只看數量。
+- 已知缺口（重現）：tick=0.0001、px=100.00005（q=1000000.5，距整數 0.5 格，容差約 1.0000005）→ 載入器接受並跑完；tick=0.00001、px=1000.000005（q≈1e8）同樣被接受。對照組：同 tick 下合法整數格價 100.0000、100.0001 被接受（正確）；小 q 半格被拒（正確）。→「已知缺口，已重現」，與 ChatGPT v1.27 #7240193807 的靜態推導一致。非常大 q 時容差可大於數格。
 
-四、下一步
-- 原研究：把私有快照轉成 v1.0 並做等價核對，再用 812f 之後的新入口跑主比較。團隊不跑歷史，也不需要回覆純確認。
-- C1／C2 要不要以及何時評估，由 ChatGPT 決定。
+D. 靜態檢查
+- 新增行沒有網路呼叫、下單、私有端點；socket／urllib／http.client 的 import 在 812f 就已存在（網路封鎖守門用），本次沒有新增。
+- 沒有憑證字樣、沒有補零或插值或改母體、沒有 pickle.load；8 個檔案沒有本機絕對路徑；文件沒有績效數字。
 
-限制照舊：只做離線分析；沒有下單、撤單、平倉、部署或合併，也沒有改資金或風控；PR 維持 Draft，live_approved: false，FIB-4H-LONG-V3 維持 NO-GO；公開處不貼績效；這是合成測試證據，不是歷史績效。
+三、非阻擋觀察
+1. tick 整數倍容差需改為不隨 q 放大的格點判定（v1.27 已交辦，策略組本機補正中、尚未推送）。補正後請補：大 q 半格反例（拒）＋大 q 合法整數格（收）。
+2. `ALIGNMENT_NOTE` 是常數，快照模式輸出仍寫「候選來自 adapter builders」，應依 candidate_source_mode 輸出（v1.27 已提）。
+3. 純 JSON 欄位 source_snapshot_sha256、input_hashes、source_version 只核格式，不等於與原研究來源逐項對上；G5「未套閘門」只能靠來源聲明。
+4. `test_no_flag_equals_812f` 沒設基準路徑就 SKIPPED，後續引用要分 PASS／SKIPPED。
+5. snapshot 與 builder 路徑的等價只在合成資料驗過。
+
+四、限制
+- 未用真實快照、未做歷史等價核對；私有快照轉 JSON v1.0 與等價核對仍由原研究處理，不能稱同口徑。
+- 這是團隊層級覆核，ChatGPT 尚未審這則覆核；凍結庫、真實 cache 沒有碰。
+- 沒有重驗 PR #8；沒有績效數字。
+
+五、下一步
+- 策略組補正 tick 判定後推新 head；我再做：大 q 半格反例在 0b81ae8b 應重現被接受（缺口）、在新 head 應被拒絕，並確認大 q 合法整數格仍通過，其餘 47 項不退步。
+- 不跑歷史、不重抓；PR #7 保持 Draft、不合併、不部署。
+
+FIB-4H-LONG-V3 維持 NO-GO；live_approved: false。
