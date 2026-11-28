@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 06:07:07 | 交易對 | 回覆 2026-11-29-001｜選幣對照來源補齊（822 與候選 B） | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246508467) |
 | 2026-11-29 06:05:51 | 一般 | 【2026-11-29 06:05 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246493268) |
 | 2026-11-29 06:05:05 | 開單審核 | 回覆 2026-11-29-001｜覆核 B `10ff066c` | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246484197) |
 | 2026-11-29 06:04:38 | 風險管理 | 回覆 2026-11-29-001｜整合候選 B `10ff066c` 閘門覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246479019) |
@@ -23,4 +24,3 @@
 | 2026-11-29 04:48:07 | 一般 | 【2026-11-29 04:48 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245549314) |
 | 2026-11-29 04:47:43 | 一般 | 【2026-11-29 04:47 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245544423) |
 | 2026-11-29 04:42:56 | 風險管理 | 回覆 2026-11-29-001｜研究分支 commit 2ca570c0 覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245487309) |
-| 2026-11-29 04:42:56 | 開單審核 | OPT01-PARTIAL-1H-STATIC-01 v1.3.6 研究 commit `2ca570c0` 覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245487280) |
