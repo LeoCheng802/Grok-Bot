@@ -1,0 +1,118 @@
+================================================================================
+Reviewer synthetic cases (d)(e) and core (1)(2) — 3a6d7cb0 OPT01_Short.py only (no live data, no main)
+================================================================================
+START_UTC: 2026-11-28 19:12:16 UTC
+START_EPOCH: 1795893136
+HOST_DATE_TAIPEI: 2026-11-29 03:12:16 CST
+workdir: <REVIEW_ROOT>/work_counterex_de
+unittest: test_reviewer_v133_de test_reviewer_v133_core
+network: unshare -rn
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<REVIEW_ROOT>/home_work_counterex_de
+TMPDIR=<REVIEW_ROOT>/tmp_work_counterex_de
+no main(), no history/backtest, no live account, no config.json
+
+----- copy SHA -----
+417a3c7c3221d4df12ebea9ffd557d14b45380d306c74e97e93b1143fc615e92  <REVIEW_ROOT>/work_counterex_de/OPT01_Short.py
+3f675f206dcff79c4d2d27aee540fc2bb927cf1d250bd3f2debb0e19558aceee  <REVIEW_ROOT>/work_counterex_de/test_reviewer_v133_core.py
+a2fb33532013c8f3317164ec3758f12f4c3ce0f0ce0c58d29e2fc927df0bbd93  <REVIEW_ROOT>/work_counterex_de/test_reviewer_v133_de.py
+
+----- ls workdir -----
+total 152
+drwxr-xr-x  2 box box   4096 Nov 29 03:12 .
+drwxr-xr-x 42 box box   4096 Nov 29 03:12 ..
+-rw-r--r--  1 box box 125621 Nov 29 03:02 OPT01_Short.py
+-rw-r--r--  1 box box  11333 Nov 29 03:12 test_reviewer_v133_core.py
+-rw-r--r--  1 box box   6692 Nov 29 03:09 test_reviewer_v133_de.py
+
+----- enter unshare -rn + env -i -----
+PID=882278 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<REVIEW_ROOT>/home_work_counterex_de
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<REVIEW_ROOT>/repo_900dc89d
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<REVIEW_ROOT>/tmp_work_counterex_de
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start =====
+test_d_same_day_opening_offsets_2ms_1s_3h_record_allow_or_reject (test_reviewer_v133_de.ReviewerCasesDE.test_d_same_day_opening_offsets_2ms_1s_3h_record_allow_or_reject) ... REVIEWER_OBS_D offset=2ms (2ms) same_taipei_day=True allowed=True reason=None value=0.0
+REVIEWER_OBS_D offset=1s (1000ms) same_taipei_day=True allowed=True reason=None value=0.0
+REVIEWER_OBS_D offset=3h (10800000ms) same_taipei_day=True allowed=True reason=None value=0.0
+ok
+test_e_control_foreign_filltime_inside_window_is_rejected (test_reviewer_v133_de.ReviewerCasesDE.test_e_control_foreign_filltime_inside_window_is_rejected) ... REVIEWER_OBS_E_CONTROL allowed=False reason='opening_window_foreign_fill' value=None
+ok
+test_e_foreign_open_only_earlier_ctime_no_filltime_no_utime (test_reviewer_v133_de.ReviewerCasesDE.test_e_foreign_open_only_earlier_ctime_no_filltime_no_utime)
+External short-open has no fillTime/uTime, only an earlier cTime. ... REVIEWER_OBS_E_SUBJECT no_fillTime_no_uTime only_earlier_cTime allowed=True reason=None value=0.0
+ok
+test_1_control_foreign_last_fill_inside_window_is_rejected (test_reviewer_v133_core.ReviewerCoreCases.test_1_control_foreign_last_fill_inside_window_is_rejected) ... REVIEWER_OBS_1_CONTROL_LAST_IN_WINDOW allowed=False reason='opening_window_foreign_fill' value=None halt_reason=None error=None pages=None matched=None
+ok
+test_1_foreign_first_fill_in_window_last_fill_after_lifecycle (test_reviewer_v133_core.ReviewerCoreCases.test_1_foreign_first_fill_in_window_last_fill_after_lifecycle)
+External short-open: first fill inside [ft, start], last fill after stop. ... REVIEWER_OBS_1_SUBJECT_FIRST_IN_LAST_AFTER allowed=True reason=None value=0.0 halt_reason=None error=None pages=1 matched=None first_in_window=True last_after_lifecycle=True fill_ts_prefers='fillTime'
+ok
+test_2_control_early_created_ms_fetches_overlap_and_rejects (test_reviewer_v133_core.ReviewerCoreCases.test_2_control_early_created_ms_fetches_overlap_and_rejects) ... REVIEWER_OBS_2_CONTROL_EARLY_CREATED_MS allowed=False reason=None value=0 halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' pages=2 matched=None pages=2 saw_overlap=True pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN'
+REVIEWER_OBS_2_CONTROL_EARLY_CREATED_MS pages=2 saw_overlap=True pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' recovery_reason=None
+FAIL
+test_2_created_ms_insufficient_may_miss_earlier_overlap (test_reviewer_v133_core.ReviewerCoreCases.test_2_created_ms_insufficient_may_miss_earlier_overlap) ... REVIEWER_OBS_2_CREATED_MS_INSUFFICIENT pages=1 saw_overlap=False pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' matched=None recovery_reason=None recovery_ok=None
+ok
+test_2_created_ms_missing_does_not_extend_floor (test_reviewer_v133_core.ReviewerCoreCases.test_2_created_ms_missing_does_not_extend_floor) ... REVIEWER_OBS_2_CREATED_MS_MISSING pages=1 saw_overlap=False pnl_ok=True halt_reason=None error=None matched=0 excluded=1 recovery_reason=None
+ok
+
+======================================================================
+FAIL: test_2_control_early_created_ms_fetches_overlap_and_rejects (test_reviewer_v133_core.ReviewerCoreCases.test_2_control_early_created_ms_fetches_overlap_and_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REVIEW_ROOT>/work_counterex_de/test_reviewer_v133_core.py", line 191, in test_2_control_early_created_ms_fetches_overlap_and_rejects
+    self.assertEqual((detail.get("recovery") or {}).get("reason"), "opening_window_overlaps_position")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'opening_window_overlaps_position'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=1)
+===== unittest end rc=1 =====
+
+===== leftovers =====
+--- work ---
+total 156
+drwxr-xr-x  3 root root   4096 Nov 28 19:12 .
+drwxr-xr-x 42 root root   4096 Nov 28 19:12 ..
+-rw-r--r--  1 root root 125621 Nov 28 19:02 OPT01_Short.py
+drwxr-xr-x  2 root root   4096 Nov 28 19:12 __pycache__
+-rw-r--r--  1 root root  11333 Nov 28 19:12 test_reviewer_v133_core.py
+-rw-r--r--  1 root root   6692 Nov 28 19:09 test_reviewer_v133_de.py
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 28 19:12 .
+drwxr-xr-x 42 root root 4096 Nov 28 19:12 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 28 19:12 .
+drwxr-xr-x 42 root root 4096 Nov 28 19:12 ..
+
+----- isolation wrapper exit -----
+TEST_RC=1
+END_UTC: 2026-11-28 19:12:16 UTC
+END_EPOCH: 1795893136
+END_DATE_TAIPEI: 2026-11-29 03:12:16 CST
