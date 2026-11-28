@@ -1,0 +1,90 @@
+"""Synthetic timestamp diagnostics; no account files, credentials or network."""
+import copy
+import importlib.util
+import socket
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location('opt01_diag', Path(__file__).with_name('OPT01_Short.py'))
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+def deny(*args, **kwargs):
+    raise AssertionError('Network prohibited')
+
+socket.socket.connect = deny
+BEGIN = 1795881600000
+START = BEGIN - 3600000
+STOP = BEGIN + 60000
+CL = 'OP01R12026112808020800000001'
+INST = 'TEST-USDT-SWAP'
+m.now_ms = lambda: STOP + 60000
+ROW = dict(instId=INST, posId='synthetic-pos', posSide='short', mgnMode='cross', type='2',
+           cTime=str(START), uTime=str(STOP), pnl='10', fee='0', fundingFee='0',
+           realizedPnl='10', openMaxPos='10', closeTotalPos='10')
+OPEN = dict(instId=INST, ordId='synthetic-open', clOrdId=CL, side='sell', posSide='short', tdMode='cross')
+CLOSE = dict(OPEN, ordId='synthetic-close', clOrdId='', side='buy')
+STATE = dict(ledger={CL: dict(OPEN, strategy_family='OPT01')}, intents={})
+REC = dict(ok=True, positions=[], ownership_unknown=[])
+
+class Client:
+    def __init__(self, fill_time, bill_time):
+        self.bills = [
+            dict(billId='1', instId=INST, instType='SWAP', ccy='USDT', ts=str(bill_time),
+                 fillTime=str(fill_time), subType='4', ordId='synthetic-open', pnl='0', fee='0', balChg='0', sz='10'),
+            dict(billId='2', instId=INST, instType='SWAP', ccy='USDT', ts=str(STOP),
+                 fillTime=str(STOP), subType='6', ordId='synthetic-close', pnl='10', fee='0', balChg='10', sz='10')]
+
+    def private_req(self, method, path, params):
+        assert method == 'GET'
+        if path.endswith('/orders-history'):
+            data = [OPEN, CLOSE]
+        elif path.endswith('/bills'):
+            data = self.bills
+        else:
+            raise AssertionError(path)
+        return dict(code='0', data=copy.deepcopy(data))
+
+class Tests(unittest.TestCase):
+    def recover(self, fill_time, bill_time):
+        return m.recover_closed_position_baseline(Client(fill_time, bill_time), copy.deepcopy(STATE),
+                                                   ROW, BEGIN, [ROW], REC, {})
+
+    def test_fill_precedes_position_reports_exact_difference_and_halts(self):
+        value, detail = self.recover(START - 3, START)
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'bill_time_unverified')
+        d = detail['time_diagnostic']
+        self.assertEqual(d['violations'], ['fill_before_position_creation'])
+        self.assertEqual(d['fill_minus_position_created_ms'], -3)
+        self.assertEqual(d['bill_time_ms'], START)
+        self.assertEqual(d['fill_time_ms'], START - 3)
+        self.assertEqual(d['position_created_ms'], START)
+        self.assertEqual(d['billId'], '1')
+
+    def test_bill_precedes_fill_reports_exact_difference_and_halts(self):
+        value, detail = self.recover(START + 9, START + 2)
+        self.assertIsNone(value)
+        d = detail['time_diagnostic']
+        self.assertEqual(d['violations'], ['bill_before_fill'])
+        self.assertEqual(d['bill_minus_fill_ms'], -7)
+        result = dict(status='HALT_PNL_UNKNOWN', daily_pnl=dict(ok=False, instId=INST,
+                      error='cross_day_baseline_missing', recovery=detail))
+        summary = m.format_cycle_summary(result)
+        self.assertIn('帳單時間比成交時間早 7 毫秒', summary)
+        self.assertIn('維持暫停', summary)
+
+    def test_equal_timestamps_remain_valid(self):
+        value, detail = self.recover(START, START)
+        self.assertEqual(value, 0)
+        self.assertTrue(detail['ok'])
+        self.assertNotIn('time_diagnostic', detail)
+
+    def test_old_log_without_diagnostic_still_renders(self):
+        summary = m.format_cycle_summary(dict(status='HALT_PNL_UNKNOWN', daily_pnl=dict(
+            ok=False, error='cross_day_baseline_missing', recovery=dict(ok=False, reason='bill_time_unverified'))))
+        self.assertIn('帳單、成交與持倉時間核對未通過', summary)
+        self.assertNotIn('毫秒', summary)
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

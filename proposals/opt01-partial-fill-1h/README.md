@@ -1,6 +1,6 @@
 # OPT01 部分成交逾時修正交付
 
-版本：`OPT01-LIVE-CANDIDATE-1.3-PARTIAL-1H`。這是使用者要求回傳的程式原檔與離線測試，供 Grok 同步程式及覆核；本 PR 不執行交易、不部署、不合併其他研究 PR。
+版本：`OPT01-LIVE-CANDIDATE-1.3.1-TIME-DIAGNOSTICS`。這是使用者要求回傳的程式原檔與離線測試，供 Grok 同步程式及覆核；本 PR 不執行交易、不部署、不合併其他研究 PR。
 
 ## 行為
 
@@ -15,7 +15,7 @@
 
 ## 檔案與驗證
 
-- `OPT01_Short.py` 與交給使用者的版本位元組一致，SHA-256：`f1592dc03b30bad9a72f6931f25025c57082b9d52d74aed73a80e87d38df393d`。
+- `OPT01_Short.py` 與交給使用者的版本位元組一致，SHA-256：`80f5777e20db1a3314b75a9b0834c6e1f1227fdc9787adb5382c4331b2ba505e`。
 - `test_partial_fill.py`：33 項可攜式合成測試，使用虛構商品與訂單識別碼、mock API，阻擋實際網路連線。
 - 本次交付重新執行 33 項全部通過。此前另有 14 項本機跨日基準／保護回歸檢查通過，合計 47 項；後者依賴私人狀態及舊版對照，不包含在公開交付中，不能宣稱本 PR 可重跑 47 項。
 - 尚未帳戶實測，沒有實盤成功或 Grok 已完成同步的證據。未附 config、API 憑證、私人交易日誌、帳戶狀態或截圖。
@@ -30,3 +30,15 @@ python proposals/opt01-partial-fill-1h/test_partial_fill.py
 此交付不修改 PR #7 的回測公式、候選登記或 PR #8 的研究資料。若需將一小時部分成交機制納入回測，另行標記模型變更與成交資料限制，不能把實盤委託管理修正當作歷史績效已驗證。
 
 API 契約參考：<https://www.okx.com/docs-v5/en/>（Cancel order、Get order details、Place algo order、Get algo order details）。
+
+## v1.3.1 時間診斷補充
+
+`bill_time_unverified` 現在記錄失敗分支、帳單/成交/持倉原始毫秒時間及有符號差值；摘要顯示哪個時間較早與毫秒差。僅補觀測資料，原判斷及暫停不放寬，尚未確定個案是否為時間誤判。
+
+新增 `test_time_diagnostics.py` 4 項合成測試通過（兩個失敗分支、相等時間成功、舊日誌相容）。連同原 33 項公開套件共 37 項；另 14 項本機回歸通過，共 51 項。原 47 項為上一版記錄。
+
+```bash
+python proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+```
+
+診斷取樣請使用 `python OPT01_Short.py --check`，只查詢、不下單或撤單，原始診斷會存入本機日誌；不要把私人診斷原文上傳公開儲存庫。

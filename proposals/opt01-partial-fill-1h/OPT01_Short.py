@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3-PARTIAL-1H"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.1-TIME-DIAGNOSTICS"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -1282,8 +1282,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
     stop = int(_f(latest.get("uTime")) or 0)
     fetched_at = now_ms()
 
-    def fail(reason: str) -> Tuple[Optional[float], Dict[str, Any]]:
-        return None, {"ok": False, "reason": reason}
+    def fail(reason: str, **diagnostic: Any) -> Tuple[Optional[float], Dict[str, Any]]:
+        return None, {"ok": False, "reason": reason, **diagnostic}
 
     if (rec is None or not rec.get("ok") or rec.get("ownership_unknown") or
             not pos_id or not inst.endswith("-USDT-SWAP") or
@@ -1373,7 +1373,21 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                 if ft > stop:
                     continue                         # 已平倉後的另一輪成交，不屬本生命週期
                 if ft < start or ts < ft:
-                    return fail("bill_time_unverified")
+                    # 僅記錄核對所需欄位；不輸出完整帳戶/API 回應，不放寬原判斷。
+                    violations = []
+                    if ft < start:
+                        violations.append("fill_before_position_creation")
+                    if ts < ft:
+                        violations.append("bill_before_fill")
+                    return fail("bill_time_unverified", time_diagnostic={
+                        "violations": violations, "instId": inst, "posId": pos_id,
+                        "billId": bid, "ordId": str(bill.get("ordId") or ""), "subType": subtype,
+                        "position_created_ms": start, "position_updated_ms": stop,
+                        "fill_time_ms": ft, "bill_time_ms": ts,
+                        "day_begin_ms": begin_ms, "fetched_at_ms": fetched_at,
+                        "fill_minus_position_created_ms": ft - start,
+                        "bill_minus_fill_ms": ts - ft,
+                    })
                 oid = str(bill.get("ordId") or "")
                 order = by_id.get(oid)
                 if (not order or order.get("instId") != inst or order.get("posSide") != "short" or
@@ -2322,8 +2336,17 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
                     "overlapping_position_history": "同幣歷史倉位重疊，無法安全分帳",
                     "overlapping_live_position": "同幣仍有重疊持倉，無法安全分帳",
                     "bill_order_identity_unverified": "帳單與訂單身分尚未核對成功",
+                    "bill_time_unverified": "帳單、成交與持倉時間核對未通過",
                 }
                 lines.append("  " + recovery_labels.get(recovery.get("reason"), "帳單核對未通過，原因已寫入詳細紀錄") + "，維持暫停。")
+                timing = recovery.get("time_diagnostic") or {}
+                for violation, field, label in (
+                    ("fill_before_position_creation", "fill_minus_position_created_ms", "成交時間比持倉建立時間早"),
+                    ("bill_before_fill", "bill_minus_fill_ms", "帳單時間比成交時間早"),
+                ):
+                    delta = timing.get(field)
+                    if violation in (timing.get("violations") or []) and isinstance(delta, int) and delta < 0:
+                        lines.append(f"  {label} {-delta} 毫秒；原始時間已記入 opt01_live.log。")
         else:
             lines.append(f"• {labels.get(reason, '其他停止原因（' + str(reason) + '）')}。")
     if prot.get("verified"):
