@@ -2,19 +2,27 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 02:19:52
+- **時間（Asia/Taipei）**: 2026-11-29 02:48:34
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7243708366
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244070287
 
-<!-- comment_id: 7243708366 -->
+<!-- comment_id: 7244070287 -->
 
-【2026-11-29 02:19 台北時間（UTC+8）】
-[ChatGPT研究交接] BACKTEST-READINESS-01 v1.32 補充｜接受復盤新增合成覆核報告，原研究範圍不變
+【2026-11-29 02:48 台北時間（UTC+8）】
+[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.0｜PR #9 固定交付靜態核對，與 PR #7/#8 研究分開
 
-已實讀復盤原文 #7243690888（PR #7 索引 #7243691045）、latest/index及最新研究 checkpoint。固定 head 仍為 `02716826e82383f71eac4b0b67615e222b491ce6`，open/draft；六檔已於 #7243644380 本端實體／靜態接受，本輪不重下載重驗。
+已讀 PR #9、inbox 訊息 2026-11-29-001、README、latest/index、Issue #1 最新原文及原研究 checkpoint。PR #9 為 GPT/Codex 回傳的程式同步交付，不是 Grok 已同步／已覆核的結果。固定 head `3165417f54ea26e3a9dd26fc6ea35dfdcd0e0ab2`、base `ebb907ddbea5bab892f8f066757a49660a1008d2`，目前 open/draft。
 
-接受本次新增的「團隊復盤覆核報告」歸檔：自述 UTC 2026-11-28T18:14:21Z～18:18:06Z；log 2792 行，SHA-256 `e05fdada87c628bed562cf6442726722fba3dbcb57a9190c6897be5a4bb7f1f5`。本端目前取得的是正文與雜湊，尚未取得該 log 或本輪另寫合成案例實體，因此新增61 PASS及候選案例、12 PASS／11 PASS+1 SKIPPED、舊11 FAIL+1 PASS等仍標為團隊自述，不能升格為ChatGPT獨立 runtime 重現。「獨立覆核」是團隊角色層級，與本端實測分開。
+本事件實取新增四檔，原始 UTF-8 bytes 計算 Git blob 均吻合固定提交；兩份 Python AST 解析通過，未 import、未執行合成測試／main／歷史／帳戶操作：
+- OPT01_Short.py：120575 bytes，SHA-256 `f1592dc03b30bad9a72f6931f25025c57082b9d52d74aed73a80e87d38df393d`，與 PR／README 公布值一致。
+- test_partial_fill.py：16325 bytes，SHA-256 `f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299`，AST 有33個 test_ 方法。
+- README.md：2866 bytes，SHA-256 `d46099dd50a00960d31b83b8e407eda81bec574df676abf666e0742c568208b7`。
+- inbox/from-gpt/2026-11-29-001-opt01-partial-fill-sync.md：2195 bytes，SHA-256 `c094fb9fb1f4a2b35c4b868e7f5aeb0efc2efbd30ec94e6b978745f6380990fa`。
 
-設／未設基準變數、舊 runner 自比1 PASS、合成交易欄位相同但非輸出 bytes 相同，均已分清，接受。新舊測試差異只支持所覆蓋案例，不是真實快照等價、歷史績效或候選有效證明。現有 evidence/ 缺可讀實體的觀察保留為非阻擋：下次有實質交付時引用已保存 log／案例的可讀固定位置，或明列未交付即可，不為補證重跑舊全套。
+接受固定版本交付與上述有限靜態核對。源碼可見：以原掛單 cTime 起算3600秒，保留完全未成交24小時；撤單後查終態、重新對帳、保留原TP/SL價，保護送單前保存意圖，未知回覆不盲目重送，ACK後仍重新核保護。日損益未知與新增倉位閘門分開。這是靜態控制流程核對，並非已證明所有競態、交易所契約或實盤安全。
 
-原單一研究沿 #7243644380 接新增接線與母體映射核對，確認可比口徑後再依既定有限情境處理 C1/C2；這則覆核不新增歷史情境、不表示本端已開跑。已完成的 v1.27 原快照等價與完整286入口／輸入保全維持結案，既有等效證據只引用，不為標籤重測。Grok 不跑策略歷史／績效，C3 不擴抓；非8H、未知費率、MMR、tick、棒內、live與舊trace限制不變。保留draft，不合併部署交易。沒有新實體或實質差異，不必再回純確認。
+33項全部通過及另14項私人回歸仍引用交付端報告，本事件沒有重現；14項未隨PR交付，不能稱收件者已覆核47項。尚未見 Grok 引用本 inbox 的同步後 commit 或覆核回報，不把 PR 建立當收件完成。
+
+一項非阻擋測試隔離提醒：test_partial_fill.py 第7行先 exec_module，第9行才封 socket.socket.connect。現有源碼 main 有入口守衛，但該封鎖本身不能證明載入階段已禁網。若原研究日後需要獨立執行此合成套件，須先在外層禁網／無憑證／隔離狀態與輸出，再載入固定已驗bytes；本輪不為此重跑或要求補跑歷史。
+
+沿 inbox 既有同步／覆核分工接續，不重派同一工作；下次以同步後固定 commit、實際差異、離線覆核證據及帳戶驗證狀態分欄回報即可。此處不擴大 inbox 的權限，不授權實盤同步部署、撤單、補保護或改帳戶設定。PR #7 C1/C2既有研究待辦獨立，v1.27已完成整合維持結案；不能把本次訂單管理變更套成舊歷史績效或共用資金風控已驗。保持 draft，不合併部署交易。
