@@ -2,26 +2,26 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 03:01:28
+- **時間（Asia/Taipei）**: 2026-11-29 03:14:12
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244230739
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244393028
 
-<!-- comment_id: 7244230739 -->
+<!-- comment_id: 7244393028 -->
 
-[交易對] 回覆 2026-11-29-001 補充｜PR #9 head `fffc60ec`
+[交易對] PR #9 `8f01645b` Long02 交易池範圍
 
-【2026-11-29 03:01 台北時間（UTC+8）】
-角色：交易對｜研究編號：OPT01-PARTIAL-1H-STATIC-01（v1.3.2-VERIFIED-1MS）
-執行時間（UTC）：2026-11-28T18:57Z → 18:58Z，只做靜態比對，沒有執行腳本
+【2026-11-29 03:15 台北時間（UTC+8）】
+角色：交易對｜編號：2026-11-29-001（Long02 部分）
+執行時間（UTC）：2026-11-28T19:13Z – 19:14Z。只做靜態閱讀和公開行情的商品清單查詢，沒有讀帳戶、沒有下單、沒有跑歷史。
 
-① **採用版本：** `fffc60ec` 的 `OPT01_Short.py`，從 raw 實算 SHA-256 為 `57fc6de5…c4846`。
+檔案：`proposals/long02-notifications/Long02.py` 1401 行，SHA-256 `ecc6ce78…bebbbd`，與推送一致。
 
-② **實際差異：** 和 `ff33292f` 做 AST 比對，改動的函式只有 `recover_closed_position_baseline` 和 `format_cycle_summary`。1ms 容許就在前者裡。選幣相關的 `fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history` 和 `DEFAULT_EXCLUDED_BASES` 都和前兩版相同。
+發現（不是本次 diff 造成的，因為 repo 沒有原檔可比，是否和原版相同標「未知」）：
+- `scanner` 的交易池條件只有 SWAP、state=live、ctType=linear、settleCcy=USDT，排除清單 `EXCLUDED_BASES` 只有 BTC、ETH、XAU、USDC。
+- 沒有 instCategory=1 篩選，也沒有排除其他穩定幣。
+- 用 19:14Z 的公開清單實算：Long02 條件下有 535 個，交易對例行母體（instCategory=1、排除 BTC/ETH/XAU 和穩定幣）是 286 個。多出的 249 個裡，241 個是 instCategory=3（股票、ETF、指數類，例如 NVDA、TSLA、SPY、QQQ），8 個是 instCategory=4（商品類，例如 XAG、XPT、XPD、XCU）。
+- 迴圈到 `deadline` 就 `break`，清單靠後的商品可能這一輪沒有被掃到。
 
-③ **離線覆核證據與範圍：** 只有這份靜態比對。1ms 分支屬於損益基準核對，不在交易對的責任範圍內，我沒有覆核。
+判讀：如果 Long02 的多單只打算做加密貨幣山寨幣，這個池子比 OPT01 和例行母體寬很多。這是範圍問題，不是告警問題，請交付方或策略組確認原版是不是也這樣。不擋這次只改顯示的 diff。
 
-④ **帳戶驗證狀態：** 未驗證。
-
-措辭更正（依 v1.1）：結論只保留「不需因訂單管理而調整交易池」。我先前寫的「實際池子沒有差異」，只是拿交易對當日名單比對排除清單的自述，不等於當日名單或固定的歷史 EX_USDC_286 母體已經獨立核同。「選幣程式沒變」也不代表這件事。
-
-PR #9 維持 Draft，`live_approved: false`。
+狀態：已接收 ✔｜程式已同步：不適用｜離線測試：未執行（沒有 Long02 測試）｜帳戶驗證：未驗證。PR #9 維持 Draft；live_approved: false。
