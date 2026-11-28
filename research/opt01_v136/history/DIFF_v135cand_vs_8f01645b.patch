@@ -1,0 +1,217 @@
+diff --git a/proposals/opt01-partial-fill-1h/OPT01_Short.py b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+index 9a8db69..3d10cc1 100644
+--- a/proposals/opt01-partial-fill-1h/OPT01_Short.py
++++ b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
+ except Exception:  # pragma: no cover
+     requests = None  # type: ignore
+ 
+-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.4-CHANGE-NOTIFICATIONS"
++SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.5-CANDIDATE-UNKNOWN-HALT"
+ RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
+ 
+ # =====================================================================
+@@ -1190,6 +1190,39 @@ def _fill_ts(o: Dict[str, Any]) -> int:
+     return 0
+ 
+ 
++def _created_ms(e: Dict[str, Any]) -> int:
++    """帳本／意圖建立時間；缺失、非數字、<=0 一律回 0（視為未知，不得當成可靠時間）。"""
++    v = _f(e.get("created_ms"))
++    return int(v) if v is not None and v > 0 else 0
++
++
++def _order_time_span(o: Dict[str, Any]) -> Optional[Tuple[int, int]]:
++    """已成交委託「可能有成交」的時間區間 = [cTime, max(fillTime, uTime, cTime)]。
++
++    只讀 cTime／fillTime／uTime 三欄，不假設存在逐筆成交陣列，也不假設首筆成交時間欄位。
++    cTime 缺失，或 fillTime 與 uTime 皆缺失 → None（未知，呼叫端必須保守處理）。
++    成交落在此三欄時間戳之外的情形，離線無法排除（待來源證據）。
++    """
++    c = _f(o.get("cTime"))
++    later = [x for x in (_f(o.get("fillTime")), _f(o.get("uTime")), c) if x is not None and x > 0]
++    if c is None or c <= 0 or len([k for k in ("fillTime", "uTime") if (_f(o.get(k)) or 0) > 0]) == 0:
++        return None
++    return int(c), int(max(later))
++
++
++def _span_vs_window(o: Dict[str, Any], lo: int, hi: int) -> str:
++    """回傳 'unknown'（時間缺失）、'outside'（整段在 [lo,hi] 外）、'inside'（整段在內）、'straddle'（部分重疊／跨界）。"""
++    span = _order_time_span(o)
++    if span is None:
++        return "unknown"
++    a, b = span
++    if b < lo or a > hi:
++        return "outside"
++    if lo <= a and b <= hi:
++        return "inside"
++    return "straddle"
++
++
+ def _row_size(rows: List[Dict[str, Any]]) -> Optional[float]:
+     vals = [x for r in rows for x in (_f(r.get("openMaxPos")), _f(r.get("closeTotalPos"))) if x is not None]
+     return max(vals) if vals else None
+@@ -1208,12 +1241,13 @@ def _verify_position_ownership(client, cache: Dict[str, Any], entries: List[Dict
+     if not ok:
+         return False, {"reason": "orders_history_unavailable"}
+     ours_cl = {str(e.get("clOrdId")) for e in entries if e.get("instId") == inst and
+-               int(e.get("created_ms", 0)) - 5000 <= c_time <= int(e.get("created_ms", 0)) + TTL_MS + 60_000}
++               _created_ms(e) - 5000 <= c_time <= _created_ms(e) + TTL_MS + 60_000}
+     ours_ord = {str(e.get("ordId")) for e in entries if e.get("instId") == inst and e.get("ordId") and
+                 str(e.get("clOrdId")) in ours_cl}
+     ours_sz = 0.0
+     ext_sz = 0.0
+     ext_ids: List[str] = []
++    det_unknown_time: List[str] = []
+     for o in hist:
+         filled = _f(o.get("accFillSz")) or 0.0
+         if filled <= 0 or not _is_short_open(o):
+@@ -1222,11 +1256,15 @@ def _verify_position_ownership(client, cache: Dict[str, Any], entries: List[Dict
+         if cl in ours_cl or str(o.get("ordId")) in ours_ord:
+             ours_sz += filled
+             continue
+-        ts = _fill_ts(o)
+-        if c_time - 5000 <= ts <= last_u:
++        # v1.3.5：不再只看單一 fillTime；成交可能跨界或時間缺失 → 一律視為落入持倉期間（保守）。
++        rel = _span_vs_window(o, c_time - 5000, last_u)
++        if rel != "outside":
+             ext_sz += filled
+             ext_ids.append(cl or str(o.get("ordId")))
+-    det = {"pos_size": size, "ours_filled": ours_sz, "foreign_open_filled": ext_sz, "foreign_ids": ext_ids[:10]}
++            if rel == "unknown":
++                det_unknown_time.append(cl or str(o.get("ordId")))
++    det = {"pos_size": size, "ours_filled": ours_sz, "foreign_open_filled": ext_sz, "foreign_ids": ext_ids[:10],
++           "foreign_time_unknown": len(det_unknown_time)}
+     if ext_sz > 0:
+         det["reason"] = "mixed_source_same_position"
+         return False, det
+@@ -1236,8 +1274,27 @@ def _verify_position_ownership(client, cache: Dict[str, Any], entries: List[Dict
+     return True, det
+ 
+ 
+-def _explained_as_external(client, cache: Dict[str, Any], r: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
+-    """state 遺失時：當日空單平倉須能由 orders-history 完整解釋為非本策略成交，否則未知。"""
++def _order_in_state(state: Optional[Dict[str, Any]], o: Dict[str, Any]) -> bool:
++    """委託出現在本機帳本／意圖（依 clOrdId 或 ordId）→ 不得當成外部；與 clOrdId 格式無關。"""
++    if not state:
++        return False
++    cl = str(o.get("clOrdId") or "")
++    oid = str(o.get("ordId") or "")
++    for bucket in ("ledger", "intents"):
++        d = state.get(bucket, {}) or {}
++        if cl and cl in d:
++            return True
++        if oid and any(str(v.get("ordId") or "") == oid for v in d.values() if isinstance(v, dict)):
++            return True
++    return False
++
++
++def _explained_as_external(client, cache: Dict[str, Any], r: Dict[str, Any],
++                           state: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
++    """當日空單平倉須能由 orders-history 完整解釋為非本策略成交，否則未知。
++
++    v1.3.5：成交區間須整段落在持倉期間內才算證據；跨界或時間缺失 → 未知。
++    給了 state 時，出現在本機帳本／意圖的委託一律不算外部。"""
+     inst = str(r.get("instId"))
+     c_time = int(_f(r.get("cTime")) or 0)
+     u_time = int(_f(r.get("uTime")) or 0)
+@@ -1254,11 +1311,13 @@ def _explained_as_external(client, cache: Dict[str, Any], r: Dict[str, Any]) ->
+         filled = _f(o.get("accFillSz")) or 0.0
+         if filled <= 0 or not _is_short_open(o):
+             continue
+-        ts = _fill_ts(o)
+-        if not (c_time - 5000 <= ts <= u_time):
++        rel = _span_vs_window(o, c_time - 5000, u_time)
++        if rel == "outside":
+             continue
++        if rel in ("unknown", "straddle"):
++            return False, {"instId": inst, "reason": "fill_time_unknown_or_straddles_position_window", "relation": rel}
+         cl = o.get("clOrdId")
+-        if is_managed_clord(cl) or is_similar_prefix_clord(cl):
++        if is_managed_clord(cl) or is_similar_prefix_clord(cl) or _order_in_state(state, o):
+             return False, {"instId": inst, "reason": "strategy_or_similar_prefix_fill", "clOrdId": cl}
+         ext += filled
+     if ext + 1e-9 < size:
+@@ -1418,8 +1477,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
+                     for other in orders:
+                         if (other.get("instId") == inst and _is_short_open(other) and
+                                 (_f(other.get("accFillSz")) or 0) > 0 and not owns_order(state, other)):
+-                            other_fill = _fill_ts(other)
+-                            if other_fill <= 0 or ft <= other_fill <= start:
++                            # v1.3.5：外部單成交區間與 [ft, start] 重疊、跨界或時間缺失 → 一律拒絕。
++                            if _span_vs_window(other, ft, start) != "outside":
+                                 return fail("opening_window_foreign_fill")
+                     verified_time_offsets.append({
+                         "billId": bid, "ordId": oid, "fill_time_ms": ft,
+@@ -1497,7 +1556,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
+         for e in entries:
+             if e.get("instId") != r.get("instId"):
+                 continue
+-            created = int(e.get("created_ms", 0))
++            created = _created_ms(e)
+             if created - 5000 <= c <= created + TTL_MS + 60_000:
+                 return True
+         return False
+@@ -1538,7 +1597,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
+                 floor = min(floor, opened_at)
+                 # 需涵蓋原進場單建立起的其他持倉，才能核對早於持倉建立的成交歸屬。
+                 for e in entries:
+-                    created = int(e.get("created_ms", 0))
++                    created = _created_ms(e)
+                     if (e.get("instId") == r.get("instId") and created > 0 and
+                             created - 5000 <= opened_at <= created + TTL_MS + 60_000):
+                         floor = min(floor, created)
+@@ -1567,6 +1626,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
+ 
+     groups: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = {}
+     excluded = 0
++    excluded_external_proven: List[Dict[str, Any]] = []
+     for r in rows:
+         if attributable(r):
+             groups.setdefault((str(r.get("instId")), str(r.get("posId", "")), str(r.get("cTime", ""))), []).append(r)
+@@ -1584,11 +1644,34 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
+                                                                             INTENT_PENDING, INTENT_UNKNOWN)
+                     if st == INTENT_CANCELED and (_f(e.get("accFillSz")) or 0) <= 0:
+                         filled_ev = False
+-                    if filled_ev and c > 0 and c + 5000 < int(e.get("created_ms", 0)) <= u:
++                    if filled_ev and c > 0 and c + 5000 < _created_ms(e) <= u:
+                         log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{r.get('instId')} 本策略委託可能併入既有外部倉位 posId={r.get('posId')}")
+                         return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
+                                             "error": "strategy_fill_into_foreign_position",
+                                             "posId": r.get("posId"), "instId": r.get("instId")}
++                # v1.3.5：「未配對」不等於「已證明外部」。同幣有本策略紀錄時，被排除的當日空單持倉必須有
++                # 正面證據（orders-history 完整解釋為非本策略成交）才可排除；否則今日損益未知 → 停止新增。
++                # 同幣不等於本策略所有；排除外部倉位也不代表認領或處理其損益／訂單。
++                related = [e for e in entries if e.get("instId") == r.get("instId")]
++                if related:
++                    for e in related:
++                        st = e.get("status")
++                        live_ev = (_f(e.get("accFillSz")) or 0) > 0 or st in (INTENT_ACKED, INTENT_CONFIRMED,
++                                                                              INTENT_PENDING, INTENT_UNKNOWN)
++                        if st == INTENT_CANCELED and (_f(e.get("accFillSz")) or 0) <= 0:
++                            live_ev = False
++                        if live_ev and _created_ms(e) <= 0:
++                            log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{r.get('instId')} 本機帳本建立時間缺失，無法排除當日空單持倉屬於本策略")
++                            return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
++                                                "error": "ledger_created_time_missing",
++                                                "instId": r.get("instId")}
++                    ok_x, dx = _explained_as_external(client, cache, r, state)
++                    if not ok_x:
++                        log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{r.get('instId')} 當日空單持倉未配對本策略，但無法證明為外部 {dx.get('reason')}")
++                        return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
++                                            "error": "excluded_position_not_proven_external",
++                                            "instId": r.get("instId"), "check": dx}
++                    excluded_external_proven.append({"instId": r.get("instId"), "explained": dx.get("explained")})
+ 
+     marks = state.setdefault("pnl_marks", {})
+     day_baselines = state.setdefault("pnl_day_baselines", {})
+@@ -1651,7 +1734,8 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
+         del marks[k]
+     for k in [k for k, v in day_baselines.items() if begin_ms - int(v.get("begin_ms", begin_ms)) > 7 * DAY_MS]:
+         del day_baselines[k]
+-    return True, total, {**detail, "matched": matched, "excluded": excluded, "positions": per_pos}
++    return True, total, {**detail, "matched": matched, "excluded": excluded,
++                         "excluded_external_proven": len(excluded_external_proven), "positions": per_pos}
+ 
+ 
+ def detect_pos_mode(client) -> Optional[str]:

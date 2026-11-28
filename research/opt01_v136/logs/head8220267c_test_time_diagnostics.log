@@ -1,0 +1,24 @@
+# head8220267c test_time_diagnostics.py | UTC 2026-11-28T19:39:06Z | 策略組自測 | 外層 sitecustomize 封網、env -i、暫存目錄、無憑證
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_bill_precedes_fill_reports_exact_difference_and_halts (__main__.Tests.test_bill_precedes_fill_reports_exact_difference_and_halts) ... ok
+test_equal_timestamps_remain_valid (__main__.Tests.test_equal_timestamps_remain_valid) ... ok
+test_extended_opening_window_cannot_include_foreign_open_fill (__main__.Tests.test_extended_opening_window_cannot_include_foreign_open_fill) ... ok
+test_extended_opening_window_cannot_overlap_another_position (__main__.Tests.test_extended_opening_window_cannot_overlap_another_position) ... ok
+test_history_pagination_covers_original_entry_creation (__main__.Tests.test_history_pagination_covers_original_entry_creation) ... ok
+test_no_arbitrary_millisecond_cutoff_after_identity_and_totals_match (__main__.Tests.test_no_arbitrary_millisecond_cutoff_after_identity_and_totals_match) ... ok
+test_old_log_without_diagnostic_still_renders (__main__.Tests.test_old_log_without_diagnostic_still_renders) ... ok
+test_one_ms_cannot_precede_original_order (__main__.Tests.test_one_ms_cannot_precede_original_order) ... ok
+test_one_ms_close_before_creation_not_tolerated (__main__.Tests.test_one_ms_close_before_creation_not_tolerated) ... ok
+test_one_ms_crosses_taipei_midnight_still_halts (__main__.Tests.test_one_ms_crosses_taipei_midnight_still_halts) ... ok
+test_one_ms_foreign_order_still_halts (__main__.Tests.test_one_ms_foreign_order_still_halts) ... ok
+test_one_ms_missing_quantity_or_pnl_still_halts (__main__.Tests.test_one_ms_missing_quantity_or_pnl_still_halts) ... ok
+test_one_ms_owned_opening_recovers_only_after_full_checks (__main__.Tests.test_one_ms_owned_opening_recovers_only_after_full_checks) ... ok
+test_successful_offset_summary_is_nonblocking (__main__.Tests.test_successful_offset_summary_is_nonblocking) ... ok
+test_three_ms_owned_opening_records_offset_without_halt (__main__.Tests.test_three_ms_owned_opening_records_offset_without_halt) ... ok
+test_two_ms_owned_opening_no_longer_halts (__main__.Tests.test_two_ms_owned_opening_no_longer_halts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.002s
+
+OK
+exit=0

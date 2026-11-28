@@ -1,0 +1,20 @@
+# old8f01645b test_regress_notify.py | UTC 2026-11-28T19:30:07Z | 策略組自測 | 外層 sitecustomize 封網、env -i、暫存目錄、無憑證
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_check_mode_exception_still_returns_2_and_runs_once (__main__.Notify.test_check_mode_exception_still_returns_2_and_runs_once) ... ok
+test_info_changed_status_shows_again (__main__.Notify.test_info_changed_status_shows_again) ... ok
+test_info_content_change_retriggers_daily_loss (__main__.Notify.test_info_content_change_retriggers_daily_loss) ... ok
+test_info_different_exception_shows_again (__main__.Notify.test_info_different_exception_shows_again) ... ok
+test_info_identical_cycle_summary_console_once (__main__.Notify.test_info_identical_cycle_summary_console_once) ... ok
+test_info_persistent_bill_reconcile_pause_console_once (__main__.Notify.test_info_persistent_bill_reconcile_pause_console_once) ... ok
+test_info_persistent_daily_loss_halt_console_once_until_change (__main__.Notify.test_info_persistent_daily_loss_halt_console_once_until_change) ... ok
+test_info_persistent_unconfirmed_protection_console_once (__main__.Notify.test_info_persistent_unconfirmed_protection_console_once) ... ok
+test_info_repeated_identical_exception_console_once (__main__.Notify.test_info_repeated_identical_exception_console_once) ... ok
+test_info_restart_resets_dedupe_memory (__main__.Notify.test_info_restart_resets_dedupe_memory) ... ok
+test_info_taipei_day_change_retriggers_same_content (__main__.Notify.test_info_taipei_day_change_retriggers_same_content) ... ok
+test_loop_still_invokes_next_cycle_after_exception (__main__.Notify.test_loop_still_invokes_next_cycle_after_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.012s
+
+OK
+exit=0

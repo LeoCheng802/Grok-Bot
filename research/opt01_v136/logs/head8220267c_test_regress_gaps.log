@@ -1,0 +1,44 @@
+# head8220267c test_regress_gaps.py | UTC 2026-11-28T19:39:09Z | 策略組自測 | 外層 sitecustomize 封網、env -i、暫存目錄、無憑證
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_gap_R1_definitive_reject_distinguished_from_unknown (__main__.Gaps.test_gap_R1_definitive_reject_distinguished_from_unknown) ... FAIL
+test_gap_R2_daily_halt_young_partial_fill_left_unprotected (__main__.Gaps.test_gap_R2_daily_halt_young_partial_fill_left_unprotected) ... FAIL
+test_gap_R3_dup_algoClOrdId_has_recovery_path (__main__.Gaps.test_gap_R3_dup_algoClOrdId_has_recovery_path) ... FAIL
+test_info_full_fill_race_waits_indefinitely_without_attached_algo (__main__.Gaps.test_info_full_fill_race_waits_indefinitely_without_attached_algo) ... ok
+test_info_window_between_cancel_and_oco (__main__.Gaps.test_info_window_between_cancel_and_oco) ... ok
+
+======================================================================
+FAIL: test_gap_R1_definitive_reject_distinguished_from_unknown (__main__.Gaps.test_gap_R1_definitive_reject_distinguished_from_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_gaps.py", line 24, in test_gap_R1_definitive_reject_distinguished_from_unknown
+    self.assertIn('reject', reason, f'reason={reason!r}: 明確拒絕未與不明結果區分')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'reject' not found in 'protection_submission_unverified' : reason='protection_submission_unverified': 明確拒絕未與不明結果區分
+
+======================================================================
+FAIL: test_gap_R2_daily_halt_young_partial_fill_left_unprotected (__main__.Gaps.test_gap_R2_daily_halt_young_partial_fill_left_unprotected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_gaps.py", line 57, in test_gap_R2_daily_halt_young_partial_fill_left_unprotected
+    self.assertTrue(self.c.algos,'部位已成交且餘單已被日虧撤掉，但兩輪後仍無 OCO（需等滿 1 小時）')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : 部位已成交且餘單已被日虧撤掉，但兩輪後仍無 OCO（需等滿 1 小時）
+
+======================================================================
+FAIL: test_gap_R3_dup_algoClOrdId_has_recovery_path (__main__.Gaps.test_gap_R3_dup_algoClOrdId_has_recovery_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_gaps.py", line 38, in test_gap_R3_dup_algoClOrdId_has_recovery_path
+    self.assertTrue(self.c.algos, '3 輪後仍無任何保護單：51065 後無補救路徑，部位永久無保護')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : 3 輪後仍無任何保護單：51065 後無補救路徑，部位永久無保護
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.074s
+
+FAILED (failures=3)
+
+INFO after 10 cycles: halt=True order-algo POST=0 reason=filled_wait_original_protection
+
+INFO calls between cancel and OCO POST: 10 [('POST', 'cancel-order'), ('GET', 'order'), ('GET', 'positions'), ('GET', 'orders-pending'), ('GET', 'orders-algo-pending'), ('GET', 'orders-algo-pending'), ('GET', 'orders-algo-pending'), ('GET', 'orders-algo-pending'), ('GET', 'order'), ('GET', 'orders-history'), ('GET', 'ticker'), ('POST', 'order-algo')]
+exit=1

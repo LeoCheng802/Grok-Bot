@@ -1,0 +1,38 @@
+# reviewer cases (5ae9b8c9 原檔，未改) on head8220267c | UTC 2026-11-28T19:39:29Z | 策略組自測
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_d_same_day_opening_offsets_2ms_1s_3h_record_allow_or_reject (test_reviewer_v133_de.ReviewerCasesDE.test_d_same_day_opening_offsets_2ms_1s_3h_record_allow_or_reject) ... REVIEWER_OBS_D offset=2ms (2ms) same_taipei_day=True allowed=True reason=None value=0.0
+REVIEWER_OBS_D offset=1s (1000ms) same_taipei_day=True allowed=True reason=None value=0.0
+REVIEWER_OBS_D offset=3h (10800000ms) same_taipei_day=True allowed=True reason=None value=0.0
+ok
+test_e_control_foreign_filltime_inside_window_is_rejected (test_reviewer_v133_de.ReviewerCasesDE.test_e_control_foreign_filltime_inside_window_is_rejected) ... REVIEWER_OBS_E_CONTROL allowed=False reason='opening_window_foreign_fill' value=None
+ok
+test_e_foreign_open_only_earlier_ctime_no_filltime_no_utime (test_reviewer_v133_de.ReviewerCasesDE.test_e_foreign_open_only_earlier_ctime_no_filltime_no_utime)
+External short-open has no fillTime/uTime, only an earlier cTime. ... REVIEWER_OBS_E_SUBJECT no_fillTime_no_uTime only_earlier_cTime allowed=True reason=None value=0.0
+ok
+test_1_control_foreign_last_fill_inside_window_is_rejected (test_reviewer_v133_core.ReviewerCoreCases.test_1_control_foreign_last_fill_inside_window_is_rejected) ... REVIEWER_OBS_1_CONTROL_LAST_IN_WINDOW allowed=False reason='opening_window_foreign_fill' value=None halt_reason=None error=None pages=None matched=None
+ok
+test_1_foreign_first_fill_in_window_last_fill_after_lifecycle (test_reviewer_v133_core.ReviewerCoreCases.test_1_foreign_first_fill_in_window_last_fill_after_lifecycle)
+External short-open: first fill inside [ft, start], last fill after stop. ... REVIEWER_OBS_1_SUBJECT_FIRST_IN_LAST_AFTER allowed=True reason=None value=0.0 halt_reason=None error=None pages=1 matched=None first_in_window=True last_after_lifecycle=True fill_ts_prefers='fillTime'
+ok
+test_2_control_early_created_ms_fetches_overlap_and_rejects (test_reviewer_v133_core.ReviewerCoreCases.test_2_control_early_created_ms_fetches_overlap_and_rejects) ... REVIEWER_OBS_2_CONTROL_EARLY_CREATED_MS allowed=False reason=None value=0 halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' pages=2 matched=None pages=2 saw_overlap=True pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN'
+REVIEWER_OBS_2_CONTROL_EARLY_CREATED_MS pages=2 saw_overlap=True pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' recovery_reason=None
+FAIL
+test_2_created_ms_insufficient_may_miss_earlier_overlap (test_reviewer_v133_core.ReviewerCoreCases.test_2_created_ms_insufficient_may_miss_earlier_overlap) ... REVIEWER_OBS_2_CREATED_MS_INSUFFICIENT pages=1 saw_overlap=False pnl_ok=False halt_reason='HALT_PNL_OWNERSHIP_UNKNOWN' error='position_size_exceeds_strategy_fills' matched=None recovery_reason=None recovery_ok=None
+ok
+test_2_created_ms_missing_does_not_extend_floor (test_reviewer_v133_core.ReviewerCoreCases.test_2_created_ms_missing_does_not_extend_floor) ... REVIEWER_OBS_2_CREATED_MS_MISSING pages=1 saw_overlap=False pnl_ok=True halt_reason=None error=None matched=0 excluded=1 recovery_reason=None
+ok
+
+======================================================================
+FAIL: test_2_control_early_created_ms_fetches_overlap_and_rejects (test_reviewer_v133_core.ReviewerCoreCases.test_2_control_early_created_ms_fetches_overlap_and_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_reviewer_v133_core.py", line 191, in test_2_control_early_created_ms_fetches_overlap_and_rejects
+    self.assertEqual((detail.get("recovery") or {}).get("reason"), "opening_window_overlaps_position")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'opening_window_overlaps_position'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=1)
+exit=1

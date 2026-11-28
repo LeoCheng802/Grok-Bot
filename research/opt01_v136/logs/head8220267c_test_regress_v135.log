@@ -1,0 +1,261 @@
+# head8220267c test_regress_v135.py | UTC 2026-11-28T19:39:05Z | 策略組自測 | 外層 sitecustomize 封網、env -i、暫存目錄、無憑證
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_control_attributed_loss_counts_toward_limit (__main__.DailyLoss.test_control_attributed_loss_counts_toward_limit) ... ok
+test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted (__main__.DailyLoss.test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted) ... FAIL
+test_external_evidence_insufficient_size_is_unknown (__main__.DailyLoss.test_external_evidence_insufficient_size_is_unknown) ... FAIL
+test_external_evidence_missing_timestamps_is_unknown (__main__.DailyLoss.test_external_evidence_missing_timestamps_is_unknown) ... FAIL
+test_external_evidence_that_straddles_window_is_unknown (__main__.DailyLoss.test_external_evidence_that_straddles_window_is_unknown) ... FAIL
+test_external_evidence_with_similar_prefix_clordid_is_unknown (__main__.DailyLoss.test_external_evidence_with_similar_prefix_clordid_is_unknown) ... FAIL
+test_external_order_that_is_in_state_is_not_external (__main__.DailyLoss.test_external_order_that_is_in_state_is_not_external) ... FAIL
+test_ledger_created_time_insufficient_too_early_halts (__main__.DailyLoss.test_ledger_created_time_insufficient_too_early_halts) ... FAIL
+test_ledger_created_time_insufficient_too_late_halts (__main__.DailyLoss.test_ledger_created_time_insufficient_too_late_halts) ... ok
+test_ledger_created_time_missing_halts (__main__.DailyLoss.test_ledger_created_time_missing_halts) ... FAIL
+test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) ... 
+  test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad=0) ... FAIL
+  test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='0') ... FAIL
+  test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='x') ... ERROR
+  test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='') ... ERROR
+test_other_coin_row_without_any_strategy_record_still_excluded (__main__.DailyLoss.test_other_coin_row_without_any_strategy_record_still_excluded) ... ok
+test_ownership_check_foreign_order_entirely_outside_does_not_block (__main__.DailyLoss.test_ownership_check_foreign_order_entirely_outside_does_not_block) ... ok
+test_ownership_check_foreign_order_straddling_position_window_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_straddling_position_window_is_mixed) ... FAIL
+test_ownership_check_foreign_order_with_missing_times_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_with_missing_times_is_mixed) ... FAIL
+test_reliable_external_evidence_excludes_cleanly (__main__.DailyLoss.test_reliable_external_evidence_excludes_cleanly) ... FAIL
+test_all_fills_inside_window_rejects_control (__main__.FillWindow.test_all_fills_inside_window_rejects_control) ... ok
+test_all_timestamps_missing_rejects (__main__.FillWindow.test_all_timestamps_missing_rejects) ... ok
+test_control_owned_only_accepts (__main__.FillWindow.test_control_owned_only_accepts) ... ok
+test_first_fill_in_window_last_fill_after_rejects (__main__.FillWindow.test_first_fill_in_window_last_fill_after_rejects) ... FAIL
+test_missing_ctime_rejects (__main__.FillWindow.test_missing_ctime_rejects) ... FAIL
+test_missing_filltime_and_utime_early_ctime_rejects (__main__.FillWindow.test_missing_filltime_and_utime_early_ctime_rejects) ... FAIL
+test_order_created_before_window_last_fill_after_window_rejects (__main__.FillWindow.test_order_created_before_window_last_fill_after_window_rejects) ... FAIL
+test_span_entirely_after_window_does_not_block (__main__.FillWindow.test_span_entirely_after_window_does_not_block) ... ok
+test_span_entirely_before_window_does_not_block (__main__.FillWindow.test_span_entirely_before_window_does_not_block) ... ok
+test_unfilled_foreign_order_with_missing_times_does_not_block (__main__.FillWindow.test_unfilled_foreign_order_with_missing_times_does_not_block) ... ok
+
+======================================================================
+ERROR: test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 120, in test_ledger_created_time_zero_or_garbage_halts
+    ok, pnl, det, _ = daily(state_with(entry(created=bad)), [OURS_LOSS()], [our_order()])
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 100, in daily
+    ok, pnl, det = m.check_daily_realized_pnl(c, state, dict(ok=True, ownership_unknown=[], positions=[]))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/OPT01_Short.py", line 1574, in check_daily_realized_pnl
+    if attributable(r):
+       ~~~~~~~~~~~~^^^
+  File "<tmpdir>/OPT01_Short.py", line 1503, in attributable
+    created = int(e.get("created_ms", 0))
+ValueError: invalid literal for int() with base 10: 'x'
+
+======================================================================
+ERROR: test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 120, in test_ledger_created_time_zero_or_garbage_halts
+    ok, pnl, det, _ = daily(state_with(entry(created=bad)), [OURS_LOSS()], [our_order()])
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 100, in daily
+    ok, pnl, det = m.check_daily_realized_pnl(c, state, dict(ok=True, ownership_unknown=[], positions=[]))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/OPT01_Short.py", line 1574, in check_daily_realized_pnl
+    if attributable(r):
+       ~~~~~~~~~~~~^^^
+  File "<tmpdir>/OPT01_Short.py", line 1503, in attributable
+    created = int(e.get("created_ms", 0))
+ValueError: invalid literal for int() with base 10: ''
+
+======================================================================
+FAIL: test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted (__main__.DailyLoss.test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 132, in test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_external_evidence_insufficient_size_is_unknown (__main__.DailyLoss.test_external_evidence_insufficient_size_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 158, in test_external_evidence_insufficient_size_is_unknown
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_external_evidence_missing_timestamps_is_unknown (__main__.DailyLoss.test_external_evidence_missing_timestamps_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 153, in test_external_evidence_missing_timestamps_is_unknown
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_external_evidence_that_straddles_window_is_unknown (__main__.DailyLoss.test_external_evidence_that_straddles_window_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 149, in test_external_evidence_that_straddles_window_is_unknown
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_external_evidence_with_similar_prefix_clordid_is_unknown (__main__.DailyLoss.test_external_evidence_with_similar_prefix_clordid_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 144, in test_external_evidence_with_similar_prefix_clordid_is_unknown
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_external_order_that_is_in_state_is_not_external (__main__.DailyLoss.test_external_order_that_is_in_state_is_not_external)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 165, in test_external_order_that_is_in_state_is_not_external
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 2, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 1, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 20.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_ledger_created_time_insufficient_too_early_halts (__main__.DailyLoss.test_ledger_created_time_insufficient_too_early_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 124, in test_ledger_created_time_insufficient_too_early_halts
+    self.assertUnknownHalt(ok, pnl, det, 'excluded_position_not_proven_external')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 0, 'excluded': 1, 'positions': []}
+
+======================================================================
+FAIL: test_ledger_created_time_missing_halts (__main__.DailyLoss.test_ledger_created_time_missing_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 116, in test_ledger_created_time_missing_halts
+    self.assertUnknownHalt(ok, pnl, det, 'ledger_created_time_missing')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 0, 'excluded': 1, 'positions': []}
+
+======================================================================
+FAIL: test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 121, in test_ledger_created_time_zero_or_garbage_halts
+    self.assertUnknownHalt(ok, pnl, det, 'ledger_created_time_missing')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 0, 'excluded': 1, 'positions': []}
+
+======================================================================
+FAIL: test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) (bad='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 121, in test_ledger_created_time_zero_or_garbage_halts
+    self.assertUnknownHalt(ok, pnl, det, 'ledger_created_time_missing')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 0, 'excluded': 1, 'positions': []}
+
+======================================================================
+FAIL: test_ownership_check_foreign_order_straddling_position_window_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_straddling_position_window_is_mixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 175, in test_ownership_check_foreign_order_straddling_position_window_is_mixed
+    self.assertUnknownHalt(ok, pnl, det, 'mixed_source_same_position')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 0, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_ownership_check_foreign_order_with_missing_times_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_with_missing_times_is_mixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 178, in test_ownership_check_foreign_order_with_missing_times_is_mixed
+    self.assertUnknownHalt(ok, pnl, det, 'mixed_source_same_position')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_regress_v135.py", line 107, in assertUnknownHalt
+    self.assertFalse(ok, det); self.assertIsNone(pnl)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false : {'pages': 1, 'rows': 1, 'begin_ms': 1795881600000, 'matched': 1, 'excluded': 0, 'positions': [{'instId': 'TEST-USDT-SWAP', 'posId': 'P-OURS', 'cum_today_last': -700.0, 'baseline': 0.0, 'baseline_src': 'opened_today_zero_baseline', 'increment': -700.0, 'verify': {'pos_size': 10.0, 'ours_filled': 10.0, 'foreign_open_filled': 0.0, 'foreign_ids': []}, 'recovery': None}]}
+
+======================================================================
+FAIL: test_reliable_external_evidence_excludes_cleanly (__main__.DailyLoss.test_reliable_external_evidence_excludes_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 139, in test_reliable_external_evidence_excludes_cleanly
+    self.assertEqual(det.get('excluded_external_proven'), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_first_fill_in_window_last_fill_after_rejects (__main__.FillWindow.test_first_fill_in_window_last_fill_after_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 36, in test_first_fill_in_window_last_fill_after_rejects
+    self.assertIsNone(v); self.assertEqual(d['reason'], 'opening_window_foreign_fill')
+    ~~~~~~~~~~~~~~~~~^^^
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_missing_ctime_rejects (__main__.FillWindow.test_missing_ctime_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 54, in test_missing_ctime_rejects
+    self.assertIsNone(v); self.assertEqual(d['reason'], 'opening_window_foreign_fill')
+    ~~~~~~~~~~~~~~~~~^^^
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_missing_filltime_and_utime_early_ctime_rejects (__main__.FillWindow.test_missing_filltime_and_utime_early_ctime_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 51, in test_missing_filltime_and_utime_early_ctime_rejects
+    self.assertIsNone(v); self.assertEqual(d['reason'], 'opening_window_foreign_fill')
+    ~~~~~~~~~~~~~~~~~^^^
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_order_created_before_window_last_fill_after_window_rejects (__main__.FillWindow.test_order_created_before_window_last_fill_after_window_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmpdir>/test_regress_v135.py", line 39, in test_order_created_before_window_last_fill_after_window_rejects
+    self.assertIsNone(v); self.assertEqual(d['reason'], 'opening_window_foreign_fill')
+    ~~~~~~~~~~~~~~~~~^^^
+AssertionError: 0.0 is not None
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.008s
+
+FAILED (failures=17, errors=2)
+exit=1

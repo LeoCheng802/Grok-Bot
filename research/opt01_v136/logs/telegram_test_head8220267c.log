@@ -1,0 +1,13 @@
+# test_telegram.py on 8220267c (OPT01 + Long02 from the same head; long02_risk.py absent from the PR) | UTC 2026-11-28T19:39:53Z
+    S=load(SHORT,'telegram_short');L=load(LONG,'telegram_long')
+                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<tmpdir>/test_telegram.py", line 11, in load
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<tmpdir>/Long02.py", line 28, in <module>
+    import long02_risk as SR  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'long02_risk'
+exit=1

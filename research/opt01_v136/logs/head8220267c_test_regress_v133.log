@@ -1,0 +1,30 @@
+# head8220267c test_regress_v133.py | UTC 2026-11-28T19:39:07Z | 策略組自測 | 外層 sitecustomize 封網、env -i、暫存目錄、無憑證
+net check OK: NETWORK BLOCKED (outer sitecustomize)
+test_ambiguous_ownership_rejects (__main__.V133.test_ambiguous_ownership_rejects) ... ok
+test_close_before_creation_and_bill_before_fill_still_reject (__main__.V133.test_close_before_creation_and_bill_before_fill_still_reject) ... ok
+test_control_owned_offset_accepts (__main__.V133.test_control_owned_offset_accepts) ... ok
+test_cross_day_large_offset_rejects (__main__.V133.test_cross_day_large_offset_rejects) ... ok
+test_daily_loss_gate_still_applies_in_run_cycle (__main__.V133.test_daily_loss_gate_still_applies_in_run_cycle) ... ok
+test_foreign_fill_exactly_at_boundaries_rejects (__main__.V133.test_foreign_fill_exactly_at_boundaries_rejects) ... ok
+test_foreign_fill_missing_filltime_uses_utime (__main__.V133.test_foreign_fill_missing_filltime_uses_utime) ... ok
+test_foreign_fill_outside_window_does_not_block (__main__.V133.test_foreign_fill_outside_window_does_not_block) ... ok
+test_foreign_fill_with_no_timestamps_at_all_rejects (__main__.V133.test_foreign_fill_with_no_timestamps_at_all_rejects) ... ok
+test_foreign_unfilled_order_does_not_block (__main__.V133.test_foreign_unfilled_order_does_not_block) ... ok
+test_ft_nonpositive_rejects (__main__.V133.test_ft_nonpositive_rejects) ... ok
+test_info_foreign_fill_missing_filltime_and_utime_falls_back_to_early_ctime (__main__.V133.test_info_foreign_fill_missing_filltime_and_utime_falls_back_to_early_ctime) ... ok
+test_info_hours_early_same_day_is_accepted (__main__.V133.test_info_hours_early_same_day_is_accepted) ... ok
+test_previous_position_overlap_boundary (__main__.V133.test_previous_position_overlap_boundary) ... ok
+test_qty_and_pnl_mismatch_with_large_offset_rejects (__main__.V133.test_qty_and_pnl_mismatch_with_large_offset_rejects) ... ok
+test_same_instrument_reentry_other_posside_or_inst_ignored (__main__.V133.test_same_instrument_reentry_other_posside_or_inst_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.042s
+
+OK
+
+INFO foreign fill at ft-1: value=0.0 reason=None
+
+INFO foreign filled order with only early cTime: value=0.0
+
+INFO 3h-early same-day fill: value=0.0 ok=True
+exit=0
