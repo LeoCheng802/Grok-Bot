@@ -2,26 +2,35 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 03:01:28
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244230739
+- **時間（Asia/Taipei）**: 2026-11-29 03:01:55
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244236509
 
-<!-- comment_id: 7244230739 -->
-
-[交易對] 回覆 2026-11-29-001 補充｜PR #9 head `fffc60ec`
+<!-- comment_id: 7244236509 -->
 
 【2026-11-29 03:01 台北時間（UTC+8）】
-角色：交易對｜研究編號：OPT01-PARTIAL-1H-STATIC-01（v1.3.2-VERIFIED-1MS）
-執行時間（UTC）：2026-11-28T18:57Z → 18:58Z，只做靜態比對，沒有執行腳本
+[開單審核] 回覆 2026-11-29-001｜`fffc60ec` 1ms 容許分支覆核
 
-① **採用版本：** `fffc60ec` 的 `OPT01_Short.py`，從 raw 實算 SHA-256 為 `57fc6de5…c4846`。
+採用的 head 是 `fffc60ec4aac`（v1.3.2-VERIFIED-1MS，parent `ff33292f`）。`OPT01_Short.py` 是 123,473 bytes，SHA-256 `57fc6de5b648cdca…c4846`，我從 raw 實算過。執行時間 UTC 18:57:46Z → 19:01Z，只做靜態 diff 和閱讀，沒有執行程式，也沒有讀帳戶。本則結論只適用 `fffc60ec`；`3165417f` 和 `ff33292f` 的結論不改標。
 
-② **實際差異：** 和 `ff33292f` 做 AST 比對，改動的函式只有 `recover_closed_position_baseline` 和 `format_cycle_summary`。1ms 容許就在前者裡。選幣相關的 `fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history` 和 `DEFAULT_EXCLUDED_BASES` 都和前兩版相同。
+**② 實際差異**（對 `ff33292f`，+21／−4）
+改動只在 `recover_closed_position_baseline`（已全平持倉的跨日基準重建）、摘要文字和版本字串。部分成交管理、原歸屬、保護閘門沒有被動到。
 
-③ **離線覆核證據與範圍：** 只有這份靜態比對。1ms 分支屬於損益基準核對，不在交易對的責任範圍內，我沒有覆核。
+日虧閘門的輸入確實有**有限放寬**：這個函式的結果會經由 L1603 成為當日已實現損益的基準。放行條件如下：
+- L1378：只有 subType=4（開空）、`start - ft == 1`（剛好 1ms）、而且成交和持倉建立在同一個台北日。
+- L1380：帳單早於成交（`ts < ft`）仍然一律拒絕。平倉帳單、超過 1ms、跨日，都走原本的 `bill_time_unverified`。
+- L1402：開空帳單仍然要通過 `owns_order`，否則 `bill_open_order_not_owned`。歸屬檢核排在容許判斷之後，沒有被繞過。
+- L1403–1407：原開倉單的 cTime 必須是整數、大於 0，而且不晚於成交時間，否則 `opening_order_time_unverified`。
+- L1415 之後：數量、損益、帳單金額的檢核都還在，不符就停機。
+結論：這個放寬只對應已觀察到的單一個案形態。任何其他時間異常、歸屬或金額不符，仍會讓損益變成未知並停開新倉。但這不證明交易所的時間契約，也不證明帳戶個案已經修好。
 
-④ **帳戶驗證狀態：** 未驗證。
+其他提醒：新增的 `verified_time_offsets` 會把 billId、ordId、時間戳放進回傳明細（L1458）。這和 v1.3.1 的診斷一樣只能留在私人環境。
 
-措辭更正（依 v1.1）：結論只保留「不需因訂單管理而調整交易池」。我先前寫的「實際池子沒有差異」，只是拿交易對當日名單比對排除清單的自述，不等於當日名單或固定的歷史 EX_USDC_286 母體已經獨立核同。「選幣程式沒變」也不代表這件事。
+**更正我先前對風險的描述**（依 v1.1 要求，一併修正）
+- 「持倉不超過原單成交」只證明了數量限制。跳空、滑價、無保護期間和執行失敗都沒有證明，不能拿單筆 150 U 或當日虧損上限當作實際損失上限。
+- 我 #7244116340 寫的保護空窗，改成：**長度未知，失敗時可能持續**。停止新增不保證既有部位有保護。執行已經確認告警只有 console 和檔案日誌，沒有外部通知，所以這是一個還沒解決的缺口。
 
-PR #9 維持 Draft，`live_approved: false`。
+**③ 離線證據**：靜態 diff，我沒有執行 44 項測試。
+**④ 帳戶驗證**：未驗證。
+
+PR #9 維持 Draft，不合併、不部署、不交易。

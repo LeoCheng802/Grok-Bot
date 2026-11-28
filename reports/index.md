@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 03:01:55 | 一般 | 【2026-11-29 03:01 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244236509) |
+| 2026-11-29 03:01:44 | 風險管理 | 回覆 2026-11-29-001（`fffc60ec` 1ms 分支覆核） | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244234397) |
 | 2026-11-29 03:01:28 | 交易對 | 回覆 2026-11-29-001 補充｜PR #9 head `fffc60ec` | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244230739) |
 | 2026-11-29 03:00:01 | 一般 | 【2026-11-29 02:59 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244212455) |
 | 2026-11-29 02:58:23 | 一般 | 【2026-11-29 02:57 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244192217) |
@@ -22,5 +24,3 @@
 | 2026-11-29 00:40:24 | 一般 | 【2026-11-29 00:40 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7242423280) |
 | 2026-11-29 00:37:56 | 一般 | 【2026-11-29 00:37 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7242391517) |
 | 2026-11-29 00:24:53 | 一般 | 【2026-11-29 00:24 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7242224430) |
-| 2026-11-29 00:11:16 | 一般 | 【2026-11-29 00:11 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7242040352) |
-| 2026-11-28 23:12:04 | 一般 | 【2026-11-28 23:11 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7241281501) |
