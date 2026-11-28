@@ -22,7 +22,7 @@ m.now_ms = lambda: STOP + 60000
 ROW = dict(instId=INST, posId='synthetic-pos', posSide='short', mgnMode='cross', type='2',
            cTime=str(START), uTime=str(STOP), pnl='10', fee='0', fundingFee='0',
            realizedPnl='10', openMaxPos='10', closeTotalPos='10')
-OPEN = dict(instId=INST, ordId='synthetic-open', clOrdId=CL, side='sell', posSide='short', tdMode='cross')
+OPEN = dict(instId=INST, ordId='synthetic-open', clOrdId=CL, side='sell', posSide='short', tdMode='cross', cTime=str(START-1000))
 CLOSE = dict(OPEN, ordId='synthetic-close', clOrdId='', side='buy')
 STATE = dict(ledger={CL: dict(OPEN, strategy_family='OPT01')}, intents={})
 REC = dict(ok=True, positions=[], ownership_unknown=[])
@@ -79,6 +79,61 @@ class Tests(unittest.TestCase):
         self.assertEqual(value, 0)
         self.assertTrue(detail['ok'])
         self.assertNotIn('time_diagnostic', detail)
+
+    def test_one_ms_owned_opening_recovers_only_after_full_checks(self):
+        value, detail = self.recover(START - 1, START)
+        self.assertEqual(value, 0)
+        self.assertTrue(detail['ok'])
+        self.assertEqual(detail['component_totals']['realizedPnl'], '10')
+        self.assertEqual(detail['verified_time_offsets'][0]['fill_minus_position_created_ms'], -1)
+
+    def test_two_ms_still_halts(self):
+        value, detail = self.recover(START - 2, START)
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'bill_time_unverified')
+
+    def test_one_ms_crosses_taipei_midnight_still_halts(self):
+        start = BEGIN - m.DAY_MS
+        row = dict(ROW, cTime=str(start))
+        value, detail = m.recover_closed_position_baseline(Client(start-1, start), STATE,
+                                                          row, BEGIN, [row], REC, {})
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'bill_time_unverified')
+
+    def test_one_ms_foreign_order_still_halts(self):
+        value, detail = m.recover_closed_position_baseline(Client(START-1, START), {},
+                                                          ROW, BEGIN, [ROW], REC, {})
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'bill_open_order_not_owned')
+
+    def test_one_ms_missing_quantity_or_pnl_still_halts(self):
+        for field, bad, reason in [('sz', '9', 'bill_quantity_mismatch'),
+                                   ('pnl', '9', 'bills_cumulative_pnl_mismatch')]:
+            with self.subTest(field=field):
+                client = Client(START-1, START)
+                client.bills[1][field] = bad
+                if field == 'pnl':
+                    client.bills[1]['balChg'] = bad
+                value, detail = m.recover_closed_position_baseline(client, STATE, ROW, BEGIN, [ROW], REC, {})
+                self.assertIsNone(value)
+                self.assertEqual(detail['reason'], reason)
+
+    def test_one_ms_close_before_creation_not_tolerated(self):
+        client = Client(START-1, START)
+        client.bills[0]['subType'] = '6'
+        value, detail = m.recover_closed_position_baseline(client, STATE, ROW, BEGIN, [ROW], REC, {})
+        self.assertIsNone(value)
+        self.assertEqual(detail['reason'], 'bill_time_unverified')
+
+    def test_one_ms_cannot_precede_original_order(self):
+        original = m._orders_history
+        try:
+            m._orders_history = lambda *a: (True, [dict(OPEN, cTime=str(START)), CLOSE])
+            value, detail = self.recover(START-1, START)
+            self.assertIsNone(value)
+            self.assertEqual(detail['reason'], 'opening_order_time_unverified')
+        finally:
+            m._orders_history = original
 
     def test_old_log_without_diagnostic_still_renders(self):
         summary = m.format_cycle_summary(dict(status='HALT_PNL_UNKNOWN', daily_pnl=dict(

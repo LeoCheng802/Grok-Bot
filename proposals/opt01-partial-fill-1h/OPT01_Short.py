@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.1-TIME-DIAGNOSTICS"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.2-VERIFIED-1MS"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -1363,6 +1363,7 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
         pnl_sum = fee_sum = fund_sum = base = Decimal("0")
         opened = closed = Decimal("0")
         selected = []
+        verified_time_offsets = []
         for bid, bill in bills.items():
             ts = int(dec(bill.get("ts")))
             if ts < start or ts > fetched_at or bill.get("instId") != inst:
@@ -1372,8 +1373,12 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                 ft = int(dec(bill.get("fillTime")))
                 if ft > stop:
                     continue                         # 已平倉後的另一輪成交，不屬本生命週期
-                if ft < start or ts < ft:
-                    # 僅記錄核對所需欄位；不輸出完整帳戶/API 回應，不放寬原判斷。
+                # 僅開空成交可早於倉位建立 1ms，且不得跨台北日期。
+                # 這是針對已觀察案例的有限容許，不是交易所時間差保證。
+                opening_offset = (subtype == "4" and start - ft == 1 and
+                                  (ft + H8_MS) // DAY_MS == (start + H8_MS) // DAY_MS)
+                if (ft < start and not opening_offset) or ts < ft:
+                    # 保留原始診斷；不輸出完整帳戶/API 回應。
                     violations = []
                     if ft < start:
                         violations.append("fill_before_position_creation")
@@ -1395,6 +1400,16 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                     return fail("bill_order_identity_unverified")
                 if subtype == "4" and not owns_order(state, order):
                     return fail("bill_open_order_not_owned")
+                if opening_offset:
+                    # 原開倉單必須早已存在；仍須通過後續完整數量及各項損益核對。
+                    order_created = dec(order.get("cTime"))
+                    if order_created != order_created.to_integral_value() or not 0 < order_created <= ft:
+                        return fail("opening_order_time_unverified")
+                    verified_time_offsets.append({
+                        "billId": bid, "ordId": oid, "fill_time_ms": ft,
+                        "position_created_ms": start, "order_created_ms": int(order_created),
+                        "fill_minus_position_created_ms": -1,
+                    })
                 p, fee, qty = dec(bill.get("pnl")), dec(bill.get("fee")), dec(bill.get("sz"))
                 if qty <= 0 or (subtype == "4" and p != 0):
                     return fail("bill_trade_value_invalid")
@@ -1439,7 +1454,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
     return baseline, {"ok": True, "source": "closed_position_bills_verified", "pages": pages,
                       "bill_count": len(selected), "bill_ids": selected, "baseline": str(base),
                       "begin_ms": begin_ms, "position_close_ms": stop, "verified_at_ms": fetched_at,
-                      "component_totals": {k: str(v) for k, v in actual.items()}}
+                      "component_totals": {k: str(v) for k, v in actual.items()},
+                      "verified_time_offsets": verified_time_offsets}
 
 
 def check_daily_realized_pnl(client, state: Dict[str, Any],
@@ -2337,6 +2353,7 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
                     "overlapping_live_position": "同幣仍有重疊持倉，無法安全分帳",
                     "bill_order_identity_unverified": "帳單與訂單身分尚未核對成功",
                     "bill_time_unverified": "帳單、成交與持倉時間核對未通過",
+                    "opening_order_time_unverified": "原開倉單建立時間無法核對",
                 }
                 lines.append("  " + recovery_labels.get(recovery.get("reason"), "帳單核對未通過，原因已寫入詳細紀錄") + "，維持暫停。")
                 timing = recovery.get("time_diagnostic") or {}
