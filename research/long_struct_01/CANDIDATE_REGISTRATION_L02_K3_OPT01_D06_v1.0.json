@@ -40,7 +40,7 @@
         "candidate_value": 3
       },
       "unchanged": "24-bar low sweep + reclaim + bullish close, EMA60 and RSI14 [55,85], 60-day causal gate, limit distance [0.0005, 0.10] with round(.,4) then ROUND_DOWN to tick, TP 2.5%, SL 4.0%, TTL 48h, risk 150U, daily loss 600U, 3-loss pause 24h; slots per evaluation basis (12).",
-      "implementation_note": "The builder already exposes horizon_bars (default 6); C1 = horizon_bars=3 with no other code change. Not wired into the combo runner in this delivery.",
+      "implementation_note": "The builder already exposes horizon_bars (default 6); C1 = horizon_bars=3 with no other code change. v1.31: wired into the combo runner as the opt-in --candidate-id C1_L02_K3 (runner function build_cands_c1 calls the unchanged, pinned builder with horizon_bars=3). Code and synthetic tests only; NOT executed on historical data.",
       "equivalent_design_dedup": {
         "relation_to_parent": "NESTED SUBSET. Reading the state machine (Step A expire/invalidate, Step B confirm or expire at k == horizon, Step C register/overwrite): every state transition is identical for k <= 3, and after a k = 3 non-confirmation the parent either confirms at k = 4..6 (signal + pending cleared) or keeps the pending until expiry/overwrite, while C1 has already cleared it; any later Step C registration happens identically in both. Therefore C1 candidates = parent candidates with confirmation k <= 3, no new signal is created.",
         "consequence": "C1 is a restriction of Long02, not a new signal family: it creates no new signal, but it REMOVES the late-confirmation (k = 4..6) signals, which may be fillable. Removing fillable signals can change PnL by itself (the trades they would have produced, with their fees and funding, disappear), and additionally through re-allocated slots / shared margin and path-dependent states (daily-loss stop, 3-loss pause, equity-based sizing). Slot / margin re-allocation is therefore NOT its only possible effect (wording corrected in v1.27 per ChatGPT Issue #1 #7240193807). It is equivalent to filtering the parent snapshot by k <= 3 IF the snapshot carried k; schema v1.0 does not carry k, so it must be rebuilt by the builder with horizon_bars=3.",
@@ -67,7 +67,7 @@
         "rule": "0.0 <= (raw_px - Open_bt) / Open_bt <= max_limit_distance"
       },
       "unchanged": "EMA55 trend filter, RSI14 [20,40], previous-bar close position <= 0.35, 12-bar low break with close and open below, offset 0.9995, floor to tick, TP 5%, SL 5%, TTL 24h, R1 sizing 150U / 600U, 12 slots.",
-      "implementation_note": "The 0.15 cap is a literal in build_cands_retest24 (line 614 at 812fdd59); C2 needs a separate builder parameter or a candidate-specific copy. Not implemented in this delivery (spec only).",
+      "implementation_note": "The 0.15 cap is a literal in build_cands_retest24 (line 614 at 812fdd59); C2 needs a separate builder parameter or a candidate-specific copy. v1.31: implemented as a candidate-specific builder copy inside the combo runner (build_cands_retest24_capped, one extra condition dist <= 0.06 applied after every parent filter), selected by the opt-in --candidate-id C2_OPT01_D06; the pinned adapter file is byte-identical. Code and synthetic tests only; NOT executed on historical data.",
       "equivalent_design_dedup": {
         "relation_to_parent": "NESTED SUBSET. The OPT01 builder is stateless per (bar, instrument), so C2 candidates = OPT01 candidates with distance <= 0.06; no new signal is created.",
         "consequence": "A restriction of OPT01, not a new family: no new signal, but far-limit signals (distance 0.06..0.15) are removed even when they would fill, which can change PnL by itself (their trades disappear), in addition to slot / shared margin / path-dependent effects (wording clarified in v1.27). Not derivable from snapshot v1.0 alone (it stores the tick-floored limit price, not Open_bt), so it must be rebuilt from the builder with the cap.",
@@ -97,6 +97,12 @@
       "basis_comment_issue_1": "7240193807",
       "change": "C1 (and C2) consequence text no longer says slot / margin re-allocation is the only possible effect; removing fillable signals can change PnL by itself.",
       "unchanged": "Parameters, parents, evaluation basis and statuses unchanged: C1 / C2 REGISTERED_HYPOTHESIS_NOT_EXECUTED; C3 SPEC_RETAINED_DATA_NOT_AVAILABLE. Nothing executed."
+    },
+    {
+      "version": "v1.31",
+      "basis_comment_issue_1": "7242224430",
+      "change": "implementation_note of C1 and C2 updated: both are now selectable in the combo runner with the opt-in --candidate-id (one candidate per run; C3_COMBO_BTC_REGIME refuses with DATA_UNAVAILABLE). Static analysis: C1_C2_STATIC_DIFF_v1.0.md.",
+      "unchanged": "Parameters, parents, evaluation basis and statuses unchanged: C1 / C2 REGISTERED_HYPOTHESIS_NOT_EXECUTED (code and synthetic tests exist; no historical run, no performance, no validity claim); C3 SPEC_RETAINED_DATA_NOT_AVAILABLE. Whether and when C1 / C2 are run is decided by the ChatGPT original research."
     }
   ]
 }

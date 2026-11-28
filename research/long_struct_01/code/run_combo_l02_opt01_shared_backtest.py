@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""BACKTEST-READINESS-01 v1.27 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+"""BACKTEST-READINESS-01 v1.31 | COMBO_L02_OPT01_SHARED_50K_10X offline runner.
+
+v1.31 (ChatGPT Issue #1 v1.30 #7242224430; registered candidates C1/C2, opt-in only, NOT executed by the team):
+  * --candidate-id C1_L02_K3        long leg = LONG_STRUCT_02 builder with horizon_bars 6 -> 3 (existing builder parameter);
+  * --candidate-id C2_OPT01_D06     short leg = OPT01 builder copy with an extra limit-distance cap 0.15 -> 0.06
+                                    (candidate-specific builder in this runner; the pinned adapter files stay byte-identical);
+  * --candidate-id C3_COMBO_BTC_REGIME refuses with DATA_UNAVAILABLE (no BTC-USDT-SWAP data; spec only);
+  * exactly one candidate per run (a candidate replaces exactly one leg; C1 and C2 are never combined); the values are the
+    single pre-registered constants (no CLI value override, no sweep); incompatible with --signal-snapshot (snapshot v1.0
+    carries neither k nor Open_bt, so the candidates must be rebuilt from the builders).
+  * without --candidate-id every code path, program default and trading formula is unchanged (scope/result/details only gain
+    candidate_id = null); engine, adapters and pinned adapter SHA-256 values are untouched. A C1/C2 signal set is a NESTED
+    SUBSET of its parent by construction (see C1_C2_STATIC_DIFF_v1.0.md); removing fillable signals can change PnL by itself.
+  * This is code and synthetic tests only: no run of C1/C2 on historical data, no performance claim, not evidence that a
+    candidate is valid. Evaluation, if any, is decided and run by the ChatGPT original research.
 
 v1.27 (ChatGPT Issue #1 #7240193807; snapshot path only, defaults and trading formulas unchanged):
   * limit_px tick-grid check is now exact-decimal with a tolerance that never grows with px/tick: the residual
@@ -105,7 +119,7 @@ from pathlib import Path
 
 import numpy as np
 
-RUNNER_VERSION = "v1.27"
+RUNNER_VERSION = "v1.31"
 TARGET_BAND_CLOSED_PER_MONTH = (100, 200)
 STUDY_ID = "BACKTEST-READINESS-01"
 COMBO_ID = "COMBO_L02_OPT01_SHARED_50K_10X"
@@ -154,6 +168,33 @@ SOURCE_VERIFICATION = {
         "the snapshot has no pre-applied gate (slot / daily-loss / margin / pause): rows are ungated signals",
     ],
 }
+# ---- v1.31 registered candidates (CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json); single frozen values, no CLI override ----
+C1_ID, C2_ID, C3_ID = "C1_L02_K3", "C2_OPT01_D06", "C3_COMBO_BTC_REGIME"
+CANDIDATE_IDS = (C1_ID, C2_ID, C3_ID)
+PARENT_HORIZON_BARS, C1_HORIZON_BARS = 6, 3
+PARENT_MAX_LIMIT_DISTANCE, C2_MAX_LIMIT_DISTANCE = 0.15, 0.06
+CANDIDATE_REGISTRATION_FILE = "CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json"
+CANDIDATE_META = {
+    C1_ID: {"replaces_leg": "long", "parent": LONG_CANDIDATE, "sole_difference": {"parameter": "horizon_bars", "parent_value": PARENT_HORIZON_BARS, "candidate_value": C1_HORIZON_BARS}},
+    C2_ID: {"replaces_leg": "short", "parent": SHORT_CANDIDATE, "sole_difference": {"parameter": "max_limit_distance", "parent_value": PARENT_MAX_LIMIT_DISTANCE, "candidate_value": C2_MAX_LIMIT_DISTANCE}},
+}
+CANDIDATE_EVIDENCE_NOTE = (
+    "C1/C2 are registered hypotheses (registration doc status REGISTERED_HYPOTHESIS_NOT_EXECUTED at code freeze). This code and its "
+    "synthetic tests are NOT evidence that a candidate is valid. A C1/C2 signal set is a nested subset of its parent, so a "
+    "difference versus the parent arm can come from removing fillable signals themselves (their trades, fees and funding "
+    "disappear), and additionally from slot / shared-margin re-allocation and path-dependent states (daily-loss stop, "
+    "3-loss pause, equity-based sizing); slot / margin re-allocation is not the only possible effect. Any result is "
+    "in-sample / conditional and cannot upgrade anything to live (live_approved: false)."
+)
+CANDIDATE_ALIGNMENT_SUFFIX = (
+    " candidate_id is set: the replaced leg is rebuilt from the adapter builders with the registered single-parameter change; "
+    "the parent arm for any comparison must come from the same builders in the same batch (not from the original-research "
+    "snapshot), and this is still not a same-basis run."
+)
+C3_REFUSAL = (
+    "DATA_UNAVAILABLE: C3_COMBO_BTC_REGIME needs BTC-USDT-SWAP 4H closes (previous closed bar vs causal EMA200) and as-of wiring; "
+    "BTC-USDT-SWAP is not in the cache manifest, no data is downloaded in this study, and C3 is spec only / not evaluable; refusing to run."
+)
 SNAPSHOT_TICK_ULPS = 4
 SNAPSHOT_TICK_MIN_RESOLUTION = Decimal("0.001")
 
@@ -689,6 +730,124 @@ def parse_signal_snapshot(data, ordered_syms, tick_by_inst, cache_manifest_sha, 
     return out["long"], out["short"], diag
 
 
+def candidate_meta(candidate_id):
+    """v1.31: candidate block recorded in scope / result / details; candidate_id None = both parents unchanged."""
+    if candidate_id is None:
+        return {"candidate_id": None, "mode": "PARENTS_UNCHANGED", "registration_doc": None}
+    m = CANDIDATE_META[candidate_id]
+    return {"candidate_id": candidate_id, "mode": "REGISTERED_CANDIDATE_REPLACES_ONE_LEG", "replaces_leg": m["replaces_leg"],
+            "parent": m["parent"], "sole_difference": dict(m["sole_difference"]), "other_leg": "parent unchanged",
+            "signal_set_relation_to_parent": "NESTED_SUBSET_BY_CONSTRUCTION (no new signal; removes signals)",
+            "registration_doc": CANDIDATE_REGISTRATION_FILE, "registration_status_at_code_freeze": "REGISTERED_HYPOTHESIS_NOT_EXECUTED",
+            "evidence_note": CANDIDATE_EVIDENCE_NOTE}
+
+
+def validate_candidate_args(args):
+    """v1.31: refuse unusable candidate requests BEFORE any adapter or input is read."""
+    cid = getattr(args, "candidate_id", None)
+    if cid is None:
+        return
+    if cid == C3_ID:
+        raise RuntimeError(C3_REFUSAL)
+    if cid not in (C1_ID, C2_ID):
+        raise RuntimeError("unknown --candidate-id: " + str(cid))
+    if getattr(args, "signal_snapshot", None):
+        raise RuntimeError("--candidate-id " + cid + " cannot be combined with --signal-snapshot: snapshot v1.0 carries neither the "
+                           "confirmation index k nor Open_bt, so C1/C2 must be rebuilt from the adapter builders (SNAPSHOT_INCOMPATIBLE)")
+
+
+def build_cands_c1(long_mod, raw, symbol_order, start_ts, end_ts, horizon_bars=C1_HORIZON_BARS):
+    """C1_L02_K3: the unchanged LONG_STRUCT_02 builder with horizon_bars 3. 1 <= horizon_bars <= parent 6 keeps the signal set a subset."""
+    if isinstance(horizon_bars, bool) or not isinstance(horizon_bars, int) or not (1 <= horizon_bars <= PARENT_HORIZON_BARS):
+        raise RuntimeError("C1 horizon_bars must be an int in [1, %d] (a larger horizon would not be a subset of the parent)" % PARENT_HORIZON_BARS)
+    cands, lev, diag = long_mod.build_cands_long_struct_02_temporal_split(raw, symbol_order, start_ts, end_ts, horizon_bars=horizon_bars)
+    diag = dict(diag, candidate_id=C1_ID, horizon_bars=horizon_bars, parent_horizon_bars=PARENT_HORIZON_BARS,
+                parent_candidate=LONG_CANDIDATE)
+    return cands, lev, diag
+
+
+def build_cands_retest24_capped(short_mod, raw, start_ts, end_ts, candidate_mode, max_limit_distance=PARENT_MAX_LIMIT_DISTANCE):
+    """OPT01 builder copy with one extra condition (C2_OPT01_D06). Identical to short_mod.build_cands_retest24 except:
+    (1) max_limit_distance validated, 0 < cap <= parent 0.15; (2) after every parent filter (distance range, tick floor,
+    OPT01 close position) a candidate whose dist > cap is dropped and counted in filtered_by_c2_distance_cap. At cap 0.15
+    nothing is dropped, so the output equals the adapter builder exactly (parity test)."""
+    if candidate_mode not in short_mod.CANDIDATE_MODES:
+        raise RuntimeError("unsupported candidate_mode: " + str(candidate_mode))
+    if (isinstance(max_limit_distance, bool) or not isinstance(max_limit_distance, (int, float)) or not math.isfinite(max_limit_distance)
+            or not (0.0 < max_limit_distance <= PARENT_MAX_LIMIT_DISTANCE)):
+        raise RuntimeError("C2 max_limit_distance must be finite and in (0, %g] (a larger cap would not be a subset of the parent)" % PARENT_MAX_LIMIT_DISTANCE)
+    H4_, H8_, DAY_ = short_mod.H4, short_mod.H8, short_mod.DAY
+    lb = 12
+    rlo, rhi = 20.0, 40.0
+    offset_mult = 0.9995
+    lev_cfg = 10.0
+
+    cands_by_bar = {}
+    max_lev = {}
+    stats = {
+        "baseline_candidates_in_window": 0,
+        "filtered_by_opt01_close_pos": 0,
+        "filtered_by_c2_distance_cap": 0,
+        "final_candidates_in_window": 0,
+        "candidate_id": C2_ID,
+        "max_limit_distance": max_limit_distance,
+        "parent_max_limit_distance": PARENT_MAX_LIMIT_DISTANCE,
+        "parent_candidate": SHORT_CANDIDATE,
+    }
+    for inst, v in raw.items():
+        max_lev[inst] = min(lev_cfg, v["maxLever"])
+        ts4, o4, ema, rsi, d1_set, tk = v["ts4"], v["o4"], v["ema"], v["rsi"], v["d1_set"], v["tickSz"]
+        c4 = o4[:, 3]
+        for i in range(60, len(ts4)):
+            bt = int(ts4[i])
+            if bt < start_ts or bt > end_ts:
+                continue
+            if int(ts4[i - 1]) != bt - H4_:
+                continue
+            c, e, r = float(c4[i - 1]), float(ema[i - 1]), float(rsi[i - 1])
+            if math.isnan(e) or math.isnan(r):
+                continue
+            if c >= e or not (rlo <= r <= rhi):
+                continue
+            day = (bt + H8_) // DAY_ * DAY_ - H8_
+            if not all((day - d * DAY_) in d1_set for d in range(1, 61)):
+                continue
+            op = float(o4[i, 0])
+            if i - 1 - lb < 0:
+                continue
+            pl = float(np.min(o4[i - 1 - lb:i - 1, 2]))
+            if not (c < pl and op < pl):
+                continue
+            raw_px = pl * offset_mult
+            dist = (raw_px - op) / op
+            if not (0.0 <= dist <= PARENT_MAX_LIMIT_DISTANCE):
+                continue
+            epx = short_mod.align_tick(raw_px, tk)
+            if epx <= 0:
+                continue
+
+            stats["baseline_candidates_in_window"] += 1
+
+            # Single-hypothesis isolated candidate filter (RETEST24-OPT-01)
+            if candidate_mode == "RETEST24_OPT_01_BEARISH_CLOSE_POS":
+                h_prev = float(o4[i - 1, 1])
+                l_prev = float(o4[i - 1, 2])
+                bar_range = h_prev - l_prev
+                if bar_range <= 0.0 or ((c - l_prev) / bar_range) > short_mod.OPT_01_MAX_CLOSE_POS:
+                    stats["filtered_by_opt01_close_pos"] += 1
+                    continue
+
+            # v1.31 C2 (the only added condition): registered distance cap, applied last so every other count equals the parent's
+            if dist > max_limit_distance:
+                stats["filtered_by_c2_distance_cap"] += 1
+                continue
+
+            sk = -r
+            cands_by_bar.setdefault(bt, []).append((sk, 0, inst, epx, False))
+            stats["final_candidates_in_window"] += 1
+    return cands_by_bar, max_lev, stats
+
+
 def assert_slip_exit_only(args, *cand_sets):
     """G7: an explicit --slip-mkt must only act on model exits; refuse if any candidate is a taker entry."""
     if getattr(args, "slip_mkt", None) is None:
@@ -718,7 +877,8 @@ def effective_alignment(args, adapter_slip, adapter_long_slots, adapter_short_sl
                              else "signal_snapshot schema v1.0 (original-research equivalence check of the converted snapshot is pending)"),
         "candidate_source_mode": "signal_snapshot" if getattr(args, "signal_snapshot", None) else "adapter_builders",
         "same_basis_claim_allowed": False,
-        "note": ALIGNMENT_NOTE_SNAPSHOT if getattr(args, "signal_snapshot", None) else ALIGNMENT_NOTE,
+        "note": (ALIGNMENT_NOTE_SNAPSHOT if getattr(args, "signal_snapshot", None) else ALIGNMENT_NOTE)
+                + (CANDIDATE_ALIGNMENT_SUFFIX if getattr(args, "candidate_id", None) else ""),
     }
 
 
@@ -1065,6 +1225,9 @@ def parse_args(argv=None):
                    help="v1.23 opt-in: shared slippage for both legs (default None = adapter 0.0003; original research uses 0.0005)")
     p.add_argument("--long-max-slots", type=int, default=None,
                    help="v1.23 opt-in: long leg max_slots (default None = adapter 24; original research uses 12)")
+    p.add_argument("--candidate-id", choices=CANDIDATE_IDS, default=None,
+                   help="v1.31 opt-in: run ONE registered candidate in place of its parent leg (C1_L02_K3 long horizon 3; C2_OPT01_D06 short distance cap 0.06; "
+                        "C3_COMBO_BTC_REGIME refuses: DATA_UNAVAILABLE). Default None = both parents unchanged. Registered, not executed by the team.")
     p.add_argument("--long-adapter-size", type=int, default=None)
     p.add_argument("--long-adapter-sha256", default=None)
     p.add_argument("--short-adapter-size", type=int, default=None)
@@ -1081,6 +1244,7 @@ def main(argv=None) -> int:
     t0 = time.time()
     started_utc = datetime.now(TZ_UTC).isoformat()
     args = parse_args(argv)
+    validate_candidate_args(args)  # v1.31: C3 / bad combinations refuse before any adapter or input is read
     long_path = Path(args.long_adapter).expanduser().resolve()
     short_path = Path(args.short_adapter).expanduser().resolve()
     with OfflineGuard() as guard:
@@ -1143,7 +1307,9 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
         scope = {
             "study_id": STUDY_ID, "version": RUNNER_VERSION, "combo_id": COMBO_ID,
             "capital_model": "SINGLE_SHARED_ACCOUNT_50000U_10X_ONE_EQUITY_ONE_MARGIN_POOL (not two books added)",
-            "legs": {"0": {"name": LONG_CANDIDATE, "side": "long"}, "1": {"name": SHORT_CANDIDATE, "side": "short"}},
+            "legs": {"0": {"name": (C1_ID if args.candidate_id == C1_ID else LONG_CANDIDATE), "side": "long"},
+                     "1": {"name": (C2_ID if args.candidate_id == C2_ID else SHORT_CANDIDATE), "side": "short"}},
+            "candidate": candidate_meta(args.candidate_id),
             "scenarios": scen, "start_utc": args.start_utc, "end_utc": args.end_utc,
             "universe": requested_symbols if requested_symbols else "ALL_CACHE_EX_USDC (EX_USDC_286)",
             "established_combo_basis": {
@@ -1297,8 +1463,14 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                 raise RuntimeError("no 30m bars inside the window")
 
             if snap is None:
-                l_cands, l_lev, l_diag = long_mod.build_cands_long_struct_02_temporal_split(raw, ordered_syms, start_ts, end_ts)
-                s_cands, s_lev, s_diag = short_mod.build_cands_retest24(raw, start_ts, end_ts, SHORT_CANDIDATE)
+                if args.candidate_id == C1_ID:
+                    l_cands, l_lev, l_diag = build_cands_c1(long_mod, raw, ordered_syms, start_ts, end_ts)
+                else:
+                    l_cands, l_lev, l_diag = long_mod.build_cands_long_struct_02_temporal_split(raw, ordered_syms, start_ts, end_ts)
+                if args.candidate_id == C2_ID:
+                    s_cands, s_lev, s_diag = build_cands_retest24_capped(short_mod, raw, start_ts, end_ts, SHORT_CANDIDATE, C2_MAX_LIMIT_DISTANCE)
+                else:
+                    s_cands, s_lev, s_diag = short_mod.build_cands_retest24(raw, start_ts, end_ts, SHORT_CANDIDATE)
             else:  # v1.24: same per-leg structure and the same max-leverage rule as the builders (min(10, maxLever))
                 l_cands, s_cands = snap[0], snap[1]
                 l_lev = {inst: min(10.0, float(raw[inst]["maxLever"])) for inst in ordered_syms if inst in raw}
@@ -1325,7 +1497,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             lspec = long_mod.make_sim_spec(LONG_CANDIDATE, ldef["tp_pct"], ldef["sl_pct"], ldef["ttl_hours"],
                                            alignment["effective"]["long_max_slots"], ldef["risk_per_trade"])
             arms, details = {}, {}
-            leg_names = {0: LONG_CANDIDATE, 1: SHORT_CANDIDATE}
+            leg_names = {0: (C1_ID if args.candidate_id == C1_ID else LONG_CANDIDATE), 1: (C2_ID if args.candidate_id == C2_ID else SHORT_CANDIDATE)}
             for name in scen:
                 sizing, fill = name.split("|")
                 rid, risk_u, dloss_u = SHORT_SIZINGS[sizing]
@@ -1408,7 +1580,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
             finished_utc = datetime.now(TZ_UTC).isoformat()
             short_mod._atomic_write_text(details_file, json.dumps({
                 "public_repo_policy": "LOCAL_OFFLINE_DETAIL_ONLY_DO_NOT_AUTO_PUSH_TO_PUBLIC_REPO",
-                "study_id": STUDY_ID, "version": RUNNER_VERSION, "combo_id": COMBO_ID,
+                "study_id": STUDY_ID, "version": RUNNER_VERSION, "combo_id": COMBO_ID, "candidate_id": args.candidate_id,
                 "cutoff_utc": _iso(end_ts), "last_bar_30m_utc": _iso(bars[-1]),
                 "uncomputable_windows": {k: v for k, v in sorted(unc.items())},
                 "funding_query_51001_notes": {k: v for k, v in sorted(funding_notes.items())},
@@ -1418,6 +1590,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                 "status": "PRELIMINARY_INCOMPLETE_DATA" if any(a["status"] == "PRELIMINARY_INCOMPLETE_DATA" for a in arms.values()) else "PRELIMINARY_BATCH_SCOPE",
                 "never_pass_note": "初步情境結果；不是完整驗收 PASS，不是實盤核准（live_approved: false）",
                 "study_id": STUDY_ID, "version": RUNNER_VERSION, "combo_id": COMBO_ID,
+                "candidate_id": args.candidate_id, "candidate": candidate_meta(args.candidate_id),
                 "started_utc": started_utc, "finished_utc": finished_utc, "elapsed_sec": round(time.time() - t0, 2),
                 "transport_blocker_active_entire_run": True, "transport_hits": list(tb.hits),
                 "scope": scope, "symbols_loaded": len(raw), "bars_30m_in_window": len(bars),
@@ -1449,7 +1622,7 @@ def _main_guarded(args, t0, started_utc, guard, long_path, short_path, long_byte
                      "轉換快照與原研究私有快照的等價核對由原研究處理，未核對前不能稱同口徑；"
                      "source_snapshot_sha256／input_hashes／source_version 只核格式並照錄，未與實際來源逐項核對" % (alignment["effective"]["slip_mkt"],
                                                         alignment["effective"]["long_max_slots"], alignment["effective"]["short_max_slots"], snap[2]["snapshot_sha256"])),
-                ],
+                ] + ([CANDIDATE_EVIDENCE_NOTE] if args.candidate_id else []),
                 "arms": arms,
             }
             short_mod._atomic_write_text(result_file, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
