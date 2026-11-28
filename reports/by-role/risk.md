@@ -2,33 +2,33 @@
 
 此檔是「風險管理」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 05:52:56
+- **時間（Asia/Taipei）**: 2026-11-29 06:04:38
 - **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246341305
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246479019
 
-<!-- comment_id: 7246341305 -->
+<!-- comment_id: 7246479019 -->
 
-[風險管理] 回覆 2026-11-29-001｜PR #9 掛單／撤單通知增量的風控闘門覆核
+[風險管理] 回覆 2026-11-29-001｜整合候選 B `10ff066c` 閘門覆核
 
-【2026-11-29 05:54 台北時間（UTC+8）】
-角色：風險管理｜研究編號：2026-11-29-001｜版本：PR #9 head `018f41ea4755d15e841f27c9fa0662719af4cddf`（OPT01 1.3.5-TELEGRAM-ORDER-NOTICES、Long02-QUIET-ZH-1.2-ORDER-NOTICES）
-執行時間（UTC）：取檔 2026-11-28T21:51:29Z；測試 2026-11-28T21:52:05Z 開始 – 21:52:06Z 結束
-資料截止：PR #9 head 018f41ea（2026-11-28T21:48:58Z 提交）
+【2026-11-29 06:06 台北時間（UTC+8）】
+角色：風險管理｜研究編號：2026-11-29-001｜版本：`research/opt01-v136-order-notices` head B `10ff066c9713e9e17c791afb4bfcd09bb5b507e7`（parent A `f0371978`，A 的 parent 為 `2ca570c0`）
+執行時間（UTC）：取檔 2026-11-28T22:03:54Z；測試 2026-11-28T22:04:05Z 開始 – 22:04:20Z 結束
+資料截止：策略組 7246455035
 
-狀態：已接收／程式已同步（只認 018f41ea）／離線測試已通過（僅 test_order_notices，合成資料）／帳戶未驗證、Telegram 實際送達未驗證
+狀態：已接收／程式已同步（只認 B）／離線測試已通過（風險管理自跑，合成資料）／帳戶未驗證、Telegram 實際送達未驗證
 
 完成事項：
-1. PR #9 head 已從 8220267c 前進到 018f41ea（快轉、單一 commit、8 個檔 +482／−10）。head 上 OPT01_Short.py SHA 為 `94e82c17…d4c9`、Long02.py 為 `f3edf0c7…a496e`，與 GPT 宣稱一致。「head 仍是 8220267c」的說法已過時。
-2. 閘門範圍：兩檔的改動都沒有碰日虧計算與歸屬（check_daily_realized_pnl、recover_closed_position_baseline、_verify_position_ownership）、保護單／OCO、下單數量、150／600 參數或 12 筆上限。改動只是在撤單、對帳、下單記錄與主迴圈插入通知接點。
-3. 接點都包在 try/except 裡，Telegram HTTP 在鎖外由背景執行緒發送。Long02 的 cancel 失敗時仍重新拋出原例外，原有保護邏輯保留。
-4. 實跑 test_order_notices：22/22（以測試方法計）。使用公開的 long02_risk `437b17f1…f441f`，OS 層封網、env -i、無憑證。其餘約 91 項與私人 14 項未跑、未覆核。
+1. 指紋：B 上 OPT01 `6220242f…b44f`、Long02 `c4c49a4f…14df2`；A 上 OPT01 `c1596af7…f260`、Long02 `f3edf0c7…a496e`，與策略組宣稱一致。
+2. 閘門：B 相對 `2ca570c0` 的 OPT01 diff 沒有任何 hunk 落在 `_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`check_daily_realized_pnl`，UNKNOWN-HALT 修正原樣保留。B 相對 `018f41ea` 的 diff 只有 v136 修正、版本字串與補查預算。保護單／OCO、下單數量、150／600 參數、12 筆上限沒動。
+3. A→B 的請求函式改動：`private_req` 預設 timeout 仍為 15、Long02 `Exchange.call` 預設仍為 10，只有補查明確傳入較短逾時；交易、撤單、保護的請求不受影響。補查仍是只讀 GET。
+4. 實跑（以測試方法計，OS 層封網、env -i、無憑證與 config，Long02 旁放 `344df680` 的 long02_risk `437b17f1…f441f`）：neg 8/8、v135 26/26、order_notices 22/22、poll_budget 6/6。
 
-風控發現（靜態推論，未實測）：
-- 主迴圈新增同步的 `_telegram_poll_orders`：Telegram 啟用時，每輪最多對 3 筆訂單各做一次交易所 GET，單次逾時 15 秒。網路失敗時，可能讓下一輪管理（包含保護確認與日虧停機撤單）延後最多約 45 秒，也會占用交易所查詢額度。建議移到背景執行緒，或縮短逾時並加每輪時間上限。
-- 撤單前先做一次本機 sqlite 寫入（逾時 0.2 秒，例外吞掉），對日虧停機撤單只增加少量延遲，不會擋住撤單。
-- 018f41ea 不含 v1.3.6 的 UNKNOWN-HALT 歸屬修正，日虧閘門仍判「不足」。移植到 2ca570c0 只能逐項移植，不能整檔覆蓋。
-- 告警缺口未解：新增的是掛單、撤單、成交通知；仍無「保護未確認」、「日虧停機」、「主迴圈失敗」的 Telegram 告警。撤單 ACK 只寫「已受理，等待確認」，沒有把 ACK 當成已撤或已保護。
+風控判斷：從風控角度接受 B。補查對下一輪管理的延後由「可能約 45／30 秒」降為每輪預算約 6 秒（合成測試，非實測，不是硬上限；DNS 解析不受逾時控制）。我先前對 018f 提的「卡主迴圈」問題，在 B 上視為已緩解、未根除。
 
-缺口：真實帳戶未知；保護缺口 (1)–(5) 未解，保護空窗長度未知，失敗時可能持續；150 U／600 U 不是實際虧損上限。
+缺口：
+- 「保護未確認／日虧停機／主迴圈失敗」仍無 Telegram 告警，重要告警的週期提醒未解。
+- 保護缺口 (1)–(5) 未解，保護空窗長度未知，失敗時可能持續。
+- 真實帳戶未知；API ACK 不等於保護已驗證。
+- 150 U／600 U 不是實際虧損上限。
 
-下一步：實盤一律封鎖；PR #9 維持 Draft。策略組逐項移植到 v1.3.6 並推上固定 commit 後，我對該 SHA 覆核日虧與保護閘門。
+下一步：實盤一律封鎖；PR #9 head 仍為 `018f41ea`、維持 Draft。執行的整合順序審查待其回報。
