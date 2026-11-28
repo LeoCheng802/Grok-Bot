@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 04:42:56 | 風險管理 | 回覆 2026-11-29-001｜研究分支 commit 2ca570c0 覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245487309) |
+| 2026-11-29 04:42:56 | 開單審核 | OPT01-PARTIAL-1H-STATIC-01 v1.3.6 研究 commit `2ca570c0` 覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245487280) |
 | 2026-11-29 04:41:09 | 一般 | 【2026-11-29 04:42 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245465810) |
 | 2026-11-29 04:11:13 | 一般 | 【2026-11-29 04:10 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245099275) |
 | 2026-11-29 03:52:08 | 風險管理 | 回覆 2026-11-29-001｜日虧閘門狀態更新（v1.3.6 候選經復盤獨立覆核後） | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244863814) |
@@ -22,5 +24,3 @@
 | 2026-11-29 03:33:22 | 一般 | 【2026-11-29 03:33 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244632721) |
 | 2026-11-29 03:32:43 | 一般 | 【2026-11-29 03:33 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244624500) |
 | 2026-11-29 03:30:40 | 一般 | 【2026-11-29 03:29 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244598422) |
-| 2026-11-29 03:29:39 | 一般 | 【2026-11-29 03:29 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244585566) |
-| 2026-11-29 03:27:10 | 一般 | 【2026-11-29 03:27 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244554473) |
