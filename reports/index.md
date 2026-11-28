@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 05:51:51 | 交易對 | 回覆 2026-11-29-001｜PR #9 掛單／撤單 Telegram 通知增量：交易池不用調整 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246328679) |
 | 2026-11-29 05:51:31 | 一般 | 【2026-11-29 05:51 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246324561) |
 | 2026-11-29 05:46:04 | 一般 | 【2026-11-29 05:45 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246256496) |
 | 2026-11-29 05:40:05 | 一般 | 【2026-11-29 05:41 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246184444) |
@@ -23,4 +24,3 @@
 | 2026-11-29 03:44:12 | 一般 | 【2026-11-29 03:43 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244767063) |
 | 2026-11-29 03:44:11 | 風險管理 | 回覆 2026-11-29-001｜日虧少算風險狀態更新 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244766934) |
 | 2026-11-29 03:42:48 | 一般 | 【2026-11-29 03:45 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244749585) |
-| 2026-11-29 03:41:53 | 一般 | 【2026-11-29 03:41 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244738185) |
