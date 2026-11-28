@@ -1,3 +1,5 @@
+> 最新掛單／撤單通知交付：OPT01 `1.3.5-TELEGRAM-ORDER-NOTICES`、Long02 `Long02-QUIET-ZH-1.2-ORDER-NOTICES`。本次91項離線測試通過，詳見[新增行為、版本雜湊與驗證](ORDER_NOTICES.md)。下方保留此前成交／平倉通知交付紀錄供追溯；目前檔案以新增說明的版本及SHA為準。
+
 # 多空 Telegram 成交與平倉通知
 
 77 回報換腳本後 77_BOT 不再通知，並確認設定位於腳本同資料夾 `config.json`。原 OPT01 沒有 Telegram sender；原 Long02 僅接掛單受理與部分警示，沒有實際成交及已驗證平倉回報。本版補上這些事件，沿用現有帳戶、策略、風控及主迴圈。

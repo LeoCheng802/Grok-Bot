@@ -1,0 +1,31 @@
+test_control_attributed_loss_counts_toward_limit (__main__.DailyLoss.test_control_attributed_loss_counts_toward_limit) ... ok
+test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted (__main__.DailyLoss.test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted) ... ok
+test_external_evidence_insufficient_size_is_unknown (__main__.DailyLoss.test_external_evidence_insufficient_size_is_unknown) ... ok
+test_external_evidence_missing_timestamps_is_unknown (__main__.DailyLoss.test_external_evidence_missing_timestamps_is_unknown) ... ok
+test_external_evidence_that_straddles_window_is_unknown (__main__.DailyLoss.test_external_evidence_that_straddles_window_is_unknown) ... ok
+test_external_evidence_with_similar_prefix_clordid_is_unknown (__main__.DailyLoss.test_external_evidence_with_similar_prefix_clordid_is_unknown) ... ok
+test_external_order_that_is_in_state_is_not_external (__main__.DailyLoss.test_external_order_that_is_in_state_is_not_external) ... ok
+test_ledger_created_time_insufficient_too_early_halts (__main__.DailyLoss.test_ledger_created_time_insufficient_too_early_halts) ... ok
+test_ledger_created_time_insufficient_too_late_halts (__main__.DailyLoss.test_ledger_created_time_insufficient_too_late_halts) ... ok
+test_ledger_created_time_missing_halts (__main__.DailyLoss.test_ledger_created_time_missing_halts) ... ok
+test_ledger_created_time_zero_or_garbage_halts (__main__.DailyLoss.test_ledger_created_time_zero_or_garbage_halts) ... ok
+test_other_coin_row_without_any_strategy_record_still_excluded (__main__.DailyLoss.test_other_coin_row_without_any_strategy_record_still_excluded) ... ok
+test_ownership_check_foreign_order_entirely_outside_does_not_block (__main__.DailyLoss.test_ownership_check_foreign_order_entirely_outside_does_not_block) ... ok
+test_ownership_check_foreign_order_straddling_position_window_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_straddling_position_window_is_mixed) ... ok
+test_ownership_check_foreign_order_with_missing_times_is_mixed (__main__.DailyLoss.test_ownership_check_foreign_order_with_missing_times_is_mixed) ... ok
+test_reliable_external_evidence_excludes_cleanly (__main__.DailyLoss.test_reliable_external_evidence_excludes_cleanly) ... ok
+test_all_fills_inside_window_rejects_control (__main__.FillWindow.test_all_fills_inside_window_rejects_control) ... ok
+test_all_timestamps_missing_rejects (__main__.FillWindow.test_all_timestamps_missing_rejects) ... ok
+test_control_owned_only_accepts (__main__.FillWindow.test_control_owned_only_accepts) ... ok
+test_first_fill_in_window_last_fill_after_rejects (__main__.FillWindow.test_first_fill_in_window_last_fill_after_rejects) ... ok
+test_missing_ctime_rejects (__main__.FillWindow.test_missing_ctime_rejects) ... ok
+test_missing_filltime_and_utime_early_ctime_rejects (__main__.FillWindow.test_missing_filltime_and_utime_early_ctime_rejects) ... ok
+test_order_created_before_window_last_fill_after_window_rejects (__main__.FillWindow.test_order_created_before_window_last_fill_after_window_rejects) ... ok
+test_span_entirely_after_window_does_not_block (__main__.FillWindow.test_span_entirely_after_window_does_not_block) ... ok
+test_span_entirely_before_window_does_not_block (__main__.FillWindow.test_span_entirely_before_window_does_not_block) ... ok
+test_unfilled_foreign_order_with_missing_times_does_not_block (__main__.FillWindow.test_unfilled_foreign_order_with_missing_times_does_not_block) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.003s
+
+OK

@@ -1,0 +1,73 @@
+test_control_attributed_loss_over_limit_blocks_in_any_version (__main__.NegativePnl.test_control_attributed_loss_over_limit_blocks_in_any_version) ... ok
+test_excluded_same_coin_negative_overlap_must_not_undercount (__main__.NegativePnl.test_excluded_same_coin_negative_overlap_must_not_undercount) ... FAIL
+test_ledger_entry_without_status_and_created_time_halts (__main__.NegativePnl.test_ledger_entry_without_status_and_created_time_halts) ... FAIL
+test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note (__main__.NegativePnl.test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note) ... ok
+test_overlap_on_page_two_ledger_created_time_missing_halts (__main__.NegativePnl.test_overlap_on_page_two_ledger_created_time_missing_halts) ... FAIL
+test_overlap_on_page_two_negative_pnl_must_not_undercount (__main__.NegativePnl.test_overlap_on_page_two_negative_pnl_must_not_undercount) ... FAIL
+test_page_two_overlap_with_reliable_external_evidence (__main__.NegativePnl.test_page_two_overlap_with_reliable_external_evidence) ... FAIL
+test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed (__main__.NegativePnl.test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed) ... FAIL
+
+======================================================================
+FAIL: test_excluded_same_coin_negative_overlap_must_not_undercount (__main__.NegativePnl.test_excluded_same_coin_negative_overlap_must_not_undercount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 43, in test_excluded_same_coin_negative_overlap_must_not_undercount
+    self.assertTrue(entry_blocked(ok, pnl), '被排除的 -450 未計入：日虧顯示 %r，仍放行新倉' % (pnl,))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 被排除的 -450 未計入：日虧顯示 -200.0，仍放行新倉
+
+======================================================================
+FAIL: test_ledger_entry_without_status_and_created_time_halts (__main__.NegativePnl.test_ledger_entry_without_status_and_created_time_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 82, in test_ledger_entry_without_status_and_created_time_halts
+    self.assertFalse(ok); self.assertEqual(det.get('halt_reason'), 'HALT_PNL_OWNERSHIP_UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_overlap_on_page_two_ledger_created_time_missing_halts (__main__.NegativePnl.test_overlap_on_page_two_ledger_created_time_missing_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 59, in test_overlap_on_page_two_ledger_created_time_missing_halts
+    self.assertFalse(ok); self.assertEqual(det.get('halt_reason'), 'HALT_PNL_OWNERSHIP_UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_overlap_on_page_two_negative_pnl_must_not_undercount (__main__.NegativePnl.test_overlap_on_page_two_negative_pnl_must_not_undercount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 52, in test_overlap_on_page_two_negative_pnl_must_not_undercount
+    self.assertTrue(entry_blocked(ok, pnl))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_page_two_overlap_with_reliable_external_evidence (__main__.NegativePnl.test_page_two_overlap_with_reliable_external_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 71, in test_page_two_overlap_with_reliable_external_evidence
+    self.assertEqual(det.get('excluded_external_proven'), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed (__main__.NegativePnl.test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<run>/test_regress_v135_neg.py", line 65, in test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed
+    self.assertEqual(det.get('excluded_external_proven'), 1); self.assertFalse(entry_blocked(ok, pnl))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+FAILED (failures=6)
+
+OBS excluded_negative_single_page: pnl_ok=True pnl=-200.0 excluded=1 blocked=False error=None
+
+OBS created_missing_page2: pages=2 pnl_ok=True matched=0 excluded=101 error=None
+
+OBS excluded_negative_page2: pages=2 pnl_ok=True pnl=-200.0 excluded=100 blocked=False error=None

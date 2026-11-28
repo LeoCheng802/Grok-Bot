@@ -1,3 +1,5 @@
+> 最新掛單／撤單通知交付：OPT01 `1.3.5-TELEGRAM-ORDER-NOTICES`、Long02 `Long02-QUIET-ZH-1.2-ORDER-NOTICES`。本次91項離線測試通過，詳見[新增行為、版本雜湊與驗證](../telegram-notifications/ORDER_NOTICES.md)。下方保留此前成交／平倉通知交付紀錄供追溯；目前檔案以新增說明的版本及SHA為準。
+
 # OPT01 部分成交逾時修正交付
 
 版本：`OPT01-LIVE-CANDIDATE-1.3.5-TELEGRAM-NOTIFICATIONS`。這是使用者要求回傳的程式原檔與離線測試，供 Grok 同步程式及覆核；本 PR 不執行交易、不部署、不合併其他研究 PR。

@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-CANDIDATE-UNKNOWN-HALT"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-A"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -970,8 +970,11 @@ def manage_partial_fill_timeout(client, state: Dict[str, Any], rec: Dict[str, An
             if order.get("state") in ("live", "partially_filled"):
                 job.update(status="CANCEL_REQUESTED", cancel_requested_ms=now_ms())
                 persist()
+                _telegram_order_event('observe_order', order, reason='部分成交超過一小時，撤回餘單', cancel_started=True)
                 response = client.private_req("POST", "/api/v5/trade/cancel-order",
                                               body_dict={"instId": plan["instId"], "ordId": plan["ordId"]})
+                _telegram_order_event('cancel_reply', order, ok_item(response) and
+                                      str((response.get('data') or [{}])[0].get('ordId') or '') == str(order['ordId']))
                 job["cancel_response"] = response
                 persist()
                 # ACK、拒絕或逾時都不代表最終狀態；必須再次查原訂單。
@@ -985,6 +988,7 @@ def manage_partial_fill_timeout(client, state: Dict[str, Any], rec: Dict[str, An
                 stop("cancel_not_final")
                 out["items"].append(item)
                 continue
+            _telegram_order(order)
             filled = _partial_decimal(order.get("accFillSz"))
             job["final_order_state"] = order["state"]
             job["final_filled"] = str(filled)
@@ -1090,8 +1094,10 @@ def cancel_expired_family_orders(client, family_pending: List[Dict[str, Any]], d
             stats["dry_run"] += 1
             continue
         stats["attempted"] += 1
+        _telegram_order_event('observe_order', o, reason='掛單超過原有效期限', cancel_started=True)
         res = client.private_req("POST", "/api/v5/trade/cancel-order", body_dict={"instId": inst, "ordId": ord_id})
         good = ok_item(res)
+        _telegram_order_event('cancel_reply', o, good and str((res.get('data') or [{}])[0].get('ordId') or '') == str(ord_id))
         stats["items"].append({"instId": inst, "clOrdId": cl, "ok": good,
                                "code": res.get("code"),
                                "sCode": (res.get("data") or [{}])[0].get("sCode") if res.get("data") else None})
@@ -1130,8 +1136,10 @@ def cancel_family_entries_on_daily_halt(client, family_pending: List[Dict[str, A
             log(f"[DRY-RUN] 日虧停機擬撤家族進場掛單: {inst} {cl}")
             continue
         stats["attempted"] += 1
+        _telegram_order_event('observe_order', o, reason='觸及當日虧損限制，撤回進場掛單', cancel_started=True)
         res = client.private_req("POST", "/api/v5/trade/cancel-order", body_dict={"instId": inst, "ordId": ord_id})
         good = ok_item(res)
+        _telegram_order_event('cancel_reply', o, good and str((res.get('data') or [{}])[0].get('ordId') or '') == str(ord_id))
         s_code = (res.get("data") or [{}])[0].get("sCode") if res.get("data") else None
         item = {"instId": inst, "clOrdId": cl, "ok": good, "code": res.get("code"), "sCode": s_code,
                 "accFillSz_before": o.get("accFillSz")}
@@ -1907,6 +1915,8 @@ def reconcile_intents(client, state: Dict[str, Any]) -> Dict[str, Any]:
                 _promote(state, it, o, INTENT_CONFIRMED)
                 out["resolved"].append({"clOrdId": cl, "result": INTENT_CONFIRMED, "state": st})
             elif st in ("canceled", "mmp_canceled") and filled == 0:
+                if _is_short_open(o):
+                    _telegram_order(o)
                 it["status"] = INTENT_CANCELED          # 已證明未受理(b)：同 clOrdId 終態撤銷且 0 成交
                 it["resolved_ms"] = now_ms()
                 it["resolve_evidence"] = {"state": st, "accFillSz": o.get("accFillSz"), "ordId": o.get("ordId")}
@@ -2338,6 +2348,9 @@ def _run_cycle_locked(client, profile_key: str, dry_run: bool) -> Dict[str, Any]
                                                            "strategy_family", "created_ms", "bar_ms")}
             occupied.add(inst)
             save_state(state)
+            _telegram_order_event('observe_order', dict(payload, ordId=intent['ordId'],
+                                  cTime=str(intent['created_ms']), state='live', accFillSz='0',
+                                  posSide=payload.get('posSide','net')))
             reserved_u += need_u
             result["placed"] += 1
             result["placed_clords"].append(cl_id)
@@ -2579,11 +2592,16 @@ class _TelegramReporter:
             CREATE TABLE IF NOT EXISTS fill_marks(ord_id TEXT PRIMARY KEY,qty TEXT);
             CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY,body TEXT,status TEXT,
                 attempts INTEGER,next_try REAL,message_id TEXT);
+            CREATE TABLE IF NOT EXISTS order_notices(ord_id TEXT PRIMARY KEY,identity TEXT,
+                reason TEXT,cancel_started INTEGER,terminal INTEGER,next_check REAL);
         ''')
         with self.db:
             self.db.execute('insert or ignore into meta values(?,?)', ('started_ms', str(int(time.time()*1000))))
             self.db.execute("update outbox set status='pending' where status='sending' and next_try<=?", (time.time(),))
         self.started_ms = int(self.db.execute("select v from meta where k='started_ms'").fetchone()[0])
+        with self.db:
+            self.db.execute('insert or ignore into meta values(?,?)', ('order_notices_started_ms',str(int(time.time()*1000))))
+        self.order_notices_started_ms = int(self.db.execute("select v from meta where k='order_notices_started_ms'").fetchone()[0])
         if worker:
             _tg_threading.Thread(target=self._worker, daemon=True, name='telegram-'+name).start()
 
@@ -2643,6 +2661,99 @@ class _TelegramReporter:
             self.wake.set()
         except Exception as exc:
             self._warn('Telegram 成交通知紀錄失敗：'+type(exc).__name__+'；詳情待下輪核對。')
+
+    def observe_order(self, row, reason='', cancel_started=False):
+        """Only caller-verified own entry orders; notification state never controls trades."""
+        if not self.enabled:
+            return
+        try:
+            from decimal import Decimal
+            oid, inst, cid = (str(row.get(k) or '') for k in ('ordId','instId','clOrdId'))
+            expected = 'buy' if self.name == '多單' else 'sell'
+            direction = 'long' if self.name == '多單' else 'short'
+            if not all((oid, inst, cid)) or row.get('side') != expected or (row.get('posSide') or 'net') not in (direction,'net'):
+                return
+            identity = {k:row.get(k,'') for k in ('ordId','instId','clOrdId','side','posSide','tdMode')}
+            identity['posSide'] = identity['posSide'] or 'net'
+            now = time.time()
+            terminal = row.get('state') in ('filled','canceled','mmp_canceled')
+            with self.lock, self.db:
+                self.db.execute('insert or ignore into order_notices values(?,?,?,?,?,?)',
+                                (oid,json.dumps(identity),reason,int(cancel_started),0,now+30))
+                saved = self.db.execute('select identity,reason,cancel_started,terminal from order_notices where ord_id=?',(oid,)).fetchone()
+                old = json.loads(saved[0])
+                if any(old.get(k)!=identity.get(k) for k in ('instId','clOrdId','side','posSide')):
+                    return
+                why = saved[1] or reason or '交易所回報撤單，原因未確認'
+                requested = bool(saved[2] or cancel_started)
+                self.db.execute('update order_notices set reason=?,cancel_started=?,next_check=? where ord_id=?',
+                                (saved[1] or reason,int(requested),now+30,oid))
+                def put(kind, body):
+                    key = kind+':'+oid
+                    event_id = hashlib.sha256(key.encode()).hexdigest()[:8]
+                    self.db.execute('insert or ignore into outbox values(?,?,?,?,?,?)',
+                                    (key,self.name+'｜'+body+'\n事件 '+event_id,'pending',0,0,''))
+                created = int(row.get('cTime') or 0)
+                if created >= self.order_notices_started_ms:
+                    label = '掛單已受理（查單確認）' if terminal else '掛單已受理（尚未確認成交）'
+                    body = label+'\n'+inst+'\n價格 '+str(row.get('px') or '待核對')+'｜委託 '+str(row.get('sz') or '待核對')+' 張'
+                    attach = (row.get('attachAlgoOrds') or [{}])[0]
+                    if attach.get('tpTriggerPx') and attach.get('slTriggerPx'):
+                        body += '\n止盈 '+str(attach['tpTriggerPx'])+'｜止損 '+str(attach['slTriggerPx'])
+                    put('accepted',body)
+                if terminal and not saved[3]:
+                    if row.get('accFillSz') in (None,'') or row.get('sz') in (None,''):
+                        return
+                    qty,total = Decimal(str(row.get('accFillSz') or '0')),Decimal(str(row.get('sz') or '0'))
+                    if not qty.is_finite() or not total.is_finite() or not 0 <= qty <= total or total <= 0:
+                        return
+                    updated = int(row.get('uTime') or 0)
+                    if updated >= self.order_notices_started_ms:
+                        if row['state'] in ('canceled','mmp_canceled'):
+                            put('canceled',f'撤單已確認\n{inst}\n已成交 {qty:f} 張｜已撤回 {total-qty:f} 張\n原因：{why}')
+                        elif requested:
+                            put('cancel-filled',f'撤單核對：已全部成交\n{inst}\n成交 {qty:f} 張｜無剩餘委託可撤\n原因：{why}')
+                    self.db.execute('update order_notices set terminal=1 where ord_id=?',(oid,))
+            self.wake.set()
+        except Exception as exc:
+            self._warn('Telegram 掛撤單紀錄失敗：'+type(exc).__name__+'；交易流程不受影響。')
+
+    def cancel_reply(self, row, accepted):
+        if not self.enabled:
+            return
+        try:
+            oid = str(row.get('ordId') or '')
+            with self.lock:
+                saved = self.db.execute('select reason,terminal from order_notices where ord_id=?',(oid,)).fetchone()
+            if not saved or saved[1]:
+                return
+            kind = 'cancel-ack' if accepted else 'cancel-unknown'
+            status = '撤單申請已受理，等待確認' if accepted else '撤單未確認，等待查單'
+            self.event(kind+':'+oid, f'{self.name}｜{status}\n{row.get("instId")}\n原因：{saved[0]}')
+        except Exception as exc:
+            self._warn('Telegram 撤單回報暫存失敗：'+type(exc).__name__)
+
+    def poll_orders(self, fetch):
+        """Bounded read-only reconciliation after trading management; no resubmits."""
+        if not self.enabled:
+            return
+        try:
+            with self.lock:
+                due = self.db.execute('select ord_id,identity from order_notices where terminal=0 and next_check<=? order by next_check limit 3',(time.time(),)).fetchall()
+            for oid, raw in due:
+                with self.lock, self.db:
+                    self.db.execute('update order_notices set next_check=? where ord_id=?',(time.time()+60,oid))
+                try:
+                    identity = json.loads(raw)
+                    row = fetch(identity)  # Fetch exact ordId, never infer canceled from absence.
+                    if not isinstance(row,dict) or any(str(row.get(k) or ('net' if k=='posSide' else '')) != str(identity.get(k) or ('net' if k=='posSide' else '')) for k in ('ordId','instId','clOrdId','side','posSide')):
+                        raise ValueError('order identity mismatch')
+                    self.observe_order(row)
+                    self.order(row)
+                except Exception:
+                    self._warn('Telegram 掛撤單狀態暫未確認；保留紀錄，稍後重查。')
+        except Exception as exc:
+            self._warn('Telegram 掛撤單核對失敗：'+type(exc).__name__)
 
     def closed(self, key, inst, net, stamp):
         try:
@@ -2741,9 +2852,18 @@ class _TelegramReporter:
 TG_REPORTER = None
 
 
+def _telegram_order_event(method, *args, **kwargs):
+    try:
+        if TG_REPORTER is not None:
+            getattr(TG_REPORTER, method)(*args, **kwargs)
+    except Exception:
+        pass  # Notifications cannot change trading decisions or retry orders.
+
+
 def _telegram_order(row):
     try:
         if TG_REPORTER is not None:
+            TG_REPORTER.observe_order(row)
             TG_REPORTER.order(row)
     except Exception:
         pass  # A notification must never change trading/ownership decisions.
@@ -2772,6 +2892,17 @@ def _init_telegram(worker=True):
     except Exception as exc:
         log('Telegram 初始化失敗：'+type(exc).__name__+'；請檢查設定與通知檔案權限。', force_console=True)
     return TG_REPORTER
+
+
+def _telegram_poll_orders(client):
+    def fetch(identity):
+        response = client.private_req('GET','/api/v5/trade/order',
+                                      {'instId':identity['instId'],'ordId':identity['ordId']})
+        rows = response.get('data') or []
+        if response.get('code') != '0' or len(rows) != 1:
+            raise ValueError('order query unavailable')
+        return rows[0]
+    _telegram_order_event('poll_orders', fetch)
 
 
 def main(argv=None) -> int:
@@ -2822,6 +2953,8 @@ def main(argv=None) -> int:
             last_notification = notification
             if args.once or args.check:
                 return 2
+        if args.live:
+            _telegram_poll_orders(client)
         if args.once or args.check:
             return 0
         time.sleep(MANAGE_INTERVAL_SECONDS)
