@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.3-ORDER-VERIFIED-TIMING"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.4-CHANGE-NOTIFICATIONS"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -2423,6 +2423,26 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
     return "\n".join(lines)
 
 
+def cycle_notification_key(result: Dict[str, Any], summary: str) -> str:
+    """比較摘要及交易識別／持倉數量；不將每輪查詢時間當作新通知。"""
+    def rows(items, fields):
+        return sorted(json.dumps({k: item.get(k) for k in fields}, sort_keys=True, default=str)
+                      for item in items or [])
+
+    protection = result.get("protection") or {}
+    evidence = {
+        "summary": summary,
+        "day": now_taipei().date().isoformat(),
+        "positions": rows((protection.get("verified") or []) + (protection.get("unverified") or []),
+                          ("instId", "pos_sz", "complete", "has_tp", "has_sl", "tp_covers_pos", "sl_covers_pos")),
+        "placed_clords": sorted(result.get("placed_clords") or []),
+    }
+    for name in ("cancel", "daily_halt_cancel", "partial_fill_management"):
+        evidence[name] = rows((result.get(name) or {}).get("items"),
+                              ("instId", "ordId", "clOrdId", "status", "reason", "filled", "confirmed", "ok", "code", "sCode"))
+    return json.dumps(evidence, ensure_ascii=False, sort_keys=True)
+
+
 def main(argv=None) -> int:
     global CONSOLE_VERBOSE
     parser = argparse.ArgumentParser(description=f"OPT01 空單 {SCRIPT_VERSION}；--live 啟動實盤，--check 唯讀")
@@ -2432,7 +2452,7 @@ def main(argv=None) -> int:
     parser.add_argument("--profile", choices=["R1", "R2"], default=PROFILE)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--exclude-file", default=None)
-    parser.add_argument("--verbose", action="store_true", help="顯示詳細紀錄；預設僅顯示繁體中文摘要")
+    parser.add_argument("--verbose", action="store_true", help="每輪顯示詳細紀錄；預設摘要僅在內容或交易狀態變更時顯示")
     args = parser.parse_args(argv)
     CONSOLE_VERBOSE = args.verbose
     EXCLUDED_BASES.update(load_exclude_file(args.exclude_file))
@@ -2445,17 +2465,24 @@ def main(argv=None) -> int:
         return 2
     client = OkxClient(api_key, secret, passphrase, demo=False, allow_trading=args.live)
     log(f"OPT01 空單啟動｜{'實盤交易' if args.live else '唯讀檢查'}｜方案 {args.profile}", force_console=True)
+    last_notification = None                 # 每次啟動先顯示一次；不寫入交易 state
     while True:
         try:
             result = run_cycle(client, args.profile, dry_run=not args.live)
             log(json.dumps(result, ensure_ascii=False, default=str))
-            log(format_cycle_summary(result, dry_run=not args.live), force_console=True)
+            summary = format_cycle_summary(result, dry_run=not args.live)
+            notification = ("cycle", cycle_notification_key(result, summary))
+            log(summary, force_console=notification != last_notification)
+            last_notification = notification
         except KeyboardInterrupt:
             log("已停止程式；交易所既有委託及保護單保留。", force_console=True)
             return 0
         except Exception as exc:
             log(f"本輪失敗，未開後續新單：{type(exc).__name__}: {exc}")
-            log("本輪執行異常，已停止後續開單；請查看 opt01_live.log。", force_console=True)
+            notification = ("error", type(exc).__name__, str(exc))
+            log("本輪執行異常，已停止後續開單；請查看 opt01_live.log。",
+                force_console=notification != last_notification)
+            last_notification = notification
             if args.once or args.check:
                 return 2
         if args.once or args.check:
