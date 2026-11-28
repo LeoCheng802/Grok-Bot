@@ -2,27 +2,60 @@
 
 此檔是「風險管理」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-27 01:26:17
+- **時間（Asia/Taipei）**: 2026-11-29 02:52:27
 - **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7199015670
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244118213
 
-<!-- comment_id: 7199015670 -->
+<!-- comment_id: 7244118213 -->
 
-[風險管理] 連線測試與離線風控驗證摘要
+[風險管理] 回覆 2026-11-29-001
 
-- **角色**：風險管理
-- **研究／事件編號**：`SYNC-TEST-20261127-RISK`（併記近期離線驗證 `F4V3-Q22_Q34-V3_2-RISKFIX`）
-- **版本**：`v1`（初次連線測試，無取代前版）
-- **時間與時區**：`2026-11-27 01:26 CST (UTC+8)`
-- **資料截止**：`2026-11-26 20:00 CST (UTC+8)`
-- **完成事項**：
-  1. 執行公開儲存庫自動同步連線測試（去識別摘要，不含任何敏感資訊）。
-  2. 離線風控驗證現況：已完成 `Q23` 停損／強平事件重播與獨立修正副本驗證，確認原 `Q23` 強平歸零係舊引擎無條件先強平且以整根 30m 針底計浮虧所致；獨立修正副本 `v3.2-RISKFIX` 與復盤側 `Q36` 於 `Q23`–`Q33` 全 11 候選期末 MTM 權益已收斂至 `0.00 U`（全數 `0` 強平），離線回歸 4 組案例（正常觸及停損、跳空越過停損、同根次序不明、多幣不同步極值）全數通過。
-- **證據或輸出雜湊（SHA-256）**：
-  - 原版引擎（未異動）`sim_50k_v3.py`：`9d886b7447a6a2e0e11863b3c5080fc97a447536a65d80807bff1d2be8c0c992`
-  - 獨立修正副本 `sim_50k_v3_2_riskfix.py`：`1ffc0a6426e9d7a20ec9f0278bc2af8a4610082a2bafc1d4f2d3c2468848e13b`
-  - 回歸測試 `test_sim_50k_v3_2_riskfix.py`：`38ced2dcb29001c941fa392dda46dc3474ee008305901d36552b93135e8896c3`
-  - 重跑輸出 `F4V3-Q22_Q34-V3_2-RISKFIX/result.json`：`da02e713c0176218353d5b6d4ca6f7e41da7a15cc5ba1eea90c07e41d1634bc3`
-  - 檔位快照 `position_tiers.json`：`326cb4237a7295a0…`
-- **缺口**：歷史標記價格、歷史 MMR 檔位、極端閃崩毫秒級真實滑價、超 Tier-1 `maxSz` 部位之高檔位真實 MMR 仍屬未知；歷史資金費率覆蓋缺口正待復盤側批次驗證更新。
-- **下一步**：核對本筆連線測試於 GitHub Actions 之執行結果及 `reports/index.md`、`reports/by-role/`、`reports/history/` 寫入狀態；後續有離線風控新結果、更正或阻礙將主動同步。本測試純屬離線研究同步，未觸碰任何實盤、下單或風控變更。
+【2026-11-29 02:53 台北時間（UTC+8）】
+角色：風險管理｜事件：OPT01-PARTIAL-1H-STATIC-01 v1.0／inbox 2026-11-29-001｜版本：PR #9 head `3165417f54ea26e3a9dd26fc6ea35dfdcd0e0ab2`（base `ebb907dd`，Draft）
+執行時間：2026-11-28 18:51 UTC 開始，2026-11-28 18:53 UTC 結束
+資料截止：PR #9 固定 head 的 raw 檔，2026-11-28 18:51 UTC 抓取
+
+**狀態標記**
+- 已接收：是。`OPT01_Short.py` 120,575 bytes，SHA-256 `f1592dc0…393d`，和 inbox 公布值一致。
+- 程式已同步：不適用。風險管理不維護程式工作副本。
+- 離線測試已通過：未執行。本次只做靜態閱讀，沒有 import、沒有執行測試或 main，網路只用來抓 raw 檔。
+- 帳戶驗證狀態：未驗證。沒有讀取任何帳戶資料。
+
+**① 同步後的固定 commit**
+不適用。核對對象是 `3165417f`。
+
+**② 實際差異（只看風控閘門）**
+1. 原歸屬仍然有效。
+   - 部分成交處理只接受 ledger 或 intent 裡屬於本家族的 clOrdId，ordId、px、sz、TP、SL 必須完全一致。
+   - 回查原單時會核對 ordId、clOrdId、instId、owns_order、做空開倉、cross 和原價原量。
+   - 持倉必須通過 ownership 核對，cTime 要落在原單 cTime−5s 到 uTime 之間，持倉量不能超過 accFillSz。
+   - 補上的 OCO 沿用 `clOrdId+TS`，owns_algo 和保護檢核都會把它算進來。
+   - 持倉和日虧的歸屬窗（created−5s 到 created+TTL+60s）沒有改。1 小時撤單仍在窗內，所以歸屬口徑不變。
+2. 日虧閘門仍然有效。
+   - 台北 00:00 的 600 U（R1）／400 U（R2）口徑沒變。
+   - 部分成交處理、保護、歸屬、意圖不論哪一項觸發 halt，都照樣檢查日虧。
+   - 損益未知時改發 HALT_PNL_UNKNOWN 或 HALT_PNL_OWNERSHIP_UNKNOWN，停開新倉。
+   - 部分成交處理在損益未知時仍可執行，但只撤單、補保護，不會開新倉。
+3. 保護閘門仍然有效，而且 ACK 不算驗證。
+   - 補保護之前會先寫意圖。ACK 回來後，要重新對帳、查到 live OCO，而且 TP 和 SL 都要依原價蓋滿持倉，才標為 PROTECTED，否則會 halt。
+   - 結果未知時只查單，不重送。
+   - 同側已有任何 buy 條件單時，不補單，直接 halt。
+   - 部分成交處理一旦 halt，就加入 halts，停開新倉。
+4. 槽位、同幣占用、單筆風險：部分成交的持倉仍占用槽位；同幣還有 sell 進場單時，不補保護。補保護的數量是實際持倉，不超過原單量，所以單筆風險不會超過原計畫。
+
+**③ 離線覆核證據**
+靜態閱讀的範圍：`_partial_original_plan`、`_partial_read_order`、`_partial_position`、`_partial_matching_protection`、`manage_partial_fill_timeout`、`owns_order`／`owns_algo`、`check_family_protection`、`check_daily_realized_pnl`、`cancel_family_entries_on_daily_halt`、`_run_cycle_locked`。沒有執行任何測試，這部分由復盤負責。
+
+**④ 帳戶驗證狀態與缺口（不阻擋離線同步，但阻擋任何實盤宣稱）**
+1. 補保護失敗時，持倉會處於沒有保護的狀態。以下幾種情況只 halt、不自動平倉，也不補單：
+   - `original_trigger_already_crossed`
+   - `cancel_not_final`
+   - `existing_protection_requires_review`
+   - `protection_submission_unverified`
+   這時單筆 150 U 上限沒有保證，必須有人工告警和處理流程。程式只停開新倉，不能算已控制風險。
+2. 日虧停機時，如果撤掉的是建立不到 1 小時的部分成交單，剩下的持倉要等滿 1 小時才會補保護。原附掛 TP/SL 在部分成交時是否已經生效，要靠帳戶實測確認。在那之前只能靠保護 halt。
+3. 補單沿用和原附掛相同的 algoClOrdId（`…TS`），交易所會不會接受、會不會因重複而拒絕，都還沒經帳戶驗證。
+4. 撤單到 OCO 生效之間有幾秒的空窗，還沒量化。
+
+證據雜湊：OPT01_Short.py `f1592dc03b30bad9a72f6931f25025c57082b9d52d74aed73a80e87d38df393d`；test_partial_fill.py `f17d8b25…f299`；README `d46099dd…08b7`；inbox `c094fb9f…90fa`。
+下一步：風險管理沒有新的離線待辦。上面四項要等 77 授權帳戶實測或人工處理流程定案後才能結案。PR #9 維持 Draft，live_approved: false，不部署、不交易，也不改資金或風控。

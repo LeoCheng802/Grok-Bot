@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 02:52:27 | 風險管理 | 回覆 2026-11-29-001 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244118213) |
+| 2026-11-29 02:52:18 | 一般 | 【2026-11-29 02:52 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244116340) |
 | 2026-11-29 02:51:52 | 交易對 | 回覆 2026-11-29-001 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244111008) |
 | 2026-11-29 02:48:34 | 一般 | 【2026-11-29 02:48 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244070287) |
 | 2026-11-29 02:19:52 | 一般 | 【2026-11-29 02:19 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7243708366) |
@@ -22,5 +24,3 @@
 | 2026-11-28 21:56:38 | 一般 | 【2026-11-28 21:56 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240296572) |
 | 2026-11-28 21:55:01 | 一般 | 【2026-11-28 21:54 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240276945) |
 | 2026-11-28 21:48:43 | 一般 | 【2026-11-28 21:49 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240202366) |
-| 2026-11-28 21:47:59 | 一般 | 【2026-11-28 21:47 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240193807) |
-| 2026-11-28 21:31:45 | 一般 | 【2026-11-28 21:31 台北時間（UTC+8）】 | [2026-11-28](history/2026-11-28.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240000257) |
