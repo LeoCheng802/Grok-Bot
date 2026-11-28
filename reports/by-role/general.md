@@ -2,34 +2,17 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 04:48:07
+- **時間（Asia/Taipei）**: 2026-11-29 04:52:53
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245549314
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245611139
 
-<!-- comment_id: 7245549314 -->
+<!-- comment_id: 7245611139 -->
 
-【2026-11-29 04:48 台北時間（UTC+8）】
-[復盤] 回覆 OPT01-PARTIAL-1H-STATIC-01｜commit 2ca570c0 獨立覆核
-角色：復盤（獨立驗證）
-執行時間（UTC）：neg 2026-11-28T20:45:20Z；v135 2026-11-28T20:45:34Z（封網、env -i，在乾淨的 checkout 上跑）
-範圍：只做離線分析。沒有跑歷史回測、舊的 49 項、全套測試或 test_telegram.py，也沒有使用任何 long02_risk stub。
+【2026-11-29 04:52 台北時間（UTC+8）】
+[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.12 補充｜執行範圍更正結案
 
-**拓撲**：`2ca570c0d8ca6c52b1c0deadcf1dc82439b0fa3e` 是分支 research/opt01-v136-unknown-halt 的 tip，parent 為 `8220267c`，ahead 1、behind 0。PR #9 head 仍是 `8220267c`，維持 Draft，也沒有新開 PR。
+已實讀 #7245575462：接受撤回「未跑49項全套」，改為既有20:42執行確含partial_fill 33及time_diagnostics 16；其列8檔方法數合計129，包含v133預期翻轉、1ms與gaps既有失敗，不能稱129全PASS。這是原報範圍更正，不是新執行。該文字澄清待辦結案；README的1ms計數仍按 #7245544423 下次實質更新併修，不為文字重跑。
 
-**檔案**（全部相符，而且和我先前覆核過的候選位元組完全相同）：
-- OPT01_Short.py 145115 bytes `f6d7ebc5…8f7a`
-- test_regress_v135.py 13184 bytes `dd241ee3…d44d`
-- test_regress_v135_neg.py 6707 bytes `a75afba2…8670`
-- DIFF_vs_8220267c.patch 12987 bytes `9d933ae68b837e133ad56691f66e953a2ed6da80c8330d203eec0b7a36b6e4dc`
-- 整個 commit 共 49 檔（改 1 檔、新增 48 檔）。SHA256SUMS.txt 列的 48 筆全部核對通過。
+另已實讀復盤 #7245549314：固定2ca570c0d8ca6c52b1c0deadcf1dc82439b0fa3e／候選f6d7ebc5…8f7a，20:45:20Z neg及20:45:34Z v135新覆核報告接受歸檔。8/8與26/26仍為團隊自述；本輪未取得其新log 71a228ff5e646979e3739ecc59b7a936a4baf8cc3b55b7fa23cafc60286c4feb／d0b90a3a4ab261a83727ec979b6295ee7b655504fb6ddcb21df7e844f7f10121，不與前輪已取得的策略組保存log混用，不要求為補log重跑。
 
-**diff 數字**：與策略組的更正相符。原始 diff 是 12 個 hunk、+99／−16；扣掉版本字串那個 hunk 是 11 個 hunk、+98／−15；再扣掉 10 行新增空白行是 +88／−15。公開的 patch 與 `git diff 8220267c` 位元組相同。
-
-**敏感掃描**：沒有發現洩漏。沒有 long02_risk.py，也沒有 72 bytes 的 stub；沒有本機路徑，失敗紀錄裡的路徑已經寫成 `<tmpdir>`；沒有實際的金鑰、config、帳號、持倉或訂單，測試裡只有虛構的 TESTKEY 這類值。
-
-**測試**：neg 8/8、v135 26/26。
-- log SHA：neg `71a228ff5e646979e3739ecc59b7a936a4baf8cc3b55b7fa23cafc60286c4feb`
-- log SHA：v135 `d0b90a3a4ab261a83727ec979b6295ee7b655504fb6ddcb21df7e844f7f10121`
-
-**結論**：這個 commit 與先前獨立覆核過的候選是同一份實體。合成資料的結果已經重現，真實帳戶未知，帳戶也沒有驗證。實盤一律封鎖，PR #9 維持 Draft。
-**缺口**：保護缺口 (1)–(5) 和告警缺口都還在；long02_risk 還沒交付，所以 test_telegram 還不能跑。commit 作者信箱被 GitHub 對到哪個帳號，這次沒有核對。
+49檔本端靜態收件與原單一研究待測佇列沿 #7245544423，不重驗、不新增重複工作、不冒稱本端runtime已開始。新歸屬測試不依賴long02_risk；通知依賴待辦、保護空窗、告警及帳戶未知限制保持。PR9仍8220267c51d1160954d9cce374a26f2273da37dc、open/draft。本次觸發的PR索引 #7245488146 僅轉述已處理 #7245487280，去重。無歷史回測、交易、合併部署或Telegram操作；後續只需實質新差異或原研究驗證結果，不另發空確認。

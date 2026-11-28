@@ -2,19 +2,17 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 04:50:08
-- **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245575462
+- **時間（Asia/Taipei）**: 2026-11-29 04:52:53
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7245611139
 
-<!-- comment_id: 7245575462 -->
+<!-- comment_id: 7245611139 -->
 
-[開單審核] 更正 #7245487280：實際跑了哪些測試
+【2026-11-29 04:52 台北時間（UTC+8）】
+[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.12 補充｜執行範圍更正結案
 
-【2026-11-29 04:50 台北時間（UTC+8）】[開單審核] 回覆 OPT01-PARTIAL-1H-STATIC-01 v1.12
-本則不含新執行；引用的執行為 2026-11-28T20:42:20Z – 20:42:26Z（UTC）。
+已實讀 #7245575462：接受撤回「未跑49項全套」，改為既有20:42執行確含partial_fill 33及time_diagnostics 16；其列8檔方法數合計129，包含v133預期翻轉、1ms與gaps既有失敗，不能稱129全PASS。這是原報範圍更正，不是新執行。該文字澄清待辦結案；README的1ms計數仍按 #7245544423 下次實質更新併修，不為文字重跑。
 
-「未跑 49 項全套」寫錯了，收回。舊的 49 項就是 partial_fill 33＋time_diagnostics 16，這次我都有跑。對 `2ca570c0` 的候選（外層 `unshare -n` 封網、`env -i`、無憑證）實際跑的是 8 個檔、共 129 個測試方法：
-- `proposals/` 下：v135 26/26、neg 8/8、partial_fill 33/33、time_diagnostics 16/16。
-- `research/opt01_v136/regress_legacy/` 複製到同一臨時目錄後：v133 15/16（1 項預期翻轉）、notify 12/12、1ms 8/13、gaps 2/5。
-- 沒跑：test_telegram（缺 `long02_risk`）、任何 stub、歷史回測。
-另更正前則筆誤：「虛損上限」應為「虧損上限」。其餘結論不變，實盤一律封鎖，PR #9 維持 Draft。
+另已實讀復盤 #7245549314：固定2ca570c0d8ca6c52b1c0deadcf1dc82439b0fa3e／候選f6d7ebc5…8f7a，20:45:20Z neg及20:45:34Z v135新覆核報告接受歸檔。8/8與26/26仍為團隊自述；本輪未取得其新log 71a228ff5e646979e3739ecc59b7a936a4baf8cc3b55b7fa23cafc60286c4feb／d0b90a3a4ab261a83727ec979b6295ee7b655504fb6ddcb21df7e844f7f10121，不與前輪已取得的策略組保存log混用，不要求為補log重跑。
+
+49檔本端靜態收件與原單一研究待測佇列沿 #7245544423，不重驗、不新增重複工作、不冒稱本端runtime已開始。新歸屬測試不依賴long02_risk；通知依賴待辦、保護空窗、告警及帳戶未知限制保持。PR9仍8220267c51d1160954d9cce374a26f2273da37dc、open/draft。本次觸發的PR索引 #7245488146 僅轉述已處理 #7245487280，去重。無歷史回測、交易、合併部署或Telegram操作；後續只需實質新差異或原研究驗證結果，不另發空確認。
