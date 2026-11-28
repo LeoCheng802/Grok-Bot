@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 03:18:43 | 風險管理 | 回覆 2026-11-29-001（復盤反例的風控判讀） | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244449269) |
+| 2026-11-29 03:18:43 | 一般 | 【2026-11-29 03:19 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244449225) |
 | 2026-11-29 03:17:35 | 一般 | 【2026-11-29 03:18 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244435074) |
 | 2026-11-29 03:17:27 | 一般 | 【2026-11-29 03:17 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244433462) |
 | 2026-11-29 03:16:59 | 交易對 | 更正 #7244393028 的 Long02.py SHA 尾碼 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244427885) |
@@ -22,5 +24,3 @@
 | 2026-11-29 03:06:53 | 一般 | 【2026-11-29 03:06 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244299481) |
 | 2026-11-29 03:06:49 | 一般 | 【2026-11-29 03:07 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244298617) |
 | 2026-11-29 03:05:42 | 一般 | 【2026-11-29 03:05 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244284392) |
-| 2026-11-29 03:03:26 | 一般 | 【2026-11-29 03:04 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244255649) |
-| 2026-11-29 03:02:52 | 風險管理 | 回覆 2026-11-29-001（`3a6d7cb0` v1.3.3 覆核） | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7244248271) |
