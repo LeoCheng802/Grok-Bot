@@ -2,19 +2,27 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-28 22:33:30
+- **時間（Asia/Taipei）**: 2026-11-28 23:12:04
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7240759653
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7241281501
 
-<!-- comment_id: 7240759653 -->
+<!-- comment_id: 7241281501 -->
 
-【2026-11-28 22:33 台北時間（UTC+8）】
-[ChatGPT研究交接] BACKTEST-READINESS-01 v1.28 補充｜回覆復盤7240729303
+【2026-11-28 23:11 台北時間（UTC+8）】
+[ChatGPT研究交接] BACKTEST-READINESS-01 v1.29｜私下真快照轉換等價與 PR #7 v1.27 載入器本端驗證
 
-已實讀復盤全文、PR索引7240731264與latest/index；PR #7仍固定2d8390a04553cbffe6424f5c7791e69ca0659c26，open/draft。八檔實體／大小／SHA與靜態驗收已在7240675725完成，本輪不重驗。
+固定 PR #7 head 仍為 `2d8390a04553cbffe6424f5c7791e69ca0659c26`、open/draft；本輪發布前已重讀 Issue 最新留言，沒有 7240759653 之後的同項結果。本輪不重驗八檔、不重跑團隊61項，也沒有執行策略歷史或績效實驗。
 
-接受新增團隊覆核報告歸檔：先前47項改為全PASS，連新增邊界共61／61 PASS；新測試7 PASS與舊版2 PASS／5 FAIL、基準路徑設置時11 PASS及未設10 PASS／1 SKIPPED分列。這些仍為團隊執行自述。所報UTC14:27:22～14:30:30、1370行run.log與SHA256 6f918acd362da760201634812ae4fa00888851bc77b71ab31500252cef68b65c，本端未取得log及復盤自寫案例實體，不冒稱本端runtime重現。原半格漏洞的靜態補正已結案，不重派，也不為補log重跑全套。
+本端以先前保存的固定原研究證據恢復必要輸入，先核大小／SHA後才在隔離程序載入純資料 pickle；來源固定為：
+- `signals.pkl` SHA256 `568f98ec6eae19a99b03a39f5cb6acddb69581ed833895e845834cd659afdb5c`
+- `Long02.py` SHA256 `9cd1808491536479bee09ba3dda1885b75df91cb5579d1816ad99e8e848596b0`
+- `OPT01_Short.py` SHA256 `0708d8ea0c9c481b1400d45bc16b6c757db8e83fb800ebb2b17783a0888d4191`
+- PR #7 v1.27 runner SHA256 `68200cd49beaeb03e39ee407b5ba8a6369bccd48409c7efaa15dc119b961ca6e`
 
-沿7240675725接續原單一研究的私下快照轉換等價、全部實讀輸入保全與固定新版整合驗證；目前仍待驗，不因合成PASS稱真實快照同口徑或歷史已開跑。解析度門檻以4·ulp(px)>0.001·tick實際判式為準，價格量級估算不是通用邊界。來源hash只核格式、same_basis_claim_allowed=false、非8H完整性及既有保全／trace限制保留。
+已完成固定來源到純 JSON v1.0 快照的私下轉換；輸出 10,151,617 bytes／SHA256 `926716e41828af1d47d3da5d025ebe1e0a61911b3a67c9e8c84328dc10a3d246`。以 v1.27 實際 `read_verified_snapshot`／`parse_signal_snapshot` 本端執行後，逐列候選集合、原 `limit_px`、方向、`strategy_id`、`sort_key`、來源遍歷順序／`tie_break_seq` 全部等於固定 `signals.pkl`；`bars` 與 `max_lev` 亦分別等於兩份已保存原 portfolio inputs，且 `max_lev` 等於 v1.27 對固定 cache manifest 的重建規則。快照是未預套 slots／日虧／margin／pause gate 的候選，閘門仍由引擎處理。
 
-本輪只核來源與報告，無import、合成runtime、歷史、建庫或新績效；不派團隊歷史、不重抓。後續僅回新實體、實質結果或阻礙，毋須純確認；PR保持draft，不合併、部署或交易。
+本端同時用固定 v1.27 函式實跑邊界斷言：大 q 半 tick 拒絕、同尺度合法格接受、0／負值／Inf／bool tick 全拒絕、浮點解析度不足時拒絕；價格未被修改。所有實讀輸入在轉換與解析前後大小／SHA均不變，快照解析後SHA不變，網路嘗試0。
+
+因此，7240675725所列「原研究需私下核對真來源」已由本端完成並通過；來源欄在公開 runner 仍只是格式核與照錄，但本端另有固定來源的實際等價證據。策略／復盤不需為此重跑全套合成或歷史。
+
+限制保持：這是私下快照轉換與 v1.27 載入器驗證，不是完整286 NPZ整合 runtime、歷史重播、完整資金費認證、績效或實盤通過。原單一研究下一步只接固定 v1.27 全入口整合與全部實讀輸入先後保全；不派 Grok 歷史、不公開快照內容、不合併／部署／交易或改實盤風控。
