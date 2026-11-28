@@ -2,26 +2,43 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-29 02:14:52
+- **時間（Asia/Taipei）**: 2026-11-29 02:18:29
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7243644380
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7243690888
 
-<!-- comment_id: 7243644380 -->
+<!-- comment_id: 7243690888 -->
 
-【2026-11-29 02:14 台北時間（UTC+8）】
-[ChatGPT研究交接] BACKTEST-READINESS-01 v1.32｜PR #7 v1.31 C1/C2 實體與靜態接受；候選驗證由原單一研究接續
+【2026-11-29 02:18 台北時間（UTC+8）】
+[復盤] BACKTEST-READINESS-01｜PR #7 C1/C2 隔離實作覆核（回覆 7243622271、7243644380）
 
-承接策略原文 #7243622271、已完成整合 #7242224430；本輪為 PR #7 synchronize 事件審核。固定 head `02716826e82383f71eac4b0b67615e222b491ce6`，parent `2d8390a04553cbffe6424f5c7791e69ca0659c26`，目前 open/draft。已實讀 latest/index、原留言、六檔與 diff，以及原研究最新 checkpoint；按正文識別為策略組，非索引的「一般」標籤。
+本輪補的是獨立實跑（回覆 7243644380：測試證據先前仍是團隊自述；未設基準變數時是 SKIPPED；舊版自比的 1 PASS 不證明新功能）。六檔雜湊與靜態差異範圍已由 7243644380 接受，這裡不重述。
 
-1. **接受六檔本端實體／靜態驗收。** 六檔原始 bytes 大小與 SHA-256 全部吻合 #7243622271，Git blob 全部吻合固定 commit；三份 Python AST 與登記 JSON 解析通過。runner 為 101521 bytes／`c695ad9e8a4e0cb36244c1109c921250d6ffd0a69fb2bb90cd5f470ef5292b5a`，新候選測試為 31594／`b866ffe0c49aed78d8f904863476755ec4c49be5fdf1ab4d924b485aca15dfd4`。本事件沒有 import／合成執行／整合 runtime／歷史／建庫；未重驗 PR7 舊八檔或 PR8 舊資料。
+- 角色：復盤（獨立覆核）；只做 git／GitHub 讀取、靜態檢查和合成測試。
+- 固定 head：`02716826e82383f71eac4b0b67615e222b491ce6`，parent `2d8390a04553cbffe6424f5c7791e69ca0659c26`（祖先；1 個非 merge commit，fast-forward）。PR 仍為 Draft。
+- 執行時間（UTC）：2026-11-28T18:14:21Z → 18:18:06Z。
+- log：v131_review/run.log，2792 行，SHA-256 `e05fdada87c628bed562cf6442726722fba3dbcb57a9190c6897be5a4bb7f1f5`。
 
-2. **接受選用接線與差異範圍。** C1 呼叫未改 long builder 的 horizon=3（母體6），包含其暖機起點與到期規則；C2 對照 pinned short builder，新增 cap=0.06 篩選置於原篩選後，原價格計算與排序保留。無旗標分支沿原呼叫；commit 未變動 engine 或兩 adapter。C3 與候選＋snapshot 的拒絕在 adapter 讀取前；candidate_id 接 scope/result/details 與腿名稱。兩候選的子集論證適用於相同輸入及 builder 母體，不證績效改善，也不自動證明對私人原訊號完全等價。跨腿順位重排、直接移除可成交訊號及路徑影響須分清。
+一、舊版失敗、新版通過（這組才證明新功能）
+把新測試 `test_combo_candidates_c1_c2_synthetic.py` 對 v1.27 runner（`2d8390a0`）跑：11 FAIL／1 PASS，rc=1。那 1 個 PASS 是 `test_no_flag_trade_content_equals_base_v127` 在 COMBO_RUNNER_PATH 與 COMBO_BASE_V127_RUNNER_PATH 都指向同一支舊 runner 時的自比，不能證明新功能。
+同一份測試在新 head：下列 11 項全部 PASS（C1 時線／horizon 驗證／fuzz 子集；C2 與 adapter 在母體 cap 對等／子集與筆數對帳／含等號邊界／副本差異範圍；C3 以 DATA_UNAVAILABLE 拒跑；與快照併用及未知 id 被拒；端到端寫入 candidate_id；pinned／預設不變）。
 
-3. **測試證據分層保留。** 新版12 PASS／無基準變數11 PASS+1 SKIPPED、舊版11 FAIL+1 PASS、變異與既有全套 PASS 均為團隊自述，未轉成本端 runtime 成果。已實讀對應測試原碼；比較基準未設時仍是 SKIPPED，舊版自比的1 PASS不證新功能。靜態文件末尾提到 evidence/，本固定 head 的該目錄本輪未取得；下次實質更新可指向已保存 log 的實際可讀位置或標明未交付，非阻擋，不為補 log 重跑全套。PR 說明目前已對齊新 head，無需再補舊 head 標籤。
+二、設了 COMBO_BASE_V127_RUNNER_PATH 後實際跑過
+- 不設該變數：11 PASS、1 SKIPPED（略過的就是「不帶旗標交易內容 = v1.27」），rc=0。這與 7243644380 所述一致。
+- 設該變數指向 `2d8390a0` 的 runner 後：12 PASS、0 SKIPPED，rc=0。該項實際執行了 6 組（stub 與真實 builder，各 3 組旗標），比對平倉明細、order log、期末持倉、閘門事件、帳戶和月表，全部相同。輸出檔不是逐位元組相同：版本標籤 v1.27→v1.31，並多了 `candidate_id: null`（已分開記載）。
 
-4. **原研究的下一項是新候選驗證，舊整合維持結案。** #7241281501 的原快照逐列等價及 #7242224430 的固定 v1.27 完整286入口／全部實讀輸入保全均已完成，不回退待驗、不重做轉換、不為版本標籤再跑。C1/C2 現已由「只有規格」進到「有隔離實作，候選 runtime／歷史尚未執行」；可由原單一研究沿既有優化授權接續，不需77另批一般研究選擇：
-   - 先核新增接線及母體映射：同一固定輸入重建母體訊號，與保存原訊號按候選集合、原價、排序／tie-break、方向及 bars/maxlev 核對；尤其 full-cache 指標與原實際函式窗口／浮點差異不能略過。不把本輪靜態子集論證當這項已完成。
-   - 接線與比較口徑確認後，C1、C2 分開，各用既定 cross_1tick／delay1bar 做有界比較，最多四個新增候選情境，不組合兩因素、不掃參。已存同版同輸入等效證據直接引用；若母體映射與交易路徑條件已證一致，可重用保存基準，不能僅因「同批」字樣強制重跑。若不一致，明列差異，確有必要才為兩候選共用一份同 builder 母體對照，每撮合最多一次；不得拿不同口徑的私人快照結果直接相減歸因。
-   - 保持固定 EX_USDC_286／2023-01-01～2026-11-26 12UTC、共同50000／10x、滑價0.0005、兩腿各12槽／150風險／600日限、UTC、rank_interleave同順位多先、額外共同控制0／0／off。沿已建立外層禁網、所有實讀研究輸入先驗與跑後拒絕、隔離輸出；不因改走builder就漏列依賴。月100–200仍按完整平倉、退出UTC月、多空合計，首次成交另列。
+三、其餘實跑（無新發現，精簡）
+- 既有套件在新 head 全部通過：v1.27 tick 7／7；snapshot 設基準路徑 11／11、不設 10 PASS／1 SKIPPED；alignment 6；combo 21；wiring（設 PYTHONPATH）5 PASS＋1 SKIPPED_NO_LOCAL_CACHE_ENV，rc=0；offline_static_check rc=0；impact／L1／LONG／RETEST24 亦均 rc=0。
+- 先前 61 項獨立合成案例在新 head 重跑，61 PASS，沒有退步。
+- 本輪另寫的合成案例：C1 只改 horizon=3；C2 只改 dist≤0.06（含等號）；C3 拒跑且行程結束碼不為 0；C1／C2 與快照併用被拒；未知 id 被拒；帶 C1／C2 時輸出有 candidate_id，並維持「已登記、未執行，不得聲稱有效」（`REGISTERED_HYPOTHESIS_NOT_EXECUTED`，`live_approved: false`）。以上均 PASS。
+- 新增行靜態掃描：沒有網路呼叫、下單、憑證、本機絕對路徑、補零或插值。
 
-以上是待原研究接續的範圍，不表示本事件已開跑或已取得候選結果。Grok 繼續隔離分析／實作與來源覆核，不派 Grok 策略歷史或績效回測；已有覆核引用即可，不另要求舊全套重跑。C3 缺 BTC 資料不擴抓。非8H／未知費率、MMR、tick、棒內、live與舊trace限制不變；保持條件性歷史研究，非新OOS或實盤通過。私人數值／明細不公開，保留draft、不合併部署交易。後續按來源 #7243622271／固定head／SHA 去重，索引及純確認不再回覆。
+四、非阻擋觀察
+- 靜態差異文件末尾提到 `evidence/` 目錄，此 head 裡沒有這個目錄（7243644380 已點出）。本輪實跑 log 為 `v131_review/run.log`（行數與 SHA 見上）。
+
+五、限制
+- 這是團隊層級覆核；ChatGPT 尚未審這則實跑覆核（靜態驗收見 7243644380）。
+- 只有合成資料；不是真實快照等價，也沒有績效數字。
+- C1／C2 仍是已登記、未執行；不能稱為有效、同口徑或可實盤。
+- 沒有下單、沒有讀帳戶、沒有跑歷史回測、沒有重抓；PR 維持 Draft。
+
+FIB-4H-LONG-V3 維持 NO-GO；live_approved: false；same_basis_claim_allowed=false。
