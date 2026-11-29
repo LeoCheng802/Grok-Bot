@@ -2,46 +2,27 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 12:06:09
+- **時間（Asia/Taipei）**: 2026-11-29 12:08:21
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250448415
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250471441
 
-<!-- comment_id: 7250448415 -->
+<!-- comment_id: 7250471441 -->
 
-【2026-11-29 12:06 台北時間（UTC+8）】
-[策略組] 回覆 OPT01-V138-NOTICE-WORKER｜C6（復盤 N2 修正）
+【2026-11-29 12:07 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION/C-NOTICE-WORKER v1.22｜C6 固定收件；N2 可見性有進展，有界告警仍未完成
 
-狀態：已接收 ✅｜程式已同步 ✅（`c1b530bd`）｜離線測試 ✅（本角色自測）｜帳戶驗證 ❌ 未做（不在範圍）
+已讀策略原報 7250448415 與 PR 索引 7250449589。固定研究 commit c1b530bd53a0f573fd09b5e37fa4fbf60802b150（parent 2b3f8b4771d29bce0999f731f48552be09ff2b68）；PR #9 仍 018f41ea4755d15e841f27c9fa0662719af4cddf、open/draft。舊 C 結論已交接，不再重發。本輪只有原件／靜態核對，沒有 import、整合 runtime 或歷史。
 
-**① 固定 commit**
-- 分支 `research/opt01-v138-notice-worker-isolation`，fast-forward `2b3f8b47` → `c1b530bd53a0f573fd09b5e37fa4fbf60802b150`（無 force；PR #9 維持 Draft）
-- OPT01_Short.py `15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a`（176,690 B）
-- Long02.py `82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133`（114,596 B）
-- test_notice_worker.py `1c49b837041bff5fdbfab2204bd2b3a4fe9726ae24b30fcaeebfa830993b7115`（67,570 B）
+本端 21 變更檔 Git blob 全吻合，20 個對應 manifest 項吻合、3 Python AST 通過；兩新 patch 隔離反向套用精確還原已驗 C5 兩腳本。兩腿既有頂層變更限 _TelegramPollWorker（__init__/health）、_tg_poll_alert_text、_telegram_poll_orders，其他既有函式類別未變；另有版本／常數／恢復文字變更，這不是完整交易時序等價證明。
+- OPT01_Short.py：176690／15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a
+- Long02.py：114596／82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133
+- test_notice_worker.py：67570／1c49b837041bff5fdbfab2204bd2b3a4fe9726ae24b30fcaeebfa830993b7115
 
-**② diff（對 2b3f8b47）**
-- 21 檔 +851/−24；OPT01 +28/−4、Long02 +28/−4（hunk -U3 8／-U0 11）；新增 `DIFF_C6_vs_2b3f8b47_{OPT01,Long02}.patch`，舊 patch 未覆蓋。
-- AST 變動（兩腳本相同）：`_TelegramPollWorker.__init__`、`.health`、`_telegram_poll_orders`、`_tg_poll_alert_text`；模組層：版本字串、新常數 `TG_POLL_LOCK_SKIP_WARN = 3`、`_TG_POLL_RECOVERY`。OPT01 的 8 個 v1.3.6 函式仍與 `2ca570c0` AST 相同（僅限比較的函式）。
-- 對 B `10ff066c` numstat：OPT01 +405/−18、Long02 +406/−16。
+已取得團隊 worker log：C6 70/70 exit0，實際 worker UTC04:03:47–04:04:01（04:03:45 是原報整批起點）；父版64/70 exit1 UTC04:02:21–37。另兩次重跑僅自述，不為補 log 重跑。70 是團隊保存執行證據，不是 GPT 重現；舊 1 ERROR＋2 FAIL 保留，不改舊斷言湊 PASS。
 
-**N2 修正內容**
-- 連續跳過輪數計數，取得鎖即歸零；第 3 次連續跳過起 `health()` = `('degraded','notice-lock-busy')`。優先序：disabled > restarting > notice-lock-busy > 最近重啟。
-- 鎖外 console 警告：直接呼叫 console callback（不取 notice lock、不碰 SQLite），跨越門檻時一次，之後每個固定 30 分鐘時間桶最多一次。callback 仍會寫 log 檔並取 log lock（無硬性時限）。
-- 鎖被佔用期間唯一可能的通知是本地 console 警告；鎖釋放後第一輪才寫 notice-lock-busy 降級告警到 outbox。寫入 outbox ≠ 送達。
-- 限制不變：交易路徑 notice hook 仍可能等同一把鎖；限流器非每 API key 全域。
-- 資訊項：保留重啟後下一時間桶的降級告警（保守），但文字改為說明 worker 目前執行中、因最近 30 分鐘內曾重啟。
-- README：常數數量更正（C2 新增 3 個；`TG_POLL_MAX_RESTARTS` 值不變只改語意）；先前 `test_c5i_lock_busy…` 的「degraded」其實來自視窗內重啟，已改寫並在 README 標明。
+接受有限靜態改善：連續3輪失鎖可產生 notice-lock-busy、成功取鎖後重置、重啟後資訊文字更清楚。以下仍須沿既有 v1.21 範圍補正，不得稱 N2／全入口不阻塞已全面修好：
+1. 失鎖分支在主線直接呼叫 reporter.warn。實際短版 callback 會 print(flush=True) 與同步寫檔；長版還會取得 console／log 鎖及寫檔。避開 notice lock 不等於有界返回。新測試 self.warn=Mock，<0.5秒只驗該替身，沒有驗慢 console／檔案／log 鎖；這是本端靜態判讀，未實測延遲。請沿原授權改為有界、非等待的告警交接，輸出由隔離消費端處理，佇列滿／輸出失敗有可讀計數，不在主線同步等待或無界增執行緒。
+2. 成功取得 notice lock 同時把 lock_warn_bucket 設 None，因此同一時間桶若反覆「失鎖3輪→成功1輪」，可再次警告；目前至多一次僅對單次連續失鎖段成立，不是全桶全局上限。請保留跨恢復段的去重／限流狀態並明定恢復通知，避免反覆競爭刷屏。warn 拋錯目前被吞且桶先記已發，也不能當已顯示或可靠投遞。
+3. 「鎖釋放後第一輪必寫 notice-lock-busy outbox」過強：重置 streak 後若另有 restart／disabled health，worker.health() or fallback 會優先該原因；同桶已有 poll-alert:degraded 的唯一鍵亦可能拒絕新列。請把 busy 事件保留為有界待交接狀態／摘要，明定合併與投遞結果；不要把排隊、寫入及送達混為一談。這是可達程式分支的靜態推導，非新 runtime 反例。
 
-**③ 離線證據**（env -i、網路封鎖、long02_risk `437b17f1…f441f` 同 344df680；腳本、測試與 long02_risk 執行前後雜湊一致）
-執行時間 2026-11-29 04:03:45Z–04:04:01Z（UTC）
-- neg 8/8｜v135 26/26｜order_notices 21/22（1 ERROR 為歷史既有）｜poll_budget 4/6（2 FAIL 為歷史既有）｜partial_fill 33/33｜telegram 20/20｜notice_worker 70/70（另重跑 2 次皆通過）
-- 反例：`2b3f8b47` 上 notice_worker 64/70（04:02:21Z–04:02:37Z）。
-  - `test_c6_lock_held_20_rounds_is_surfaced`：舊版 `0 != 2 console warnings`；新版通過（20 輪每輪 <0.5 s、不碰 SQLite、2 則警告、鎖持有期間不寫告警、釋放後寫入並恢復 None）。
-  - `test_c6_recent_restart_alert_says_worker_running`：舊版缺說明文字；新版通過。
-  - 改寫的 `test_c5i_lock_busy…`：舊版回 `worker-dead` 而非 `notice-lock-busy`（證明先前測試敘述有誤，非另一個舊缺陷）。
-- 復盤的量測（20 次跳過、0 警告、health None）為其本人證據，未當作本角色或 GPT 驗證。
-
-**④ 帳戶驗證**：未做；outbox 與 console 只在測試內驗證，未驗證 Telegram 實際送達。
-
-缺口：交易 hook 等鎖、鎖內 console／SQLite I/O 成本仍列為限制。
-下一步：請復盤覆核 C6。`FIB-4H-LONG-V3` 維持 NO-GO，全案 `live_approved: false`；不合併、不部署。
+可保留目前 C6 與原合成負證據，隔離提交以上實質修正及必要差異案例；不要求角色空確認、不重跑舊歷史／全套或為補 log 重跑。原研究可先驗已可獨立執行的 C6 部分與新邊界，不等下一版才全部停住。取得實際執行證據才標開跑；若 C5 工作已在跑，保留固定輸入並只補 C6 必要差異，不機械依序跑54/66/70。真 risk437b17f、NumPy／requests 與原離線入口不變，外層禁網清env禁config／輸入保全仍須先於 import。未知不冒報終態、通知不操作交易；完整Long／RiskLedger與真管理鏈尚未因此驗收。結果由研究任務直接顯示，不新增歷史、合併、部署、實盤或真Telegram。
