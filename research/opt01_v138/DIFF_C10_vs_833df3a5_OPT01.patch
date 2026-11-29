@@ -1,0 +1,173 @@
+diff --git a/proposals/opt01-partial-fill-1h/OPT01_Short.py b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+index 96953fc..1efe5c1 100644
+--- a/proposals/opt01-partial-fill-1h/OPT01_Short.py
++++ b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
+ except Exception:  # pragma: no cover
+     requests = None  # type: ignore
+ 
+-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C9-NOTICE-WORKER"
++SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C10-NOTICE-WORKER"
+ RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
+ 
+ # =====================================================================
+@@ -3128,8 +3128,15 @@ class _TelegramPollWorker:
+         self.console_reported = 0          # main thread only (C8): console drops+failures already written to the outbox
+         self.lock_busy = None              # main thread only (C7): pending aggregate of busy episodes until written to outbox
+         self.pending_short_episodes = self.pending_short_skips = self.pending_short_overflow = 0  # main thread only (C9)
++        self.general_pending = None        # main thread only (C10): (key, body) of a general alert whose outbox write failed
++        self.last_outbox_error = None      # main thread only (C10): (exception type name, wall time) of the last failed write
+         self.counts.update(lock_summary_written=0, lock_summary_deferred=0, lock_short_episodes=0, lock_short_skips=0, lock_short_overflow=0,
+-                           console_alert_written=0, console_alert_deferred=0)
++                           console_alert_written=0, console_alert_deferred=0,
++                           # C10: 'deferred' = this bucket already has that row (NOT a failure); '*_db_failed' = the
++                           # select/insert raised (row not written, kept pending and retried in a later round)
++                           lock_summary_db_failed=0, console_alert_db_failed=0, general_alert_written=0,
++                           general_alert_deferred=0, general_alert_db_failed=0, general_alert_superseded=0,
++                           outbox_db_failed=0, notice_round_failed=0)
+         self.console = _TgConsoleOut(name)  # C7: the only consumer thread for lock-miss console warnings
+         self.thread = None
+         self._start()
+@@ -3317,7 +3324,21 @@ class _TelegramPollWorker:
+                    lock_busy_pending=dict(self.lock_busy) if self.lock_busy else None,
+                    pending_short_episodes=self.pending_short_episodes, pending_short_skips=self.pending_short_skips,
+                    pending_short_overflow=self.pending_short_overflow)
+-        out.update(('console_'+k, v) for k, v in self.console.stats().items())
++        # C10: three separate views. pending = still to be written (retried, nothing lost yet); db failures = writes
++        # that raised; drops = items really discarded. deferred=0 does not mean there was no failure.
++        out['outbox_pending'] = dict(lock_busy_summary=self.lock_busy is not None,
++                                     console_drop=max(0, self.console.problems() - self.console_reported),
++                                     general_alert=self.general_pending[0] if self.general_pending else None)
++        out['outbox_db_failures'] = dict(total=self.counts['outbox_db_failed'], lock_summary=self.counts['lock_summary_db_failed'],
++                                         console_alert=self.counts['console_alert_db_failed'],
++                                         general_alert=self.counts['general_alert_db_failed'],
++                                         notice_round=self.counts['notice_round_failed'], last_error=self.last_outbox_error)
++        cst = self.console.stats()
++        out['drops'] = dict(requests=self.counts.get('dropped_requests', 0), results=self.counts.get('dropped_results', 0),
++                            console_queue_full=cst['dropped_full'], console_close_discarded=cst['close_discarded'],
++                            short_streak_overflow=self.counts['lock_short_overflow'],
++                            general_alert_superseded=self.counts['general_alert_superseded'])
++        out.update(('console_'+k, v) for k, v in cst.items())
+         return out
+ 
+     def submit(self, oid, identity):
+@@ -3433,12 +3454,38 @@ def _tg_poll_console_drop_text(name, st):
+ 
+ 
+ def _tg_poll_outbox_write(reporter, key, body):
+-    """Main thread with the notice lock held (C7): True only if a new outbox row with this key was inserted now."""
+-    exists = lambda: reporter.db.execute('select 1 from outbox where id=?', (key,)).fetchone() is not None
+-    if exists():
+-        return False
+-    reporter.event(key, body)
+-    return exists()
++    """Main thread with the notice lock held (C7/C10). Returns ('written', None) if a new outbox row was inserted now,
++    ('exists', None) if this key is already there (same bucket: deferred, not a failure), or ('failed', error type)
++    if the select/insert raised (e.g. the outbox SQLite is locked by another connection). Never raises, so one failed
++    write cannot skip the other independent alerts of the round. Each statement waits at most the reporter
++    connection's busy timeout (existing sqlite3 timeout, 0.2 s); there is no retry loop inside a round."""
++    try:
++        with reporter.lock:                    # RLock, already held by the caller
++            if reporter.db.execute('select 1 from outbox where id=?', (key,)).fetchone() is not None:
++                return 'exists', None
++            with reporter.db:
++                cur = reporter.db.execute('insert or ignore into outbox values(?,?,?,?,?,?)',
++                                          (str(key), str(body)[:3900], 'pending', 0, 0, ''))
++            if cur.rowcount != 1:
++                return 'exists', None
++        reporter.wake.set()
++        return 'written', None
++    except Exception as exc:
++        return 'failed', type(exc).__name__
++
++
++def _tg_poll_note_write(worker, prefix, status, error):
++    """Main thread (C10): count one alert write outcome; True only when a row was written."""
++    if status == 'written':
++        worker.counts[prefix+'_written'] += 1
++        return True
++    if status == 'exists':
++        worker.counts[prefix+'_deferred'] += 1
++    else:
++        worker.counts[prefix+'_db_failed'] += 1
++        worker.counts['outbox_db_failed'] += 1
++        worker.last_outbox_error = (error, time.time())
++    return False
+ 
+ 
+ def _tg_poll_make_client(trading):
+@@ -3486,36 +3533,49 @@ def _telegram_poll_orders(client):
+             return
+         worker.note_lock_won()
+         try:
+-            for _oid, identity, row in worker.drain():
+-                reporter.poll_apply(identity, row)
+-            for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
+-                worker.submit(oid, identity)
+-            drops = worker.new_result_drops()
+-            if drops:
+-                reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
+-            for oid, reason in worker.take_unknown():
+-                reporter.poll_unknown(oid, reason)
+-            if worker.lock_busy:   # C7：忙碌摘要用自己的 key，不受停用／降級優先序或同桶降級 key 影響；沒寫成就保留
+-                key = 'poll-alert:degraded:notice-lock-busy:'+str(int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS))
+-                if _tg_poll_outbox_write(reporter, key, _tg_poll_lock_busy_text(reporter.name, worker.lock_busy)):
++            try:   # C10：通知收取／交出失敗（例如 outbox SQLite 被鎖）不再跳過同輪的獨立告警
++                for _oid, identity, row in worker.drain():
++                    reporter.poll_apply(identity, row)
++                for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
++                    worker.submit(oid, identity)
++                drops = worker.new_result_drops()
++                if drops:
++                    reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
++                for oid, reason in worker.take_unknown():
++                    reporter.poll_unknown(oid, reason)
++            except Exception as exc:
++                worker.counts['notice_round_failed'] += 1
++                worker.last_outbox_error = (type(exc).__name__, time.time())
++                _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+type(exc).__name__+'；交易流程不受影響。')
++            bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
++            # C7／C10：忙碌摘要用自己的 key；只有真的新增一列才清除；同桶已有＝deferred，寫入失敗＝db_failed，兩者都保留待寫
++            if worker.lock_busy:
++                st, err = _tg_poll_outbox_write(reporter, 'poll-alert:degraded:notice-lock-busy:'+str(bucket),
++                                                _tg_poll_lock_busy_text(reporter.name, worker.lock_busy))
++                if _tg_poll_note_write(worker, 'lock_summary', st, err):
+                     worker.lock_busy = None
+-                    worker.counts['lock_summary_written'] += 1
+-                else:
+-                    worker.counts['lock_summary_deferred'] += 1
+-            if worker.console.problems() > worker.console_reported:   # C8：console 交接丟棄／輸出失敗，每桶最多一則，沒寫成就保留
+-                key = 'poll-alert:degraded:notice-console-drop:'+str(int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS))
++            # C8／C10：console 交接丟棄／輸出失敗，每桶最多一則；沒寫成就保留到之後的回合
++            if worker.console.problems() > worker.console_reported:
+                 problems = worker.console.problems()
+-                if _tg_poll_outbox_write(reporter, key, _tg_poll_console_drop_text(reporter.name, worker.console.stats())):
++                st, err = _tg_poll_outbox_write(reporter, 'poll-alert:degraded:notice-console-drop:'+str(bucket),
++                                                _tg_poll_console_drop_text(reporter.name, worker.console.stats()))
++                if _tg_poll_note_write(worker, 'console_alert', st, err):
+                     worker.console_reported = problems
+-                    worker.counts['console_alert_written'] += 1
+-                else:
+-                    worker.counts['console_alert_deferred'] += 1
+-            health = worker.health(include_console=False)   # C9 H-1：notice-console-drop 用上面自己的 key；兩種告警各自寫、互不阻擋
+-            if health:   # 停用或降級期間每個固定時間桶最多一則（insert or ignore 去重；交界處可能緊接），寫進既有 outbox，由發送執行緒送出，不保證送達
+-                bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
++            # 一般停用／降級告警：每個固定時間桶最多一則（insert or ignore 去重；交界處可能緊接），寫進既有 outbox，由發送執行緒送出，不保證送達。
++            # C9 H-1：不含 notice-console-drop。C10：寫入失敗時保留這一則（只留最新一則，被取代的計 superseded）到之後的回合重試。
++            health = worker.health(include_console=False)
++            if health:
+                 recent = (health[0] == 'degraded' and health[1] != 'notice-lock-busy' and not worker.stop.is_set()
+                           and worker.thread is not None and worker.thread.is_alive())
+-                reporter.event('poll-alert:'+health[0]+':'+str(bucket), _tg_poll_alert_text(reporter.name, health, recent))
++                item = ('poll-alert:'+health[0]+':'+str(bucket), _tg_poll_alert_text(reporter.name, health, recent))
++                if worker.general_pending and worker.general_pending[0] != item[0]:
++                    worker.counts['general_alert_superseded'] += 1
++            else:
++                item = worker.general_pending
++            if item:
++                st, err = _tg_poll_outbox_write(reporter, item[0], item[1])
++                _tg_poll_note_write(worker, 'general_alert', st, err)
++                worker.general_pending = item if st == 'failed' else None
+         finally:
+             reporter.lock.release()
+     except Exception as exc:

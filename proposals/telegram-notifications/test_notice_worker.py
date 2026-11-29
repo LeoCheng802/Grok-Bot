@@ -7,6 +7,7 @@ OkxClient.private_req / Exchange.call code runs on top. No network, no main(), n
 """
 import ast, io, json, os, socket, sys, tempfile, threading, time, types, unittest, importlib.util
 from pathlib import Path
+import sqlite3   # C10: real second connection for outbox lock tests
 from unittest.mock import Mock
 from urllib.error import HTTPError
 PATHS = [Path(p) for p in sys.argv[1:3]]; del sys.argv[1:1 + len(PATHS)]
@@ -1294,6 +1295,103 @@ class Tests:
             self.assertEqual(len(self._drop_rows()), 2); self.assertIn('console 回呼失敗 2 則', self._drop_rows()[1])
             m._telegram_poll_orders(self.trading); self.assertEqual(len(self._drop_rows()), 2)
             self.assertEqual(w.health(), ('degraded', 'worker-dead'))                     # recent restart still in the window
+        finally:
+            time.time = real
+
+    # ======================= C10 (J-1: outbox write failures visible and isolated) =======================
+    def _db_path(self):
+        return [r for r in self.r.db.execute('pragma database_list')][0][2]
+    def _general_rows(self, bucket):
+        return [k for k in self.keys() if k == 'poll-alert:degraded:' + str(bucket)]
+    def _three_alerts_pending(self, now):
+        """Real state for three independent alerts: a console output failure (console-drop), a dead worker that is
+        restarted (general worker-dead alert) and 3 notice-lock misses (busy summary, written on the next won round).
+        Returns release() of the notice lock; the busy summary is written by the first round after release()."""
+        m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        m._telegram_poll_orders(self.trading); w = self.worker(); c = w.console
+        def broken(message): raise OSError('synthetic console failure')
+        self.assertTrue(c.offer(-1, broken, 'x')); self.assertTrue(console_idle(w, 3.0)); self.assertEqual(c.output_failed, 1)
+        self._kill(w); release = self._hold_notice_lock()
+        for i in range(3): now[0] += 1; m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.restarts, 1); self.assertTrue(w.lock_busy)
+        return w, release
+    # C10-1. outbox SQLite exclusively locked by a REAL second connection: every alert is
+    # still attempted in the same round; each failure is counted as a DB failure (not 'deferred'), all three stay
+    # pending (visible in stats), nothing is reported as written; after the lock is gone the next round writes them.
+    # FAILS on 833df3a5 (the failing select ended the whole round: no attempt, no failure count, deferred stays 0).
+    def test_c10_locked_outbox_failures_counted_pending_then_written(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        locker = sqlite3.connect(self._db_path(), timeout=0); self.addCleanup(locker.close)
+        try:
+            w, release = self._three_alerts_pending(now)
+            locker.execute('BEGIN EXCLUSIVE')
+            release(); t0 = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - t0
+            st = w.stats(); c = w.counts
+            print(f'\n[C10-1 {self.name}] locked outbox round took {took:.3f}s; db failures={st.get("outbox_db_failures")}; pending={st.get("outbox_pending")}')
+            self.assertEqual((c.get('lock_summary_db_failed'), c.get('console_alert_db_failed'), c.get('general_alert_db_failed')), (1, 1, 1),
+                             'locked outbox: alerts not attempted / failures not counted')
+            self.assertEqual(c.get('outbox_db_failed'), 3)
+            self.assertEqual((c['lock_summary_deferred'], c['console_alert_deferred'], c.get('general_alert_deferred')), (0, 0, 0))
+            self.assertEqual((c['lock_summary_written'], c['console_alert_written'], c.get('general_alert_written')), (0, 0, 0))
+            self.assertEqual(st['outbox_pending'], dict(lock_busy_summary=True, console_drop=1, general_alert='poll-alert:degraded:' + str(bucket)))
+            self.assertEqual(st['outbox_db_failures']['last_error'][0], 'OperationalError')
+            self.assertLess(took, 3.0)
+            locker.rollback()
+            self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])   # nothing was written while locked
+            now[0] += 1; m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._busy_rows()), 1); self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1)
+            self.assertIn('worker-dead', [b for k, b in self.r.db.execute('select id, body from outbox') if k == 'poll-alert:degraded:' + str(bucket)][0])
+            st = w.stats(); self.assertEqual(st['outbox_pending'], dict(lock_busy_summary=False, console_drop=0, general_alert=None))
+            self.assertEqual(st['outbox_db_failures']['total'], 3)                     # history kept, not reset by success
+        finally:
+            time.time = real
+    # C10-2. one alert's INSERT fails for real (SQLite trigger RAISE(ABORT) on the busy-summary key): the other two
+    # alerts of the same round are written; the failure is a DB failure, not 'deferred'; the summary stays pending and
+    # is written in the next round once the insert works. FAILS on 833df3a5 (counted as deferred, no failure count).
+    def test_c10_one_insert_fails_others_written_same_round(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        try:
+            w, release = self._three_alerts_pending(now)
+            with self.r.db:
+                self.r.db.execute("create trigger c10_fail before insert on outbox when NEW.id like 'poll-alert:degraded:notice-lock-busy:%' "
+                                  "begin select raise(abort, 'synthetic insert failure'); end")
+            release(); now[0] += 1; m._telegram_poll_orders(self.trading)
+            c = w.counts
+            self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1)   # independent alerts written
+            self.assertEqual(self._busy_rows(), [])
+            self.assertEqual(c.get('lock_summary_db_failed'), 1, 'insert failure counted as deferred, not as a failure')
+            self.assertEqual(c['lock_summary_deferred'], 0); self.assertTrue(w.lock_busy)
+            with self.r.db: self.r.db.execute('drop trigger c10_fail')
+            now[0] += 1; m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._busy_rows()), 1); self.assertIsNone(w.lock_busy)
+            self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1)   # no duplicates
+        finally:
+            time.time = real
+    # C10-3. a general (worker-dead) alert whose write failed is kept and written later even if health() has cleared
+    # by then (restart window over). FAILS on 833df3a5 (the alert was simply gone once health() was None).
+    def test_c10_failed_general_alert_kept_after_health_clears(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            with self.r.db:
+                self.r.db.execute("create trigger c10_fail before insert on outbox when NEW.id = 'poll-alert:degraded:" + str(bucket) + "' "
+                                  "begin select raise(abort, 'synthetic insert failure'); end")
+            self._kill(w); m._telegram_poll_orders(self.trading)
+            self.assertEqual(w.restarts, 1); self.assertEqual(self._general_rows(bucket), [])
+            with self.r.db: self.r.db.execute('drop trigger c10_fail')
+            clock[0] += m.TG_POLL_RESTART_WINDOW_SECONDS + 1; self.assertIsNone(w.health())          # reason gone
+            m._telegram_poll_orders(self.trading)
+            rows = self._general_rows(bucket); self.assertEqual(len(rows), 1, 'failed general alert was lost once health() cleared')
+            self.assertEqual(w.counts.get('general_alert_db_failed'), 1); self.assertEqual(w.counts.get('general_alert_written'), 1)
+            self.assertIsNone(w.stats()['outbox_pending']['general_alert'])
+            m._telegram_poll_orders(self.trading); self.assertEqual(len(self._general_rows(bucket)), 1)
         finally:
             time.time = real
 

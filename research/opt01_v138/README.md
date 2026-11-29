@@ -1,6 +1,6 @@
-# 候選 C9：通知補查與交易管理隔離（OPT01 與 Long02）
+# 候選 C10：通知補查與交易管理隔離（OPT01 與 Long02）
 
-分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C9；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
+分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C10；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
 - C：`fcb36e71`（隔離 worker 第一版）加 `75b42b94`（review 後續）。
 - C2／C3：`b161befa`（目錄與版本字串當時寫 C2、commit 訊息寫 C3，指同一次提交）：修正復盤對 `fcb36e71` 提出的 6 項缺陷，見下方「這次修了什麼（對 `75b42b94`）」。
 - C4：`afba1be`：同一條卡住的執行緒在退避期間被重複計入殘留清單（執行靜態審查 `b161befa` 時發現）。
@@ -9,20 +9,83 @@
 - C6：`c1b530bd`（parent `2b3f8b47`）：復盤對 `799f22ab` 獨立覆核（Issue #1 留言 7250379058）的 N2 與兩個資訊項，見「C6」一節。
 - C7：`131845af`（parent `c1b530bd`）：GPT v1.22 對 C6 的 3 項必修，見「C7」一節。
 - C8：`519a5540`（parent `131845af`）：復盤對 C7 的覆核（Issue #1 留言 7250782946）G-1～G-4，以及 GPT v1.23（留言 7250642559）的 #1、#3，見「C8」一節。
-- **C9（本次 commit，parent `519a5540`）**：GPT v1.24（Issue #1 留言 7250966367）：短段全數進摘要、補測與文案更正；另含復盤 C8 覆核（留言 7251357138）的 H-1。見「C9」一節。本地第一版 `5f1e3a14` 沒有公開，已 amend 成這一個 C9，patch 依同名重產。
+- C9：`833df3a5`（parent `519a5540`）：GPT v1.24（Issue #1 留言 7250966367）：短段全數進摘要、補測與文案更正；另含復盤 C8 覆核（留言 7251357138）的 H-1。見「C9」一節。本地第一版 `5f1e3a14` 沒有公開，已 amend 成這一個 C9，patch 依同名重產。
+- **C10（本次 commit，parent `833df3a5`）**：只處理 J-1（GPT v1.27 Issue #1 留言 7256061240；復盤 C9 覆核留言 7251980408）：outbox 寫入失敗的可見性與失敗隔離。見「C10」一節。
 
 PR #9 仍是 `018f41ea`，維持 Draft，與本候選分開標示。只做離線研究：不合併、不部署、不下單或撤單、不改資金與風控、不發 Telegram。`FIB-4H-LONG-V3` 維持 `NO-GO`，全案維持 `live_approved: false`。
 
-## 檔案（C9）
+## 檔案（C10）
 
 | 檔案 | 版本字串 | bytes | SHA-256 |
 |---|---|---|---|
-| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C9-NOTICE-WORKER` | 190,553 | `208ae58db8416db729d5d2c63f690836a1cfa55c0eae586d78a2558184a7010e` |
-| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C9` | 128,459 | `3c3093365aa95f52885c3efe077f3861154916ca9270b6797dc53c8f31a32995` |
-| test_notice_worker.py | — | 99,884 | `056813fd2d893bd1d3f8c5e1bc10043c806afe2f42d75349f936a0fe17ce3837` |
+| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C10-NOTICE-WORKER` | 195,039 | `6541be1898a8848c98446131075f11202b724178c37338fd64a9c5431dcc0aaf` |
+| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C10` | 132,945 | `9cdcc93af57c097b1033add92a38623309041a50901f31518dd898a100bc2359` |
+| test_notice_worker.py | — | 107,827 | `4506178450dfe26c4b457d98d44a97368f8e89c95f86db1744ee0fb9c1a242ec` |
 | long02_risk.py（測試依賴，不放入本 commit；取自 `344df680`） | — | 23,679 | `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f` |
 
-先前版本：C8 的 OPT01 `76c005fc…a9a2`（188,740 B）、Long02 `d2cb3fa2…4750`（126,646 B）、測試檔 `92229481…1b18`（85,115 B）；C7 的 OPT01 `f8396be9…1024`（182,820 B）、Long02 `3caebdde…d682`（120,726 B）、測試檔 `13bbb074…035b`（77,754 B）；C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+先前版本：C9 的 OPT01 `208ae58d…010e`（190,553 B）、Long02 `3c309336…2995`（128,459 B）、測試檔 `056813fd…3837`（99,884 B）；C8 的 OPT01 `76c005fc…a9a2`（188,740 B）、Long02 `d2cb3fa2…4750`（126,646 B）、測試檔 `92229481…1b18`（85,115 B）；C7 的 OPT01 `f8396be9…1024`（182,820 B）、Long02 `3caebdde…d682`（120,726 B）、測試檔 `13bbb074…035b`（77,754 B）；C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+
+## C10（對 `833df3a5`，J-1：outbox 寫入失敗的可見性與隔離）
+
+| 檔案 | 對 `833df3a5` | hunk `-U3`／`-U0` | 對 B `10ff066c`（累計） | hunk `-U3`／`-U0` |
+|---|---|---|---|---|
+| OPT01_Short.py | +94／−34 | 5／10 | +683／−18 | 3／5 |
+| Long02.py | +94／−34 | 5／10 | +684／−16 | 3／5 |
+| test_notice_worker.py | +98／−0 | 2／2 | +1402／−0（新檔） | 1／1 |
+
+AST 對 `833df3a5`（兩支腳本相同）：新增 `_tg_poll_note_write`；有變：`_tg_poll_outbox_write`、`_telegram_poll_orders`、`_TelegramPollWorker.__init__`、`_TelegramPollWorker.stats`、版本字串。沒有刪除任何函式；OPT01 的 8 個 v1.3.6 函式與 `2ca570c0` 仍逐節點相同（只代表這些函式本身沒變）。測試檔只新增（一行 `import sqlite3`、3 個輔助方法、3 個 `test_c10_*`），既有行沒有刪改。範圍只限 J-1：短段定期摘要、持久化、溢位輪數**不在**本版。
+
+### C9 的問題（復盤 J-1；C7 起就有）
+- `_tg_poll_outbox_write` 先 `select` 再走 `reporter.event` 寫入。outbox 的 SQLite 被另一條連線獨占鎖住時，`select` 拋例外，被入口最外層的「補查交接失敗」接走，**同一輪後面的 console-drop 告警與一般告警都沒有嘗試**，下一輪才補；`lock_summary_deferred` 也不會加 1，所以 `deferred=0` 看起來像沒有失敗。
+- `reporter.event` 的 insert 失敗會被它自己吞掉（另外同步呼叫一次 `_warn`），呼叫端只看到「沒寫成」，被記成 `deferred`，與「同桶已有」混在一起。
+- 一般停用／降級告警寫入失敗時沒有待辦；若下一輪前 `health()` 已恢復（例如重啟視窗過了），這則就消失。
+
+### 修法
+- `_tg_poll_outbox_write` 改成三態、**不拋例外**：`written`（這次真的新增一列）、`exists`（同 key 已有＝同桶延後，不是失敗）、`failed`（select 或 insert 拋例外，附例外型別）。直接在已持有的通知鎖（RLock）內 `select` → `insert or ignore`，不再經過 `reporter.event`，所以失敗不會再多一次同步 `_warn`。
+- 補查入口：通知收取／交出（drain、poll_apply、poll_snapshot、poll_unknown）包在自己的 try 裡，失敗計 `notice_round_failed` 並沿用原本的「補查交接失敗」警示，**之後仍會嘗試三種告警**；三種告警（忙碌摘要、console-drop、一般告警）各自寫、各自計數，一則失敗不影響其他兩則。`health()` 本身拋例外時仍由最外層接住（既有行為）。
+- 待辦保留：忙碌摘要與 console-drop 照舊「真的新增一列才清除」；一般告警寫入失敗時存成 `general_pending`（只保留最新一則；被新的一則取代時計 `general_alert_superseded`，這算實際丟棄），之後的回合即使 `health()` 已恢復也會重寫這一則，寫入成功或該 key 已存在才清除。
+- 去重、有界佇列與退避都不變；沒有新增網路、執行緒、等待或重試迴圈：每個告警每輪最多一次 select＋一次 insert，失敗就留到下一輪（下一輪本來就會跑）。
+
+### 三種狀態分開看（`worker.stats()`）
+- **尚待寫入**：`outbox_pending` = `lock_busy_summary`（有沒有待寫摘要）、`console_drop`（還沒寫進 outbox 的 console 問題數）、`general_alert`（寫入失敗待重寫的一般告警 key 或 None）。這些都還沒遺失。
+- **資料庫查詢／寫入失敗**：`outbox_db_failures` = `total`、`lock_summary`、`console_alert`、`general_alert`、`notice_round`、`last_error`（例外型別與時間）；對應 counts `*_db_failed`、`outbox_db_failed`、`notice_round_failed`。累計值，寫入成功後不歸零。
+- **同桶延後（不是失敗）**：`lock_summary_deferred`、`console_alert_deferred`、`general_alert_deferred`。**`deferred=0` 不代表沒有失敗**，失敗要看 `*_db_failed`。
+- **實際丟棄**：`drops` = `requests`、`results`、`console_queue_full`、`console_close_discarded`、`short_streak_overflow`、`general_alert_superseded`。
+- 寫進 outbox（`*_written`）仍不等於送達。
+
+### SQLite 等待上限與主線影響
+- 每個 SQLite 陳述式最多等 reporter 連線既有的 busy timeout（`sqlite3.connect(..., timeout=0.2)`，原本就有，本版沒改也沒新增時限）。這不是整輪的硬時限。
+- 告警部分每輪最多 3 則 ×（select＋insert）＝ 6 個陳述式，最壞約 1.2 秒；鎖住時 select 就失敗、不做 insert，約 3 × 0.2 秒。通知收取／交出部分的陳述式數取決於本輪結果數（結果佇列上限 8、每輪交出上限 3），這些既有呼叫各自有錯誤處理，總時間沒有另設上限。
+- 實測（`test_c10_locked_outbox_failures_counted_pending_then_written`，另一條真連線 `BEGIN EXCLUSIVE`，三則告警都待寫）：C10 這一輪 0.805–0.807 秒（通知部分 1 個陳述式＋3 則告警的 select，各約 0.2 秒）；C9 同一情境 0.402–0.403 秒，但那是因為第一個告警的 select 失敗後整輪結束、後兩則根本沒試。也就是說 C10 用約多 0.4 秒的主線時間換「每則告警都嘗試並計數」。這是合成案例的數字，不是預設硬時限。
+- 共用 DB 一直不可用時：三種告警都一直留在 `outbox_pending`，每輪各試一次、各等最多 0.2 秒，`*_db_failed` 每輪累加；不會回報成功或送達。因為告警本身要寫進同一個 outbox，DB 不可用期間**沒有任何 Telegram 告警**能說明這件事，只能從 `stats()` 看（本版沒有另加 console 警示）。
+
+### 測試（真 SQLite，不用 Mock／stub；`833df3a5` 失敗、C10 通過）
+- `test_c10_locked_outbox_failures_counted_pending_then_written`：另一條真連線 `BEGIN EXCLUSIVE` 鎖住 outbox；三則告警都嘗試、各計 1 次 DB 失敗、`deferred` 全為 0、沒有任何一則被記為寫入、`outbox_pending` 三項都在、`last_error` 是 `OperationalError`；解鎖後下一輪三則都寫出（一般告警含 worker-dead）、待辦清空、失敗累計保留。`833df3a5`：`Tuples differ: (None, None, None) != (1, 1, 1)`。
+- `test_c10_one_insert_fails_others_written_same_round`：SQLite trigger `RAISE(ABORT)` 只讓忙碌摘要的 insert 失敗；同一輪 console-drop 與一般告警照樣寫出；摘要計 DB 失敗（不是 deferred）並保留；移除 trigger 後下一輪寫出，其他兩則不重複。`833df3a5`：`None != 1 : insert failure counted as deferred, not as a failure`。
+- `test_c10_failed_general_alert_kept_after_health_clears`：一般告警（worker-dead）的 insert 失敗後重啟視窗結束、`health()` 回 None；下一輪仍寫出這一則，之後不重複。`833df3a5`：`0 != 1 : failed general alert was lost once health() cleared`。
+
+### 仍存在的限制（C10）
+- DB 不可用期間無法用 Telegram 告警說明 DB 不可用；只在 `stats()` 可見。`notice_round` 只計入口層看得到的例外；`poll_snapshot` 等既有呼叫自己吞掉的 SQLite 錯誤不會計入（實測鎖住時 `notice_round=0`）。
+- 一般告警的待辦只保留最新一則；被取代的計為丟棄。所有待辦與計數都沒有持久化，程式結束就遺失。
+- SQLite 每個陳述式最多 0.2 秒，整輪沒有硬時限；主線在 DB 被鎖時每輪多花約 0.6–1.2 秒（告警部分）。
+- 沿用：只有短段時不寫 outbox、溢位只計段數；其他 `_warn` 仍同步；交易路徑的通知掛鉤仍會等通知鎖；`health()` 一次只回報一個原因；限流不是 API key 全域；0.5 秒只是 console 輪詢間隔；寫進 outbox 不等於送達，Telegram 送達未驗證；UNKNOWN 不回報為終態，通知不碰交易。
+
+### C10 實際執行
+| 目錄 | 內容 | 時間（UTC，取自各 log 的 start／end 行；台北時間 +8 小時） |
+|---|---|---|
+| `logs/c10_new/` | C10 上跑 7 個套件；`inputs_before.sha256`／`inputs_after.sha256` 兩份相同（含真 `long02_risk` `437b17f1…f441f`） | 整批 2026-11-29T15:27:14Z–15:27:32Z；test_notice_worker 15:27:16Z–15:27:32Z（23:27:16–23:27:32） |
+| `logs/c10_833df3a5_ref/` | C10 測試檔對 C9 `833df3a5` 程式的 notice_worker（反例參照，只跑一次） | 15:27:00Z–15:27:14Z（23:27:00–23:27:14） |
+
+| 套件 | `833df3a5`（C9，參照） | C10 |
+|---|---|---|
+| test_notice_worker（112＝56 個測試×多空） | 106/112（6 FAIL：3 個 `test_c10_*`×多空） | 112/112 |
+| test_regress_v135_neg／test_regress_v135 | — | 8/8／26/26 |
+| test_order_notices／test_poll_budget | — | 21/22（1 ERROR）／4/6（2 FAIL），歷史舊失敗，舊斷言未改 |
+| test_partial_fill／test_telegram | — | 33/33／20/20 |
+
+- 封網（sitecustomize）、`env -i`、真 `long02_risk`。C6／C7／C8／C9 的舊套件沒有為補證重跑。
+- 復盤 d_review v5（`f14068c8…2b18`）與 v6（`3a33cdf2…ff9b`）：所有遠端分支都沒有這兩個 SHA 的檔案，留言也沒有指向可取得的位置，所以沒有代跑、也沒有引用其原碼。
+- 只代表策略組自己的執行，不跟其他角色相加。
 
 ## C9（對 `519a5540`，GPT v1.24）
 
@@ -515,6 +578,7 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 
 ## 目錄
 - `DIFF_C_vs_B_OPT01.patch`、`DIFF_C_vs_B_Long02.patch`：對 B `10ff066c` 的累計 diff（預設 `-U3`）。
+- `DIFF_C10_vs_833df3a5_OPT01.patch`、`DIFF_C10_vs_833df3a5_Long02.patch`：C10 對 `833df3a5` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C9_vs_519a5540_OPT01.patch`、`DIFF_C9_vs_519a5540_Long02.patch`：C9 對 `519a5540` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C8_vs_131845af_OPT01.patch`、`DIFF_C8_vs_131845af_Long02.patch`：C8 對 `131845af` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C7_vs_c1b530bd_OPT01.patch`、`DIFF_C7_vs_c1b530bd_Long02.patch`：C7 對 `c1b530bd` 的 diff（預設 `-U3`，新檔）。
