@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.5-TELEGRAM-ORDER-NOTICES"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -1185,6 +1185,13 @@ def _orders_history(client, inst: str, cache: Dict[str, Any]) -> Tuple[bool, Lis
     if inst not in cache:
         cache[inst] = _paged_list(client, "/api/v5/trade/orders-history", {"instType": "SWAP", "instId": inst},
                                   "ordId")
+        if isinstance(client, _PeriodReadClient):
+            ok, history = cache[inst]
+            pending_ok, pending = _paged_list(client, "/api/v5/trade/orders-pending",
+                                              {"instType": "SWAP", "instId": inst}, "ordId")
+            orders = {str(o.get("ordId")): o for o in history}
+            orders.update({str(o.get("ordId")): o for o in pending})
+            cache[inst] = (ok and pending_ok, list(orders.values()))
     return cache[inst]
 
 
@@ -1213,7 +1220,7 @@ def _verify_position_ownership(client, cache: Dict[str, Any], entries: List[Dict
     size = _row_size(rows)
     if size is None:
         return False, {"reason": "size_fields_missing(openMaxPos/closeTotalPos)"}
-    if now_ms() - c_time > ORDERS_HISTORY_WINDOW_MS:
+    if now_ms() - c_time > getattr(client, "pnl_history_window_ms", ORDERS_HISTORY_WINDOW_MS):
         return False, {"reason": "opened_before_orders_history_window"}
     ok, hist = _orders_history(client, inst, cache)
     if not ok:
@@ -1255,7 +1262,7 @@ def _explained_as_external(client, cache: Dict[str, Any], r: Dict[str, Any]) -> 
     size = _row_size([r])
     if size is None or c_time <= 0:
         return False, {"instId": inst, "reason": "size_or_ctime_missing"}
-    if now_ms() - c_time > ORDERS_HISTORY_WINDOW_MS:
+    if now_ms() - c_time > getattr(client, "pnl_history_window_ms", ORDERS_HISTORY_WINDOW_MS):
         return False, {"instId": inst, "reason": "opened_before_orders_history_window"}
     ok, hist = _orders_history(client, inst, cache)
     if not ok:
@@ -1292,6 +1299,7 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
     start = int(_f(latest.get("cTime")) or 0)
     stop = int(_f(latest.get("uTime")) or 0)
     fetched_at = now_ms()
+    report_live = isinstance(client, _PeriodReadClient) and latest.get("_period_live_snapshot") is True
 
     def fail(reason: str, **diagnostic: Any) -> Tuple[Optional[float], Dict[str, Any]]:
         return None, {"ok": False, "reason": reason, **diagnostic}
@@ -1299,8 +1307,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
     if (rec is None or not rec.get("ok") or rec.get("ownership_unknown") or
             not pos_id or not inst.endswith("-USDT-SWAP") or
             latest.get("posSide") != "short" or latest.get("mgnMode") != "cross" or
-            str(latest.get("type")) != "2" or
-            not fetched_at - 7 * DAY_MS < start < begin_ms <= stop <= fetched_at):
+            (str(latest.get("type")) != "2" and not report_live) or
+            not fetched_at - getattr(client, "pnl_history_window_ms", 7 * DAY_MS) < start < begin_ms <= stop <= fetched_at):
         return fail("recovery_scope_unverified")
     # 帳單沒有 posId：只有能排除同幣其他倉位重疊時，才可按生命週期歸屬資金費。
     for row in history:
@@ -1318,6 +1326,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
             return fail("overlapping_position_history")
     for row in rec.get("positions") or []:
         if row.get("instId") != inst:
+            continue
+        if report_live and str(row.get("posId")) == pos_id and int(row.get("cTime") or 0) == start and row.get("posSide") == "short":
             continue
         sz = _f(row.get("pos"))
         c = int(_f(row.get("cTime")) or 0)
@@ -1467,7 +1477,8 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
             if ts < begin_ms:
                 base += value
             selected.append(bid)
-        if opened <= 0 or opened != closed or opened != expected["openMaxPos"] or closed != expected["closeTotalPos"]:
+        remaining = abs(dec(latest.get("pos"))) if report_live else Decimal("0")
+        if opened <= 0 or opened - closed != remaining or opened != expected["openMaxPos"] or closed != expected["closeTotalPos"]:
             return fail("bill_quantity_mismatch")
         actual = {"pnl": pnl_sum, "fee": fee_sum, "fundingFee": fund_sum,
                   "realizedPnl": pnl_sum + fee_sum + fund_sum}
@@ -1486,13 +1497,15 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
 
 
 def check_daily_realized_pnl(client, state: Dict[str, Any],
-                             rec: Optional[Dict[str, Any]] = None) -> Tuple[bool, Optional[float], Dict[str, Any]]:
+                             rec: Optional[Dict[str, Any]] = None, *,
+                             report_begin_ms: Optional[int] = None) -> Tuple[bool, Optional[float], Dict[str, Any]]:
     """
     OPT01 家族台北當日已實現損益；所有權／數值／跨日基準未知時回傳 pnl=None。
     回傳 (pnl_ok, attributed_pnl, detail)。detail["halt_reason"] 於 pnl_ok=False 時給出。
     """
+    emit = log if report_begin_ms is None else (lambda *args, **kwargs: None)
     t0 = now_taipei().replace(hour=0, minute=0, second=0, microsecond=0)
-    begin_ms = int(t0.timestamp() * 1000)
+    begin_ms = int(t0.timestamp() * 1000) if report_begin_ms is None else report_begin_ms
     if rec is not None and rec.get("ownership_unknown"):
         return False, None, {"halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN", "error": "ownership_unknown_in_reconcile",
                             "items": rec.get("ownership_unknown")}
@@ -1525,7 +1538,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
         res = client.private_req("GET", "/api/v5/account/positions-history", params)
         pages += 1
         if res.get("code") != "0":
-            log(f"⚠️ positions-history 第 {pages} 頁失敗: {res.get('code')} {res.get('msg')}")
+            emit(f"⚠️ positions-history 第 {pages} 頁失敗: {res.get('code')} {res.get('msg')}")
             return False, None, {"pages": pages, "error": res.get("msg"), "halt_reason": "HALT_PNL_UNKNOWN"}
         data = res.get("data", []) or []
         for r in data:
@@ -1560,6 +1573,8 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
     if not complete:
         return False, None, {"pages": pages, "error": "page_limit", "halt_reason": "HALT_PNL_UNKNOWN"}
 
+    if report_begin_ms is not None:
+        rows.extend(getattr(client, "live_rows", []))
     today_short = [r for r in rows if int(_f(r.get("uTime")) or 0) >= begin_ms and _row_short(r)]
     cache: Dict[str, Any] = {}
     detail: Dict[str, Any] = {"pages": pages, "rows": len(rows), "begin_ms": begin_ms}
@@ -1571,7 +1586,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
             ok_x, dx = _explained_as_external(client, cache, r)
             checks.append(dx)
             if not ok_x:
-                log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：本機 state 無家族紀錄，當日空單平倉無法確認非本策略 {dx}")
+                emit(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：本機 state 無家族紀錄，當日空單平倉無法確認非本策略 {dx}")
                 return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
                                     "error": "state_lost_unverifiable", "check": dx}
         return True, 0.0, {**detail, "matched": 0, "state_empty_confirmed_external": checks}
@@ -1583,6 +1598,11 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
             groups.setdefault((str(r.get("instId")), str(r.get("posId", "")), str(r.get("cTime", ""))), []).append(r)
         elif int(_f(r.get("uTime")) or 0) >= begin_ms:
             excluded += 1
+            if report_begin_ms is not None and _row_short(r):
+                external_ok, external_detail = _explained_as_external(client, cache, r)
+                if not external_ok:
+                    return False, None, {**detail, "error": "period_history_ownership_missing",
+                                         "verify": external_detail}
             # G-4：本策略委託成交併入「非本策略開倉」之倉位（同 posId 先有外部倉） → 無法拆分 → 未知
             if _row_short(r):
                 c = int(_f(r.get("cTime")) or 0)
@@ -1596,7 +1616,7 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
                     if st == INTENT_CANCELED and (_f(e.get("accFillSz")) or 0) <= 0:
                         filled_ev = False
                     if filled_ev and c > 0 and c + 5000 < int(e.get("created_ms", 0)) <= u:
-                        log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{r.get('instId')} 本策略委託可能併入既有外部倉位 posId={r.get('posId')}")
+                        emit(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{r.get('instId')} 本策略委託可能併入既有外部倉位 posId={r.get('posId')}")
                         return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
                                             "error": "strategy_fill_into_foreign_position",
                                             "posId": r.get("posId"), "instId": r.get("instId")}
@@ -1614,13 +1634,28 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
             continue
         ok_o, dv = _verify_position_ownership(client, cache, entries, inst, int(c_str or 0), g)
         if not ok_o:
-            log(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{inst} posId={pos_id} {dv}；不把合併倉位 realizedPnl 計入本策略。")
+            emit(f"⛔ HALT_PNL_OWNERSHIP_UNKNOWN：{inst} posId={pos_id} {dv}；不把合併倉位 realizedPnl 計入本策略。")
             return False, None, {**detail, "halt_reason": "HALT_PNL_OWNERSHIP_UNKNOWN",
                                 "error": dv.get("reason"), "instId": inst, "posId": pos_id, "verify": dv}
+        if report_begin_ms is not None:
+            hist_ok, hist = _orders_history(client, inst, cache)
+            relevant = {str(e.get("clOrdId")): e for e in entries if e.get("instId") == inst
+                        and int(e.get("created_ms", 0)) - 5000 <= int(c_str) <= int(e.get("created_ms", 0)) + TTL_MS + 60_000}
+            own_qty = Decimal("0")
+            for order in hist:
+                if order.get("clOrdId") in relevant and _is_short_open(order):
+                    if not owns_order(state, order):
+                        return False, None, {**detail, "error": "period_order_identity_conflict"}
+                    qty = Decimal(str(order.get("accFillSz")))
+                    if not qty.is_finite() or qty < 0:
+                        return False, None, {**detail, "error": "period_order_quantity_invalid"}
+                    own_qty += qty
+            if not hist_ok or own_qty <= 0 or own_qty != Decimal(str(_row_size(g))):
+                return False, None, {**detail, "error": "period_order_quantity_mismatch"}
         before = [r for r in g if int(_f(r.get("uTime")) or 0) < begin_ms]
         mk = f"{inst}|{pos_id}|{c_str}"
         # Notifications reuse verified source records; daily-baseline failure is separate.
-        if TG_REPORTER is not None:
+        if report_begin_ms is None and TG_REPORTER is not None:
             hist_ok, history = _orders_history(client, inst, cache)
             if hist_ok:
                 for order in history:
@@ -2436,6 +2471,8 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
         facts.append(f"今日已實現損益 {pnl['pnl']:+.2f} USDT")
     if facts:
         lines.append("• " + "；".join(facts) + "。")
+    if "period_pnl" in result:
+        lines.append(_period_text(result["period_pnl"]))
     for key, name in (("cancel", "逾時撤單"), ("daily_halt_cancel", "日虧停機撤單")):
         stats = result.get(key) or {}
         if stats.get("attempted") or stats.get("dry_run"):
@@ -2822,6 +2859,233 @@ def _telegram_poll_orders(client):
     _telegram_order_event('poll_orders', fetch)
 
 
+# Period reporting is read-only and isolated from daily trading risk/state.
+def _period_starts(stamp_ms):
+    current = datetime.datetime.fromtimestamp(stamp_ms / 1000, datetime.timezone(datetime.timedelta(hours=8)))
+    day = current.replace(hour=0, minute=0, second=0, microsecond=0)
+    return {"week": int((day - datetime.timedelta(days=day.weekday())).timestamp() * 1000),
+            "month": int(day.replace(day=1).timestamp() * 1000)}
+
+
+def _period_text(periods):
+    parts = []
+    for key, name in (("week", "本週帳本淨損益"), ("month", "本月帳本淨損益")):
+        item = (periods or {}).get(key) or {}
+        value = _f(item.get("pnl"))
+        if item.get("ok") and value is not None:
+            parts.append(f"{name} {value:+.2f} USDT")
+        else:
+            error = item.get("error", "pending")
+            reason = ("歷史歸屬資料不足" if error in ("period_history_ownership_missing", "state_lost_unverifiable") else
+                      "跨期基準不足" if error == "cross_day_baseline_missing" else
+                      "持倉費用或歸屬待核對" if error == "period_live_cash_unverified" else
+                      "查詢尚未完成" if error == "pending" else
+                      "本輪帳戶核對未通過" if error == "current_reconcile_unknown" else
+                      "查詢額度不足" if error == "report_query_budget" else
+                      "統計紀錄讀寫失敗" if error == "report_storage_error" else
+                      "歷史查詢達頁數上限" if error == "page_limit" else
+                      "訂單身分不一致" if error == "period_order_identity_conflict" else
+                      "成交數量核對不符" if error in ("period_order_quantity_invalid", "period_order_quantity_mismatch") else
+                      "超出歷史查詢範圍" if error == "opened_before_orders_history_window" else
+                      "歷史資料或歸屬未確認")
+            parts.append(f"{name} 待核對（{reason}）")
+    return "• " + "｜".join(parts) + "。"
+
+
+class _PeriodReadClient:
+    """Dedicated GET-only session; 85 days is deliberately inside the 3-month API window."""
+    pnl_history_window_ms = 85 * DAY_MS
+    def __init__(self, client, max_calls=120):
+        self.client, self.remaining = client, max_calls
+        self.responses = {}
+        self.deadline = time.monotonic() + 90
+
+    def private_req(self, method, path, params=None, body_dict=None):
+        allowed = {"/api/v5/account/positions-history", "/api/v5/account/positions",
+                   "/api/v5/trade/orders-history", "/api/v5/trade/orders-pending", "/api/v5/account/bills"}
+        if method != "GET" or body_dict is not None or path not in allowed:
+            raise RuntimeError("period_report_read_only")
+        path = {"/api/v5/trade/orders-history": "/api/v5/trade/orders-history-archive",
+                "/api/v5/account/bills": "/api/v5/account/bills-archive"}.get(path, path)
+        key = (path, json.dumps(params or {}, sort_keys=True))
+        if key not in self.responses:
+            if self.remaining <= 0 or time.monotonic() >= self.deadline:
+                raise RuntimeError("report_query_budget")
+            self.remaining -= 1
+            time.sleep(0.5)  # reporting traffic is limited; no retry storm
+            response = self.client.private_req("GET", path, params)
+            if not isinstance(response, dict) or response.get("code") != "0" or not isinstance(response.get("data"), list):
+                raise RuntimeError("report_query_failed")
+            self.responses[key] = response
+        return self.responses[key]
+
+
+def _period_live_rows(client, state, positions, stamp_ms):
+    """Attach verified live cumulative realised cash, never upl/mark-to-market."""
+    rows = []
+    entries = list(state.get('ledger', {}).values()) + list(state.get('intents', {}).values())
+    cache = {}
+    for pos in positions:
+        quantity = _f(pos.get('pos'))
+        if quantity == 0 or pos.get('posSide') == 'long':
+            continue
+        if quantity is None:
+            raise ValueError('period_live_cash_unverified')
+        if pos.get('posSide') == 'net':
+            if quantity > 0:
+                continue
+            raise ValueError('period_live_cash_unverified')
+        created = int(pos.get('cTime') or 0)
+        relevant = {str(e.get('clOrdId')): e for e in entries
+                    if e.get('strategy_family') == STRATEGY_FAMILY and e.get('instId') == pos.get('instId')
+                    and int(e.get('created_ms',0))-5000 <= created <= int(e.get('created_ms',0))+TTL_MS+60000}
+        ok, orders = _orders_history(client, str(pos.get('instId')), cache)
+        if not ok:
+            raise ValueError('period_live_cash_unverified')
+        incoming = outgoing = Decimal('0')
+        own = False
+        foreign = False
+        for order in orders:
+            qty = Decimal(str(order.get('accFillSz') or '0'))
+            if not qty.is_finite() or qty < 0:
+                raise ValueError('period_live_cash_unverified')
+            if not qty:
+                continue
+            if order.get('clOrdId') in relevant and _is_short_open(order):
+                if not owns_order(state, order):
+                    raise ValueError('period_live_cash_unverified')
+                own = True
+                incoming += qty
+            elif created-5000 <= _fill_ts(order) <= stamp_ms and _is_short_open(order):
+                if is_managed_clord(order.get('clOrdId')) or is_similar_prefix_clord(order.get('clOrdId')):
+                    raise ValueError('period_history_ownership_missing')
+                foreign = True
+            if (order.get('side') == 'buy' and order.get('posSide') == 'short'
+                    and created <= _fill_ts(order) <= stamp_ms):
+                outgoing += qty
+        if not own:
+            # Do not silently treat a local matching entry with missing order history as external.
+            if relevant or not foreign:
+                raise ValueError('period_live_cash_unverified')
+            continue
+        if (foreign or incoming-outgoing != abs(Decimal(str(pos['pos']))) or created <= 0
+                or pos.get('mgnMode') != 'cross' or pos.get('posSide') != 'short'
+                or not str(pos.get('instId')).endswith('-USDT-SWAP') or not pos.get('posId')):
+            raise ValueError('period_live_cash_unverified')
+        amounts = [Decimal(str(pos.get(k))) for k in ('pnl','fee','fundingFee','realizedPnl')]
+        if (not all(v.is_finite() for v in amounts) or sum(amounts[:3]) != amounts[3]
+                or any(Decimal(str(pos.get(k) or '0')) != 0 for k in ('liqPenalty','settledPnl'))):
+            raise ValueError('period_live_cash_unverified')
+        rows.append({**pos, 'uTime':str(stamp_ms), 'type':'1', 'openMaxPos':str(incoming),
+                     'closeTotalPos':str(outgoing), '_period_live_snapshot':True})
+    return rows
+
+
+def _compute_periods(client, state, stamp_ms):
+    """Same attributed realised-PnL basis as daily checks, with strict missing-owner handling."""
+    positions = client.private_req("GET", "/api/v5/account/positions", {"instType": "SWAP"})["data"]
+    rec = {"ok": True, "positions": positions, "ownership_unknown": []}
+    try:
+        client.live_rows = _period_live_rows(client, state, positions, stamp_ms)
+    except Exception as exc:
+        reason = str(exc) if str(exc) in ("period_history_ownership_missing", "period_live_cash_unverified") else "period_live_cash_unverified"
+        return {key: {"ok": False, "pnl": None, "error": reason} for key in _period_starts(stamp_ms)}
+    periods = {}
+    for key, begin in _period_starts(stamp_ms).items():
+        try:
+            # Never sum daily cumulative totals or reset a midnight baseline.
+            ok, pnl, detail = check_daily_realized_pnl(client, state, rec, report_begin_ms=begin)
+            periods[key] = {**detail, "ok": ok, "pnl": pnl if ok else None,
+                            "begin_ms": begin, "asof_ms": stamp_ms}
+        except Exception as exc:
+            periods[key] = {"ok": False, "pnl": None, "begin_ms": begin,
+                            "error": str(exc) if str(exc) == "report_query_budget" else "report_query_failed"}
+    return periods
+
+
+class _PeriodPnlReporter:
+    """Single bounded background job; archive contains reporting evidence, never trading state."""
+    def __init__(self, client, path):
+        self.client, self.path = client, Path(path)
+        self.job = None
+        self.result = None
+        self.next_refresh = 0.0
+
+    def refresh(self, state, daily, synchronous=False, read_only=False):
+        stamp = now_ms()
+        starts = _period_starts(stamp)
+        unknown = {key: {"ok": False, "pnl": None, "error": "pending"} for key in starts}
+        if not daily.get("ok"):
+            return {key: {"ok": False, "pnl": None, "error": "current_reconcile_unknown"} for key in starts}
+        # Stable fingerprint excludes query timestamps, changing last_seen and page counts.
+        token = json.dumps([starts, daily.get("pnl"),
+                            [(p.get("instId"), p.get("posId"), p.get("cum_today_last"))
+                             for p in daily.get("positions", [])]], sort_keys=True)
+        now = time.monotonic()
+        if (self.job is None or not self.job.is_alive()) and now >= self.next_refresh:
+            self.next_refresh = now + 300
+            snapshot = json.loads(json.dumps(state))
+            if synchronous:
+                self._run(snapshot, token, stamp, persist=not read_only)
+            else:
+                import threading
+                self.job = threading.Thread(target=self._run, args=(snapshot, token, stamp), daemon=True,
+                                            name="opt01-period-pnl")
+                self.job.start()
+        result = self.result  # atomic tuple reference; no notification/trading lock
+        if result and result[0] == token and now - result[1] < 600:
+            return result[2]
+        return unknown
+
+    def _run(self, state, token, stamp, persist=True):
+        if not persist:
+            return self._run_locked(state, token, stamp, persist=False)
+        try:
+            with SingleInstanceLock(self.path.with_suffix('.lock')):
+                return self._run_locked(state, token, stamp, persist=True)
+        except Exception:
+            self.result = (token, time.monotonic(),
+                           {key: {"ok": False, "pnl": None, "error": "report_storage_error"}
+                            for key in _period_starts(stamp)})
+
+    def _run_locked(self, state, token, stamp, persist=True):
+        periods = {key: {"ok": False, "pnl": None, "error": "report_query_failed"}
+                   for key in _period_starts(stamp)}
+        try:
+            archive = {"schema": 1, "strategy_family": STRATEGY_FAMILY, "ledger": {}, "intents": {}}
+            try:
+                if self.path.exists():
+                    archive = json.loads(self.path.read_text(encoding="utf-8"))
+                    if archive.get("schema") != 1 or archive.get("strategy_family") != STRATEGY_FAMILY:
+                        raise ValueError("archive identity")
+                for name in ("ledger", "intents"):
+                    if not isinstance(archive.get(name), dict):
+                        raise ValueError("archive schema")
+                    # Store accepted identity evidence independently of the live 3-day pruning.
+                    archive[name].update(state.get(name, {}))
+                    archive[name] = {k: v for k, v in archive[name].items()
+                                     if stamp - int(v.get("last_seen_ms") or v.get("created_ms") or stamp) <= 95 * DAY_MS}
+                    state[name] = archive[name]
+                if persist:
+                    tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+                    with tmp.open("w", encoding="utf-8") as out:
+                        json.dump(archive, out, ensure_ascii=False)
+                        out.flush()
+                        os.fsync(out.fileno())
+                    os.replace(tmp, self.path)
+            except Exception:
+                periods = {key: {"ok": False, "pnl": None, "error": "report_storage_error"} for key in periods}
+                self.result = (token, time.monotonic(), periods)
+                return
+            periods = _compute_periods(_PeriodReadClient(self.client), state, stamp)
+            # Crossing a week/month boundary while querying must never display the old interval as new.
+            if _period_starts(now_ms()) != _period_starts(stamp):
+                periods = {key: {"ok": False, "pnl": None, "error": "pending"} for key in periods}
+        except Exception:
+            pass  # Reporting failure cannot halt, cancel, or submit trading orders.
+        self.result = (token, time.monotonic(), periods)
+
+
 def main(argv=None) -> int:
     global CONSOLE_VERBOSE
     parser = argparse.ArgumentParser(description=f"OPT01 空單 {SCRIPT_VERSION}；--live 啟動實盤，--check 唯讀")
@@ -2850,10 +3114,18 @@ def main(argv=None) -> int:
     log(f"OPT01 空單啟動｜{'實盤交易' if args.live else '唯讀檢查'}｜方案 {args.profile}", force_console=True)
     if args.live:
         _init_telegram()
+    reporting_client = OkxClient(api_key, secret, passphrase, demo=False, allow_trading=False)
+    reporting_id = hashlib.sha256(api_key.encode()).hexdigest()[:16]
+    period_reporter = _PeriodPnlReporter(reporting_client, SCRIPT_DIR / f"OPT01_period_pnl_{reporting_id}.json")
     last_notification = None                 # 每次啟動先顯示一次；不寫入交易 state
     while True:
         try:
             result = run_cycle(client, args.profile, dry_run=not args.live)
+            try:
+                result["period_pnl"] = period_reporter.refresh(load_state(), result.get("daily_pnl") or {},
+                                                               synchronous=args.once or args.check, read_only=args.check)
+            except Exception:
+                result["period_pnl"] = {}
             log(json.dumps(result, ensure_ascii=False, default=str))
             summary = format_cycle_summary(result, dry_run=not args.live)
             notification = ("cycle", cycle_notification_key(result, summary))

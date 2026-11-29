@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.3-PERIOD-PNL'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -1249,6 +1249,43 @@ def code_fingerprint():
     return h(__file__), h(SR.__file__)
 
 
+def ledger_period_pnl(mgr, stamp_ms=None):
+    """Read this strategy's booked cash events only; no exchange calls or risk writes."""
+    current_ms = int(time.time()*1000) if stamp_ms is None else stamp_ms
+    local = datetime.fromtimestamp(current_ms/1000, timezone(timedelta(hours=8)))
+    midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    starts = {'week': int((midnight-timedelta(days=midnight.weekday())).timestamp()*1000),
+              'month': int(midnight.replace(day=1).timestamp()*1000)}
+    result = {k: dict(ok=False, pnl=None, begin_ms=v, error='帳本不可用') for k,v in starts.items()}
+    if mgr.ledger is None:
+        return result
+    try:
+        if mgr.unresolved or mgr.db.execute("select 1 from stats where k like 'settlement_pending:%' or k like 'ownership_tainted:%'").fetchone():
+            return {k: dict(ok=False, pnl=None, begin_ms=v, error='歸屬或平倉損益待核對') for k,v in starts.items()}
+        # One SELECT gives both periods the same snapshot. Decimal avoids SQLite float SUM.
+        rows = mgr.ledger.db.execute('select ts_ms,net from pnl_events where strategy=? and ts_ms>=? and ts_ms<=?',
+                                     (STRATEGY, min(starts.values()), current_ms)).fetchall()
+        for key, begin in starts.items():
+            values = [D(net) for ts,net in rows if ts >= begin]
+            if any(not value.is_finite() for value in values):
+                raise ValueError('帳本數值無效')
+            result[key] = dict(ok=True, pnl=sum(values,ZERO), begin_ms=begin, asof_ms=current_ms)
+    except Exception:
+        return {k: dict(ok=False, pnl=None, begin_ms=v, error='帳本讀取或數值異常') for k,v in starts.items()}
+    return result
+
+
+def format_ledger_periods(periods):
+    parts = []
+    for key, label in (('week','本週帳本淨損益'),('month','本月帳本淨損益')):
+        item = periods.get(key) or {}
+        if item.get('ok') and item.get('pnl') is not None:
+            parts.append(f"{label} {item['pnl']:+.2f} USDT")
+        else:
+            parts.append(f"{label} 待核對（{item.get('error','帳本不可用')}）")
+    return '• '+'｜'.join(parts)+'。'
+
+
 def report_manager_summary(mgr):
     """只讀取本輪快照與帳本，顯示變更摘要；不額外查交易所或呼叫進場風控。"""
     try:
@@ -1291,6 +1328,7 @@ def report_manager_summary(mgr):
             lines.append('• 持倉：'+'、'.join(f"{inst} {fmt(abs(D(p['pos'])))} 張" for inst,p in sorted(positions.items()))+'。')
         amount = '損益仍待核對' if unsettled else f'今日帳本淨損益 {pnl:+.2f} USDT'
         lines.append(f'• 本策略活動 {occupied}/{capacity} 個｜掛單 {len(pending)} 筆｜{amount}。')
+        lines.append(format_ledger_periods(ledger_period_pnl(mgr)))
         summary = '\n'.join(lines)
         log(summary, console=summary)
     except Exception as exc:
