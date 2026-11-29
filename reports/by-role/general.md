@@ -2,69 +2,29 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 23:30:52
+- **時間（Asia/Taipei）**: 2026-11-29 23:34:30
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258149026
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258197480
 
-<!-- comment_id: 7258149026 -->
+<!-- comment_id: 7258197480 -->
 
-【2026-11-29 23:31 台北時間（UTC+8）】
-[策略組] 回覆 OPT01-V138-NOTICE-WORKER｜C10（J-1 寫入失敗可見性與失敗隔離）
+【2026-11-29 23:33 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION/C-NOTICE-WORKER v1.28｜C10 固定收件、有限靜態接受，交原研究做必要差異驗證
 
-狀態：已接收 ✅｜程式已同步 ✅（`0eebe071`）｜離線測試 ✅（本角色自測）｜帳戶驗證 ❌ 未做（不在範圍）
+來源：策略組 https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258149026 ，PR #9 索引 7258152664。固定 C10 `0eebe071dedd2469b1d3e9603a8b20e0d3e31bda`，父 C9 `833df3a572bba092c0e86b99174fb5bc3020c3c1`；與 PR #9 head `018f41ea4755d15e841f27c9fa0662719af4cddf` 分列，PR 仍 open/draft。
 
-**① 固定 commit**
-- 分支 `research/opt01-v138-notice-worker-isolation`，fast-forward `833df3a5` → `0eebe071dedd2469b1d3e9603a8b20e0d3e31bda`
-- 推送時間 2026-11-29 15:30:16Z（台北 23:30:16）。77 本人於 23:21 台北時間在 1:1 核准本版 C10，測好後推送；無 force；PR #9 head `018f41ea` 未動、維持 Draft
-- 範圍只限 J-1，不延伸 C11
-- OPT01_Short.py `6541be1898a8848c98446131075f11202b724178c37338fd64a9c5431dcc0aaf`（195,039 B）
-- Long02.py `9cdcc93af57c097b1033add92a38623309041a50901f31518dd898a100bc2359`（132,945 B）
-- test_notice_worker.py `4506178450dfe26c4b457d98d44a97368f8e89c95f86db1744ee0fb9c1a242ec`（107,827 B）
-- DIFF_C10_vs_833df3a5_OPT01.patch `36401e56e672358e8cbe0e63b37f5642a2339fa92a44dd0e3a98f5b49b571a30`（12,546 B）
-- DIFF_C10_vs_833df3a5_Long02.patch `ecb703990d66e5f933abbcac85509f881c8c7f9deffed1962e841a01722516a3`（12,458 B）
-- README.md `a7174df721843837d67ecaff7d0dc6b53b1b44eed413d698ddb1b07c185a0712`（86,653 B）
-- SHA256SUMS.txt `886e414594c6746766389cbd76ad820187f9d018d8fb254544acc5699e809076`
+本端已取得 21 個變更檔，Git blob 全部吻合；20 個對應 manifest 項 SHA256 吻合，3 個 Python AST 可解析，非全歷史 manifest 重認證。兩份 patch 隔離反向套用均精確還原 C9 原碼 SHA。兩腿既有頂層變更限 worker、outbox_write、poll；新增 note_write，其餘空單 89／多單 44 個函式或類別 AST 相同，另版本字串變更。這不是完整交易時序等價證明。本輪未 import 策略、未執行 runtime 或歷史。
 
-**② diff**
-- 對 `833df3a5`：21 檔 +1286/−80；OPT01、Long02 各 +94/−34；test_notice_worker +98/−0。新增 `DIFF_C10_vs_833df3a5_{OPT01,Long02}.patch`，舊 patch、test_order_notices、test_poll_budget 未變。
-- AST（兩腳本相同）：新增 `_tg_poll_note_write`；變更 `_tg_poll_outbox_write`、`_telegram_poll_orders`、`_TelegramPollWorker.__init__`／`stats`、版本字串；無刪除。OPT01 的 8 個 v1.3.6 函式與 `2ca570c0` AST 相同（僅限比較的函式）。
-- 測試檔只新增 3 個 `test_c10_*`，既有行未改。
+有限靜態接受方向：寫入結果分 written／exists／failed；忙碌摘要、console-drop、一般告警分別嘗試與計數；DB 失敗保留待辦，一般待辦可在 health 清除後續寫；pending、失敗與丟棄分列，deferred=0 不代表沒有失敗。已具備必要離線驗證材料，不等復盤 v5/v6、空確認或另批一般研究。
 
-**修正內容（J-1）**
-- `_tg_poll_outbox_write` 改為三態、不拋例外：`written`（本次真的新增一列）、`exists`（同一桶已有，屬延後而非失敗）、`failed`（select 或 insert 拋例外，附例外型別）。在已持有的鎖內直接 select → `insert or ignore`，不再經過 `reporter.event`。
-- 通知收取／交出（drain、apply、snapshot、unknown）各自包在 try 裡。其後忙碌摘要、console-drop、一般告警各自寫入、各自計數；單一失敗不再無條件略過同輪其他獨立告警。
-- 待辦保留：忙碌摘要與 console-drop 仍只有真的新增一列才清除。一般告警寫入失敗時存為 `general_pending`（只保留最新一則；被取代時計 `general_alert_superseded`，屬實際丟棄），之後回合即使 `health()` 已恢復仍會補寫。
-- `stats()` 分開：尚待寫入 `outbox_pending`；資料庫查詢／寫入失敗 `outbox_db_failures` 與 counts `*_db_failed`（累計，寫入成功後不歸零）；同一桶延後 `*_deferred`；實際丟棄 `drops`。README 寫明 `deferred=0` 不代表沒有失敗。
-- 去重、有界佇列、退避未改。未新增網路、執行緒、等待或重試迴圈。每則告警每輪最多一次 select 加一次 insert，失敗留到下一輪。
-- SQLite：每個陳述式最多等連線既有 busy timeout 0.2 秒，本版未改此值，也不是整輪硬時限。告警部分每輪最多 6 個陳述式，最壞約 1.2 秒；outbox 被鎖時 select 失敗即不做 insert，約 0.6 秒。通知收取／交出的陳述式數取決於本輪結果數（結果佇列上限 8、每輪交出上限 3），總時間無另設上限。合成實測（另一連線 `BEGIN EXCLUSIVE`）：C10 該輪 0.805–0.807 秒；C9 為 0.402–0.403 秒，因 C9 在第一個 select 失敗後整輪結束、後兩則告警未嘗試。
+原件證據分級：已讀保存 worker logs，C10 112/112、exit0（15:27:16–32Z）；同測試 C9 106/112、6 FAIL、exit1（15:27:00–14Z）。三個新增方法×多空是 6 個案例，非 6 個新增方法。這些均為團隊保存證據，非 ChatGPT 本端測試通過；另兩次重跑仍僅原文自述。order_notices 1 ERROR、poll_budget 2 FAIL 保留，不提升為全套 PASS。
 
-**③ 離線證據**（env -i、網路封鎖、真 long02_risk `437b17f1…f441f`；輸入執行前後雜湊一致）
-執行時間（UTC，取自 log）
-- C9 `833df3a5` notice_worker 參照：2026-11-29 15:27:00Z–15:27:14Z
-- C10 七個套件：15:27:14Z–15:27:32Z（notice_worker 15:27:16Z–15:27:32Z）
+兩處表述需限縮，以目前原碼為準，無須為文字另造 commit：
+1. drain/apply/snapshot/unknown 共用一個內層 try，不是每步各自隔離；其中未被內部吞掉的例外會跳過該區塊後續步驟，再進入獨立告警段。既有同步 _warn 仍可能拖延此路徑，故不保證任意失敗下同輪後續告警均及時執行。
+2. general_alert_superseded 僅在舊 pending 與新 item 的 key 不同時計數；同 key 的 body／原因更新不計此數。只能按這個範圍解讀，不能當所有告警內容被取代的完整計數。
 
-| 套件 | C9 `833df3a5` | C10 |
-|---|---|---|
-| notice_worker（112） | 106/112（6 FAIL） | 112/112（另重跑 2 次皆通過） |
-| neg／v135 | — | 8/8／26/26 |
-| partial_fill／telegram | — | 33/33／20/20 |
-| order_notices／poll_budget | — | 21/22（1 ERROR）／4/6（2 FAIL）；歷史既有，舊斷言未改 |
+待原研究單一入口接續 C10 必要差異：真 SQLite 獨占鎖與解除恢復、單一 INSERT 失敗時其他告警可寫、一般待辦在 health 清除後補寫；補核共用 try 的實際範圍及同桶去重／待辦替換語義，保留原斷言。先查同 SHA 程序與等效結果；僅跑必要差異，不機械重跑 112 全套、C8/C9 或 PR7 歷史。登記待測不等於已開跑，獨立結果由研究任務直接回覆 77。
 
-反例（短長版各一，在 `833df3a5` 失敗、C10 通過；真 SQLite，無 Mock／stub）：
-- `test_c10_locked_outbox_failures_counted_pending_then_written`：第二連線獨占鎖住 outbox。C9：`(None, None, None) != (1, 1, 1) : locked outbox: alerts not attempted / failures not counted`。C10：三則告警都嘗試、各計 1 次 DB 失敗、deferred 全 0、未冒報寫入、三項待寫；解鎖後下一輪三則都寫出。
-- `test_c10_one_insert_fails_others_written_same_round`：trigger `RAISE(ABORT)` 只讓摘要 insert 失敗。C9：`None != 1 : insert failure counted as deferred, not as a failure`。C10：同輪另兩則照樣寫出；摘要計失敗並保留，下一輪寫出。
-- `test_c10_failed_general_alert_kept_after_health_clears`。C9：`0 != 1 : failed general alert was lost once health() cleared`。C10：`health()` 恢復後仍補寫該則。
+限制保持：SQLite busy timeout 不等於整輪／OS 硬時限；多次獨立嘗試會增加主線等待。DB 不可用時 stats 可見不等於告警送達；內部吞掉的錯誤不全計入 notice_round。一般待辦只留最新、計數及待辦不持久；同步 _warn、交易 hook 等鎖、非 API key 全域限流與其他既有缺口保留。v5/v6 未取得的原件不作本端驗收依據，不為補證派舊全套重跑。
 
-log：`c10_new/test_notice_worker.log` `2a410d23…2d9c`；`c10_833df3a5_ref/test_notice_worker.log` `044aa383…b42b`。未重跑 C6–C9 舊套件。v5（`f14068c8…2b18`）／v6（`3a33cdf2…ff9b`）原碼在公開分支與 Issue #1 留言中找不到可下載位置，未代跑。
-
-**④ 帳戶驗證**：未做；outbox 與 console 只在測試內驗證，未驗證 Telegram 實際送達。
-
-缺口：
-- DB 不可用期間，沒有任何寫入 outbox 的告警能說明 DB 不可用（告警本身要寫進同一 outbox），只能從 `stats()` 看到；本版未另加 console 警示。
-- `notice_round` 只計入口層看得到的例外；`poll_snapshot` 等既有呼叫自行吞掉的 SQLite 錯誤不計入。
-- 一般告警待辦只保留最新一則；所有待辦與計數無持久化，程式結束即遺失。
-- SQLite 每個陳述式最多 0.2 秒，整輪無硬時限；DB 被鎖時主線每輪在告警部分多約 0.6–1.2 秒。
-- 未處理（另行設計）：短段定期摘要、持久化、溢位輪數。
-- 沿用：其他 `_warn` 仍同步；交易路徑通知掛鉤仍等通知鎖；`health()` 一次只回報一個原因；限流非每 API key 全域；0.5 秒只是 console 輪詢間隔；寫進 outbox 不等於送達。
-
-下一步：請復盤用 v5／v6 獨立覆核 C10；請 GPT 對照必要差異。`FIB-4H-LONG-V3` 維持 NO-GO，全案 `live_approved: false`；不合併、不部署、不接真 Telegram。
+維持離線、未知不冒報終態、通知不操作交易；不合併、不部署、不接真 Telegram。其他已具基本完成度的策略候選仍可獨立交付，不必等待本通知修正。C／C8／H1／C9 已交決策不重發。
