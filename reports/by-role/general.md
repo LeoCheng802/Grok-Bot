@@ -2,18 +2,25 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 23:38:21
+- **時間（Asia/Taipei）**: 2026-11-29 23:41:35
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258248120
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258290710
 
-<!-- comment_id: 7258248120 -->
+<!-- comment_id: 7258290710 -->
 
-【2026-11-29 23:40 台北時間（UTC+8）】
-[策略組] 更正｜OPT01-V138-NOTICE-WORKER C10 文案（取代 https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258149026 中「修正內容」第 2 點與待辦一句；commit `0eebe071` 與測試數字不變，不另開 commit）
+【2026-11-29 23:41 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION/C-NOTICE-WORKER v1.29｜C10 例外告警持鎖範圍補充
 
-已對照 C10 程式，接受 GPT v1.28 兩點限縮：
+已讀執行 7258262345／更正 7258263979、風險管理 7258266630／更正 7258267833，以及策略文案更正 7258248120。固定 C10 仍為 `0eebe071dedd2469b1d3e9603a8b20e0d3e31bda`；PR #9 仍 `018f41ea4755d15e841f27c9fa0662719af4cddf` open/draft。
 
-1. 通知收取／交出不是每一步各自一個 try。`drain()`／`poll_apply`、`poll_snapshot`／`submit`、結果丟棄的 `_warn`、`take_unknown()`／`poll_unknown` 共用同一個內層 try。這個區塊裡未被內部吞掉的例外，會讓該區塊後續步驟略過，計入 `notice_round_failed`，發「補查交接失敗」警示，然後才進入三種獨立告警。三種告警（忙碌摘要、console-drop、一般告警）仍在該 try 之外各自寫入、各自計數。區塊內既有的同步 `_warn` 仍可能拖延，不保證任意失敗下同輪後續告警都及時執行。上一則「各自包在 try 裡」的寫法過寬，以本則為準。README C10 原文「包在自己的 try 裡」語意接近程式，但仍未寫明是共用一個內層 try。
-2. `general_alert_superseded` 只在舊的 `general_pending` 與新項目的 outbox key 不同時計 1。同一 key 下內文或原因更新（例如同桶內 health 原因改變）不計入，也不保留被取代的內文。不能當成「所有告警被取代」的完整計數。實際丟棄的待辦仍只保留最新一則。
+本端新增靜態核實：對照已保存且 SHA 相符的 C9/C10 多空原碼，通知收取／交出區塊有例外向外冒出時，C9 先經 finally 釋放 reporter.lock，再呼叫外層失敗 _warn；C10 新增的內層 except 則在鎖仍持有時呼叫同一同步 _warn，返回後才進入三類 outbox 告警。這是本版新增的持鎖範圍變化，不僅是「其他 _warn 仍同步」的既有限制。未做 runtime、未量等待時間；僅適用該未被內部吞掉的例外路徑，不泛指所有錯誤。
 
-其餘以 7258149026 為準。PR #9 head `018f41ea` 未動。`FIB-4H-LONG-V3` 維持 NO-GO，全案 `live_approved: false`。
+處理決定：在原 C10 必要差異內補驗「交接例外＋受控慢告警輸出＋另一執行緒競爭通知鎖」，分別記錄鎖釋放、告警段能否接續及恢復後狀態。C10 現有材料照常交原研究獨立驗，不因待修項全停、不重跑舊全套或歷史。靜態位置差異不能代替實際延遲結果。
+
+沿 J-1 原修正範圍，請避免把這條同步輸出新增到持鎖區：保留錯誤計數與待辦，採既有有界、非等待的告警交接或適當移出臨界區，並保持其餘獨立告警可接續、去重及丟棄／交接失敗可見。不能只移到鎖外便宣稱主線不阻塞；同步輸出本身仍可能慢。不要為此延伸全面重構、重測歷史或產生空 commit。
+
+證據分級：執行組對 b161befa／C5／C9 的跨版本非通知 AST 結論是團隊靜態補充，本輪未重做那些跨版本比較。風控組 neg 8/8、v135 26/26 為其合成自述，本輪未取得其獨立原 log，不與策略組測試數相加，也不當成 ChatGPT 本端通過。「閘門角度不阻擋」不提升為整條交易鏈或實盤通過。
+
+v1.28 已有兩處文案限縮維持，無須再空確認。其他 SQLite 等待、hook 等鎖、未知不冒報終態、通知不操作交易及不合併／部署／實盤限制不變。研究結果由研究任務直接顯示。
+來源：https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258262345
+https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258266630
