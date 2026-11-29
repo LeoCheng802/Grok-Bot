@@ -42,7 +42,7 @@ class Transport:
     """Records every exchange request with its thread; `behave(method, url)` returns (status, json) or sleeps/raises."""
     def __init__(self): self.calls, self.behave, self.lock = [], (lambda method, url: (200, {'code': '0', 'data': []})), threading.Lock()
     def record(self, method, url, data, owner):
-        with self.lock: self.calls.append(dict(thread=threading.get_ident(), method=method, url=url, data=data, owner=owner))
+        with self.lock: self.calls.append(dict(thread=threading.get_ident(), method=method, url=url, data=data, owner=owner, at=time.monotonic()))
 
 class FakeResp:
     def __init__(self, status, payload): self.status_code, self.payload = status, payload
@@ -68,7 +68,8 @@ class Base:
         m = self.module
         threading.excepthook = lambda args: None if issubclass(args.exc_type, Crash) else _quiet(args)
         self.saved = {k: getattr(m, k) for k in ('TG_POLL_RATE_PER_SECOND', 'TG_POLL_QUEUE_MAX', 'TG_POLL_MAX_RESTARTS',
-                                                  'TG_POLL_RESTART_BACKOFF_SECONDS', '_tg_poll_clock') if hasattr(m, k)}
+                                                  'TG_POLL_RESTART_BACKOFF_SECONDS', 'TG_POLL_RESTART_WINDOW_SECONDS', 'TG_POLL_MAX_LINGERING',
+                                                  'TG_POLL_ALERT_INTERVAL_SECONDS', '_tg_poll_clock', '_tg_poll_make_client') if hasattr(m, k)}
         for k, v in self.OVERRIDES.items():
             if hasattr(m, k): setattr(m, k, v)
         if hasattr(m, '_TG_POLL_WORKER'): m._TG_POLL_WORKER = None
@@ -79,11 +80,16 @@ class Base:
         self.trading = self.make_trading(); self.install_transport()
     def tearDown(self):
         m = self.module
-        w = getattr(m, '_TG_POLL_WORKER', None)
-        if w is not None: w.shutdown(); m._TG_POLL_WORKER = None
-        self.release.set(); self.uninstall_transport()
-        for k, v in self.saved.items(): setattr(m, k, v)
-        m.TG_REPORTER = None; self.r.db.close(); threading.excepthook = _quiet
+        try:
+            w = getattr(m, '_TG_POLL_WORKER', None)
+            if w is not None:
+                try: w.shutdown()
+                except RuntimeError: pass            # a test replaced w.thread with a never-started stand-in
+                m._TG_POLL_WORKER = None
+            self.release.set(); self.uninstall_transport()
+        finally:
+            for k, v in self.saved.items(): setattr(m, k, v)
+            m.TG_REPORTER = None; self.r.db.close(); threading.excepthook = _quiet
     # --- helpers
     def row(self, i=1, **changes):
         base = dict(ordId=f'o{i}', clOrdId=f'SYNTH{i}', instId='TEST-USDT-SWAP', side=self.side, posSide=self.pos, tdMode='cross',
@@ -271,7 +277,7 @@ class Tests:
         m._telegram_poll_orders(self.trading)
         self.assertEqual(w.counts['restarts'], 1); self.assertIsNot(w.thread, first); self.assertTrue(w.thread.is_alive())
         self.assertTrue(any('worker-dead' in str(c.args[0]) for c in self.warn.call_args_list))
-        self.assertEqual([k for k in self.keys() if not k.startswith('accepted:')], [])
+        self.assertEqual([k for k in self.keys() if not k.startswith(('accepted:', 'poll-alert:'))], [])   # C2: a degraded alert is allowed, a cancel/fill notice is not
         self.answer({'o1': dict(row, state='canceled')}); self.due(); self.settle()
         self.assertIn('canceled:o1', self.keys())
         # bounded: keep crashing -> after MAX restarts the worker is disabled, orders stay UNKNOWN (notification only)
@@ -305,12 +311,150 @@ class Tests:
             w.supervise()
             if w.restarts != before: generations.append(w.thread)
             return w.restarts - before
-        offsets = [(0, 1), (4.9, 0), (5, 1), (14.9, 0), (15, 1), (34.9, 0), (35, 1), (74.9, 0), (75, 1), (154.9, 0), (155, 0), (5000, 0)]
+        offsets = [(0, 1), (4.9, 0), (5, 1), (14.9, 0), (15, 1), (34.9, 0), (35, 1), (74.9, 0), (75, 1), (154.9, 0), (155, 0), (1799.9, 0)]   # cap reached: cooling down (C2: not a lifetime cap)
         for at, expected in offsets: self.assertEqual(kill_and_supervise(at), expected, f'at +{at}s')
-        self.assertEqual(w.restarts, 5); self.assertTrue(w.disabled); self.assertEqual(len(generations), 6)
+        self.assertEqual(w.restarts, 5); self.assertTrue(w.disabled); self.assertEqual(len(generations), 6); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit')
         self.assertEqual(w.next_restart, 1000.0 + 75 + 80)             # the 80 s written on the 5th restart never allows a 6th
         for g in generations[1:]: self.assertTrue(g.daemon)
         w.thread = generations[-1]                                      # drop the never-started stand-in so teardown can join
+    # ---- C2 (復盤 review of fcb36e71): each test below FAILS on 75b42b94 and PASSES on C2 ----
+    def _kill(self, w):
+        """Make the current generation look dead (never-started thread); supervise() then abandons/restarts it."""
+        w.thread = threading.Thread(target=lambda: None)
+    # C2-1. restart cap is a sliding window, not a lifetime cap: cool down, then resume; alert while disabled/degraded
+    def test_c2_restart_window_slides_and_resumes_with_alert(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2; m.TG_POLL_RESTART_WINDOW_SECONDS = 600.0
+        row = self.register(1)[0]
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        for _ in range(2): self._kill(w); clock[0] += 1; m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.restarts, 2); self.assertFalse(w.disabled)
+        self._kill(w); clock[0] += 1; m._telegram_poll_orders(self.trading)
+        self.assertTrue(w.disabled); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit'); self.assertEqual(w.restarts, 2)
+        alerts = [k for k in self.keys() if k.startswith('poll-alert:disabled:')]
+        self.assertEqual(len(alerts), 1)
+        body = self.r.db.execute("select body from outbox where id=?", (alerts[0],)).fetchone()[0]
+        self.assertIn('已停用', body); self.assertIn('restart-limit', body); self.assertNotIn('synthetic', body)
+        m._telegram_poll_orders(self.trading)                                   # same time bucket: no duplicate
+        self.assertEqual(len([k for k in self.keys() if k.startswith('poll-alert:disabled:')]), 1)
+        # periodic: a later time bucket while still disabled sends again (wall clock shifted, no real send)
+        real = time.time; shift = [m.TG_POLL_ALERT_INTERVAL_SECONDS + 5]
+        time.time = lambda: real() + shift[0]
+        try: m._telegram_poll_orders(self.trading)
+        finally: time.time = real
+        self.assertEqual(len([k for k in self.keys() if k.startswith('poll-alert:disabled:')]), 2)
+        clock[0] += 590                                                           # still inside the window
+        m._telegram_poll_orders(self.trading); self.assertTrue(w.disabled)
+        clock[0] += 15                                                            # both restarts aged out -> resume
+        m._telegram_poll_orders(self.trading)
+        self.assertFalse(w.disabled); self.assertTrue(w.thread.is_alive()); self.assertEqual(w.restarts, 3)
+        self.answer({'o1': dict(row, state='canceled')}); self.due(); self.settle()
+        self.assertIn('canceled:o1', self.keys())                                 # polling works again after cool-down
+        self.assertTrue(any(k.startswith('poll-alert:degraded:') for k in self.keys()))   # recent restarts -> degraded alert
+    # C2-1b. lingering (abandoned, still-blocked) threads are capped under the sliding window
+    def test_c2_lingering_threads_bounded(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 50; m.TG_POLL_MAX_LINGERING = 2
+        self.register(1)
+        def block(method, url): self.release.wait(20); return 200, {'code': '0', 'data': []}
+        self.t.behave = block; generations = []
+        m._telegram_poll_orders(self.trading); w = self.worker(); generations.append(w.thread)
+        for _ in range(6):
+            self.due(); m._telegram_poll_orders(self.trading)
+            wait_until(lambda: w.beat['busy_since'] is not None, 1.0)
+            clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+            if w.thread not in generations: generations.append(w.thread)
+        self.assertEqual(getattr(w, 'disabled_reason', None), 'lingering-threads'); self.assertTrue(w.disabled)
+        self.assertLessEqual(sum(t.is_alive() for t in generations), m.TG_POLL_MAX_LINGERING + 1)
+        self.assertLessEqual(len(generations), m.TG_POLL_MAX_LINGERING + 1)
+        self.assertTrue(any(k.startswith('poll-alert:disabled:') for k in self.keys()))
+        self.release.set()
+        wait_until(lambda: not any(t.is_alive() for t in w.abandoned), 3.0)       # abandoned threads end once their request returns
+        m._telegram_poll_orders(self.trading); self.assertFalse(w.disabled)       # and polling resumes
+    # C2-2. client construction failure is handled by the watchdog (restart + alert), not a permanently useless worker
+    def test_c2_client_init_failure_restarts_and_alerts(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2
+        def bad_factory(trading):
+            def make(): raise RuntimeError('synthetic client init failure')
+            return make
+        m._tg_poll_make_client = bad_factory; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        self.assertTrue(wait_until(lambda: not w.thread.is_alive()))
+        m._telegram_poll_orders(self.trading)
+        self.assertGreaterEqual(w.counts['restarts'], 1)
+        self.assertTrue(any('client-init-failed' in str(c.args[0]) for c in self.warn.call_args_list) or
+                        any('client-init-failed' in b for b, in self.r.db.execute('select body from outbox')))
+        for _ in range(6): wait_until(lambda: not w.thread.is_alive(), 1.0); m._telegram_poll_orders(self.trading)
+        self.assertTrue(w.disabled); self.assertEqual(w.counts['restarts'], 2)
+        self.assertTrue(any(k.startswith('poll-alert:disabled:') for k in self.keys()))
+        self.assertEqual(self.order_calls(), [])                                   # nothing was queried with a missing client
+        self.assertNotIn('canceled:o1', self.keys())
+    # C2-3. rate cap and 429 backoff persist across generations (supervisor-owned)
+    def test_c2_rate_limit_state_survives_restart(self):
+        self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 2.0; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        row = self.register(1)[0]; done = dict(row, state='canceled'); self.answer({'o1': done}); self.settle(); w = self.worker()
+        first = self.order_calls(); self.assertEqual(len(first), 1)
+        self._kill(w); self.register(1, ordId='p2', clOrdId='SYNTHP2'); self.answer({'o1': done, 'p2': self.row(1, ordId='p2', clOrdId='SYNTHP2', state='canceled')})
+        self.settle(); self.assertEqual(w.restarts, 1)
+        calls = self.order_calls(); self.assertEqual(len(calls), 2)
+        self.assertGreaterEqual(calls[1]['at'] - calls[0]['at'], 0.45, 'new generation restarted the 2/s limiter from zero')
+        # backoff after 429 also survives a restart: the new generation sends nothing while blocked
+        self.t.behave = lambda method, url: (429, {'code': '50011', 'msg': 'Too Many Requests', 'data': []})
+        self.register(1, ordId='p3', clOrdId='SYNTHP3'); self.settle(); self.assertGreaterEqual(w.counts['rate_limited'], 1)
+        sent = len(self.order_calls()); self._kill(w); self.register(1, ordId='p4', clOrdId='SYNTHP4')
+        self.settle(); self.assertEqual(w.restarts, 2)
+        self.assertEqual(len(self.order_calls()), sent, 'new generation queried during the 429 backoff')
+        self.assertTrue(any('rate-limit-backoff' in str(c.args[0]) for c in self.warn.call_args_list))
+    # C2-4. dropped_results is cumulative across generations (flushed before restart)
+    def test_c2_dropped_results_cumulative_across_restart(self):
+        self.need_c(); m = self.module; m.TG_POLL_QUEUE_MAX = 1; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        m._telegram_poll_orders(self.trading); w = self.worker(); rows = [self.row(1), self.row(2)]
+        ident = lambda r: {k: r.get(k, '') for k in ('ordId', 'instId', 'clOrdId', 'side', 'posSide', 'tdMode')}
+        self.answer({r['ordId']: r for r in rows})
+        w.submit('o1', ident(rows[0])); self.assertTrue(wait_until(lambda: w.results.qsize() == 1))
+        w.submit('o2', ident(rows[1])); self.assertTrue(wait_until(lambda: w.beat['dropped_results'] >= 1))
+        self._kill(w); m._telegram_poll_orders(self.trading)                       # restart; main never read the old beat
+        self.assertEqual(w.restarts, 1); self.assertEqual(w.counts['dropped_results'], 1)
+        self.assertTrue(any('丟棄 1' in str(c.args[0]) for c in self.warn.call_args_list))
+        w.submit('o3', ident(self.row(3))); self.assertTrue(wait_until(lambda: w.results.qsize() == 1))
+        w.submit('o4', ident(self.row(4))); self.assertTrue(wait_until(lambda: w.beat['dropped_results'] >= 1))
+        self.assertEqual(w.new_result_drops(), 1); self.assertEqual(w.counts['dropped_results'], 2)
+    # C2-5. the worker receives only the fields a signed read-only GET needs, never unrelated config keys
+    def test_c2_worker_gets_only_required_credentials(self):
+        self.need_c(); m = self.module; seen = []
+        if m is L:
+            extra = dict(CREDS, TG_TOKEN='synthetic-token-x', TG_CHAT='synthetic-chat-x', OTHER_SETTING='synthetic-other')
+            trading = L.Exchange(extra, read_only=False); orig = L.Exchange
+            def spy(config, read_only=False): seen.append((dict(config), read_only, threading.get_ident())); return orig(config, read_only=read_only)
+            L.Exchange = spy
+        else:
+            trading = S.OkxClient(CREDS['API_KEY'], CREDS['SECRET_KEY'], CREDS['PASSPHRASE'], demo=False, allow_trading=True)
+            trading.extra_setting = 'synthetic-other'; orig = S.OkxClient
+            def spy(*a, **k): seen.append(((a, k), k.get('allow_trading'), threading.get_ident())); return orig(*a, **k)
+            S.OkxClient = spy
+        try:
+            self.trading = trading; row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')}); self.settle()
+        finally:
+            if m is L: L.Exchange = orig
+            else: S.OkxClient = orig
+        self.assertEqual(len(seen), 1); self.assertNotEqual(seen[0][2], MAIN)
+        if m is L:
+            self.assertEqual(set(seen[0][0]), {'API_KEY', 'SECRET_KEY', 'PASSPHRASE'}); self.assertTrue(seen[0][1])
+        else:
+            self.assertFalse(seen[0][1]); self.assertEqual(set(seen[0][0][1]), {'demo', 'allow_trading'})
+        self.assertIn('canceled:o1', self.keys())
+    # C2-6. the poll entry does not wait for the notice lock (pre-existing 1.5 s hold used to block the main loop 1.5 s)
+    def test_c2_poll_entry_does_not_wait_for_notice_lock(self):
+        m = self.module; row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
+        held, done = threading.Event(), threading.Event()
+        def holder():
+            with self.r.lock: held.set(); done.wait(1.5)
+        threading.Thread(target=holder, daemon=True).start(); self.assertTrue(held.wait(2))
+        start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
+        self.assertLess(took, 0.5, f'poll entry blocked {took:.2f}s on the notice lock')
+        w = self.worker(); self.assertEqual(w.counts['lock_skipped'], 1); self.assertEqual(w.counts['submitted'], 0)
+        done.set(); time.sleep(0.1); self.settle()                                # skipped round loses nothing
+        self.assertIn('canceled:o1', self.keys())
     # 7. rate cap + 429/50011 backoff: worker spaces queries; during backoff it sends nothing
     def test_rate_cap_and_rate_limit_backoff(self):
         self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 4.0
@@ -368,7 +512,7 @@ class Tests:
         self.need_c(); m = self.module
         tree = ast.parse(Path(m.__file__).read_text(encoding='utf-8'))
         cls = next(n for n in tree.body if getattr(n, 'name', '') == '_TelegramPollWorker')
-        main_side = [n for n in cls.body if getattr(n, 'name', '') in ('submit', 'drain', 'supervise', 'take_unknown', '_unknown')]
+        main_side = [n for n in cls.body if getattr(n, 'name', '') in ('submit', 'drain', 'supervise', 'take_unknown', '_unknown', '_try_restart', '_flush_drops', 'health', 'new_result_drops')]
         main_side.append(next(n for n in tree.body if getattr(n, 'name', '') == '_telegram_poll_orders'))
         for fn in main_side:
             for n in ast.walk(fn):   # queue/thread calls on the main side must be the *_nowait forms; no sleeps or waits

@@ -1,0 +1,41 @@
+start 2026-11-29T00:49:39Z
+test_before_deadline_no_write (__main__.Tests.test_before_deadline_no_write) ... ok
+test_cancel_ack_not_final_does_not_protect (__main__.Tests.test_cancel_ack_not_final_does_not_protect) ... ok
+test_cancel_failure_keeps_halt (__main__.Tests.test_cancel_failure_keeps_halt) ... ok
+test_cancel_timeout_but_verified_terminal_can_protect (__main__.Tests.test_cancel_timeout_but_verified_terminal_can_protect) ... ok
+test_changed_position_after_submission_keeps_halt (__main__.Tests.test_changed_position_after_submission_keeps_halt) ... ok
+test_check_no_post_no_state_changes (__main__.Tests.test_check_no_post_no_state_changes) ... ok
+test_conflicting_original_plan_no_trade (__main__.Tests.test_conflicting_original_plan_no_trade) ... ok
+test_crash_after_durable_intent_never_resubmitted (__main__.Tests.test_crash_after_durable_intent_never_resubmitted) ... ok
+test_deadline_counts_from_order_creation (__main__.Tests.test_deadline_counts_from_order_creation) ... ok
+test_delayed_visibility_verifies_next_round_no_resubmit (__main__.Tests.test_delayed_visibility_verifies_next_round_no_resubmit) ... ok
+test_existing_manual_protection_not_touched (__main__.Tests.test_existing_manual_protection_not_touched) ... ok
+test_existing_protection_no_duplicate (__main__.Tests.test_existing_protection_no_duplicate) ... ok
+test_existing_single_leg_not_duplicated (__main__.Tests.test_existing_single_leg_not_duplicated) ... ok
+test_external_order_not_managed (__main__.Tests.test_external_order_not_managed) ... ok
+test_full_fill_race_no_duplicate (__main__.Tests.test_full_fill_race_no_duplicate) ... ok
+test_main_check_does_not_cancel_or_create (__main__.Tests.test_main_check_does_not_cancel_or_create) ... ok
+test_main_manages_even_when_daily_pnl_unknown (__main__.Tests.test_main_manages_even_when_daily_pnl_unknown) ... ok
+test_more_fills_during_cancel_use_new_size (__main__.Tests.test_more_fills_during_cancel_use_new_size) ... ok
+test_net_mode_reduce_only (__main__.Tests.test_net_mode_reduce_only) ... ok
+test_own_other_pending_entry_blocks_protection (__main__.Tests.test_own_other_pending_entry_blocks_protection) ... ok
+test_partial_cancel_protect_original_price_actual_size (__main__.Tests.test_partial_cancel_protect_original_price_actual_size) ... ok
+test_position_closed_no_new_protection (__main__.Tests.test_position_closed_no_new_protection) ... ok
+test_price_crossed_no_reprice_or_market_close (__main__.Tests.test_price_crossed_no_reprice_or_market_close) ... ok
+test_protection_verification_duplicate_rows_not_double_counted (__main__.Tests.test_protection_verification_duplicate_rows_not_double_counted) ... ok
+test_rejected_protection_no_retry_storm (__main__.Tests.test_rejected_protection_no_retry_storm) ... ok
+test_repeated_success_and_restart_no_extra_requests (__main__.Tests.test_repeated_success_and_restart_no_extra_requests) ... ok
+test_restart_after_cancel_can_resume (__main__.Tests.test_restart_after_cancel_can_resume) ... ok
+test_size_exceeds_known_fills_blocks_protection (__main__.Tests.test_size_exceeds_known_fills_blocks_protection) ... ok
+test_state_save_failure_prevents_cancel (__main__.Tests.test_state_save_failure_prevents_cancel) ... ok
+test_temporary_parent_query_failure_can_recover (__main__.Tests.test_temporary_parent_query_failure_can_recover) ... ok
+test_timeout_accepted_visible_verifies_without_retry (__main__.Tests.test_timeout_accepted_visible_verifies_without_retry) ... ok
+test_timeout_unknown_never_resubmitted (__main__.Tests.test_timeout_unknown_never_resubmitted) ... ok
+test_unfilled_keeps_old_expiry (__main__.Tests.test_unfilled_keeps_old_expiry) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.125s
+
+OK
+exit=0
+end 2026-11-29T00:49:39Z

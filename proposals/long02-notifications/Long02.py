@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C2'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -1667,10 +1667,12 @@ def _telegram_close(key, inst, net, stamp):
 #    主迴圈把自己已登記的單做成快照交給 worker；worker 不選單。
 # 2. 佇列：請求與結果佇列都有上限；主執行緒只用 put_nowait／get_nowait，滿了就丟棄並計數、該單標成未知。
 # 3. 新鮮度：結果帶 req_id 與查詢時間；超過 TTL、已被取代或重複的結果一律丟棄。
-# 4. 逾時與重啟：單次查單逾時 2 秒，但它不是硬上限（DNS、分段讀取可超過）；watchdog 偵測卡住或死掉的 worker，
-#    有限次、遞增間隔重啟。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
+# 4. 逾時與重啟：單次查單逾時 2 秒，但它不是硬上限（DNS、分段讀取可超過）；watchdog 偵測卡住、死掉或建立 client 失敗的 worker，
+#    以滑動視窗（每 30 分鐘最多 5 次）遞增間隔重啟，次數用完先冷卻、之後自動恢復；停用或降級期間定期經 outbox 發通知；
+#    被放棄的卡住執行緒最多同時 5 條。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
 #    不回寫保護、對帳、日虧或任何交易狀態，也不觸發任何交易動作。
-# 5. 速率：每個 worker 世代每秒最多 1 筆查單，遇 429／50011／50061 遞增退避；與交易共用同一把 API key，沒有全域協調，只降低擠占機率。
+# 5. 速率：限速與 429／50011／50061 退避狀態由 supervisor 持有、跨世代保留（執行緒安全，不碰 SQLite）；
+#    與交易共用同一把 API key，沒有全域協調，只降低擠占機率。
 # 6. 舊的同步 _TelegramReporter.poll_orders 原封保留作為 B 的相容參考（舊測試仍呼叫它）；C 的主路徑（_telegram_poll_orders）不使用它。
 import queue as _tg_queue
 import atexit as _tg_atexit
@@ -1683,7 +1685,10 @@ TG_POLL_PENDING_TIMEOUT_SECONDS = 150.0   # 交出後久未回覆即標未知
 TG_POLL_STUCK_SECONDS = 30.0              # 單筆查詢超過此值視為 worker 卡住
 TG_POLL_RATE_PER_SECOND = 1.0             # worker 查單速率上限
 TG_POLL_RATE_BACKOFF_MAX_SECONDS = 60.0   # 限流退避上限
-TG_POLL_MAX_RESTARTS = 5                  # watchdog 最多重啟次數，用完即停用補查（通知標未知）
+TG_POLL_MAX_RESTARTS = 5                  # 滑動視窗內最多重啟次數
+TG_POLL_RESTART_WINDOW_SECONDS = 1800.0   # 滑動視窗長度；視窗內次數用完就冷卻，最舊的重啟過期後自動恢復
+TG_POLL_MAX_LINGERING = 5                 # 被放棄、仍未結束的舊世代執行緒上限；達上限不再重啟
+TG_POLL_ALERT_INTERVAL_SECONDS = 1800.0   # 停用或降級期間，每隔多久補發一則 Telegram 通知（經既有 outbox）
 TG_POLL_RESTART_BACKOFF_SECONDS = 5.0     # 重啟間隔起點，每次加倍
 TG_POLL_JOIN_SECONDS = 1.0                # 關閉時最多等 worker 多久
 _tg_poll_clock = time.monotonic
@@ -1698,6 +1703,32 @@ def _tg_poll_is_rate_limited(text):
     return bool(_tg_re.search(r'(?:HTTP |^)429\b|Too Many Requests|(?:^|: )(?:50011|50061)\b', str(text or '')))
 
 
+class _TgPollLimiter:
+    """Rate cap and 429 backoff shared by every worker generation. Thread-safe; touches no SQLite or trading state."""
+    def __init__(self):
+        self.lock = _tg_threading.Lock()
+        self.next_slot, self.backoff, self.blocked_until = 0.0, 0.0, 0.0
+
+    def blocked(self, now):
+        with self.lock:
+            return now < self.blocked_until
+
+    def reserve(self, now):
+        with self.lock:
+            start = max(now, self.next_slot)
+            self.next_slot = start + 1.0 / TG_POLL_RATE_PER_SECOND
+            return start - now
+
+    def success(self):
+        with self.lock:
+            self.backoff = 0.0
+
+    def limited(self, now):
+        with self.lock:
+            self.backoff = min(TG_POLL_RATE_BACKOFF_MAX_SECONDS, max(2.0, self.backoff * 2))
+            self.blocked_until = now + self.backoff
+
+
 class _TelegramPollWorker:
     """Read-only order lookups for Telegram notices. Never trades, never touches SQLite or trading state."""
     def __init__(self, make_client, query, name):
@@ -1706,8 +1737,12 @@ class _TelegramPollWorker:
         self.pending = {}      # main thread only: ord_id -> (req_id, identity, submitted_at)
         self.unknown = []      # main thread only: (ord_id, reason)
         self.counts = dict(submitted=0, dropped_requests=0, superseded=0, stale=0, duplicate=0,
-                           unknown=0, restarts=0, rate_limited=0, dropped_results=0)
-        self.restarts, self.next_restart, self.disabled = 0, 0.0, False
+                           unknown=0, restarts=0, rate_limited=0, dropped_results=0, lock_skipped=0)
+        self.limiter = _TgPollLimiter()   # owned here, shared by all generations
+        self.restarts, self.next_restart = 0, 0.0
+        self.restart_times, self.abandoned = [], []   # main thread only: sliding window; stuck generations still alive
+        self.disabled, self.disabled_reason, self.closed, self.last_exit = False, '', False, ''
+        self._unreported_drops = 0
         self.thread = None
         self._start()
 
@@ -1716,7 +1751,7 @@ class _TelegramPollWorker:
         self._drops_seen = 0   # main thread only: part of this generation's beat['dropped_results'] already counted
         self.requests = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
         self.results = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
-        self.beat = {'busy_since': None, 'dropped_results': 0}
+        self.beat = {'busy_since': None, 'dropped_results': 0, 'exit': ''}
         self.thread = _tg_threading.Thread(target=self._run, args=(self.stop, self.requests, self.results, self.beat),
                                            daemon=True, name='telegram-poll-'+str(self.name))
         self.thread.start()
@@ -1725,8 +1760,9 @@ class _TelegramPollWorker:
         try:
             client = self.make_client()   # own instance, created in this thread
         except Exception:
-            client = None
-        next_slot, backoff, blocked_until = 0.0, 0.0, 0.0
+            beat['exit'] = 'client-init-failed'   # thread ends; the watchdog sees a dead worker and restarts or alerts
+            return
+        limiter = self.limiter
         while not stop.is_set():
             try:
                 item = requests.get(timeout=0.5)
@@ -1735,26 +1771,29 @@ class _TelegramPollWorker:
             if item is None or stop.is_set():
                 break
             req_id, oid, identity = item
-            queried_at, status, reason, row = _tg_poll_clock(), 'unknown', 'client-unavailable', None
-            if client is not None and queried_at < blocked_until:
+            queried_at, status, reason, row = _tg_poll_clock(), 'unknown', 'query-failed', None
+            if limiter.blocked(queried_at):
                 reason = 'rate-limit-backoff'
-            elif client is not None:
-                wait = next_slot - queried_at
+            else:
+                wait = limiter.reserve(queried_at)
                 if wait > 0 and stop.wait(wait):
                     break
                 queried_at = _tg_poll_clock()
-                next_slot = queried_at + 1.0 / TG_POLL_RATE_PER_SECOND
-                beat['busy_since'] = queried_at
-                try:
-                    row = self.query(client, identity, TG_POLL_REQUEST_TIMEOUT_SECONDS)
-                    status, reason, backoff = 'ok', '', 0.0
-                except _TgPollRateLimited:
-                    backoff = min(TG_POLL_RATE_BACKOFF_MAX_SECONDS, max(2.0, backoff * 2))
-                    blocked_until, reason = _tg_poll_clock() + backoff, 'rate-limited'
-                except Exception:
-                    reason = 'query-failed'
-                finally:
-                    beat['busy_since'] = None
+                if limiter.blocked(queried_at):
+                    reason = 'rate-limit-backoff'
+                else:
+                    beat['busy_since'] = queried_at
+                    try:
+                        row = self.query(client, identity, TG_POLL_REQUEST_TIMEOUT_SECONDS)
+                        status, reason = 'ok', ''
+                        limiter.success()
+                    except _TgPollRateLimited:
+                        limiter.limited(_tg_poll_clock())
+                        reason = 'rate-limited'
+                    except Exception:
+                        reason = 'query-failed'
+                    finally:
+                        beat['busy_since'] = None
             if stop.is_set():
                 break
             try:
@@ -1767,33 +1806,72 @@ class _TelegramPollWorker:
         self.unknown.append((oid, reason))
         self.counts['unknown'] += 1
 
-    def supervise(self):
-        """Main thread watchdog: never joins or waits on the worker."""
-        now = _tg_poll_clock()
-        dead = self.thread is None or not self.thread.is_alive()
-        busy = self.beat.get('busy_since')
-        stuck = busy is not None and now - busy > TG_POLL_STUCK_SECONDS
-        for oid, (_req, _identity, sent) in list(self.pending.items()):
-            if dead or stuck or now - sent > TG_POLL_PENDING_TIMEOUT_SECONDS:
-                self._unknown(oid, 'worker-dead' if dead else 'worker-stuck' if stuck else 'no-result')
-        if self.disabled or not (dead or stuck):
+    def _flush_drops(self):
+        total = int(self.beat.get('dropped_results', 0))
+        delta, self._drops_seen = max(total - self._drops_seen, 0), total
+        self.counts['dropped_results'] += delta       # cumulative across generations
+        self._unreported_drops += delta
+
+    def _try_restart(self, now):
+        self.restart_times = [t for t in self.restart_times if now - t < TG_POLL_RESTART_WINDOW_SECONDS]
+        self.abandoned = [t for t in self.abandoned if t.is_alive()]
+        if len(self.restart_times) >= TG_POLL_MAX_RESTARTS:
+            self.disabled, self.disabled_reason = True, 'restart-limit'
             return
-        self.stop.set()            # abandon this generation; its queues are dropped with it
-        if self.restarts >= TG_POLL_MAX_RESTARTS:
-            self.disabled = True
+        if len(self.abandoned) >= TG_POLL_MAX_LINGERING:
+            self.disabled, self.disabled_reason = True, 'lingering-threads'
             return
         if now < self.next_restart:
             return
+        self.disabled, self.disabled_reason = False, ''
+        self.restart_times.append(now)
         self.restarts += 1
         self.counts['restarts'] += 1
-        self.next_restart = now + TG_POLL_RESTART_BACKOFF_SECONDS * (2 ** (self.restarts - 1))
+        self.next_restart = now + TG_POLL_RESTART_BACKOFF_SECONDS * (2 ** (len(self.restart_times) - 1))
+        self._flush_drops()
         self._start()
+
+    def supervise(self):
+        """Main thread watchdog: never joins or waits on the worker."""
+        if self.closed:
+            return
+        now = _tg_poll_clock()
+        self._flush_drops()
+        if self.disabled:                  # cooling down: resume once the window or the lingering threads allow it
+            self._try_restart(now)
+            return
+        dead = self.thread is None or not self.thread.is_alive()
+        busy = self.beat.get('busy_since')
+        stuck = busy is not None and now - busy > TG_POLL_STUCK_SECONDS
+        why = (self.beat.get('exit') or 'worker-dead') if dead else 'worker-stuck'
+        for oid, (_req, _identity, sent) in list(self.pending.items()):
+            if dead or stuck or now - sent > TG_POLL_PENDING_TIMEOUT_SECONDS:
+                self._unknown(oid, why if (dead or stuck) else 'no-result')
+        if not (dead or stuck):
+            return
+        self.last_exit = why
+        self.stop.set()            # abandon this generation; its queues are dropped with it
+        if stuck and not dead:
+            self.abandoned.append(self.thread)
+        self._try_restart(now)
+
+    def health(self):
+        """Main thread: (kind, reason) while the poll is disabled or degraded, else None."""
+        if self.closed:
+            return None
+        if self.disabled:
+            return ('disabled', self.disabled_reason)
+        if self.stop.is_set():
+            return ('degraded', self.last_exit or 'worker-restarting')
+        if any(_tg_poll_clock() - t < TG_POLL_RESTART_WINDOW_SECONDS for t in self.restart_times):
+            return ('degraded', self.last_exit or 'worker-restarted')
+        return None
 
     def submit(self, oid, identity):
         if oid in self.pending:
             self.counts['duplicate'] += 1
             return
-        if self.disabled or self.stop.is_set():
+        if self.disabled or self.closed or self.stop.is_set():
             self._unknown(oid, 'worker-unavailable')
             return
         self.seq += 1
@@ -1830,18 +1908,17 @@ class _TelegramPollWorker:
                 out.append((oid, slot[1], res.get('row')))
 
     def new_result_drops(self):
-        """Main thread: result-queue drops (counted by the worker) since the last call; shown to the user, not silent."""
-        total = int(self.beat.get('dropped_results', 0))
-        delta, self._drops_seen = total - self._drops_seen, total
-        self.counts['dropped_results'] += max(delta, 0)
-        return max(delta, 0)
+        """Main thread: result-queue drops (all generations) not yet shown to the user."""
+        self._flush_drops()
+        shown, self._unreported_drops = self._unreported_drops, 0
+        return shown
 
     def take_unknown(self):
         items, self.unknown = self.unknown, []
         return items
 
     def shutdown(self):
-        self.disabled = True
+        self.disabled = self.closed = True
         self.stop.set()
         try:
             self.requests.put_nowait(None)
@@ -1852,8 +1929,8 @@ class _TelegramPollWorker:
 
 
 def _tg_poll_make_client(trading):
-    """Copy config in the main thread; the worker builds its own read-only Exchange (own urlopen calls, POST refused)."""
-    config = dict(trading.config)
+    """Copy only the three signing fields in the main thread; the worker builds its own read-only Exchange (own urlopen calls, POST refused)."""
+    config = {key: trading.config[key] for key in ('API_KEY', 'SECRET_KEY', 'PASSPHRASE')}   # only what a signed read-only GET needs
     return lambda: Exchange(config, read_only=True)
 
 
@@ -1870,7 +1947,7 @@ def _tg_poll_query(api, identity, timeout):
 
 
 def _telegram_poll_orders(client):
-    """Main loop (C): hand off and collect only; never waits for an order query."""
+    """Main loop (C): hand off and collect only; never waits for an order query, never waits for the notice lock."""
     global _TG_POLL_WORKER
     reporter = TG_REPORTER
     if reporter is None or not getattr(reporter, 'enabled', False):
@@ -1881,15 +1958,30 @@ def _telegram_poll_orders(client):
             worker = _TG_POLL_WORKER = _TelegramPollWorker(_tg_poll_make_client(client), _tg_poll_query, reporter.name)
             _tg_atexit.register(worker.shutdown)
         worker.supervise()
-        for _oid, identity, row in worker.drain():
-            reporter.poll_apply(identity, row)
-        for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
-            worker.submit(oid, identity)
-        drops = worker.new_result_drops()
-        if drops:
-            reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
-        for oid, reason in worker.take_unknown():
-            reporter.poll_unknown(oid, reason)
+        # 補查入口不排隊等通知鎖：鎖被別的執行緒（例如發送執行緒）占用時，本輪略過，下一輪再收取與交出。
+        # 這只涵蓋補查入口；交易路徑上的 observe_order／cancel_reply／order／closed 仍會等同一把鎖（既有行為，未修）。
+        if not reporter.lock.acquire(blocking=False):
+            worker.counts['lock_skipped'] += 1
+            return
+        try:
+            for _oid, identity, row in worker.drain():
+                reporter.poll_apply(identity, row)
+            for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
+                worker.submit(oid, identity)
+            drops = worker.new_result_drops()
+            if drops:
+                reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
+            for oid, reason in worker.take_unknown():
+                reporter.poll_unknown(oid, reason)
+            health = worker.health()
+            if health:   # 停用或降級期間每個時間桶發一則（insert or ignore 去重），走既有 outbox → Telegram 發送執行緒
+                bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
+                state = '已停用（冷卻中，視窗過後自動恢復）' if health[0] == 'disabled' else '降級（worker 曾失效並重啟）'
+                reporter.event('poll-alert:'+health[0]+':'+str(bucket),
+                               reporter.name+'｜掛撤單通知補查'+state+'\n原因：'+str(health[1])+
+                               '\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。')
+        finally:
+            reporter.lock.release()
     except Exception as exc:
         _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+type(exc).__name__+'；交易流程不受影響。')
 

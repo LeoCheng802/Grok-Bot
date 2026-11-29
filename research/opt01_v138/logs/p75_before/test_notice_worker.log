@@ -1,0 +1,220 @@
+start 2026-11-29T00:49:05Z
+test_c2_client_init_failure_restarts_and_alerts (__main__.LongTests.test_c2_client_init_failure_restarts_and_alerts) ... FAIL
+test_c2_dropped_results_cumulative_across_restart (__main__.LongTests.test_c2_dropped_results_cumulative_across_restart) ... FAIL
+test_c2_lingering_threads_bounded (__main__.LongTests.test_c2_lingering_threads_bounded) ... FAIL
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.LongTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... FAIL
+test_c2_rate_limit_state_survives_restart (__main__.LongTests.test_c2_rate_limit_state_survives_restart) ... FAIL
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.LongTests.test_c2_restart_window_slides_and_resumes_with_alert) ... FAIL
+test_c2_worker_gets_only_required_credentials (__main__.LongTests.test_c2_worker_gets_only_required_credentials) ... FAIL
+test_cancel_ack_vs_confirmed_on_result_path (__main__.LongTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.LongTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.LongTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock) ... FAIL
+test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.LongTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.LongTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.LongTests.test_worker_uses_own_client_get_only) ... ok
+test_c2_client_init_failure_restarts_and_alerts (__main__.ShortTests.test_c2_client_init_failure_restarts_and_alerts) ... FAIL
+test_c2_dropped_results_cumulative_across_restart (__main__.ShortTests.test_c2_dropped_results_cumulative_across_restart) ... FAIL
+test_c2_lingering_threads_bounded (__main__.ShortTests.test_c2_lingering_threads_bounded) ... FAIL
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.ShortTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... FAIL
+test_c2_rate_limit_state_survives_restart (__main__.ShortTests.test_c2_rate_limit_state_survives_restart) ... FAIL
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.ShortTests.test_c2_restart_window_slides_and_resumes_with_alert) ... FAIL
+test_c2_worker_gets_only_required_credentials (__main__.ShortTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.ShortTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.ShortTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.ShortTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock) ... FAIL
+test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.ShortTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.ShortTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.ShortTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.ShortTests.test_worker_uses_own_client_get_only) ... ok
+
+======================================================================
+FAIL: test_c2_client_init_failure_restarts_and_alerts (__main__.LongTests.test_c2_client_init_failure_restarts_and_alerts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 382, in test_c2_client_init_failure_restarts_and_alerts
+    self.assertTrue(wait_until(lambda: not w.thread.is_alive()))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_c2_dropped_results_cumulative_across_restart (__main__.LongTests.test_c2_dropped_results_cumulative_across_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 417, in test_c2_dropped_results_cumulative_across_restart
+    self.assertEqual(w.restarts, 1); self.assertEqual(w.counts['dropped_results'], 1)
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_c2_lingering_threads_bounded (__main__.LongTests.test_c2_lingering_threads_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 367, in test_c2_lingering_threads_bounded
+    self.assertEqual(getattr(w, 'disabled_reason', None), 'lingering-threads'); self.assertTrue(w.disabled)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'lingering-threads'
+
+======================================================================
+FAIL: test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.LongTests.test_c2_poll_entry_does_not_wait_for_notice_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 454, in test_c2_poll_entry_does_not_wait_for_notice_lock
+    self.assertLess(took, 0.5, f'poll entry blocked {took:.2f}s on the notice lock')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.5257841520069633 not less than 0.5 : poll entry blocked 1.53s on the notice lock
+
+======================================================================
+FAIL: test_c2_rate_limit_state_survives_restart (__main__.LongTests.test_c2_rate_limit_state_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 400, in test_c2_rate_limit_state_survives_restart
+    self.assertGreaterEqual(calls[1]['at'] - calls[0]['at'], 0.45, 'new generation restarted the 2/s limiter from zero')
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.02661036601057276 not greater than or equal to 0.45 : new generation restarted the 2/s limiter from zero
+
+======================================================================
+FAIL: test_c2_restart_window_slides_and_resumes_with_alert (__main__.LongTests.test_c2_restart_window_slides_and_resumes_with_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 333, in test_c2_restart_window_slides_and_resumes_with_alert
+    self.assertTrue(w.disabled); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit'); self.assertEqual(w.restarts, 2)
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'restart-limit'
+
+======================================================================
+FAIL: test_c2_worker_gets_only_required_credentials (__main__.LongTests.test_c2_worker_gets_only_required_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 442, in test_c2_worker_gets_only_required_credentials
+    self.assertEqual(set(seen[0][0]), {'API_KEY', 'SECRET_KEY', 'PASSPHRASE'}); self.assertTrue(seen[0][1])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'OTHER_SETTING'
+'TG_TOKEN'
+'TG_CHAT'
+
+======================================================================
+FAIL: test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 316, in test_restart_schedule_fake_clock
+    self.assertEqual(w.restarts, 5); self.assertTrue(w.disabled); self.assertEqual(len(generations), 6); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit')
+                                                                                                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'restart-limit'
+
+======================================================================
+FAIL: test_c2_client_init_failure_restarts_and_alerts (__main__.ShortTests.test_c2_client_init_failure_restarts_and_alerts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 382, in test_c2_client_init_failure_restarts_and_alerts
+    self.assertTrue(wait_until(lambda: not w.thread.is_alive()))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_c2_dropped_results_cumulative_across_restart (__main__.ShortTests.test_c2_dropped_results_cumulative_across_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 417, in test_c2_dropped_results_cumulative_across_restart
+    self.assertEqual(w.restarts, 1); self.assertEqual(w.counts['dropped_results'], 1)
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_c2_lingering_threads_bounded (__main__.ShortTests.test_c2_lingering_threads_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 367, in test_c2_lingering_threads_bounded
+    self.assertEqual(getattr(w, 'disabled_reason', None), 'lingering-threads'); self.assertTrue(w.disabled)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'lingering-threads'
+
+======================================================================
+FAIL: test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.ShortTests.test_c2_poll_entry_does_not_wait_for_notice_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 454, in test_c2_poll_entry_does_not_wait_for_notice_lock
+    self.assertLess(took, 0.5, f'poll entry blocked {took:.2f}s on the notice lock')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.5027799509989563 not less than 0.5 : poll entry blocked 1.50s on the notice lock
+
+======================================================================
+FAIL: test_c2_rate_limit_state_survives_restart (__main__.ShortTests.test_c2_rate_limit_state_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 400, in test_c2_rate_limit_state_survives_restart
+    self.assertGreaterEqual(calls[1]['at'] - calls[0]['at'], 0.45, 'new generation restarted the 2/s limiter from zero')
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0231646100000944 not greater than or equal to 0.45 : new generation restarted the 2/s limiter from zero
+
+======================================================================
+FAIL: test_c2_restart_window_slides_and_resumes_with_alert (__main__.ShortTests.test_c2_restart_window_slides_and_resumes_with_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 333, in test_c2_restart_window_slides_and_resumes_with_alert
+    self.assertTrue(w.disabled); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit'); self.assertEqual(w.restarts, 2)
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'restart-limit'
+
+======================================================================
+FAIL: test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 316, in test_restart_schedule_fake_clock
+    self.assertEqual(w.restarts, 5); self.assertTrue(w.disabled); self.assertEqual(len(generations), 6); self.assertEqual(getattr(w, 'disabled_reason', None), 'restart-limit')
+                                                                                                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'restart-limit'
+
+----------------------------------------------------------------------
+Ran 46 tests in 22.654s
+
+FAILED (failures=15)
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7f3d5826a890>>:
+Traceback (most recent call last):
+  File "OPT01_Short.py", line 3122, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7f3d5879fd10>>:
+Traceback (most recent call last):
+  File "OPT01_Short.py", line 3122, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7f3d5875f930>>:
+Traceback (most recent call last):
+  File "Long02.py", line 1851, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7f3d58196330>>:
+Traceback (most recent call last):
+  File "Long02.py", line 1851, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+exit=1
+end 2026-11-29T00:49:28Z
