@@ -28,6 +28,13 @@ FORBIDDEN_TOKENS = {'save_state', 'load_state', 'PROTECTION_ACKED', 'PROTECTED',
 _quiet = threading.excepthook
 
 def has_c(m): return hasattr(m, '_TelegramPollWorker')
+def console_idle(w, timeout):
+    """C8: bounded wait for the console consumer's completion signal (Condition), not a sleep loop.
+    Falls back to bounded polling only on C7, which has no completion signal."""
+    c = getattr(w, 'console', None)
+    if c is None: return True
+    if hasattr(c, 'wait_idle'): return c.wait_idle(timeout)
+    return wait_until(lambda: c.done_seq >= c.seq, timeout)
 def wait_until(pred, timeout=5.0):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
@@ -728,7 +735,7 @@ class Tests:
             self.assertTrue(w.thread.is_alive()); self.assertEqual(w.health(), ('degraded', 'notice-lock-busy'))   # C6
             self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])   # alert needs the lock: deferred
             self.assertTrue(w.unknown)                                                      # UNKNOWN queued, not yet reported
-            wait_until(lambda: getattr(w, 'console', None) is None or w.console.done_seq >= w.console.seq, 3.0)   # C7: console output is handed to its own thread; wait for it (assertions unchanged)
+            console_idle(w, 3.0)   # C7/C8: console output runs on its own thread; bounded wait on its completion signal (assertions unchanged)
             warned = [str(c.args[0]) for c in self.warn.call_args_list]
             self.assertEqual(len(warned), 1); self.assertIn('notice-lock-busy', warned[0])  # only the out-of-lock console warning
         finally:
@@ -844,7 +851,7 @@ class Tests:
                 start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
                 self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s')
             self.assertEqual(w.counts['lock_skipped'], 20); self.assertEqual(w.restarts, 0)
-            wait_until(lambda: getattr(w, 'console', None) is None or w.console.done_seq >= w.console.seq, 3.0)   # C7: console output is handed to its own thread; wait for it (assertions unchanged)
+            console_idle(w, 3.0)   # C7/C8: console output runs on its own thread; bounded wait on its completion signal (assertions unchanged)
             lock_warnings = [str(c.args[0]) for c in self.warn.call_args_list if '通知鎖' in str(c.args[0])]
             self.assertEqual(len(lock_warnings), 2, f'console warnings about the busy notice lock: {lock_warnings}')
             self.assertIn('notice-lock-busy', lock_warnings[0]); self.assertIn('連續 3 輪', lock_warnings[0])
@@ -886,7 +893,7 @@ class Tests:
         self.addCleanup(done.set)
         return release
     def _console_settled(self, w):
-        return getattr(w, 'console', None) is None or wait_until(lambda: w.console.done_seq >= w.console.seq, 3.0)
+        return console_idle(w, 3.0)
     def _bodies(self, needle):
         return [b for k, b in self.r.db.execute('select id, body from outbox order by rowid') if needle in b]
     # C7-1. the lock-miss warning goes through the REAL console path (OPT01: log() -> print(flush) on a stdout that
@@ -1018,6 +1025,98 @@ class Tests:
         self.assertEqual(len(bodies), 2, 'second busy episode in the same bucket was lost')
         self.assertIn('共 4 輪', bodies[1]); self.assertEqual((pending or {}).get('skips'), 4)
         self.assertIsNone(w.stats()['lock_busy_pending'])
+
+    # ======================= C8 (復盤 C7 review 7250782946 + GPT v1.23) =======================
+    def _mid_bucket(self, k=0):
+        m = self.module
+        return (int(time.time() // m.TG_POLL_ALERT_INTERVAL_SECONDS) + k + 0.5) * m.TG_POLL_ALERT_INTERVAL_SECONDS
+    # C8-G1a. queue-full drops of the console hand-off are surfaced: one outbox alert with the counts on the next round
+    # that gets the lock; if this bucket already has that alert, health() keeps reporting notice-console-drop and the
+    # counts are written in the next bucket. FAILS on 131845af (drops only in stats(); nothing written, health None).
+    def test_c8_console_queue_drops_surfaced(self):
+        # no registered orders: the pre-existing synchronous reporter._warn (UNKNOWN etc.) would call the same slow
+        # callback on the main thread; that remaining limit is documented, not exercised here
+        self.need_c(); m = self.module
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        stuck = threading.Event(); self.addCleanup(stuck.set); entered = threading.Event()
+        def slow(message): entered.set(); stuck.wait(10)
+        self.r.warn = slow
+        now = [self._mid_bucket()]; real = time.time; time.time = lambda: now[0]
+        try:
+            release = self._hold_notice_lock()
+            for k in range(m.TG_POLL_CONSOLE_QUEUE_MAX + 3):              # one warning per new bucket while the console is stuck
+                now[0] = self._mid_bucket(k)
+                for _ in range(3 if k == 0 else 1): m._telegram_poll_orders(self.trading)
+                if k == 0: self.assertTrue(entered.wait(2))
+            self.assertEqual(w.health(), ('degraded', 'notice-lock-busy'))       # lock streak has precedence
+            release(); m._telegram_poll_orders(self.trading)
+            first = self._bodies('notice-console-drop'); dropped = w.stats()['console_dropped_full']
+            self.assertEqual(len(first), 1, 'console queue drops were never surfaced')
+            self.assertGreaterEqual(dropped, 2); self.assertIn('交接佇列滿而丟棄 '+str(dropped)+' 則', first[0])
+            self.assertIn('不保證送達', first[0]); self.assertIsNone(w.health())
+            release = self._hold_notice_lock()                                    # same bucket, console still stuck -> more drops
+            for _ in range(3): m._telegram_poll_orders(self.trading)
+            release(); m._telegram_poll_orders(self.trading)
+            self.assertGreater(w.stats()['console_dropped_full'], dropped)
+            self.assertEqual(len(self._bodies('notice-console-drop')), 1)        # bucket already has it: deferred, not lost
+            self.assertEqual(w.health(), ('degraded', 'notice-console-drop')); self.assertEqual(w.counts['console_alert_deferred'], 1)
+            now[0] = self._mid_bucket(m.TG_POLL_CONSOLE_QUEUE_MAX + 3); m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._bodies('notice-console-drop')), 2); self.assertIsNone(w.health())
+        finally:
+            time.time = real; stuck.set()
+    # C8-G1b. console callback failures are surfaced the same way; TG_POLL_CONSOLE_ATTEMPTS (3) is the total per bucket.
+    # FAILS on 131845af.
+    def test_c8_console_output_failures_surfaced(self):
+        self.need_c(); m = self.module; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        def broken(message): raise OSError('synthetic console failure')
+        self.r.warn = broken
+        real = time.time; base = self._mid_bucket(); time.time = lambda: base
+        try:
+            release = self._hold_notice_lock()
+            for _ in range(8): m._telegram_poll_orders(self.trading); self._console_settled(w)
+            release(); m._telegram_poll_orders(self.trading)
+        finally:
+            time.time = real
+        bodies = self._bodies('notice-console-drop'); self.assertEqual(len(bodies), 1, 'console output failures were never surfaced')
+        self.assertIn('console 回呼失敗 3 則', bodies[0]); self.assertEqual(w.console.output_failed, 3)
+        self.assertTrue(self._bodies('notice-lock-busy')); self.assertIsNone(w.health())
+    # C8-G2. close() with a full queue and a blocked consumer: close never waits, the consumer still exits after the
+    # blocked output returns, and the discarded items are counted. FAILS on 131845af (sentinel dropped, thread lives on).
+    def test_c8_close_with_full_queue_consumer_exits(self):
+        self.need_c(); m = self.module
+        m._telegram_poll_orders(self.trading); w = self.worker(); c = w.console
+        stuck = threading.Event(); self.addCleanup(stuck.set); entered = threading.Event(); shown = []
+        def slow(message): entered.set(); stuck.wait(10); shown.append(message)
+        self.assertTrue(c.offer(1, slow, 'first')); self.assertTrue(entered.wait(2))
+        for b in range(2, 2 + m.TG_POLL_CONSOLE_QUEUE_MAX): self.assertTrue(c.offer(b, slow, f'queued {b}'))
+        self.assertFalse(c.offer(99, slow, 'overflow')); self.assertTrue(c.queue.full())
+        start = time.monotonic(); c.close(); took = time.monotonic() - start
+        self.assertLess(took, 0.1, f'close() blocked {took:.3f}s')
+        stuck.set(); c.thread.join(3.0)                                          # test-side bounded join only
+        self.assertFalse(c.thread.is_alive(), 'console consumer did not exit after close() with a full queue')
+        self.assertEqual(shown, ['first'])                                       # nothing output after close
+        st = w.stats(); self.assertEqual(st['console_close_discarded'], m.TG_POLL_CONSOLE_QUEUE_MAX)
+        self.assertEqual(st['console_closed_pending'], m.TG_POLL_CONSOLE_QUEUE_MAX + 1); self.assertTrue(st['console_exited'])
+    # C8-G3. the busy summary starts at the FIRST miss of the streak, and short (sub-threshold) streaks are counted.
+    # FAILS on 131845af (first time = the 3rd miss; short streaks not counted).
+    def test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks(self):
+        self.need_c(); m = self.module; self.register(1)
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            release = self._hold_notice_lock()
+            for i in range(4): now[0] = base + 10 * i; m._telegram_poll_orders(self.trading)
+            release(); now[0] = base + 50; m._telegram_poll_orders(self.trading)         # summary written in this bucket
+            release = self._hold_notice_lock()
+            for i in range(2): now[0] = base + 60 + i; m._telegram_poll_orders(self.trading)   # short streak (2 < 3)
+            release(); now[0] = base + 70; m._telegram_poll_orders(self.trading)
+        finally:
+            time.time = real
+        body = self._bodies('notice-lock-busy')[0]
+        first = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(base + 8 * 3600))
+        self.assertIn(first, body, 'summary does not start at the first miss')
+        self.assertEqual(w.counts.get('lock_short_episodes'), 1); self.assertEqual(w.counts.get('lock_short_skips'), 2)
 
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass

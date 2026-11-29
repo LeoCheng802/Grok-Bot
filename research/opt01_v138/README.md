@@ -1,26 +1,126 @@
-# 候選 C7：通知補查與交易管理隔離（OPT01 與 Long02）
+# 候選 C8：通知補查與交易管理隔離（OPT01 與 Long02）
 
-分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C7；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
+分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C8；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
 - C：`fcb36e71`（隔離 worker 第一版）加 `75b42b94`（review 後續）。
 - C2／C3：`b161befa`（目錄與版本字串當時寫 C2、commit 訊息寫 C3，指同一次提交）：修正復盤對 `fcb36e71` 提出的 6 項缺陷，見下方「這次修了什麼（對 `75b42b94`）」。
 - C4：`afba1be`：同一條卡住的執行緒在退避期間被重複計入殘留清單（執行靜態審查 `b161befa` 時發現）。
 - C5：`799f22ab`（parent `afba1be`）：GPT v1.19 要求的 4 項補測與文案更正，見「C4／C5」一節。
 - C5-int：`2b3f8b47`：GPT v1.20 的 C5 整合範圍測試，只加測試與文件，腳本與 `799f22ab` 相同。
 - C6：`c1b530bd`（parent `2b3f8b47`）：復盤對 `799f22ab` 獨立覆核（Issue #1 留言 7250379058）的 N2 與兩個資訊項，見「C6」一節。
-- **C7（本次 commit，parent `c1b530bd`）**：GPT v1.22 對 C6 的 3 項必修，見「C7」一節。
+- C7：`131845af`（parent `c1b530bd`）：GPT v1.22 對 C6 的 3 項必修，見「C7」一節。
+- **C8（本次 commit，parent `131845af`）**：復盤對 C7 的覆核（Issue #1 留言 7250782946）G-1～G-4，以及 GPT v1.23（留言 7250642559）的 #1、#3，見「C8」一節。
 
 PR #9 仍是 `018f41ea`，維持 Draft，與本候選分開標示。只做離線研究：不合併、不部署、不下單或撤單、不改資金與風控、不發 Telegram。`FIB-4H-LONG-V3` 維持 `NO-GO`，全案維持 `live_approved: false`。
 
-## 檔案（C7）
+## 檔案（C8）
 
 | 檔案 | 版本字串 | bytes | SHA-256 |
 |---|---|---|---|
-| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C7-NOTICE-WORKER` | 182,820 | `f8396be95b9064ce4aa537fd6f5bb58566fdaaa2202134fa54c263fadebe1024` |
-| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C7` | 120,726 | `3caebdde688b55ecc44b60f31805df947ed440ed2b5c47f82f06bd300de9d682` |
-| test_notice_worker.py | — | 77,754 | `13bbb0743cc5f925ec4b39fb5a810ce3c137ed184ef659dd126fcee8c2a2035b` |
+| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C8-NOTICE-WORKER` | 188,740 | `76c005fc98e6ce535705f77b11f62e04b5a6bdccdf0026a6f51c8bc94a81a9a2` |
+| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C8` | 126,646 | `d2cb3fa2e8f57a68fe51dc087b9f52aaf58d2560296b08efa72b2d525e5d4750` |
+| test_notice_worker.py | — | 85,115 | `92229481216d84c38f00a2bdd03362e90ed0e2e48ed262fe1b59a03ad0881b18` |
 | long02_risk.py（測試依賴，不放入本 commit；取自 `344df680`） | — | 23,679 | `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f` |
 
-先前版本：C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+先前版本：C7 的 OPT01 `f8396be9…1024`（182,820 B）、Long02 `3caebdde…d682`（120,726 B）、測試檔 `13bbb074…035b`（77,754 B）；C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+
+## C8（對 `131845af`，復盤 G-1～G-4＋GPT v1.23 #1／#3）
+
+| 檔案 | 對 `131845af` | hunk `-U3`／`-U0` | 對 B `10ff066c`（累計） | hunk `-U3`／`-U0` |
+|---|---|---|---|---|
+| OPT01_Short.py | +114／−28 | 12／21 | +600／−18 | 3／5 |
+| Long02.py | +114／−28 | 12／21 | +601／−16 | 3／6 |
+| test_notice_worker.py | +102／−3 | 5／5 | +1125／−0（新檔） | 1／1 |
+
+AST 對 `131845af`（兩支腳本相同）：
+- 新增：常數 `TG_POLL_CONSOLE_POLL_SECONDS`（0.5）；`_TgConsoleOut._finish`、`_TgConsoleOut.problems`、`_TgConsoleOut.wait_idle`；`_TelegramPollWorker.note_lock_won`；函式 `_tg_poll_console_drop_text`。
+- 有變：`_TgConsoleOut.__init__`、`offer`、`_run`、`stats`、`close`；`_TelegramPollWorker.__init__`、`health`、`note_lock_skip`；`_telegram_poll_orders`；`_tg_poll_lock_busy_text`；`_TG_POLL_RECOVERY`（新增 notice-console-drop 一項）；版本字串（OPT01 `SCRIPT_VERSION`、Long02 `DISPLAY_VERSION`）。`TG_POLL_CONSOLE_ATTEMPTS` 只改註解，AST 沒變。
+- 沒有刪除任何函式。OPT01 的 8 個 v1.3.6 函式與 `2ca570c0` 仍逐節點相同（只代表這些函式本身沒變）。
+- 測試檔：新增 `console_idle`（模組層級）、`_mid_bucket` 與 4 個 `test_c8_*`；`_console_settled`、`test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred`、`test_c6_lock_held_20_rounds_is_surfaced` 只把 C7 加的等待行換成 `console_idle(w, 3.0)`，**斷言沒改**。`test_order_notices`／`test_poll_budget` 與所有舊 patch 沒動。
+
+### G-1：console 交接丟棄與輸出失敗會被看見
+- C7 的問題：佇列滿而丟棄（`console_dropped_full`）與回呼失敗（`console_output_failed`）只在 `stats()`；`health()` 不反映，也不會寫進 outbox。
+- 修法：`_TgConsoleOut.problems()` = 丟棄數＋失敗數。`health()` 在 `problems() > console_reported` 時回 `('degraded', 'notice-console-drop')`。優先序：停用 > worker 停止／重啟中 > notice-lock-busy > notice-console-drop > 最近重啟。拿到通知鎖的回合（寫完忙碌摘要之後）若有未回報的問題，就寫一則 `poll-alert:degraded:notice-console-drop:<bucket>`，內文是累計的丟棄數、失敗數與回呼已接受數；**只有真的新增一列**才更新 `console_reported`，同桶已寫過就計 `console_alert_deferred`、`health()` 持續回報，到下一個時間桶再寫。所以每個固定 30 分鐘時間桶最多一則（限流）。這個原因不再另發一般降級告警。
+- 測試（兩個都在 `131845af` 失敗）：
+  - `test_c8_console_queue_drops_surfaced`：console 卡住，跨 7 個時間桶交接，丟棄 ≥2 則；拿到鎖後寫出一則含丟棄數的告警；同桶再丟棄時延後（`console_alert_deferred == 1`、`health()` 為 notice-console-drop），下一桶寫出第二則。`131845af`：`0 != 1 : console queue drops were never surfaced`。
+  - `test_c8_console_output_failures_surfaced`：console 回呼一律拋例外，同一桶 8 輪；只有一則告警，含「console 回呼失敗 3 則」。`131845af`：`0 != 1 : console output failures were never surfaced`。
+
+### G-2：佇列滿時 close() 也保證 consumer 結束
+- C7 的問題：`close()` 用 `put_nowait(None)`；佇列滿時哨兵被丟掉，consumer 放開後會把舊警示輸出完，再永遠等在 `queue.get()`。
+- 修法：新增 `stop` Event；consumer 用 `queue.get(timeout=TG_POLL_CONSOLE_POLL_SECONDS)`，每次都檢查 `stop`。看到 `stop` 或哨兵就把剩下的項目**不輸出**直接丟棄並計入 `close_discarded`，最後設 `exited`。`close()` 只記錄 `closed_pending`、設 `stop`、嘗試 `put_nowait(None)`，不等待、主路徑不 join。關閉後 `offer()` 回 False。
+- 測試 `test_c8_close_with_full_queue_consumer_exits`：consumer 卡在第一則，佇列塞滿 4 則、第 5 則被拒；`close()` <0.1 秒；放開後（測試裡才 join 3 秒）執行緒結束，只顯示第一則，`console_close_discarded == 4`、`console_closed_pending == 5`、`console_exited` 為 True。`131845af`：`True is not false : console consumer did not exit after close() with a full queue`。
+- 限制：關閉當下若 console 回呼正在輸出，consumer 要等它返回才會結束（不會強制中斷）。
+
+### G-3：忙碌摘要的首次時間（決定：修正）
+- C7 的問題：摘要的 `first_ts` 是第 3 次略過（達門檻）才記，不是這段連續略過的第一輪。
+- 決定修正而不只是寫進文件：首次時間應該代表「從什麼時候開始拿不到鎖」，晚兩輪記會低估忙碌時間。`note_lock_skip` 在這段的第一次略過就記下 `lock_streak_start`，摘要的 `first_ts` 用它（內文寫「首次（該段第一輪）」）。
+- 未達門檻的短段（連續 1～2 輪）：拿到鎖時由新的 `note_lock_won()` 計入 `lock_short_episodes`／`lock_short_skips`；若當時有待寫的摘要，也加進摘要（內文「另有未達門檻的短暫略過 N 段、M 輪」）。短段**不另發告警**：短暫競爭是正常情況，只在摘要與計數裡看得到。
+- 測試 `test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks`：第 0、10、20、30 秒略過、第 50 秒拿到鎖，摘要首次時間是第 0 秒；之後連續 2 輪的短段讓 `lock_short_episodes == 1`、`lock_short_skips == 2`。`131845af`：`'2026-11-29 12:45:00' not found in '…首次 2026-11-29 12:45:20、最後 2026-11-29 12:45:30（台北時間，UTC+8）…' : summary does not start at the first miss`。
+- 注意：復盤若有斷言舊行為（首次＝第 3 次略過）的測例，在 C8 上失敗是**預期**的。
+
+### G-4：「console 回呼已接受」不等於「畫面已顯示」（決定：文件化＋計數語意）
+- `stats()` 新增 `console_accepted`（與 `console_output_ok` 同值）：代表 console 回呼**正常返回**。
+- Long02 的回呼是既有的 `log(message, console=message)`，走 `console_update` 的 `cycle` 事件鍵：相同文字會被去重不再印出，而且與週期摘要共用 `cycle` 鍵（可能影響週期摘要的去重；這是既有回呼的副作用，C8 沒改）。所以 Long02 的「已接受」≥ 實際顯示次數。OPT01 是 `log(..., force_console=True)`，返回即已寫出（仍不代表有人看到）。
+- outbox 告警內文也寫明「回呼已接受 N 則（接受不等於畫面一定顯示）」。
+
+### GPT v1.23 #1：`TG_POLL_CONSOLE_ATTEMPTS = 3` 是每個時間桶的**總次數**
+含第一次交接；回呼失敗後的重試也算在內。程式註解已更正（只改註解，值沒變）。
+
+### GPT v1.23 #3：非同步驗證用有上限的等待＋完成訊號
+- `_TgConsoleOut` 有 `Condition`；consumer 每處理完一則（成功、失敗或丟棄）就更新 `done_seq` 並通知。`wait_idle(timeout)` 用 `cond.wait_for(done_seq >= seq 或 consumer 已結束)`，**只給測試用**，主路徑不呼叫。
+- 測試一律透過 `console_idle(w, 3.0)`（有上限），不用 sleep 猜時間；跑在 C7 程式上時（沒有 `wait_idle`）退回有上限的輪詢。
+- 復盤 REV2 在 C7 上立刻讀到 `console warnings=0`：那是讀的當下 consumer 還沒輸出，**不是失敗判定**；C8 一樣是非同步，同樣的立即讀取也可能是 0。
+
+### 會遺失或不顯示的情況（C8 更新，逐條）
+1. 交接佇列滿（consumer 卡住、4 則未處理）：丟棄，計入 `console_dropped_full`；下一個拿到鎖的回合寫 notice-console-drop 告警（每桶最多一則，同桶已寫就延後）。
+2. 回呼拋例外：不算顯示，計入 `console_output_failed`；同桶總共最多 3 次；同樣會寫 notice-console-drop 告警。
+3. consumer 卡死：後續警示排到上限後丟棄（有上限）；不另開執行緒。
+4. `close()` 時仍在佇列中的項目：不輸出，計入 `console_close_discarded`（`console_closed_pending` 是關閉當下未完成的數量，含正在輸出的那則）。
+5. 程式在排空前結束：佇列中的 console 警示、尚未寫進 outbox 的忙碌摘要與 console 問題計數都會遺失（沒有持久化）。
+6. 通知鎖一直被占用：忙碌摘要與 notice-console-drop 告警都寫不進 outbox（兩者都要拿到鎖）。
+7. Long02：回呼已接受但被 `console_update` 去重，畫面不再顯示（G-4）。
+8. 寫進 outbox 之後：送達與否由既有發送執行緒決定，沒有驗證。
+
+### 仍存在的限制（C8 沿用並補充）
+- 其他主執行緒上的通知警示仍是同步的：拿到鎖之後的 `reporter._warn`（UNKNOWN、結果佇列丟棄）與入口外層例外時的 `_warn`，仍可能被 console／log 卡住。`test_c8_console_queue_drops_surfaced` 刻意不登記訂單，就是為了避開這條同步路徑；它沒有被修。
+- 交易路徑上的通知掛鉤（`observe_order`、`cancel_reply`、`order`、`closed`、`event`）仍會等同一把通知鎖。
+- 拿到鎖之後的 SQLite（C7 的兩次 `select`，C8 的 notice-console-drop 寫入再多兩次）與 console I/O 沒有硬時限。
+- `_TgPollLimiter` 只在同一 supervisor 內共用，不是同一 API key 的全域限流。
+- Telegram 實際送達沒有驗證；告警只驗證到 outbox。
+- 關閉時要等正在進行的 console 輸出返回，consumer 才會結束。
+- UNKNOWN 仍只在通知層，不回報為終態；通知路徑不碰交易、保護、對帳或日損。
+
+### 策略組 run of 復盤 v4（不是復盤的證據，也不是 GPT 的；不與我們自己的結果相加）
+- 腳本：分支 `review/fupan-opt01-v138-c7-131845af`、commit `c597a4f9dde4aab3695f1ccbed55b8779e8a66c0`、`review/fupan/opt01_v138_c7/scripts/d_review_v4.py`，SHA-256 `f4c9495301d8665345795c931178a86a6658425554441d86f054dfc97f0d6f13`，與他的 MANIFEST 相符。唯讀取得，**沒有修改**腳本或斷言，也沒有放進本研究分支。
+- 依他 README／`go2.sh` 的作法：工作目錄放對應 commit 的兩支策略檔、真 `long02_risk`（放在 Long02.py 旁）、`131845af` 的 `test_notice_worker.py` 當 harness（他寫「harness from C7」，兩次執行都用同一份），腳本以 `d_review.py` 執行、加 `-v`。封網用我們的 sitecustomize（他用 `unshare -rn`），`env -i`。兩次執行前後工作目錄所有檔案的 SHA 相同。log 在 `logs/c8_fupan_v4_run/`（本機路徑已遮蔽成 `<WORK>`）。
+- `131845af`（2026-11-29T04:48:03Z–04:49:06Z）：114 項，106 通過、6 FAIL、2 skip，與他自己公布的 C7 結果（114／106／6 F，2 skip）相同；`test_V4_G2_REPRO_*`、`test_V4_G1b_*`、`test_V4_F4d_*`、`test_V4_B_*` 都通過（即缺陷重現、舊行為成立）。
+- C8 程式（OPT01 `76c005fc…a9a2`、Long02 `d2cb3fa2…4750`；2026-11-29T04:49:06Z–04:50:05Z）：114 項，100 通過、12 FAIL、2 skip。逐項分類（各×多空）：
+
+| 測試 | 失敗的斷言 | 分類 |
+|---|---|---|
+| `test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits` | `assertTrue(alive)`：`False is not true`（同一行前兩個斷言：佇列 4/4、哨兵沒排進去，仍成立）。輸出：`join(2.0) -> alive=False`，stats 多了 `console_close_discarded`、`console_closed_pending` | 修正造成的預期失敗（G-2）：此測例 PASS 代表缺陷重現 |
+| `test_V4_G1b_first_ts_starts_at_threshold_round` | `assertEqual(pend['first_ts'], t[2])`：`1800000060.0 != 1800000180.0`（首次時間現在是第 1 次略過） | 修正造成的預期失敗（G-3） |
+| `test_V4_F4d_summary_bounded_over_1000_episodes` | `assertEqual(set(sizes), {5})`：摘要欄位數現在是 7（G-3 新增 `short_episodes`、`short_skips`）。輸出的其他值：episodes 1000、skips 3000、同桶 1 列、下一桶 2 列、deferred 1，與其後斷言預期一致，但因第一個斷言失敗而沒執行到 | 修正造成的預期失敗（G-3 的欄位變更；摘要仍是固定大小）；不在事先列出的預期清單內，特此標出 |
+| `test_N2_1_20_rounds_degrade_warn_once_alert_once_recover`、`test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked`、`test_N2_6_restart_generation_while_lock_busy`（v3 原有） | 都是 `0 != 1`（第 417／470／488 行，立刻讀 console 警示次數） | 其他：不是 C8 造成。`131845af` 上同樣失敗（他自己的 C7 log 也是），原因是 C7 起 console 非同步、這些 v3 測例沒等待；他加的等待版 `test_V4_N2_1s／5s／6s` 在 C8 上都通過 |
+
+- `test_V4_B_consumer_stuck_main_bounded_drops_counted` 在 C8 上**三個斷言都通過**（主迴圈最長 0.000 s、`console_dropped_full`=24、`health()` 集合扣掉 None 只有 notice-lock-busy）。原本預期最後一個斷言會因 G-1 失敗，但沒有：這個測例在通知鎖**一直被占用**的期間取樣 `health()`，而 C8 的優先序是 notice-lock-busy 高於 notice-console-drop；notice-console-drop 要等下一個拿到鎖的回合才會出現並寫 outbox，這個測例沒有跑那一輪（輸出中 `alert_written: 0`）。G-1 的顯示路徑由我們的 `test_c8_console_queue_drops_surfaced` 涵蓋。
+- 註：`V4_G1a/b/c` 是 GPT v1.23 的編號，不是復盤的 G-1 缺口。
+
+### C8 實際執行
+| 目錄 | 內容 | 時間（UTC，取自各 log 的 start／end 行；台北時間 +8 小時） |
+|---|---|---|
+| `logs/c8_new/` | C8 上跑 7 個套件；`inputs_before.sha256`／`inputs_after.sha256` 兩份相同（含真 `long02_risk` `437b17f1…f441f`） | 整批 2026-11-29T04:45:36Z–04:45:53Z；test_notice_worker 04:45:38Z–04:45:53Z（12:45:38–12:45:53） |
+| `logs/c8_131845af_ref/` | C8 測試檔對 `131845af` 程式的 notice_worker（反例參照，只跑一次） | 04:44:26Z–04:44:48Z（12:44:26–12:44:48） |
+| `logs/c8_fupan_v4_run/` | 策略組 run of 復盤 v4（未修改），`131845af.log` 與 `C8.log`；不是我們的測試結果，也不是復盤的證據 | 04:48:03Z–04:49:06Z／04:49:06Z–04:50:05Z（12:48:03–12:50:05） |
+
+| 套件 | `131845af`（參照） | C8 |
+|---|---|---|
+| test_notice_worker（90＝45 個測試×多空） | 82/90（8 FAIL：上面 4 個 `test_c8_*`，各×多空） | 90/90 |
+| test_regress_v135_neg／test_regress_v135 | — | 8/8／26/26 |
+| test_order_notices／test_poll_budget | — | 21/22（1 ERROR）／4/6（2 FAIL），同樣的舊失敗，舊斷言未改 |
+| test_partial_fill／test_telegram | — | 33/33／20/20 |
+
+- 封網（sitecustomize）、`env -i`、真 `long02_risk`。歷史版本沒有重跑。
+- 只代表策略組自己的執行，不跟其他角色相加，也不算 GPT 或復盤的驗證。
 
 ## C7（對 `c1b530bd`，GPT v1.22 對 C6 的 3 項必修）
 
@@ -343,10 +443,11 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 
 ## 目錄
 - `DIFF_C_vs_B_OPT01.patch`、`DIFF_C_vs_B_Long02.patch`：對 B `10ff066c` 的累計 diff（預設 `-U3`）。
+- `DIFF_C8_vs_131845af_OPT01.patch`、`DIFF_C8_vs_131845af_Long02.patch`：C8 對 `131845af` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C7_vs_c1b530bd_OPT01.patch`、`DIFF_C7_vs_c1b530bd_Long02.patch`：C7 對 `c1b530bd` 的 diff（預設 `-U3`，新檔）。
 - `DIFF_C6_vs_2b3f8b47_OPT01.patch`、`DIFF_C6_vs_2b3f8b47_Long02.patch`：C6 對 `2b3f8b47` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C5_vs_b161befa_OPT01.patch`、`DIFF_C5_vs_b161befa_Long02.patch`：C4＋C5 對 `b161befa` 的 diff（預設 `-U3`）。
-- 注意：`DIFF_C_vs_B_*.patch` 在 `799f22ab` 被就地重產（內容改成對 `799f22ab` 的累計 diff），舊內容只能從 git 歷史取回（`b161befa` 版）。之後不再覆寫舊 patch；若要重產，另存成綁定 commit 的新檔名。本次 commit 腳本沒變，沒有重產任何 patch。
+- 注意：`DIFF_C_vs_B_*.patch` 在 `799f22ab` 被就地重產（內容改成對 `799f22ab` 的累計 diff），舊內容只能從 git 歷史取回（`b161befa` 版）。之後不再覆寫舊 patch；若要重產，另存成綁定 commit 的新檔名。（C5-int 那次 commit 腳本沒變，沒有重產任何 patch；C8 也沒有覆寫舊 patch，只新增 `DIFF_C8_vs_131845af_*`。）
 - `DIFF_C2_vs_75b42b94_OPT01.patch`、`DIFF_C2_vs_75b42b94_Long02.patch`：本次 commit 對 `75b42b94` 的 diff（預設 `-U3`）。
 - `logs/`：見上表。
 - `SHA256SUMS.txt`

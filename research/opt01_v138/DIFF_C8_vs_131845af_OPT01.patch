@@ -1,0 +1,254 @@
+diff --git a/proposals/opt01-partial-fill-1h/OPT01_Short.py b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+index 7890cc0..715ea8f 100644
+--- a/proposals/opt01-partial-fill-1h/OPT01_Short.py
++++ b/proposals/opt01-partial-fill-1h/OPT01_Short.py
+@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
+ except Exception:  # pragma: no cover
+     requests = None  # type: ignore
+ 
+-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C7-NOTICE-WORKER"
++SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C8-NOTICE-WORKER"
+ RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
+ 
+ # =====================================================================
+@@ -2965,7 +2965,8 @@ TG_POLL_RESTART_BACKOFF_SECONDS = 5.0     # 重啟間隔起點，每次加倍
+ TG_POLL_JOIN_SECONDS = 1.0                # 關閉時最多等 worker 多久
+ TG_POLL_LOCK_SKIP_WARN = 3                # C6：補查入口連續幾輪拿不到通知鎖就回報降級並發本機 console 警示（鎖外、不碰 SQLite）
+ TG_POLL_CONSOLE_QUEUE_MAX = 4             # C7：鎖外 console 警示的交接佇列上限（主執行緒只 put_nowait，滿了丟棄並計數）
+-TG_POLL_CONSOLE_ATTEMPTS = 3              # C7：同一時間桶內 console 警示輸出失敗後最多再交接幾次
++TG_POLL_CONSOLE_ATTEMPTS = 3              # C7／C8：同一時間桶內 console 警示最多交接幾次（總數，含第一次；失敗後重試也算在內）
++TG_POLL_CONSOLE_POLL_SECONDS = 0.5        # C8：consumer 等佇列的間隔；close() 後最晚約這麼久（加上卡住中的輸出）結束
+ _tg_poll_clock = time.monotonic
+ _TG_POLL_WORKER = None
+ 
+@@ -3005,21 +3006,29 @@ class _TgPollLimiter:
+ 
+ 
+ class _TgConsoleOut:
+-    """C7: bounded hand-off of local console warnings to ONE daemon consumer thread (started once, never respawned).
+-    The main thread only calls offer() (put_nowait, never waits). The consumer may block inside console/log output;
+-    that blocks the consumer, not the main loop. A bucket counts as shown only after the output call returned.
+-    Single writer per field: main writes seq/offered/dropped_full/attempt*, the consumer writes done_seq/sent_bucket/output_*."""
++    """C7/C8: bounded hand-off of local console warnings to ONE daemon consumer thread (started once, never respawned).
++    The main thread only calls offer() (put_nowait, never waits) and close() (sets a flag, never waits). The consumer
++    may block inside console/log output; that blocks the consumer, not the main loop. 'accepted' means the console
++    callback returned normally; the callback itself may still decide not to print (Long02 console_update dedups).
++    Single writer per field: main writes seq/offered/dropped_full/attempt*/closed_pending, the consumer writes
++    done_seq/sent_bucket/output_*/close_discarded/exited. The Condition is only for tests/diagnostics (wait_idle)."""
+     def __init__(self, name):
+         self.queue = _tg_queue.Queue(maxsize=TG_POLL_CONSOLE_QUEUE_MAX)
+         self.seq = self.offered = self.dropped_full = 0
+         self.inflight_bucket, self.attempt_bucket, self.attempts = None, None, 0
+-        self.done_seq = self.output_ok = self.output_failed = 0
+-        self.sent_bucket = None
++        self.done_seq = self.output_ok = self.output_failed = self.close_discarded = 0
++        self.closed_pending = None             # items not yet processed when close() was called (main writes)
++        self.sent_bucket, self.exited = None, False
++        self.stop = _tg_threading.Event()
++        self.cond = _tg_threading.Condition()
+         self.thread = _tg_threading.Thread(target=self._run, daemon=True, name='telegram-console-'+str(name))
+         self.thread.start()
+ 
+     def offer(self, bucket, output, message):
+-        """Main thread: queue one warning for this bucket unless already shown, in flight, or out of attempts."""
++        """Main thread: queue one warning for this bucket unless already accepted, in flight, closed or out of
++        attempts (TG_POLL_CONSOLE_ATTEMPTS is the TOTAL per bucket, first try included)."""
++        if self.stop.is_set():
++            return False
+         if self.sent_bucket == bucket or (self.inflight_bucket == bucket and self.done_seq < self.seq):
+             return False
+         if self.attempt_bucket != bucket:
+@@ -3035,26 +3044,64 @@ class _TgConsoleOut:
+         self.inflight_bucket, self.attempts, self.offered = bucket, self.attempts + 1, self.offered + 1
+         return True
+ 
++    def _finish(self, seq):
++        self.done_seq = seq
++        with self.cond:
++            self.cond.notify_all()
++
+     def _run(self):
+-        while True:
+-            item = self.queue.get()
+-            if item is None:
+-                return
+-            seq, bucket, output, message = item
+-            try:
+-                output(message)
+-                self.sent_bucket = bucket      # shown only after the output call returned
+-                self.output_ok += 1
+-            except Exception:
+-                self.output_failed += 1        # not shown; a later skip in the same bucket may retry
+-            finally:
+-                self.done_seq = seq
++        try:
++            while not self.stop.is_set():
++                try:
++                    item = self.queue.get(timeout=TG_POLL_CONSOLE_POLL_SECONDS)
++                except _tg_queue.Empty:
++                    continue
++                if item is None or self.stop.is_set():
++                    if item is not None:
++                        self.close_discarded += 1
++                        self._finish(item[0])
++                    break
++                seq, bucket, output, message = item
++                try:
++                    output(message)
++                    self.sent_bucket = bucket      # accepted only after the callback returned
++                    self.output_ok += 1
++                except Exception:
++                    self.output_failed += 1        # not accepted; a later skip in the same bucket may retry
++                finally:
++                    self._finish(seq)
++            while True:                            # closed: discard what is left without output, and count it
++                try:
++                    item = self.queue.get_nowait()
++                except _tg_queue.Empty:
++                    break
++                if item is not None:
++                    self.close_discarded += 1
++                    self._finish(item[0])
++        finally:
++            self.exited = True
++            with self.cond:
++                self.cond.notify_all()
++
++    def wait_idle(self, timeout):
++        """Tests/diagnostics only (never called on the main loop): bounded wait for the completion signal."""
++        with self.cond:
++            return self.cond.wait_for(lambda: self.done_seq >= self.seq or self.exited, timeout)
++
++    def problems(self):
++        return self.dropped_full + self.output_failed
+ 
+     def stats(self):
+-        return dict(offered=self.offered, dropped_full=self.dropped_full, output_ok=self.output_ok,
+-                    output_failed=self.output_failed, queued=max(self.seq - self.done_seq, 0), sent_bucket=self.sent_bucket)
++        return dict(offered=self.offered, dropped_full=self.dropped_full, accepted=self.output_ok, output_ok=self.output_ok,
++                    output_failed=self.output_failed, queued=max(self.seq - self.done_seq, 0), sent_bucket=self.sent_bucket,
++                    close_discarded=self.close_discarded, closed_pending=self.closed_pending, exited=self.exited)
+ 
+     def close(self):
++        """Never waits: set the stop flag (the consumer sees it within TG_POLL_CONSOLE_POLL_SECONDS after any output in
++        progress returns), try a wake-up sentinel, record how many items were still unprocessed."""
++        if self.closed_pending is None:
++            self.closed_pending = max(self.seq - self.done_seq, 0)
++        self.stop.set()
+         try:
+             self.queue.put_nowait(None)
+         except _tg_queue.Full:
+@@ -3076,8 +3123,11 @@ class _TelegramPollWorker:
+         self.disabled, self.disabled_reason, self.closed, self.last_exit = False, '', False, ''
+         self._unreported_drops = 0
+         self.lock_skip_streak = 0          # main thread only (C6): consecutive notice-lock skips
++        self.lock_streak_start = None      # main thread only (C8): wall time of the first miss of the current streak
++        self.console_reported = 0          # main thread only (C8): console drops+failures already written to the outbox
+         self.lock_busy = None              # main thread only (C7): pending aggregate of busy episodes until written to outbox
+-        self.counts.update(lock_summary_written=0, lock_summary_deferred=0)
++        self.counts.update(lock_summary_written=0, lock_summary_deferred=0, lock_short_episodes=0, lock_short_skips=0,
++                           console_alert_written=0, console_alert_deferred=0)
+         self.console = _TgConsoleOut(name)  # C7: the only consumer thread for lock-miss console warnings
+         self.thread = None
+         self._start()
+@@ -3203,6 +3253,8 @@ class _TelegramPollWorker:
+             return ('degraded', self.last_exit or 'worker-restarting')
+         if self.lock_skip_streak >= TG_POLL_LOCK_SKIP_WARN:   # C6: the poll entry keeps losing the notice lock
+             return ('degraded', 'notice-lock-busy')
++        if self.console.problems() > self.console_reported:  # C8: console hand-off drops/failures not yet in the outbox
++            return ('degraded', 'notice-console-drop')
+         if any(_tg_poll_clock() - t < TG_POLL_RESTART_WINDOW_SECONDS for t in self.restart_times):
+             return ('degraded', self.last_exit or 'worker-restarted')
+         return None
+@@ -3211,11 +3263,14 @@ class _TelegramPollWorker:
+         """Main thread (C7): record a skipped round into the fixed-size busy summary (no per-event list)."""
+         self.counts['lock_skipped'] += 1
+         self.lock_skip_streak += 1
++        if self.lock_skip_streak == 1:
++            self.lock_streak_start = now_wall       # C8: the summary starts at the first miss, not the threshold miss
+         if self.lock_skip_streak < TG_POLL_LOCK_SKIP_WARN:
+             return
+         b = self.lock_busy
+         if b is None:
+-            b = self.lock_busy = dict(episodes=0, skips=0, max_streak=0, first_ts=now_wall, last_ts=now_wall)
++            b = self.lock_busy = dict(episodes=0, skips=0, max_streak=0, first_ts=self.lock_streak_start or now_wall,
++                                      last_ts=now_wall, short_episodes=0, short_skips=0)
+         if self.lock_skip_streak == TG_POLL_LOCK_SKIP_WARN:
+             b['episodes'] += 1
+             b['skips'] += TG_POLL_LOCK_SKIP_WARN
+@@ -3224,6 +3279,16 @@ class _TelegramPollWorker:
+         b['max_streak'] = max(b['max_streak'], self.lock_skip_streak)
+         b['last_ts'] = now_wall
+ 
++    def note_lock_won(self):
++        """Main thread (C8): the poll entry got the lock; close the current streak (short streaks are counted)."""
++        streak, self.lock_skip_streak, self.lock_streak_start = self.lock_skip_streak, 0, None
++        if 0 < streak < TG_POLL_LOCK_SKIP_WARN:
++            self.counts['lock_short_episodes'] += 1
++            self.counts['lock_short_skips'] += streak
++            if self.lock_busy is not None:          # also shown in the next written busy summary
++                self.lock_busy['short_episodes'] += 1
++                self.lock_busy['short_skips'] += streak
++
+     def stats(self):
+         """Main thread (C7): counters for notice-lock skips, the pending busy summary and the console hand-off."""
+         out = dict(self.counts, lock_skip_streak=self.lock_skip_streak,
+@@ -3298,6 +3363,7 @@ _TG_POLL_RECOVERY = {
+     'lingering-threads': '恢復條件：被放棄的舊查單執行緒仍卡住且已達上限；要等這些舊執行緒結束（數量低於上限）才會再重啟，不會因時間視窗過去而自動恢復；若一直卡住就一直停用，直到程式重啟。',
+     'restart-backoff': '恢復條件：停用上限已解除，等重啟退避時間到後由 watchdog 重啟。',
+     'client-init-failed': '狀態：建立唯讀查單連線失敗；watchdog 依退避重試，視窗內失敗達上限後改為停用（restart-limit）。',
++    'notice-console-drop': '狀態：鎖外 console 警示的交接佇列曾滿或 console 回呼曾失敗；console 恢復後新的警示會再交接，已遺失的不補發。同一時間桶已寫過這類告警時，計數保留到下一桶再寫。',
+     'notice-lock-busy': '狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的回合才恢復收取與交出，忙碌摘要也要等拿到鎖才寫入 outbox（同一時間桶已寫過就保留到下一桶）。鎖被占用期間無法寫入本告警，只能交接一則本機 console 警示（不保證顯示）。',
+ }
+ 
+@@ -3325,12 +3391,22 @@ def _tg_poll_lock_busy_text(name, busy):
+     fmt = lambda ts: time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(float(ts) + 8 * 3600))
+     return (name+'｜掛撤單通知補查曾因通知鎖被占用而略過（notice-lock-busy）'
+             '\n累計：'+str(busy['episodes'])+' 段、共 '+str(busy['skips'])+' 輪；最長連續 '+str(busy['max_streak'])+' 輪；'
+-            '首次 '+fmt(busy['first_ts'])+'、最後 '+fmt(busy['last_ts'])+'（台北時間，UTC+8）'
++            '另有未達門檻的短暫略過 '+str(busy.get('short_episodes', 0))+' 段、'+str(busy.get('short_skips', 0))+' 輪；'
++            '首次（該段第一輪）'+fmt(busy['first_ts'])+'、最後 '+fmt(busy['last_ts'])+'（台北時間，UTC+8）'
+             '\n'+_TG_POLL_RECOVERY['notice-lock-busy']+
+             '\n這只影響通知補查；交易路徑上的通知掛鉤仍可能等同一把鎖。略過期間的單沒有被判定為任何終態。'
+             '\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；同一時間桶已寫過時，摘要保留到下一個時間桶再寫。')
+ 
+ 
++def _tg_poll_console_drop_text(name, st):
++    """C8: outbox text for console hand-off problems (cumulative counters)."""
++    return (name+'｜掛撤單通知補查的本機 console 警示有遺失（notice-console-drop）'
++            '\n累計：交接佇列滿而丟棄 '+str(st['dropped_full'])+' 則、console 回呼失敗 '+str(st['output_failed'])+' 則、'
++            '回呼已接受 '+str(st['accepted'])+' 則（接受不等於畫面一定顯示）。'
++            '\n'+_TG_POLL_RECOVERY['notice-console-drop']+
++            '\n這只影響本機 console 警示，不影響交易；本告警寫入 outbox 後由既有發送執行緒送出，不保證送達。')
++
++
+ def _tg_poll_outbox_write(reporter, key, body):
+     """Main thread with the notice lock held (C7): True only if a new outbox row with this key was inserted now."""
+     exists = lambda: reporter.db.execute('select 1 from outbox where id=?', (key,)).fetchone() is not None
+@@ -3383,7 +3459,7 @@ def _telegram_poll_orders(client):
+                                      ' 輪拿不到通知鎖而略過（notice-lock-busy）。鎖空出前無法寫入 Telegram 告警，只能顯示這則本機警示；'
+                                      '交易路徑上的通知掛鉤仍可能等同一把鎖。')
+             return
+-        worker.lock_skip_streak = 0
++        worker.note_lock_won()
+         try:
+             for _oid, identity, row in worker.drain():
+                 reporter.poll_apply(identity, row)
+@@ -3401,7 +3477,17 @@ def _telegram_poll_orders(client):
+                     worker.counts['lock_summary_written'] += 1
+                 else:
+                     worker.counts['lock_summary_deferred'] += 1
++            if worker.console.problems() > worker.console_reported:   # C8：console 交接丟棄／輸出失敗，每桶最多一則，沒寫成就保留
++                key = 'poll-alert:degraded:notice-console-drop:'+str(int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS))
++                problems = worker.console.problems()
++                if _tg_poll_outbox_write(reporter, key, _tg_poll_console_drop_text(reporter.name, worker.console.stats())):
++                    worker.console_reported = problems
++                    worker.counts['console_alert_written'] += 1
++                else:
++                    worker.counts['console_alert_deferred'] += 1
+             health = worker.health()
++            if health and health[1] == 'notice-console-drop':
++                health = None    # 已由上面自己的 key 處理，不再佔用同桶的 poll-alert:degraded key
+             if health:   # 停用或降級期間每個固定時間桶最多一則（insert or ignore 去重；交界處可能緊接），寫進既有 outbox，由發送執行緒送出，不保證送達
+                 bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
+                 recent = (health[0] == 'degraded' and health[1] != 'notice-lock-busy' and not worker.stop.is_set()
