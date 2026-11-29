@@ -1,0 +1,29 @@
+run of 復盤's d_review.py by 策略組 (not 復盤's evidence, not GPT's)
+scripts: c1b530bd ; harness test_notice_worker.py from 799f22ab (as in 復盤's README)
+start 2026-11-29T04:17:02Z
+inputs before:
+a065ac3cab71fce78bcdebdcd6f884de98ef45855395a6149a8b5876e1af3e04  ./d_review.py
+82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133  ./proposals/long02-notifications/Long02.py
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  ./proposals/long02-notifications/long02_risk.py
+15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a  ./proposals/opt01-partial-fill-1h/OPT01_Short.py
+7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110  ./proposals/telegram-notifications/test_notice_worker.py
+net check OK: network disabled by sitecustomize (offline test)
+test_REV2_lock_skip_is_silent (__main__.DLong.test_REV2_lock_skip_is_silent) ... ok
+test_REV2_lock_skip_is_silent (__main__.DShort.test_REV2_lock_skip_is_silent) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.013s
+
+OK
+
+[REV2 多單] 20 rounds with the lock busy: lock_skipped=20, console warnings=1, alerts=['poll-alert:degraded:997736'], health=None
+
+[REV2 空單] 20 rounds with the lock busy: lock_skipped=20, console warnings=1, alerts=['poll-alert:degraded:997736'], health=None
+exit=0
+inputs after:
+a065ac3cab71fce78bcdebdcd6f884de98ef45855395a6149a8b5876e1af3e04  ./d_review.py
+82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133  ./proposals/long02-notifications/Long02.py
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  ./proposals/long02-notifications/long02_risk.py
+15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a  ./proposals/opt01-partial-fill-1h/OPT01_Short.py
+7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110  ./proposals/telegram-notifications/test_notice_worker.py
+end 2026-11-29T04:17:02Z

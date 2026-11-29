@@ -728,6 +728,7 @@ class Tests:
             self.assertTrue(w.thread.is_alive()); self.assertEqual(w.health(), ('degraded', 'notice-lock-busy'))   # C6
             self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])   # alert needs the lock: deferred
             self.assertTrue(w.unknown)                                                      # UNKNOWN queued, not yet reported
+            wait_until(lambda: getattr(w, 'console', None) is None or w.console.done_seq >= w.console.seq, 3.0)   # C7: console output is handed to its own thread; wait for it (assertions unchanged)
             warned = [str(c.args[0]) for c in self.warn.call_args_list]
             self.assertEqual(len(warned), 1); self.assertIn('notice-lock-busy', warned[0])  # only the out-of-lock console warning
         finally:
@@ -843,6 +844,7 @@ class Tests:
                 start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
                 self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s')
             self.assertEqual(w.counts['lock_skipped'], 20); self.assertEqual(w.restarts, 0)
+            wait_until(lambda: getattr(w, 'console', None) is None or w.console.done_seq >= w.console.seq, 3.0)   # C7: console output is handed to its own thread; wait for it (assertions unchanged)
             lock_warnings = [str(c.args[0]) for c in self.warn.call_args_list if '通知鎖' in str(c.args[0])]
             self.assertEqual(len(lock_warnings), 2, f'console warnings about the busy notice lock: {lock_warnings}')
             self.assertIn('notice-lock-busy', lock_warnings[0]); self.assertIn('連續 3 輪', lock_warnings[0])
@@ -871,6 +873,151 @@ class Tests:
         bodies = [b for k, b in self.r.db.execute('select id, body from outbox') if k.startswith('poll-alert:degraded:')]
         self.assertEqual(len(bodies), 2)                                                # one per fixed bucket, documented
         for b in bodies: self.assertIn('最近 30 分鐘視窗內曾重啟', b); self.assertIn('不代表現在仍故障', b)
+
+    # ======================= C7 (GPT v1.22 review of C6) =======================
+    def _hold_notice_lock(self):
+        """Another thread takes the real notice lock and keeps it until the returned release() is called."""
+        held, done = threading.Event(), threading.Event()
+        def holder():
+            with self.r.lock: held.set(); done.wait(30)
+        t = threading.Thread(target=holder, daemon=True); t.start(); self.assertTrue(held.wait(2))
+        def release():
+            done.set(); t.join(2)
+        self.addCleanup(done.set)
+        return release
+    def _console_settled(self, w):
+        return getattr(w, 'console', None) is None or wait_until(lambda: w.console.done_seq >= w.console.seq, 3.0)
+    def _bodies(self, needle):
+        return [b for k, b in self.r.db.execute('select id, body from outbox order by rowid') if needle in b]
+    # C7-1. the lock-miss warning goes through the REAL console path (OPT01: log() -> print(flush) on a stdout that
+    # blocks; Long02: log() while another thread holds the real _log_lock). The poll round must still return at once.
+    # FAILS on c1b530bd (warn called synchronously on the main thread).
+    def test_c7_slow_real_console_does_not_block_poll_round(self):
+        self.need_c(); m = self.module; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        console_free = threading.Event(); self.addCleanup(console_free.set)
+        if m is S:
+            saved_log_file = m.LOG_FILE; m.LOG_FILE = Path(self.tmp.name) / 'opt01_live.log'
+            class SlowStdout(io.StringIO):
+                def write(self, text): console_free.wait(3.0); return super().write(text)
+            saved_stdout = sys.stdout; sys.stdout = SlowStdout()
+            self.r.warn = lambda message: m.log(message, force_console=True)            # the callback _init_telegram installs
+            def restore(): sys.stdout = saved_stdout; m.LOG_FILE = saved_log_file
+        else:
+            saved_dir = m.LOG_DIR; m.LOG_DIR = Path(self.tmp.name) / 'logs'
+            log_held = threading.Event()
+            def hold_log():
+                with m._log_lock: log_held.set(); console_free.wait(3.0)
+            threading.Thread(target=hold_log, daemon=True).start(); self.assertTrue(log_held.wait(2))
+            self.r.warn = lambda message: m.log(message, console=message)                # the callback _init_telegram installs
+            def restore(): m.LOG_DIR = saved_dir
+        release = self._hold_notice_lock()
+        try:
+            for i in range(5):
+                start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
+                self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s on the console output')
+            self.assertEqual(w.counts['lock_skipped'], 5)
+            st = w.stats(); self.assertEqual(st['console_offered'], 1); self.assertEqual(st['console_output_ok'], 0)   # still blocked
+            self.assertEqual(sum(t.name.startswith('telegram-console-') and t.is_alive() for t in threading.enumerate()
+                                 if t.name.endswith(str(m.TG_REPORTER.name))), 1)            # one consumer, no growth
+            console_free.set()
+            self.assertTrue(wait_until(lambda: w.stats()['console_output_ok'] == 1, 5.0))
+            self.assertEqual(w.stats()['console_output_failed'], 0)
+        finally:
+            console_free.set(); release(); restore()
+    # C7-2. alternating 3 misses / 1 success inside ONE fixed bucket: at most one console warning for the bucket;
+    # winning the lock does not reset the dedup state. FAILS on c1b530bd (one warning per episode).
+    def test_c7_alternating_miss_win_one_warning_per_bucket(self):
+        self.need_c(); m = self.module; self.register(1)
+        base = (int(time.time() // m.TG_POLL_ALERT_INTERVAL_SECONDS) + 0.5) * m.TG_POLL_ALERT_INTERVAL_SECONDS
+        real = time.time; time.time = lambda: base                                       # frozen in the middle of one bucket
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker(); self.warn.reset_mock()
+            for _ in range(6):
+                release = self._hold_notice_lock()
+                for _ in range(3): m._telegram_poll_orders(self.trading)
+                self._console_settled(w); release()
+                m._telegram_poll_orders(self.trading)
+            self._console_settled(w)
+        finally:
+            time.time = real
+        warned = [str(c.args[0]) for c in self.warn.call_args_list if 'notice-lock-busy' in str(c.args[0])]
+        self.assertEqual(len(warned), 1, f'{len(warned)} console warnings in one bucket')
+        self.assertEqual(w.counts['lock_skipped'], 18)
+    # C7-2b. a console output that raises is not counted as shown: it is counted as a failure and a later skip in the
+    # same bucket retries (bounded). FAILS on c1b530bd (bucket marked before the call; exception swallowed, no retry).
+    def test_c7_failed_console_output_not_counted_as_shown(self):
+        self.need_c(); m = self.module; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker(); calls = []
+        def flaky(message):
+            calls.append(message)
+            if len(calls) == 1: raise OSError('synthetic console failure')
+        self.r.warn = flaky
+        base = (int(time.time() // m.TG_POLL_ALERT_INTERVAL_SECONDS) + 0.5) * m.TG_POLL_ALERT_INTERVAL_SECONDS
+        real = time.time; time.time = lambda: base; release = self._hold_notice_lock()
+        try:
+            for _ in range(3): m._telegram_poll_orders(self.trading)
+            self._console_settled(w)
+            for _ in range(3): m._telegram_poll_orders(self.trading); self._console_settled(w)
+        finally:
+            time.time = real; release()
+        self.assertEqual(len(calls), 2, f'console output attempts: {len(calls)}')
+        st = w.stats(); self.assertEqual((st['console_output_failed'], st['console_output_ok']), (1, 1))
+    # C7-3a. a busy episode must not be lost when restart health has precedence after the lock comes back.
+    # FAILS on c1b530bd (the degraded alert carries the restart reason only; the busy episode is not written).
+    def test_c7_lock_busy_summary_survives_restart_precedence(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        release = self._hold_notice_lock()
+        try:
+            self._kill(w)
+            for _ in range(4): m._telegram_poll_orders(self.trading)
+            self.assertEqual(w.restarts, 1)
+        finally:
+            release()
+        m._telegram_poll_orders(self.trading)
+        self.assertTrue(self._bodies('notice-lock-busy'), 'busy episode lost under restart precedence')
+        self.assertTrue(self._bodies('worker-dead'))                                     # the restart alert is still written
+        body = self._bodies('notice-lock-busy')[0]; self.assertIn('共 4 輪', body); self.assertIn('最長連續 4 輪', body)
+    # C7-3b. a same-bucket poll-alert:degraded row (from an earlier restart) must not suppress the busy summary.
+    # FAILS on c1b530bd (same unique key -> insert or ignore drops it).
+    def test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_RESTART_WINDOW_SECONDS = 5.0; self.register(1)
+        base = (int(time.time() // m.TG_POLL_ALERT_INTERVAL_SECONDS) + 0.5) * m.TG_POLL_ALERT_INTERVAL_SECONDS
+        real = time.time; time.time = lambda: base
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            self._kill(w); m._telegram_poll_orders(self.trading)
+            self.assertTrue(any(k.startswith('poll-alert:degraded:') for k in self.keys()))
+            clock[0] += 10; m._telegram_poll_orders(self.trading); self.assertIsNone(w.health())   # restart aged out
+            release = self._hold_notice_lock()
+            for _ in range(3): m._telegram_poll_orders(self.trading)
+            release(); m._telegram_poll_orders(self.trading)
+        finally:
+            time.time = real
+        self.assertTrue(self._bodies('notice-lock-busy'), 'busy summary suppressed by the same-bucket degraded key')
+    # C7-3c. a second busy episode in the same bucket is kept as a pending summary and written in the next bucket.
+    # FAILS on c1b530bd (second episode silently dropped).
+    def test_c7_second_episode_same_bucket_kept_pending(self):
+        self.need_c(); m = self.module; self.register(1)
+        base = (int(time.time() // m.TG_POLL_ALERT_INTERVAL_SECONDS) + 0.5) * m.TG_POLL_ALERT_INTERVAL_SECONDS
+        now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            for n in (3, 4):
+                release = self._hold_notice_lock()
+                for _ in range(n): m._telegram_poll_orders(self.trading)
+                release(); m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._bodies('notice-lock-busy')), 1)
+            pending = w.stats()['lock_busy_pending'] if hasattr(w, 'stats') else None
+            now[0] += m.TG_POLL_ALERT_INTERVAL_SECONDS; m._telegram_poll_orders(self.trading)
+        finally:
+            time.time = real
+        bodies = self._bodies('notice-lock-busy')
+        self.assertEqual(len(bodies), 2, 'second busy episode in the same bucket was lost')
+        self.assertIn('共 4 輪', bodies[1]); self.assertEqual((pending or {}).get('skips'), 4)
+        self.assertIsNone(w.stats()['lock_busy_pending'])
 
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass
