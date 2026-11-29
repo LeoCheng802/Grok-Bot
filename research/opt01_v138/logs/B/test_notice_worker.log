@@ -1,10 +1,14 @@
-start 2026-11-28T22:48:08Z
+start 2026-11-29T00:40:11Z
 test_cancel_ack_vs_confirmed_on_result_path (__main__.LongTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
 test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored) ... FAIL
+test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only) ... FAIL
 test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown) ... FAIL
 test_no_sqlite_from_worker_thread (__main__.LongTests.test_no_sqlite_from_worker_thread) ... ok
 test_queue_full_drops_without_blocking (__main__.LongTests.test_queue_full_drops_without_blocking) ... FAIL
 test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff) ... FAIL
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... FAIL
+test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock) ... FAIL
+test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned) ... FAIL
 test_slow_query_does_not_delay_management_loop (__main__.LongTests.test_slow_query_does_not_delay_management_loop) ... FAIL
 test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded) ... FAIL
 test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced) ... FAIL
@@ -13,10 +17,14 @@ test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_rest
 test_worker_uses_own_client_get_only (__main__.LongTests.test_worker_uses_own_client_get_only) ... FAIL
 test_cancel_ack_vs_confirmed_on_result_path (__main__.ShortTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
 test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored) ... FAIL
+test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only) ... FAIL
 test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown) ... FAIL
 test_no_sqlite_from_worker_thread (__main__.ShortTests.test_no_sqlite_from_worker_thread) ... ok
 test_queue_full_drops_without_blocking (__main__.ShortTests.test_queue_full_drops_without_blocking) ... FAIL
 test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff) ... FAIL
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... FAIL
+test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock) ... FAIL
+test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned) ... FAIL
 test_slow_query_does_not_delay_management_loop (__main__.ShortTests.test_slow_query_does_not_delay_management_loop) ... FAIL
 test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded) ... FAIL
 test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced) ... FAIL
@@ -28,8 +36,20 @@ test_worker_uses_own_client_get_only (__main__.ShortTests.test_worker_uses_own_c
 FAIL: test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 217, in test_duplicate_and_superseded_results_ignored
+  File "test_notice_worker.py", line 257, in test_duplicate_and_superseded_results_ignored
     self.need_c(); row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled', accFillSz='3')})
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 225, in test_failed_queries_keep_three_orders_open_read_only
+    self.need_c(); self.poison_trading(); self.register(3)
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
     if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
@@ -40,7 +60,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 310, in test_main_side_nonblocking_and_bounded_shutdown
+  File "test_notice_worker.py", line 368, in test_main_side_nonblocking_and_bounded_shutdown
     self.need_c(); m = self.module
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -64,8 +84,44 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 258, in test_rate_cap_and_rate_limit_backoff
+  File "test_notice_worker.py", line 316, in test_rate_cap_and_rate_limit_backoff
     self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 4.0
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 239, in test_reconciliation_exact_get_and_foreign_or_mismatch_ignored
+    self.need_c(); row = self.register(1)[0]
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 298, in test_restart_schedule_fake_clock
+    self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 207, in test_result_queue_drop_is_counted_and_warned
+    self.need_c(); m = self.module; m.TG_POLL_QUEUE_MAX = 1
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
     if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
@@ -79,13 +135,13 @@ Traceback (most recent call last):
   File "test_notice_worker.py", line 167, in test_slow_query_does_not_delay_management_loop
     self.assertLess(elapsed, LOOP_BOUND_SECONDS, f'3 management rounds took {elapsed:.1f}s (rounds at {manage_times})')
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 12.001038502989104 not less than 1.0 : 3 management rounds took 12.0s (rounds at [1.3409880921244621e-06, 12.000862890999997, 12.001025906996801])
+AssertionError: 12.001167745009298 not less than 1.0 : 3 management rounds took 12.0s (rounds at [1.357999281026423e-06, 12.001012969005387, 12.00115421701048])
 
 ======================================================================
 FAIL: test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 207, in test_stale_result_discarded
+  File "test_notice_worker.py", line 247, in test_stale_result_discarded
     self.need_c(); clock = [1000.0]; self.module._tg_poll_clock = lambda: clock[0]
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -97,7 +153,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 245, in test_stuck_worker_detected_and_replaced
+  File "test_notice_worker.py", line 285, in test_stuck_worker_detected_and_replaced
     self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -109,7 +165,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_restart_and_unknown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 225, in test_worker_crash_restart_and_unknown
+  File "test_notice_worker.py", line 265, in test_worker_crash_restart_and_unknown
     self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -133,8 +189,20 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 217, in test_duplicate_and_superseded_results_ignored
+  File "test_notice_worker.py", line 257, in test_duplicate_and_superseded_results_ignored
     self.need_c(); row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled', accFillSz='3')})
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 225, in test_failed_queries_keep_three_orders_open_read_only
+    self.need_c(); self.poison_trading(); self.register(3)
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
     if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
@@ -145,7 +213,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 310, in test_main_side_nonblocking_and_bounded_shutdown
+  File "test_notice_worker.py", line 368, in test_main_side_nonblocking_and_bounded_shutdown
     self.need_c(); m = self.module
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -169,8 +237,44 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 258, in test_rate_cap_and_rate_limit_backoff
+  File "test_notice_worker.py", line 316, in test_rate_cap_and_rate_limit_backoff
     self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 4.0
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 239, in test_reconciliation_exact_get_and_foreign_or_mismatch_ignored
+    self.need_c(); row = self.register(1)[0]
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 298, in test_restart_schedule_fake_clock
+    self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+    ~~~~~~~~~~~^^
+  File "test_notice_worker.py", line 102, in need_c
+    if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: B: no isolated worker (feature absent in this candidate)
+
+======================================================================
+FAIL: test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 207, in test_result_queue_drop_is_counted_and_warned
+    self.need_c(); m = self.module; m.TG_POLL_QUEUE_MAX = 1
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
     if not has_c(self.module): self.fail('B: no isolated worker (feature absent in this candidate)')
@@ -184,13 +288,13 @@ Traceback (most recent call last):
   File "test_notice_worker.py", line 167, in test_slow_query_does_not_delay_management_loop
     self.assertLess(elapsed, LOOP_BOUND_SECONDS, f'3 management rounds took {elapsed:.1f}s (rounds at {manage_times})')
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 12.000997966999421 not less than 1.0 : 3 management rounds took 12.0s (rounds at [1.044987584464252e-06, 12.000823713999125, 12.000981414996204])
+AssertionError: 12.001366865006275 not less than 1.0 : 3 management rounds took 12.0s (rounds at [1.5160039765760303e-06, 12.001088675009669, 12.001343092008028])
 
 ======================================================================
 FAIL: test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 207, in test_stale_result_discarded
+  File "test_notice_worker.py", line 247, in test_stale_result_discarded
     self.need_c(); clock = [1000.0]; self.module._tg_poll_clock = lambda: clock[0]
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -202,7 +306,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 245, in test_stuck_worker_detected_and_replaced
+  File "test_notice_worker.py", line 285, in test_stuck_worker_detected_and_replaced
     self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -214,7 +318,7 @@ AssertionError: B: no isolated worker (feature absent in this candidate)
 FAIL: test_worker_crash_restart_and_unknown (__main__.ShortTests.test_worker_crash_restart_and_unknown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_notice_worker.py", line 225, in test_worker_crash_restart_and_unknown
+  File "test_notice_worker.py", line 265, in test_worker_crash_restart_and_unknown
     self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2
     ~~~~~~~~~~~^^
   File "test_notice_worker.py", line 102, in need_c
@@ -235,8 +339,8 @@ Traceback (most recent call last):
 AssertionError: B: no isolated worker (feature absent in this candidate)
 
 ----------------------------------------------------------------------
-Ran 24 tests in 24.172s
+Ran 32 tests in 24.211s
 
-FAILED (failures=18)
+FAILED (failures=26)
 exit=1
-end 2026-11-28T22:48:33Z
+end 2026-11-29T00:40:36Z

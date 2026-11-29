@@ -1,4 +1,4 @@
-start 2026-11-28T22:47:57Z
+start 2026-11-29T00:40:00Z
 test_control_attributed_loss_counts_toward_limit (__main__.DailyLoss.test_control_attributed_loss_counts_toward_limit) ... ok
 test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted (__main__.DailyLoss.test_earlier_same_coin_closed_loss_not_matched_is_unknown_not_undercounted) ... ok
 test_external_evidence_insufficient_size_is_unknown (__main__.DailyLoss.test_external_evidence_insufficient_size_is_unknown) ... ok
@@ -27,8 +27,8 @@ test_span_entirely_before_window_does_not_block (__main__.FillWindow.test_span_e
 test_unfilled_foreign_order_with_missing_times_does_not_block (__main__.FillWindow.test_unfilled_foreign_order_with_missing_times_does_not_block) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.004s
+Ran 26 tests in 0.003s
 
 OK
 exit=0
-end 2026-11-28T22:47:57Z
+end 2026-11-29T00:40:00Z

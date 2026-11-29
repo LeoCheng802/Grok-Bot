@@ -1,4 +1,4 @@
-start 2026-11-28T22:47:59Z
+start 2026-11-29T00:40:01Z
 test_429_retry_after_and_success_receipt (__main__.Notifications.test_429_retry_after_and_success_receipt) ... ok
 test_close_is_distinct_from_fill_and_deduplicated (__main__.Notifications.test_close_is_distinct_from_fill_and_deduplicated) ... ok
 test_config_aliases_disabled_and_topic (__main__.Notifications.test_config_aliases_disabled_and_topic) ... ok
@@ -21,8 +21,8 @@ test_short_ownership_excludes_foreign_order (__main__.Notifications.test_short_o
 test_test_command_checks_bot_then_sends_without_exchange (__main__.Notifications.test_test_command_checks_bot_then_sends_without_exchange) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.212s
+Ran 20 tests in 0.183s
 
 OK
 exit=0
-end 2026-11-28T22:47:59Z
+end 2026-11-29T00:40:02Z

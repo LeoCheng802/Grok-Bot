@@ -202,6 +202,46 @@ class Tests:
         self.assertGreaterEqual(w.counts['dropped_requests'], 1); self.assertLessEqual(w.requests.qsize(), 1)
         self.assertTrue(any('未知' in str(c.args[0]) for c in self.warn.call_args_list))
         self.assertEqual(self.r.db.execute('select count(*) from order_notices where terminal=0').fetchone()[0], 3)
+    # 4b. result-queue drops are surfaced (counter is read and warned), never blocking the worker or main loop
+    def test_result_queue_drop_is_counted_and_warned(self):
+        self.need_c(); m = self.module; m.TG_POLL_QUEUE_MAX = 1
+        m._telegram_poll_orders(self.trading); w = self.worker()          # creates the worker; nothing is due yet
+        self.assertIsNotNone(w); rows = [self.row(1), self.row(2)]
+        self.answer({r['ordId']: r for r in rows})
+        w.submit('o1', {k: rows[0].get(k, '') for k in ('ordId', 'instId', 'clOrdId', 'side', 'posSide', 'tdMode')})
+        self.assertTrue(wait_until(lambda: w.results.qsize() == 1))
+        w.submit('o2', {k: rows[1].get(k, '') for k in ('ordId', 'instId', 'clOrdId', 'side', 'posSide', 'tdMode')})
+        self.assertTrue(wait_until(lambda: w.beat['dropped_results'] >= 1))   # worker dropped it instead of waiting
+        self.assertTrue(w.thread.is_alive())
+        m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.counts['dropped_results'], 1)
+        self.assertTrue(any('丟棄' in str(c.args[0]) for c in self.warn.call_args_list))
+        self.assertIn('o2', w.pending)                  # no result -> later marked unknown by the watchdog, notification only
+        self.assertEqual(w.new_result_drops(), 0)       # delta semantics: not re-reported
+    # 2b. properties of the three old tests' later assertions (they stop at the first failing assertion on C):
+    #     test_poll_failure_returns_and_is_read_only (rest), test_reconciliation_uses_exact_order_get_only (rest)
+    def test_failed_queries_keep_three_orders_open_read_only(self):
+        from urllib.parse import urlparse, parse_qs
+        self.need_c(); self.poison_trading(); self.register(3)
+        self.t.behave = lambda method, url: (200, {'code': '1', 'msg': 'synthetic failure', 'data': []})
+        self.settle()                                                  # must not raise into the management loop
+        calls = self.order_calls(); self.assertEqual(len(calls), 3)
+        for c in calls:
+            self.assertEqual(c['method'], 'GET'); self.assertIsNone(c['data'])
+            u = urlparse(c['url']); self.assertEqual(u.path, '/api/v5/trade/order')
+            self.assertEqual(set(parse_qs(u.query)), {'instId', 'ordId'})
+            self.assertEqual(parse_qs(u.query)['instId'], ['TEST-USDT-SWAP'])   # exact instId, as in the old reconciliation test
+        self.assertEqual(sorted(parse_qs(urlparse(c['url']).query)['ordId'][0] for c in calls), ['o1', 'o2', 'o3'])
+        self.assertEqual(self.r.db.execute('select count(*) from order_notices where terminal=0').fetchone()[0], 3)
+        kinds = [k.split(':')[0] for k in self.keys()]
+        self.assertNotIn('canceled', kinds); self.assertNotIn('cancel-filled', kinds)
+    def test_reconciliation_exact_get_and_foreign_or_mismatch_ignored(self):
+        self.need_c(); row = self.register(1)[0]
+        self.answer({'o1': dict(row, state='canceled', clOrdId='foreign')}); self.settle()   # identity mismatch
+        self.assertNotIn('canceled:o1', self.keys())
+        self.due(); self.answer({'o1': dict(row, state='canceled')}); self.settle()
+        self.assertIn('canceled:o1', self.keys())
+        calls = self.order_calls(); self.assertTrue(all(c['method'] == 'GET' for c in calls))
     # 5. freshness: stale result discarded -> UNKNOWN, no notice from it
     def test_stale_result_discarded(self):
         self.need_c(); clock = [1000.0]; self.module._tg_poll_clock = lambda: clock[0]
@@ -253,6 +293,24 @@ class Tests:
         self.release.set(); first.join(3)
         self.assertEqual(old_results.qsize(), 0)          # abandoned generation publishes nothing
         m._telegram_poll_orders(self.trading); self.assertNotIn('canceled:o1', self.keys())
+    # 6c. restart schedule with a fake clock: first restart immediate, then gaps 5/10/20/40 s, 5 restarts max (6 generations)
+    def test_restart_schedule_fake_clock(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        self.assertEqual((m.TG_POLL_MAX_RESTARTS, m.TG_POLL_RESTART_BACKOFF_SECONDS), (5, 5.0))
+        m._telegram_poll_orders(self.trading); w = self.worker(); generations = [w.thread]
+        self.assertEqual(w.next_restart, 0.0)
+        def kill_and_supervise(at):
+            clock[0] = 1000.0 + at; before = w.restarts
+            w.thread = threading.Thread(target=lambda: None)          # never started -> reported dead
+            w.supervise()
+            if w.restarts != before: generations.append(w.thread)
+            return w.restarts - before
+        offsets = [(0, 1), (4.9, 0), (5, 1), (14.9, 0), (15, 1), (34.9, 0), (35, 1), (74.9, 0), (75, 1), (154.9, 0), (155, 0), (5000, 0)]
+        for at, expected in offsets: self.assertEqual(kill_and_supervise(at), expected, f'at +{at}s')
+        self.assertEqual(w.restarts, 5); self.assertTrue(w.disabled); self.assertEqual(len(generations), 6)
+        self.assertEqual(w.next_restart, 1000.0 + 75 + 80)             # the 80 s written on the 5th restart never allows a 6th
+        for g in generations[1:]: self.assertTrue(g.daemon)
+        w.thread = generations[-1]                                      # drop the never-started stand-in so teardown can join
     # 7. rate cap + 429/50011 backoff: worker spaces queries; during backoff it sends nothing
     def test_rate_cap_and_rate_limit_backoff(self):
         self.need_c(); m = self.module; m.TG_POLL_RATE_PER_SECOND = 4.0

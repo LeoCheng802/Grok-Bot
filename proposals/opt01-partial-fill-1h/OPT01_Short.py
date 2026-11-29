@@ -2941,7 +2941,8 @@ def _init_telegram(worker=True):
 # 4. 逾時與重啟：單次查單逾時 2 秒，但它不是硬上限（DNS、分段讀取可超過）；watchdog 偵測卡住或死掉的 worker，
 #    有限次、遞增間隔重啟。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
 #    不回寫保護、對帳、日虧或任何交易狀態，也不觸發任何交易動作。
-# 5. 速率：worker 每秒最多 1 筆查單（遠低於 OKX 查單限額），遇 429／50011／50061 遞增退避，避免擠占交易請求。
+# 5. 速率：每個 worker 世代每秒最多 1 筆查單，遇 429／50011／50061 遞增退避；與交易共用同一把 API key，沒有全域協調，只降低擠占機率。
+# 6. 舊的同步 _TelegramReporter.poll_orders 原封保留作為 B 的相容參考（舊測試仍呼叫它）；C 的主路徑（_telegram_poll_orders）不使用它。
 import queue as _tg_queue
 import atexit as _tg_atexit
 
@@ -2976,13 +2977,14 @@ class _TelegramPollWorker:
         self.pending = {}      # main thread only: ord_id -> (req_id, identity, submitted_at)
         self.unknown = []      # main thread only: (ord_id, reason)
         self.counts = dict(submitted=0, dropped_requests=0, superseded=0, stale=0, duplicate=0,
-                           unknown=0, restarts=0, rate_limited=0)
+                           unknown=0, restarts=0, rate_limited=0, dropped_results=0)
         self.restarts, self.next_restart, self.disabled = 0, 0.0, False
         self.thread = None
         self._start()
 
     def _start(self):
         self.stop = _tg_threading.Event()
+        self._drops_seen = 0   # main thread only: part of this generation's beat['dropped_results'] already counted
         self.requests = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
         self.results = _tg_queue.Queue(maxsize=TG_POLL_QUEUE_MAX)
         self.beat = {'busy_since': None, 'dropped_results': 0}
@@ -3098,6 +3100,13 @@ class _TelegramPollWorker:
                 self.pending.pop(oid, None)
                 out.append((oid, slot[1], res.get('row')))
 
+    def new_result_drops(self):
+        """Main thread: result-queue drops (counted by the worker) since the last call; shown to the user, not silent."""
+        total = int(self.beat.get('dropped_results', 0))
+        delta, self._drops_seen = total - self._drops_seen, total
+        self.counts['dropped_results'] += max(delta, 0)
+        return max(delta, 0)
+
     def take_unknown(self):
         items, self.unknown = self.unknown, []
         return items
@@ -3147,6 +3156,9 @@ def _telegram_poll_orders(client):
             reporter.poll_apply(identity, row)
         for oid, identity in reporter.poll_snapshot(TG_POLL_SNAPSHOT_LIMIT):
             worker.submit(oid, identity)
+        drops = worker.new_result_drops()
+        if drops:
+            reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
         for oid, reason in worker.take_unknown():
             reporter.poll_unknown(oid, reason)
     except Exception as exc:

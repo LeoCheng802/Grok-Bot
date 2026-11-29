@@ -1,4 +1,4 @@
-start 2026-11-28T22:47:58Z
+start 2026-11-29T00:40:01Z
 test_before_deadline_no_write (__main__.Tests.test_before_deadline_no_write) ... ok
 test_cancel_ack_not_final_does_not_protect (__main__.Tests.test_cancel_ack_not_final_does_not_protect) ... ok
 test_cancel_failure_keeps_halt (__main__.Tests.test_cancel_failure_keeps_halt) ... ok
@@ -34,8 +34,8 @@ test_timeout_unknown_never_resubmitted (__main__.Tests.test_timeout_unknown_neve
 test_unfilled_keeps_old_expiry (__main__.Tests.test_unfilled_keeps_old_expiry) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.182s
+Ran 33 tests in 0.165s
 
 OK
 exit=0
-end 2026-11-28T22:47:59Z
+end 2026-11-29T00:40:01Z

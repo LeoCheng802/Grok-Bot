@@ -1,4 +1,4 @@
-start 2026-11-28T22:47:57Z
+start 2026-11-29T00:40:00Z
 test_control_attributed_loss_over_limit_blocks_in_any_version (__main__.NegativePnl.test_control_attributed_loss_over_limit_blocks_in_any_version) ... ok
 test_excluded_same_coin_negative_overlap_must_not_undercount (__main__.NegativePnl.test_excluded_same_coin_negative_overlap_must_not_undercount) ... ok
 test_ledger_entry_without_status_and_created_time_halts (__main__.NegativePnl.test_ledger_entry_without_status_and_created_time_halts) ... ok
@@ -19,4 +19,4 @@ OBS created_missing_page2: pages=2 pnl_ok=False matched=None excluded=None error
 
 OBS excluded_negative_page2: pages=2 pnl_ok=False pnl=None excluded=None blocked=True error='excluded_position_not_proven_external'
 exit=0
-end 2026-11-28T22:47:57Z
+end 2026-11-29T00:40:00Z
