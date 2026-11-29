@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
 ZERO = D(0)
 # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
 VERSION = SR.SR_VERSION
-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C5'
+DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C6'
 STRATEGY = SR.strategy_for_prefix(PREFIX)
 
 # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
@@ -1692,6 +1692,7 @@ TG_POLL_MAX_LINGERING = 5                 # 被放棄、仍未結束的舊世代
 TG_POLL_ALERT_INTERVAL_SECONDS = 1800.0   # 停用或降級期間，每個固定時間桶最多寫一則告警到 outbox（相鄰兩桶交界可能前後緊接；寫入 outbox 不等於已送達）
 TG_POLL_RESTART_BACKOFF_SECONDS = 5.0     # 重啟間隔起點，每次加倍
 TG_POLL_JOIN_SECONDS = 1.0                # 關閉時最多等 worker 多久
+TG_POLL_LOCK_SKIP_WARN = 3                # C6：補查入口連續幾輪拿不到通知鎖就回報降級並發本機 console 警示（鎖外、不碰 SQLite）
 _tg_poll_clock = time.monotonic
 _TG_POLL_WORKER = None
 
@@ -1744,6 +1745,7 @@ class _TelegramPollWorker:
         self.restart_times, self.abandoned = [], []   # main thread only: sliding window; stuck generations still alive
         self.disabled, self.disabled_reason, self.closed, self.last_exit = False, '', False, ''
         self._unreported_drops = 0
+        self.lock_skip_streak, self.lock_warn_bucket = 0, None   # main thread only (C6): consecutive notice-lock skips
         self.thread = None
         self._start()
 
@@ -1866,6 +1868,8 @@ class _TelegramPollWorker:
             return ('disabled', self.disabled_reason)
         if self.stop.is_set():
             return ('degraded', self.last_exit or 'worker-restarting')
+        if self.lock_skip_streak >= TG_POLL_LOCK_SKIP_WARN:   # C6: the poll entry keeps losing the notice lock
+            return ('degraded', 'notice-lock-busy')
         if any(_tg_poll_clock() - t < TG_POLL_RESTART_WINDOW_SECONDS for t in self.restart_times):
             return ('degraded', self.last_exit or 'worker-restarted')
         return None
@@ -1936,10 +1940,11 @@ _TG_POLL_RECOVERY = {
     'lingering-threads': '恢復條件：被放棄的舊查單執行緒仍卡住且已達上限；要等這些舊執行緒結束（數量低於上限）才會再重啟，不會因時間視窗過去而自動恢復；若一直卡住就一直停用，直到程式重啟。',
     'restart-backoff': '恢復條件：停用上限已解除，等重啟退避時間到後由 watchdog 重啟。',
     'client-init-failed': '狀態：建立唯讀查單連線失敗；watchdog 依退避重試，視窗內失敗達上限後改為停用（restart-limit）。',
+    'notice-lock-busy': '狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的第一輪才恢復收取、交出與寫入告警。鎖被占用期間無法寫入本告警，只能顯示本機 console 警示。',
 }
 
 
-def _tg_poll_alert_text(name, health):
+def _tg_poll_alert_text(name, health, recent_restart=False):
     """C5: alert body with a recovery condition that matches the reason (no blanket 'resumes after the window')."""
     kind, reason = health[0], str(health[1])
     if kind == 'disabled':
@@ -1948,6 +1953,9 @@ def _tg_poll_alert_text(name, health):
     else:
         state = '降級（worker 曾失效，已或正在重啟）'
         recovery = _TG_POLL_RECOVERY.get(reason, '狀態：watchdog 依退避重啟 worker；視窗內重啟次數用完會改為停用。')
+        if recent_restart:   # C6: worker running again; degraded only because a restart is still inside the 30-min window
+            recovery += ('\n目前 worker 執行中；這則是因為最近 30 分鐘視窗內曾重啟（原因見上）。視窗內每個時間桶都可能再發一則，'
+                         '不代表現在仍故障；最後一次重啟滿 30 分鐘後停止。')
     return (name+'｜掛撤單通知補查'+state+'\n原因：'+reason+'\n'+recovery+
             '\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。'
             '\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。'
@@ -1988,7 +1996,21 @@ def _telegram_poll_orders(client):
         # 這只涵蓋補查入口；交易路徑上的 observe_order／cancel_reply／order／closed 仍會等同一把鎖（既有行為，未修）。
         if not reporter.lock.acquire(blocking=False):
             worker.counts['lock_skipped'] += 1
+            worker.lock_skip_streak += 1
+            if worker.lock_skip_streak >= TG_POLL_LOCK_SKIP_WARN:
+                # C6：鎖外的本機警示（不碰通知鎖與 SQLite）；每次跨過門檻一則，之後每個固定時間桶最多一則
+                bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
+                if bucket != worker.lock_warn_bucket:
+                    worker.lock_warn_bucket = bucket
+                    try:
+                        reporter.warn(reporter.name+'｜掛撤單通知補查已連續 '+str(worker.lock_skip_streak)+
+                                      ' 輪拿不到通知鎖而略過（notice-lock-busy）。鎖空出前無法寫入 Telegram 告警，只能顯示這則本機警示；'
+                                      '交易路徑上的通知掛鉤仍可能等同一把鎖。')
+                    except Exception:
+                        pass
             return
+        lock_was_busy = worker.lock_skip_streak >= TG_POLL_LOCK_SKIP_WARN
+        worker.lock_skip_streak, worker.lock_warn_bucket = 0, None
         try:
             for _oid, identity, row in worker.drain():
                 reporter.poll_apply(identity, row)
@@ -1999,10 +2021,12 @@ def _telegram_poll_orders(client):
                 reporter._warn('Telegram 補查結果佇列已滿，丟棄 '+str(drops)+' 筆結果；相關單將標成未知，稍後重查。')
             for oid, reason in worker.take_unknown():
                 reporter.poll_unknown(oid, reason)
-            health = worker.health()
+            health = worker.health() or (('degraded', 'notice-lock-busy') if lock_was_busy else None)
             if health:   # 停用或降級期間每個固定時間桶最多一則（insert or ignore 去重；交界處可能緊接），寫進既有 outbox，由發送執行緒送出，不保證送達
                 bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
-                reporter.event('poll-alert:'+health[0]+':'+str(bucket), _tg_poll_alert_text(reporter.name, health))
+                recent = (health[0] == 'degraded' and health[1] != 'notice-lock-busy' and not worker.stop.is_set()
+                          and worker.thread is not None and worker.thread.is_alive())
+                reporter.event('poll-alert:'+health[0]+':'+str(bucket), _tg_poll_alert_text(reporter.name, health, recent))
         finally:
             reporter.lock.release()
     except Exception as exc:

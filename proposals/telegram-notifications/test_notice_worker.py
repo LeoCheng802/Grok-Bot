@@ -706,7 +706,10 @@ class Tests:
                 self.assertEqual(lim.backoff, 0.0)
                 self.assertTrue(all(c['method'] == 'GET' and c['thread'] != MAIN for c in self.order_calls()))
     # C5I-4. notice lock busy: the round is skipped without waiting, the watchdog still runs (supervise is before the
-    # lock), health reports the state, the alert and UNKNOWN warnings are deferred to the next round that gets the lock.
+    # lock), the outbox alert and the UNKNOWN warnings are deferred to the next round that gets the lock.
+    # Correction (C6): on 799f22ab/2b3f8b47 the 'degraded' health seen here came only from the restart inside the window,
+    # not from the lock skips. Since C6, 3 consecutive skips report ('degraded', 'notice-lock-busy') and print one
+    # console warning outside the lock; see test_c6_lock_held_20_rounds_is_surfaced.
     def test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred(self):
         self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
         row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
@@ -722,9 +725,11 @@ class Tests:
                 start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
                 self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s')
             self.assertEqual(w.counts['lock_skipped'], 3); self.assertEqual(w.restarts, 1)   # watchdog ran without the lock
-            self.assertTrue(w.thread.is_alive()); self.assertEqual(w.health(), ('degraded', 'worker-dead'))
+            self.assertTrue(w.thread.is_alive()); self.assertEqual(w.health(), ('degraded', 'notice-lock-busy'))   # C6
             self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])   # alert needs the lock: deferred
-            self.assertTrue(w.unknown); self.assertEqual(self.warn.call_count, 0)           # UNKNOWN queued, not yet reported
+            self.assertTrue(w.unknown)                                                      # UNKNOWN queued, not yet reported
+            warned = [str(c.args[0]) for c in self.warn.call_args_list]
+            self.assertEqual(len(warned), 1); self.assertIn('notice-lock-busy', warned[0])  # only the out-of-lock console warning
         finally:
             done.set()
         self.assertTrue(wait_until(lambda: self.r.lock.acquire(blocking=False) and (self.r.lock.release() or True), 2.0))
@@ -817,6 +822,55 @@ class Tests:
         for c in self.t.calls:
             self.assertEqual((c['method'], urlparse(c['url']).path, c['data']), ('GET', '/api/v5/trade/order', None))
             self.assertNotEqual(c['thread'], MAIN)
+
+    # ======================= C6 (復盤 review of 799f22ab, N2 + info) =======================
+    # C6-1. 復盤's repro: another thread holds the notice lock for good, 20 rounds, no restart. Before C6: 20 silent
+    # skips, 0 warnings, health() None, and the alert (written inside the lock) can never be written. Now: each round
+    # still returns at once, the 3rd consecutive skip reports ('degraded','notice-lock-busy') and prints ONE console
+    # warning from outside the lock (no SQLite), at most one more per fixed time bucket; once the lock is free the next
+    # round writes the outbox alert with the lock-specific recovery text (outbox only; Telegram delivery not verified).
+    def test_c6_lock_held_20_rounds_is_surfaced(self):
+        self.need_c(); m = self.module; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker(); self.warn.reset_mock()
+        held, done = threading.Event(), threading.Event()
+        def holder():
+            with self.r.lock: held.set(); done.wait(30)
+        threading.Thread(target=holder, daemon=True).start(); self.assertTrue(held.wait(2))
+        self.db_uses.clear(); real = time.time
+        try:
+            for i in range(20):
+                if i == 10: time.time = lambda: real() + m.TG_POLL_ALERT_INTERVAL_SECONDS   # next fixed bucket
+                start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
+                self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s')
+            self.assertEqual(w.counts['lock_skipped'], 20); self.assertEqual(w.restarts, 0)
+            lock_warnings = [str(c.args[0]) for c in self.warn.call_args_list if '通知鎖' in str(c.args[0])]
+            self.assertEqual(len(lock_warnings), 2, f'console warnings about the busy notice lock: {lock_warnings}')
+            self.assertIn('notice-lock-busy', lock_warnings[0]); self.assertIn('連續 3 輪', lock_warnings[0])
+            self.assertEqual(w.health(), ('degraded', 'notice-lock-busy'))
+            self.assertEqual(self.db_uses, [])                                            # skipped rounds never touch SQLite
+            self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])  # cannot be written while held
+        finally:
+            time.time = real; done.set()
+        self.assertTrue(wait_until(lambda: self.r.lock.acquire(blocking=False) and (self.r.lock.release() or True), 2.0))
+        m._telegram_poll_orders(self.trading)
+        bodies = [b for k, b in self.r.db.execute('select id, body from outbox') if k.startswith('poll-alert:degraded:')]
+        self.assertEqual(len(bodies), 1); self.assertIn('notice-lock-busy', bodies[0])
+        self.assertIn('鎖被占用期間無法寫入本告警', bodies[0]); self.assertIn('不保證送達', bodies[0])
+        self.assertEqual(w.lock_skip_streak, 0); self.assertIsNone(w.health())         # recovered, no restart in window
+    # C6-2 (info item, kept conservative): after one restart the worker runs again but health() stays 'degraded' while
+    # the restart is inside the 30-min window, so the next time bucket gets one more degraded alert. Kept; the alert now
+    # says the worker is running and why the alert repeats. Wording test (fails on 2b3f8b47 only because the text is new).
+    def test_c6_recent_restart_alert_says_worker_running(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        self._kill(w); m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.restarts, 1); self.assertTrue(w.thread.is_alive())
+        real = time.time; time.time = lambda: real() + m.TG_POLL_ALERT_INTERVAL_SECONDS
+        try: m._telegram_poll_orders(self.trading)
+        finally: time.time = real
+        bodies = [b for k, b in self.r.db.execute('select id, body from outbox') if k.startswith('poll-alert:degraded:')]
+        self.assertEqual(len(bodies), 2)                                                # one per fixed bucket, documented
+        for b in bodies: self.assertIn('最近 30 分鐘視窗內曾重啟', b); self.assertIn('不代表現在仍故障', b)
 
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass
