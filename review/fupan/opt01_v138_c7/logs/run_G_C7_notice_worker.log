@@ -1,0 +1,226 @@
+================================================================================
+G C7 131845af: test_notice_worker (official entry; strategy-group claim 82/82)
+================================================================================
+START_UTC: 2026-11-29 04:25:56 UTC
+START_EPOCH: 1795926356
+HOST_DATE_TAIPEI: 2026-11-29 12:25:56 CST
+workdir: <WORK>/work_C7_tree
+pinned_commit: 131845af647846464e32730b7c7c64640166f391
+command: proposals/telegram-notifications/test_notice_worker.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_C7_tree
+TMPDIR=<WORK>/tmp_work_C7_tree
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+3caebdde688b55ecc44b60f31805df947ed440ed2b5c47f82f06bd300de9d682  <WORK>/work_C7_tree/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_C7_tree/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_C7_tree/proposals/long02-notifications/long02_risk.py
+f8396be95b9064ce4aa537fd6f5bb58566fdaaa2202134fa54c263fadebe1024  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_C7_tree/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_C7_tree/proposals/telegram-notifications/README.md
+13bbb0743cc5f925ec4b39fb5a810ce3c137ed184ef659dd126fcee8c2a2035b  <WORK>/work_C7_tree/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_C7_tree/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_C7_tree/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_C7_tree/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+120726 <WORK>/work_C7_tree/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_C7_tree/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_C7_tree/proposals/long02-notifications/long02_risk.py
+182820 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_C7_tree/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_C7_tree/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_C7_tree/proposals/telegram-notifications/README.md
+ 77754 <WORK>/work_C7_tree/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_C7_tree/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_C7_tree/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_C7_tree/proposals/telegram-notifications/test_telegram.py
+501191 total
+
+----- confirm no config/token in workdir -----
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1071476 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_C7_tree
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_C7_tree
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_C7_tree
+argv: proposals/telegram-notifications/test_notice_worker.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+test_c2_client_init_failure_restarts_and_alerts (__main__.LongTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.LongTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.LongTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.LongTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.LongTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.LongTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.LongTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.LongTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.LongTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.LongTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.LongTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_c5i_client_init_failure_then_recovers (__main__.LongTests.test_c5i_client_init_failure_then_recovers) ... ok
+test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred (__main__.LongTests.test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred) ... ok
+test_c5i_management_loop_calls_poll_entry (__main__.LongTests.test_c5i_management_loop_calls_poll_entry) ... ok
+test_c5i_poll_entry_never_raises_and_releases_lock (__main__.LongTests.test_c5i_poll_entry_never_raises_and_releases_lock) ... ok
+test_c5i_rate_limit_codes_survive_restart (__main__.LongTests.test_c5i_rate_limit_codes_survive_restart) ... ok
+test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer (__main__.LongTests.test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer) ... ok
+test_c6_lock_held_20_rounds_is_surfaced (__main__.LongTests.test_c6_lock_held_20_rounds_is_surfaced) ... ok
+test_c6_recent_restart_alert_says_worker_running (__main__.LongTests.test_c6_recent_restart_alert_says_worker_running) ... ok
+test_c7_alternating_miss_win_one_warning_per_bucket (__main__.LongTests.test_c7_alternating_miss_win_one_warning_per_bucket) ... ok
+test_c7_failed_console_output_not_counted_as_shown (__main__.LongTests.test_c7_failed_console_output_not_counted_as_shown) ... ok
+test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key (__main__.LongTests.test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key) ... ok
+test_c7_lock_busy_summary_survives_restart_precedence (__main__.LongTests.test_c7_lock_busy_summary_survives_restart_precedence) ... ok
+test_c7_second_episode_same_bucket_kept_pending (__main__.LongTests.test_c7_second_episode_same_bucket_kept_pending) ... ok
+test_c7_slow_real_console_does_not_block_poll_round (__main__.LongTests.test_c7_slow_real_console_does_not_block_poll_round) ... [2026-11-29 12:25:58 CST] 多單｜掛撤單通知補查已連續 3 輪拿不到通知鎖而略過（notice-lock-busy）。鎖空出前無法寫入 Telegram 告警，只能顯示這則本機警示；交易路徑上的通知掛鉤仍可能等同一把鎖。
+ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.LongTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.LongTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.LongTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.LongTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.LongTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.LongTests.test_worker_uses_own_client_get_only) ... ok
+test_c2_client_init_failure_restarts_and_alerts (__main__.ShortTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.ShortTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.ShortTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.ShortTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.ShortTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.ShortTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.ShortTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.ShortTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.ShortTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.ShortTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.ShortTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_c5i_client_init_failure_then_recovers (__main__.ShortTests.test_c5i_client_init_failure_then_recovers) ... ok
+test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred (__main__.ShortTests.test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred) ... ok
+test_c5i_management_loop_calls_poll_entry (__main__.ShortTests.test_c5i_management_loop_calls_poll_entry) ... ok
+test_c5i_poll_entry_never_raises_and_releases_lock (__main__.ShortTests.test_c5i_poll_entry_never_raises_and_releases_lock) ... ok
+test_c5i_rate_limit_codes_survive_restart (__main__.ShortTests.test_c5i_rate_limit_codes_survive_restart) ... ok
+test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer (__main__.ShortTests.test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer) ... ok
+test_c6_lock_held_20_rounds_is_surfaced (__main__.ShortTests.test_c6_lock_held_20_rounds_is_surfaced) ... ok
+test_c6_recent_restart_alert_says_worker_running (__main__.ShortTests.test_c6_recent_restart_alert_says_worker_running) ... ok
+test_c7_alternating_miss_win_one_warning_per_bucket (__main__.ShortTests.test_c7_alternating_miss_win_one_warning_per_bucket) ... ok
+test_c7_failed_console_output_not_counted_as_shown (__main__.ShortTests.test_c7_failed_console_output_not_counted_as_shown) ... ok
+test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key (__main__.ShortTests.test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key) ... ok
+test_c7_lock_busy_summary_survives_restart_precedence (__main__.ShortTests.test_c7_lock_busy_summary_survives_restart_precedence) ... ok
+test_c7_second_episode_same_bucket_kept_pending (__main__.ShortTests.test_c7_second_episode_same_bucket_kept_pending) ... ok
+test_c7_slow_real_console_does_not_block_poll_round (__main__.ShortTests.test_c7_slow_real_console_does_not_block_poll_round) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.ShortTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.ShortTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.ShortTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.ShortTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.ShortTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.ShortTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.ShortTests.test_worker_uses_own_client_get_only) ... ok
+
+----------------------------------------------------------------------
+Ran 82 tests in 15.306s
+
+OK
+===== unittest end rc=0 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:25 .
+drwxr-xr-x 12 root root 4096 Nov 29 04:26 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:26 .
+drwxr-xr-x 12 root root 4096 Nov 29 04:26 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=0
+END_UTC: 2026-11-29 04:26:12 UTC
+END_EPOCH: 1795926372
+END_DATE_TAIPEI: 2026-11-29 12:26:12 CST

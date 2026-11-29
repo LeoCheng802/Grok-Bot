@@ -1,0 +1,136 @@
+================================================================================
+G C7: neg
+================================================================================
+START_UTC: 2026-11-29 04:26:13 UTC
+START_EPOCH: 1795926373
+HOST_DATE_TAIPEI: 2026-11-29 12:26:13 CST
+workdir: <WORK>/work_C7_flat
+pinned_commit: 131845af647846464e32730b7c7c64640166f391
+command: -m unittest test_regress_v135_neg -v
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_C7_flat
+TMPDIR=<WORK>/tmp_work_C7_flat
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+3caebdde688b55ecc44b60f31805df947ed440ed2b5c47f82f06bd300de9d682  <WORK>/work_C7_flat/Long02.py
+f8396be95b9064ce4aa537fd6f5bb58566fdaaa2202134fa54c263fadebe1024  <WORK>/work_C7_flat/OPT01_Short.py
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_C7_flat/long02_risk.py
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_C7_flat/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_C7_flat/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_C7_flat/test_regress_v135_neg.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_C7_flat/test_telegram.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_C7_flat/test_time_diagnostics.py
+
+----- wc -c -----
+120726 <WORK>/work_C7_flat/Long02.py
+182820 <WORK>/work_C7_flat/OPT01_Short.py
+ 23679 <WORK>/work_C7_flat/long02_risk.py
+ 16325 <WORK>/work_C7_flat/test_partial_fill.py
+ 13184 <WORK>/work_C7_flat/test_regress_v135.py
+  6707 <WORK>/work_C7_flat/test_regress_v135_neg.py
+ 13288 <WORK>/work_C7_flat/test_telegram.py
+  9963 <WORK>/work_C7_flat/test_time_diagnostics.py
+386692 total
+
+----- confirm no config/token in workdir -----
+Long02.py
+OPT01_Short.py
+long02_risk.py
+test_partial_fill.py
+test_regress_v135.py
+test_regress_v135_neg.py
+test_telegram.py
+test_time_diagnostics.py
+
+----- enter unshare -rn + env -i -----
+PID=1072351 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_C7_flat
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_C7_flat
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_C7_flat
+argv: -m unittest test_regress_v135_neg -v
+test_control_attributed_loss_over_limit_blocks_in_any_version (test_regress_v135_neg.NegativePnl.test_control_attributed_loss_over_limit_blocks_in_any_version) ... ok
+test_excluded_same_coin_negative_overlap_must_not_undercount (test_regress_v135_neg.NegativePnl.test_excluded_same_coin_negative_overlap_must_not_undercount) ... ok
+test_ledger_entry_without_status_and_created_time_halts (test_regress_v135_neg.NegativePnl.test_ledger_entry_without_status_and_created_time_halts) ... ok
+test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note (test_regress_v135_neg.NegativePnl.test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note) ... ok
+test_overlap_on_page_two_ledger_created_time_missing_halts (test_regress_v135_neg.NegativePnl.test_overlap_on_page_two_ledger_created_time_missing_halts) ... ok
+test_overlap_on_page_two_negative_pnl_must_not_undercount (test_regress_v135_neg.NegativePnl.test_overlap_on_page_two_negative_pnl_must_not_undercount) ... ok
+test_page_two_overlap_with_reliable_external_evidence (test_regress_v135_neg.NegativePnl.test_page_two_overlap_with_reliable_external_evidence) ... ok
+test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed (test_regress_v135_neg.NegativePnl.test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+
+OBS excluded_negative_single_page: pnl_ok=False pnl=None excluded=None blocked=True error='excluded_position_not_proven_external'
+
+OBS created_missing_page2: pages=2 pnl_ok=False matched=None excluded=None error='ledger_created_time_missing'
+
+OBS excluded_negative_page2: pages=2 pnl_ok=False pnl=None excluded=None blocked=True error='excluded_position_not_proven_external'
+===== unittest end rc=0 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:26 .
+drwxr-xr-x 14 root root 4096 Nov 29 04:26 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:26 .
+drwxr-xr-x 14 root root 4096 Nov 29 04:26 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=0
+END_UTC: 2026-11-29 04:26:13 UTC
+END_EPOCH: 1795926373
+END_DATE_TAIPEI: 2026-11-29 12:26:13 CST

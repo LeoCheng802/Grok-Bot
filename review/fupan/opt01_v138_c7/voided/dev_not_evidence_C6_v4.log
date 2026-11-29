@@ -1,0 +1,587 @@
+================================================================================
+DEV (not evidence) C6 v4 V4 only
+================================================================================
+START_UTC: 2026-11-29 04:29:59 UTC
+START_EPOCH: 1795926599
+HOST_DATE_TAIPEI: 2026-11-29 12:29:59 CST
+workdir: <WORK>/work_C6_dcx4
+pinned_commit: c1b530bd
+command: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v -k V4
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_C6_dcx4
+TMPDIR=<WORK>/tmp_work_C6_dcx4
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+f7839598f154147acd6a5db96dddac445c2cacdf947dea008ed3c84b83d75600  <WORK>/work_C6_dcx4/d_review.py
+82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133  <WORK>/work_C6_dcx4/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_C6_dcx4/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_C6_dcx4/proposals/long02-notifications/long02_risk.py
+15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_C6_dcx4/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_C6_dcx4/proposals/telegram-notifications/README.md
+13bbb0743cc5f925ec4b39fb5a810ce3c137ed184ef659dd126fcee8c2a2035b  <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+ 77519 <WORK>/work_C6_dcx4/d_review.py
+114596 <WORK>/work_C6_dcx4/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_C6_dcx4/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_C6_dcx4/proposals/long02-notifications/long02_risk.py
+176690 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_C6_dcx4/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_C6_dcx4/proposals/telegram-notifications/README.md
+ 77754 <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_C6_dcx4/proposals/telegram-notifications/test_telegram.py
+566450 total
+
+----- confirm no config/token in workdir -----
+d_review.py
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1076414 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_C6_dcx4
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_C6_dcx4
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_C6_dcx4
+argv: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v -k V4
+test_V4_A_console_thread_count_generations_and_supervisors (__main__.DLong.test_V4_A_console_thread_count_generations_and_supervisors) ... FAIL
+test_V4_B_consumer_stuck_main_bounded_drops_counted (__main__.DLong.test_V4_B_consumer_stuck_main_bounded_drops_counted) ... FAIL
+test_V4_C_lock_held_24h_health_console_per_bucket_summary_after (__main__.DLong.test_V4_C_lock_held_24h_health_console_per_bucket_summary_after) ... FAIL
+test_V4_F1a_real_full_stdout_pipe_main_round_bounded (__main__.DLong.test_V4_F1a_real_full_stdout_pipe_main_round_bounded) ... FAIL
+test_V4_F1b_log_file_fifo_without_reader_main_round_bounded (__main__.DLong.test_V4_F1b_log_file_fifo_without_reader_main_round_bounded) ... FAIL
+test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded (__main__.DLong.test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded) ... FAIL
+test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket (__main__.DLong.test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket) ... FAIL
+test_V4_F3a_always_failing_output_bounded_retries_counted (__main__.DLong.test_V4_F3a_always_failing_output_bounded_retries_counted) ... FAIL
+test_V4_F3b_fail_once_then_shown_once (__main__.DLong.test_V4_F3b_fail_once_then_shown_once) ... FAIL
+test_V4_F4a_restart_precedence_busy_summary_written (__main__.DLong.test_V4_F4a_restart_precedence_busy_summary_written) ... FAIL
+test_V4_F4b_disabled_precedence_busy_summary_written (__main__.DLong.test_V4_F4b_disabled_precedence_busy_summary_written) ... FAIL
+test_V4_F4c_same_bucket_degraded_row_busy_summary_written (__main__.DLong.test_V4_F4c_same_bucket_degraded_row_busy_summary_written) ... FAIL
+test_V4_F4d_summary_bounded_over_1000_episodes (__main__.DLong.test_V4_F4d_summary_bounded_over_1000_episodes) ... FAIL
+test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes (__main__.DLong.test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes) ... FAIL
+test_V4_G1b_first_ts_starts_at_threshold_round (__main__.DLong.test_V4_G1b_first_ts_starts_at_threshold_round)
+Measured fact: the summary's first time is the 3rd skipped round, while skips counts all 3. ... ERROR
+test_V4_G1c_sub_threshold_episodes_not_in_summary (__main__.DLong.test_V4_G1c_sub_threshold_episodes_not_in_summary)
+Measured fact: episodes of 1-2 skips are counted in counts['lock_skipped'] only; no summary, no health, no console. ... ok
+test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits (__main__.DLong.test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits)
+PASS = the defect is REPRODUCED (sentinel dropped, consumer still alive after a bounded join, no counter). ... FAIL
+test_V4_N2_1s_20_rounds_with_console_settle (__main__.DLong.test_V4_N2_1s_20_rounds_with_console_settle) ... ok
+test_V4_N2_5s_warn_raises_settled (__main__.DLong.test_V4_N2_5s_warn_raises_settled) ... FAIL
+test_V4_N2_6s_restart_generation_while_lock_busy_settled (__main__.DLong.test_V4_N2_6s_restart_generation_while_lock_busy_settled) ... ok
+test_V4_A_console_thread_count_generations_and_supervisors (__main__.DShort.test_V4_A_console_thread_count_generations_and_supervisors) ... FAIL
+test_V4_B_consumer_stuck_main_bounded_drops_counted (__main__.DShort.test_V4_B_consumer_stuck_main_bounded_drops_counted) ... FAIL
+test_V4_C_lock_held_24h_health_console_per_bucket_summary_after (__main__.DShort.test_V4_C_lock_held_24h_health_console_per_bucket_summary_after) ... FAIL
+test_V4_F1a_real_full_stdout_pipe_main_round_bounded (__main__.DShort.test_V4_F1a_real_full_stdout_pipe_main_round_bounded) ... FAIL
+test_V4_F1b_log_file_fifo_without_reader_main_round_bounded (__main__.DShort.test_V4_F1b_log_file_fifo_without_reader_main_round_bounded) ... FAIL
+test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded (__main__.DShort.test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded) ... skipped 'OPT01 log() takes no lock; covered by V4_F1a/V4_F1b'
+test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket (__main__.DShort.test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket) ... FAIL
+test_V4_F3a_always_failing_output_bounded_retries_counted (__main__.DShort.test_V4_F3a_always_failing_output_bounded_retries_counted) ... FAIL
+test_V4_F3b_fail_once_then_shown_once (__main__.DShort.test_V4_F3b_fail_once_then_shown_once) ... FAIL
+test_V4_F4a_restart_precedence_busy_summary_written (__main__.DShort.test_V4_F4a_restart_precedence_busy_summary_written) ... FAIL
+test_V4_F4b_disabled_precedence_busy_summary_written (__main__.DShort.test_V4_F4b_disabled_precedence_busy_summary_written) ... FAIL
+test_V4_F4c_same_bucket_degraded_row_busy_summary_written (__main__.DShort.test_V4_F4c_same_bucket_degraded_row_busy_summary_written) ... FAIL
+test_V4_F4d_summary_bounded_over_1000_episodes (__main__.DShort.test_V4_F4d_summary_bounded_over_1000_episodes) ... FAIL
+test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes (__main__.DShort.test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes) ... FAIL
+test_V4_G1b_first_ts_starts_at_threshold_round (__main__.DShort.test_V4_G1b_first_ts_starts_at_threshold_round)
+Measured fact: the summary's first time is the 3rd skipped round, while skips counts all 3. ... ERROR
+test_V4_G1c_sub_threshold_episodes_not_in_summary (__main__.DShort.test_V4_G1c_sub_threshold_episodes_not_in_summary)
+Measured fact: episodes of 1-2 skips are counted in counts['lock_skipped'] only; no summary, no health, no console. ... ok
+test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits (__main__.DShort.test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits)
+PASS = the defect is REPRODUCED (sentinel dropped, consumer still alive after a bounded join, no counter). ... FAIL
+test_V4_N2_1s_20_rounds_with_console_settle (__main__.DShort.test_V4_N2_1s_20_rounds_with_console_settle) ... ok
+test_V4_N2_5s_warn_raises_settled (__main__.DShort.test_V4_N2_5s_warn_raises_settled) ... FAIL
+test_V4_N2_6s_restart_generation_while_lock_busy_settled (__main__.DShort.test_V4_N2_6s_restart_generation_while_lock_busy_settled) ... ok
+
+======================================================================
+ERROR: test_V4_G1b_first_ts_starts_at_threshold_round (__main__.DLong.test_V4_G1b_first_ts_starts_at_threshold_round)
+Measured fact: the summary's first time is the 3rd skipped round, while skips counts all 3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 964, in test_V4_G1b_first_ts_starts_at_threshold_round
+    self.assertEqual(pend['first_ts'], t[2]); self.assertEqual(pend['last_ts'], t[4]); self.assertEqual(pend['skips'], 5)
+                     ~~~~^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_V4_G1b_first_ts_starts_at_threshold_round (__main__.DShort.test_V4_G1b_first_ts_starts_at_threshold_round)
+Measured fact: the summary's first time is the 3rd skipped round, while skips counts all 3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 964, in test_V4_G1b_first_ts_starts_at_threshold_round
+    self.assertEqual(pend['first_ts'], t[2]); self.assertEqual(pend['last_ts'], t[4]); self.assertEqual(pend['skips'], 5)
+                     ~~~~^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_V4_A_console_thread_count_generations_and_supervisors (__main__.DLong.test_V4_A_console_thread_count_generations_and_supervisors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 836, in test_V4_A_console_thread_count_generations_and_supervisors
+    self.assertEqual(n0, base + 1); self.assertEqual(n_gen, base + 1); self.assertEqual(restarts, 6); self.assertEqual(swaps, [base + 1] * 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_V4_B_consumer_stuck_main_bounded_drops_counted (__main__.DLong.test_V4_B_consumer_stuck_main_bounded_drops_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 904, in test_V4_B_consumer_stuck_main_bounded_drops_counted
+    self.assertLess(max(took), 0.5)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 3.0002436359936837 not less than 0.5
+
+======================================================================
+FAIL: test_V4_C_lock_held_24h_health_console_per_bucket_summary_after (__main__.DLong.test_V4_C_lock_held_24h_health_console_per_bucket_summary_after)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 926, in test_V4_C_lock_held_24h_health_console_per_bucket_summary_after
+    self.assertEqual(len(bb), 1); self.assertIn('1 段', bb[0][1]); self.assertIn('共 960 輪', bb[0][1]); self.assertIn('最長連續 960 輪', bb[0][1])
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '1 段' not found in '多單｜掛撤單通知補查降級（worker 曾失效，已或正在重啟）\n原因：notice-lock-busy\n狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的第一輪才恢復收取、交出與寫入告警。鎖被占用期間無法寫入本告警，只能顯示本機 console 警示。\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；每個固定 30 分鐘時間桶最多一則，相鄰兩桶交界可能前後緊接。'
+
+======================================================================
+FAIL: test_V4_F1a_real_full_stdout_pipe_main_round_bounded (__main__.DLong.test_V4_F1a_real_full_stdout_pipe_main_round_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 666, in test_V4_F1a_real_full_stdout_pipe_main_round_bounded
+    self.assertLess(max(took), 0.5); self.assertTrue(shown); self.assertIn('notice-lock-busy'.encode(), bytes(got))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2.001234422001289 not less than 0.5
+
+======================================================================
+FAIL: test_V4_F1b_log_file_fifo_without_reader_main_round_bounded (__main__.DLong.test_V4_F1b_log_file_fifo_without_reader_main_round_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 691, in test_V4_F1b_log_file_fifo_without_reader_main_round_bounded
+    self.assertLess(max(took), 0.5); self.assertIn('notice-lock-busy'.encode(), bytes(got))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2.000236773994402 not less than 0.5
+
+======================================================================
+FAIL: test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded (__main__.DLong.test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 715, in test_V4_F1c_long02_log_and_console_lock_held_main_round_bounded
+    for k, (took, shown) in out.items(): self.assertLess(max(took), 0.5, k); self.assertTrue(shown, k)
+                                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 2.0007120369991753 not less than 0.5 : _log_lock
+
+======================================================================
+FAIL: test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket (__main__.DLong.test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 732, in test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket
+    self.assertEqual(n1, 1); self.assertEqual(n2, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 10 != 1
+
+======================================================================
+FAIL: test_V4_F3a_always_failing_output_bounded_retries_counted (__main__.DLong.test_V4_F3a_always_failing_output_bounded_retries_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 750, in test_V4_F3a_always_failing_output_bounded_retries_counted
+    self.assertIsNone(raised); self.assertEqual(n_same, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(n_next, n_same)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != -1
+
+======================================================================
+FAIL: test_V4_F3b_fail_once_then_shown_once (__main__.DLong.test_V4_F3b_fail_once_then_shown_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 763, in test_V4_F3b_fail_once_then_shown_once
+    self.assertEqual(len(calls), 2); self.assertEqual((st.get('console_output_failed'), st.get('console_output_ok')), (1, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_V4_F4a_restart_precedence_busy_summary_written (__main__.DLong.test_V4_F4a_restart_precedence_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 776, in test_V4_F4a_restart_precedence_busy_summary_written
+    self.assertTrue(bb); self.assertTrue(any(r[2] for r in rows)); self.assertIn('共 5 輪', bb[0][1]); self.assertIn('1 段', bb[0][1])
+    ~~~~~~~~~~~~~~~^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_V4_F4b_disabled_precedence_busy_summary_written (__main__.DLong.test_V4_F4b_disabled_precedence_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 786, in test_V4_F4b_disabled_precedence_busy_summary_written
+    self.assertEqual(h_held[0], 'disabled'); self.assertTrue(any(k.startswith('poll-alert:disabled:') for k in keys)); self.assertTrue(bb)
+                                                                                                                       ~~~~~~~~~~~~~~~^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_V4_F4c_same_bucket_degraded_row_busy_summary_written (__main__.DLong.test_V4_F4c_same_bucket_degraded_row_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 798, in test_V4_F4c_same_bucket_degraded_row_busy_summary_written
+    self.assertEqual(len(first), 1); self.assertIsNone(h0); self.assertEqual(len(bb), 1)
+                                                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_V4_F4d_summary_bounded_over_1000_episodes (__main__.DLong.test_V4_F4d_summary_bounded_over_1000_episodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 816, in test_V4_F4d_summary_bounded_over_1000_episodes
+    self.assertEqual(set(sizes), {5}); self.assertEqual(pend['episodes'], 1000); self.assertEqual(pend['skips'], 3000)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+0
+Items in the second set but not the first:
+5
+
+======================================================================
+FAIL: test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes (__main__.DLong.test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 953, in test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes
+    self.assertEqual(n, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(st.get('console_output_failed'), n)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != -1
+
+======================================================================
+FAIL: test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits (__main__.DLong.test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits)
+PASS = the defect is REPRODUCED (sentinel dropped, consumer still alive after a bounded join, no counter).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 843, in test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits
+    if c is None: self.fail('feature absent in this commit: console consumer')
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: console consumer
+
+======================================================================
+FAIL: test_V4_N2_5s_warn_raises_settled (__main__.DLong.test_V4_N2_5s_warn_raises_settled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 991, in test_V4_N2_5s_warn_raises_settled
+    self.assertIsNone(raised); self.assertEqual(attempts, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(len(ok), 0)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != -1
+
+======================================================================
+FAIL: test_V4_A_console_thread_count_generations_and_supervisors (__main__.DShort.test_V4_A_console_thread_count_generations_and_supervisors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 836, in test_V4_A_console_thread_count_generations_and_supervisors
+    self.assertEqual(n0, base + 1); self.assertEqual(n_gen, base + 1); self.assertEqual(restarts, 6); self.assertEqual(swaps, [base + 1] * 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_V4_B_consumer_stuck_main_bounded_drops_counted (__main__.DShort.test_V4_B_consumer_stuck_main_bounded_drops_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 904, in test_V4_B_consumer_stuck_main_bounded_drops_counted
+    self.assertLess(max(took), 0.5)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 3.000519670997164 not less than 0.5
+
+======================================================================
+FAIL: test_V4_C_lock_held_24h_health_console_per_bucket_summary_after (__main__.DShort.test_V4_C_lock_held_24h_health_console_per_bucket_summary_after)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 926, in test_V4_C_lock_held_24h_health_console_per_bucket_summary_after
+    self.assertEqual(len(bb), 1); self.assertIn('1 段', bb[0][1]); self.assertIn('共 960 輪', bb[0][1]); self.assertIn('最長連續 960 輪', bb[0][1])
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '1 段' not found in '空單｜掛撤單通知補查降級（worker 曾失效，已或正在重啟）\n原因：notice-lock-busy\n狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的第一輪才恢復收取、交出與寫入告警。鎖被占用期間無法寫入本告警，只能顯示本機 console 警示。\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；每個固定 30 分鐘時間桶最多一則，相鄰兩桶交界可能前後緊接。'
+
+======================================================================
+FAIL: test_V4_F1a_real_full_stdout_pipe_main_round_bounded (__main__.DShort.test_V4_F1a_real_full_stdout_pipe_main_round_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 666, in test_V4_F1a_real_full_stdout_pipe_main_round_bounded
+    self.assertLess(max(took), 0.5); self.assertTrue(shown); self.assertIn('notice-lock-busy'.encode(), bytes(got))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2.000409506013966 not less than 0.5
+
+======================================================================
+FAIL: test_V4_F1b_log_file_fifo_without_reader_main_round_bounded (__main__.DShort.test_V4_F1b_log_file_fifo_without_reader_main_round_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 691, in test_V4_F1b_log_file_fifo_without_reader_main_round_bounded
+    self.assertLess(max(took), 0.5); self.assertIn('notice-lock-busy'.encode(), bytes(got))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 2.0008983599982457 not less than 0.5
+
+======================================================================
+FAIL: test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket (__main__.DShort.test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 732, in test_V4_F2_flap_10x_same_bucket_one_warning_then_one_per_new_bucket
+    self.assertEqual(n1, 1); self.assertEqual(n2, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 10 != 1
+
+======================================================================
+FAIL: test_V4_F3a_always_failing_output_bounded_retries_counted (__main__.DShort.test_V4_F3a_always_failing_output_bounded_retries_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 750, in test_V4_F3a_always_failing_output_bounded_retries_counted
+    self.assertIsNone(raised); self.assertEqual(n_same, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(n_next, n_same)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != -1
+
+======================================================================
+FAIL: test_V4_F3b_fail_once_then_shown_once (__main__.DShort.test_V4_F3b_fail_once_then_shown_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 763, in test_V4_F3b_fail_once_then_shown_once
+    self.assertEqual(len(calls), 2); self.assertEqual((st.get('console_output_failed'), st.get('console_output_ok')), (1, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_V4_F4a_restart_precedence_busy_summary_written (__main__.DShort.test_V4_F4a_restart_precedence_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 776, in test_V4_F4a_restart_precedence_busy_summary_written
+    self.assertTrue(bb); self.assertTrue(any(r[2] for r in rows)); self.assertIn('共 5 輪', bb[0][1]); self.assertIn('1 段', bb[0][1])
+    ~~~~~~~~~~~~~~~^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_V4_F4b_disabled_precedence_busy_summary_written (__main__.DShort.test_V4_F4b_disabled_precedence_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 786, in test_V4_F4b_disabled_precedence_busy_summary_written
+    self.assertEqual(h_held[0], 'disabled'); self.assertTrue(any(k.startswith('poll-alert:disabled:') for k in keys)); self.assertTrue(bb)
+                                                                                                                       ~~~~~~~~~~~~~~~^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_V4_F4c_same_bucket_degraded_row_busy_summary_written (__main__.DShort.test_V4_F4c_same_bucket_degraded_row_busy_summary_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 798, in test_V4_F4c_same_bucket_degraded_row_busy_summary_written
+    self.assertEqual(len(first), 1); self.assertIsNone(h0); self.assertEqual(len(bb), 1)
+                                                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_V4_F4d_summary_bounded_over_1000_episodes (__main__.DShort.test_V4_F4d_summary_bounded_over_1000_episodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 816, in test_V4_F4d_summary_bounded_over_1000_episodes
+    self.assertEqual(set(sizes), {5}); self.assertEqual(pend['episodes'], 1000); self.assertEqual(pend['skips'], 3000)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+0
+Items in the second set but not the first:
+5
+
+======================================================================
+FAIL: test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes (__main__.DShort.test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 953, in test_V4_G1a_attempts_are_a_per_bucket_total_across_episodes
+    self.assertEqual(n, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(st.get('console_output_failed'), n)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != -1
+
+======================================================================
+FAIL: test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits (__main__.DShort.test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits)
+PASS = the defect is REPRODUCED (sentinel dropped, consumer still alive after a bounded join, no counter).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 843, in test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits
+    if c is None: self.fail('feature absent in this commit: console consumer')
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: console consumer
+
+======================================================================
+FAIL: test_V4_N2_5s_warn_raises_settled (__main__.DShort.test_V4_N2_5s_warn_raises_settled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/d_review.py", line 991, in test_V4_N2_5s_warn_raises_settled
+    self.assertIsNone(raised); self.assertEqual(attempts, getattr(m, 'TG_POLL_CONSOLE_ATTEMPTS', -1)); self.assertEqual(len(ok), 0)
+                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != -1
+
+----------------------------------------------------------------------
+Ran 40 tests in 30.525s
+
+FAILED (failures=31, errors=2, skipped=1)
+
+[V4_A 多單] console threads: before=0; first supervisor=0; after 6 worker generations=0; after each shutdown+new supervisor=[0, 0, 0]; supervisor replaced without shutdown=0 (orphan consumers=-1)
+
+[V4_B 多單] consumer stuck on full stdout pipe for 40 rounds/10 buckets: max main round=3.000s; health set={None, ('degraded', 'notice-lock-busy')}; stats while stuck={}; after unstick={}
+
+[V4_C 多單] 24h held (960 rounds): health r1,r2=[None, None] r3..r960 set={('degraded', 'notice-lock-busy')}; console warnings total=49, max per 20-round batch=2; poll-alert rows while held=0 (known limit); after release busy rows=1; health=None; body='多單｜掛撤單通知補查降級（worker 曾失效，已或正在重啟）\n原因：notice-lock-busy\n狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的第一輪才恢復收取、交出與寫入告警。鎖被占用期間無法寫入本告警，只能顯示本機 console 警示。\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；每個固定 30 分鐘時間桶最多一則，相鄰兩桶交界可能前後緊接。'
+
+[V4_F1a 多單] stdout = real pipe full, unread 2.0s; per-round main time: 0.000s, 0.000s, 2.001s, 0.000s, 0.000s, 0.000s; warning reached pipe=True; console stats={}
+
+[V4_F1b 多單] log file = FIFO, no reader for 2.0s; per-round main time: 0.000s, 0.000s, 2.000s, 0.000s, 0.000s, 0.000s; warning reached FIFO=True
+
+[V4_F1c 多單] another thread holds Long02 lock 2.0s; per-round main time: _log_lock: 0.000s, 0.000s, 2.001s, 0.000s, 0.000s, 0.000s shown_after=False; _console_lock: 0.000s, 0.000s, 2.001s, 0.000s, 0.000s, 0.000s shown_after=False
+
+[V4_F2 多單] 10 x (3 skips + 1 win) in one bucket: console warnings=10; +3 episodes in next bucket: total=13
+
+[V4_F3a 多單] output always raises: escaped=None; attempts in bucket=1; next bucket attempts=1; output_failed=None output_ok=None sent_bucket=None
+
+[V4_F3b 多單] fail once then ok: calls=1 failed=None ok=None
+
+[V4_F4a 多單] lock busy 5 rounds + worker restart: rows=[('poll-alert:degraded:1000000', False, True)]; busy body=None
+
+[V4_F4b 多單] lock held 6 rounds while hitting restart-limit: health while held=('disabled', 'restart-limit'); keys after release=['poll-alert:disabled:1000000']; busy rows=[]
+
+[V4_F4c 多單] existing same-bucket keys=['poll-alert:degraded:1000000']; health before episode=None; busy rows after release=[]
+
+[V4_F4d 多單] 1000 more episodes in the same bucket: summary dict sizes={0} pending=None; rows same bucket=1; next bucket rows=1 body len=270; deferred=None
+
+[V4_G1a 多單] 5 episodes x 4 skips in one bucket, output always raises: attempts=5 (TG_POLL_CONSOLE_ATTEMPTS=None); output_failed=None
+
+[V4_G1b 多單] skips at wall +60..+300 s: first_ts offset=None s (1st skip=0, 3rd skip=120); last_ts offset=None; skips=None
+
+[V4_G1c 多單] 10 x (2 skips + 1 win): lock_skipped=20; lock_busy=n/a; health set={None}; console warnings=0; busy rows=0
+
+[V4_N2_1s 多單] 20 held rounds: r1,r2=[None, None] r3..={('degraded', 'notice-lock-busy')}; warnings=1; rows while held=[]; after release busy rows=1 health=None
+
+[V4_N2_5s 多單] warn raises (settled): escaped=None; attempts=1; later shown in same bucket=0
+
+[V4_N2_6s 多單] 2 skips + restart + 3rd skip: health=('degraded', 'notice-lock-busy') warnings=1; new supervisor 2 skips: health=None warnings=0
+
+[V4_A 空單] console threads: before=0; first supervisor=0; after 6 worker generations=0; after each shutdown+new supervisor=[0, 0, 0]; supervisor replaced without shutdown=0 (orphan consumers=-1)
+
+[V4_B 空單] consumer stuck on full stdout pipe for 40 rounds/10 buckets: max main round=3.001s; health set={None, ('degraded', 'notice-lock-busy')}; stats while stuck={}; after unstick={}
+
+[V4_C 空單] 24h held (960 rounds): health r1,r2=[None, None] r3..r960 set={('degraded', 'notice-lock-busy')}; console warnings total=49, max per 20-round batch=2; poll-alert rows while held=0 (known limit); after release busy rows=1; health=None; body='空單｜掛撤單通知補查降級（worker 曾失效，已或正在重啟）\n原因：notice-lock-busy\n狀態：補查入口曾連續多輪拿不到通知鎖而略過（被其他執行緒占用）；鎖空出後的第一輪才恢復收取、交出與寫入告警。鎖被占用期間無法寫入本告警，只能顯示本機 console 警示。\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；每個固定 30 分鐘時間桶最多一則，相鄰兩桶交界可能前後緊接。'
+
+[V4_F1a 空單] stdout = real pipe full, unread 2.0s; per-round main time: 0.000s, 0.000s, 2.000s, 0.000s, 0.000s, 0.000s; warning reached pipe=True; console stats={}
+
+[V4_F1b 空單] log file = FIFO, no reader for 2.0s; per-round main time: 0.000s, 0.000s, 2.001s, 0.000s, 0.000s, 0.000s; warning reached FIFO=True
+
+[V4_F2 空單] 10 x (3 skips + 1 win) in one bucket: console warnings=10; +3 episodes in next bucket: total=13
+
+[V4_F3a 空單] output always raises: escaped=None; attempts in bucket=1; next bucket attempts=1; output_failed=None output_ok=None sent_bucket=None
+
+[V4_F3b 空單] fail once then ok: calls=1 failed=None ok=None
+
+[V4_F4a 空單] lock busy 5 rounds + worker restart: rows=[('poll-alert:degraded:1000000', False, True)]; busy body=None
+
+[V4_F4b 空單] lock held 6 rounds while hitting restart-limit: health while held=('disabled', 'restart-limit'); keys after release=['poll-alert:disabled:1000000']; busy rows=[]
+
+[V4_F4c 空單] existing same-bucket keys=['poll-alert:degraded:1000000']; health before episode=None; busy rows after release=[]
+
+[V4_F4d 空單] 1000 more episodes in the same bucket: summary dict sizes={0} pending=None; rows same bucket=1; next bucket rows=1 body len=270; deferred=None
+
+[V4_G1a 空單] 5 episodes x 4 skips in one bucket, output always raises: attempts=5 (TG_POLL_CONSOLE_ATTEMPTS=None); output_failed=None
+
+[V4_G1b 空單] skips at wall +60..+300 s: first_ts offset=None s (1st skip=0, 3rd skip=120); last_ts offset=None; skips=None
+
+[V4_G1c 空單] 10 x (2 skips + 1 win): lock_skipped=20; lock_busy=n/a; health set={None}; console warnings=0; busy rows=0
+
+[V4_N2_1s 空單] 20 held rounds: r1,r2=[None, None] r3..={('degraded', 'notice-lock-busy')}; warnings=1; rows while held=[]; after release busy rows=1 health=None
+
+[V4_N2_5s 空單] warn raises (settled): escaped=None; attempts=1; later shown in same bucket=0
+
+[V4_N2_6s 空單] 2 skips + restart + 3rd skip: health=('degraded', 'notice-lock-busy') warnings=1; new supervisor 2 skips: health=None warnings=0
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7fa597234510>>:
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/proposals/opt01-partial-fill-1h/OPT01_Short.py", line 3206, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7fa5974bab10>>:
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx4/proposals/long02-notifications/Long02.py", line 1935, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+===== unittest end rc=1 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:29 .
+drwxr-xr-x 25 root root 4096 Nov 29 04:29 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:30 .
+drwxr-xr-x 25 root root 4096 Nov 29 04:29 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=1
+END_UTC: 2026-11-29 04:30:30 UTC
+END_EPOCH: 1795926630
+END_DATE_TAIPEI: 2026-11-29 12:30:30 CST
