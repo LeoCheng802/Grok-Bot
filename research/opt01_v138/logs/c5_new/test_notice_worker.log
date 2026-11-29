@@ -1,0 +1,62 @@
+start 2026-11-29T03:18:23Z
+test_c2_client_init_failure_restarts_and_alerts (__main__.LongTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.LongTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.LongTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.LongTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.LongTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.LongTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.LongTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.LongTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.LongTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.LongTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.LongTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.LongTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.LongTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.LongTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.LongTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.LongTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.LongTests.test_worker_uses_own_client_get_only) ... ok
+test_c2_client_init_failure_restarts_and_alerts (__main__.ShortTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.ShortTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.ShortTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.ShortTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.ShortTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.ShortTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.ShortTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.ShortTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.ShortTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.ShortTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.ShortTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.ShortTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.ShortTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.ShortTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.ShortTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.ShortTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.ShortTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.ShortTests.test_worker_uses_own_client_get_only) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 13.019s
+
+OK
+exit=0
+end 2026-11-29T03:18:36Z

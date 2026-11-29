@@ -1,0 +1,28 @@
+start 2026-11-29T03:18:22Z
+test_429_retry_after_and_success_receipt (__main__.Notifications.test_429_retry_after_and_success_receipt) ... ok
+test_close_is_distinct_from_fill_and_deduplicated (__main__.Notifications.test_close_is_distinct_from_fill_and_deduplicated) ... ok
+test_config_aliases_disabled_and_topic (__main__.Notifications.test_config_aliases_disabled_and_topic) ... ok
+test_enqueue_has_no_network_and_disk_error_is_nonfatal (__main__.Notifications.test_enqueue_has_no_network_and_disk_error_is_nonfatal) ... ok
+test_expired_inflight_lease_recovers (__main__.Notifications.test_expired_inflight_lease_recovers) ... ok
+test_hooks_cannot_propagate_reporter_failures (__main__.Notifications.test_hooks_cannot_propagate_reporter_failures) ... ok
+test_incremental_fill_persists_across_restart (__main__.Notifications.test_incremental_fill_persists_across_restart) ... ok
+test_init_failure_does_not_stop_live_caller (__main__.Notifications.test_init_failure_does_not_stop_live_caller) ... ok
+test_initial_history_is_baseline_not_spam (__main__.Notifications.test_initial_history_is_baseline_not_spam) ... ok
+test_long_close_repeats_do_not_duplicate_or_hide_after_booked (__main__.Notifications.test_long_close_repeats_do_not_duplicate_or_hide_after_booked) ... ok
+test_long_ownership_excludes_foreign_order (__main__.Notifications.test_long_ownership_excludes_foreign_order) ... ok
+test_long_unverified_close_does_not_notify (__main__.Notifications.test_long_unverified_close_does_not_notify) ... ok
+test_malformed_amounts_and_unfilled_orders_do_not_notify (__main__.Notifications.test_malformed_amounts_and_unfilled_orders_do_not_notify) ... ok
+test_missing_receipt_stays_pending (__main__.Notifications.test_missing_receipt_stays_pending) ... ok
+test_network_errors_do_not_expose_token (__main__.Notifications.test_network_errors_do_not_expose_token) ... ok
+test_restart_keeps_unobserved_post_start_fill (__main__.Notifications.test_restart_keeps_unobserved_post_start_fill) ... ok
+test_routing_changes_do_not_receive_old_outbox (__main__.Notifications.test_routing_changes_do_not_receive_old_outbox) ... ok
+test_short_close_uses_position_net_without_day_baseline_guess (__main__.Notifications.test_short_close_uses_position_net_without_day_baseline_guess) ... ok
+test_short_ownership_excludes_foreign_order (__main__.Notifications.test_short_ownership_excludes_foreign_order) ... ok
+test_test_command_checks_bot_then_sends_without_exchange (__main__.Notifications.test_test_command_checks_bot_then_sends_without_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.154s
+
+OK
+exit=0
+end 2026-11-29T03:18:23Z

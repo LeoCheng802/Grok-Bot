@@ -391,6 +391,96 @@ class Tests:
         self.assertEqual(len(w.abandoned), 2)
         self.assertNotEqual(getattr(w, 'disabled_reason', None), 'lingering-threads')
         self.release.set()
+    # C5-1 (GPT v1.19 #1): DEFAULT backoff (5/10/20/40/80 s), default caps; the same stuck thread supervised every
+    # second while the 40 s backoff runs must be counted once, must not trip lingering-threads, and polling must
+    # recover once the stuck threads end. FAILS on b161befa (duplicate appends), PASSES on C4/C5.
+    def test_c5_default_backoff_stuck_thread_counted_once_then_recovers(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        self.assertEqual((m.TG_POLL_RESTART_BACKOFF_SECONDS, m.TG_POLL_MAX_RESTARTS, m.TG_POLL_MAX_LINGERING,
+                          m.TG_POLL_STUCK_SECONDS), (5.0, 5, 5, 30.0))           # defaults, nothing overridden
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        for at in (1000.0, 1005.0, 1015.0):          # 3 dead generations (idle, no order queried) -> restarts 1..3
+            self._kill(w); clock[0] = at; w.supervise()
+        self.assertEqual(w.restarts, 3); self.assertEqual(w.next_restart, 1035.0); self.assertEqual(w.abandoned, [])
+        row = self.register(1)[0]
+        def block(method, url): self.release.wait(20); return 200, {'code': '0', 'data': []}
+        self.t.behave = block
+        stuck_threads = []
+        for _ in range(2):                           # gen4 stuck -> restart 4 (next gap 40 s); gen5 stuck inside that gap
+            self.due(); m._telegram_poll_orders(self.trading)
+            self.assertTrue(wait_until(lambda: w.beat['busy_since'] is not None, 2.0))
+            stuck_threads.append(w.thread)
+            clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.restarts, 4); self.assertIs(w.thread, stuck_threads[1])
+        self.assertEqual(w.next_restart, clock[0] - (m.TG_POLL_STUCK_SECONDS + 1) + 40.0)
+        while clock[0] + 1 < w.next_restart:          # main loop keeps supervising the same stuck gen5 every second
+            clock[0] += 1; m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(w.abandoned), 2, f'abandoned counted {len(w.abandoned)} entries for 2 distinct stuck threads')
+            self.assertFalse(w.disabled, f'disabled early: {w.disabled_reason}')
+        self.assertEqual(len({id(t) for t in w.abandoned}), 2)
+        clock[0] = w.next_restart; m._telegram_poll_orders(self.trading)       # backoff over -> restart 5
+        self.assertEqual(w.restarts, 5); self.assertFalse(w.disabled); self.assertNotIn(w.thread, stuck_threads)
+        self.release.set()
+        self.assertTrue(wait_until(lambda: not any(t.is_alive() for t in stuck_threads), 3.0))
+        m._telegram_poll_orders(self.trading); self.assertEqual([t for t in w.abandoned if t.is_alive()], [])   # pruned lazily at the next restart check
+        self.answer({'o1': dict(row, state='canceled')}); self.due(); self.settle()
+        self.assertIn('canceled:o1', self.keys())                               # polling recovered and delivered
+    # C5-2 (GPT v1.19 #2): alert body states the recovery condition for its own reason; lingering-threads must not
+    # claim it resumes when the window ages out. FAILS on afba1be (one blanket text), PASSES on C5.
+    def _alert_bodies(self, kind):
+        return [b for k, b in self.r.db.execute('select id, body from outbox order by rowid') if k.startswith('poll-alert:'+kind+':')]
+    def test_c5_alert_recovery_text_per_reason(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 50; m.TG_POLL_MAX_LINGERING = 2
+        self.register(1)
+        def block(method, url): self.release.wait(20); return 200, {'code': '0', 'data': []}
+        self.t.behave = block
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        for _ in range(4):
+            if w.disabled: break
+            self.due(); m._telegram_poll_orders(self.trading)
+            wait_until(lambda: w.beat['busy_since'] is not None, 1.0)
+            clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.disabled_reason, 'lingering-threads')
+        body = self._alert_bodies('disabled')[-1]
+        self.assertIn('lingering-threads', body)
+        self.assertNotIn('視窗過後自動恢復', body)                              # the old blanket claim
+        self.assertIn('舊查單執行緒', body); self.assertIn('結束', body); self.assertIn('不會因時間視窗過去而自動恢復', body)
+        self.assertIn('通知鎖', body); self.assertIn('不保證立即恢復', body)
+        self.assertIn('不保證送達', body); self.assertIn('固定 30 分鐘時間桶', body)
+        self.release.set(); wait_until(lambda: not any(t.is_alive() for t in w.abandoned), 3.0)
+        # restart-limit: the recovery condition is the sliding window ageing out
+        m.TG_POLL_MAX_RESTARTS = w.restarts; real = time.time
+        time.time = lambda: real() + m.TG_POLL_ALERT_INTERVAL_SECONDS + 5      # new time bucket (no real send)
+        try:
+            self.release.clear(); self.t.behave = lambda method, url: (200, {'code': '0', 'data': []})
+            if not w.disabled: self._kill(w)
+            clock[0] += 1; m._telegram_poll_orders(self.trading)
+        finally: time.time = real
+        self.assertEqual(w.disabled_reason, 'restart-limit')
+        body = self._alert_bodies('disabled')[-1]
+        self.assertIn('restart-limit', body); self.assertNotIn('視窗過後自動恢復', body)
+        self.assertIn('最舊一次重啟滿 30 分鐘', body); self.assertNotIn('不會因時間視窗過去而自動恢復', body)
+    # C5-3: once the lingering threads have ended but the restart backoff is still running, the reason no longer
+    # says lingering-threads (its alert would wrongly ask to wait for threads). FAILS on afba1be, PASSES on C5.
+    def test_c5_reason_after_lingering_cleared_is_backoff(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 100.0; m.TG_POLL_MAX_LINGERING = 1
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        self._kill(w); w.supervise(); self.assertEqual((w.restarts, w.next_restart), (1, 1100.0))
+        self.register(1)
+        def block(method, url): self.release.wait(20); return 200, {'code': '0', 'data': []}
+        self.t.behave = block
+        self.due(); m._telegram_poll_orders(self.trading)
+        self.assertTrue(wait_until(lambda: w.beat['busy_since'] is not None, 2.0)); stuck = w.thread
+        clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+        self.assertTrue(w.disabled); self.assertEqual(w.disabled_reason, 'lingering-threads')
+        self.release.set(); self.assertTrue(wait_until(lambda: not stuck.is_alive(), 3.0))
+        clock[0] += 1; m._telegram_poll_orders(self.trading)
+        self.assertTrue(w.disabled); self.assertEqual(w.disabled_reason, 'restart-backoff')
+        self.assertEqual(w.health(), ('disabled', 'restart-backoff'))
+        clock[0] = 1100.0; m._telegram_poll_orders(self.trading)
+        self.assertFalse(w.disabled); self.assertEqual(w.restarts, 2); self.assertTrue(w.thread.is_alive())
     # C2-2. client construction failure is handled by the watchdog (restart + alert), not a permanently useless worker
     def test_c2_client_init_failure_restarts_and_alerts(self):
         self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2

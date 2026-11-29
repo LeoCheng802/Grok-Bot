@@ -1,19 +1,57 @@
-# 候選 C／C2：通知補查與交易管理隔離（OPT01 與 Long02）
+# 候選 C5：通知補查與交易管理隔離（OPT01 與 Long02）
 
-分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。這個目錄記錄兩層提交：
-- C：`fcb36e71`（隔離 worker 的第一版，已在遠端）加 `75b42b94`（review 後續：丟棄計數警示、舊 `poll_orders` 說明、重啟時程測試）。
-- **C2（本次 commit）**：對 `75b42b94` 的修正，處理復盤對 `fcb36e71` 獨立覆核提出的缺陷。
+分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 都用 C5；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
+- C：`fcb36e71`（隔離 worker 第一版）加 `75b42b94`（review 後續）。
+- C2／C3：`b161befa`（目錄與版本字串當時寫 C2、commit 訊息寫 C3，指同一次提交）：修正復盤對 `fcb36e71` 提出的 6 項缺陷，見下方「這次修了什麼（對 `75b42b94`）」。
+- C4：`afba1be`：同一條卡住的執行緒在退避期間被重複計入殘留清單（執行靜態審查 `b161befa` 時發現）。
+- **C5（本次 commit，parent `afba1be`）**：GPT v1.19 要求的 4 項補測與文案更正，見「C4／C5」一節。
 
 PR #9 仍是 `018f41ea`，維持 Draft，與本候選分開標示。只做離線研究：不合併、不部署、不下單或撤單、不改資金與風控、不發 Telegram。`FIB-4H-LONG-V3` 維持 `NO-GO`，全案維持 `live_approved: false`。
 
-## 檔案（C2）
+## 檔案（C5）
 
 | 檔案 | 版本字串 | bytes | SHA-256 |
 |---|---|---|---|
-| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C2-NOTICE-WORKER` | 171,899 | `1d8376d9aadeef227015abb1a22231e8ab745661e6158112f69cc37cb547ca0b` |
-| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C2` | 109,805 | `56ee3c11dc2130a96546830d43604621bff640c44032bbc543ab1c57cf3ae23b` |
-| test_notice_worker.py | — | 39,836 | `3a6cd9e2b1e781b8214a9f7f0a3ff8f1af925cd76f387bafab6aa047eea841b5` |
+| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C5-NOTICE-WORKER` | 174,225 | `d7f0f01aba65b8dd7f9e79846b60859f8034e48d80a4416c8ffa43a329d51109` |
+| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C5` | 112,131 | `51adec70fd6f76b9c50f73b235702de5720ae38dc2a52bc642c6bdf0bf437a72` |
+| test_notice_worker.py | — | 48,610 | `7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110` |
 | long02_risk.py（測試依賴，不放入本 commit） | — | — | `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f` |
+
+## C4／C5（對 `b161befa`）
+
+行數用 `git diff --numstat`（含空白行）。
+
+| 檔案 | C5 對 `afba1be` | hunk `-U3`／`-U0` | C4+C5 對 `b161befa` | 對 B `10ff066c`（累計） | hunk `-U3`／`-U0` |
+|---|---|---|---|---|---|
+| OPT01_Short.py | +35／−12 | 7／10 | +37／−14 | +381／−18 | 3／5 |
+| Long02.py | +35／−12 | 7／10 | +37／−14 | +382／−16 | 3／5 |
+| test_notice_worker.py | +90／−0 | — | +110／−0 | +648／−0（新檔） | — |
+
+C4＋C5 只動 worker 區塊：`_TelegramPollWorker.supervise`／`_try_restart`、`_telegram_poll_orders` 的告警一行、新增 `_TG_POLL_RECOVERY` 與 `_tg_poll_alert_text`、兩個常數的註解、區塊說明註解、版本字串。兩檔改動對稱。
+
+| # | 來源 | 問題 | 修正 | 測試（`test_notice_worker.py`） |
+|---|---|---|---|---|
+| C4 | 執行靜態審查 `b161befa`；GPT v1.19 第 1 項 | 卡住但還沒到 `next_restart` 時，每次 `supervise` 都把同一條執行緒再 append 進 `abandoned`，可能提早以 `lingering-threads` 停用 | 依執行緒身分去重，每條只計一次 | `test_c4_same_stuck_thread_counted_once`（退避設 1000 秒）；**`test_c5_default_backoff_stuck_thread_counted_once_then_recovers`**（預設退避 5/10/20/40/80 秒與預設上限，不覆寫：在 40 秒退避期間每秒 supervise 同一條卡住執行緒，計數維持 2、不停用；退避到期後第 5 次重啟；卡住執行緒結束後補查恢復，送出「撤單已確認」）。兩者在 `b161befa` 失敗（`3 != 2`），在 C4／C5 通過 |
+| C5-1 | GPT v1.19 第 2 項 | 停用告警一律寫「冷卻中，視窗過後自動恢復」；但 `lingering-threads` 要等舊執行緒結束，不會因視窗過去而恢復 | 告警內文改由 `_tg_poll_alert_text` 依原因寫恢復條件（見下） | `test_c5_alert_recovery_text_per_reason`（在 `afba1be` 失敗，C5 通過） |
+| C5-2 | 同上（附帶） | 舊執行緒已結束、但重啟退避還沒到時，`disabled_reason` 仍停在 `lingering-threads`，告警會繼續要人等執行緒結束 | 這種情況改記 `restart-backoff` | `test_c5_reason_after_lingering_cleared_is_backoff`（在 `afba1be` 失敗，C5 通過） |
+
+### 告警內文的恢復條件（依原因）
+- `restart-limit`：30 分鐘滑動視窗內的重啟次數用完；最舊一次重啟滿 30 分鐘、且殘留舊執行緒未達上限時，watchdog 才會再重啟。
+- `lingering-threads`：被放棄的舊查單執行緒仍卡住且已達上限；要等它們結束（數量低於上限）才會再重啟，**不會因時間視窗過去而自動恢復**；若一直卡住就一直停用，直到程式重啟。
+- `restart-backoff`：停用上限已解除，等重啟退避時間到後由 watchdog 重啟。
+- 降級（`client-init-failed`、`worker-stuck`、`worker-dead` 等）：watchdog 依退避重啟；視窗內次數用完會改為停用（`restart-limit`）。
+- 每則都另寫：重啟後還要補查入口之後**成功取得通知鎖**，才會重新交出與套用查單結果，**不保證立即恢復**；告警寫進 outbox 後由既有發送執行緒送出，**不保證送達**。
+
+### 時間桶與告警間隔
+告警以 `poll-alert:<kind>:<bucket>` 去重，`bucket = int(time.time() // 1800)`，是**固定的 30 分鐘時間桶**（牆鐘）。正確說法是「每個固定 30 分鐘時間桶最多一則」，**不是**「每 30 分鐘最多一則」：在桶的交界處，相鄰兩個桶可以前後緊接各寫一則（例如 10:29:59 與 10:30:00），所以兩則告警之間不保證相隔 30 分鐘。`disabled` 與 `degraded` 用不同的 key，各自去重。
+
+### 措辭更正（取代先前報告中的說法）
+- **限速範圍**：先前報告寫「限速只在單一世代」，與現行程式不符。正確是：同一 supervisor（`_TelegramPollWorker`）底下的所有世代共用同一個 `_TgPollLimiter`；但它仍**不是**同一把 API key 的全域協調（交易請求不經過它，被放棄世代仍在飛的請求也不受約束）。
+- **limiter 的鎖**：`_TgPollLimiter` 用的是會阻塞的 `threading.Lock`；臨界區內沒有 sleep 或等待，但取鎖本身不保證零等待，不能說它「從不等待」。
+- **B 的 6 秒預算**：那是 B 同步補查的預算行為（且不是硬上限），**不是** C worker 現行的每輪限制。C 沒有整輪預算：worker 端是單次查單逾時 2 秒（不是硬上限）、限速 1 次／秒、卡住判定 30 秒；主執行緒端不等查單回覆。
+- **拿到鎖之後**：補查入口用非阻塞方式取通知鎖，取到之後仍有通知 SQLite 讀寫（連線 busy timeout 0.2 秒）與 console 輸出，這段沒有硬時限；交易路徑上的通知掛鉤仍可能等同一把鎖。不能說整個管理入口有硬時限，也不能說整條交易鏈不阻塞。
+- **outbox ≠ 送達**：告警寫進 outbox 只代表已排入，測試也只驗證到 outbox；實際送達沒有驗證。
+- **AST 相同的意義**：AST 相同只證明被比對的那些函式本身沒變，不能推論共用的鎖、SQLite、CPU、API 額度或交易時序不受影響。「worker 不直接操作交易、UNKNOWN 不是假的終態」與「對整條交易鏈沒有影響」是兩件事；後者**未驗證**。
 
 ## 這次修了什麼（對 `75b42b94`）
 
@@ -29,7 +67,7 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 
 | # | 嚴重度 | 缺陷 | 修正 | 測試（`test_notice_worker.py`；在 `75b42b94` 失敗、C2 通過） |
 |---|---|---|---|---|
-| 1 | 中 | 重啟上限是終身 5 次，用完停用到行程重啟，只有會去重的 console 警示 | 改成滑動視窗：`TG_POLL_MAX_RESTARTS=5`、`TG_POLL_RESTART_WINDOW_SECONDS=1800`，次數用完先冷卻，最舊的重啟過了視窗就自動恢復。停用或降級期間，每個 `TG_POLL_ALERT_INTERVAL_SECONDS=1800` 秒的時間桶，經既有 `reporter.event` 寫一則 outbox 通知（`poll-alert:<kind>:<bucket>`，insert-or-ignore 去重），再由既有 Telegram 發送執行緒送出。被放棄的卡住執行緒另設上限 `TG_POLL_MAX_LINGERING=5` | `test_c2_restart_window_slides_and_resumes_with_alert`（冷卻、告警內容與去重、換時間桶再發、視窗內仍停用、視窗過後恢復並真的查到單）；`test_c2_lingering_threads_bounded`；舊的 `test_restart_schedule_fake_clock` 改成新語意 |
+| 1 | 中 | 重啟上限是終身 5 次，用完停用到行程重啟，只有會去重的 console 警示 | 改成滑動視窗：`TG_POLL_MAX_RESTARTS=5`、`TG_POLL_RESTART_WINDOW_SECONDS=1800`，次數用完先冷卻，最舊的重啟過了視窗才可再重啟（C5 更正：這只適用 `restart-limit`；`lingering-threads` 要等舊執行緒結束）。停用或降級期間，每個 `TG_POLL_ALERT_INTERVAL_SECONDS=1800` 秒的固定時間桶最多一則（交界處可能緊接），經既有 `reporter.event` 寫一則 outbox 通知（`poll-alert:<kind>:<bucket>`，insert-or-ignore 去重），再由既有 Telegram 發送執行緒送出。被放棄的卡住執行緒另設上限 `TG_POLL_MAX_LINGERING=5` | `test_c2_restart_window_slides_and_resumes_with_alert`（冷卻、告警內容與去重、換時間桶再發、視窗內仍停用、視窗過後恢復並真的查到單）；`test_c2_lingering_threads_bounded`；舊的 `test_restart_schedule_fake_clock` 改成新語意 |
 | 2 | 低 | worker 建立 client 失敗後執行緒不結束，卻永遠無法使用，watchdog 不處理 | client 建立失敗就記 `exit='client-init-failed'` 並結束執行緒；watchdog 看到 worker 死亡，照同一套視窗重啟，待回的單標 `client-init-failed`，次數用完同樣發停用告警 | `test_c2_client_init_failure_restarts_and_alerts` |
 | 3 | 低 | 限速與 429 退避狀態每個世代歸零（重啟後約 42–45 ms 就送下一筆） | 新增 `_TgPollLimiter`，由 supervisor（`_TelegramPollWorker`）持有，所有世代共用；內部用一把短鎖，不碰 SQLite、交易 client 或交易鎖 | `test_c2_rate_limit_state_survives_restart`（重啟後新世代的間隔仍 ≥0.45 秒，429 退避期間新世代不送任何請求） |
 | 4 | 低 | `dropped_results` 重啟後歸零 | 重啟前先把舊世代的計數併入 `counts['dropped_results']` 與待顯示數；跨世代累計 | `test_c2_dropped_results_cumulative_across_restart` |
@@ -46,7 +84,7 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 ### 重啟與執行緒上限（滑動視窗）
 - `next_restart` 初值 0，所以第一次偵測到死亡或卡住會**立即**重啟；之後的最小間隔依視窗內重啟次數 5、10、20、40、80 秒。視窗內已有 5 次就不再重啟（第 6 次要等最舊那次過了 30 分鐘）。
 - 實際重啟時間取決於主迴圈哪一輪呼叫 `supervise`，間隔只是下限。
-- 同時存活的補查執行緒上限（靜態）：1 條目前世代加最多 5 條「被放棄但請求還沒返回」的舊世代，也就是 6 條。達到 5 條就不再重啟，停用並發 `lingering-threads` 告警，等舊世代結束後自動恢復。已經死亡的世代不算 lingering。
+- 同時存活的補查執行緒上限（靜態）：1 條目前世代加最多 5 條「被放棄但請求還沒返回」的舊世代，也就是 6 條。達到 5 條就不再重啟，停用並發 `lingering-threads` 告警；要等舊世代結束（低於上限）、退避也到期，watchdog 才重啟，之後補查入口還要成功取得通知鎖才會恢復交出與套用結果，不保證立即恢復；舊世代若一直卡住就一直停用。C4 起每條卡住的執行緒只計一次。已經死亡的世代不算 lingering。
 - 視窗內重啟上限 5 次／30 分鐘，所以長時間下最多是每小時 10 次重啟，但同時存活的執行緒數仍受上面的 6 條限制。
 - 這個執行緒計數只在主迴圈呼叫 `supervise` 時更新。
 
@@ -55,6 +93,7 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 - 對 B 的頂層改動（兩檔相同）：版本字串；`_TelegramReporter` 加 3 個方法（`poll_snapshot`、`poll_apply`、`poll_unknown`），舊方法不動，含舊的同步 `poll_orders`；新增 `queue`、`atexit` import；常數與 `_TG_POLL_WORKER`；`_TgPollRateLimited`、`_tg_poll_is_rate_limited`、`_TgPollLimiter`、`_TelegramPollWorker`、`_tg_poll_make_client`、`_tg_poll_query`；修改 `_telegram_poll_orders`；移除 `TG_POLL_ROUND_BUDGET_SECONDS` 與 B 內部的 `fetch`。
 - **OPT01**：v1.3.6 的 8 個函式（`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`check_daily_realized_pnl`、`_created_ms`、`_order_time_span`、`_span_vs_window`、`_order_in_state`）在 C2 與 `2ca570c0` 逐節點相同。UNKNOWN-HALT 沒動。
 - **Long02**：這 8 個函式**不存在於 Long02**（它是 018f 的 Long02，沒有移植 v1.3.6 的 UNKNOWN-HALT，也沒有對應的等價函式被驗證）。所以「8 個函式相同」只適用 OPT01。對 Long02 我只能說：C2 對 B 只有 `_TelegramReporter`（新增的 3 個方法）和 `_telegram_poll_orders` 被修改，其餘既有函式的 AST 與 B 相同；Long02 的歸屬與日損邏輯沒有被這次工作檢查或修改。
+- C5 補充：上面的 AST 比對只證明被比對的函式本身沒變，不能推論共用資源（鎖、SQLite、CPU、API 額度）或交易時序不受影響；C5 重新確認 OPT01 這 8 個函式與 `2ca570c0` 仍逐節點相同。
 - 交易路徑預設逾時不變：OPT01 `private_req` 15 秒、Long02 `Exchange.call` 10 秒。
 
 ### 舊的同步 `poll_orders`
@@ -68,7 +107,7 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 
 `next_check` 仍跟 B 一樣在交出前就設成 60 秒後，沒查到的單至少等 60 秒才會再交出；結果在下一輪主迴圈才套用，通知晚一輪。
 
-**「不阻塞」的範圍**：只指補查的**訂單查詢網路等待**不在主執行緒，以及補查入口不排隊等通知鎖。它**不是**「主迴圈整體不阻塞」，也不是「交易時序不受影響」：交易路徑本身仍是同步、仍會等通知鎖（見上）。
+**「不阻塞」的範圍**：只指補查的**訂單查詢網路等待**不在主執行緒，以及補查入口不排隊等通知鎖。它**不是**「主迴圈整體不阻塞」，也不是「交易時序不受影響」：交易路徑本身仍是同步、仍會等通知鎖（見上）。補查入口拿到鎖之後仍有 SQLite 與 console I/O，沒有硬時限；`_TgPollLimiter` 的鎖也不保證零等待。
 
 ## 先前執行的五點要求對照（沿用 C，仍適用）
 | # | 要求 | 程式 | 測試 |
@@ -83,7 +122,25 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 
 共同條件：外層 `sitecustomize` 在 import 前封網（各 `netcheck.txt`）、`env -i`、無憑證、無 config.json、不跑 `main`、不連 OKX、不發 Telegram；Long02 旁放真的 `long02_risk.py`（`437b17f1…f441f`），不是 stub；輸入 SHA 見各 `inputs.sha256`。測試把 OPT01 的 `requests.Session.request` 與 Long02 的 `urlopen` 換成假 transport，上層真的 `private_req`／`Exchange.call` 照常執行。警示只寫進測試用 reporter 的 outbox（沒有發送執行緒）。
 
-### 本次實際執行
+### C5 實際執行
+| 目錄 | 內容 | 時間（UTC；台北時間 +8 小時） |
+|---|---|---|
+| `logs/c5_new/` | C5 上跑 7 個套件 | 2026-11-29T03:18:21Z–03:18:36Z（11:18:21–11:18:36） |
+| `logs/c4_afba1be_before/` | C5 測試檔對 `afba1be` 的程式 | 2026-11-29T03:18:36Z–03:18:51Z（11:18:36–11:18:51） |
+| `logs/c3_b161befa_before/` | C5 測試檔對 `b161befa` 的程式 | 2026-11-29T03:18:51Z–03:19:11Z（11:18:51–11:19:11） |
+
+| 套件 | `b161befa` | `afba1be` | C5 |
+|---|---|---|---|
+| test_notice_worker（54＝27 個測試×多空兩個 class） | 46/54（8 FAIL） | 50/54（4 FAIL） | 54/54 |
+| test_regress_v135_neg／test_regress_v135 | — | — | 8/8／26/26 |
+| test_order_notices／test_poll_budget | — | — | 21/22（1 ERROR）／4/6（2 FAIL），與先前相同的舊失敗，舊斷言未改 |
+| test_partial_fill／test_telegram | — | — | 33/33／20/20 |
+
+- `b161befa` 的 8 個失敗：`test_c4_same_stuck_thread_counted_once`、`test_c5_default_backoff_stuck_thread_counted_once_then_recovers`（兩者 `3 != 2`）、`test_c5_alert_recovery_text_per_reason`、`test_c5_reason_after_lingering_cleared_is_backoff`，各×多空。`afba1be` 的 4 個失敗：後兩個×多空。
+- unittest 停在每個測試的第一個失敗斷言：`b161befa` 上的預設退避測試停在重複計數那一步，後面「提早停用」與「恢復」兩段在 `b161befa` 上沒有執行到，不當作已驗證或已否證。
+- 只代表策略組自己的執行，不跟其他角色相加，也不算 GPT 驗證。
+
+### C2 當時實際執行（歷史）
 | 目錄 | 內容 | 時間（UTC；台北時間 +8 小時） |
 |---|---|---|
 | `logs/c2_new/` | C2 上跑 7 個套件 | 2026-11-29T00:49:38Z–00:49:52Z（08:49:38–08:49:52） |
@@ -117,8 +174,8 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 - **交易路徑仍是同步**：下單、撤單、保護、對帳的請求仍在主執行緒，逾時 15／10 秒，也不是硬上限；它們與交易路徑上的通知掛鉤仍會等通知鎖。
 - **補查入口以外的鎖等待**：見上，第 6 項只修補查入口。
 - **執行緒**：被放棄的卡住執行緒無法強制終止，上限 5 條（加目前世代共 6 條）。
-- **限流**：限速與退避現在跨世代，但仍只是補查自己的限制；與交易共用同一把 API key，沒有跨路徑的全域協調，被放棄世代仍在飛的請求也不受約束。「不太可能擠占交易請求」是推論，不是驗收結果。
-- **警示**：警示走既有 outbox→Telegram 發送執行緒；測試只驗證寫入 outbox，沒有驗證實際送達。若 Telegram 本身不可用，這則警示也送不出去。停用／降級警示在每個 30 分鐘時間桶最多一則；一次重啟就會讓之後 30 分鐘內的時間桶出現降級警示。
+- **限流**：同一 supervisor 的各世代共用 `_TgPollLimiter`，但仍只是補查自己的限制；與交易共用同一把 API key，沒有跨路徑的全域協調，被放棄世代仍在飛的請求也不受約束。「不太可能擠占交易請求」是推論，不是驗收結果。
+- **警示**：警示走既有 outbox→Telegram 發送執行緒；測試只驗證寫入 outbox，沒有驗證實際送達。若 Telegram 本身不可用，這則警示也送不出去。停用／降級警示在每個固定 30 分鐘時間桶最多一則（不是每 30 分鐘最多一則；桶交界處兩則可前後緊接）；一次重啟就會讓之後 30 分鐘內的時間桶出現降級警示。
 - **丟棄計數**：跨世代累計只在 supervisor 的 `counts`；行程重啟就歸零，沒有持久化。
 - **延遲**：通知晚一輪；OPT01 一輪超過約 120 秒時，結果可能因 TTL 過期而標成未知。
 - **尚未驗證**：真 Telegram 送達、真帳戶、完整 RiskLedger 鏈、歷史績效與實盤；歷史歸屬 replay 資料仍未知；「保護未確認／日損停機／主迴圈失敗」仍沒有 Telegram 告警（這次的警示只涵蓋通知補查本身）。
@@ -126,6 +183,7 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 
 ## 目錄
 - `DIFF_C_vs_B_OPT01.patch`、`DIFF_C_vs_B_Long02.patch`：對 B `10ff066c` 的累計 diff（預設 `-U3`）。
+- `DIFF_C5_vs_b161befa_OPT01.patch`、`DIFF_C5_vs_b161befa_Long02.patch`：C4＋C5 對 `b161befa` 的 diff（預設 `-U3`）。
 - `DIFF_C2_vs_75b42b94_OPT01.patch`、`DIFF_C2_vs_75b42b94_Long02.patch`：本次 commit 對 `75b42b94` 的 diff（預設 `-U3`）。
 - `logs/`：見上表。
 - `SHA256SUMS.txt`

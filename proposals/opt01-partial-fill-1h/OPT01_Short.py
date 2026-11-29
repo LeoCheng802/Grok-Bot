@@ -37,7 +37,7 @@ try:  # requests 僅實盤需要；離線測試以 mock client 注入
 except Exception:  # pragma: no cover
     requests = None  # type: ignore
 
-SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C2-NOTICE-WORKER"
+SCRIPT_VERSION = "OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C5-NOTICE-WORKER"
 RELEASE_STATUS = "實盤交易程式；已做隔離合成檢查，尚未帳戶實測"
 
 # =====================================================================
@@ -2939,11 +2939,12 @@ def _init_telegram(worker=True):
 # 2. 佇列：請求與結果佇列都有上限；主執行緒只用 put_nowait／get_nowait，滿了就丟棄並計數、該單標成未知。
 # 3. 新鮮度：結果帶 req_id 與查詢時間；超過 TTL、已被取代或重複的結果一律丟棄。
 # 4. 逾時與重啟：單次查單逾時 2 秒，但它不是硬上限（DNS、分段讀取可超過）；watchdog 偵測卡住、死掉或建立 client 失敗的 worker，
-#    以滑動視窗（每 30 分鐘最多 5 次）遞增間隔重啟，次數用完先冷卻、之後自動恢復；停用或降級期間定期經 outbox 發通知；
-#    被放棄的卡住執行緒最多同時 5 條。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
+#    以滑動視窗（每 30 分鐘最多 5 次）遞增間隔重啟；restart-limit 要等最舊的重啟滿 30 分鐘，lingering-threads 要等舊執行緒結束，
+#    都不保證立即恢復；停用或降級期間每個固定 30 分鐘時間桶最多寫一則告警到 outbox（交界處可能緊接，寫入不等於送達）；
+#    被放棄的卡住執行緒最多同時 5 條，每條只計一次。查不到、過期、worker 失效的單只在通知層標成「未知」：不推測撤單／成交，
 #    不回寫保護、對帳、日虧或任何交易狀態，也不觸發任何交易動作。
 # 5. 速率：限速與 429／50011／50061 退避狀態由 supervisor 持有、跨世代保留（執行緒安全，不碰 SQLite）；
-#    與交易共用同一把 API key，沒有全域協調，只降低擠占機率。
+#    同一 supervisor 的各世代共用 _TgPollLimiter，但與交易共用同一把 API key，不是全域協調；limiter 用的是會阻塞的 Lock（臨界區不睡眠），取鎖不保證零等待。
 # 6. 舊的同步 _TelegramReporter.poll_orders 原封保留作為 B 的相容參考（舊測試仍呼叫它）；C 的主路徑（_telegram_poll_orders）不使用它。
 import queue as _tg_queue
 import atexit as _tg_atexit
@@ -2957,9 +2958,9 @@ TG_POLL_STUCK_SECONDS = 30.0              # 單筆查詢超過此值視為 worke
 TG_POLL_RATE_PER_SECOND = 1.0             # worker 查單速率上限
 TG_POLL_RATE_BACKOFF_MAX_SECONDS = 60.0   # 限流退避上限
 TG_POLL_MAX_RESTARTS = 5                  # 滑動視窗內最多重啟次數
-TG_POLL_RESTART_WINDOW_SECONDS = 1800.0   # 滑動視窗長度；視窗內次數用完就冷卻，最舊的重啟過期後自動恢復
+TG_POLL_RESTART_WINDOW_SECONDS = 1800.0   # 滑動視窗長度；因 restart-limit 冷卻時，最舊的重啟滿此時長後才可再重啟（lingering-threads 另需舊執行緒結束）
 TG_POLL_MAX_LINGERING = 5                 # 被放棄、仍未結束的舊世代執行緒上限；達上限不再重啟
-TG_POLL_ALERT_INTERVAL_SECONDS = 1800.0   # 停用或降級期間，每隔多久補發一則 Telegram 通知（經既有 outbox）
+TG_POLL_ALERT_INTERVAL_SECONDS = 1800.0   # 停用或降級期間，每個固定時間桶最多寫一則告警到 outbox（相鄰兩桶交界可能前後緊接；寫入 outbox 不等於已送達）
 TG_POLL_RESTART_BACKOFF_SECONDS = 5.0     # 重啟間隔起點，每次加倍
 TG_POLL_JOIN_SECONDS = 1.0                # 關閉時最多等 worker 多久
 _tg_poll_clock = time.monotonic
@@ -3093,6 +3094,8 @@ class _TelegramPollWorker:
             self.disabled, self.disabled_reason = True, 'lingering-threads'
             return
         if now < self.next_restart:
+            if self.disabled:          # C5: caps cleared but backoff still running; do not keep a stale reason
+                self.disabled_reason = 'restart-backoff'
             return
         self.disabled, self.disabled_reason = False, ''
         self.restart_times.append(now)
@@ -3108,7 +3111,7 @@ class _TelegramPollWorker:
             return
         now = _tg_poll_clock()
         self._flush_drops()
-        if self.disabled:                  # cooling down: resume once the window or the lingering threads allow it
+        if self.disabled:                  # cooling down: restart-limit waits for the window, lingering-threads for old threads to end
             self._try_restart(now)
             return
         dead = self.thread is None or not self.thread.is_alive()
@@ -3199,6 +3202,29 @@ class _TelegramPollWorker:
             self.thread.join(TG_POLL_JOIN_SECONDS)
 
 
+_TG_POLL_RECOVERY = {
+    'restart-limit': '恢復條件：30 分鐘滑動視窗內的重啟次數用完；最舊一次重啟滿 30 分鐘、且殘留舊執行緒未達上限時，watchdog 才會再重啟。',
+    'lingering-threads': '恢復條件：被放棄的舊查單執行緒仍卡住且已達上限；要等這些舊執行緒結束（數量低於上限）才會再重啟，不會因時間視窗過去而自動恢復；若一直卡住就一直停用，直到程式重啟。',
+    'restart-backoff': '恢復條件：停用上限已解除，等重啟退避時間到後由 watchdog 重啟。',
+    'client-init-failed': '狀態：建立唯讀查單連線失敗；watchdog 依退避重試，視窗內失敗達上限後改為停用（restart-limit）。',
+}
+
+
+def _tg_poll_alert_text(name, health):
+    """C5: alert body with a recovery condition that matches the reason (no blanket 'resumes after the window')."""
+    kind, reason = health[0], str(health[1])
+    if kind == 'disabled':
+        state = '已停用'
+        recovery = _TG_POLL_RECOVERY.get(reason, '恢復條件：視停用原因而定，不保證自動恢復。')
+    else:
+        state = '降級（worker 曾失效，已或正在重啟）'
+        recovery = _TG_POLL_RECOVERY.get(reason, '狀態：watchdog 依退避重啟 worker；視窗內重啟次數用完會改為停用。')
+    return (name+'｜掛撤單通知補查'+state+'\n原因：'+reason+'\n'+recovery+
+            '\n重啟後還要補查入口之後成功取得通知鎖，才會重新交出與套用查單結果，不保證立即恢復。'
+            '\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。'
+            '\n本告警寫入 outbox 後由既有發送執行緒送出，不保證送達；每個固定 30 分鐘時間桶最多一則，相鄰兩桶交界可能前後緊接。')
+
+
 def _tg_poll_make_client(trading):
     """Copy credentials in the main thread; the worker builds its own GET-only OkxClient (own requests.Session)."""
     creds = (str(trading.api_key), str(trading.secret_key), str(trading.passphrase), bool(trading.demo))
@@ -3245,12 +3271,9 @@ def _telegram_poll_orders(client):
             for oid, reason in worker.take_unknown():
                 reporter.poll_unknown(oid, reason)
             health = worker.health()
-            if health:   # 停用或降級期間每個時間桶發一則（insert or ignore 去重），走既有 outbox → Telegram 發送執行緒
+            if health:   # 停用或降級期間每個固定時間桶最多一則（insert or ignore 去重；交界處可能緊接），寫進既有 outbox，由發送執行緒送出，不保證送達
                 bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
-                state = '已停用（冷卻中，視窗過後自動恢復）' if health[0] == 'disabled' else '降級（worker 曾失效並重啟）'
-                reporter.event('poll-alert:'+health[0]+':'+str(bucket),
-                               reporter.name+'｜掛撤單通知補查'+state+'\n原因：'+str(health[1])+
-                               '\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。')
+                reporter.event('poll-alert:'+health[0]+':'+str(bucket), _tg_poll_alert_text(reporter.name, health))
         finally:
             reporter.lock.release()
     except Exception as exc:
