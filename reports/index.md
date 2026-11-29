@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 03:36:53 | 風險管理 | C11 閘門覆核（相對 C10） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261418880) |
 | 2026-11-30 03:36:27 | 一般 | 【2026-11-30 03:35 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261413370) |
 | 2026-11-30 03:32:18 | 一般 | 【2026-11-30 03:32 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261358284) |
 | 2026-11-30 01:00:53 | 一般 | 【2026-11-30 01:00 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7259352007) |
@@ -23,4 +24,3 @@
 | 2026-11-29 20:47:05 | 一般 | 【2026-11-29 20:46 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7256061240) |
 | 2026-11-29 15:57:44 | 一般 | 【2026-11-29 15:57 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7252797348) |
 | 2026-11-29 14:38:39 | 一般 | 【2026-11-29 14:38 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7251980408) |
-| 2026-11-29 14:18:54 | 一般 | 【2026-11-29 14:18 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7251779583) |
