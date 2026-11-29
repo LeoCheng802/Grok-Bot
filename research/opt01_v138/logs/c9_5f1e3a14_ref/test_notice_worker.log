@@ -1,0 +1,133 @@
+start 2026-11-29T05:40:16Z
+test_c2_client_init_failure_restarts_and_alerts (__main__.LongTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.LongTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.LongTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.LongTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.LongTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.LongTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.LongTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.LongTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.LongTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.LongTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.LongTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_c5i_client_init_failure_then_recovers (__main__.LongTests.test_c5i_client_init_failure_then_recovers) ... ok
+test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred (__main__.LongTests.test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred) ... ok
+test_c5i_management_loop_calls_poll_entry (__main__.LongTests.test_c5i_management_loop_calls_poll_entry) ... ok
+test_c5i_poll_entry_never_raises_and_releases_lock (__main__.LongTests.test_c5i_poll_entry_never_raises_and_releases_lock) ... ok
+test_c5i_rate_limit_codes_survive_restart (__main__.LongTests.test_c5i_rate_limit_codes_survive_restart) ... ok
+test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer (__main__.LongTests.test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer) ... ok
+test_c6_lock_held_20_rounds_is_surfaced (__main__.LongTests.test_c6_lock_held_20_rounds_is_surfaced) ... ok
+test_c6_recent_restart_alert_says_worker_running (__main__.LongTests.test_c6_recent_restart_alert_says_worker_running) ... ok
+test_c7_alternating_miss_win_one_warning_per_bucket (__main__.LongTests.test_c7_alternating_miss_win_one_warning_per_bucket) ... ok
+test_c7_failed_console_output_not_counted_as_shown (__main__.LongTests.test_c7_failed_console_output_not_counted_as_shown) ... ok
+test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key (__main__.LongTests.test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key) ... ok
+test_c7_lock_busy_summary_survives_restart_precedence (__main__.LongTests.test_c7_lock_busy_summary_survives_restart_precedence) ... ok
+test_c7_second_episode_same_bucket_kept_pending (__main__.LongTests.test_c7_second_episode_same_bucket_kept_pending) ... ok
+test_c7_slow_real_console_does_not_block_poll_round (__main__.LongTests.test_c7_slow_real_console_does_not_block_poll_round) ... [2026-11-29 13:40:18 CST] 多單｜掛撤單通知補查已連續 3 輪拿不到通知鎖而略過（notice-lock-busy）。鎖空出前無法寫入 Telegram 告警，只能顯示這則本機警示；交易路徑上的通知掛鉤仍可能等同一把鎖。
+ok
+test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks (__main__.LongTests.test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks) ... ok
+test_c8_close_with_full_queue_consumer_exits (__main__.LongTests.test_c8_close_with_full_queue_consumer_exits) ... ok
+test_c8_console_output_failures_surfaced (__main__.LongTests.test_c8_console_output_failures_surfaced) ... ok
+test_c8_console_queue_drops_surfaced (__main__.LongTests.test_c8_console_queue_drops_surfaced) ... ok
+test_c9_drop_alert_needs_lock_and_defers_in_bucket (__main__.LongTests.test_c9_drop_alert_needs_lock_and_defers_in_bucket) ... ok
+test_c9_h1_deferred_drop_does_not_delay_restart_alert (__main__.LongTests.test_c9_h1_deferred_drop_does_not_delay_restart_alert) ... FAIL
+test_c9_health_precedence_with_all_reasons (__main__.LongTests.test_c9_health_precedence_with_all_reasons) ... ok
+test_c9_rate_limit_and_unknown_not_terminal_then_recover (__main__.LongTests.test_c9_rate_limit_and_unknown_not_terminal_then_recover) ... ok
+test_c9_short_after_cleared_summary_goes_into_next_summary (__main__.LongTests.test_c9_short_after_cleared_summary_goes_into_next_summary) ... ok
+test_c9_short_pending_bounded_with_overflow_count (__main__.LongTests.test_c9_short_pending_bounded_with_overflow_count) ... ok
+test_c9_short_then_won_then_long_summary_includes_short (__main__.LongTests.test_c9_short_then_won_then_long_summary_includes_short) ... ok
+test_c9_shutdown_with_full_queue_consumer_exits_and_counts (__main__.LongTests.test_c9_shutdown_with_full_queue_consumer_exits_and_counts) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.LongTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.LongTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.LongTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.LongTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.LongTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.LongTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.LongTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.LongTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.LongTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.LongTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.LongTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.LongTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.LongTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.LongTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.LongTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.LongTests.test_worker_uses_own_client_get_only) ... ok
+test_c2_client_init_failure_restarts_and_alerts (__main__.ShortTests.test_c2_client_init_failure_restarts_and_alerts) ... ok
+test_c2_dropped_results_cumulative_across_restart (__main__.ShortTests.test_c2_dropped_results_cumulative_across_restart) ... ok
+test_c2_lingering_threads_bounded (__main__.ShortTests.test_c2_lingering_threads_bounded) ... ok
+test_c2_poll_entry_does_not_wait_for_notice_lock (__main__.ShortTests.test_c2_poll_entry_does_not_wait_for_notice_lock) ... ok
+test_c2_rate_limit_state_survives_restart (__main__.ShortTests.test_c2_rate_limit_state_survives_restart) ... ok
+test_c2_restart_window_slides_and_resumes_with_alert (__main__.ShortTests.test_c2_restart_window_slides_and_resumes_with_alert) ... ok
+test_c2_worker_gets_only_required_credentials (__main__.ShortTests.test_c2_worker_gets_only_required_credentials) ... ok
+test_c4_same_stuck_thread_counted_once (__main__.ShortTests.test_c4_same_stuck_thread_counted_once) ... ok
+test_c5_alert_recovery_text_per_reason (__main__.ShortTests.test_c5_alert_recovery_text_per_reason) ... ok
+test_c5_default_backoff_stuck_thread_counted_once_then_recovers (__main__.ShortTests.test_c5_default_backoff_stuck_thread_counted_once_then_recovers) ... ok
+test_c5_reason_after_lingering_cleared_is_backoff (__main__.ShortTests.test_c5_reason_after_lingering_cleared_is_backoff) ... ok
+test_c5i_client_init_failure_then_recovers (__main__.ShortTests.test_c5i_client_init_failure_then_recovers) ... ok
+test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred (__main__.ShortTests.test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred) ... ok
+test_c5i_management_loop_calls_poll_entry (__main__.ShortTests.test_c5i_management_loop_calls_poll_entry) ... ok
+test_c5i_poll_entry_never_raises_and_releases_lock (__main__.ShortTests.test_c5i_poll_entry_never_raises_and_releases_lock) ... ok
+test_c5i_rate_limit_codes_survive_restart (__main__.ShortTests.test_c5i_rate_limit_codes_survive_restart) ... ok
+test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer (__main__.ShortTests.test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer) ... ok
+test_c6_lock_held_20_rounds_is_surfaced (__main__.ShortTests.test_c6_lock_held_20_rounds_is_surfaced) ... ok
+test_c6_recent_restart_alert_says_worker_running (__main__.ShortTests.test_c6_recent_restart_alert_says_worker_running) ... ok
+test_c7_alternating_miss_win_one_warning_per_bucket (__main__.ShortTests.test_c7_alternating_miss_win_one_warning_per_bucket) ... ok
+test_c7_failed_console_output_not_counted_as_shown (__main__.ShortTests.test_c7_failed_console_output_not_counted_as_shown) ... ok
+test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key (__main__.ShortTests.test_c7_lock_busy_summary_not_suppressed_by_same_bucket_degraded_key) ... ok
+test_c7_lock_busy_summary_survives_restart_precedence (__main__.ShortTests.test_c7_lock_busy_summary_survives_restart_precedence) ... ok
+test_c7_second_episode_same_bucket_kept_pending (__main__.ShortTests.test_c7_second_episode_same_bucket_kept_pending) ... ok
+test_c7_slow_real_console_does_not_block_poll_round (__main__.ShortTests.test_c7_slow_real_console_does_not_block_poll_round) ... ok
+test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks (__main__.ShortTests.test_c8_busy_summary_starts_at_first_miss_and_counts_short_streaks) ... ok
+test_c8_close_with_full_queue_consumer_exits (__main__.ShortTests.test_c8_close_with_full_queue_consumer_exits) ... ok
+test_c8_console_output_failures_surfaced (__main__.ShortTests.test_c8_console_output_failures_surfaced) ... ok
+test_c8_console_queue_drops_surfaced (__main__.ShortTests.test_c8_console_queue_drops_surfaced) ... ok
+test_c9_drop_alert_needs_lock_and_defers_in_bucket (__main__.ShortTests.test_c9_drop_alert_needs_lock_and_defers_in_bucket) ... ok
+test_c9_h1_deferred_drop_does_not_delay_restart_alert (__main__.ShortTests.test_c9_h1_deferred_drop_does_not_delay_restart_alert) ... FAIL
+test_c9_health_precedence_with_all_reasons (__main__.ShortTests.test_c9_health_precedence_with_all_reasons) ... ok
+test_c9_rate_limit_and_unknown_not_terminal_then_recover (__main__.ShortTests.test_c9_rate_limit_and_unknown_not_terminal_then_recover) ... ok
+test_c9_short_after_cleared_summary_goes_into_next_summary (__main__.ShortTests.test_c9_short_after_cleared_summary_goes_into_next_summary) ... ok
+test_c9_short_pending_bounded_with_overflow_count (__main__.ShortTests.test_c9_short_pending_bounded_with_overflow_count) ... ok
+test_c9_short_then_won_then_long_summary_includes_short (__main__.ShortTests.test_c9_short_then_won_then_long_summary_includes_short) ... ok
+test_c9_shutdown_with_full_queue_consumer_exits_and_counts (__main__.ShortTests.test_c9_shutdown_with_full_queue_consumer_exits_and_counts) ... ok
+test_cancel_ack_vs_confirmed_on_result_path (__main__.ShortTests.test_cancel_ack_vs_confirmed_on_result_path) ... ok
+test_duplicate_and_superseded_results_ignored (__main__.ShortTests.test_duplicate_and_superseded_results_ignored) ... ok
+test_failed_queries_keep_three_orders_open_read_only (__main__.ShortTests.test_failed_queries_keep_three_orders_open_read_only) ... ok
+test_main_side_nonblocking_and_bounded_shutdown (__main__.ShortTests.test_main_side_nonblocking_and_bounded_shutdown) ... ok
+test_no_sqlite_from_worker_thread (__main__.ShortTests.test_no_sqlite_from_worker_thread) ... ok
+test_queue_full_drops_without_blocking (__main__.ShortTests.test_queue_full_drops_without_blocking) ... ok
+test_rate_cap_and_rate_limit_backoff (__main__.ShortTests.test_rate_cap_and_rate_limit_backoff) ... ok
+test_reconciliation_exact_get_and_foreign_or_mismatch_ignored (__main__.ShortTests.test_reconciliation_exact_get_and_foreign_or_mismatch_ignored) ... ok
+test_restart_schedule_fake_clock (__main__.ShortTests.test_restart_schedule_fake_clock) ... ok
+test_result_queue_drop_is_counted_and_warned (__main__.ShortTests.test_result_queue_drop_is_counted_and_warned) ... ok
+test_slow_query_does_not_delay_management_loop (__main__.ShortTests.test_slow_query_does_not_delay_management_loop) ... ok
+test_stale_result_discarded (__main__.ShortTests.test_stale_result_discarded) ... ok
+test_stuck_worker_detected_and_replaced (__main__.ShortTests.test_stuck_worker_detected_and_replaced) ... ok
+test_unknown_never_touches_trading_state (__main__.ShortTests.test_unknown_never_touches_trading_state) ... ok
+test_worker_crash_restart_and_unknown (__main__.ShortTests.test_worker_crash_restart_and_unknown) ... ok
+test_worker_uses_own_client_get_only (__main__.ShortTests.test_worker_uses_own_client_get_only) ... ok
+
+======================================================================
+FAIL: test_c9_h1_deferred_drop_does_not_delay_restart_alert (__main__.LongTests.test_c9_h1_deferred_drop_does_not_delay_restart_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 1289, in test_c9_h1_deferred_drop_does_not_delay_restart_alert
+    self.assertEqual(len(rows), 1, 'restart / worker-dead alert held back by the deferred console-drop alert')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : restart / worker-dead alert held back by the deferred console-drop alert
+
+======================================================================
+FAIL: test_c9_h1_deferred_drop_does_not_delay_restart_alert (__main__.ShortTests.test_c9_h1_deferred_drop_does_not_delay_restart_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_notice_worker.py", line 1289, in test_c9_h1_deferred_drop_does_not_delay_restart_alert
+    self.assertEqual(len(rows), 1, 'restart / worker-dead alert held back by the deferred console-drop alert')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : restart / worker-dead alert held back by the deferred console-drop alert
+
+----------------------------------------------------------------------
+Ran 106 tests in 13.676s
+
+FAILED (failures=2)
+exit=1
+end 2026-11-29T05:40:30Z

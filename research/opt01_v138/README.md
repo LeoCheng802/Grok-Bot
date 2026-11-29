@@ -1,6 +1,6 @@
-# 候選 C8：通知補查與交易管理隔離（OPT01 與 Long02）
+# 候選 C9：通知補查與交易管理隔離（OPT01 與 Long02）
 
-分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C8；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
+分支 `research/opt01-v138-notice-worker-isolation`，基底是固定的候選 B `10ff066c`（研究分支）。提交層次（命名統一：版本字串與本 README 現在都用 C9；下方「C2」各節是 `b161befa` 當時的記錄，保留作歷史）：
 - C：`fcb36e71`（隔離 worker 第一版）加 `75b42b94`（review 後續）。
 - C2／C3：`b161befa`（目錄與版本字串當時寫 C2、commit 訊息寫 C3，指同一次提交）：修正復盤對 `fcb36e71` 提出的 6 項缺陷，見下方「這次修了什麼（對 `75b42b94`）」。
 - C4：`afba1be`：同一條卡住的執行緒在退避期間被重複計入殘留清單（執行靜態審查 `b161befa` 時發現）。
@@ -8,20 +8,92 @@
 - C5-int：`2b3f8b47`：GPT v1.20 的 C5 整合範圍測試，只加測試與文件，腳本與 `799f22ab` 相同。
 - C6：`c1b530bd`（parent `2b3f8b47`）：復盤對 `799f22ab` 獨立覆核（Issue #1 留言 7250379058）的 N2 與兩個資訊項，見「C6」一節。
 - C7：`131845af`（parent `c1b530bd`）：GPT v1.22 對 C6 的 3 項必修，見「C7」一節。
-- **C8（本次 commit，parent `131845af`）**：復盤對 C7 的覆核（Issue #1 留言 7250782946）G-1～G-4，以及 GPT v1.23（留言 7250642559）的 #1、#3，見「C8」一節。
+- C8：`519a5540`（parent `131845af`）：復盤對 C7 的覆核（Issue #1 留言 7250782946）G-1～G-4，以及 GPT v1.23（留言 7250642559）的 #1、#3，見「C8」一節。
+- **C9（本次 commit，parent `519a5540`）**：GPT v1.24（Issue #1 留言 7250966367）：短段全數進摘要、補測與文案更正；另含復盤 C8 覆核（留言 7251357138）的 H-1。見「C9」一節。本地第一版 `5f1e3a14` 沒有公開，已 amend 成這一個 C9，patch 依同名重產。
 
 PR #9 仍是 `018f41ea`，維持 Draft，與本候選分開標示。只做離線研究：不合併、不部署、不下單或撤單、不改資金與風控、不發 Telegram。`FIB-4H-LONG-V3` 維持 `NO-GO`，全案維持 `live_approved: false`。
 
-## 檔案（C8）
+## 檔案（C9）
 
 | 檔案 | 版本字串 | bytes | SHA-256 |
 |---|---|---|---|
-| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C8-NOTICE-WORKER` | 188,740 | `76c005fc98e6ce535705f77b11f62e04b5a6bdccdf0026a6f51c8bc94a81a9a2` |
-| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C8` | 126,646 | `d2cb3fa2e8f57a68fe51dc087b9f52aaf58d2560296b08efa72b2d525e5d4750` |
-| test_notice_worker.py | — | 85,115 | `92229481216d84c38f00a2bdd03362e90ed0e2e48ed262fe1b59a03ad0881b18` |
+| OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C9-NOTICE-WORKER` | 190,553 | `208ae58db8416db729d5d2c63f690836a1cfa55c0eae586d78a2558184a7010e` |
+| Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C9` | 128,459 | `3c3093365aa95f52885c3efe077f3861154916ca9270b6797dc53c8f31a32995` |
+| test_notice_worker.py | — | 99,884 | `056813fd2d893bd1d3f8c5e1bc10043c806afe2f42d75349f936a0fe17ce3837` |
 | long02_risk.py（測試依賴，不放入本 commit；取自 `344df680`） | — | 23,679 | `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f` |
 
-先前版本：C7 的 OPT01 `f8396be9…1024`（182,820 B）、Long02 `3caebdde…d682`（120,726 B）、測試檔 `13bbb074…035b`（77,754 B）；C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+先前版本：C8 的 OPT01 `76c005fc…a9a2`（188,740 B）、Long02 `d2cb3fa2…4750`（126,646 B）、測試檔 `92229481…1b18`（85,115 B）；C7 的 OPT01 `f8396be9…1024`（182,820 B）、Long02 `3caebdde…d682`（120,726 B）、測試檔 `13bbb074…035b`（77,754 B）；C6 的 OPT01 `15d5ae35…c2a`（176,690 B）、Long02 `82af1e77…4133`（114,596 B）、測試檔 `1c49b837…7115`（67,570 B）；C5／C5-int 的 OPT01 `d7f0f01a…1109`、Long02 `51adec70…7a72`。
+
+## C9（對 `519a5540`，GPT v1.24）
+
+| 檔案 | 對 `519a5540` | hunk `-U3`／`-U0` | 對 B `10ff066c`（累計） | hunk `-U3`／`-U0` |
+|---|---|---|---|---|
+| OPT01_Short.py | +42／−19 | 9／11 | +623／−18 | 3／5 |
+| Long02.py | +42／−19 | 9／11 | +624／−16 | 3／6 |
+| test_notice_worker.py | +179／−0 | 1／1 | +1304／−0（新檔） | 1／1 |
+
+AST 對 `519a5540`（兩支腳本相同）：新增常數 `TG_POLL_SHORT_PENDING_MAX`（1000）；有變：`_TelegramPollWorker.__init__`、`health`（H-1）、`note_lock_skip`、`note_lock_won`、`stats`，`_telegram_poll_orders`（H-1），`_tg_poll_lock_busy_text`，版本字串；`TG_POLL_CONSOLE_POLL_SECONDS` 只改註解。沒有刪除任何函式。OPT01 的 8 個 v1.3.6 函式與 `2ca570c0` 仍逐節點相同（只代表這些函式本身沒變）。測試檔只新增（3 個輔助方法、8 個 `test_c9_*`），沒有刪改任何既有行；`test_order_notices`／`test_poll_budget` 與所有舊 patch 沒動。
+
+### 1. 短段全數進摘要（選擇：保證進下一份摘要）
+- C8 的缺口：`note_lock_won` 遇到 1～2 輪的短段時，只有「當下已有待寫的忙碌摘要」才加進摘要；沒有待寫摘要時（例如「短段 → 拿到鎖 → 之後才有長段」，或「上一份摘要剛寫出清掉 → 短段」）只加進累計計數，下一份摘要看不到。
+- 修法：worker 多了有上限的待交接計數 `pending_short_episodes`／`pending_short_skips`（上限 `TG_POLL_SHORT_PENDING_MAX = 1000` 段；超過的段只計 `pending_short_overflow` 與累計 `lock_short_overflow`）。有待寫摘要時短段直接加進摘要（同樣受上限，超過記在摘要的 `short_overflow`）；沒有時放進待交接計數。下一份忙碌摘要**建立時**把待交接計數整批帶上並把待交接歸零；摘要本身照 C7 的語意，**只有真的新增一列 outbox 才清除**，同桶已寫過或寫入失敗就連同短段一起保留到下一桶。
+- 摘要內文：「另有未達門檻的短暫略過 N 段、M 輪」，有溢位時加「（超過上限未計入 K 段）」。`stats()` 新增 `pending_short_episodes`、`pending_short_skips`、`pending_short_overflow`、`lock_short_overflow`。
+- 短段本身仍不另發告警；若之後一直沒有長段，短段只留在待交接計數與累計計數，不會寫進 outbox。
+- 測試（在 `519a5540` 失敗、C9 通過）：
+  - `test_c9_short_then_won_then_long_summary_includes_short`：`'另有未達門檻的短暫略過 1 段、2 輪' not found in '…另有未達門檻的短暫略過 0 段、0 輪…' : short streak before the long one is missing from the summary`
+  - `test_c9_short_after_cleared_summary_goes_into_next_summary`（摘要剛清掉 → 短段 → 同桶長段延後 → 下一桶寫出含短段，寫出後才清除）：`None != 1 : short streak not kept for the next summary`
+  - `test_c9_short_pending_bounded_with_overflow_count`（上限暫設 2，4 個短段）：`Tuples differ: (None, None, None) != (2, 3, 2)`
+
+### H-1（復盤 C8 覆核，低）：延後中的 console-drop 不再擋住同桶的重啟／worker-dead 告警
+- C8 的問題：`health()` 的優先序裡 notice-console-drop 高於「最近重啟」。同一桶已寫過 console-drop、又有新的丟棄或失敗（延後中）時，`health()` 回 notice-console-drop；入口把這個原因清成 None（它有自己的 key），結果 worker 重啟或 worker-dead 的 `poll-alert:degraded:<桶>` 這一桶沒寫，最多延到下一桶。C7 以前同桶就寫。
+- 修法：`health(include_console=True)` 多一個參數；補查入口寫一般停用／降級告警時用 `health(include_console=False)`，跳過 notice-console-drop。兩種告警各用自己的 key 與時間桶去重（`poll-alert:degraded:notice-console-drop:<桶>` 與 `poll-alert:<kind>:<桶>`），互不阻擋。對外的 `health()`（預設）優先序不變。
+- 測試 `test_c9_h1_deferred_drop_does_not_delay_restart_alert`：同一桶先寫出一則 console-drop、再延後一則，然後讓 worker 失效重啟；同桶要寫出含 worker-dead 的一般告警，同桶再跑 3 輪都不重複；下一桶 console-drop 只補寫一次（「console 回呼失敗 2 則」）。`519a5540` 與本地第一版 `5f1e3a14` 都失敗：`0 != 1 : restart / worker-dead alert held back by the deferred console-drop alert`。
+
+### 2. GPT v1.24 要求的行為補測（`519a5540` 與 C9 都通過）
+- `test_c9_drop_alert_needs_lock_and_defers_in_bucket`：鎖被占用時 console 回呼失敗只計數，`health()` 是 notice-lock-busy、outbox 沒有 notice-console-drop；拿到鎖的回合才寫入；同一桶再失敗就延後（`console_alert_deferred` ≥1、`health()` 為 notice-console-drop），下一桶寫出「console 回呼失敗 2 則」。
+- `test_c9_health_precedence_with_all_reasons`：停用、worker 停止、鎖忙、console 問題、最近重啟同時存在，逐一移除，依序回報 disabled → worker-restarting → notice-lock-busy → notice-console-drop → worker-restarted → None。
+- `test_c9_shutdown_with_full_queue_consumer_exits_and_counts`：走 supervisor 的 `shutdown()`；佇列滿、consumer 卡在輸出時 `shutdown()` 立即返回（<1 秒），consumer 仍在那次輸出中；放開後結束，只顯示第一則，`close_discarded` = 4、`closed_pending` = 5、`exited`，之後 `offer()` 回 False。
+- `test_c9_rate_limit_and_unknown_not_terminal_then_recover`：429 與查詢失敗（UNKNOWN）都不產生撤單／成交通知，單仍在 `order_notices` 追蹤；之後真的回覆 canceled 才寫 `canceled:o1`；補查只用工作執行緒的 GET；`main()` 迴圈裡只有一個 `_telegram_poll_orders` 呼叫（靜態檢查，不執行 `main()`）。
+- 既有涵蓋：`test_c8_console_queue_drops_surfaced`、`test_c8_close_with_full_queue_consumer_exits`、`test_c5i_rate_limit_codes_survive_restart`、`test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer`、`test_c5i_management_loop_calls_poll_entry` 仍在且通過。
+
+### 3. 文案更正（取代 C8 較寬的說法）
+- `TG_POLL_CONSOLE_POLL_SECONDS = 0.5` 只是 consumer 等佇列的**輪詢間隔**，不是關閉的硬時限；`close()`／`shutdown()` 時若 console 輸出卡住，consumer 要等那次輸出返回才會結束。
+- `health()` 一次只回報一個原因，較高優先的原因會蓋掉較低的（例如鎖忙期間看不到 notice-console-drop）；被蓋掉的原因仍在計數裡，等較高原因消失後才出現。例外是 notice-console-drop：寫一般停用／降級告警時會跳過它（H-1），所以它不會蓋掉同桶的重啟／worker-dead 告警；它自己的告警仍要拿到鎖才寫。
+- notice-console-drop 告警（以及忙碌摘要）必須先拿到通知鎖才寫進 outbox；鎖一直被占用就一直寫不進去。
+- 寫進 outbox 不等於送達；Telegram 實際送達沒有驗證。
+
+### 4. 復盤 v4 執行結果的事實更正（策略組 run，見 C8 一節）
+- C8 上的數字是 114 項中 100 pass／12 FAIL／2 skip。
+- `test_V4_F4d_*` 在第一個斷言（`set(sizes) == {5}`）失敗後，其餘斷言**沒有執行**；印出的數值只是觀察，**不算 PASS**。
+- `test_V4_B_*` 在 C8 通過，只代表它取樣的情境（鎖一直被占用、只看 `health()`）下優先序是 notice-lock-busy；它沒有跑拿到鎖的回合，**不能用來否定丟棄告警**，也不能用來證明丟棄告警。
+- v4 log（`logs/c8_fupan_v4_run/`）程序結束時的 atexit 訊息原樣保留：兩份 log 各 6 次 `Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown …>` 接 `RuntimeError: cannot join thread before it is started`。來源是他的測試 `kill()` 把 `w.thread` 換成從未啟動的 Thread，之後 atexit 的 `shutdown()` 去 join 它；我們自己的 tearDown 會吞掉這個 RuntimeError。正式腳本不會把 `thread` 換成未啟動的 Thread，但 `shutdown()` 本身沒有防這種狀態（見限制）。
+
+### 仍存在的限制（C9）
+- 其他主執行緒上的通知警示仍是同步的（拿到鎖之後的 `reporter._warn`：UNKNOWN、結果佇列丟棄；入口外層例外的 `_warn`）。
+- 交易路徑上的通知掛鉤仍會等同一把通知鎖；拿到鎖之後的 SQLite 與 console I/O 沒有硬時限。
+- `_TgPollLimiter` 只在同一 supervisor 內共用，不是同一 API key 的全域限流。
+- 只有短段、之後沒有長段時，短段不會寫進 outbox（只在計數）；待交接計數與摘要都沒有持久化，程序結束就遺失。
+- 關閉時卡住的 console 輸出要等它返回；consumer 卡死時後續警示被丟棄（有上限）。
+- `shutdown()` 若遇到從未啟動的 `thread` 會拋 RuntimeError（只在測試替換時出現；atexit 會印出但被忽略）。
+- UNKNOWN 不回報為終態；通知路徑不碰交易、保護、對帳或日損。Telegram 送達未驗證。
+
+### C9 實際執行
+| 目錄 | 內容 | 時間（UTC，取自各 log 的 start／end 行；台北時間 +8 小時） |
+|---|---|---|
+| `logs/c9_new/` | C9 上跑 7 個套件；`inputs_before.sha256`／`inputs_after.sha256` 兩份相同（含真 `long02_risk` `437b17f1…f441f`） | 整批 2026-11-29T05:40:30Z–05:40:47Z；test_notice_worker 05:40:32Z–05:40:47Z（13:40:32–13:40:47） |
+| `logs/c9_519a5540_ref/` | C9 測試檔對 `519a5540`（C8）程式的 notice_worker（反例參照） | 05:40:02Z–05:40:16Z（13:40:02–13:40:16） |
+| `logs/c9_5f1e3a14_ref/` | C9 測試檔對本地第一版 C9 `5f1e3a14` 程式的 notice_worker（H-1 反例參照；該版未公開） | 05:40:16Z–05:40:30Z（13:40:16–13:40:30） |
+
+| 套件 | `519a5540`（參照） | `5f1e3a14`（第一版，參照） | C9 |
+|---|---|---|---|
+| test_notice_worker（106＝53 個測試×多空） | 98/106（8 FAIL：3 個短段測試＋H-1 測試，各×多空；4 個行為補測通過） | 104/106（2 FAIL：H-1 測試×多空） | 106/106 |
+| test_regress_v135_neg／test_regress_v135 | — | — | 8/8／26/26 |
+| test_order_notices／test_poll_budget | — | — | 21/22（1 ERROR）／4/6（2 FAIL），歷史舊失敗，舊斷言未改 |
+| test_partial_fill／test_telegram | — | — | 33/33／20/20 |
+
+- 封網（sitecustomize）、`env -i`、真 `long02_risk`。C6／C7／C8 的歷史執行沒有重跑；復盤 v4 也沒有重跑。
+- 復盤 d_review v5（SHA-256 `f14068c88a2ac0e4f15a833859cced88ceb36dfa3b314607cee5a58d46ff2b18`，見他的留言 7251357138）：`git fetch` 後所有遠端分支都沒有這個 SHA 的檔案，留言也沒有指向可取得的位置，所以**沒有代跑**。
+- 只代表策略組自己的執行，不跟其他角色相加。
 
 ## C8（對 `131845af`，復盤 G-1～G-4＋GPT v1.23 #1／#3）
 
@@ -99,10 +171,10 @@ AST 對 `131845af`（兩支腳本相同）：
 |---|---|---|
 | `test_V4_G2_REPRO_close_with_full_queue_drops_sentinel_consumer_never_exits` | `assertTrue(alive)`：`False is not true`（同一行前兩個斷言：佇列 4/4、哨兵沒排進去，仍成立）。輸出：`join(2.0) -> alive=False`，stats 多了 `console_close_discarded`、`console_closed_pending` | 修正造成的預期失敗（G-2）：此測例 PASS 代表缺陷重現 |
 | `test_V4_G1b_first_ts_starts_at_threshold_round` | `assertEqual(pend['first_ts'], t[2])`：`1800000060.0 != 1800000180.0`（首次時間現在是第 1 次略過） | 修正造成的預期失敗（G-3） |
-| `test_V4_F4d_summary_bounded_over_1000_episodes` | `assertEqual(set(sizes), {5})`：摘要欄位數現在是 7（G-3 新增 `short_episodes`、`short_skips`）。輸出的其他值：episodes 1000、skips 3000、同桶 1 列、下一桶 2 列、deferred 1，與其後斷言預期一致，但因第一個斷言失敗而沒執行到 | 修正造成的預期失敗（G-3 的欄位變更；摘要仍是固定大小）；不在事先列出的預期清單內，特此標出 |
+| `test_V4_F4d_summary_bounded_over_1000_episodes` | `assertEqual(set(sizes), {5})`：摘要欄位數現在是 7（G-3 新增 `short_episodes`、`short_skips`）。輸出的其他值：episodes 1000、skips 3000、同桶 1 列、下一桶 2 列、deferred 1，與其後斷言預期一致，但因第一個斷言失敗而**沒有執行**，不算 PASS | 修正造成的預期失敗（G-3 的欄位變更；摘要仍是固定大小）；不在事先列出的預期清單內，特此標出 |
 | `test_N2_1_20_rounds_degrade_warn_once_alert_once_recover`、`test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked`、`test_N2_6_restart_generation_while_lock_busy`（v3 原有） | 都是 `0 != 1`（第 417／470／488 行，立刻讀 console 警示次數） | 其他：不是 C8 造成。`131845af` 上同樣失敗（他自己的 C7 log 也是），原因是 C7 起 console 非同步、這些 v3 測例沒等待；他加的等待版 `test_V4_N2_1s／5s／6s` 在 C8 上都通過 |
 
-- `test_V4_B_consumer_stuck_main_bounded_drops_counted` 在 C8 上**三個斷言都通過**（主迴圈最長 0.000 s、`console_dropped_full`=24、`health()` 集合扣掉 None 只有 notice-lock-busy）。原本預期最後一個斷言會因 G-1 失敗，但沒有：這個測例在通知鎖**一直被占用**的期間取樣 `health()`，而 C8 的優先序是 notice-lock-busy 高於 notice-console-drop；notice-console-drop 要等下一個拿到鎖的回合才會出現並寫 outbox，這個測例沒有跑那一輪（輸出中 `alert_written: 0`）。G-1 的顯示路徑由我們的 `test_c8_console_queue_drops_surfaced` 涵蓋。
+- `test_V4_B_consumer_stuck_main_bounded_drops_counted` 在 C8 上**三個斷言都通過**（主迴圈最長 0.000 s、`console_dropped_full`=24、`health()` 集合扣掉 None 只有 notice-lock-busy）。原本預期最後一個斷言會因 G-1 失敗，但沒有：這個測例在通知鎖**一直被占用**的期間取樣 `health()`，而 C8 的優先序是 notice-lock-busy 高於 notice-console-drop；notice-console-drop 要等下一個拿到鎖的回合才會出現並寫 outbox，這個測例沒有跑那一輪（輸出中 `alert_written: 0`）。G-1 的顯示路徑由我們的 `test_c8_console_queue_drops_surfaced` 涵蓋。V4_B 通過**不能否定**丟棄告警（見 C9 第 4 點）。
 - 註：`V4_G1a/b/c` 是 GPT v1.23 的編號，不是復盤的 G-1 缺口。
 
 ### C8 實際執行
@@ -443,6 +515,7 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 
 ## 目錄
 - `DIFF_C_vs_B_OPT01.patch`、`DIFF_C_vs_B_Long02.patch`：對 B `10ff066c` 的累計 diff（預設 `-U3`）。
+- `DIFF_C9_vs_519a5540_OPT01.patch`、`DIFF_C9_vs_519a5540_Long02.patch`：C9 對 `519a5540` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C8_vs_131845af_OPT01.patch`、`DIFF_C8_vs_131845af_Long02.patch`：C8 對 `131845af` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。
 - `DIFF_C7_vs_c1b530bd_OPT01.patch`、`DIFF_C7_vs_c1b530bd_Long02.patch`：C7 對 `c1b530bd` 的 diff（預設 `-U3`，新檔）。
 - `DIFF_C6_vs_2b3f8b47_OPT01.patch`、`DIFF_C6_vs_2b3f8b47_Long02.patch`：C6 對 `2b3f8b47` 的 diff（預設 `-U3`，新檔，沒有覆寫任何舊 patch）。

@@ -1,0 +1,22 @@
+start 2026-11-29T05:40:30Z
+test_control_attributed_loss_over_limit_blocks_in_any_version (__main__.NegativePnl.test_control_attributed_loss_over_limit_blocks_in_any_version) ... ok
+test_excluded_same_coin_negative_overlap_must_not_undercount (__main__.NegativePnl.test_excluded_same_coin_negative_overlap_must_not_undercount) ... ok
+test_ledger_entry_without_status_and_created_time_halts (__main__.NegativePnl.test_ledger_entry_without_status_and_created_time_halts) ... ok
+test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note (__main__.NegativePnl.test_no_strategy_record_for_coin_negative_row_still_excluded_scope_note) ... ok
+test_overlap_on_page_two_ledger_created_time_missing_halts (__main__.NegativePnl.test_overlap_on_page_two_ledger_created_time_missing_halts) ... ok
+test_overlap_on_page_two_negative_pnl_must_not_undercount (__main__.NegativePnl.test_overlap_on_page_two_negative_pnl_must_not_undercount) ... ok
+test_page_two_overlap_with_reliable_external_evidence (__main__.NegativePnl.test_page_two_overlap_with_reliable_external_evidence) ... ok
+test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed (__main__.NegativePnl.test_reliable_external_evidence_negative_overlap_is_excluded_not_claimed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+
+OBS excluded_negative_single_page: pnl_ok=False pnl=None excluded=None blocked=True error='excluded_position_not_proven_external'
+
+OBS created_missing_page2: pages=2 pnl_ok=False matched=None excluded=None error='ledger_created_time_missing'
+
+OBS excluded_negative_page2: pages=2 pnl_ok=False pnl=None excluded=None blocked=True error='excluded_position_not_proven_external'
+exit=0
+end 2026-11-29T05:40:30Z

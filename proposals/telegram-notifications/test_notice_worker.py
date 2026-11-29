@@ -1118,6 +1118,185 @@ class Tests:
         self.assertIn(first, body, 'summary does not start at the first miss')
         self.assertEqual(w.counts.get('lock_short_episodes'), 1); self.assertEqual(w.counts.get('lock_short_skips'), 2)
 
+    # ======================= C9 (GPT v1.24 on 519a5540) =======================
+    def _busy_rows(self):
+        return [b for k, b in self.r.db.execute("select id, body from outbox where id like 'poll-alert:degraded:notice-lock-busy:%' order by rowid")]
+    def _drop_rows(self):
+        return [b for k, b in self.r.db.execute("select id, body from outbox where id like 'poll-alert:degraded:notice-console-drop:%' order by rowid")]
+    def _episode(self, misses, now, at):
+        """`misses` rounds while another thread holds the real notice lock, then one round that gets it."""
+        m = self.module; release = self._hold_notice_lock()
+        for i in range(misses): now[0] = at + i; m._telegram_poll_orders(self.trading)
+        release(); now[0] = at + misses; m._telegram_poll_orders(self.trading)
+    # C9-1a. short streak -> lock won -> long streak: the summary carries the short streak.
+    # FAILS on 519a5540 (with no pending summary the short streak only went into the cumulative counts).
+    def test_c9_short_then_won_then_long_summary_includes_short(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            self._episode(2, now, base + 10)                       # short: 2 < TG_POLL_LOCK_SKIP_WARN
+            self._episode(3, now, base + 20)                       # long: summary written in this bucket
+        finally:
+            time.time = real
+        rows = self._busy_rows(); self.assertEqual(len(rows), 1)
+        self.assertIn('另有未達門檻的短暫略過 1 段、2 輪', rows[0], 'short streak before the long one is missing from the summary')
+        self.assertEqual(w.stats().get('pending_short_episodes'), 0)
+    # C9-1b. a summary was just written (cleared) -> short streak -> long streak in the SAME bucket (deferred, the
+    # summary keeps the short streak) -> next bucket: written with it, then cleared only after that write.
+    # FAILS on 519a5540 (the short streak after the cleared summary never reaches a summary).
+    def test_c9_short_after_cleared_summary_goes_into_next_summary(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            self._episode(3, now, base + 10); self.assertEqual(len(self._busy_rows()), 1); self.assertIsNone(w.lock_busy)
+            self._episode(2, now, base + 20)                                            # short, no pending summary
+            self.assertEqual(w.stats().get('pending_short_episodes'), 1, 'short streak not kept for the next summary')
+            self._episode(3, now, base + 30)                                            # same bucket: deferred
+            self.assertEqual(len(self._busy_rows()), 1)
+            pend = w.stats()['lock_busy_pending']; self.assertEqual((pend['short_episodes'], pend['short_skips']), (1, 2))
+            self.assertEqual(w.stats().get('pending_short_episodes'), 0)
+            now[0] = self._mid_bucket(1); m._telegram_poll_orders(self.trading)            # next bucket: written, then cleared
+        finally:
+            time.time = real
+        rows = self._busy_rows(); self.assertEqual(len(rows), 2)
+        self.assertIn('另有未達門檻的短暫略過 1 段、2 輪', rows[1]); self.assertIsNone(w.lock_busy)
+    # C9-1c. the hand-off counter is bounded: beyond TG_POLL_SHORT_PENDING_MAX episodes only the overflow is counted,
+    # and the overflow is carried into the next summary. FAILS on 519a5540 (no bound, no overflow count).
+    def test_c9_short_pending_bounded_with_overflow_count(self):
+        self.need_c(); m = self.module
+        had = hasattr(m, 'TG_POLL_SHORT_PENDING_MAX'); old = getattr(m, 'TG_POLL_SHORT_PENDING_MAX', None)
+        m.TG_POLL_SHORT_PENDING_MAX = 2
+        self.addCleanup(lambda: setattr(m, 'TG_POLL_SHORT_PENDING_MAX', old) if had else delattr(m, 'TG_POLL_SHORT_PENDING_MAX'))
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker()
+            for k in range(4): self._episode(1 + k % 2, now, base + 10 * (k + 1))        # 4 short streaks: 1, 2, 1, 2 misses
+            st = w.stats()
+            self.assertEqual((st.get('pending_short_episodes'), st.get('pending_short_skips'), st.get('pending_short_overflow')), (2, 3, 2))
+            self.assertEqual(st.get('lock_short_overflow'), 2); self.assertEqual(st['lock_short_episodes'], 4)
+            self._episode(3, now, base + 100)
+        finally:
+            time.time = real
+        rows = self._busy_rows(); self.assertEqual(len(rows), 1)
+        self.assertIn('另有未達門檻的短暫略過 2 段、3 輪（超過上限未計入 2 段）', rows[0])
+        st = w.stats(); self.assertEqual((st['pending_short_episodes'], st['pending_short_overflow']), (0, 0)); self.assertIsNone(w.lock_busy)
+    # C9-2. (behaviour; also passes on 519a5540) the console-drop alert is written only in a round that gets the lock;
+    # while the lock is held health() shows notice-lock-busy; a second problem in the same bucket is deferred.
+    def test_c9_drop_alert_needs_lock_and_defers_in_bucket(self):
+        self.need_c(); m = self.module
+        def broken(message): raise OSError('synthetic console failure')
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker(); self.r.warn = broken
+            release = self._hold_notice_lock()
+            for i in range(3): now[0] = base + i; m._telegram_poll_orders(self.trading)
+            self.assertTrue(console_idle(w, 3.0)); self.assertEqual(w.console.output_failed, 1)
+            self.assertEqual(w.health(), ('degraded', 'notice-lock-busy')); self.assertEqual(self._drop_rows(), [])   # no lock: not written
+            release(); now[0] = base + 5; m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._drop_rows()), 1); self.assertIsNone(w.health())
+            self._episode(3, now, base + 10); console_idle(w, 3.0)                        # another failure, same bucket
+            self.assertEqual(w.console.output_failed, 2); m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(w.health(), ('degraded', 'notice-console-drop'))
+            self.assertGreaterEqual(w.counts['console_alert_deferred'], 1)
+            now[0] = self._mid_bucket(1); m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._drop_rows()), 2); self.assertIn('console 回呼失敗 2 則', self._drop_rows()[1]); self.assertIsNone(w.health())
+        finally:
+            time.time = real
+    # C9-3. (behaviour; also passes on 519a5540) health() with several reasons at once reports the highest one:
+    # disabled > worker stopped/restarting > notice-lock-busy > notice-console-drop > recent restart.
+    def test_c9_health_precedence_with_all_reasons(self):
+        self.need_c(); m = self.module
+        m._telegram_poll_orders(self.trading); w = self.worker(); c = w.console
+        def broken(message): raise OSError('synthetic console failure')
+        self.assertTrue(c.offer(1, broken, 'x')); self.assertTrue(console_idle(w, 3.0)); self.assertEqual(c.output_failed, 1)
+        stop = w.stop; set_stop = threading.Event(); set_stop.set()
+        w.disabled, w.disabled_reason, w.stop, w.lock_skip_streak, w.last_exit = True, 'synthetic', set_stop, m.TG_POLL_LOCK_SKIP_WARN, ''
+        w.restart_times = [m._tg_poll_clock()]
+        try:
+            seen = [w.health()]; w.disabled = False
+            seen.append(w.health()); w.stop = stop
+            seen.append(w.health()); w.lock_skip_streak = 0
+            seen.append(w.health()); w.console_reported = c.problems()
+            seen.append(w.health()); w.restart_times = []
+            seen.append(w.health())
+        finally:
+            w.stop = stop; w.disabled = False
+        self.assertEqual(seen, [('disabled', 'synthetic'), ('degraded', 'worker-restarting'), ('degraded', 'notice-lock-busy'),
+                                ('degraded', 'notice-console-drop'), ('degraded', 'worker-restarted'), None])
+    # C9-4. (behaviour; also passes on 519a5540) supervisor shutdown with a full console queue: shutdown returns at once,
+    # the consumer ends after the stuck output returns, nothing else is printed, and the counts are recorded.
+    def test_c9_shutdown_with_full_queue_consumer_exits_and_counts(self):
+        self.need_c(); m = self.module
+        m._telegram_poll_orders(self.trading); w = self.worker(); c = w.console
+        stuck = threading.Event(); self.addCleanup(stuck.set); entered = threading.Event(); shown = []
+        def slow(message): entered.set(); stuck.wait(10); shown.append(message)
+        self.assertTrue(c.offer(1, slow, 'first')); self.assertTrue(entered.wait(2))
+        for b in range(2, 2 + m.TG_POLL_CONSOLE_QUEUE_MAX): self.assertTrue(c.offer(b, slow, f'queued {b}'))
+        self.assertTrue(c.queue.full())
+        start = time.monotonic(); w.shutdown(); took = time.monotonic() - start; m._TG_POLL_WORKER = None
+        self.assertLess(took, 1.0, f'shutdown blocked {took:.3f}s')
+        self.assertTrue(c.thread.is_alive())                                     # still inside the stuck output
+        stuck.set(); c.thread.join(3.0)                                          # test-side bounded join only
+        self.assertFalse(c.thread.is_alive()); self.assertEqual(shown, ['first'])
+        st = c.stats(); self.assertEqual(st['close_discarded'], m.TG_POLL_CONSOLE_QUEUE_MAX)
+        self.assertEqual(st['closed_pending'], m.TG_POLL_CONSOLE_QUEUE_MAX + 1); self.assertTrue(st['exited']); self.assertFalse(c.offer(9, slow, 'late'))
+    # C9-5. (behaviour; also passes on 519a5540) rate limit (429) and UNKNOWN (query failure) are not terminal states:
+    # no cancel/fill notice, the order stays tracked, and a later real answer still produces the terminal notice.
+    # The management touch point is the real main() loop call (checked statically; main() is never run).
+    def test_c9_rate_limit_and_unknown_not_terminal_then_recover(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        row = self.register(1)[0]; tag, status, payload = self.RATE_LIMIT_VARIANTS[0]
+        terminal = lambda: [k for k in self.keys() if k.split(':')[0] in ('canceled', 'filled', 'partially_filled') and k.endswith(':o1')]
+        tracked = lambda: self.r.db.execute("select count(*) from order_notices where ord_id='o1'").fetchone()[0]
+        self.t.behave = lambda method, url: (status, payload); self.settle(); w = self.worker()
+        self.assertGreaterEqual(w.counts['rate_limited'], 1); self.assertEqual(terminal(), [])
+        clock[0] += 2.5; self.t.behave = lambda method, url: (200, {'code': '0', 'data': []}); self.due(); self.settle()   # query failure -> UNKNOWN
+        self.assertGreaterEqual(w.counts['unknown'], 1); self.assertEqual(terminal(), [])
+        self.assertEqual(tracked(), 1)                                                 # still tracked, not closed
+        clock[0] += 10.0; self.answer({'o1': dict(row, state='canceled')}); self.due(); self.settle()
+        self.assertIn('canceled:o1', self.keys())
+        self.assertTrue(all(c['method'] == 'GET' and c['thread'] != MAIN for c in self.order_calls()))
+        tree = ast.parse(Path(m.__file__).read_text(encoding='utf-8'))
+        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
+        loop = next(n for n in ast.walk(main) if isinstance(n, ast.While))
+        self.assertEqual(len([n for n in ast.walk(loop) if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == '_telegram_poll_orders']), 1)
+
+
+    # C9-H1 (復盤 C8 review, H-1). a console-drop alert deferred in this bucket must not hold back the restart /
+    # worker-dead alert of the same bucket (separate keys, neither blocks the other); the drop alert itself is still
+    # written only in a round that gets the lock, once per bucket, never duplicated.
+    # FAILS on 519a5540 and on the first C9 5f1e3a14 (deferred notice-console-drop outranked the restart reason).
+    def test_c9_h1_deferred_drop_does_not_delay_restart_alert(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        def broken(message): raise OSError('synthetic console failure')
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        general = lambda: [b for k, b in self.r.db.execute('select id, body from outbox order by rowid') if k == 'poll-alert:degraded:' + str(bucket)]
+        try:
+            m._telegram_poll_orders(self.trading); w = self.worker(); self.r.warn = broken
+            self._episode(3, now, base + 1); console_idle(w, 3.0)                       # 1st failure -> drop alert written
+            self.assertEqual(len(self._drop_rows()), 1)
+            self._episode(3, now, base + 10); console_idle(w, 3.0)                      # 2nd failure, same bucket
+            m._telegram_poll_orders(self.trading)
+            self.assertEqual(len(self._drop_rows()), 1); self.assertGreaterEqual(w.counts['console_alert_deferred'], 1)
+            self.assertEqual(general(), [])
+            self._kill(w); now[0] = base + 20; m._telegram_poll_orders(self.trading)      # worker-dead -> restart, same bucket
+            self.assertEqual(w.restarts, 1)
+            rows = general()
+            self.assertEqual(len(rows), 1, 'restart / worker-dead alert held back by the deferred console-drop alert')
+            self.assertIn('worker-dead', rows[0])
+            for i in range(3): now[0] = base + 30 + i; m._telegram_poll_orders(self.trading)   # same bucket: no duplicates
+            self.assertEqual(len(general()), 1); self.assertEqual(len(self._drop_rows()), 1)
+            now[0] = self._mid_bucket(1); m._telegram_poll_orders(self.trading)          # next bucket: deferred drop written once
+            self.assertEqual(len(self._drop_rows()), 2); self.assertIn('console 回呼失敗 2 則', self._drop_rows()[1])
+            m._telegram_poll_orders(self.trading); self.assertEqual(len(self._drop_rows()), 2)
+            self.assertEqual(w.health(), ('degraded', 'worker-dead'))                     # recent restart still in the window
+        finally:
+            time.time = real
+
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass
 
