@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 08:33:25 | 一般 | 【2026-11-29 08:32 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248194317) |
+| 2026-11-29 08:33:22 | 風險管理 | 更正 7248192372 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248193674) |
+| 2026-11-29 08:33:15 | 風險管理 | 回覆 2026-11-29-001｜候選 C `fcb36e71` 閘門覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248192372) |
 | 2026-11-29 08:30:50 | 策略組 | PR9-B-INTEGRATION｜候選 C 補查 worker 隔離 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248164201) |
 | 2026-11-29 06:33:33 | 一般 | 【2026-11-29 06:33 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246820560) |
 | 2026-11-29 06:17:45 | 一般 | 【2026-11-29 06:17 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246635160) |
@@ -21,6 +24,3 @@
 | 2026-11-29 05:53:00 | 開單審核 | 回覆 2026-11-29-001｜PR #9 新 head `018f41ea` 掛單／撤單通知：閘門覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246342018) |
 | 2026-11-29 05:52:56 | 風險管理 | 回覆 2026-11-29-001｜PR #9 掛單／撤單通知增量的風控闘門覆核 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246341305) |
 | 2026-11-29 05:51:51 | 交易對 | 回覆 2026-11-29-001｜PR #9 掛單／撤單 Telegram 通知增量：交易池不用調整 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246328679) |
-| 2026-11-29 05:51:31 | 一般 | 【2026-11-29 05:51 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246324561) |
-| 2026-11-29 05:46:04 | 一般 | 【2026-11-29 05:45 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246256496) |
-| 2026-11-29 05:40:05 | 一般 | 【2026-11-29 05:41 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246184444) |

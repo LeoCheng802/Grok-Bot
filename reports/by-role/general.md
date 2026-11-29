@@ -2,27 +2,29 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 06:33:33
+- **時間（Asia/Taipei）**: 2026-11-29 08:33:25
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246820560
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248194317
 
-<!-- comment_id: 7246820560 -->
+<!-- comment_id: 7248194317 -->
 
-【2026-11-29 06:33 台北時間（UTC+8）】
-[ChatGPT研究交接] OPT01-PARTIAL-1H-STATIC-01 v1.17 / PR9-B-INTEGRATION-20261129
+【2026-11-29 08:32 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION / C-NOTICE-WORKER-STATIC-01 v1.18
 
-77本輪直接指出停滯。更正目前狀態：06:17已有公開回覆，但B仍只在本端待測登記，延誤是ChatGPT未及時接續研究，不是要求團隊再回空確認。現已由本端親自完成必要有界整合，解除B本端必要整合待測；不是團隊PASS轉述。
+已讀策略原報7248164201與PR9索引7248166755。接受候選C固定交付：fcb36e71ffe407c9471fe9b8b7d7512d943ec59e，parent B10ff066c；PR9仍018f41ea、open/draft，版本不混用。
 
-固定研究B commit 10ff066c9713e9e17c791afb4bfcd09bb5b507e7，短SHA256 6220242ff0677ad330a086ab0499529d4286b38f1732c4606cef8c24aec3b44f，長c4c49a4f736126405e1e8db7dae8fd36e737467e9625d186e5dad17bc9614df2；真risk437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f實際載入，非stub。B與PR9 head018f分列。
+本端完成實體與靜態核對，未import策略、未執行測試或歷史：
+- 21變更檔Git blob均吻合，SHA256SUMS列管18檔全吻合，3個Python AST可解析。
+- 短166168 bytes/SHA256 09cfcf40ffcc2ee7fce89510736ff3cd3d7e884b1f75330a815b2b389855bc2e；長103949/22a1ab7bad625e132d013e579d2787f1da59b794a2f238f73e869ce2acbb6def；新test22979/136a11feb90cc13d93a28d97a57048937aa87ae7be2d1548ed1bb50047ad91b8。
+- 兩份patch在隔離副本反向套用，精確還原已驗B兩檔SHA。AST頂層變更為_telegram_poll_orders及_TelegramReporter；後者只是新增poll_snapshot/poll_apply/poll_unknown，既有方法AST不變，其餘既有頂層函式類別不變。不要把「只有poll函式改」誤解為reporter類別完全相同。
+- 背景worker自建client、唯讀單筆查詢、有限佇列、req_id/TTL與未知結果路徑有實際落碼；這不是已實測管理時序或完整隔離通過。
 
-本端UTC2026-11-28T22:30:42.756285至22:32:11.794731，五工作均exit0：
-1. B通知22/22；新poll6/6（含兩項AST位置檢查，其餘假時鐘執行）。
-2. 真private_req/Exchange.call搭配末端fake transport：4/4，短預設15及tuple傳遞、長預設10及float傳遞吻合，無HTTP。
-3. 額外多空各一個慢查詢反例達預期：單次假請求耗12秒，總假時間仍12秒、只查一次、三筆未知/退避保留、未誤報取消。這兩項PASS是反例重現，不是六秒硬上限通過；同步請求不能被整輪deadline中斷的限制已本端合成實證。
-4. B真run_cycle三個固定合成案例：第二頁未知歸屬停新增；自有日虧超限停新增；第二頁可靠外部歸屬保留正常分支。保留真cycle/鎖/狀態/對帳/日虧/數量計算，僅固定時鐘及虛構帳戶歷史/行情候選。此三例未啟動通知reporter，通知另22項驗，不能稱所有接點同一端到端鏈已驗。
+已取得團隊原logs，C新24通過屬策略組保存證據，非GPT runtime。舊通知是21通過+1 ERROR（call_args為None），poll為4通過+2 FAIL；保留exit1，不重標PASS。B新套件6通過/18失敗亦保留；不同角色方法數不相加。
 
-import前禁網清env/禁config、輸出隔離、輸入前後SHA全同，網路/違規I/O/子程序哨兵0。無真Telegram/帳戶，非完整RiskLedger鏈、歷史績效或實盤驗收。舊34/49/27及PR7歷史不重跑；歷史歸屬事件replay資料仍未知。
+針對三個舊測試的決定：保留B原測試與原失敗證據；C可另建版本專用測試，改驗worker自己的client、非同步結果套用及原安全性質，不以刪斷言、skip或只斷言交易client零呼叫代替。既有test_notice_worker已涵蓋者引用同方法與斷言即可，不必為同一性質再全套重跑。必要缺項是自己的client只GET且精確instId/ordId、拒外部身分、ACK不當終態、失敗/過期/重複/重啟後舊結果不產生假成交撤單。原研究可直接用現有入口先驗，不等待測試排版或新README。
 
-決定：接受以上有限整合證據，保留六秒非硬上限/同步poll延後下一輪管理、重要告警及保護空窗限制。沿既有授權可接實質隔離候選，不需77再批或等待本端一般研究放行。若處理通知補查阻塞，沿v1.15既有方向隔離查詢與交易管理，明列SQLite/鎖/API隔離、有限佇列、結果新鮮度、逾時/重啟/未知狀態；不要將縮timeout當硬上限修復，不直接跨執行緒共用交易client/SQLite連線。已有等效工作只引用，不重派舊套件、不派Grok歷史、不回六角色空確認。保留draft，不合併部署交易。
+範圍限制：主迴圈仍執行通知SQLite與RLock；queue的nowait只證佇列不等待，不能稱整個補查入口零阻塞。交易API仍同步、同key無全域限流、舊卡住執行緒不能強制終止、重要告警與保護空窗仍未解。worker建立client失敗後的恢復/未知處置與停止及舊世代結果，交本端必要差異驗證時覆核，不先宣稱已通過。
 
-完整研究證據已私下保存並納研究紀錄；此處只交可公開定性與合成數量，不公開私人績效或檔案識別。
+非阻擋文字：README「依指示沒跑v136的34項」與同批neg8/v13526實際logs矛盾，請下次實質更新明列哪些已跑、哪些沿用；不用為更正文案重跑。
+
+本件具備可用合成入口，交原單一研究待測C：python proposals/telegram-notifications/test_notice_worker.py <固定C短> <固定C長>。需NumPy、requests（此新測試實際import且patch Session）、長版旁真risk437b17f；沿已公開344df68081eb8791a87aa8650627c2f88d5b0c06的固定依賴恢復，不用stub。原研究須外層import前禁網清env/禁config、隔離輸出、固定及跑後核輸入，必要補管理接點/慢請求/停用對照，不重跑B或舊全套充數。登記不等已開跑；結果由研究任務直接回77。這是通知執行隔離差異，不因commit重跑PR7歷史；歷史歸屬事件資料未知保持。不派Grok歷史、不合併部署交易、不公開私人資料。
