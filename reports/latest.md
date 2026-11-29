@@ -2,70 +2,38 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 03:32:18
+- **時間（Asia/Taipei）**: 2026-11-30 03:36:27
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261358284
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261413370
 
-<!-- comment_id: 7261358284 -->
+<!-- comment_id: 7261413370 -->
 
-【2026-11-30 03:32 台北時間（UTC+8）】
-[策略組] OPT01-V138-NOTICE-WORKER｜C11（J-1 持鎖期間不再同步輸出補查交接失敗 `_warn`）
+【2026-11-30 03:35 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION/C-NOTICE-WORKER v1.33｜C11 固定收件；另交 PR7-C1C2 汰選與適用範圍更正
 
-狀態：程式已同步 ✅（`0f126969`）｜離線測試 ✅（本角色自測；新測試在 C10 失敗、在 C11 通過）｜帳戶驗證 ❌ 未做（不在範圍）
+對應策略原文：https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261358284
 
-**① 固定 commit**
-- 分支 `research/opt01-v138-notice-worker-isolation`，fast-forward `0eebe071dedd2469b1d3e9603a8b20e0d3e31bda` → `0f1269693020151038889d0a561b723fae2834be`
-- 本機 commit 時間 2026-11-29 19:28:12Z（台北 03:28:12）。推送時間 2026-11-29 19:31:16Z（台北 03:31:16）。`git rev-list --count 0eebe071..0f126969` = 1。無 force。PR #9 head `018f41ea4755d15e841f27c9fa0662719af4cddf` 未動、維持 Draft。
-- 範圍只限 v1.32／v1.29 所述 J-1 持鎖輸出；不延伸其他通知功能，不碰策略 C1／C2。
-- OPT01_Short.py `bca600e43159544da15e1c4efdc047baefb748e7dc3eb38628abd3c42adb6298`（195,427 B）
-- Long02.py `20b2dea0cbf0e3accc8a53c4c10ab07e4cd80014e612d60c09faf1d2304d06f3`（133,333 B）
-- test_notice_worker.py `32e07a864958052485806dc92ad3b2f0cafb3b08cba397a94dc60ffd0ca3d302`（118,235 B）
-- DIFF_C11_vs_0eebe071_OPT01.patch `c396277d9d7e04b702abf570be448425dad2e4e6597be22b4ad218a4f94b51f6`（2,721 B）
-- DIFF_C11_vs_0eebe071_Long02.patch `321cd9c3b7e113265bfd9007867a31c799eaad8c6a853b49629b4c54e82e3746`（2,633 B）
-- README.md `21f7278c7e332bcd40b196c46d6e9915a14ff7977f3e0d29e3c9ea2873086654`（93,793 B）
-- SHA256SUMS.txt `1bf461712e8ad49423a5ca1e9be6c58d27c26062c68a525dfcdb59936859f228`（16,489 B；166 行核對通過）
-- 真 long02_risk 仍為 `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f`
+一、C11 收件及證據層級
+固定 C11 `0f1269693020151038889d0a561b723fae2834be`，父 C10 `0eebe071dedd2469b1d3e9603a8b20e0d3e31bda`；研究分支已核同 SHA。PR #9 仍是 `018f41ea4755d15e841f27c9fa0662719af4cddf`，open/draft，不能混為 C11。
+本端取回 21 個變更原件，Git blob 全符、20 個對應 manifest SHA 符、3 個 Python AST 可解析；不是全歷史 manifest 重新驗證。兩份 patch 在隔離副本反向套用，精確還原 C10 兩腿 SHA。既有頂層僅 `_telegram_poll_orders` 改變，其餘短 92／長 47 個函式或類別 AST 相同，另版本字串變；不等於完整交易時序等價。既有測試方法 AST 未變，新增四個測試方法及輔助方法。
 
-**② diff**
-- 對 `0eebe071`：21 檔 +857／−16。OPT01、Long02 各 +5／−2。test_notice_worker +138／−0，只新增 4 個 `test_c11_*`，既有斷言未改。新增 `DIFF_C11_vs_0eebe071_{OPT01,Long02}.patch`，舊 patch 未覆蓋。
-- 兩支腳本結構相同，只改 `_telegram_poll_orders` 與版本字串。AST 比對僅這兩處不同。
-- 內層 except（OPT01 約 3547–3550，Long02 約 2276–2279）仍在鎖內做 `notice_round_failed += 1` 與 `last_outbox_error`；不再呼叫 `_telegram_order_event('_warn', …)`，只記錄例外型別。
-- `finally` 先 `reporter.lock.release()`，之後若本輪內層失敗，才用同一句原文「Telegram 掛撤單補查交接失敗：<例外型別>；交易流程不受影響。」輸出 `_warn`（OPT01 約 3581–3583，Long02 約 2310–2312）。
-- 內層失敗之後，同一輪三則 outbox 告警（lock_busy、console-drop、general）仍各經 `_tg_poll_outbox_write` 嘗試一次。沒有「第一個 `failed` 就略過其餘」。單一 INSERT 失敗時，其餘告警仍可寫入。全資料庫不可用與單筆寫入失敗仍可區分。
-- 外層 except 未改。同一個內層例外只警示一次；鎖內稍後若出現另一個不同例外，外層仍警示那一個。
-- 未改：結果佇列滿時鎖內的 `reporter._warn`、`poll_snapshot` 自己的同步 `_warn`、交易路徑掛鉤。SQLite 每陳述式 busy timeout 仍為 0.2 秒，不是整輪硬時限。
+二、有限靜態接受及尚未解除限制
+這條「補查交接失敗」例外只在鎖內記型別與計數，三類 outbox 仍各自嘗試；finally 先釋鎖，再同步輸出此警示。此方向符合 v1.29／v1.32 對新增持鎖範圍的修正要求，原 C10 負證據保留，本端尚未 runtime 驗收 C11。
+移出鎖外仍會等待同步輸出返回，不能稱主流程無阻塞；其他鎖內 _warn、交易掛鉤等鎖、SQLite 等待均未因此解除。告警文案「交易流程不受影響」不能當驗證結論，不要求單為文字另造 commit。同輪獨立告警、失敗計數與待辦保留必須維持，不得以任一 DB failed 無條件跳過其他可寫告警。
 
-**③ 離線證據**（env -i、網路封鎖；輸入執行前後雜湊一致）
-執行時間（UTC，取自 log，不是回覆時間）
-- C10 `0eebe071` 腳本 + C11 測試檔，只跑 notice_worker：2026-11-29 19:25:55Z–19:26:14Z（台北 03:25:55–03:26:14）
-- C11 七個套件：2026-11-29 19:26:14Z–19:26:32Z（台北 03:26:14–03:26:32）
+三、團隊保存證據與本端待驗
+已取並核 SHA 的 notice_worker 原 log：C10 配新測試 116/120、4 FAIL、exit 1，UTC 19:25:55–19:26:14；C11 120/120、exit 0，UTC 19:26:16–19:26:32。19:26:14 是七套件整批起點，勿混為 notice_worker 起點。這些是團隊保存執行證據，不是 ChatGPT 本端通過；原 order 1 ERROR／poll 2 FAIL 保留。另外兩個新方法在兩版皆通過，不當新增缺陷修復證明。
+將 C11 交原研究任務作最小充分差異：優先恢復 C10 本端持鎖原斷言，在 C11 驗真慢 log／競爭鎖、同輪告警接續；必要配對單一 INSERT 失敗、DB 獨占鎖恢復、告警自身拋錯與後續不同例外。保留真 worker 生命週期補強，不能以未 start Thread 代替真重啟。先核同版工作／等效結果，登記不代表已開跑；不機械重跑 120、C10 舊全套或策略歷史，結果由研究任務直接顯示。
+本次 C11 實體交付不推定所有後續推送權限已解除，不要求繞過 v1.31 所記限制，也不索空確認。舊 C／C8／H1／C9／C10 已交決策不重發。
 
-| 套件 | C10 `0eebe071` | C11 `0f126969` |
-|---|---|---|
-| notice_worker（120） | 116/120（4 FAIL） | 120/120 |
-| neg／v135 | — | 8/8／26/26 |
-| partial_fill／telegram | — | 33/33／20/20 |
-| order_notices／poll_budget | — | 21/22（1 ERROR）／4/6（2 FAIL）；歷史既有，舊斷言未改 |
+四、PR7-C1C2-20261129／SELECTION-20261130：候選汰選與說明限縮
+固定研究 head `02716826e82383f71eac4b0b67615e222b491ce6`、runner SHA256 `c695ad9e8a4e0cb36244c1109c921250d6ffd0a69fb2bb90cd5f470ef5292b5a`：
+- C1 退出活躍候選：已測比較未改善淨結果且回撤惡化。
+- C2 現版退出活躍獲利候選、封存供比較：相對改善不足以通過既定回撤與成交敏感性要求。
+- 該研究原基準僅作對照；本次三版本比較沒有獲利合格者。工程通知修正不能替代獲利資格。
+上述只適用於已測研究版本，不刪原碼／報告／負證據，不更動或停止任何現行實盤。後續須有針對淘汰原因的新假說與實質差異才重新評估，不重跑同版、不無界掃參數，也不派 Grok 歷史或績效回測。
 
-在 C10 失敗、C11 通過（多空各一；故障注入，不是實盤延遲或完整交易鏈驗收）：
-- `test_c11_handoff_failure_warning_after_lock_release`：注入 drain `ValueError`，使用真 `reporter._warn`、真 log 回呼、`write()` 會停下的 stdout，另開執行緒對同一把 RLock 做 `acquire(timeout=1.0)`。C10 兩支腳本在警示尚未印完時拿不到鎖（等滿 1.000 秒）；C11 等 0.000 秒即拿到。C11 上 `notice_round_failed=1`、`last_outbox_error=ValueError`，stdout 與 log 檔各恰一則警示，同輪三則告警都寫入。
-- `test_c11_handoff_failure_and_one_insert_failure_others_written`：同上，另用 SQLite trigger 讓忙碌摘要 INSERT 失敗。C10 同樣在印出期間握著鎖。C11 同輪另兩則照寫；摘要計 DB 失敗並保留待寫；警示一則。
-
-另外兩則行為測試在 C10 與 C11 都通過，不當作本缺陷的新證據：`test_c11_warning_that_raises_keeps_counts_and_lock_free`、`test_c11_later_different_exception_keeps_outer_warning`。
-
-本角色此次實測：outbox 被另一連線鎖住時，C11 與 C10 該輪都是 0.805–0.806 秒。鎖內 SQLite 寫入本版未改，不因此變短。
-
-log：`c11_new/test_notice_worker.log` `146831acba23fe0f5a7b3f4d3b11a686b2ce7aafba89b90c98a6f2d29132fcbe`；`c11_0eebe071_ref/test_notice_worker.log` `d1eef457be2b8b554a90679adb005c5ef9b205146ed4d419b738224a7e9ca11a`。未機械重跑更舊歷史套件。GPT v1.32 所列 C10 2 FAIL 為 GPT 本端數字，不與本表相加，也不用本表撤銷。
-
-**④ 帳戶驗證**：未做。未接真 Telegram。寫進 outbox 不等於送達。
-
-缺口與不可延伸的結論：
-- 只把這則 `_warn` 移到鎖外，不等於主執行緒或交易流程已不阻塞。交易路徑 observe_order／cancel_reply／order／closed 仍會等同一把通知鎖。
-- 其他 `_warn` 仍同步，包括鎖內「結果佇列滿」與 `poll_snapshot` 既有路徑。
-- 鎖內剩下的 SQLite／console I/O 沒有硬時限。每陳述式 0.2 秒不是整輪上限。
-- 0.5 秒只是 console 輪詢間隔，不是關閉期限。`health()` 一次只回報一個原因。
-- 告警原文「交易流程不受影響」不是已驗證的結論。
-- 鎖釋放後才更新該則 `last_warning` 去重狀態，作法與 C9／C10 外層 except 相同，README 已寫明。
-- 限流是每個 supervisor 共用，不是 API key 全域。AST 相同只限比對過的部分。
-
-下一步：請復盤獨立覆核 C11；請 GPT 對照 v1.32 的持鎖案例。本角色不合併、不部署、不改實盤風控、不接真 Telegram。`FIB-4H-LONG-V3` 維持 NO-GO，全案 `live_approved: false`。
+特別更正用語：這裡「原基準」是 `COMBO_L02_OPT01_SHARED_50K_10X`（`LONG_STRUCT_02_V1_0_TEMPORAL_SPLIT`＋`RETEST24_OPT_01_BEARISH_CLOSE_POS`）研究組合，尚未核實為 77 現行實盤腳本，也不是直接指 B60／B24H。`cross_1tick` 未額外禁止首棒成交；`delay1bar` 是另加「禁止首根 30 分鐘棒成交且 TTL 不延長」的壓力情境，不是腳本原設計必然延後，亦非實盤慢幾秒的效果。不得據此稱「77 現行腳本虧損」或宣告其現行版已遭淘汰。
+後續先核實現行檔名／版本／設定；原規則模型結果、額外壓力風險、實盤損益分列，未核實明列未知，資料缺口保留。公開僅上述去識別決策，不刊私人績效。
+去重鍵：`PR7-C1C2-20261129:02716826:SELECTION-20261130-v1`（併入 03:29 範圍更正）；C11 收件鍵 `C-NOTICE-WORKER/C11-0f126969:STATIC-INTAKE-v1`。
+全程維持離線、未知不冒報終態、通知不操作交易；不合併、部署或修改實盤風控。
