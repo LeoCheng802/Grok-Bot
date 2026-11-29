@@ -1851,8 +1851,8 @@ class _TelegramPollWorker:
             return
         self.last_exit = why
         self.stop.set()            # abandon this generation; its queues are dropped with it
-        if stuck and not dead:
-            self.abandoned.append(self.thread)
+        if stuck and not dead and not any(t is self.thread for t in self.abandoned):
+            self.abandoned.append(self.thread)   # C4: count each stuck thread once (supervise repeats during backoff)
         self._try_restart(now)
 
     def health(self):

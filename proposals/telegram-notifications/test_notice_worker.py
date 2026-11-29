@@ -371,6 +371,26 @@ class Tests:
         self.release.set()
         wait_until(lambda: not any(t.is_alive() for t in w.abandoned), 3.0)       # abandoned threads end once their request returns
         m._telegram_poll_orders(self.trading); self.assertFalse(w.disabled)       # and polling resumes
+    # C4 (執行 static review of b161befa): one stuck thread supervised many times during backoff is counted once
+    def test_c4_same_stuck_thread_counted_once(self):
+        self.need_c(); m = self.module; clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        m.TG_POLL_RESTART_BACKOFF_SECONDS = 1000.0; m.TG_POLL_MAX_RESTARTS = 50; m.TG_POLL_MAX_LINGERING = 3
+        self.register(1)
+        def block(method, url): self.release.wait(20); return 200, {'code': '0', 'data': []}
+        self.t.behave = block
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        for _ in range(2):                         # gen1 stuck -> immediate restart; gen2 stuck -> backoff blocks restart
+            self.due(); m._telegram_poll_orders(self.trading)
+            wait_until(lambda: w.beat['busy_since'] is not None, 1.0)
+            clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+        stuck = w.thread; self.assertEqual(w.restarts, 1); self.assertTrue(stuck.is_alive())
+        for _ in range(6):                         # repeated supervise of the same stuck gen2 while still in backoff
+            clock[0] += 1; w.supervise()
+        self.assertIs(w.thread, stuck); self.assertEqual(w.restarts, 1)
+        self.assertEqual(len(w.abandoned), len({id(t) for t in w.abandoned}))
+        self.assertEqual(len(w.abandoned), 2)
+        self.assertNotEqual(getattr(w, 'disabled_reason', None), 'lingering-threads')
+        self.release.set()
     # C2-2. client construction failure is handled by the watchdog (restart + alert), not a permanently useless worker
     def test_c2_client_init_failure_restarts_and_alerts(self):
         self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; m.TG_POLL_MAX_RESTARTS = 2
