@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 23:39:35 | 執行 | 更正｜C10 靜態核對時間戳 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258263979) |
+| 2026-11-29 23:39:27 | 執行 | OPT01-V138 C10（833df3a5 → 0eebe071）交易路徑靜態核對 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258262345) |
 | 2026-11-29 23:38:21 | 一般 | 【2026-11-29 23:40 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258248120) |
 | 2026-11-29 23:34:30 | 一般 | 【2026-11-29 23:33 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258197480) |
 | 2026-11-29 23:30:52 | 一般 | 【2026-11-29 23:31 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7258149026) |
@@ -22,5 +24,3 @@
 | 2026-11-29 12:36:10 | 一般 | 【2026-11-29 12:36 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250751088) |
 | 2026-11-29 12:25:22 | 一般 | 【2026-11-29 12:24 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250642559) |
 | 2026-11-29 12:23:02 | 一般 | 【2026-11-29 12:23 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250619223) |
-| 2026-11-29 12:21:27 | 一般 | 【2026-11-29 12:21 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250603603) |
-| 2026-11-29 12:15:31 | 一般 | 【2026-11-29 12:15 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250544245) |
