@@ -1,0 +1,372 @@
+================================================================================
+afba1be code: reviewer d_review.py v2 (harness from 799f22ab)
+================================================================================
+START_UTC: 2026-11-29 03:51:46 UTC
+START_EPOCH: 1795924306
+HOST_DATE_TAIPEI: 2026-11-29 11:51:46 CST
+workdir: <WORK>/work_afba1be9_dcx2
+pinned_commit: afba1be989d1e616a50f9fa706a83f44edd4971b
+command: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_afba1be9_dcx2
+TMPDIR=<WORK>/tmp_work_afba1be9_dcx2
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+a065ac3cab71fce78bcdebdcd6f884de98ef45855395a6149a8b5876e1af3e04  <WORK>/work_afba1be9_dcx2/d_review.py
+a8eed7bb2adaaf0d2542d1daa0e04dae522454a8e96103ddc548f687da0dce4e  <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/long02_risk.py
+36ef6f22fa5dbf7ede31156b80febb46c4326c5141be5f19f74482976b4df7a2  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/README.md
+7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+ 31768 <WORK>/work_afba1be9_dcx2/d_review.py
+109931 <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_afba1be9_dcx2/proposals/long02-notifications/long02_risk.py
+172025 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/README.md
+ 48610 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_afba1be9_dcx2/proposals/telegram-notifications/test_telegram.py
+482225 total
+
+----- confirm no config/token in workdir -----
+d_review.py
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1039943 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_afba1be9_dcx2
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_afba1be9_dcx2
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_afba1be9_dcx2
+argv: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+test_FIX1_long_run_never_permanent_and_window_respected (__main__.DLong.test_FIX1_long_run_never_permanent_and_window_respected) ... ok
+test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DLong.test_FIX1_window_boundary_resume_and_persistent_alert) ... ok
+test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DLong.test_FIX2_poll_entry_not_blocked_by_notice_lock) ... ok
+test_FIX3_client_init_failure_handled_by_watchdog (__main__.DLong.test_FIX3_client_init_failure_handled_by_watchdog) ... ok
+test_FIX4_backoff_survives_restart (__main__.DLong.test_FIX4_backoff_survives_restart) ... ok
+test_FIX4_rate_slot_survives_restart (__main__.DLong.test_FIX4_rate_slot_survives_restart) ... ok
+test_FIX5_drop_warning_reaches_console (__main__.DLong.test_FIX5_drop_warning_reaches_console) ... ok
+test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DLong.test_FIX5_dropped_results_cumulative_and_surfaced) ... ok
+test_FIX6_worker_client_gets_minimal_fields (__main__.DLong.test_FIX6_worker_client_gets_minimal_fields) ... ok
+test_OBS2_console_io_inside_lock_blocks_hook (__main__.DLong.test_OBS2_console_io_inside_lock_blocks_hook) ... ok
+test_OBS2_sqlite_busy_after_lock (__main__.DLong.test_OBS2_sqlite_busy_after_lock) ... ok
+test_OBS2_trading_hooks_still_wait_for_lock (__main__.DLong.test_OBS2_trading_hooks_still_wait_for_lock) ... ok
+test_OBS2_uncontended_entry_cost (__main__.DLong.test_OBS2_uncontended_entry_cost) ... ok
+test_OBS4_limiter_scope_per_supervisor_only (__main__.DLong.test_OBS4_limiter_scope_per_supervisor_only) ... ok
+test_OBS5_degraded_alert_after_recovery (__main__.DLong.test_OBS5_degraded_alert_after_recovery) ... ok
+test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DLong.test_OBS_lingering_reason_alert_text_and_bucket_gap) ... ok
+test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DLong.test_REV1_stuck_before_next_restart_no_duplicate_abandoned) ... ok
+test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DLong.test_REV1b_duplicate_lingering_recovers_after_thread_ends) ... ok
+test_REV2_lock_skip_is_silent (__main__.DLong.test_REV2_lock_skip_is_silent) ... FAIL
+test_REV5_alert_text_matches_reason (__main__.DLong.test_REV5_alert_text_matches_reason) ... FAIL
+test_REV5_both_caps_reason_order_and_recovery (__main__.DLong.test_REV5_both_caps_reason_order_and_recovery) ... ok
+test_REV5_lingering_never_ends_stays_disabled_and_keeps_alerting (__main__.DLong.test_REV5_lingering_never_ends_stays_disabled_and_keeps_alerting) ... ok
+test_REV5_reason_after_lingering_cleared_during_backoff (__main__.DLong.test_REV5_reason_after_lingering_cleared_during_backoff) ... FAIL
+test_SAFE_worker_get_only_no_sqlite_no_trading (__main__.DLong.test_SAFE_worker_get_only_no_sqlite_no_trading) ... ok
+test_FIX1_long_run_never_permanent_and_window_respected (__main__.DShort.test_FIX1_long_run_never_permanent_and_window_respected) ... ok
+test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DShort.test_FIX1_window_boundary_resume_and_persistent_alert) ... ok
+test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DShort.test_FIX2_poll_entry_not_blocked_by_notice_lock) ... ok
+test_FIX3_client_init_failure_handled_by_watchdog (__main__.DShort.test_FIX3_client_init_failure_handled_by_watchdog) ... ok
+test_FIX4_backoff_survives_restart (__main__.DShort.test_FIX4_backoff_survives_restart) ... ok
+test_FIX4_rate_slot_survives_restart (__main__.DShort.test_FIX4_rate_slot_survives_restart) ... ok
+test_FIX5_drop_warning_reaches_console (__main__.DShort.test_FIX5_drop_warning_reaches_console) ... ok
+test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DShort.test_FIX5_dropped_results_cumulative_and_surfaced) ... ok
+test_FIX6_worker_client_gets_minimal_fields (__main__.DShort.test_FIX6_worker_client_gets_minimal_fields) ... ok
+test_OBS2_console_io_inside_lock_blocks_hook (__main__.DShort.test_OBS2_console_io_inside_lock_blocks_hook) ... ok
+test_OBS2_sqlite_busy_after_lock (__main__.DShort.test_OBS2_sqlite_busy_after_lock) ... ok
+test_OBS2_trading_hooks_still_wait_for_lock (__main__.DShort.test_OBS2_trading_hooks_still_wait_for_lock) ... ok
+test_OBS2_uncontended_entry_cost (__main__.DShort.test_OBS2_uncontended_entry_cost) ... ok
+test_OBS4_limiter_scope_per_supervisor_only (__main__.DShort.test_OBS4_limiter_scope_per_supervisor_only) ... ok
+test_OBS5_degraded_alert_after_recovery (__main__.DShort.test_OBS5_degraded_alert_after_recovery) ... ok
+test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DShort.test_OBS_lingering_reason_alert_text_and_bucket_gap) ... ok
+test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DShort.test_REV1_stuck_before_next_restart_no_duplicate_abandoned) ... ok
+test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DShort.test_REV1b_duplicate_lingering_recovers_after_thread_ends) ... ok
+test_REV2_lock_skip_is_silent (__main__.DShort.test_REV2_lock_skip_is_silent) ... FAIL
+test_REV5_alert_text_matches_reason (__main__.DShort.test_REV5_alert_text_matches_reason) ... FAIL
+test_REV5_both_caps_reason_order_and_recovery (__main__.DShort.test_REV5_both_caps_reason_order_and_recovery) ... ok
+test_REV5_lingering_never_ends_stays_disabled_and_keeps_alerting (__main__.DShort.test_REV5_lingering_never_ends_stays_disabled_and_keeps_alerting) ... ok
+test_REV5_reason_after_lingering_cleared_during_backoff (__main__.DShort.test_REV5_reason_after_lingering_cleared_during_backoff) ... FAIL
+test_SAFE_worker_get_only_no_sqlite_no_trading (__main__.DShort.test_SAFE_worker_get_only_no_sqlite_no_trading) ... ok
+
+======================================================================
+FAIL: test_REV2_lock_skip_is_silent (__main__.DLong.test_REV2_lock_skip_is_silent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 133, in test_REV2_lock_skip_is_silent
+    self.assertTrue(warned > 0 or self.alerts(), 'consecutive lock skips are counted but never surfaced')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : consecutive lock skips are counted but never surfaced
+
+======================================================================
+FAIL: test_REV5_alert_text_matches_reason (__main__.DLong.test_REV5_alert_text_matches_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 344, in test_REV5_alert_text_matches_reason
+    self.assertNotIn('視窗過後自動恢復', body); self.assertIn('舊執行緒結束', body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '視窗過後自動恢復' unexpectedly found in '多單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）\n原因：lingering-threads\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。'
+
+======================================================================
+FAIL: test_REV5_reason_after_lingering_cleared_during_backoff (__main__.DLong.test_REV5_reason_after_lingering_cleared_during_backoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 336, in test_REV5_reason_after_lingering_cleared_during_backoff
+    self.assertEqual(r1[1], 'lingering-threads'); self.assertEqual(r2[:2], (True, 'restart-backoff')); self.assertFalse(r3[0]); self.assertTrue(r3[3]); self.assertEqual(r3[2], 5)
+                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (True, 'lingering-threads') != (True, 'restart-backoff')
+
+First differing element 1:
+'lingering-threads'
+'restart-backoff'
+
+- (True, 'lingering-threads')
++ (True, 'restart-backoff')
+
+======================================================================
+FAIL: test_REV2_lock_skip_is_silent (__main__.DShort.test_REV2_lock_skip_is_silent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 133, in test_REV2_lock_skip_is_silent
+    self.assertTrue(warned > 0 or self.alerts(), 'consecutive lock skips are counted but never surfaced')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : consecutive lock skips are counted but never surfaced
+
+======================================================================
+FAIL: test_REV5_alert_text_matches_reason (__main__.DShort.test_REV5_alert_text_matches_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 344, in test_REV5_alert_text_matches_reason
+    self.assertNotIn('視窗過後自動恢復', body); self.assertIn('舊執行緒結束', body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '視窗過後自動恢復' unexpectedly found in '空單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）\n原因：lingering-threads\n新的掛撤單通知可能延遲或標成未知；這只影響通知補查。'
+
+======================================================================
+FAIL: test_REV5_reason_after_lingering_cleared_during_backoff (__main__.DShort.test_REV5_reason_after_lingering_cleared_during_backoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/d_review.py", line 336, in test_REV5_reason_after_lingering_cleared_during_backoff
+    self.assertEqual(r1[1], 'lingering-threads'); self.assertEqual(r2[:2], (True, 'restart-backoff')); self.assertFalse(r3[0]); self.assertTrue(r3[3]); self.assertEqual(r3[2], 5)
+                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (True, 'lingering-threads') != (True, 'restart-backoff')
+
+First differing element 1:
+'lingering-threads'
+'restart-backoff'
+
+- (True, 'lingering-threads')
++ (True, 'restart-backoff')
+
+----------------------------------------------------------------------
+Ran 48 tests in 30.889s
+
+FAILED (failures=6)
+
+[FIX1b 多單] 3h always-dead: restarts=30, max restarts in any 1800s window=5, distinct alert keys=12, last restart at +9320s
+
+[FIX1 多單] disabled at +155s; alerts(disabled) first bucket=1, after 3 more buckets=4; +1799.999s disabled=True; +1800.000s resumed=True restarts=6
+
+[FIX2 多單] poll entry while another thread holds the notice RLock 1.5s: 0.0 ms; result applied after release: True
+
+[FIX3 多單] factory always raising: built=7, restarts=5, disabled=True, alert=['poll-alert:disabled:1000000']; after factory recovers and window passes: canceled:o1 delivered=True; trading calls=0
+
+[FIX4 多單] 429 then restart: restarts=1, next real request 2036 ms after the 429 (backoff floor 2000 ms)
+
+[FIX4b 多單] rate slot across restart: second request 1000 ms after the first (1/s cap)
+
+[FIX5b 多單] beat.dropped_results=0; warnings: []
+
+[FIX5 多單] 1 drop in gen1 + 1 drop in gen2: counts.dropped_results=2, new_result_drops()=2, restarts=1
+
+[FIX6 多單] worker client built with: [(['API_KEY', 'PASSPHRASE', 'SECRET_KEY'], True)]; canceled:o1 delivered=True
+
+[OBS2c 多單] sender thread: send failed -> _warn with 0.3s console I/O inside the RLock; main-thread observe_order waited 0.28s
+
+[OBS2d 多單] another connection holds an exclusive SQLite lock: poll entry 0.20s, observe_order 0.20s (busy timeout 0.2s)
+
+[OBS2b 多單] trading-path notice hooks while the RLock is held 1.5s: observe_order=1.50s, cancel_reply=1.50s, event=1.50s
+
+[OBS2a 多單] uncontended entry (200 rounds, 3 due): median 0.72 ms, p99 2.55 ms, max 5.94 ms
+
+[OBS4 多單] two supervisors: separate limiters=True, requests 0 ms apart; trading client consults limiter=False
+
+[OBS5 多單] one restart, worker healthy afterwards: degraded alerts immediately=1, +600 s (new bucket)=2, +1900 s=2; health now=None
+
+[OBS-L 多單] reason=lingering-threads; alert text: '多單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）'; alert keys 1 s apart across a bucket edge: ['poll-alert:disabled:1000000', 'poll-alert:disabled:1000001']; +5000 s while threads still stuck: (True, 'lingering-threads'); after stuck threads return: (False, '')
+
+[REV1 多單] (t, len(abandoned), distinct threads, disabled, reason): [(66, 1, 1, False, ''), (67, 1, 1, False, ''), (68, 1, 1, False, ''), (69, 1, 1, False, ''), (70, 1, 1, False, ''), (71, 1, 1, False, ''), (72, 1, 1, False, '')]
+
+[REV1b 多單] stuck +66..+89 s (1 s supervise): (False, '', 1, 5); still stuck to +190 s: (False, '', 5); after the stuck thread returns (+210 s): (False, '', 5, True)
+
+[REV2 多單] 20 rounds with the lock busy: lock_skipped=20, console warnings=0, alerts=[], health=None
+
+[REV5t 多單] reason=lingering-threads; alert body lines: ['多單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）', '原因：lingering-threads', '新的掛撤單通知可能延遲或標成未知；這只影響通知補查。']
+
+[REV5b 多單] +76 lingering:(True, 'lingering-threads', 4); +80 thread ended:(False, '', 5); +300 dies again (5 in window):(True, 'restart-limit', 5); +1799:(True, 'restart-limit'); +1800:(False, '', 6)
+
+[REV5n 多單] stuck thread never returns for 2 h (fake): (True, 'lingering-threads', 5, 1); after it returns: (False, '', True)
+
+[REV5 多單] +66 stuck->(True, 'lingering-threads', 4); +70 thread ended, backoff running->(True, 'lingering-threads', 4); +75 backoff over->(False, '', 5, True)
+
+[SAFE 多單] 3 GET /api/v5/trade/order (instId,ordId), worker threads only; SQLite touched only by main thread; trading client untouched
+
+[FIX1b 空單] 3h always-dead: restarts=30, max restarts in any 1800s window=5, distinct alert keys=12, last restart at +9320s
+
+[FIX1 空單] disabled at +155s; alerts(disabled) first bucket=1, after 3 more buckets=4; +1799.999s disabled=True; +1800.000s resumed=True restarts=6
+
+[FIX2 空單] poll entry while another thread holds the notice RLock 1.5s: 0.0 ms; result applied after release: True
+
+[FIX3 空單] factory always raising: built=7, restarts=5, disabled=True, alert=['poll-alert:disabled:1000000']; after factory recovers and window passes: canceled:o1 delivered=True; trading calls=0
+
+[FIX4 空單] 429 then restart: restarts=1, next real request 2038 ms after the 429 (backoff floor 2000 ms)
+
+[FIX4b 空單] rate slot across restart: second request 1000 ms after the first (1/s cap)
+
+[FIX5b 空單] beat.dropped_results=0; warnings: []
+
+[FIX5 空單] 1 drop in gen1 + 1 drop in gen2: counts.dropped_results=2, new_result_drops()=2, restarts=1
+
+[FIX6 空單] worker client built with: [((3, ['allow_trading', 'demo']), None)]; canceled:o1 delivered=True
+
+[OBS2c 空單] sender thread: send failed -> _warn with 0.3s console I/O inside the RLock; main-thread observe_order waited 0.28s
+
+[OBS2d 空單] another connection holds an exclusive SQLite lock: poll entry 0.20s, observe_order 0.20s (busy timeout 0.2s)
+
+[OBS2b 空單] trading-path notice hooks while the RLock is held 1.5s: observe_order=1.50s, cancel_reply=1.50s, event=1.50s
+
+[OBS2a 空單] uncontended entry (200 rounds, 3 due): median 0.75 ms, p99 2.83 ms, max 3.38 ms
+
+[OBS4 空單] two supervisors: separate limiters=True, requests 0 ms apart; trading client consults limiter=False
+
+[OBS5 空單] one restart, worker healthy afterwards: degraded alerts immediately=1, +600 s (new bucket)=2, +1900 s=2; health now=None
+
+[OBS-L 空單] reason=lingering-threads; alert text: '空單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）'; alert keys 1 s apart across a bucket edge: ['poll-alert:disabled:1000000', 'poll-alert:disabled:1000001']; +5000 s while threads still stuck: (True, 'lingering-threads'); after stuck threads return: (False, '')
+
+[REV1 空單] (t, len(abandoned), distinct threads, disabled, reason): [(66, 1, 1, False, ''), (67, 1, 1, False, ''), (68, 1, 1, False, ''), (69, 1, 1, False, ''), (70, 1, 1, False, ''), (71, 1, 1, False, ''), (72, 1, 1, False, '')]
+
+[REV1b 空單] stuck +66..+89 s (1 s supervise): (False, '', 1, 5); still stuck to +190 s: (False, '', 5); after the stuck thread returns (+210 s): (False, '', 5, True)
+
+[REV2 空單] 20 rounds with the lock busy: lock_skipped=20, console warnings=0, alerts=[], health=None
+
+[REV5t 空單] reason=lingering-threads; alert body lines: ['空單｜掛撤單通知補查已停用（冷卻中，視窗過後自動恢復）', '原因：lingering-threads', '新的掛撤單通知可能延遲或標成未知；這只影響通知補查。']
+
+[REV5b 空單] +76 lingering:(True, 'lingering-threads', 4); +80 thread ended:(False, '', 5); +300 dies again (5 in window):(True, 'restart-limit', 5); +1799:(True, 'restart-limit'); +1800:(False, '', 6)
+
+[REV5n 空單] stuck thread never returns for 2 h (fake): (True, 'lingering-threads', 5, 1); after it returns: (False, '', True)
+
+[REV5 空單] +66 stuck->(True, 'lingering-threads', 4); +70 thread ended, backoff running->(True, 'lingering-threads', 4); +75 backoff over->(False, '', 5, True)
+
+[SAFE 空單] 3 GET /api/v5/trade/order (instId,ordId), worker threads only; SQLite touched only by main thread; trading client untouched
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7f90aa3742f0>>:
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/proposals/opt01-partial-fill-1h/OPT01_Short.py", line 3199, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7f90aa374ad0>>:
+Traceback (most recent call last):
+  File "<WORK>/work_afba1be9_dcx2/proposals/long02-notifications/Long02.py", line 1928, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+===== unittest end rc=1 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 03:51 .
+drwxr-xr-x 51 root root 4096 Nov 29 03:51 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 03:52 .
+drwxr-xr-x 51 root root 4096 Nov 29 03:51 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=1
+END_UTC: 2026-11-29 03:52:17 UTC
+END_EPOCH: 1795924337
+END_DATE_TAIPEI: 2026-11-29 11:52:17 CST

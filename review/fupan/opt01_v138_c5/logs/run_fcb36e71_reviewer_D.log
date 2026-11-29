@@ -1,0 +1,540 @@
+================================================================================
+fcb36e71 code: reviewer d_review.py (harness from b161befa)
+================================================================================
+START_UTC: 2026-11-29 03:16:45 UTC
+START_EPOCH: 1795922205
+HOST_DATE_TAIPEI: 2026-11-29 11:16:45 CST
+workdir: <WORK>/work_fcb36e71_dcx
+pinned_commit: fcb36e71ffe407c9471fe9b8b7d7512d943ec59e
+command: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_fcb36e71_dcx
+TMPDIR=<WORK>/tmp_work_fcb36e71_dcx
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+623d0ae2557e92510f3833bcbdba9a6863708d27ea4ac31a4301196e8d20a1c7  <WORK>/work_fcb36e71_dcx/d_review.py
+22a1ab7bad625e132d013e579d2787f1da59b794a2f238f73e869ce2acbb6def  <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/long02_risk.py
+09cfcf40ffcc2ee7fce89510736ff3cd3d7e884b1f75330a815b2b389855bc2e  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/README.md
+3a6cd9e2b1e781b8214a9f7f0a3ff8f1af925cd76f387bafab6aa047eea841b5  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+ 25481 <WORK>/work_fcb36e71_dcx/d_review.py
+103949 <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_fcb36e71_dcx/proposals/long02-notifications/long02_risk.py
+166168 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/README.md
+ 39836 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_fcb36e71_dcx/proposals/telegram-notifications/test_telegram.py
+455325 total
+
+----- confirm no config/token in workdir -----
+d_review.py
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1020352 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_fcb36e71_dcx
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_fcb36e71_dcx
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_fcb36e71_dcx
+argv: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+test_FIX1_long_run_never_permanent_and_window_respected (__main__.DLong.test_FIX1_long_run_never_permanent_and_window_respected) ... FAIL
+test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DLong.test_FIX1_window_boundary_resume_and_persistent_alert) ... FAIL
+test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DLong.test_FIX2_poll_entry_not_blocked_by_notice_lock) ... FAIL
+test_FIX3_client_init_failure_handled_by_watchdog (__main__.DLong.test_FIX3_client_init_failure_handled_by_watchdog) ... FAIL
+test_FIX4_backoff_survives_restart (__main__.DLong.test_FIX4_backoff_survives_restart) ... FAIL
+test_FIX4_rate_slot_survives_restart (__main__.DLong.test_FIX4_rate_slot_survives_restart) ... FAIL
+test_FIX5_drop_warning_reaches_console (__main__.DLong.test_FIX5_drop_warning_reaches_console) ... ok
+test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DLong.test_FIX5_dropped_results_cumulative_and_surfaced) ... FAIL
+test_FIX6_worker_client_gets_minimal_fields (__main__.DLong.test_FIX6_worker_client_gets_minimal_fields) ... FAIL
+test_OBS2_console_io_inside_lock_blocks_hook (__main__.DLong.test_OBS2_console_io_inside_lock_blocks_hook) ... ok
+test_OBS2_sqlite_busy_after_lock (__main__.DLong.test_OBS2_sqlite_busy_after_lock) ... ok
+test_OBS2_trading_hooks_still_wait_for_lock (__main__.DLong.test_OBS2_trading_hooks_still_wait_for_lock) ... ok
+test_OBS2_uncontended_entry_cost (__main__.DLong.test_OBS2_uncontended_entry_cost) ... ok
+test_OBS4_limiter_scope_per_supervisor_only (__main__.DLong.test_OBS4_limiter_scope_per_supervisor_only) ... FAIL
+test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DLong.test_OBS_lingering_reason_alert_text_and_bucket_gap) ... FAIL
+test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DLong.test_REV1_stuck_before_next_restart_no_duplicate_abandoned) ... FAIL
+test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DLong.test_REV1b_duplicate_lingering_recovers_after_thread_ends) ... FAIL
+test_REV2_lock_skip_is_silent (__main__.DLong.test_REV2_lock_skip_is_silent) ... FAIL
+test_SAFE_worker_get_only_no_sqlite_no_trading (__main__.DLong.test_SAFE_worker_get_only_no_sqlite_no_trading) ... ok
+test_FIX1_long_run_never_permanent_and_window_respected (__main__.DShort.test_FIX1_long_run_never_permanent_and_window_respected) ... FAIL
+test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DShort.test_FIX1_window_boundary_resume_and_persistent_alert) ... FAIL
+test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DShort.test_FIX2_poll_entry_not_blocked_by_notice_lock) ... FAIL
+test_FIX3_client_init_failure_handled_by_watchdog (__main__.DShort.test_FIX3_client_init_failure_handled_by_watchdog) ... FAIL
+test_FIX4_backoff_survives_restart (__main__.DShort.test_FIX4_backoff_survives_restart) ... FAIL
+test_FIX4_rate_slot_survives_restart (__main__.DShort.test_FIX4_rate_slot_survives_restart) ... FAIL
+test_FIX5_drop_warning_reaches_console (__main__.DShort.test_FIX5_drop_warning_reaches_console) ... ok
+test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DShort.test_FIX5_dropped_results_cumulative_and_surfaced) ... FAIL
+test_FIX6_worker_client_gets_minimal_fields (__main__.DShort.test_FIX6_worker_client_gets_minimal_fields) ... ok
+test_OBS2_console_io_inside_lock_blocks_hook (__main__.DShort.test_OBS2_console_io_inside_lock_blocks_hook) ... ok
+test_OBS2_sqlite_busy_after_lock (__main__.DShort.test_OBS2_sqlite_busy_after_lock) ... ok
+test_OBS2_trading_hooks_still_wait_for_lock (__main__.DShort.test_OBS2_trading_hooks_still_wait_for_lock) ... ok
+test_OBS2_uncontended_entry_cost (__main__.DShort.test_OBS2_uncontended_entry_cost) ... ok
+test_OBS4_limiter_scope_per_supervisor_only (__main__.DShort.test_OBS4_limiter_scope_per_supervisor_only) ... FAIL
+test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DShort.test_OBS_lingering_reason_alert_text_and_bucket_gap) ... FAIL
+test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DShort.test_REV1_stuck_before_next_restart_no_duplicate_abandoned) ... FAIL
+test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DShort.test_REV1b_duplicate_lingering_recovers_after_thread_ends) ... FAIL
+test_REV2_lock_skip_is_silent (__main__.DShort.test_REV2_lock_skip_is_silent) ... FAIL
+test_SAFE_worker_get_only_no_sqlite_no_trading (__main__.DShort.test_SAFE_worker_get_only_no_sqlite_no_trading) ... ok
+
+======================================================================
+FAIL: test_FIX1_long_run_never_permanent_and_window_respected (__main__.DLong.test_FIX1_long_run_never_permanent_and_window_respected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 67, in test_FIX1_long_run_never_permanent_and_window_respected
+    self.assertLessEqual(worst, 5); self.assertGreater(len(times), 5); self.assertGreater(times[-1] - 1000, 3600)
+                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 5 not greater than 5
+
+======================================================================
+FAIL: test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DLong.test_FIX1_window_boundary_resume_and_persistent_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 56, in test_FIX1_window_boundary_resume_and_persistent_alert
+    self.assertEqual(a0, 1); self.assertEqual(n_alerts, 4); self.assertTrue(still); self.assertTrue(resumed)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DLong.test_FIX2_poll_entry_not_blocked_by_notice_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 83, in test_FIX2_poll_entry_not_blocked_by_notice_lock
+    self.assertLess(took, 0.1); self.assertTrue(delivered)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 1.503493594005704 not less than 0.1
+
+======================================================================
+FAIL: test_FIX3_client_init_failure_handled_by_watchdog (__main__.DLong.test_FIX3_client_init_failure_handled_by_watchdog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 155, in test_FIX3_client_init_failure_handled_by_watchdog
+    self.assertGreater(built[0], 1); self.assertEqual(restarts, 5); self.assertTrue(disabled); self.assertTrue(alert); self.assertTrue(recovered)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 1 not greater than 1
+
+======================================================================
+FAIL: test_FIX4_backoff_survives_restart (__main__.DLong.test_FIX4_backoff_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 175, in test_FIX4_backoff_survives_restart
+    self.assertEqual(w.counts['restarts'], 1); self.assertGreaterEqual(gap, 1.9)
+                                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: 0.04445429400948342 not greater than or equal to 1.9
+
+======================================================================
+FAIL: test_FIX4_rate_slot_survives_restart (__main__.DLong.test_FIX4_rate_slot_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 189, in test_FIX4_rate_slot_survives_restart
+    self.assertGreaterEqual(gap, 0.95)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0.04366568199475296 not greater than or equal to 0.95
+
+======================================================================
+FAIL: test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DLong.test_FIX5_dropped_results_cumulative_and_surfaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 213, in test_FIX5_dropped_results_cumulative_and_surfaced
+    self.assertEqual(total, 2); self.assertEqual(shown, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_FIX6_worker_client_gets_minimal_fields (__main__.DLong.test_FIX6_worker_client_gets_minimal_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 240, in test_FIX6_worker_client_gets_minimal_fields
+    if m is T.L: self.assertEqual(seen[0][0], ['API_KEY', 'PASSPHRASE', 'SECRET_KEY']); self.assertTrue(seen[0][1]); self.assertFalse(seen[0][3])
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['API_KEY', 'LEVERAGE', 'PASSPHRASE', 'RISK_X', 'SECRE[25 chars]KEN'] != ['API_KEY', 'PASSPHRASE', 'SECRET_KEY']
+
+First differing element 1:
+'LEVERAGE'
+'PASSPHRASE'
+
+First list contains 4 additional elements.
+First extra element 3:
+'RISK_X'
+
++ ['API_KEY', 'PASSPHRASE', 'SECRET_KEY']
+- ['API_KEY',
+-  'LEVERAGE',
+-  'PASSPHRASE',
+-  'RISK_X',
+-  'SECRET_KEY',
+-  'TG_CHAT',
+-  'TG_TOKEN']
+
+======================================================================
+FAIL: test_OBS4_limiter_scope_per_supervisor_only (__main__.DLong.test_OBS4_limiter_scope_per_supervisor_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 191, in test_OBS4_limiter_scope_per_supervisor_only
+    m = self.module; need(self, '_TgPollLimiter'); m.TG_POLL_RATE_PER_SECOND = 1.0
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DLong.test_OBS_lingering_reason_alert_text_and_bucket_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 280, in test_OBS_lingering_reason_alert_text_and_bucket_gap
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks(wall=1_800_000_000.0 + 1799.5)   # 0.5 s before a bucket edge
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DLong.test_REV1_stuck_before_next_restart_no_duplicate_abandoned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 250, in test_REV1_stuck_before_next_restart_no_duplicate_abandoned
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks()
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DLong.test_REV1b_duplicate_lingering_recovers_after_thread_ends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 265, in test_REV1b_duplicate_lingering_recovers_after_thread_ends
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks()
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV2_lock_skip_is_silent (__main__.DLong.test_REV2_lock_skip_is_silent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 125, in test_REV2_lock_skip_is_silent
+    m = self.module; need(self, '_TgPollLimiter'); self.register(1)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_FIX1_long_run_never_permanent_and_window_respected (__main__.DShort.test_FIX1_long_run_never_permanent_and_window_respected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 67, in test_FIX1_long_run_never_permanent_and_window_respected
+    self.assertLessEqual(worst, 5); self.assertGreater(len(times), 5); self.assertGreater(times[-1] - 1000, 3600)
+                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 5 not greater than 5
+
+======================================================================
+FAIL: test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DShort.test_FIX1_window_boundary_resume_and_persistent_alert)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 56, in test_FIX1_window_boundary_resume_and_persistent_alert
+    self.assertEqual(a0, 1); self.assertEqual(n_alerts, 4); self.assertTrue(still); self.assertTrue(resumed)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DShort.test_FIX2_poll_entry_not_blocked_by_notice_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 83, in test_FIX2_poll_entry_not_blocked_by_notice_lock
+    self.assertLess(took, 0.1); self.assertTrue(delivered)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 1.5033412820048397 not less than 0.1
+
+======================================================================
+FAIL: test_FIX3_client_init_failure_handled_by_watchdog (__main__.DShort.test_FIX3_client_init_failure_handled_by_watchdog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 155, in test_FIX3_client_init_failure_handled_by_watchdog
+    self.assertGreater(built[0], 1); self.assertEqual(restarts, 5); self.assertTrue(disabled); self.assertTrue(alert); self.assertTrue(recovered)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 1 not greater than 1
+
+======================================================================
+FAIL: test_FIX4_backoff_survives_restart (__main__.DShort.test_FIX4_backoff_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 175, in test_FIX4_backoff_survives_restart
+    self.assertEqual(w.counts['restarts'], 1); self.assertGreaterEqual(gap, 1.9)
+                                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: 0.04386574499949347 not greater than or equal to 1.9
+
+======================================================================
+FAIL: test_FIX4_rate_slot_survives_restart (__main__.DShort.test_FIX4_rate_slot_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 189, in test_FIX4_rate_slot_survives_restart
+    self.assertGreaterEqual(gap, 0.95)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0.04593601000669878 not greater than or equal to 0.95
+
+======================================================================
+FAIL: test_FIX5_dropped_results_cumulative_and_surfaced (__main__.DShort.test_FIX5_dropped_results_cumulative_and_surfaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 213, in test_FIX5_dropped_results_cumulative_and_surfaced
+    self.assertEqual(total, 2); self.assertEqual(shown, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_OBS4_limiter_scope_per_supervisor_only (__main__.DShort.test_OBS4_limiter_scope_per_supervisor_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 191, in test_OBS4_limiter_scope_per_supervisor_only
+    m = self.module; need(self, '_TgPollLimiter'); m.TG_POLL_RATE_PER_SECOND = 1.0
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_OBS_lingering_reason_alert_text_and_bucket_gap (__main__.DShort.test_OBS_lingering_reason_alert_text_and_bucket_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 280, in test_OBS_lingering_reason_alert_text_and_bucket_gap
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks(wall=1_800_000_000.0 + 1799.5)   # 0.5 s before a bucket edge
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV1_stuck_before_next_restart_no_duplicate_abandoned (__main__.DShort.test_REV1_stuck_before_next_restart_no_duplicate_abandoned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 250, in test_REV1_stuck_before_next_restart_no_duplicate_abandoned
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks()
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV1b_duplicate_lingering_recovers_after_thread_ends (__main__.DShort.test_REV1b_duplicate_lingering_recovers_after_thread_ends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 265, in test_REV1b_duplicate_lingering_recovers_after_thread_ends
+    m = self.module; need(self, '_TgPollLimiter'); clock, wall = self.fake_clocks()
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+======================================================================
+FAIL: test_REV2_lock_skip_is_silent (__main__.DShort.test_REV2_lock_skip_is_silent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 125, in test_REV2_lock_skip_is_silent
+    m = self.module; need(self, '_TgPollLimiter'); self.register(1)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK>/work_fcb36e71_dcx/d_review.py", line 25, in need
+    self.fail(f'feature absent in this commit: {attr}')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feature absent in this commit: _TgPollLimiter
+
+----------------------------------------------------------------------
+Ran 38 tests in 427.031s
+
+FAILED (failures=25)
+
+[FIX1b 多單] 3h always-dead: restarts=5, max restarts in any 1800s window=5, distinct alert keys=0, last restart at +76s
+
+[FIX1 多單] disabled at +155s; alerts(disabled) first bucket=0, after 3 more buckets=0; +1799.999s disabled=True; +1800.000s resumed=False restarts=5
+
+[FIX2 多單] poll entry while another thread holds the notice RLock 1.5s: 1503.5 ms; result applied after release: True
+
+[FIX3 多單] factory always raising: built=1, restarts=0, disabled=False, alert=[]; after factory recovers and window passes: canceled:o1 delivered=False; trading calls=0
+
+[FIX4 多單] 429 then restart: restarts=1, next real request 44 ms after the 429 (backoff floor 2000 ms)
+
+[FIX4b 多單] rate slot across restart: second request 44 ms after the first (1/s cap)
+
+[FIX5b 多單] beat.dropped_results=0; warnings: []
+
+[FIX5 多單] 1 drop in gen1 + 1 drop in gen2: counts.dropped_results=None, new_result_drops()=None, restarts=1
+
+[FIX6 多單] worker client built with: [(['API_KEY', 'LEVERAGE', 'PASSPHRASE', 'RISK_X', 'SECRET_KEY', 'TG_CHAT', 'TG_TOKEN'], True)]; canceled:o1 delivered=True
+
+[OBS2c 多單] sender thread: send failed -> _warn with 0.3s console I/O inside the RLock; main-thread observe_order waited 0.28s
+
+[OBS2d 多單] another connection holds an exclusive SQLite lock: poll entry 0.20s, observe_order 0.20s (busy timeout 0.2s)
+
+[OBS2b 多單] trading-path notice hooks while the RLock is held 1.5s: observe_order=1.50s, cancel_reply=1.50s, event=1.50s
+
+[OBS2a 多單] uncontended entry (200 rounds, 3 due): median 0.86 ms, p99 3.66 ms, max 4.55 ms
+
+[SAFE 多單] 3 GET /api/v5/trade/order (instId,ordId), worker threads only; SQLite touched only by main thread; trading client untouched
+
+[FIX1b 空單] 3h always-dead: restarts=5, max restarts in any 1800s window=5, distinct alert keys=0, last restart at +76s
+
+[FIX1 空單] disabled at +155s; alerts(disabled) first bucket=0, after 3 more buckets=0; +1799.999s disabled=True; +1800.000s resumed=False restarts=5
+
+[FIX2 空單] poll entry while another thread holds the notice RLock 1.5s: 1503.3 ms; result applied after release: True
+
+[FIX3 空單] factory always raising: built=1, restarts=0, disabled=False, alert=[]; after factory recovers and window passes: canceled:o1 delivered=False; trading calls=0
+
+[FIX4 空單] 429 then restart: restarts=1, next real request 44 ms after the 429 (backoff floor 2000 ms)
+
+[FIX4b 空單] rate slot across restart: second request 46 ms after the first (1/s cap)
+
+[FIX5b 空單] beat.dropped_results=0; warnings: []
+
+[FIX5 空單] 1 drop in gen1 + 1 drop in gen2: counts.dropped_results=None, new_result_drops()=None, restarts=1
+
+[FIX6 空單] worker client built with: [((3, ['allow_trading', 'demo']), None)]; canceled:o1 delivered=True
+
+[OBS2c 空單] sender thread: send failed -> _warn with 0.3s console I/O inside the RLock; main-thread observe_order waited 0.28s
+
+[OBS2d 空單] another connection holds an exclusive SQLite lock: poll entry 0.20s, observe_order 0.20s (busy timeout 0.2s)
+
+[OBS2b 空單] trading-path notice hooks while the RLock is held 1.5s: observe_order=1.50s, cancel_reply=1.50s, event=1.50s
+
+[OBS2a 空單] uncontended entry (200 rounds, 3 due): median 0.84 ms, p99 3.99 ms, max 4.46 ms
+
+[SAFE 空單] 3 GET /api/v5/trade/order (instId,ordId), worker threads only; SQLite touched only by main thread; trading client untouched
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7f429635e710>>:
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py", line 3113, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7f429635af90>>:
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py", line 3113, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7f429635d090>>:
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/proposals/long02-notifications/Long02.py", line 1842, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7f4296358980>>:
+Traceback (most recent call last):
+  File "<WORK>/work_fcb36e71_dcx/proposals/long02-notifications/Long02.py", line 1842, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+===== unittest end rc=1 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 03:16 .
+drwxr-xr-x 25 root root 4096 Nov 29 03:16 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 03:23 .
+drwxr-xr-x 25 root root 4096 Nov 29 03:16 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=1
+END_UTC: 2026-11-29 03:23:52 UTC
+END_EPOCH: 1795922632
+END_DATE_TAIPEI: 2026-11-29 11:23:52 CST

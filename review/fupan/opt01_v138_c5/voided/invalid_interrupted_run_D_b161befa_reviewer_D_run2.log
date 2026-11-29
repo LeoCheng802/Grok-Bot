@@ -1,0 +1,124 @@
+================================================================================
+D b161befa: reviewer d_review.py (run 2; run 1 had a 15 s host I/O stall and FIX4b Short timed out)
+================================================================================
+START_UTC: 2026-11-29 03:47:21 UTC
+START_EPOCH: 1795924041
+HOST_DATE_TAIPEI: 2026-11-29 11:47:21 CST
+workdir: <WORK>/work_b161befa_dcx
+pinned_commit: b161befab9e0c344ad5afa8b6acfed6d14571de3
+command: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_b161befa_dcx
+TMPDIR=<WORK>/tmp_work_b161befa_dcx
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+623d0ae2557e92510f3833bcbdba9a6863708d27ea4ac31a4301196e8d20a1c7  <WORK>/work_b161befa_dcx/d_review.py
+56ee3c11dc2130a96546830d43604621bff640c44032bbc543ab1c57cf3ae23b  <WORK>/work_b161befa_dcx/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_b161befa_dcx/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_b161befa_dcx/proposals/long02-notifications/long02_risk.py
+1d8376d9aadeef227015abb1a22231e8ab745661e6158112f69cc37cb547ca0b  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/README.md
+3a6cd9e2b1e781b8214a9f7f0a3ff8f1af925cd76f387bafab6aa047eea841b5  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+ 25481 <WORK>/work_b161befa_dcx/d_review.py
+109805 <WORK>/work_b161befa_dcx/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_b161befa_dcx/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_b161befa_dcx/proposals/long02-notifications/long02_risk.py
+171899 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_b161befa_dcx/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/README.md
+ 39836 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_b161befa_dcx/proposals/telegram-notifications/test_telegram.py
+466912 total
+
+----- confirm no config/token in workdir -----
+d_review.py
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/__pycache__/Long02.cpython-313.pyc
+proposals/long02-notifications/__pycache__/long02_risk.cpython-313.pyc
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/__pycache__/OPT01_Short.cpython-313.pyc
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/__pycache__/test_notice_worker.cpython-313.pyc
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1033803 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_b161befa_dcx
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_b161befa_dcx
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_b161befa_dcx
+argv: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v
+test_FIX1_long_run_never_permanent_and_window_respected (__main__.DLong.test_FIX1_long_run_never_permanent_and_window_respected) ... ok
+test_FIX1_window_boundary_resume_and_persistent_alert (__main__.DLong.test_FIX1_window_boundary_resume_and_persistent_alert) ... ok
+test_FIX2_poll_entry_not_blocked_by_notice_lock (__main__.DLong.test_FIX2_poll_entry_not_blocked_by_notice_lock) ... ok
+test_FIX3_client_init_failure_handled_by_watchdog (__main__.DLong.test_FIX3_client_init_failure_handled_by_watchdog) ... ok
+test_FIX4_backoff_survives_restart (__main__.DLong.test_FIX4_backoff_survives_restart) ... 
