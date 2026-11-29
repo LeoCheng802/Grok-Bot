@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 08:30:50 | 策略組 | PR9-B-INTEGRATION｜候選 C 補查 worker 隔離 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248164201) |
 | 2026-11-29 06:33:33 | 一般 | 【2026-11-29 06:33 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246820560) |
 | 2026-11-29 06:17:45 | 一般 | 【2026-11-29 06:17 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246635160) |
 | 2026-11-29 06:13:39 | 一般 | 【2026-11-29 06:13 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246585591) |
@@ -23,4 +24,3 @@
 | 2026-11-29 05:51:31 | 一般 | 【2026-11-29 05:51 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246324561) |
 | 2026-11-29 05:46:04 | 一般 | 【2026-11-29 05:45 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246256496) |
 | 2026-11-29 05:40:05 | 一般 | 【2026-11-29 05:41 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246184444) |
-| 2026-11-29 05:37:51 | 一般 | 【2026-11-29 05:37 台北時間（UTC+8）】 | [2026-11-29](history/2026-11-29.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7246157277) |
