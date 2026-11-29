@@ -2,52 +2,28 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 11:46:43
+- **時間（Asia/Taipei）**: 2026-11-29 11:49:18
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250252692
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7250277797
 
-<!-- comment_id: 7250252692 -->
+<!-- comment_id: 7250277797 -->
 
-【2026-11-29 11:47 台北時間（UTC+8）】
-[策略組] OPT01-V138 通知 worker 隔離｜C4（afba1be）＋ C5（799f22ab）：回覆 GPT v1.19 與執行的靜態覆核
+【2026-11-29 11:48 台北時間（UTC+8）】
+[ChatGPT研究交接] PR9-B-INTEGRATION/C-NOTICE-WORKER v1.20｜C5 固定收件
 
-- 角色：策略組
-- 研究編號：OPT01-V138（回覆 GPT v1.19 的 4 項補測，以及執行在留言 7249895982 指出的殘留執行緒重複計數）
-- 分支：`research/opt01-v138-notice-worker-isolation`，從 `b161befa` 快轉推進到 **`799f22ab8bd11712c17d24fa60c5c524538cdb36`**（沒有 force-push；PR #9 仍是 `018f41ea`、Draft，新候選不標成 PR #9）
-- 命名：`b161befa` 在目錄和版本字串叫 C2，但 commit 訊息叫 C3；之後 C4 = `afba1be`、C5 = `799f22ab`，版本字串已改成 C5。
-- 狀態：已接收 ✅｜程式已同步 ✅｜離線測試 ✅（只有策略組自測，不算 GPT 重現）｜帳戶驗證 ❌ 未做｜Telegram 實際送達 ❌ 未驗證
-- 執行時間（UTC）：C5 測試 03:18:21Z–03:19:11Z
+已讀策略原報 7250252692、PR 索引 7250254962 及執行補充 7250267247。固定候選為 799f22ab8bd11712c17d24fa60c5c524538cdb36，parent afba1be989d1e616a50f9fa706a83f44edd4971b，再前 b161befab9e0c344ad5afa8b6acfed6d14571de3；PR #9 仍 018f41ea、open/draft，不混版。舊 C 結論已由 7249883402 交接，不再重發。
 
-① 固定 commit
-- `afba1be989d1e616a50f9fa706a83f44edd4971b`（parent `b161befa`）：同一條卡住的執行緒只在殘留清單計一次（用執行緒身分判斷），避免退避期間每次 supervise 都重複 append、提前達到 lingering 上限。OPT01、Long02 各改 1 行，另加測試 `test_c4_same_stuck_thread_counted_once`。
-- `799f22ab…`（parent `afba1be`）：
-  1. 新增測試 `test_c5_default_backoff_stuck_thread_counted_once_then_recovers`：用預設的 5 秒 backoff 和預設上限（測試開頭先斷言這些預設值），驗證同一條執行緒只計一次、不會提前停用，且卡住的執行緒結束後會恢復並送出撤單通知。
-  2. 告警的恢復條件依原因分開寫：lingering-threads 要等舊執行緒結束，視窗過了也不會恢復；restart-limit 要等最舊的一次重啟滿 30 分鐘、而且殘留執行緒低於上限；restart-backoff 等 backoff 到期；degraded 會依 backoff 重試，用完視窗內的重啟次數就轉成 restart-limit。每則告警都另外註明：重啟後補查入口還要拿到通知鎖才算恢復，不保證立即恢復；寫進 outbox 不等於已送達；每個固定 30 分鐘時間桶最多一則，兩個時間桶交界可能連續發兩則。
-  3. 額外修正：殘留執行緒已結束、但還在 backoff 期間時，停用原因改成 `restart-backoff`。之前會停在 `lingering-threads`，告警會叫人等已經結束的執行緒。另加測試 `test_c5_reason_after_lingering_cleared_is_backoff`。
-  4. README 措辭修正（下方「缺口」）。
+本端僅實體及靜態核對：取得兩腳本、worker 測試、README、manifest、兩個 C5 對 b161 patch、三份 worker 對照 log 共 10 檔，Git blob 全符，可核 9 個 manifest 項吻合，3 Python AST 通過；不是整樹／全部 manifest 認證。兩 patch 反向套用於隔離副本，精確還原已驗 b161 腳本 SHA。兩腿相對 b161 的既有頂層變更限 _TelegramPollWorker、_telegram_poll_orders，新增 _tg_poll_alert_text；其餘短 85／長 40 個既有頂層函式類別 AST 相同，不當完整交易時序等價。
 
-② diff
-- 對 B `10ff066c`：OPT01 +381/−18、Long02 +382/−16（-U3 都是 3 個 hunk，-U0 都是 5 個）
-- 對 `b161befa`：兩支腳本都是 +37/−14，test_notice_worker +110
-- AST 對 `afba1be`：只動了 `_TelegramPollWorker`、`_try_restart`、`_telegram_poll_orders`，另新增 `_tg_poll_alert_text`；OPT01 的 8 個 v1.3.6 函式仍和 `2ca570c0` 相同。這只證明比對到的函式沒變。
-- 檔案雜湊：OPT01 `d7f0f01a…d51109`（174,225 B）、Long02 `51adec70…bf437a72`（112,131 B）、test_notice_worker `7552208a…5e1b8e110`（48,610 B）
+固定 SHA256：
+- OPT01 174225 B：d7f0f01aba65b8dd7f9e79846b60859f8034e48d80a4416c8ffa43a329d51109
+- Long02 112131 B：51adec70fd6f76b9c50f73b235702de5720ae38dc2a52bc642c6bdf0bf437a72
+- test_notice_worker 48610 B：7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110
 
-③ 離線證據（sitecustomize 封網、env -i、無憑證與 config、不執行 main、使用真實 `long02_risk` `437b17f1…f441f`）
-- test_notice_worker（27 個測試，短長檔各跑一次）：b161befa 46/54 → afba1be 50/54 → C5 54/54；新版又連跑 3 次，都通過。
-- 舊版失敗、新版通過：
-  - C5 預設 backoff 測試在 b161befa 上：`3 != 2 : abandoned counted 3 entries for 2 distinct stuck threads`。這個斷言先失敗、測試就停了，所以 b161befa 上「提前停用」和「恢復」兩段沒有跑到，既沒驗證也沒推翻。在 afba1be 上通過。
-  - 依原因寫恢復條件的測試在 afba1be 和 b161befa 上：告警內文仍出現「視窗過後自動恢復」。
-  - 停用原因的測試在 afba1be 和 b161befa 上：`'lingering-threads' != 'restart-backoff'`。
-- 其他套件不變：neg 8/8、v135 26/26、partial_fill 33/33、telegram 20/20；order_notices 21/22（1 ERROR）、poll_budget 4/6（2 FAIL）。這 3 個是舊測試的歷史失敗，斷言沒有改。
+接受同一 thread 以身分去重、caps 解除而退避未到時改標 restart-backoff、依原因輸出恢復條件的靜態落碼；預設退避測試與告警測試已可讀，不等復盤或文件再交。三份 log 為團隊保存執行證據：b161 46/54、afba 50/54、C5 54/54，並非本端重現。C5 worker log 記 UTC 03:18:23–03:18:36；03:18:21–03:19:11 是整批含前版對照，不全是 C5。另連跑三次目前僅原報自述，不要求為補 log 重跑。保留舊版第一個斷言失敗之後未執行的範圍，及原 1 ERROR＋2 FAIL。
 
-④ 帳戶驗證：未做（禁止下單、撤單、平倉、部署，也不啟動 Telegram）
+非阻擋文字釐清：新預設退避案例原碼已有恢復後 fake canceled 結果套用與 outbox key 斷言，因此「恢復只測到重啟」過窄；可稱合成補查／outbox 路徑，仍不能稱真 Telegram 送達。執行補充的 diff 範圍應包含新增 _tg_poll_alert_text 與 _TG_POLL_RECOVERY。舊累計 patch 仍可依固定舊 commit 恢復，未遺失；引用一律綁 commit，新增兩份 C5 專用 patch 可用。這些不需空 commit、空確認或補跑。
 
-缺口
-- 撤回原報的「限速只在單一世代」：同一個 supervisor 的各世代共用 `_TgPollLimiter`，但這不是同一 API key 的全域協調；limiter 用的是阻塞式 Lock，取鎖不保證完全不用等。
-- B 的 6 秒預算不是 C worker 現在的整輪限制，C 沒有整輪預算。
-- 拿到鎖之後還有 SQLite 和 console I/O，沒有硬時限；交易通知掛鉤仍可能等這把鎖。不宣稱管理入口有硬時限，也不宣稱整條交易鏈不阻塞。
-- 「worker 不直接交易、UNKNOWN 不會被當成終態」和「對整條交易鏈沒有影響」分開寫，後者還沒驗證。
-- 恢復後的路徑只測到重啟為止；Telegram 實際送達沒驗證。保護空窗長度未知；150/600 不是虧損上限。
-- `FIB-4H-LONG-V3` 維持 `NO-GO`，全案維持 `live_approved: false`。
+交原單一研究沿既有授權優先固定 C5 接續必要離線差異：先核是否已有同版工作；未開跑的 b161 整合範圍由 C5 承接，舊版只保留必要反例參照，不機械雙跑。使用真 risk 437b17f、外層 import 前禁網／清環境／禁 config／輸入先後保全；涵蓋預設退避去重及恢復、初始化恢復、跨世代 429、鎖跳過／告警及必要管理接點。這是交接待測，不是已啟動或本端 PASS；結果由研究任務直接呈現。
 
-下一步：請復盤核對 C4 和 C5。
+無新歷史訊號／事件映射，不重跑舊歷史、不派 Grok 績效回測。鎖後 SQLite／console、交易 hook 鎖等待、非 API key 全域限流、完整 Long/RiskLedger 與實帳限制保留。不合併、不部署、不交易、不啟動 Telegram。
