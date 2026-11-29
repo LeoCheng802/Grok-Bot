@@ -27,6 +27,7 @@ FORBIDDEN_TOKENS = {'save_state', 'load_state', 'PROTECTION_ACKED', 'PROTECTED',
                     'run_cycle', 'reconcile_intents', 'cancel-order', 'cancel-batch-orders', 'cancel-algos', 'order-algo',
                     'close-position', 'amend-order', 'batch-orders', 'POST', 'daily', 'halt'}
 _quiet = threading.excepthook
+C11_NEEDLE_GLOBAL = '補查交接失敗'   # C11: marker of the hand-off failure warning
 
 def has_c(m): return hasattr(m, '_TelegramPollWorker')
 def console_idle(w, timeout):
@@ -1394,6 +1395,143 @@ class Tests:
             m._telegram_poll_orders(self.trading); self.assertEqual(len(self._general_rows(bucket)), 1)
         finally:
             time.time = real
+
+    # ======================= C11 (J-1 follow-up: hand-off failure warning emitted after the notice lock is released) =======================
+    def _c11_real_console(self):
+        """Install the REAL warn callback that _init_telegram installs (OPT01: log(force_console=True); Long02:
+        log(console=message) -> console_update) on a REAL stdout replacement whose write() blocks on the hand-off
+        warning until the test opens the gate. Returns (gate, entered, out, log_text, restore)."""
+        m = self.module; gate, entered = threading.Event(), threading.Event(); self.addCleanup(gate.set)
+        class SlowStdout(io.StringIO):
+            def write(s, text):
+                if C11_NEEDLE_GLOBAL in text: entered.set(); gate.wait(5.0)
+                return super().write(text)
+        out = SlowStdout(); saved_stdout = sys.stdout
+        if m is S:
+            saved_log = m.LOG_FILE; log_file = m.LOG_FILE = Path(self.tmp.name) / 'opt01_live.log'
+            self.r.warn = lambda message: m.log(message, force_console=True)            # the callback _init_telegram installs
+            def log_text(): return log_file.read_text(encoding='utf-8') if log_file.exists() else ''
+            def restore_log(): m.LOG_FILE = saved_log
+        else:
+            saved_dir = m.LOG_DIR; log_dir = m.LOG_DIR = Path(self.tmp.name) / 'logs'; m._console_last.clear()
+            self.r.warn = lambda message: m.log(message, console=message)                # the callback _init_telegram installs
+            def log_text(): return ''.join(p.read_text(encoding='utf-8') for p in sorted(log_dir.glob('*.log'))) if log_dir.exists() else ''
+            def restore_log(): m.LOG_DIR = saved_dir
+        self.r.last_warning = None; sys.stdout = out
+        def restore():
+            gate.set(); sys.stdout = saved_stdout; restore_log()
+        return gate, entered, out, log_text, restore
+    def _c11_inject_drain_failure(self, w):
+        def drain(): raise ValueError('synthetic drain failure')
+        w.drain = drain
+    def _c11_try_lock(self, timeout):
+        """A second thread tries to take the same notice RLock; returns (acquired, waited seconds)."""
+        res = {}
+        def competitor():
+            t0 = time.monotonic(); got = self.r.lock.acquire(timeout=timeout); res['waited'] = time.monotonic() - t0
+            res['got'] = got
+            if got: self.r.lock.release()
+        t = threading.Thread(target=competitor, daemon=True); t.start(); t.join(timeout + 2.0)
+        return res.get('got', False), res.get('waited')
+    # C11-1. injected drain ValueError + REAL reporter._warn + REAL log callback + stdout whose write() blocks: while the
+    # 「補查交接失敗」 print has not returned, another thread must be able to take the same notice RLock. The failure is
+    # still counted under the lock, the warning appears exactly once (stdout and log file), and the three independent
+    # outbox alerts of the same round are still written. FAILS on 0eebe071 (the warning is printed while the lock is held).
+    def test_c11_handoff_failure_warning_after_lock_release(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        try:
+            w, release = self._three_alerts_pending(now); release(); self.assertTrue(console_idle(w, 3.0))
+            self._c11_inject_drain_failure(w)
+            gate, entered, out, log_text, restore = self._c11_real_console()
+            try:
+                errors = []
+                def run():
+                    try: m._telegram_poll_orders(self.trading)
+                    except BaseException as exc: errors.append(exc)
+                now[0] += 1; runner = threading.Thread(target=run, daemon=True); runner.start()
+                self.assertTrue(entered.wait(5.0), 'hand-off failure warning was never printed')
+                got, waited = self._c11_try_lock(1.0)
+                print_pending = runner.is_alive()
+                gate.set(); runner.join(5.0)
+            finally:
+                restore()
+            print(f'\n[C11-1 {self.name}] competitor got notice lock while warning print blocked: {got} (waited {waited:.3f}s); print still pending: {print_pending}')
+            self.assertTrue(print_pending, 'print returned before the competitor tried the lock (test did not block output)')
+            self.assertTrue(got, 'notice lock still held while the synchronous 補查交接失敗 warning was being printed')
+            self.assertFalse(runner.is_alive()); self.assertEqual(errors, [])
+            c = w.counts
+            self.assertEqual(c['notice_round_failed'], 1); self.assertEqual(w.last_outbox_error[0], 'ValueError')
+            self.assertEqual(out.getvalue().count('Telegram 掛撤單補查交接失敗：ValueError'), 1, 'warning missing or emitted twice on stdout')
+            self.assertEqual(log_text().count('Telegram 掛撤單補查交接失敗：ValueError'), 1, 'warning missing or emitted twice in the log file')
+            self.assertEqual(len(self._busy_rows()), 1); self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1)
+            self.assertEqual((c['lock_summary_written'], c['console_alert_written'], c.get('general_alert_written')), (1, 1, 1))
+            self.assertTrue(self._c11_try_lock(0.5)[0], 'notice lock left held after the round')
+        finally:
+            time.time = real
+    # C11-2. same injected failure plus one alert whose INSERT really fails (SQLite trigger): the other two alerts are
+    # still written in the same round, the failed one is a DB failure and stays pending, the hand-off warning appears
+    # once and the lock is free during its print. FAILS on 0eebe071 (lock held during the print).
+    def test_c11_handoff_failure_and_one_insert_failure_others_written(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        try:
+            w, release = self._three_alerts_pending(now); release(); self.assertTrue(console_idle(w, 3.0))
+            with self.r.db:
+                self.r.db.execute("create trigger c11_fail before insert on outbox when NEW.id like 'poll-alert:degraded:notice-lock-busy:%' "
+                                  "begin select raise(abort, 'synthetic insert failure'); end")
+            self._c11_inject_drain_failure(w)
+            gate, entered, out, log_text, restore = self._c11_real_console()
+            try:
+                now[0] += 1; runner = threading.Thread(target=lambda: m._telegram_poll_orders(self.trading), daemon=True); runner.start()
+                self.assertTrue(entered.wait(5.0), 'hand-off failure warning was never printed')
+                got, waited = self._c11_try_lock(1.0); gate.set(); runner.join(5.0)
+            finally:
+                restore()
+            self.assertTrue(got, 'notice lock still held while the synchronous 補查交接失敗 warning was being printed')
+            c = w.counts
+            self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1); self.assertEqual(self._busy_rows(), [])
+            self.assertEqual(c.get('lock_summary_db_failed'), 1); self.assertEqual(c['lock_summary_deferred'], 0); self.assertTrue(w.lock_busy)
+            self.assertEqual(c['notice_round_failed'], 1)
+            self.assertEqual(out.getvalue().count('Telegram 掛撤單補查交接失敗：ValueError'), 1)
+        finally:
+            time.time = real
+    # C11-3. behaviour (passes on 0eebe071 too): if the post-release warning itself raises, nothing escapes the poll entry,
+    # the lock is not left held, the failure counts are kept, the alerts are written, and the outer except does not
+    # emit a second warning for the same failure.
+    def test_c11_warning_that_raises_keeps_counts_and_lock_free(self):
+        self.need_c(); m = self.module
+        base = self._mid_bucket(); now = [base]; real = time.time; time.time = lambda: now[0]
+        bucket = int(base // m.TG_POLL_ALERT_INTERVAL_SECONDS)
+        try:
+            w, release = self._three_alerts_pending(now); release(); self.assertTrue(console_idle(w, 3.0))
+            self._c11_inject_drain_failure(w)
+            calls = []
+            def raising_warn(message): calls.append(message); raise OSError('synthetic warn failure')
+            self.r._warn = raising_warn
+            now[0] += 1; m._telegram_poll_orders(self.trading)
+            self.assertEqual([x for x in calls if C11_NEEDLE_GLOBAL in x], ['Telegram 掛撤單補查交接失敗：ValueError；交易流程不受影響。'])
+            self.assertEqual(w.counts['notice_round_failed'], 1); self.assertEqual(w.last_outbox_error[0], 'ValueError')
+            self.assertEqual(len(self._busy_rows()), 1); self.assertEqual(len(self._drop_rows()), 1); self.assertEqual(len(self._general_rows(bucket)), 1)
+            self.assertTrue(self._c11_try_lock(0.5)[0], 'notice lock left held after the warning raised')
+        finally:
+            time.time = real
+    # C11-4. behaviour (passes on 0eebe071 too): a DIFFERENT later exception in the locked region (health() raises) keeps
+    # the existing outer-except warning; the hand-off failure is warned once, the later one once, the lock is free.
+    def test_c11_later_different_exception_keeps_outer_warning(self):
+        self.need_c(); m = self.module
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        self._c11_inject_drain_failure(w)
+        def health(include_console=True): raise KeyError('synthetic health failure')
+        w.health = health
+        calls = []; self.r.last_warning = None; self.r.warn = calls.append
+        m._telegram_poll_orders(self.trading)
+        self.assertEqual([x for x in calls if C11_NEEDLE_GLOBAL in x],
+                         ['Telegram 掛撤單補查交接失敗：ValueError；交易流程不受影響。', 'Telegram 掛撤單補查交接失敗：KeyError；交易流程不受影響。'])
+        self.assertEqual(w.counts['notice_round_failed'], 1)
+        self.assertTrue(self._c11_try_lock(0.5)[0], 'notice lock left held after the later exception')
 
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass

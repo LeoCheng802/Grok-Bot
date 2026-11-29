@@ -1,0 +1,39 @@
+diff --git a/proposals/long02-notifications/Long02.py b/proposals/long02-notifications/Long02.py
+index 0c19370..afa03dd 100644
+--- a/proposals/long02-notifications/Long02.py
++++ b/proposals/long02-notifications/Long02.py
+@@ -35,7 +35,7 @@ PREFIX = 'L02V1'
+ ZERO = D(0)
+ # [SR] 版本字串；啟動時另計算本檔與 long02_risk.py 的 sha256 一併寫入日誌
+ VERSION = SR.SR_VERSION
+-DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C10'
++DISPLAY_VERSION = 'Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C11'
+ STRATEGY = SR.strategy_for_prefix(PREFIX)
+ 
+ # 風控（v3）。原版是固定 5000U 名義 → 每筆風險固定 300U，且完全沒有總量上限。
+@@ -2261,6 +2261,7 @@ def _telegram_poll_orders(client):
+                                      '交易路徑上的通知掛鉤仍可能等同一把鎖。')
+             return
+         worker.note_lock_won()
++        handoff_failed = None   # C11：記下收取／交出失敗的例外型別；警示等釋放通知鎖後才輸出
+         try:
+             try:   # C10：通知收取／交出失敗（例如 outbox SQLite 被鎖）不再跳過同輪的獨立告警
+                 for _oid, identity, row in worker.drain():
+@@ -2275,7 +2276,7 @@ def _telegram_poll_orders(client):
+             except Exception as exc:
+                 worker.counts['notice_round_failed'] += 1
+                 worker.last_outbox_error = (type(exc).__name__, time.time())
+-                _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+type(exc).__name__+'；交易流程不受影響。')
++                handoff_failed = type(exc).__name__   # C11：不在持鎖時同步輸出 _warn（console／log 檔沒有時限）
+             bucket = int(time.time() // TG_POLL_ALERT_INTERVAL_SECONDS)
+             # C7／C10：忙碌摘要用自己的 key；只有真的新增一列才清除；同桶已有＝deferred，寫入失敗＝db_failed，兩者都保留待寫
+             if worker.lock_busy:
+@@ -2307,6 +2308,8 @@ def _telegram_poll_orders(client):
+                 worker.general_pending = item if st == 'failed' else None
+         finally:
+             reporter.lock.release()
++            if handoff_failed is not None:   # C11：鎖已釋放；_telegram_order_event 自己吞例外，不影響已記的失敗計數
++                _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+handoff_failed+'；交易流程不受影響。')
+     except Exception as exc:
+         _telegram_order_event('_warn', 'Telegram 掛撤單補查交接失敗：'+type(exc).__name__+'；交易流程不受影響。')
+ 

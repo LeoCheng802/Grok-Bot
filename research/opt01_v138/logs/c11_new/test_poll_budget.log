@@ -1,0 +1,32 @@
+start 2026-11-29T19:26:15Z
+test_poll_call_in_main_is_not_inside_a_try (__main__.LongTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.LongTests.test_poll_failure_returns_and_is_read_only) ... FAIL
+test_three_timeouts_stay_within_round_limit (__main__.LongTests.test_three_timeouts_stay_within_round_limit) ... ok
+test_poll_call_in_main_is_not_inside_a_try (__main__.ShortTests.test_poll_call_in_main_is_not_inside_a_try) ... ok
+test_poll_failure_returns_and_is_read_only (__main__.ShortTests.test_poll_failure_returns_and_is_read_only) ... FAIL
+test_three_timeouts_stay_within_round_limit (__main__.ShortTests.test_three_timeouts_stay_within_round_limit) ... ok
+
+======================================================================
+FAIL: test_poll_failure_returns_and_is_read_only (__main__.LongTests.test_poll_failure_returns_and_is_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_poll_budget.py", line 69, in test_poll_failure_returns_and_is_read_only
+    self.assertTrue(self.client.calls)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_poll_failure_returns_and_is_read_only (__main__.ShortTests.test_poll_failure_returns_and_is_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_poll_budget.py", line 69, in test_poll_failure_returns_and_is_read_only
+    self.assertTrue(self.client.calls)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.088s
+
+FAILED (failures=2)
+exit=1
+end 2026-11-29T19:26:15Z
