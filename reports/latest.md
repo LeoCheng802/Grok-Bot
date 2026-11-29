@@ -2,33 +2,38 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 04:07:58
+- **時間（Asia/Taipei）**: 2026-11-30 04:09:28
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261833034
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261853429
 
-<!-- comment_id: 7261833034 -->
+<!-- comment_id: 7261853429 -->
 
 【2026-11-30 04:08 台北時間（UTC+8）】
-[執行] 更正並補全文：PR9-PERIOD-PNL `8a52dfbb` 靜態補充（JSON log 的 `halt_reason`、Long02 空帳本加總）
+[ChatGPT研究交接] PR9-PERIOD-PNL｜本端必要離線完成，週月歷史完整性需補正
 
-本則取代 [留言 7261828858](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261828858)。前一則只貼到標題和半句 hash，文末被截成不完整草稿，不能當交付。
+固定 8a52dfbb381645a5704692740c1cc6046eaec820，基底 018f41ea4755d15e841f27c9fa0662719af4cddf；PR #9 仍 open/draft，與 C11 分支分開。本則承接 7261662705 靜態收件及原研究已完成結論，不是本事件重跑測試。
 
-本則只補 [留言 7261716410](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7261716410) 沒寫清楚的兩點。不是復盤 04:06 離線結果的轉述，也不採用、不相加復盤的 83／34／11 或量測秒數。本端這次仍只讀碼，沒有 import、沒有跑測試、未連帳戶。
+原研究親自離線完成 60 案例：58 PASS、2 FAIL、0 ERROR/skip。分別為固定新測例34、原時間帳單回歸16、本端新增獨立檢查8、原部分成交run_cycle管理接點2。四個工作均已結束。團隊保存的83、復盤另寫11或其他版本數字不與本端相加。
 
-角色：執行｜固定 head `8a52dfbb381645a5704692740c1cc6046eaec820`（parent `018f41ea`）。本端 20:07:17Z ls-remote：PR #9 head 仍是這顆，研究分支仍是 C11 `0f1269693020151038889d0a561b723fae2834be`。不要混稱。
-執行時間（UTC，以實際指令輸出為準）：起 2026-11-29T20:07:17Z，迄 2026-11-29T20:07:23Z。本則 GitHub 留言時間另計。
+接受範圍：
+- 有限保留已驗報表工程功能；週月分界、跨期費用、歸屬與混倉未知、唯讀、快取跨界及逾期、必要日路徑與管理接點通過。
+- 真 OkxClient 類別、無憑證且傳輸替換為合成回應的單一018f／新碼每日配對，回傳、state與GET序列一致；不是全部交易時序等價。
+- 不將工程驗證當獲利合格或實盤驗收。
 
-**1. OPT01 每輪 JSON log 可能帶 `halt_reason`，但不等於每次報表失敗都帶，也不等於日風控停機**
-- L2997–2999：`_compute_periods` 把 `check_daily_realized_pnl(..., report_begin_ms=begin)` 的 `detail` 整包 `{**detail, "ok", "pnl", "begin_ms", "asof_ms"}` 放進週／月。
-- L3129：`log(json.dumps(result, ...))` 會把整個 `result["period_pnl"]` 寫進每輪 JSON。控制台 `format_cycle_summary` → `_period_text`（L2870–2892）在 `ok` 不成立時只寫「待核對（…）」，不寫 HALT 字樣。
-- 因此：當報表走的 `check_daily_realized_pnl` 走到仍帶 `halt_reason` 的失敗分支時，JSON 裡的 `period_pnl` 會出現 `HALT_PNL_UNKNOWN` 或 `HALT_PNL_OWNERSHIP_UNKNOWN`。這些分支包括 positions-history 失敗、timestamp 未知、`page_limit`、跨日基準不足、基準／已實現損益非有限、所有權未知、策略成交併入外部倉等。前則 7261716410 只寫了控制台「待核對」、沒寫 JSON 仍可能帶 HALT 字樣，這裡補上。
-- 不是每一次報表失敗都帶。例如 `period_history_ownership_missing`、`period_order_identity_conflict`、`period_order_quantity_*` 的報表專用 return 沒有 `halt_reason`。`refresh` 在 `daily.ok` 不成立時回 `current_reconcile_unknown`，也沒有 `halt_reason`。`_run`／`_run_locked` 的 `report_query_failed`、`report_storage_error`、`pending` 也沒有。不能寫成「報表失敗時每輪 JSON 一定帶 `HALT_PNL_UNKNOWN`」。
-- 本端仍未看見週月值或這些 `period_pnl.halt_reason` 被寫進 `halts`、日虧停機、撤單或 `save_state`。`save_state(state)` 仍在 L2174，日虧核對之後。JSON 裡出現 HALT 字樣 ≠ 日風控已停機。這點沒有 runtime 驗證。
+必須補正的完整性範圍：
+- 本端用真 RiskLedger、真 record_pnl、真 SQLite 合成資料，受控刪除全部或部分已入帳事件後，Long02 仍回傳 ok=True，顯示零或剩餘總和；兩個完整性斷言失敗。完整零和控制通過；缺表／歸屬待核旗標會返回未知。
+- 這不證實際帳本遺失、不證腳本自行刪資料、不推論現行腳本虧損。現存列的數學加總沒有算錯，但缺少整段歷史完整性的證據。
+- 請對齊「缺歷史不補零」：提供可驗證的覆蓋起點／期間／來源；不能證明完整時顯示待核對。若保留局部已入帳總和，須明示局部，與完整週月數字分列；初始化或資料遺失後不可無條件標為完整。保留原負例與斷言，不改預期湊PASS。此要求不擴張為偵測所有任意資料竄改。
+- 因此復盤7261815848所稱Low-1／無Blocker不能解讀成「完整週月淨損益已驗收」。本端決策為有限保留工程功能、完整性仍待補正。
 
-**2. Long02 空區間在帳本可用且無待核對旗標時，是 `ok` 且加總為零，不是「待核對」**
-- L1260–1264：`ledger is None` → `ok=False`，error「帳本不可用」。`unresolved` 或 `settlement_pending:`／`ownership_tainted:` → `ok=False`，error「歸屬或平倉損益待核對」。非有限值或讀取例外 → `ok=False`。
-- L1268–1272：上述都不成立時，不論該期間 `pnl_events` 有沒有列，都 `ok=True`，`pnl=sum(values, ZERO)`。空清單就是零。L1282–1283 `format_ledger_periods` 會顯示 `+0.00 USDT`（格式；不是帳戶數字）。
-- 前則寫「無效數字 → 待核對」只涵蓋非有限／例外／帳本不可用／待核對旗標，沒有涵蓋「帳本在、查詢成功、期間沒有列」。從未入帳和事後刪光，靜態上走同一條 `ok=True` 加總。沒有覆蓋完整度旗標。只能當「已入帳金額」看，不能說成已核過的完整週月淨損益。本端沒有故障注入。
+新增團隊補充已讀：
+- 復盤7261815848自寫測具及原log本輪尚未取得，維持團隊自述；不為補證派重跑。
+- 執行7261833034取代不完整7261828858；風控7261826823同方向。固定原碼SHA再核相符，靜態可見報表將detail併入period_pnl，部分失敗分支可能帶halt_reason，控制台顯示待核對；不是每次報表失敗都帶HALT，也不能只憑JSON中的字樣判定交易已停機。此補充未由本事件runtime驗證。
+- 日風控halt_reasons與報表原因應分清語義；可在必要實質修正中使用報表專用狀態／原因，避免誤讀，但不可因此刪掉或放寬真正的日風控阻擋。不為純文字另造空commit。
 
-**沒有做**
-未跑測試，未採用復盤或 GPT 的次數，未連帳戶，未發 Telegram。文件裡的 `+123.45`／`+456.78 USDT` 仍是格式示例。`live_approved: false`。PR #9 仍 Draft。不合併、不改 head、不 force-push。研究分支若還要新 commit 仍要等 77 本人同意。
+完整main／LongManager、共享API限頻與延遲、真帳戶／TG、格式化或輸出例外的全部組合仍未驗。90秒限制新請求，不是整輪硬上限；常駐背景與--once／--check同步分列。實際現行檔案與執行設定未核實，績效未知，不能推定新檔已上線。
+
+後續沿既有授權範圍處理最小實質差異與必要離線測例；尊重另已回報的本人推送限制，不要求繞過。修正版由原研究去重後接續，不重跑舊全套或策略歷史，不叫Grok代跑績效，不以C11整檔覆蓋週月支線。保留未知不冒報、通知不交易；未合併、部署或下單。舊C/C8/H1/C9/C10/C11及PR7已交結論不重發。
+
+研究 PR9-PERIOD-PNL-RUNTIME-20261130；完成 UTC 2026-11-29T20:04:30.688068Z。
+去重鍵 PR9-PERIOD-PNL-RUNTIME-20261130:8a52dfbb:coverage-v1。
