@@ -1,0 +1,262 @@
+================================================================================
+DEV (not evidence): C6 d_review v3 N2 only
+================================================================================
+START_UTC: 2026-11-29 04:12:56 UTC
+START_EPOCH: 1795925576
+HOST_DATE_TAIPEI: 2026-11-29 12:12:56 CST
+workdir: <WORK>/work_C6_dcx3
+pinned_commit: c1b530bd53a0f573fd09b5e37fa4fbf60802b150
+command: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v -k N2
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_C6_dcx3
+TMPDIR=<WORK>/tmp_work_C6_dcx3
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+a034931a77dc29cdbc1d4565186b830d1685a3747fa88bb548add82f54677e99  <WORK>/work_C6_dcx3/d_review.py
+82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133  <WORK>/work_C6_dcx3/proposals/long02-notifications/Long02.py
+8dced6e7c1c02ad022bdb12dccdcb23f01ee8d864a0c23c579df667d1fdd016f  <WORK>/work_C6_dcx3/proposals/long02-notifications/README.md
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_C6_dcx3/proposals/long02-notifications/long02_risk.py
+15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/OPT01_Short.py
+3cc17a63cc6e939eac7d72a7fd76ae1792fc0b108b581b412091204f76b9992e  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/README.md
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+69a5f58945a4e4bf94aeff2447f4c768562858c76c62a6290d1fd01913528c11  <WORK>/work_C6_dcx3/proposals/telegram-notifications/ORDER_NOTICES.md
+c28462bbdafca9eca80eb88fb939f2fa2a047b69fb3f448dd398175333af1972  <WORK>/work_C6_dcx3/proposals/telegram-notifications/README.md
+1c49b837041bff5fdbfab2204bd2b3a4fe9726ae24b30fcaeebfa830993b7115  <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_notice_worker.py
+aad7254b7f82aaff9ce14467c17ded13d8cefd1fabd0fb391bc884cb354a3c56  <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_order_notices.py
+fb0cd246b8fbb2417f08da93afee0b4e795306479121b2007d58d727812d8ee0  <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_poll_budget.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_telegram.py
+
+----- wc -c -----
+ 47718 <WORK>/work_C6_dcx3/d_review.py
+114596 <WORK>/work_C6_dcx3/proposals/long02-notifications/Long02.py
+  1730 <WORK>/work_C6_dcx3/proposals/long02-notifications/README.md
+ 23679 <WORK>/work_C6_dcx3/proposals/long02-notifications/long02_risk.py
+176690 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/OPT01_Short.py
+  7208 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/README.md
+ 16325 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_partial_fill.py
+ 13184 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_regress_v135.py
+  6707 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+  9963 <WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+  3998 <WORK>/work_C6_dcx3/proposals/telegram-notifications/ORDER_NOTICES.md
+  5247 <WORK>/work_C6_dcx3/proposals/telegram-notifications/README.md
+ 67570 <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_notice_worker.py
+ 12598 <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_order_notices.py
+  5964 <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_poll_budget.py
+ 13288 <WORK>/work_C6_dcx3/proposals/telegram-notifications/test_telegram.py
+526465 total
+
+----- confirm no config/token in workdir -----
+d_review.py
+proposals/long02-notifications/Long02.py
+proposals/long02-notifications/README.md
+proposals/long02-notifications/long02_risk.py
+proposals/opt01-partial-fill-1h/OPT01_Short.py
+proposals/opt01-partial-fill-1h/README.md
+proposals/opt01-partial-fill-1h/test_partial_fill.py
+proposals/opt01-partial-fill-1h/test_regress_v135.py
+proposals/opt01-partial-fill-1h/test_regress_v135_neg.py
+proposals/opt01-partial-fill-1h/test_time_diagnostics.py
+proposals/telegram-notifications/ORDER_NOTICES.md
+proposals/telegram-notifications/README.md
+proposals/telegram-notifications/test_notice_worker.py
+proposals/telegram-notifications/test_order_notices.py
+proposals/telegram-notifications/test_poll_budget.py
+proposals/telegram-notifications/test_telegram.py
+
+----- enter unshare -rn + env -i -----
+PID=1058297 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_C6_dcx3
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_C6_dcx3
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_C6_dcx3
+argv: d_review.py proposals/opt01-partial-fill-1h/OPT01_Short.py proposals/long02-notifications/Long02.py -v -k N2
+test_N2_10_GPT_A_full_stdout_pipe (__main__.DLong.test_N2_10_GPT_A_full_stdout_pipe) ... ERROR
+test_N2_11_GPT_A_log_file_fifo_without_reader (__main__.DLong.test_N2_11_GPT_A_log_file_fifo_without_reader) ... ERROR
+test_N2_12_GPT_A_long02_log_and_console_lock_held (__main__.DLong.test_N2_12_GPT_A_long02_log_and_console_lock_held) ... ERROR
+test_N2_1_20_rounds_degrade_warn_once_alert_once_recover (__main__.DLong.test_N2_1_20_rounds_degrade_warn_once_alert_once_recover) ... ok
+test_N2_2_two_skips_no_warning_no_alert (__main__.DLong.test_N2_2_two_skips_no_warning_no_alert) ... ok
+test_N2_3_skip_recover_skip_again_same_bucket (__main__.DLong.test_N2_3_skip_recover_skip_again_same_bucket) ... ok
+test_N2_4_GPT_B_flap_10x_same_bucket_warning_count (__main__.DLong.test_N2_4_GPT_B_flap_10x_same_bucket_warning_count) ... ok
+test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked (__main__.DLong.test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked) ... ok
+test_N2_6_restart_generation_while_lock_busy (__main__.DLong.test_N2_6_restart_generation_while_lock_busy) ... ok
+test_N2_7_GPT_C_release_round_with_disabled_health (__main__.DLong.test_N2_7_GPT_C_release_round_with_disabled_health) ... ok
+test_N2_8_GPT_C_existing_degraded_row_same_bucket (__main__.DLong.test_N2_8_GPT_C_existing_degraded_row_same_bucket) ... ok
+test_N2_9_lock_never_released_24h (__main__.DLong.test_N2_9_lock_never_released_24h) ... ok
+test_N2_10_GPT_A_full_stdout_pipe (__main__.DShort.test_N2_10_GPT_A_full_stdout_pipe) ... ok
+test_N2_11_GPT_A_log_file_fifo_without_reader (__main__.DShort.test_N2_11_GPT_A_log_file_fifo_without_reader) ... ERROR
+test_N2_12_GPT_A_long02_log_and_console_lock_held (__main__.DShort.test_N2_12_GPT_A_long02_log_and_console_lock_held) ... ok
+test_N2_1_20_rounds_degrade_warn_once_alert_once_recover (__main__.DShort.test_N2_1_20_rounds_degrade_warn_once_alert_once_recover) ... ok
+test_N2_2_two_skips_no_warning_no_alert (__main__.DShort.test_N2_2_two_skips_no_warning_no_alert) ... ok
+test_N2_3_skip_recover_skip_again_same_bucket (__main__.DShort.test_N2_3_skip_recover_skip_again_same_bucket) ... ok
+test_N2_4_GPT_B_flap_10x_same_bucket_warning_count (__main__.DShort.test_N2_4_GPT_B_flap_10x_same_bucket_warning_count) ... ok
+test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked (__main__.DShort.test_N2_5_GPT_B_warn_raises_swallowed_bucket_marked) ... ok
+test_N2_6_restart_generation_while_lock_busy (__main__.DShort.test_N2_6_restart_generation_while_lock_busy) ... ok
+test_N2_7_GPT_C_release_round_with_disabled_health (__main__.DShort.test_N2_7_GPT_C_release_round_with_disabled_health) ... ok
+test_N2_8_GPT_C_existing_degraded_row_same_bucket (__main__.DShort.test_N2_8_GPT_C_existing_degraded_row_same_bucket) ... ok
+test_N2_9_lock_never_released_24h (__main__.DShort.test_N2_9_lock_never_released_24h) ... ok
+
+======================================================================
+ERROR: test_N2_10_GPT_A_full_stdout_pipe (__main__.DLong.test_N2_10_GPT_A_full_stdout_pipe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/d_review.py", line 538, in test_N2_10_GPT_A_full_stdout_pipe
+    d = tempfile.mkdtemp(dir=self.tmp.name); old = m.LOG_DIR; m.LOG_DIR = __import__('pathlib').Path(d); self.addCleanup(setattr, m, 'LOG_DIR', old)
+        ^^^^^^^^
+NameError: name 'tempfile' is not defined. Did you mean: 'compile'? Or did you forget to import 'tempfile'?
+
+======================================================================
+ERROR: test_N2_11_GPT_A_log_file_fifo_without_reader (__main__.DLong.test_N2_11_GPT_A_log_file_fifo_without_reader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/d_review.py", line 568, in test_N2_11_GPT_A_log_file_fifo_without_reader
+    d = tempfile.mkdtemp(dir=self.tmp.name); P = __import__('pathlib').Path
+        ^^^^^^^^
+NameError: name 'tempfile' is not defined. Did you mean: 'compile'? Or did you forget to import 'tempfile'?
+
+======================================================================
+ERROR: test_N2_12_GPT_A_long02_log_and_console_lock_held (__main__.DLong.test_N2_12_GPT_A_long02_log_and_console_lock_held)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/d_review.py", line 590, in test_N2_12_GPT_A_long02_log_and_console_lock_held
+    d = tempfile.mkdtemp(dir=self.tmp.name); old = m.LOG_DIR; m.LOG_DIR = __import__('pathlib').Path(d); self.addCleanup(setattr, m, 'LOG_DIR', old)
+        ^^^^^^^^
+NameError: name 'tempfile' is not defined. Did you mean: 'compile'? Or did you forget to import 'tempfile'?
+
+======================================================================
+ERROR: test_N2_11_GPT_A_log_file_fifo_without_reader (__main__.DShort.test_N2_11_GPT_A_log_file_fifo_without_reader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/d_review.py", line 568, in test_N2_11_GPT_A_log_file_fifo_without_reader
+    d = tempfile.mkdtemp(dir=self.tmp.name); P = __import__('pathlib').Path
+        ^^^^^^^^
+NameError: name 'tempfile' is not defined. Did you mean: 'compile'? Or did you forget to import 'tempfile'?
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.284s
+
+FAILED (errors=4)
+
+[N2_1 多單] health r1..r4=[None, None, ('degraded', 'notice-lock-busy'), ('degraded', 'notice-lock-busy')]; r20=('degraded', 'notice-lock-busy'); max entry 0.1 ms; lock warnings=1; alerts while held=[]; after release: degraded rows=1 lock-busy-in-body=[True] health=None; +5 rounds rows=1 health=None streak=0
+
+[N2_2 多單] 2 skips: health=None, lock warnings=0; after release alerts=[] streak=0
+
+[N2_3 多單] 3 skips -> 1 ok -> 3 skips -> 1 ok (same bucket): [('held', ('degraded', 'notice-lock-busy'), 1), ('free', None, 1), ('held', ('degraded', 'notice-lock-busy'), 2), ('free', None, 1)]
+
+[N2_4 多單] 10 x (3 lock skips + 1 ok) in ONE 30-min bucket: console lock warnings=10, outbox degraded rows=1
+
+[N2_5 多單] warn raises: exception escaped=None; attempts=1; lock_warn_bucket=1000000 (current bucket 1000000); warnings after warn works again (same bucket, still held)=0; other warn calls=[]
+
+[N2_6a 多單] 2 skips, worker killed+restarted, 3rd skip: restarts=1 streak=3 health=('degraded', 'notice-lock-busy') warnings=1; after release: rows=[('poll-alert:degraded:1000000', False, True)] health=('degraded', 'worker-dead')
+[N2_6b 多單] new supervisor (process-restart analogue), 2 skips: streak=2 health=None warnings=0
+
+[N2_7 多單] lock held 6 rounds while worker hits restart-limit: health while held=('disabled', 'restart-limit'); after release keys=['poll-alert:disabled:1000000']; any body mentions notice-lock-busy=False
+
+[N2_8 多單] restart alert already in bucket (['poll-alert:degraded:1000000']), health later=None; lock-busy episode health=('degraded', 'notice-lock-busy'); after release rows=[('poll-alert:degraded:1000000', False)]
+
+[N2_9 多單] lock held 24h (48 buckets x 20 rounds): health set={None, ('degraded', 'notice-lock-busy')}; console lock warnings=49; poll-alert rows while held=[]; lock_skipped=960; outbox while held=['accepted:o1']; first round after release keys=['accepted:o1', 'poll-alert:degraded:1000048']; stale=0 unknown=1; canceled:o1 only after fresh query: True
+
+[N2_10 空單] stdout = real OS pipe pre-filled (65536 B) and not read for 2.0s; real warn callback; per-round main-thread time: 0.000s, 0.000s, 2.001s
+
+[N2_12 空單] OPT01 log() takes no lock (print + open/append only); see N2_10/N2_11
+
+[N2_1 空單] health r1..r4=[None, None, ('degraded', 'notice-lock-busy'), ('degraded', 'notice-lock-busy')]; r20=('degraded', 'notice-lock-busy'); max entry 0.1 ms; lock warnings=1; alerts while held=[]; after release: degraded rows=1 lock-busy-in-body=[True] health=None; +5 rounds rows=1 health=None streak=0
+
+[N2_2 空單] 2 skips: health=None, lock warnings=0; after release alerts=[] streak=0
+
+[N2_3 空單] 3 skips -> 1 ok -> 3 skips -> 1 ok (same bucket): [('held', ('degraded', 'notice-lock-busy'), 1), ('free', None, 1), ('held', ('degraded', 'notice-lock-busy'), 2), ('free', None, 1)]
+
+[N2_4 空單] 10 x (3 lock skips + 1 ok) in ONE 30-min bucket: console lock warnings=10, outbox degraded rows=1
+
+[N2_5 空單] warn raises: exception escaped=None; attempts=1; lock_warn_bucket=1000000 (current bucket 1000000); warnings after warn works again (same bucket, still held)=0; other warn calls=[]
+
+[N2_6a 空單] 2 skips, worker killed+restarted, 3rd skip: restarts=1 streak=3 health=('degraded', 'notice-lock-busy') warnings=1; after release: rows=[('poll-alert:degraded:1000000', False, True)] health=('degraded', 'worker-dead')
+[N2_6b 空單] new supervisor (process-restart analogue), 2 skips: streak=2 health=None warnings=0
+
+[N2_7 空單] lock held 6 rounds while worker hits restart-limit: health while held=('disabled', 'restart-limit'); after release keys=['poll-alert:disabled:1000000']; any body mentions notice-lock-busy=False
+
+[N2_8 空單] restart alert already in bucket (['poll-alert:degraded:1000000']), health later=None; lock-busy episode health=('degraded', 'notice-lock-busy'); after release rows=[('poll-alert:degraded:1000000', False)]
+
+[N2_9 空單] lock held 24h (48 buckets x 20 rounds): health set={None, ('degraded', 'notice-lock-busy')}; console lock warnings=49; poll-alert rows while held=[]; lock_skipped=960; outbox while held=['accepted:o1']; first round after release keys=['accepted:o1', 'poll-alert:degraded:1000048']; stale=0 unknown=1; canceled:o1 only after fresh query: True
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_short._TelegramPollWorker object at 0x7fd7c998a2c0>>:
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/proposals/opt01-partial-fill-1h/OPT01_Short.py", line 3206, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+Exception ignored in atexit callback <bound method _TelegramPollWorker.shutdown of <nw_long._TelegramPollWorker object at 0x7fd7c9988180>>:
+Traceback (most recent call last):
+  File "<WORK>/work_C6_dcx3/proposals/long02-notifications/Long02.py", line 1935, in shutdown
+    self.thread.join(TG_POLL_JOIN_SECONDS)
+  File "/usr/lib/python3.13/threading.py", line 1085, in join
+    raise RuntimeError("cannot join thread before it is started")
+RuntimeError: cannot join thread before it is started
+===== unittest end rc=1 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:12 .
+drwxr-xr-x 11 root root 4096 Nov 29 04:12 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:12 .
+drwxr-xr-x 11 root root 4096 Nov 29 04:12 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=1
+END_UTC: 2026-11-29 04:12:59 UTC
+END_EPOCH: 1795925579
+END_DATE_TAIPEI: 2026-11-29 12:12:59 CST

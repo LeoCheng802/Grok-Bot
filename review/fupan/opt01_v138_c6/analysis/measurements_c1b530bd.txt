@@ -1,0 +1,28 @@
+# 從已保存的正式 log 抽出的量測列，不是新跑的結果。
+# 來源 log：logs/run_F_C6_reviewer_D3.log
+# 標的：c1b530bd（C6）
+# 結果：72/72 PASS
+# UTC：2026-11-29 04:14:52–04:15:35 UTC
+# 來源 log 原始 SHA-256：c766f9a791aeb4ef687c462f55a13eddc2a6e54be2234fdbd1b2fb3bc6b4a2e1
+# 只保留 F1–F4 與 24 小時情境（以及 N2_6 釋放後被其他 health 蓋掉的相關列）。
+
+[N2_10 多單] stdout = real OS pipe pre-filled (65536 B) and not read for 2.0s; real warn callback; per-round main-thread time: 0.000s, 0.000s, 2.001s
+[N2_11 多單] log file = FIFO with no reader for 2.0s (real open/append path); per-round main-thread time: 0.000s, 0.000s, 2.000s
+[N2_12 多單] another thread holds Long02 lock 2.0s; per-round main-thread time: _log_lock: 0.000s, 0.000s, 2.000s; _console_lock: 0.000s, 0.000s, 2.000s
+[N2_4 多單] 10 x (3 lock skips + 1 ok) in ONE 30-min bucket: console lock warnings=10, outbox degraded rows=1
+[N2_5 多單] warn raises: exception escaped=None; attempts=1; lock_warn_bucket=1000000 (current bucket 1000000); warnings after warn works again (same bucket, still held)=0; other warn calls=[]
+[N2_6a 多單] 2 skips, worker killed+restarted, 3rd skip: restarts=1 streak=3 health=('degraded', 'notice-lock-busy') warnings=1; after release: rows=[('poll-alert:degraded:1000000', False, True)] health=('degraded', 'worker-dead')
+[N2_6b 多單] new supervisor (process-restart analogue), 2 skips: streak=2 health=None warnings=0
+[N2_7 多單] lock held 6 rounds while worker hits restart-limit: health while held=('disabled', 'restart-limit'); after release keys=['poll-alert:disabled:1000000']; any body mentions notice-lock-busy=False
+[N2_8 多單] restart alert already in bucket (['poll-alert:degraded:1000000']), health later=None; lock-busy episode health=('degraded', 'notice-lock-busy'); after release rows=[('poll-alert:degraded:1000000', False)]
+[N2_9 多單] lock held 24h (48 buckets x 20 rounds): health set={None, ('degraded', 'notice-lock-busy')}; console lock warnings=49; poll-alert rows while held=[]; lock_skipped=960; outbox while held=['accepted:o1']; first round after release keys=['accepted:o1', 'poll-alert:degraded:1000048']; stale=0 unknown=1; canceled:o1 only after fresh query: True
+[N2_10 空單] stdout = real OS pipe pre-filled (65536 B) and not read for 2.0s; real warn callback; per-round main-thread time: 0.000s, 0.000s, 2.001s
+[N2_11 空單] log file = FIFO with no reader for 2.0s (real open/append path); per-round main-thread time: 0.000s, 0.000s, 2.000s
+[N2_12 空單] OPT01 log() takes no lock (print + open/append only); see N2_10/N2_11
+[N2_4 空單] 10 x (3 lock skips + 1 ok) in ONE 30-min bucket: console lock warnings=10, outbox degraded rows=1ok
+[N2_5 空單] warn raises: exception escaped=None; attempts=1; lock_warn_bucket=1000000 (current bucket 1000000); warnings after warn works again (same bucket, still held)=0; other warn calls=[]
+[N2_6a 空單] 2 skips, worker killed+restarted, 3rd skip: restarts=1 streak=3 health=('degraded', 'notice-lock-busy') warnings=1; after release: rows=[('poll-alert:degraded:1000000', False, True)] health=('degraded', 'worker-dead')
+[N2_6b 空單] new supervisor (process-restart analogue), 2 skips: streak=2 health=None warnings=0
+[N2_7 空單] lock held 6 rounds while worker hits restart-limit: health while held=('disabled', 'restart-limit'); after release keys=['poll-alert:disabled:1000000']; any body mentions notice-lock-busy=False
+[N2_8 空單] restart alert already in bucket (['poll-alert:degraded:1000000']), health later=None; lock-busy episode health=('degraded', 'notice-lock-busy'); after release rows=[('poll-alert:degraded:1000000', False)]
+[N2_9 空單] lock held 24h (48 buckets x 20 rounds): health set={None, ('degraded', 'notice-lock-busy')}; console lock warnings=49; poll-alert rows while held=[]; lock_skipped=960; outbox while held=['accepted:o1']; first round after release keys=['accepted:o1', 'poll-alert:degraded:1000048']; stale=0 unknown=1; canceled:o1 only after fresh query: True

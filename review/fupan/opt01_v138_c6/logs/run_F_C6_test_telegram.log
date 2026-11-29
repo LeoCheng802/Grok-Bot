@@ -1,0 +1,150 @@
+================================================================================
+F C6: test_telegram (synthetic, no real --telegram-test)
+================================================================================
+START_UTC: 2026-11-29 04:14:02 UTC
+START_EPOCH: 1795925642
+HOST_DATE_TAIPEI: 2026-11-29 12:14:02 CST
+workdir: <WORK>/work_C6_flat
+pinned_commit: c1b530bd53a0f573fd09b5e37fa4fbf60802b150
+command: test_telegram.py OPT01_Short.py Long02.py
+note: requested launcher was 'python'; this host has no 'python' on PATH, so python3 was used.
+python3: /usr/bin/python3 (Python 3.13.5)
+network: unshare -rn (applied before import)
+credentials: env -i (PATH, HOME, TMPDIR, LANG, LC_ALL, PYTHONIOENCODING, TZ only)
+HOME=<WORK>/home_work_C6_flat
+TMPDIR=<WORK>/tmp_work_C6_flat
+no reviewer-invoked main(), no live --telegram-test, no history/backtest, no live account, no config.json, no tokens
+no stub long02_risk; real dependency placed next to Long02.py when that file is used
+did not rerun old 49/34/20, GPT 27, or PR7 history
+
+----- copy SHA (all regular files under workdir) -----
+82af1e77c72c427cc97984ff98e1c077f6164904c1d46204caa9a21bcfd74133  <WORK>/work_C6_flat/Long02.py
+15d5ae35b4d039d12a8139ce817fe0fb819add9769ce23f16ec6f4ee2f890c2a  <WORK>/work_C6_flat/OPT01_Short.py
+437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f  <WORK>/work_C6_flat/long02_risk.py
+24d6844c4c99f099c534524e5a1a08761b08ff37e222849ce75aea813745466e  <WORK>/work_C6_flat/opt01_live.log
+f17d8b25ffc3fd999f8eac769e60a7c22ec737151db1179d95a4c1838e5bf299  <WORK>/work_C6_flat/test_partial_fill.py
+dd241ee316400dd011f3c74f6f9e86dd5512a63641a7a0d54e28564ec427d44d  <WORK>/work_C6_flat/test_regress_v135.py
+a75afba219e8377eabb893ba6a59fd3feba0a917b5abc8970922339406b38670  <WORK>/work_C6_flat/test_regress_v135_neg.py
+4d88f939c5111b7a7fae1109e1724a23aa772e10001876dbfab8f1b154f97cef  <WORK>/work_C6_flat/test_telegram.py
+0925cfdcb12895f195bc1c853fb044c1efe4b0a20b657ae67f301b6ae8657012  <WORK>/work_C6_flat/test_time_diagnostics.py
+
+----- wc -c -----
+114596 <WORK>/work_C6_flat/Long02.py
+176690 <WORK>/work_C6_flat/OPT01_Short.py
+ 23679 <WORK>/work_C6_flat/long02_risk.py
+  3404 <WORK>/work_C6_flat/opt01_live.log
+ 16325 <WORK>/work_C6_flat/test_partial_fill.py
+ 13184 <WORK>/work_C6_flat/test_regress_v135.py
+  6707 <WORK>/work_C6_flat/test_regress_v135_neg.py
+ 13288 <WORK>/work_C6_flat/test_telegram.py
+  9963 <WORK>/work_C6_flat/test_time_diagnostics.py
+377836 total
+
+----- confirm no config/token in workdir -----
+Long02.py
+OPT01_Short.py
+__pycache__/OPT01_Short.cpython-313.pyc
+__pycache__/test_partial_fill.cpython-313.pyc
+__pycache__/test_regress_v135.cpython-313.pyc
+__pycache__/test_regress_v135_neg.cpython-313.pyc
+__pycache__/test_time_diagnostics.cpython-313.pyc
+long02_risk.py
+opt01_live.log
+test_partial_fill.py
+test_regress_v135.py
+test_regress_v135_neg.py
+test_telegram.py
+test_time_diagnostics.py
+
+----- enter unshare -rn + env -i -----
+PID=1059907 UID=0 GID=0
+
+===== isolated environment (env | sort) =====
+HOME=<WORK>/home_work_C6_flat
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin
+PWD=<WORK>
+PYTHONIOENCODING=utf-8
+SHLVL=1
+TMPDIR=<WORK>/tmp_work_C6_flat
+TZ=UTC
+_=/usr/bin/env
+
+===== credential-like env keys (should be empty) =====
+(none matched)
+
+===== network namespace proof (before any import) =====
+--- ip link ---
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+--- connect attempts (must fail) ---
+FAIL as required: connect('1.1.1.1', 443) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('8.8.8.8', 53) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('www.okx.com', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 443) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('api.telegram.org', 80) -> gaierror: [Errno -3] Temporary failure in name resolution
+FAIL as required: connect('127.0.0.1', 80) -> OSError: [Errno 101] Network is unreachable
+FAIL as required: connect('::1', 443) -> OSError: [Errno 99] Cannot assign requested address
+FAIL as required: urllib.urlopen(https://api.telegram.org) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+FAIL as required: urllib.urlopen(https://www.okx.com) -> URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+network_proof_exit=0  (0 means all connects failed as required)
+
+===== unittest start (import happens after net isolation) =====
+cwd=<WORK>/work_C6_flat
+argv: test_telegram.py OPT01_Short.py Long02.py
+test_429_retry_after_and_success_receipt (__main__.Notifications.test_429_retry_after_and_success_receipt) ... ok
+test_close_is_distinct_from_fill_and_deduplicated (__main__.Notifications.test_close_is_distinct_from_fill_and_deduplicated) ... ok
+test_config_aliases_disabled_and_topic (__main__.Notifications.test_config_aliases_disabled_and_topic) ... ok
+test_enqueue_has_no_network_and_disk_error_is_nonfatal (__main__.Notifications.test_enqueue_has_no_network_and_disk_error_is_nonfatal) ... ok
+test_expired_inflight_lease_recovers (__main__.Notifications.test_expired_inflight_lease_recovers) ... ok
+test_hooks_cannot_propagate_reporter_failures (__main__.Notifications.test_hooks_cannot_propagate_reporter_failures) ... ok
+test_incremental_fill_persists_across_restart (__main__.Notifications.test_incremental_fill_persists_across_restart) ... ok
+test_init_failure_does_not_stop_live_caller (__main__.Notifications.test_init_failure_does_not_stop_live_caller) ... ok
+test_initial_history_is_baseline_not_spam (__main__.Notifications.test_initial_history_is_baseline_not_spam) ... ok
+test_long_close_repeats_do_not_duplicate_or_hide_after_booked (__main__.Notifications.test_long_close_repeats_do_not_duplicate_or_hide_after_booked) ... ok
+test_long_ownership_excludes_foreign_order (__main__.Notifications.test_long_ownership_excludes_foreign_order) ... ok
+test_long_unverified_close_does_not_notify (__main__.Notifications.test_long_unverified_close_does_not_notify) ... ok
+test_malformed_amounts_and_unfilled_orders_do_not_notify (__main__.Notifications.test_malformed_amounts_and_unfilled_orders_do_not_notify) ... ok
+test_missing_receipt_stays_pending (__main__.Notifications.test_missing_receipt_stays_pending) ... ok
+test_network_errors_do_not_expose_token (__main__.Notifications.test_network_errors_do_not_expose_token) ... ok
+test_restart_keeps_unobserved_post_start_fill (__main__.Notifications.test_restart_keeps_unobserved_post_start_fill) ... ok
+test_routing_changes_do_not_receive_old_outbox (__main__.Notifications.test_routing_changes_do_not_receive_old_outbox) ... ok
+test_short_close_uses_position_net_without_day_baseline_guess (__main__.Notifications.test_short_close_uses_position_net_without_day_baseline_guess) ... ok
+test_short_ownership_excludes_foreign_order (__main__.Notifications.test_short_ownership_excludes_foreign_order) ... ok
+test_test_command_checks_bot_then_sends_without_exchange (__main__.Notifications.test_test_command_checks_bot_then_sends_without_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.171s
+
+OK
+===== unittest end rc=0 =====
+
+===== post-test network sockets (should be empty / unreachable) =====
+--- /proc/net/tcp ---
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+--- /proc/net/tcp6 ---
+  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+--- leftover connect to api.telegram.org ---
+FAIL as required post-test: connect api.telegram.org:443 -> gaierror: [Errno -3] Temporary failure in name resolution
+
+===== leftovers =====
+--- HOME ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:14 .
+drwxr-xr-x 17 root root 4096 Nov 29 04:14 ..
+--- TMPDIR ---
+total 8
+drwxr-xr-x  2 root root 4096 Nov 29 04:14 .
+drwxr-xr-x 17 root root 4096 Nov 29 04:14 ..
+--- find config/secret/credential/token files under HOME/TMPDIR and workdir ---
+
+----- isolation wrapper exit -----
+TEST_RC=0
+END_UTC: 2026-11-29 04:14:02 UTC
+END_EPOCH: 1795925642
+END_DATE_TAIPEI: 2026-11-29 12:14:02 CST
