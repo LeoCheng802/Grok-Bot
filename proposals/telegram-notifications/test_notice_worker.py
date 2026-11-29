@@ -641,6 +641,183 @@ class Tests:
         self.assertLess(took, m.TG_POLL_JOIN_SECONDS + 0.5); self.assertTrue(w.disabled)
         m._telegram_poll_orders(self.trading); self.assertEqual(w.counts['submitted'], 1)
 
+    # ======================= C5 integration (GPT v1.20) =======================
+    # Each test drives the real poll entry _telegram_poll_orders (the function the management loop calls) with the
+    # real worker, the real _TelegramReporter (SQLite outbox) and the real private_req / Exchange.call on top of the
+    # fake transport. Alerts are checked only in the outbox: Telegram delivery is NOT verified. Scope items 1 (default
+    # backoff dedupe + recovery) and parts of 3/4/5 are covered by earlier tests; see the README coverage map.
+    # C5I-2. client construction fails twice, then succeeds: the watchdog restarts, the degraded alert carries the
+    # client-init recovery text, and polling works again with the worker's own GET-only client.
+    def test_c5i_client_init_failure_then_recovers(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0; self.poison_trading()
+        real_factory = self.saved['_tg_poll_make_client']; failures = [2]
+        def flaky_factory(trading):
+            make_real = real_factory(trading)
+            def make():
+                if failures[0] > 0:
+                    failures[0] -= 1; raise RuntimeError('synthetic client init failure')
+                return make_real()
+            return make
+        m._tg_poll_make_client = flaky_factory
+        row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        for _ in range(6):            # a failing generation may already be dead within the same round, so poll until settled
+            if failures[0] == 0 and w.restarts == 2: break
+            wait_until(lambda: not w.thread.is_alive(), 3.0); m._telegram_poll_orders(self.trading)
+        self.assertEqual(w.restarts, 2); self.assertEqual(failures[0], 0)
+        self.assertTrue(wait_until(lambda: w.thread.is_alive() and w.beat['exit'] == '', 1.0))
+        self.assertFalse(w.disabled); self.assertEqual(self.order_calls(), [])
+        alerts = [b for k, b in self.r.db.execute('select id, body from outbox') if k.startswith('poll-alert:degraded:')]
+        self.assertEqual(len(alerts), 1); self.assertIn('client-init-failed', alerts[0]); self.assertIn('建立唯讀查單連線失敗', alerts[0])
+        self.assertIn('不保證送達', alerts[0])
+        self.assertTrue(any('client-init-failed' in str(c.args[0]) for c in self.warn.call_args_list))   # o1 marked UNKNOWN, notice layer only
+        self.assertNotIn('canceled:o1', self.keys())
+        self.due(); self.settle()
+        self.assertIn('canceled:o1', self.keys())                                   # recovered: synthetic poll -> outbox
+        calls = self.order_calls(); self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]['method'], 'GET'); self.assertIsNone(calls[0]['data']); self.assertNotEqual(calls[0]['thread'], MAIN)
+        if m is S: self.assertEqual(calls[0]['owner'], 'other')
+    # C5I-3. 429 / 50011 / 50061 through the real request code: the shared limiter keeps its backoff across a restart
+    # (no burst from the new generation), the backoff keeps doubling across generations, and polling resumes after it.
+    RATE_LIMIT_VARIANTS = (('http429', 429, {'code': '50011', 'msg': 'Too Many Requests', 'data': []}),
+                           ('code50011', 200, {'code': '50011', 'msg': 'Request too frequent', 'data': []}),
+                           ('code50061', 200, {'code': '50061', 'msg': 'Sub-account rate limit exceeded', 'data': []}))
+    def test_c5i_rate_limit_codes_survive_restart(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]
+        for tag, status, payload in self.RATE_LIMIT_VARIANTS:
+            with self.subTest(variant=tag):
+                old = self.worker()
+                if old is not None: old.shutdown(); m._TG_POLL_WORKER = None
+                a = self.register(1, ordId=tag + 'a', clOrdId=tag.upper() + 'A')[0]
+                self.t.behave = lambda method, url: (status, payload)
+                self.settle(); w = self.worker(); lim = w.limiter
+                self.assertGreaterEqual(w.counts['rate_limited'], 1); self.assertEqual(lim.backoff, 2.0); self.assertTrue(lim.blocked(clock[0]))
+                sent = len(self.order_calls())
+                self._kill(w); b = self.register(1, ordId=tag + 'b', clOrdId=tag.upper() + 'B')[0]; self.settle()
+                self.assertEqual(w.restarts, 1); self.assertIs(w.limiter, lim)
+                self.assertEqual(len(self.order_calls()), sent, 'new generation queried during the rate-limit backoff')
+                clock[0] += 2.5; self.due(); self.settle()                              # backoff over: the new generation queries again
+                self.assertGreater(len(self.order_calls()), sent)
+                self.assertEqual(lim.backoff, 4.0, 'backoff restarted from zero in the new generation')
+                clock[0] += 5.0; self.answer({tag + 'a': dict(a, state='canceled'), tag + 'b': dict(b, state='canceled')})
+                self.due(); self.settle()
+                self.assertIn('canceled:' + tag + 'a', self.keys()); self.assertIn('canceled:' + tag + 'b', self.keys())
+                self.assertEqual(lim.backoff, 0.0)
+                self.assertTrue(all(c['method'] == 'GET' and c['thread'] != MAIN for c in self.order_calls()))
+    # C5I-4. notice lock busy: the round is skipped without waiting, the watchdog still runs (supervise is before the
+    # lock), health reports the state, the alert and UNKNOWN warnings are deferred to the next round that gets the lock.
+    def test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred(self):
+        self.need_c(); m = self.module; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        row = self.register(1)[0]; self.answer({'o1': dict(row, state='canceled')})
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        self.assertTrue(wait_until(lambda: not w.pending or w.results.qsize() >= 1, 3.0))
+        self._kill(w); self.warn.reset_mock()
+        held, done = threading.Event(), threading.Event()
+        def holder():
+            with self.r.lock: held.set(); done.wait(5)
+        threading.Thread(target=holder, daemon=True).start(); self.assertTrue(held.wait(2))
+        try:
+            for i in range(3):
+                start = time.monotonic(); m._telegram_poll_orders(self.trading); took = time.monotonic() - start
+                self.assertLess(took, 0.5, f'round {i}: poll entry blocked {took:.2f}s')
+            self.assertEqual(w.counts['lock_skipped'], 3); self.assertEqual(w.restarts, 1)   # watchdog ran without the lock
+            self.assertTrue(w.thread.is_alive()); self.assertEqual(w.health(), ('degraded', 'worker-dead'))
+            self.assertEqual([k for k in self.keys() if k.startswith('poll-alert:')], [])   # alert needs the lock: deferred
+            self.assertTrue(w.unknown); self.assertEqual(self.warn.call_count, 0)           # UNKNOWN queued, not yet reported
+        finally:
+            done.set()
+        self.assertTrue(wait_until(lambda: self.r.lock.acquire(blocking=False) and (self.r.lock.release() or True), 2.0))
+        m._telegram_poll_orders(self.trading)
+        self.assertTrue(any(k.startswith('poll-alert:degraded:') for k in self.keys()))
+        self.assertTrue(any('worker-dead' in str(c.args[0]) for c in self.warn.call_args_list)); self.assertEqual(w.unknown, [])
+        self.due(); self.settle(); self.assertIn('canceled:o1', self.keys())
+    # C5I-5a. management touch point: main() calls the poll entry once per loop iteration, after the management try
+    # block, with the same exchange object the management code uses (OPT01: only with --live). Static: main() is never run.
+    def test_c5i_management_loop_calls_poll_entry(self):
+        self.need_c(); m = self.module
+        tree = ast.parse(Path(m.__file__).read_text(encoding='utf-8'))
+        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
+        loop = next(n for n in ast.walk(main) if isinstance(n, ast.While))
+        calls = [n for n in ast.walk(main) if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == '_telegram_poll_orders']
+        self.assertEqual(len(calls), 1)
+        stmt_index = None
+        for i, stmt in enumerate(loop.body):
+            if calls[0] in list(ast.walk(stmt)): stmt_index = i
+        self.assertIsNotNone(stmt_index)
+        tries = [i for i, stmt in enumerate(loop.body) if isinstance(stmt, ast.Try)]
+        self.assertTrue(tries and tries[0] < stmt_index)                               # after the management try block
+        self.assertFalse(any(calls[0] in list(ast.walk(loop.body[i])) for i in tries))   # not inside it
+        arg = calls[0].args[0].id
+        if m is S:
+            self.assertEqual(arg, 'client')
+            self.assertTrue(any(isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'run_cycle' and n.args[0].id == 'client' for n in ast.walk(loop)))
+            guard = loop.body[stmt_index]; self.assertIsInstance(guard, ast.If); self.assertEqual(ast.unparse(guard.test), 'args.live')
+        else:
+            self.assertEqual(arg, 'api')
+            self.assertTrue(any(isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'Manager' and n.args[0].id == 'api' for n in ast.walk(main)))
+    # C5I-5b. the call site is outside the management try block, so the poll entry must never raise into the loop:
+    # failures in the worker, the reporter or the alert path are caught, warned once, and the notice lock is released.
+    def test_c5i_poll_entry_never_raises_and_releases_lock(self):
+        self.need_c(); m = self.module; self.register(1)
+        m._telegram_poll_orders(self.trading); w = self.worker()
+        def boom(*a, **k): raise RuntimeError('synthetic failure')
+        for target, name in ((w, 'supervise'), (self.r, 'poll_snapshot'), (w, 'health')):
+            with self.subTest(failing=name):
+                orig = getattr(target, name); setattr(target, name, boom); self.warn.reset_mock(); self.r.last_warning = None   # _warn drops consecutive repeats by design
+                try: m._telegram_poll_orders(self.trading)                                 # must not raise
+                finally: setattr(target, name, orig)
+                self.assertTrue(any('交接失敗' in str(c.args[0]) for c in self.warn.call_args_list), name)
+                got = []
+                t = threading.Thread(target=lambda: got.append(self.r.lock.acquire(timeout=1) and (self.r.lock.release() or True)))
+                t.start(); t.join(2); self.assertEqual(got, [True], name + ': notice lock left held')
+    # C5I-5c. UNKNOWN from every worker failure mode (stuck, dead, client-init failure, rate limit, query failure)
+    # stays in the notice layer: no module/trading function is called, the trading client is never used, no
+    # cancel/fill notice is produced, and the worker only ever sends GET /api/v5/trade/order.
+    def test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer(self):
+        self.need_c(); m = self.module; self.poison_trading(); called = []
+        clock = [1000.0]; m._tg_poll_clock = lambda: clock[0]; m.TG_POLL_RESTART_BACKOFF_SECONDS = 0.0
+        targets = [(m, n) for n, f in vars(m).items() if isinstance(f, types.FunctionType) and f.__module__ == m.__name__
+                   and not n.startswith(('_telegram', '_tg_'))]
+        if m is L: targets += [(m.SR, n) for n, f in vars(m.SR).items() if isinstance(f, types.FunctionType)]
+        originals = [(o, n, getattr(o, n)) for o, n in targets]
+        real_factory = self.saved['_tg_poll_make_client']; fail_init = [False]
+        def factory(trading):
+            make_real = real_factory(trading)
+            def make():
+                if fail_init[0]: fail_init[0] = False; raise RuntimeError('synthetic client init failure')
+                return make_real()
+            return make
+        m._tg_poll_make_client = factory
+        for o, n, f in originals:
+            setattr(o, n, (lambda n, f: lambda *a, **k: (called.append(n), f(*a, **k))[1])(n, f))
+        try:
+            self.register(2)
+            def block(method, url): self.release.wait(10); return 200, {'code': '0', 'data': []}
+            self.t.behave = block; m._telegram_poll_orders(self.trading); w = self.worker()            # stuck
+            self.assertTrue(wait_until(lambda: w.beat['busy_since'] is not None, 2.0))
+            clock[0] += m.TG_POLL_STUCK_SECONDS + 1; m._telegram_poll_orders(self.trading)
+            self.release.set(); self.t.behave = lambda method, url: (200, {'code': '1', 'msg': 'synthetic failure', 'data': []})
+            self.due(); self.settle()                                                                 # query-failed
+            self.t.behave = lambda method, url: (200, {'code': '50011', 'msg': 'Request too frequent', 'data': []})
+            clock[0] += 1; self.due(); self.settle()                                                   # rate-limited
+            self._kill(w); clock[0] += 70; self.due(); m._telegram_poll_orders(self.trading)          # dead
+            fail_init[0] = True; self._kill(w); clock[0] += 1; m._telegram_poll_orders(self.trading)   # restart with failing client
+            wait_until(lambda: not w.thread.is_alive(), 2.0); self.due(); m._telegram_poll_orders(self.trading)
+        finally:
+            for o, n, f in originals: setattr(o, n, f)
+        reasons = ' '.join(str(c.args[0]) for c in self.warn.call_args_list)
+        for r in ('worker-stuck', 'query-failed', 'rate-limit'):
+            self.assertIn(r, reasons)
+        self.assertEqual(called, [])
+        self.assertEqual([k for k in self.keys() if not k.startswith(('accepted:', 'poll-alert:'))], [])
+        self.assertEqual(self.r.db.execute('select count(*) from order_notices where terminal=0').fetchone()[0], 2)
+        from urllib.parse import urlparse
+        self.assertTrue(self.order_calls())
+        for c in self.t.calls:
+            self.assertEqual((c['method'], urlparse(c['url']).path, c['data']), ('GET', '/api/v5/trade/order', None))
+            self.assertNotEqual(c['thread'], MAIN)
+
 class ShortTests(Tests, ShortBase, unittest.TestCase): pass
 class LongTests(Tests, LongBase, unittest.TestCase): pass
 

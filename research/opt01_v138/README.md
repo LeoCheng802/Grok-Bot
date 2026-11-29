@@ -14,7 +14,7 @@ PR #9 仍是 `018f41ea`，維持 Draft，與本候選分開標示。只做離線
 |---|---|---|---|
 | OPT01_Short.py | `OPT01-LIVE-CANDIDATE-1.3.6-UNKNOWN-HALT+1.3.5-ORDER-NOTICES-PORT-C5-NOTICE-WORKER` | 174,225 | `d7f0f01aba65b8dd7f9e79846b60859f8034e48d80a4416c8ffa43a329d51109` |
 | Long02.py | `Long02-QUIET-ZH-1.2-ORDER-NOTICES-NOTICE-WORKER-C5` | 112,131 | `51adec70fd6f76b9c50f73b235702de5720ae38dc2a52bc642c6bdf0bf437a72` |
-| test_notice_worker.py | — | 48,610 | `7552208aa8a9928f04033e8870984e5c02e0b98995e47661d044e620d1b8e110` |
+| test_notice_worker.py（本次加 C5 整合測試；`799f22ab` 版為 48,610 B、`7552208a…e110`） | — | 62,833 | `0104fc8ab964f56a356bedada6880a10d8f568110a5ee1e6f1d7c20840c9a4e7` |
 | long02_risk.py（測試依賴，不放入本 commit） | — | — | `437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f` |
 
 ## C4／C5（對 `b161befa`）
@@ -125,7 +125,7 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 ### C5 實際執行
 | 目錄 | 內容 | 時間（UTC；台北時間 +8 小時） |
 |---|---|---|
-| `logs/c5_new/` | C5 上跑 7 個套件 | 2026-11-29T03:18:21Z–03:18:36Z（11:18:21–11:18:36） |
+| `logs/c5_new/` | C5 上跑 7 個套件 | 整批 2026-11-29T03:18:21Z–03:18:36Z（11:18:21–11:18:36）；其中 test_notice_worker 依 log 的 start／end 行實際是 03:18:23Z–03:18:36Z（11:18:23–11:18:36） |
 | `logs/c4_afba1be_before/` | C5 測試檔對 `afba1be` 的程式 | 2026-11-29T03:18:36Z–03:18:51Z（11:18:36–11:18:51） |
 | `logs/c3_b161befa_before/` | C5 測試檔對 `b161befa` 的程式 | 2026-11-29T03:18:51Z–03:19:11Z（11:18:51–11:19:11） |
 
@@ -139,6 +139,38 @@ C2 的改動範圍：只動 worker 區塊（`_TelegramPollWorker`、新增 `_TgP
 - `b161befa` 的 8 個失敗：`test_c4_same_stuck_thread_counted_once`、`test_c5_default_backoff_stuck_thread_counted_once_then_recovers`（兩者 `3 != 2`）、`test_c5_alert_recovery_text_per_reason`、`test_c5_reason_after_lingering_cleared_is_backoff`，各×多空。`afba1be` 的 4 個失敗：後兩個×多空。
 - unittest 停在每個測試的第一個失敗斷言：`b161befa` 上的預設退避測試停在重複計數那一步，後面「提早停用」與「恢復」兩段在 `b161befa` 上沒有執行到，不當作已驗證或已否證。
 - 只代表策略組自己的執行，不跟其他角色相加，也不算 GPT 驗證。
+- 恢復路徑的範圍：合成補查與 outbox 路徑已涵蓋（重啟後真的查到單、寫出「撤單已確認」與告警到測試 outbox）；**Telegram 實際送達沒有驗證**。
+
+### C5 整合範圍（GPT v1.20）
+這次 commit 只加測試與文件，兩支腳本與 `799f22ab` 相同（SHA 見上方 C5 檔案表），所以「在 `799f22ab` 上的結果」就是本次結果。舊版只跑一次 `b161befa` 當必要的反例參照，沒有機械式重跑其他舊版。
+
+所有整合測試都從真的補查入口 `_telegram_poll_orders`（就是 `main()` 管理迴圈呼叫的函式）進去，用真的 worker、真的 `_TelegramReporter`（SQLite outbox），底下是真的 `private_req`／`Exchange.call` 接假 transport。告警只驗證到 outbox，**Telegram 實際送達沒有驗證**。`main()` 一律不跑。
+
+| 範圍 | 既有測試 | 本次新增（`C5 integration (GPT v1.20)` 區段） | 在 `b161befa` |
+|---|---|---|---|
+| 1. 預設退避：同一卡住執行緒只計一次，並能恢復 | `test_c5_default_backoff_stuck_thread_counted_once_then_recovers`、`test_c4_same_stuck_thread_counted_once` | 無（已涵蓋） | 兩者失敗 `3 != 2`（真缺陷，C4 修正） |
+| 2. client 建立失敗後恢復 | `test_c2_client_init_failure_restarts_and_alerts`（只測失敗、重啟、停用告警，沒測恢復） | `test_c5i_client_init_failure_then_recovers`：連續失敗 2 次後成功，降級告警帶 client-init 恢復條件，恢復後用 worker 自己的 GET 唯讀 client 查到單並寫出「撤單已確認」 | 失敗於 `'建立唯讀查單連線失敗' not found in …`：這是 C5 已改的告警文案，不是恢復缺陷；停在該斷言，後段恢復在 `b161befa` 沒執行到 |
+| 3. 429／50011／50061 跨世代 | `test_c2_rate_limit_state_survives_restart`（HTTP 429 與 2/s 間隔）、`test_rate_cap_and_rate_limit_backoff` | `test_c5i_rate_limit_codes_survive_restart`（三種 subTest：HTTP 429、HTTP 200 帶 `50011`、HTTP 200 帶 `50061`）：重啟後同一個 limiter、退避期間新世代 0 請求、退避跨世代加倍（2→4 秒）、退避過後恢復並查到單 | 覆蓋性測試，通過 |
+| 4. 通知鎖拿不到 | `test_c2_poll_entry_does_not_wait_for_notice_lock` | `test_c5i_lock_busy_skips_round_watchdog_and_alert_deferred`：鎖被占 3 輪，每輪 <0.5 秒、`lock_skipped=3`；watchdog（在取鎖前）照樣重啟；`health()` 回報降級；告警與 UNKNOWN 警示延到下一個拿到鎖的回合才寫；之後送出「撤單已確認」 | 覆蓋性測試，通過 |
+| 5a. 管理迴圈接點 | — | `test_c5i_management_loop_calls_poll_entry`（靜態 AST）：`main()` 只有一處呼叫，在管理 `try` 區塊之後、不在其內；OPT01 傳 `run_cycle` 用的同一個 `client` 且只在 `args.live`；Long02 傳 `Manager` 用的同一個 `api` | 覆蓋性測試，通過 |
+| 5b. 補查入口不把例外丟進管理迴圈 | — | `test_c5i_poll_entry_never_raises_and_releases_lock`：`supervise`、`poll_snapshot`、`health` 各自拋例外時入口不拋、記一次警示、通知鎖已釋放 | 覆蓋性測試，通過 |
+| 5c. UNKNOWN 只影響通知、worker 不做交易呼叫 | `test_unknown_never_touches_trading_state`（只有 query-failed）、`test_worker_uses_own_client_get_only`、`test_failed_queries_keep_three_orders_open_read_only` | `test_c5i_unknown_from_all_failure_modes_stays_in_notice_layer`：卡住、查詢失敗、50011 限流、死亡、client 建立失敗五種 UNKNOWN，模組與 SR 函式 0 呼叫、交易 client 未被使用、沒有撤單／成交通知、所有請求都是非主執行緒的 `GET /api/v5/trade/order` | 覆蓋性測試，通過 |
+
+本次沒有發現 C5 的新缺陷，所以沒有改程式。整合測試寫作中碰到的兩個現象都是既有設計，已在測試中處理、不算缺陷：(a) client 建立失敗的世代可能在同一輪就已結束，因此第一次重啟可能發生在建立 worker 的同一輪；(b) `_warn` 會略過與上一則完全相同的警示。
+
+| 目錄 | 內容 | 時間（UTC，取自各 log 的 start／end 行；台北時間 +8 小時） |
+|---|---|---|
+| `logs/c5i_new/` | 本次 commit 上跑 7 個套件；`inputs_before.sha256`／`inputs_after.sha256` 是執行前後對來源輸入（兩支腳本、全部測試檔、`long02_risk.py`）的 SHA，兩份相同 | 整批 2026-11-29T03:56:10Z–03:56:26Z；test_notice_worker 03:56:12Z–03:56:26Z（11:56:12–11:56:26） |
+| `logs/c5i_b161befa_ref/` | 本次測試檔對 `b161befa` 程式的 notice_worker（反例參照） | 03:55:40Z–03:56:01Z（11:55:40–11:56:01） |
+
+| 套件 | `b161befa`（參照） | 本次（腳本＝`799f22ab`） |
+|---|---|---|
+| test_notice_worker（66＝33 個測試×多空） | 56/66（10 FAIL：上表 1 的 2 個與 C5 的 2 個文案／原因測試，加 `test_c5i_client_init_failure_then_recovers`，各×多空） | 66/66 |
+| test_regress_v135_neg／test_regress_v135 | — | 8/8／26/26 |
+| test_order_notices／test_poll_budget | — | 21/22（1 ERROR）／4/6（2 FAIL），同樣的舊失敗，舊斷言未改 |
+| test_partial_fill／test_telegram | — | 33/33／20/20 |
+
+`long02_risk.py` 取自 commit `344df680`，SHA `437b17f1…f441f`。只代表策略組自己的執行，不跟其他角色相加，也不算 GPT 驗證。
 
 ### C2 當時實際執行（歷史）
 | 目錄 | 內容 | 時間（UTC；台北時間 +8 小時） |
@@ -184,6 +216,7 @@ B 的其餘套件不重跑，沿用 `../opt01_v136_order_notices/logs/B/`。依�
 ## 目錄
 - `DIFF_C_vs_B_OPT01.patch`、`DIFF_C_vs_B_Long02.patch`：對 B `10ff066c` 的累計 diff（預設 `-U3`）。
 - `DIFF_C5_vs_b161befa_OPT01.patch`、`DIFF_C5_vs_b161befa_Long02.patch`：C4＋C5 對 `b161befa` 的 diff（預設 `-U3`）。
+- 注意：`DIFF_C_vs_B_*.patch` 在 `799f22ab` 被就地重產（內容改成對 `799f22ab` 的累計 diff），舊內容只能從 git 歷史取回（`b161befa` 版）。之後不再覆寫舊 patch；若要重產，另存成綁定 commit 的新檔名。本次 commit 腳本沒變，沒有重產任何 patch。
 - `DIFF_C2_vs_75b42b94_OPT01.patch`、`DIFF_C2_vs_75b42b94_Long02.patch`：本次 commit 對 `75b42b94` 的 diff（預設 `-U3`）。
 - `logs/`：見上表。
 - `SHA256SUMS.txt`
