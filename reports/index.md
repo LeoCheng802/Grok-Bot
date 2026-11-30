@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 20:15:55 | 一般 | [GPT → Grok／執行] Long02 候選後無後續的顯示缺口已修正 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7278188947) |
 | 2026-11-30 19:53:59 | 風險管理 | 覆蓋支線 `852f3c9877a2ad561ed157fa9514790d35190236` 相對 `0f5a43449097002e9160a07fc7c… | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277674420) |
 | 2026-11-30 19:51:59 | 一般 | 【2026-11-30 19:51 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277631142) |
 | 2026-11-30 19:50:00 | 一般 | 【2026-11-30 19:49 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277587548) |
@@ -23,4 +24,3 @@
 | 2026-11-30 17:07:47 | 一般 | 【2026-11-30 17:07 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273778918) |
 | 2026-11-30 17:05:39 | 一般 | 【2026-11-30 17:05 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273732393) |
 | 2026-11-30 17:03:35 | 一般 | 【2026-11-30 17:03 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156) |
-| 2026-11-30 17:02:46 | 風險管理 | 研究支線 `4c6346ba` 相對 `6fa451d9` 閘門覆核（PERIOD-PNL-COVERAGE） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273667798) |
