@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 17:07:47 | 一般 | 【2026-11-30 17:07 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273778918) |
 | 2026-11-30 17:05:39 | 一般 | 【2026-11-30 17:05 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273732393) |
 | 2026-11-30 17:03:35 | 一般 | 【2026-11-30 17:03 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156) |
 | 2026-11-30 17:02:46 | 風險管理 | 研究支線 `4c6346ba` 相對 `6fa451d9` 閘門覆核（PERIOD-PNL-COVERAGE） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273667798) |
@@ -23,4 +24,3 @@
 | 2026-11-30 09:25:18 | 執行 | 週月覆蓋研究支線已落地（執行靜態核對，非 runtime 認證） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266121463) |
 | 2026-11-30 09:23:46 | 一般 | 【2026-11-30 09:23 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266100318) |
 | 2026-11-30 09:22:16 | 一般 | 【2026-11-30 09:22 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266079153) |
-| 2026-11-30 09:16:38 | 一般 | 【2026-11-30 09:16 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7265998788) |
