@@ -1,0 +1,880 @@
+{
+  "meta": {
+    "window_utc": [
+      "2023-01-01T00:00:00Z",
+      "2026-11-26T12:00:00Z"
+    ],
+    "universe": "EX_USDC_286",
+    "c3_commit": "5251f71c821f23f3eb4bfd3a31386262acec25bd",
+    "global_max_slots": 0,
+    "global_daily_loss_u": 0.0,
+    "same_inst_policy": "block_any",
+    "leg_daily_loss_day": "taipei",
+    "slip_mkt": 0.0005,
+    "be_rule": "After long high >= ep * 1.025 on bar t30 > ets (and not exited on t30), from next 30m bar set SL = max(sl, ep * (1 + mfee + tfee)) = ep * 1.0007; same-bar SL & TP collision resolves SL first."
+  },
+  "arms": {
+    "c3_baseline": {
+      "cross_1tick": {
+        "final_eq_u": 72016.03,
+        "ret_eq_pct": 44.03,
+        "cagr_eq_pct": 9.8,
+        "mtm_mdd_pct": 17.46,
+        "trades": 3570,
+        "overall": {
+          "trades": 3570,
+          "win_rate_pct": 54.17,
+          "net_pnl_u": 22234.74,
+          "profit_factor": 1.088,
+          "expectancy_u": 6.228,
+          "fund_u": -1863.27,
+          "fee_u": 7603.33
+        },
+        "long": {
+          "trades": 236,
+          "win_rate_pct": 59.32,
+          "net_pnl_u": -2371.52,
+          "profit_factor": 0.84,
+          "expectancy_u": -10.049,
+          "fund_u": -36.02,
+          "fee_u": 618.64
+        },
+        "short": {
+          "trades": 3334,
+          "win_rate_pct": 53.81,
+          "net_pnl_u": 24606.26,
+          "profit_factor": 1.104,
+          "expectancy_u": 7.38,
+          "fund_u": -1827.25,
+          "fee_u": 6984.69
+        },
+        "funding": {
+          "real_8h": 13261,
+          "real_non8h": 4899,
+          "miss_8h": 901,
+          "real_fund_u": -1862.9,
+          "coverage_pct": 95.27
+        },
+        "year_2026_mtm_delta_u": 11746.16,
+        "year_2026_closed_net_u": 12195.66,
+        "year_2026_mdd_pct": 15.26,
+        "by_year": {
+          "2023": {
+            "trades": 441,
+            "win_rate_pct": 49.66,
+            "net_pnl_u": -3761.82,
+            "profit_factor": 0.89,
+            "expectancy_u": -8.53,
+            "fund_u": -224.07,
+            "fee_u": 947.91,
+            "mtm_mdd_pct": 14.05,
+            "end_eq_u": 46238.18
+          },
+          "2024": {
+            "trades": 677,
+            "win_rate_pct": 51.99,
+            "net_pnl_u": 257.11,
+            "profit_factor": 1.005,
+            "expectancy_u": 0.38,
+            "fund_u": 33.13,
+            "fee_u": 1445.0,
+            "mtm_mdd_pct": 16.06,
+            "end_eq_u": 46734.07
+          },
+          "2025": {
+            "trades": 1132,
+            "win_rate_pct": 56.01,
+            "net_pnl_u": 13543.8,
+            "profit_factor": 1.176,
+            "expectancy_u": 11.964,
+            "fund_u": -776.88,
+            "fee_u": 2399.76,
+            "mtm_mdd_pct": 10.95,
+            "end_eq_u": 60269.87
+          },
+          "2026": {
+            "trades": 1320,
+            "win_rate_pct": 55.23,
+            "net_pnl_u": 12195.66,
+            "profit_factor": 1.134,
+            "expectancy_u": 9.239,
+            "fund_u": -895.45,
+            "fee_u": 2810.66,
+            "mtm_mdd_pct": 15.26,
+            "end_eq_u": 72016.03
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      },
+      "delay1bar": {
+        "final_eq_u": 57654.11,
+        "ret_eq_pct": 15.31,
+        "cagr_eq_pct": 3.72,
+        "mtm_mdd_pct": 22.06,
+        "trades": 3488,
+        "overall": {
+          "trades": 3488,
+          "win_rate_pct": 52.87,
+          "net_pnl_u": 7872.82,
+          "profit_factor": 1.031,
+          "expectancy_u": 2.257,
+          "fund_u": -1805.75,
+          "fee_u": 7438.42
+        },
+        "long": {
+          "trades": 236,
+          "win_rate_pct": 59.32,
+          "net_pnl_u": -2371.52,
+          "profit_factor": 0.84,
+          "expectancy_u": -10.049,
+          "fund_u": -36.02,
+          "fee_u": 618.64
+        },
+        "short": {
+          "trades": 3252,
+          "win_rate_pct": 52.4,
+          "net_pnl_u": 10244.34,
+          "profit_factor": 1.043,
+          "expectancy_u": 3.15,
+          "fund_u": -1769.73,
+          "fee_u": 6819.78
+        },
+        "funding": {
+          "real_8h": 13127,
+          "real_non8h": 4881,
+          "miss_8h": 908,
+          "real_fund_u": -1805.38,
+          "coverage_pct": 95.2
+        },
+        "year_2026_mtm_delta_u": 5731.13,
+        "year_2026_closed_net_u": 6180.62,
+        "year_2026_mdd_pct": 19.41,
+        "by_year": {
+          "2023": {
+            "trades": 431,
+            "win_rate_pct": 48.96,
+            "net_pnl_u": -4626.46,
+            "profit_factor": 0.864,
+            "expectancy_u": -10.734,
+            "fund_u": -223.81,
+            "fee_u": 927.35,
+            "mtm_mdd_pct": 13.8,
+            "end_eq_u": 45373.54
+          },
+          "2024": {
+            "trades": 667,
+            "win_rate_pct": 51.12,
+            "net_pnl_u": -1504.77,
+            "profit_factor": 0.97,
+            "expectancy_u": -2.256,
+            "fund_u": 37.04,
+            "fee_u": 1424.89,
+            "mtm_mdd_pct": 16.99,
+            "end_eq_u": 44107.55
+          },
+          "2025": {
+            "trades": 1103,
+            "win_rate_pct": 54.4,
+            "net_pnl_u": 7823.43,
+            "profit_factor": 1.101,
+            "expectancy_u": 7.093,
+            "fund_u": -745.82,
+            "fee_u": 2341.76,
+            "mtm_mdd_pct": 13.28,
+            "end_eq_u": 51922.98
+          },
+          "2026": {
+            "trades": 1287,
+            "win_rate_pct": 53.77,
+            "net_pnl_u": 6180.62,
+            "profit_factor": 1.067,
+            "expectancy_u": 4.802,
+            "fund_u": -873.16,
+            "fee_u": 2744.42,
+            "mtm_mdd_pct": 19.41,
+            "end_eq_u": 57654.11
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      }
+    },
+    "L_A1": {
+      "cross_1tick": {
+        "final_eq_u": 73704.97,
+        "ret_eq_pct": 47.41,
+        "cagr_eq_pct": 10.45,
+        "mtm_mdd_pct": 16.47,
+        "trades": 3554,
+        "overall": {
+          "trades": 3554,
+          "win_rate_pct": 53.26,
+          "net_pnl_u": 23923.68,
+          "profit_factor": 1.093,
+          "expectancy_u": 6.731,
+          "fund_u": -1934.51,
+          "fee_u": 7560.7
+        },
+        "long": {
+          "trades": 216,
+          "win_rate_pct": 45.83,
+          "net_pnl_u": -48.74,
+          "profit_factor": 0.997,
+          "expectancy_u": -0.226,
+          "fund_u": -88.43,
+          "fee_u": 567.3
+        },
+        "short": {
+          "trades": 3338,
+          "win_rate_pct": 53.74,
+          "net_pnl_u": 23972.43,
+          "profit_factor": 1.101,
+          "expectancy_u": 7.182,
+          "fund_u": -1846.08,
+          "fee_u": 6993.39
+        },
+        "funding": {
+          "real_8h": 13616,
+          "real_non8h": 5031,
+          "miss_8h": 911,
+          "real_fund_u": -1934.15,
+          "coverage_pct": 95.34
+        },
+        "year_2026_mtm_delta_u": 13812.81,
+        "year_2026_closed_net_u": 14262.31,
+        "year_2026_mdd_pct": 14.01,
+        "by_year": {
+          "2023": {
+            "trades": 440,
+            "win_rate_pct": 48.41,
+            "net_pnl_u": -3216.62,
+            "profit_factor": 0.908,
+            "expectancy_u": -7.31,
+            "fund_u": -245.3,
+            "fee_u": 945.57,
+            "mtm_mdd_pct": 13.84,
+            "end_eq_u": 46783.38
+          },
+          "2024": {
+            "trades": 677,
+            "win_rate_pct": 51.11,
+            "net_pnl_u": 462.54,
+            "profit_factor": 1.009,
+            "expectancy_u": 0.683,
+            "fund_u": 13.79,
+            "fee_u": 1445.11,
+            "mtm_mdd_pct": 15.07,
+            "end_eq_u": 47484.7
+          },
+          "2025": {
+            "trades": 1117,
+            "win_rate_pct": 54.97,
+            "net_pnl_u": 12415.45,
+            "profit_factor": 1.16,
+            "expectancy_u": 11.115,
+            "fund_u": -791.44,
+            "fee_u": 2360.48,
+            "mtm_mdd_pct": 10.8,
+            "end_eq_u": 59892.16
+          },
+          "2026": {
+            "trades": 1320,
+            "win_rate_pct": 54.55,
+            "net_pnl_u": 14262.31,
+            "profit_factor": 1.154,
+            "expectancy_u": 10.805,
+            "fund_u": -911.55,
+            "fee_u": 2809.54,
+            "mtm_mdd_pct": 14.01,
+            "end_eq_u": 73704.97
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      },
+      "delay1bar": {
+        "final_eq_u": 59358.46,
+        "ret_eq_pct": 18.72,
+        "cagr_eq_pct": 4.49,
+        "mtm_mdd_pct": 20.99,
+        "trades": 3468,
+        "overall": {
+          "trades": 3468,
+          "win_rate_pct": 51.93,
+          "net_pnl_u": 9577.17,
+          "profit_factor": 1.037,
+          "expectancy_u": 2.762,
+          "fund_u": -1875.99,
+          "fee_u": 7387.39
+        },
+        "long": {
+          "trades": 216,
+          "win_rate_pct": 45.83,
+          "net_pnl_u": -48.74,
+          "profit_factor": 0.997,
+          "expectancy_u": -0.226,
+          "fund_u": -88.43,
+          "fee_u": 567.3
+        },
+        "short": {
+          "trades": 3252,
+          "win_rate_pct": 52.34,
+          "net_pnl_u": 9625.91,
+          "profit_factor": 1.04,
+          "expectancy_u": 2.96,
+          "fund_u": -1787.56,
+          "fee_u": 6820.08
+        },
+        "funding": {
+          "real_8h": 13473,
+          "real_non8h": 5011,
+          "miss_8h": 918,
+          "real_fund_u": -1875.63,
+          "coverage_pct": 95.27
+        },
+        "year_2026_mtm_delta_u": 7813.19,
+        "year_2026_closed_net_u": 8262.68,
+        "year_2026_mdd_pct": 17.93,
+        "by_year": {
+          "2023": {
+            "trades": 430,
+            "win_rate_pct": 47.67,
+            "net_pnl_u": -4081.25,
+            "profit_factor": 0.883,
+            "expectancy_u": -9.491,
+            "fund_u": -245.04,
+            "fee_u": 925.01,
+            "mtm_mdd_pct": 13.58,
+            "end_eq_u": 45918.75
+          },
+          "2024": {
+            "trades": 667,
+            "win_rate_pct": 50.22,
+            "net_pnl_u": -1299.34,
+            "profit_factor": 0.975,
+            "expectancy_u": -1.948,
+            "fund_u": 17.7,
+            "fee_u": 1425.0,
+            "mtm_mdd_pct": 15.94,
+            "end_eq_u": 44858.19
+          },
+          "2025": {
+            "trades": 1088,
+            "win_rate_pct": 53.31,
+            "net_pnl_u": 6695.08,
+            "profit_factor": 1.085,
+            "expectancy_u": 6.154,
+            "fund_u": -760.38,
+            "fee_u": 2302.49,
+            "mtm_mdd_pct": 13.07,
+            "end_eq_u": 51545.27
+          },
+          "2026": {
+            "trades": 1283,
+            "win_rate_pct": 53.08,
+            "net_pnl_u": 8262.68,
+            "profit_factor": 1.089,
+            "expectancy_u": 6.44,
+            "fund_u": -888.26,
+            "fee_u": 2734.89,
+            "mtm_mdd_pct": 17.93,
+            "end_eq_u": 59358.46
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      }
+    },
+    "L_B1_short_only": {
+      "cross_1tick": {
+        "final_eq_u": 73769.23,
+        "ret_eq_pct": 47.54,
+        "cagr_eq_pct": 10.48,
+        "mtm_mdd_pct": 15.96,
+        "trades": 3334,
+        "overall": {
+          "trades": 3334,
+          "win_rate_pct": 53.75,
+          "net_pnl_u": 23987.94,
+          "profit_factor": 1.101,
+          "expectancy_u": 7.195,
+          "fund_u": -1844.97,
+          "fee_u": 6984.99
+        },
+        "long": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "net_pnl_u": 0.0,
+          "profit_factor": 0.0,
+          "expectancy_u": 0.0,
+          "fund_u": 0.0,
+          "fee_u": 0.0
+        },
+        "short": {
+          "trades": 3334,
+          "win_rate_pct": 53.75,
+          "net_pnl_u": 23987.94,
+          "profit_factor": 1.101,
+          "expectancy_u": 7.195,
+          "fund_u": -1844.97,
+          "fee_u": 6984.99
+        },
+        "funding": {
+          "real_8h": 12855,
+          "real_non8h": 4741,
+          "miss_8h": 833,
+          "real_fund_u": -1844.6,
+          "coverage_pct": 95.48
+        },
+        "year_2026_mtm_delta_u": 11775.5,
+        "year_2026_closed_net_u": 12225.0,
+        "year_2026_mdd_pct": 14.73,
+        "by_year": {
+          "2023": {
+            "trades": 403,
+            "win_rate_pct": 47.89,
+            "net_pnl_u": -4220.73,
+            "profit_factor": 0.87,
+            "expectancy_u": -10.473,
+            "fund_u": -217.08,
+            "fee_u": 847.88,
+            "mtm_mdd_pct": 14.1,
+            "end_eq_u": 45779.27
+          },
+          "2024": {
+            "trades": 628,
+            "win_rate_pct": 52.23,
+            "net_pnl_u": 1980.26,
+            "profit_factor": 1.043,
+            "expectancy_u": 3.153,
+            "fund_u": 37.33,
+            "fee_u": 1317.17,
+            "mtm_mdd_pct": 14.57,
+            "end_eq_u": 47998.31
+          },
+          "2025": {
+            "trades": 1070,
+            "win_rate_pct": 55.79,
+            "net_pnl_u": 14003.42,
+            "profit_factor": 1.192,
+            "expectancy_u": 13.087,
+            "fund_u": -762.38,
+            "fee_u": 2238.5,
+            "mtm_mdd_pct": 10.69,
+            "end_eq_u": 61993.73
+          },
+          "2026": {
+            "trades": 1233,
+            "win_rate_pct": 54.66,
+            "net_pnl_u": 12225.0,
+            "profit_factor": 1.142,
+            "expectancy_u": 9.915,
+            "fund_u": -902.83,
+            "fee_u": 2581.45,
+            "mtm_mdd_pct": 14.73,
+            "end_eq_u": 73769.23
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      },
+      "delay1bar": {
+        "final_eq_u": 59407.31,
+        "ret_eq_pct": 18.81,
+        "cagr_eq_pct": 4.52,
+        "mtm_mdd_pct": 20.44,
+        "trades": 3252,
+        "overall": {
+          "trades": 3252,
+          "win_rate_pct": 52.34,
+          "net_pnl_u": 9626.02,
+          "profit_factor": 1.04,
+          "expectancy_u": 2.96,
+          "fund_u": -1787.45,
+          "fee_u": 6820.08
+        },
+        "long": {
+          "trades": 0,
+          "win_rate_pct": 0.0,
+          "net_pnl_u": 0.0,
+          "profit_factor": 0.0,
+          "expectancy_u": 0.0,
+          "fund_u": 0.0,
+          "fee_u": 0.0
+        },
+        "short": {
+          "trades": 3252,
+          "win_rate_pct": 52.34,
+          "net_pnl_u": 9626.02,
+          "profit_factor": 1.04,
+          "expectancy_u": 2.96,
+          "fund_u": -1787.45,
+          "fee_u": 6820.08
+        },
+        "funding": {
+          "real_8h": 12721,
+          "real_non8h": 4723,
+          "miss_8h": 840,
+          "real_fund_u": -1787.08,
+          "coverage_pct": 95.41
+        },
+        "year_2026_mtm_delta_u": 5760.46,
+        "year_2026_closed_net_u": 6209.96,
+        "year_2026_mdd_pct": 18.67,
+        "by_year": {
+          "2023": {
+            "trades": 393,
+            "win_rate_pct": 47.07,
+            "net_pnl_u": -5085.37,
+            "profit_factor": 0.842,
+            "expectancy_u": -12.94,
+            "fund_u": -216.83,
+            "fee_u": 827.32,
+            "mtm_mdd_pct": 13.85,
+            "end_eq_u": 44914.63
+          },
+          "2024": {
+            "trades": 618,
+            "win_rate_pct": 51.29,
+            "net_pnl_u": 218.38,
+            "profit_factor": 1.005,
+            "expectancy_u": 0.353,
+            "fund_u": 41.24,
+            "fee_u": 1297.06,
+            "mtm_mdd_pct": 15.42,
+            "end_eq_u": 45371.79
+          },
+          "2025": {
+            "trades": 1041,
+            "win_rate_pct": 54.08,
+            "net_pnl_u": 8283.05,
+            "profit_factor": 1.112,
+            "expectancy_u": 7.957,
+            "fund_u": -731.32,
+            "fee_u": 2180.5,
+            "mtm_mdd_pct": 12.93,
+            "end_eq_u": 53646.85
+          },
+          "2026": {
+            "trades": 1200,
+            "win_rate_pct": 53.08,
+            "net_pnl_u": 6209.96,
+            "profit_factor": 1.072,
+            "expectancy_u": 5.175,
+            "fund_u": -880.54,
+            "fee_u": 2515.2,
+            "mtm_mdd_pct": 18.67,
+            "end_eq_u": 59407.31
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 0,
+          "triggered_open_at_end": 0,
+          "triggered_total": 0,
+          "be_closed_reasons": {},
+          "be_sl_hit_count": 0,
+          "be_sl_hit_net_u": 0,
+          "be_all_closed_net_u": 0
+        }
+      }
+    },
+    "L_B2_la1_be25": {
+      "cross_1tick": {
+        "final_eq_u": 74354.8,
+        "ret_eq_pct": 48.71,
+        "cagr_eq_pct": 10.7,
+        "mtm_mdd_pct": 17.28,
+        "trades": 3555,
+        "overall": {
+          "trades": 3555,
+          "win_rate_pct": 52.6,
+          "net_pnl_u": 24573.51,
+          "profit_factor": 1.098,
+          "expectancy_u": 6.912,
+          "fund_u": -1883.49,
+          "fee_u": 7565.79
+        },
+        "long": {
+          "trades": 222,
+          "win_rate_pct": 34.68,
+          "net_pnl_u": 113.79,
+          "profit_factor": 1.008,
+          "expectancy_u": 0.513,
+          "fund_u": -56.24,
+          "fee_u": 583.13
+        },
+        "short": {
+          "trades": 3333,
+          "win_rate_pct": 53.8,
+          "net_pnl_u": 24459.71,
+          "profit_factor": 1.103,
+          "expectancy_u": 7.339,
+          "fund_u": -1827.25,
+          "fee_u": 6982.67
+        },
+        "funding": {
+          "real_8h": 13399,
+          "real_non8h": 4969,
+          "miss_8h": 910,
+          "real_fund_u": -1883.13,
+          "coverage_pct": 95.28
+        },
+        "year_2026_mtm_delta_u": 13081.5,
+        "year_2026_closed_net_u": 13530.99,
+        "year_2026_mdd_pct": 12.95,
+        "by_year": {
+          "2023": {
+            "trades": 441,
+            "win_rate_pct": 47.85,
+            "net_pnl_u": -2807.55,
+            "profit_factor": 0.918,
+            "expectancy_u": -6.366,
+            "fund_u": -227.33,
+            "fee_u": 948.39,
+            "mtm_mdd_pct": 13.69,
+            "end_eq_u": 47192.45
+          },
+          "2024": {
+            "trades": 677,
+            "win_rate_pct": 50.37,
+            "net_pnl_u": 277.78,
+            "profit_factor": 1.006,
+            "expectancy_u": 0.41,
+            "fund_u": 22.33,
+            "fee_u": 1445.02,
+            "mtm_mdd_pct": 15.9,
+            "end_eq_u": 47709.02
+          },
+          "2025": {
+            "trades": 1120,
+            "win_rate_pct": 54.73,
+            "net_pnl_u": 13572.29,
+            "profit_factor": 1.178,
+            "expectancy_u": 12.118,
+            "fund_u": -784.32,
+            "fee_u": 2368.93,
+            "mtm_mdd_pct": 10.75,
+            "end_eq_u": 61273.3
+          },
+          "2026": {
+            "trades": 1317,
+            "win_rate_pct": 53.53,
+            "net_pnl_u": 13530.99,
+            "profit_factor": 1.149,
+            "expectancy_u": 10.274,
+            "fund_u": -894.17,
+            "fee_u": 2803.45,
+            "mtm_mdd_pct": 12.95,
+            "end_eq_u": 74354.8
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 131,
+          "triggered_open_at_end": 0,
+          "triggered_total": 131,
+          "be_closed_reasons": {
+            "tp": 71,
+            "sl": 60
+          },
+          "be_sl_hit_count": 60,
+          "be_sl_hit_net_u": -132.52,
+          "be_all_closed_net_u": 12830.43
+        }
+      },
+      "delay1bar": {
+        "final_eq_u": 59992.87,
+        "ret_eq_pct": 19.99,
+        "cagr_eq_pct": 4.78,
+        "mtm_mdd_pct": 21.77,
+        "trades": 3473,
+        "overall": {
+          "trades": 3473,
+          "win_rate_pct": 51.25,
+          "net_pnl_u": 10211.58,
+          "profit_factor": 1.04,
+          "expectancy_u": 2.94,
+          "fund_u": -1825.97,
+          "fee_u": 7400.88
+        },
+        "long": {
+          "trades": 222,
+          "win_rate_pct": 34.68,
+          "net_pnl_u": 113.79,
+          "profit_factor": 1.008,
+          "expectancy_u": 0.513,
+          "fund_u": -56.24,
+          "fee_u": 583.13
+        },
+        "short": {
+          "trades": 3251,
+          "win_rate_pct": 52.38,
+          "net_pnl_u": 10097.79,
+          "profit_factor": 1.042,
+          "expectancy_u": 3.106,
+          "fund_u": -1769.73,
+          "fee_u": 6817.76
+        },
+        "funding": {
+          "real_8h": 13265,
+          "real_non8h": 4951,
+          "miss_8h": 917,
+          "real_fund_u": -1825.61,
+          "coverage_pct": 95.21
+        },
+        "year_2026_mtm_delta_u": 7066.45,
+        "year_2026_closed_net_u": 7515.96,
+        "year_2026_mdd_pct": 16.64,
+        "by_year": {
+          "2023": {
+            "trades": 431,
+            "win_rate_pct": 47.1,
+            "net_pnl_u": -3672.18,
+            "profit_factor": 0.892,
+            "expectancy_u": -8.52,
+            "fund_u": -227.08,
+            "fee_u": 927.83,
+            "mtm_mdd_pct": 13.43,
+            "end_eq_u": 46327.82
+          },
+          "2024": {
+            "trades": 667,
+            "win_rate_pct": 49.48,
+            "net_pnl_u": -1484.1,
+            "profit_factor": 0.97,
+            "expectancy_u": -2.225,
+            "fund_u": 26.25,
+            "fee_u": 1424.91,
+            "mtm_mdd_pct": 16.8,
+            "end_eq_u": 45082.5
+          },
+          "2025": {
+            "trades": 1091,
+            "win_rate_pct": 53.07,
+            "net_pnl_u": 7851.91,
+            "profit_factor": 1.102,
+            "expectancy_u": 7.197,
+            "fund_u": -753.26,
+            "fee_u": 2310.94,
+            "mtm_mdd_pct": 13.01,
+            "end_eq_u": 52926.42
+          },
+          "2026": {
+            "trades": 1284,
+            "win_rate_pct": 52.02,
+            "net_pnl_u": 7515.96,
+            "profit_factor": 1.082,
+            "expectancy_u": 5.854,
+            "fund_u": -871.88,
+            "fee_u": 2737.2,
+            "mtm_mdd_pct": 16.64,
+            "end_eq_u": 59992.87
+          }
+        },
+        "be_stats": {
+          "triggered_closed": 131,
+          "triggered_open_at_end": 0,
+          "triggered_total": 131,
+          "be_closed_reasons": {
+            "tp": 71,
+            "sl": 60
+          },
+          "be_sl_hit_count": 60,
+          "be_sl_hit_net_u": -132.52,
+          "be_all_closed_net_u": 12830.43
+        }
+      }
+    }
+  },
+  "counterfactual_LB2_vs_LA1": {
+    "cross_1tick": {
+      "be_triggered_closed_count": 131,
+      "matched_in_la1": 129,
+      "unmatched_path_diverged": 2,
+      "la1_original_outcomes": {
+        "tp": 95,
+        "sl": 34
+      },
+      "lb2_outcomes": {
+        "tp": 71,
+        "sl": 60
+      },
+      "transition_matrix": {
+        "LA1:tp->LB2:tp": 71,
+        "LA1:sl->LB2:sl": 34,
+        "LA1:tp->LB2:sl": 24
+      },
+      "matched_lb2_net_u": 12834.09,
+      "matched_la1_net_u": 12049.49,
+      "matched_delta_lb2_minus_la1_u": 784.6,
+      "matched_delta_by_year_u": {
+        "2023": 410.85,
+        "2024": -184.76,
+        "2025": 1620.14,
+        "2026": -1061.63
+      }
+    },
+    "delay1bar": {
+      "be_triggered_closed_count": 131,
+      "matched_in_la1": 129,
+      "unmatched_path_diverged": 2,
+      "la1_original_outcomes": {
+        "tp": 95,
+        "sl": 34
+      },
+      "lb2_outcomes": {
+        "tp": 71,
+        "sl": 60
+      },
+      "transition_matrix": {
+        "LA1:tp->LB2:tp": 71,
+        "LA1:sl->LB2:sl": 34,
+        "LA1:tp->LB2:sl": 24
+      },
+      "matched_lb2_net_u": 12834.09,
+      "matched_la1_net_u": 12049.49,
+      "matched_delta_lb2_minus_la1_u": 784.6,
+      "matched_delta_by_year_u": {
+        "2023": 410.85,
+        "2024": -184.76,
+        "2025": 1620.14,
+        "2026": -1061.63
+      }
+    }
+  }
+}
