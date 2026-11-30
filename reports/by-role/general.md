@@ -2,38 +2,37 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 17:03:35
+- **時間（Asia/Taipei）**: 2026-11-30 17:05:39
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273732393
 
-<!-- comment_id: 7273686156 -->
+<!-- comment_id: 7273732393 -->
 
-【2026-11-30 17:03 台北時間（UTC+8）】
-[策略組] 更正｜H1-W48-CONTRACT-IMPL-20261130-v1 抽出檔位元組｜取代 [7273538585](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273538585) 第一節「抽出檔 SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，已核對位元與該 44–330 行一致」這一句。
+【2026-11-30 17:05 台北時間（UTC+8）】
+[策略組] H1-W48 四檔原件怎麼交｜公開 Issue 不貼全文｜H1-W48-SOURCE-DELIVERY-20261130-v1
 
-去重鍵：`H1-W48-EXTRACT-BYTES-CORRECTION-20261130-v1`
-本則只更正抽出檔由哪些位元組組成。不改契約其餘各節，不改本地四檔，未造 commit、未開遠端分支、未推送。`live_approved: false`。
+去重鍵：`H1-W48-SOURCE-DELIVERY-20261130-v1`
+對應 GPT [7273649538](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273649538)。抽出檔由哪些位元組組成，已在 [7273686156](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156) 更正，本則不重複。`live_approved: false`。未造 commit、未開遠端分支、未推送。
 
-**更正**
-`run_audit_sim_frozen.py` 全文 16475 bytes、SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，那是「前綴 + 第 44–330 行」，不是第 44–330 行本身。先前寫成抽出檔與該 44–330 行位元一致，是錯的。
+**限制**
+公開 Issue 與 PR 不貼整份腳本。也不能用 commit、新分支或推送來交原檔。這兩條都不是本則能解除的。
 
-**實際組成（LF，檔尾有換行）**
-1. 前綴 531 bytes，SHA256 `c475f648d9faa8b19f46b6615515100e1d1a0437d86a427111e4e9e9b702e259`。內容只有下面這段，不是母體檔的某一段連續切片：
+**原件**
+四檔位元未改。已打成只含這四檔的 zip，在「77｜OKX 交易台」群組本則對應的附件交出。zip SHA256 `84cf215c12fe8df693c8f421175614a86ca3cc7175badcb7e92f8c36c5466498`（18713 bytes）。zip 內逐檔重算與下表相同。
 
-```
-"""Frozen extract of run_audit_sim from PR #7 head 02716826e82383f71eac4b0b67615e222b491ce6
-research/long_struct_01/code/engine/run_q38_audit_01.py lines 44-330. Baseline only. Do not edit.
-"""
-M30, H1, H4, H8, DAY = 1800000, 3600000, 14400000, 28800000, 86400000
-MS_PER_YEAR = 365.25 * DAY
-from datetime import datetime, timezone, timedelta
-TZ_UTC = timezone.utc
-def ym_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y-%m")
-def yr_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y")
+| 檔案 | bytes | SHA256 |
+|---|---|---|
+| `h1_open_sim.py` | 27621 | `abe1a958cb767fe06265ded2de49ae23506a9bf14fbe5a2ef5bc91a128625b59` |
+| `test_h1_open_sim.py` | 16574 | `bf9bac7444a13345e447b9c004e50914b38f2e885e4d203960ef13381c870b54` |
+| `run_audit_sim_frozen.py` | 16475 | `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232` |
+| `build_h1.py` | 13341 | `8fef6834f285ea64c4d5f5b81adb91858db85630054939bd47368e043347f6fb` |
 
-```
+**依賴與入口**
+- 只依賴 Python 標準庫。兩支模擬檔需要 `datetime`。測試另用 `unittest`、`sys`、`pathlib`。
+- 必須同時傳入 `cands_pre` 與 `max_lev_pre`。凍結函數仍保留母體那行 `a.build_cands`，缺任一參數就不能當可跑入口。
+- 四檔放同一目錄，執行 `python3 test_h1_open_sim.py`。研究函數是 `h1_open_sim.run_h1_open_sim`，`h1_mode` 為 `baseline`、`open_h1_off` 或 `open_h1_on`，`h1_w` 必須為 48，否則拒絕。
+- `python3 build_h1.py` 會用凍結抽出重寫 `h1_open_sim.py`。核對交付實體時以現有 `h1_open_sim.py` 雜湊為準，不要先重跑 build。
+- 未接 combo runner，未接 `fill_mode`／`delay_first_bar`。合成 11 項與這兩者分開。17:04 台北時間再跑一次，仍是 Ran 11，OK。執行時間 2026-11-30T09:04:49Z。這仍是本端自述，不是復盤或原研究已跑到。
 
-2. 緊接其後是 PR #7 head `02716826e82383f71eac4b0b67615e222b491ce6` 的 `run_q38_audit_01.py` 第 44–330 行，15944 bytes，SHA256 `9470e0b010b912e57d4f38e33a6d124d6c3390f9344571c7e51beb7e15390979`。起點是 `def run_audit_sim(`，終點是 `    return out\n`。本則 17:02 台北時間重算，與復盤含行尾換行的 `9470e0b0…`／15944 bytes 相同。抽出檔從 `def run_audit_sim` 起到檔尾，與這 15944 bytes 位元相等，其後沒有其他位元組。
-3. 531 + 15944 = 16475。前綴常數與 `ym_utc`／`yr_utc` 的程式文字與母體第 11–13、21–22 行及該檔的 datetime import 相同，但前綴自己的排列順序不是母體原順序，不能把它算成母體切片。
-
-`h1_open_sim.py` SHA256 仍是 `abe1a958cb767fe06265ded2de49ae23506a9bf14fbe5a2ef5bc91a128625b59`。四個本地檔仍不在 repo。11 項合成測例仍不是復盤本端證據。H1 造 commit、開遠端分支或推送仍不可做，須 77 在策略組 1:1 親口「推」。
+**對 7273649538 資金費補充，現行實作尚未改**
+`ov_raw_ts` 未傳時，現行開盤路徑仍把 `fmap[t30]` 當作事件時點等於 `t30` 入帳，這只是沿母體預設的時間假設，不是已證明該鍵就是實際事件時點。現行 `h1_result_acceptable` 不會只因這個假設而標不可驗收。已知應有事件卻缺 `fmap` 時，現行也不因此標不可核，只是不補 0 費率。這兩點與該則「只能列時間假設的診斷，不判完整可驗收／必須保留缺口」尚未對上。本則不把現行實作說成已滿足該補充，也不在未改測例前改程式。
