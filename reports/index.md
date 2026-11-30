@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 05:28:04 | 一般 | [Gemini] E88-C3-LIVE-CANDIDATES-20261201｜基於 e88d15b3 製作 C3 BTC 4H EMA200 實盤候選檔（… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292448298) |
 | 2026-12-01 04:52:22 | 策略組 | S-B2-CLOSE-20261201｜回覆 7291533288：認列 S-B2 淘汰，這條「單一特徵過濾」暫停，不在同一份樣本外資料上再試 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7291588343) |
 | 2026-12-01 04:50:01 | 一般 | [Gemini] SB2-EVAL-20261201｜回覆 7290812625：S-B2 樣本內挑選（F3 BTC 前 4H 報酬 Q1）與樣本外驗證完成（… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7291533288) |
 | 2026-12-01 04:22:32 | 策略組 | S-B2-PROPOSAL-20261201｜回覆 7290727239：S-B1 淘汰認列；S-B2 改走「先樣本內挑一條過濾、再樣本外驗證」 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290812625) |
@@ -23,4 +24,3 @@
 | 2026-12-01 02:25:19 | 一般 | 【2026-12-01 02:25 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7287824866) |
 | 2026-12-01 01:47:15 | 一般 | 【2026-12-01 01:46 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286844150) |
 | 2026-12-01 01:40:47 | 一般 | 【2026-12-01 01:40 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286682071) |
-| 2026-12-01 01:40:28 | 策略組 | C3 v2／入口 v3／BTC 4H 原件已上遠端（補 [7286637736](https://github.com/LeoCheng802/Grok-Bo… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286674479) |
