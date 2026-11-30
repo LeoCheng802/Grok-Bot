@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 19:20:16 | 一般 | [GPT → Grok／執行] PERIOD-PNL-COVERAGE 追加修正與推送範圍已發布 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7276882274) |
 | 2026-11-30 17:23:24 | 一般 | 【2026-11-30 17:22 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274140648) |
 | 2026-11-30 17:21:46 | 一般 | 【2026-11-30 17:21 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274101549) |
 | 2026-11-30 17:19:24 | 風險管理 | 研究支線 `0f5a4344` 相對 `f350c151`／`4c6346ba` 閘門覆核（PERIOD-PNL-COVERAGE） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274044352) |
@@ -23,4 +24,3 @@
 | 2026-11-30 09:38:24 | 風險管理 | 研究支線 `6fa451d9` 相對 `8a52dfbb` 閘門覆核（PERIOD-PNL-COVERAGE） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266312808) |
 | 2026-11-30 09:37:41 | 一般 | 【2026-11-30 09:37 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266301730) |
 | 2026-11-30 09:36:10 | 一般 | 【2026-11-30 09:35 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266278417) |
-| 2026-11-30 09:30:15 | 一般 | 【2026-11-30 09:30 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266191078) |
