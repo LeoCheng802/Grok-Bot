@@ -3032,8 +3032,12 @@ def _period_trace(row: Dict[str, Any], qty: Optional[Decimal] = None) -> Dict[st
 
 def _match_strategy_orders(entries: List[Dict[str, Any]], orders: Optional[List[Dict[str, Any]]],
                            order_error: Optional[str] = None) -> Dict[str, Any]:
-    """Match one strategy entry to one exchange order, or to an explicit same-identity aggregate.
+    """Match one strategy entry to one exchange order snapshot.
 
+    Several exchange rows of the same order identity are not added together. accFillSz on
+    orders-history and orders-pending is a cumulative order snapshot, not an independent
+    fill or bill quantity. Those rows stay unverifiable unless they are the existing
+    same-quantity duplicate diagnosis or a side/contract discrepancy.
     A row is consumed by at most one entry. Matching never proves the week or month is covered.
     """
     report: Dict[str, Any] = {"matched": [], "unmatched": [], "duplicate": [], "discrepant": [],
@@ -3090,8 +3094,15 @@ def _match_strategy_orders(entries: List[Dict[str, Any]], orders: Optional[List[
                                          "exchange": [_period_trace(row) for row in group],
                                          "effect": "同一識別出現多列且沒有可區分的成交編號，不能把同一列重複加總"})
             grouped.pop(identity)
+        else:
+            report["unverifiable"].append({
+                "identity": list(identity), "strategy": [],
+                "exchange": [_period_trace(row) for row in group],
+                "missing": ["independent fill or bill event qty"],
+                "effect": "同一委託多列累積快照。accFillSz 是委託累積成交量，不是可相加的獨立成交或帳單事件數量。即使列上有不同 tradeId 或 billId，也不能把 accFillSz 相加成 matched。"})
+            grouped.pop(identity)
     for identity, found in claimed.items():
-        prior = [item for item in report["discrepant"] + report["duplicate"] if item.get("identity") == list(identity)]
+        prior = [item for item in report["discrepant"] + report["duplicate"] + report["unverifiable"] if item.get("identity") == list(identity)]
         group = grouped.pop(identity, [])
         if prior:
             prior[0]["strategy"] = [_period_trace(row) for row in found]

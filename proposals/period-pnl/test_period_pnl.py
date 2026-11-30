@@ -420,6 +420,36 @@ class PeriodTests(unittest.TestCase):
         self.assertTrue(got['matched'][0]['aggregation'])
         self.assertEqual(got['matched'][0]['qty'],'10')
         self.assertEqual(got['duplicate'],[])
+    def test_same_order_cumulative_snapshots_without_event_id_are_unverifiable(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01','accFillSz':'10'}
+        first={**order,'accFillSz':'4','tradeId':'','billId':''}
+        second={**order,'accFillSz':'6','tradeId':'','billId':''}
+        got=S._match_strategy_orders([entry],[first,second])
+        self.assertEqual(got['matched'],[])
+        self.assertEqual(got['duplicate'],[])
+        self.assertEqual(len(got['unverifiable']),1)
+        item=got['unverifiable'][0]
+        self.assertEqual(item['identity'],['ordId','1001'])
+        self.assertEqual([row['qty'] for row in item['exchange']],['4','6'])
+        self.assertEqual(item['strategy'][0]['qty'],'10')
+        self.assertIn('不能把 accFillSz 相加成 matched',item['effect'])
+        self.assertTrue(S._match_blocks_period(got))
+    def test_same_order_cumulative_snapshots_with_distinct_event_ids_are_unverifiable(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01','accFillSz':'10'}
+        first={**order,'accFillSz':'4','tradeId':'t1'}
+        second={**order,'accFillSz':'6','tradeId':'t2'}
+        got=S._match_strategy_orders([entry],[first,second])
+        self.assertEqual(got['matched'],[])
+        self.assertEqual(got['duplicate'],[])
+        self.assertEqual(len(got['unverifiable']),1)
+        item=got['unverifiable'][0]
+        self.assertEqual(item['identity'],['ordId','1001'])
+        self.assertEqual({row['tradeId'] for row in item['exchange']},{'t1','t2'})
+        self.assertEqual({row['qty'] for row in item['exchange']},{'4','6'})
+        self.assertIn('不能把 accFillSz 相加成 matched',item['effect'])
+        self.assertTrue(S._match_blocks_period(got))
     def test_missing_match_fields_are_unverifiable(self):
         _state,order,_row=fixture()
         entry={**order,'strategy_family':'OPT01','ordId':'','clOrdId':'','side':''}
