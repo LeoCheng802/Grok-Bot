@@ -1,0 +1,214 @@
+--- /workspace/pr7_c3_fixed_start_v2/run_combo_l02_opt01_shared_backtest.c3_fixed_start_local.py	2026-12-01 00:57:51.060272962 +0800
++++ run_combo_l02_opt01_shared_backtest.c3_entry_local.py	2026-12-01 01:36:43.223287863 +0800
+@@ -744,7 +744,9 @@
+             "sole_difference": None,
+             "parents": "both parent legs unchanged; C3 only filters NEW resting orders",
+             "pos_pend": "not read, not edited, not cancelled by C3",
+-            "registration_status": "local runner wiring only; not an authorized historical run; not evaluable without frozen BTC 4H",
++            "registration_status": ("separate research scenario; runs only with a size+SHA verified BTC-USDT-SWAP 4H normalized file, "
++                                    "a size+SHA verified segment manifest that equals the file's contiguous runs, and the hash-checked "
++                                    "fixed-start C3 module; no stacking with C1/C2/H1; not executed by the team"),
+         }
+     m = CANDIDATE_META[candidate_id]
+     return {"candidate_id": candidate_id, "mode": "REGISTERED_CANDIDATE_REPLACES_ONE_LEG", "replaces_leg": m["replaces_leg"],
+@@ -758,6 +760,96 @@
+     "c3_btc_regime_fixed_start.py": "da95daebd73ad8d90992d4e3aa623cccdf08ad4132f7922eab6c71c5f551c318",
+     "c3_combo_wiring_fixed_start.py": "9979e9d997b40bf9ae6b5ce6e159edc04f799399c4d628b6ac06cdb6c035b987",
+ }
++C3_INPUT_ARGS = ("c3_btc_4h", "c3_btc_4h_size", "c3_btc_4h_sha256", "c3_manifest", "c3_manifest_size", "c3_manifest_sha256")
++C3_INPUT_REFUSAL = "C3_INPUT_REFUSED: "
++C3_NORM_KEYS = ("schema", "instId", "bar", "tz", "sort", "rows")
++C3_NORM_SCHEMA = ["open_ms_utc", "open", "high", "low", "close", "vol", "volCcy", "volCcyQuote"]
++
++
++def _c3_read_verified(label, path, size, sha_exp):
++    p = Path(path).expanduser()
++    if not p.is_file():
++        raise RuntimeError(C3_INPUT_REFUSAL + label + " missing")
++    b = p.read_bytes()
++    if len(b) != int(size):
++        raise RuntimeError(C3_INPUT_REFUSAL + label + " size mismatch " + str(len(b)))
++    h = hashlib.sha256(b).hexdigest()
++    if h != str(sha_exp).lower():
++        raise RuntimeError(C3_INPUT_REFUSAL + label + " SHA-256 mismatch " + h)
++    return b, h
++
++
++def load_c3_inputs(args, start_ts, end_ts):
++    """Verified BTC 4H bars + frozen manifest for the C3 gate. Raises on any mismatch; never trims or fills."""
++    mod = _c3_load_wiring()
++    c3f = mod.c3f
++    nb, nsha = _c3_read_verified("btc_4h", args.c3_btc_4h, args.c3_btc_4h_size, args.c3_btc_4h_sha256)
++    mb, msha = _c3_read_verified("manifest", args.c3_manifest, args.c3_manifest_size, args.c3_manifest_sha256)
++    doc = json.loads(nb.decode("utf-8"))
++    if type(doc) is not dict or tuple(sorted(doc)) != tuple(sorted(C3_NORM_KEYS)):
++        raise RuntimeError(C3_INPUT_REFUSAL + "btc_4h keys")
++    if doc["schema"] != C3_NORM_SCHEMA or doc["instId"] != c3f.REGIME_INST or doc["bar"] != c3f.TIMEFRAME:
++        raise RuntimeError(C3_INPUT_REFUSAL + "btc_4h schema/instId/bar")
++    bars_c3, prev = [], None
++    for row in doc["rows"]:
++        if type(row) is not list or len(row) != len(C3_NORM_SCHEMA):
++            raise RuntimeError(C3_INPUT_REFUSAL + "btc_4h row shape")
++        o = row[0]
++        if type(o) is float and o.is_integer():
++            o = int(o)
++        if type(o) is not int or (prev is not None and o <= prev):
++            raise RuntimeError(C3_INPUT_REFUSAL + "btc_4h open_ms not strictly ascending int")
++        prev = o
++        bars_c3.append((o, row[4]))
++    mdoc = json.loads(mb.decode("utf-8"))
++    if type(mdoc) is not dict or "runs" not in mdoc:
++        raise RuntimeError(C3_INPUT_REFUSAL + "manifest has no runs")
++    try:
++        runs = c3f.load_manifest([tuple(r) for r in mdoc["runs"]])
++        c3f.closes_to_dict(bars_c3, runs)  # range / alignment / finite positive / inside manifest
++    except (ValueError, TypeError) as e:
++        raise RuntimeError(C3_INPUT_REFUSAL + "manifest/bars check failed: " + str(e))
++    got, s, p = [], None, None
++    for o, _ in bars_c3:
++        if s is None:
++            s = p = o
++        elif o == p + c3f.H4_MS:
++            p = o
++        else:
++            got.append((s, p))
++            s = p = o
++    if s is not None:
++        got.append((s, p))
++    if tuple(got) != runs:
++        raise RuntimeError(C3_INPUT_REFUSAL + "manifest does not equal the file's contiguous runs")
++    p_first = (start_ts // H4) * H4 - H4
++    p_last = (end_ts // H4) * H4 - H4
++    if runs[0][0] > p_first or runs[-1][1] < p_last:
++        raise RuntimeError(C3_INPUT_REFUSAL + "btc_4h does not cover the trade span as-of bars")
++    return {"bars": bars_c3, "manifest_runs": runs, "btc_4h_sha256": nsha, "manifest_sha256": msha,
++            "manifest_runs_sha256": c3f.manifest_sha256(runs), "n_bars": len(bars_c3),
++            "first_open_ms": bars_c3[0][0], "last_open_ms": bars_c3[-1][0], "wiring": mod}
++
++
++def _c3_gate_memo(cb, li, t30):
++    """Same decision and side effects as the frozen combo_gate_c3_block, memoised per (leg, t30)."""
++    ctx = cb["c3"]
++    memo = ctx.setdefault("_memo", {})
++    key = (li, t30)
++    if key not in memo:
++        scratch = {"c3": {"bars": ctx["bars"], "manifest_runs": ctx["manifest_runs"]}}
++        blocked = ctx["wiring"].combo_gate_c3_block(scratch, li, t30)
++        sc = scratch["c3"]
++        memo[key] = (blocked, dict(sc.get("counts", {})), list(sc.get("events", [])))
++    blocked, cnt, ev = memo[key]
++    if blocked:
++        counts = ctx.setdefault("counts", {})
++        for k, v in cnt.items():
++            counts[k] = counts.get(k, 0) + v
++        ctx.setdefault("events", []).extend(dict(e) for e in ev)
++    return blocked
++
++
+ def _c3_impl_dir():
+     raw = os.environ.get("C3_IMPL_DIR")
+     if not raw:
+@@ -785,21 +877,30 @@
+     return mod
+ 
+ 
++def _c3_parse_utc_ms(s):
++    d = datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=TZ_UTC)
++    return int(d.timestamp() * 1000)
++
++
+ def validate_candidate_args(args):
+     """v1.31: refuse unusable candidate requests BEFORE any adapter or input is read.
+ 
+-    C3: BTC-USDT-SWAP 4H source, as-of series and EMA run start are still not frozen,
+-    and no 4H warmup file has been acquired. Still raises DATA_UNAVAILABLE before any
+-    adapter or input is read. Does not invent closes, does not seed EMA, does not
+-    accept a substitute file as the frozen source, and does not authorize a historical run.
+-    The new-order gate below is reachable only when a caller already built cb["c3"];
+-    main() never does that for C3, because this function returns by raising.
++    C3: all six --c3-* inputs and C3_IMPL_DIR are required, otherwise DATA_UNAVAILABLE
++    (C3_REFUSAL) before any adapter or input is read. File size/SHA, schema, manifest
++    equality and time coverage are then checked by load_c3_inputs() before adapters;
++    any failure raises C3_INPUT_REFUSAL. No closes are invented and no EMA is seeded here.
+     """
+     cid = getattr(args, "candidate_id", None)
++    c3_given = [n for n in C3_INPUT_ARGS if getattr(args, n, None) is not None]
++    if cid != C3_ID and c3_given:
++        raise RuntimeError("--c3-* inputs given without --candidate-id " + C3_ID + ": refusing")
+     if cid is None:
+         return
+     if cid == C3_ID:
+-        raise RuntimeError(C3_REFUSAL)
++        if len(c3_given) != len(C3_INPUT_ARGS):
++            raise RuntimeError(C3_REFUSAL)
++        _c3_impl_dir()
++        return
+     if cid not in (C1_ID, C2_ID):
+         raise RuntimeError("unknown --candidate-id: " + str(cid))
+     if getattr(args, "signal_snapshot", None):
+@@ -1055,7 +1156,10 @@
+     # C3 new-order gate. Call site is already after pos/pend continue.
+     # Does not read or write pos/pend. C3 absent -> original path.
+     if cb is not None and "c3" in cb:
+-        if _c3_load_wiring().combo_gate_c3_block(cb, li, t30):
++        if "wiring" in cb["c3"]:
++            if _c3_gate_memo(cb, li, t30):
++                return True
++        elif _c3_load_wiring().combo_gate_c3_block(cb, li, t30):
+             return True
+     for w in cb["uncomputable"].get(inst, ()):
+         if w["from_ms"] <= t30 and (w["to_ms"] is None or t30 < w["to_ms"]):
+@@ -1286,7 +1390,13 @@
+                    help="v1.23 opt-in: long leg max_slots (default None = adapter 24; original research uses 12)")
+     p.add_argument("--candidate-id", choices=CANDIDATE_IDS, default=None,
+                    help="v1.31 opt-in: run ONE registered candidate in place of its parent leg (C1_L02_K3 long horizon 3; C2_OPT01_D06 short distance cap 0.06; "
+-                        "C3_COMBO_BTC_REGIME refuses: DATA_UNAVAILABLE). Default None = both parents unchanged. Registered, not executed by the team.")
++                        "C3_COMBO_BTC_REGIME needs all six --c3-* inputs and C3_IMPL_DIR, else DATA_UNAVAILABLE). Default None = both parents unchanged. Registered, not executed by the team.")
++    p.add_argument("--c3-btc-4h", default=None, help="C3 only: normalized BTC-USDT-SWAP 4H JSON")
++    p.add_argument("--c3-btc-4h-size", type=int, default=None)
++    p.add_argument("--c3-btc-4h-sha256", default=None)
++    p.add_argument("--c3-manifest", default=None, help="C3 only: frozen contiguous-segment manifest JSON")
++    p.add_argument("--c3-manifest-size", type=int, default=None)
++    p.add_argument("--c3-manifest-sha256", default=None)
+     p.add_argument("--long-adapter-size", type=int, default=None)
+     p.add_argument("--long-adapter-sha256", default=None)
+     p.add_argument("--short-adapter-size", type=int, default=None)
+@@ -1304,6 +1414,10 @@
+     started_utc = datetime.now(TZ_UTC).isoformat()
+     args = parse_args(argv)
+     validate_candidate_args(args)  # v1.31: C3 / bad combinations refuse before any adapter or input is read
++    c3_inputs = None
++    if args.candidate_id == C3_ID:
++        c3_inputs = load_c3_inputs(args, _c3_parse_utc_ms(args.start_utc), _c3_parse_utc_ms(args.end_utc))
++    args._c3_inputs = c3_inputs
+     long_path = Path(args.long_adapter).expanduser().resolve()
+     short_path = Path(args.short_adapter).expanduser().resolve()
+     with OfflineGuard() as guard:
+@@ -1573,6 +1687,9 @@
+                 ctrl = {"global_max_slots": args.global_max_slots, "global_daily_loss_u": args.global_daily_loss_u,
+                         "same_inst_policy": args.same_inst_policy, "leg_sides": sides, "uncomputable": unc,
+                         "leg_day_offset_ms": LEG_DAY_OFFSETS[args.leg_daily_loss_day]}
++                c3i = getattr(args, "_c3_inputs", None)
++                if c3i is not None:
++                    ctrl["c3"] = {"bars": c3i["bars"], "manifest_runs": c3i["manifest_runs"], "wiring": c3i["wiring"], "counts": {}, "events": []}
+                 r = combo_sim(raw, bars, spec, ov_raw_ts=ov_raw, cands_pre=merged, max_lev_pre=max_lev,
+                               record_events=True, record_trades_detail=True, fill_mode="cross_1tick",
+                               delay_first_bar=FILL_MODES[fill], combo=ctrl)
+@@ -1617,10 +1734,17 @@
+                     "annotation_flags": flags,
+                     "gaps": gaps,
+                 }
++                if "c3" in ctrl:
++                    c3i = args._c3_inputs
++                    arms[name]["c3_gate"] = {"counts": dict(ctrl["c3"]["counts"]), "btc_4h_sha256": c3i["btc_4h_sha256"],
++                                             "manifest_sha256": c3i["manifest_sha256"], "manifest_runs_sha256": c3i["manifest_runs_sha256"],
++                                             "n_bars": c3i["n_bars"], "first_open_ms": c3i["first_open_ms"], "last_open_ms": c3i["last_open_ms"]}
+                 details[name] = {"counts": {"closed_trades": len(trades_out), "open_at_end": len(open_out)},
+                                  "closed_trades": trades_out, "open_at_end": open_out, "missing_funding_events_all": miss_out,
+                                  "combo_blocked_events": (r.get("_combo") or {}).get("blocked_events", []),
+                                  "order_log": ol}
++                if "c3" in ctrl:
++                    details[name]["c3_gate_events"] = ctrl["c3"]["events"]
+ 
+             after = {lbl: sha(p) for lbl, p in (("funding_db", src_db), ("cache_manifest", cache_manifest_path))}
+             if inv_path is not None:

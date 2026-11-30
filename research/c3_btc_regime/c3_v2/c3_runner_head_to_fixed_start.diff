@@ -1,0 +1,108 @@
+--- run_combo_l02_opt01_shared_backtest.py
++++ run_combo_l02_opt01_shared_backtest.c3_fixed_start_local.py
+@@ -109,6 +109,8 @@
+ import hashlib
+ import json
+ import sys
++import os
++import importlib.util
+ import time
+ import types
+ import socket
+@@ -734,6 +736,16 @@
+     """v1.31: candidate block recorded in scope / result / details; candidate_id None = both parents unchanged."""
+     if candidate_id is None:
+         return {"candidate_id": None, "mode": "PARENTS_UNCHANGED", "registration_doc": None}
++    if candidate_id == C3_ID:
++        return {
++            "candidate_id": C3_ID,
++            "mode": "C3_NEW_ORDER_REGIME_GATE_BOTH_LEGS",
++            "replaces_leg": None,
++            "sole_difference": None,
++            "parents": "both parent legs unchanged; C3 only filters NEW resting orders",
++            "pos_pend": "not read, not edited, not cancelled by C3",
++            "registration_status": "local runner wiring only; not an authorized historical run; not evaluable without frozen BTC 4H",
++        }
+     m = CANDIDATE_META[candidate_id]
+     return {"candidate_id": candidate_id, "mode": "REGISTERED_CANDIDATE_REPLACES_ONE_LEG", "replaces_leg": m["replaces_leg"],
+             "parent": m["parent"], "sole_difference": dict(m["sole_difference"]), "other_leg": "parent unchanged",
+@@ -742,8 +754,47 @@
+             "evidence_note": CANDIDATE_EVIDENCE_NOTE}
+ 
+ 
++C3_FROZEN_WIRING = {
++    "c3_btc_regime_fixed_start.py": "da95daebd73ad8d90992d4e3aa623cccdf08ad4132f7922eab6c71c5f551c318",
++    "c3_combo_wiring_fixed_start.py": "9979e9d997b40bf9ae6b5ce6e159edc04f799399c4d628b6ac06cdb6c035b987",
++}
++def _c3_impl_dir():
++    raw = os.environ.get("C3_IMPL_DIR")
++    if not raw:
++        raise RuntimeError("C3_IMPL_DIR is not set; refusing to guess a path or skip the C3 gate")
++    return Path(raw)
++
++
++def _c3_load_wiring():
++    d = _c3_impl_dir()
++    for name, exp in C3_FROZEN_WIRING.items():
++        p = d / name
++        if not p.is_file():
++            raise RuntimeError("C3 frozen file missing: " + name)
++        h = hashlib.sha256(p.read_bytes()).hexdigest()
++        if h != exp:
++            raise RuntimeError("C3 frozen file SHA-256 mismatch: " + name + " " + h)
++    import importlib.util
++    ds = str(d)
++    if ds not in sys.path:
++        sys.path.insert(0, ds)
++    p = d / "c3_combo_wiring_fixed_start.py"
++    spec = importlib.util.spec_from_file_location("c3_combo_wiring_fixed_start_frozen", p)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
+ def validate_candidate_args(args):
+-    """v1.31: refuse unusable candidate requests BEFORE any adapter or input is read."""
++    """v1.31: refuse unusable candidate requests BEFORE any adapter or input is read.
++
++    C3: BTC-USDT-SWAP 4H source, as-of series and EMA run start are still not frozen,
++    and no 4H warmup file has been acquired. Still raises DATA_UNAVAILABLE before any
++    adapter or input is read. Does not invent closes, does not seed EMA, does not
++    accept a substitute file as the frozen source, and does not authorize a historical run.
++    The new-order gate below is reachable only when a caller already built cb["c3"];
++    main() never does that for C3, because this function returns by raising.
++    """
+     cid = getattr(args, "candidate_id", None)
+     if cid is None:
+         return
+@@ -974,7 +1025,7 @@
+ def _combo_init(ctrl):
+     if ctrl is None:
+         return None
+-    return {
++    d = {
+         "global_max_slots": int(ctrl["global_max_slots"]),
+         "global_daily_loss_u": float(ctrl["global_daily_loss_u"]),
+         "same_inst_policy": ctrl["same_inst_policy"],
+@@ -985,6 +1036,9 @@
+         "events": [],
+         "preplace": {},
+     }
++    if "c3" in ctrl:
++        d["c3"] = ctrl["c3"]
++    return d
+ 
+ 
+ def _combo_block(cb, reason, li, inst, t30, extra=None):
+@@ -998,6 +1052,11 @@
+ 
+ 
+ def _combo_gate(cb, li, inst, t30, pos, pend, legs):
++    # C3 new-order gate. Call site is already after pos/pend continue.
++    # Does not read or write pos/pend. C3 absent -> original path.
++    if cb is not None and "c3" in cb:
++        if _c3_load_wiring().combo_gate_c3_block(cb, li, t30):
++            return True
+     for w in cb["uncomputable"].get(inst, ()):
+         if w["from_ms"] <= t30 and (w["to_ms"] is None or t30 < w["to_ms"]):
+             return _combo_block(cb, "uncomputable_window", li, inst, t30, {"window_reason": w["reason"]})
