@@ -2306,7 +2306,7 @@ def _run_cycle_locked(client, profile_key: str, dry_run: bool) -> Dict[str, Any]
             reserved_u += need_u
             result["placed"] += 1
             result["placed_clords"].append(cl_id)
-            log(f"  ✅ 已受理 [{cl_id}] {summary}")
+            log(f"  ✅ 已受理 [{cl_id}] {summary}", force_console=True)
         elif is_sync_explicit_reject(ord_res):
             intent["status"] = INTENT_REJECTED
             intent["reject"] = {"code": ord_res.get("code"), "sCode": ord_res["data"][0].get("sCode"),
