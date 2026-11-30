@@ -1496,39 +1496,12 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                       "verified_time_offsets": verified_time_offsets}
 
 
-def _report_known_fills_covered(entries: List[Dict[str, Any]], rows: List[Dict[str, Any]]) -> bool:
-    """True when every positive local fill matches a scanned position row.
-
-    A match is not full-period coverage. It only stops a known missing row from
-    being reported as a complete week/month total. Unfilled entries prove nothing.
-    """
-    for entry in entries:
-        qty = _f(entry.get("accFillSz"))
-        if qty is None or qty <= 0:
-            continue
-        inst = entry.get("instId")
-        created = int(entry.get("created_ms") or 0)
-        if not inst or created <= 0:
-            return False
-        matched = False
-        for row in rows:
-            opened = int(_f(row.get("cTime")) or 0)
-            if (row.get("instId") == inst and opened > 0
-                    and created - 5000 <= opened <= created + TTL_MS + 60_000):
-                matched = True
-                break
-        if not matched:
-            return False
-    return True
-
-
 def check_daily_realized_pnl(client, state: Dict[str, Any],
                              rec: Optional[Dict[str, Any]] = None, *,
                              report_begin_ms: Optional[int] = None) -> Tuple[bool, Optional[float], Dict[str, Any]]:
     """
     OPT01 家族台北當日已實現損益；所有權／數值／跨日基準未知時回傳 pnl=None。
-    回傳 (pnl_ok, attributed_pnl, detail)。日風控路徑在 pnl_ok=False 時給出 detail["halt_reason"]。
-    週月報表若發現已知成交對不上掃描列，只回 error 與未確認合計，不附 halt_reason。
+    回傳 (pnl_ok, attributed_pnl, detail)。detail["halt_reason"] 於 pnl_ok=False 時給出。
     """
     emit = log if report_begin_ms is None else (lambda *args, **kwargs: None)
     t0 = now_taipei().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -1735,10 +1708,6 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
         del marks[k]
     for k in [k for k, v in day_baselines.items() if begin_ms - int(v.get("begin_ms", begin_ms)) > 7 * DAY_MS]:
         del day_baselines[k]
-    if report_begin_ms is not None and not _report_known_fills_covered(entries, rows):
-        # Report only: do not attach halt_reason. Daily risk never enters this branch.
-        return False, None, {**detail, "matched": matched, "excluded": excluded,
-                             "error": "period_history_coverage_unverified", "booked_pnl": total}
     return True, total, {**detail, "matched": matched, "excluded": excluded, "positions": per_pos}
 
 
@@ -3038,6 +3007,15 @@ def _compute_periods(client, state, stamp_ms):
             ok, pnl, detail = check_daily_realized_pnl(client, state, rec, report_begin_ms=begin)
             # Period JSON must not carry the daily halt label. The daily call path is unchanged.
             detail = {k: v for k, v in detail.items() if k != "halt_reason"}
+            if ok:
+                # No credible coverage from Taipei Monday 00:00 / month-day 00:00 through now.
+                # A finished scan is not a verified week/month: empty history, unfilled local
+                # rows, a short final page, and rows that line up with known fills included.
+                # The removed instId+time-window matcher is not a pass. It ignored qty, side
+                # and posSide, and one row could satisfy many entries. Earlier errors stay.
+                detail["error"] = "period_history_coverage_unverified"
+                detail["booked_pnl"] = pnl
+                ok, pnl = False, None
             periods[key] = {**detail, "ok": ok, "pnl": pnl if ok else None,
                             "begin_ms": begin, "asof_ms": stamp_ms}
         except Exception as exc:

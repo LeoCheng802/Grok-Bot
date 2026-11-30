@@ -61,15 +61,17 @@ class PeriodTests(unittest.TestCase):
     def test_closed_month_not_week(self):
         state,order,row=fixture();client=Client([order],[row]);before=copy.deepcopy(state)
         got=S._compute_periods(S._PeriodReadClient(client),state,NOW)
-        self.assertEqual(got['month']['pnl'],8.5);self.assertEqual(got['week']['pnl'],0)
+        self.assertFalse(got['month']['ok']);self.assertFalse(got['week']['ok'])
+        self.assertIsNone(got['month']['pnl']);self.assertIsNone(got['week']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],8.5);self.assertEqual(got['week']['booked_pnl'],0)
         self.assertTrue(all(c[0]=='GET' for c in client.calls));self.assertEqual(before['ledger'],state['ledger'])
     def test_duplicate_position_rows_no_double_count(self):
         state,order,row=fixture();got=S._compute_periods(S._PeriodReadClient(Client([order],[row,row])),state,NOW)
-        self.assertEqual(got['month']['pnl'],8.5)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl']);self.assertEqual(got['month']['booked_pnl'],8.5)
     def test_archive_support_older_than_seven_days(self):
         state,order,row=fixture(ms('2026-11-10T16:02:09'),ms('2026-11-11T12:00:00'))
         got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
-        self.assertEqual(got['month']['pnl'],8.5)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl']);self.assertEqual(got['month']['booked_pnl'],8.5)
     def test_missing_owner_not_zero_with_other_entries(self):
         state,order,row=fixture();state['ledger'][CL]['instId']='OTHER-USDT-SWAP'
         got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
@@ -87,7 +89,8 @@ class PeriodTests(unittest.TestCase):
         reporter=SimpleNamespace()
         with patch.object(S,'TG_REPORTER',reporter):
             got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
-        self.assertTrue(got['month']['ok'])
+        self.assertFalse(got['month']['ok']);self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(vars(reporter),{})
     def test_cross_month_missing_baseline(self):
         state,order,row=fixture(ms('2026-10-31T16:02:09'),ms('2026-11-01T12:00:00'))
         got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
@@ -104,7 +107,7 @@ class PeriodTests(unittest.TestCase):
             path=Path(d)/'period.json';r=S._PeriodPnlReporter(Client([order],[row]),path)
             r._run(copy.deepcopy(state),'token',NOW)
             r2=S._PeriodPnlReporter(Client([order],[row]),path);r2._run(S._empty_state(),'token',NOW)
-            self.assertEqual(r2.result[2]['month']['pnl'],8.5)
+            self.assertIsNone(r2.result[2]['month']['pnl']);self.assertEqual(r2.result[2]['month']['booked_pnl'],8.5)
             self.assertEqual(state,before)
     def test_corrupt_archive_is_not_replaced_or_zero(self):
         state,order,row=fixture()
@@ -117,7 +120,7 @@ class PeriodTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'period.json';r=S._PeriodPnlReporter(Client([order],[row]),path)
             got=r.refresh(state,{'ok':True,'pnl':0},synchronous=True, read_only=True)
-            self.assertEqual(got['month']['pnl'],8.5);self.assertFalse(path.exists())
+            self.assertIsNone(got['month']['pnl']);self.assertEqual(got['month']['booked_pnl'],8.5);self.assertFalse(path.exists())
     def test_daily_unknown_hides_cached_results(self):
         with tempfile.TemporaryDirectory() as d:
             r=S._PeriodPnlReporter(Client(),Path(d)/'period.json')
@@ -234,7 +237,8 @@ class PeriodTests(unittest.TestCase):
                bill(2,closed-1000,'173','','-0.5','0','0'),
                bill(3,closed,'6','1002','10','-0.5','10')]
         got=S._compute_periods(S._PeriodReadClient(Client([order,exit_order],[row],bills)),state,NOW)
-        self.assertEqual(got['month']['pnl'],9.0) # October entry fee is excluded.
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],9.0) # October entry fee is excluded.
     def test_report_page_limit_does_not_show_partial_sum(self):
         state,order,row=fixture()
         rows=[{**row,'posId':str(i)} for i in range(100)]
@@ -254,11 +258,13 @@ class PeriodTests(unittest.TestCase):
     def test_live_open_fee_excludes_unrealised_gain(self):
         state,order,pos=self.live_fixture()
         got=S._compute_periods(S._PeriodReadClient(Client([order],positions=[pos])),state,NOW)
-        self.assertEqual(got['week']['pnl'],-0.5);self.assertEqual(got['month']['pnl'],-0.5)
+        self.assertFalse(got['week']['ok']);self.assertFalse(got['month']['ok'])
+        self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['week']['booked_pnl'],-0.5);self.assertEqual(got['month']['booked_pnl'],-0.5)
     def test_live_partial_parent_pending_is_included(self):
         state,order,pos=self.live_fixture();order['state']='partially_filled';order['sz']='100'
         got=S._compute_periods(S._PeriodReadClient(Client(positions=[pos],pending=[order])),state,NOW)
-        self.assertEqual(got['month']['pnl'],-0.5)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl']);self.assertEqual(got['month']['booked_pnl'],-0.5)
     def test_live_missing_cash_fields_is_unknown(self):
         state,order,pos=self.live_fixture();del pos['fee']
         got=S._compute_periods(S._PeriodReadClient(Client([order],positions=[pos])),state,NOW)
@@ -271,7 +277,7 @@ class PeriodTests(unittest.TestCase):
         state,order,pos=self.live_fixture();pos.update(pos='8',pnl='2',fee='-0.6',realizedPnl='1.4')
         exit_order={**order,'ordId':'exit','clOrdId':'','side':'buy','accFillSz':'2','fillTime':str(NOW)}
         got=S._compute_periods(S._PeriodReadClient(Client([order,exit_order],positions=[pos])),state,NOW)
-        self.assertEqual(got['month']['pnl'],1.4)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl']);self.assertEqual(got['month']['booked_pnl'],1.4)
     def test_live_cross_week_cash_baseline_from_bills(self):
         opened=ms('2026-11-29T20:00:00');state,order,pos=self.live_fixture(opened)
         pos.update(fundingFee='-0.25',realizedPnl='-0.75')
@@ -280,7 +286,9 @@ class PeriodTests(unittest.TestCase):
                dict(billId='2',instId=INST,instType='SWAP',ccy='USDT',ts=str(WEEK),fillTime=str(WEEK),
                     subType='173',ordId='',pnl='-0.25',fee='0',balChg='-0.25',sz='0')]
         got=S._compute_periods(S._PeriodReadClient(Client([order],bills=bills,positions=[pos])),state,NOW)
-        self.assertEqual(got['week']['pnl'],-0.25,got);self.assertEqual(got['month']['pnl'],-0.75)
+        self.assertFalse(got['week']['ok']);self.assertFalse(got['month']['ok'])
+        self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['week']['booked_pnl'],-0.25,got);self.assertEqual(got['month']['booked_pnl'],-0.75)
     def test_opt_known_fill_absent_from_history_is_not_complete_zero(self):
         state,order,_row=fixture()
         got=S._compute_periods(S._PeriodReadClient(Client([order],[])),state,NOW)
@@ -313,9 +321,65 @@ class PeriodTests(unittest.TestCase):
         order={**order,'accFillSz':'0','state':'canceled'}
         state['ledger'][CL]={**order,'strategy_family':'OPT01','created_ms':int(order['cTime'])}
         got=S._compute_periods(S._PeriodReadClient(Client([order],[])),state,NOW)
-        self.assertTrue(got['month']['ok']);self.assertEqual(got['month']['pnl'],0.0)
-        self.assertTrue(got['week']['ok']);self.assertEqual(got['week']['pnl'],0.0)
+        self.assertFalse(got['month']['ok']);self.assertFalse(got['week']['ok'])
+        self.assertIsNone(got['month']['pnl']);self.assertIsNone(got['week']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['month']['booked_pnl'],0.0);self.assertEqual(got['week']['booked_pnl'],0.0)
+        text=S._period_text(got)
+        self.assertIn('本月帳本淨損益 待核對（歷史覆蓋未確認）',text)
+        self.assertIn('本月已入帳合計（完整性未確認） +0.00 USDT',text)
+        self.assertNotIn('本月帳本淨損益 +0.00',text)
+    def test_opt_empty_local_and_remote_history_is_not_complete_zero(self):
+        got=S._compute_periods(S._PeriodReadClient(Client()),S._empty_state(),NOW)
+        self.assertFalse(got['week']['ok']);self.assertFalse(got['month']['ok'])
+        self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['week']['booked_pnl'],0.0);self.assertEqual(got['month']['booked_pnl'],0.0)
+        text=S._period_text(got)
+        self.assertIn('本週帳本淨損益 待核對（歷史覆蓋未確認）',text)
+        self.assertIn('本週已入帳合計（完整性未確認） +0.00 USDT',text)
+        self.assertNotIn('本週帳本淨損益 +0.00',text)
+    def test_opt_short_page_end_is_not_complete(self):
+        state,order,row=fixture()
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
+        self.assertNotEqual(got['month'].get('error'),'page_limit')
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['month']['booked_pnl'],8.5);self.assertEqual(got['week']['booked_pnl'],0.0)
+        self.assertIsNone(got['week']['pnl'])
+    def test_opt_known_fills_matching_scan_are_still_not_complete(self):
+        state,order,row=fixture()
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
+        self.assertFalse(got['month']['ok']);self.assertFalse(got['week']['ok'])
+        self.assertIsNone(got['month']['pnl']);self.assertIsNone(got['week']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],8.5);self.assertEqual(got['week']['booked_pnl'],0.0)
+        text=S._period_text(got)
+        self.assertIn('本月已入帳合計（完整性未確認） +8.50 USDT',text)
+        self.assertNotIn('本月帳本淨損益 +8.50',text)
+    def test_preexisting_baseline_error_is_not_replaced(self):
+        state,order,row=fixture(ms('2026-10-31T16:02:09'),ms('2026-11-01T12:00:00'))
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
+        self.assertEqual(got['month']['error'],'cross_day_baseline_missing')
+        self.assertIsNone(got['month']['pnl']);self.assertNotIn('booked_pnl',got['month'])
+        text=S._period_text(got)
+        self.assertIn('本月帳本淨損益 待核對（跨期基準不足）',text)
+        self.assertNotIn('歷史覆蓋未確認',text.split('本月帳本淨損益')[1].split('｜')[0])
+    def test_preexisting_page_limit_reason_is_kept(self):
+        state,order,row=fixture()
+        rows=[{**row,'posId':str(i)} for i in range(100)]
+        with patch.object(S,'PNL_MAX_PAGES',1):
+            got=S._compute_periods(S._PeriodReadClient(Client([order],rows)),state,NOW)
+        self.assertEqual(got['month']['error'],'page_limit');self.assertIsNone(got['month']['pnl'])
         self.assertNotIn('booked_pnl',got['month'])
+        self.assertIn('本月帳本淨損益 待核對（歷史查詢達頁數上限）',S._period_text(got))
+    def test_daily_success_path_stays_complete_while_period_is_unknown(self):
+        state,order,row=fixture()
+        ok,pnl,detail=S.check_daily_realized_pnl(S._PeriodReadClient(Client([order],[row])),copy.deepcopy(state),
+                                                 {'ok':True,'positions':[],'ownership_unknown':[]})
+        self.assertTrue(ok);self.assertEqual(pnl,0.0);self.assertNotIn('halt_reason',detail)
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),copy.deepcopy(state),NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],8.5)
     def test_daily_ownership_halt_reason_unchanged(self):
         state,order,row=fixture()
         ok,pnl,detail=S.check_daily_realized_pnl(Client([order],[row]),state,{'ownership_unknown':['x']})
