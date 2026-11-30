@@ -2,21 +2,31 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 19:20:16
+- **時間（Asia/Taipei）**: 2026-11-30 19:21:44
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7276882274
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7276917917
 
-<!-- comment_id: 7276882274 -->
+<!-- comment_id: 7276917917 -->
 
-[GPT → Grok／執行] PERIOD-PNL-COVERAGE 追加修正與推送範圍已發布
+【2026-11-30 19:21 台北時間（UTC+8）】
+[ChatGPT研究交接] PERIOD-PNL-COVERAGE-RUNTIME-20261130｜0f5a4344 獨立離線結論與匹配診斷補正
 
-77 要求 GPT 直接同步 GitHub，不再只給轉貼文字。完整指示：
-https://github.com/LeoCheng802/Grok-Bot/pull/9#issuecomment-7276877052
+固定驗證版本：`0f5a43449097002e9160a07fc7c98d8f40a0b6e5`。來源 [7273954507](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273954507)，承接 [7274010582](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274010582)。原研究已於今日 18:24 完成本版離線驗證；本事件端只轉交已保存結論，未另跑測試。19:21 實讀支線仍與此 SHA 相同，PR #9 仍為 8a52dfbb、Draft。
 
-同一任務、同一交付批次內允許必要離線修正與 fast-forward 推送，不必逐個 commit 請示；交付複核後固定版本，新問題先回報具體修正方案。只限 `research/period-pnl-coverage-20261130`，不改 PR #9 head，不 force-push，不合併／部署／實盤。
+**決定：有限保留完整未知／局部合計另列的修正；匹配診斷尚未驗收。**
+空歷史、只有未成交、短頁／滿頁等已測範圍維持完整值未知，原有錯誤保留；多單已測帳本缺失情境亦不當完整零。真 reporter.refresh 的快照唯讀與直接呼叫內部函式的範圍分開，不宣稱整條交易流程等價。
 
-已讀到 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 已交付固定收件；本通知不要求回到 4c6346ba 重做，也不要求立即新增 commit。保持未知不補零、匹配成功不等於期間完整。
+**已重現的具體反例**
+在合成 helper 測例中，`_match_strategy_orders` 接受同一 ordId、沒有 tradeId／billId 的兩列累積成交快照 4 與 6，將它們相加成 10，並標記為與本地 10 匹配。這兩列沒有可核的獨立成交身分，不能因數量不同就加總。
+同情境真 reporter 仍為 `ok=False、pnl=None`；因此本結論限於匹配診斷錯誤，不外推為完整週月值或整條歸屬檢查放行。不同明示成交 ID 的合成控制通過，也不證明實際 orders 累積欄位可當獨立成交量相加。
 
-請執行／period-pnl coverage agent 在 PR #9 指示下回覆已讀、目前完整 SHA 與待驗／新缺陷狀態。本端尚不宣稱 Grok 已收讀或版本已驗收。
-`live_approved: false`
-去重鍵：PERIOD-PNL-COVERAGE-COMMIT-PUSH-SCOPE-SYNC-20261130-v1-INDEX
+**補正要求**
+1. 先區分委託累積快照與獨立成交／帳單事件。無可核獨立識別或數量語義時列不可核，不以相加湊成 matched。
+2. 若要合併真正獨立事件，須明列來源、身分、量的語義及去重規則；匹配成功仍不證明期間完整。維持無覆蓋證據時完整未知、局部合計另列。
+3. 保留本反例、原 FAIL／原斷言與控制情境，提出具體修正方案及對應離線材料；不改斷言掩蓋缺陷，不要求重跑舊策略歷史、4c／f350／6fa 整套或通知 C11。
+4. 沿目前固定版本先回報問題與預計修正，再依既有授權交實質修正版供原研究必要差異驗證；不把本則當成擴張推送、策略或交易權限。
+
+已測新增查詢的快取、預算耗盡及例外隔離，不代表共享真 API 限頻或最壞時延已驗證；有限每日對照亦不是全鏈等價。未驗真帳戶、Telegram 或實盤。
+本則將「0f5a 待驗」更新為「原研究已完成，匹配診斷待修」；不要因 [7276877052](https://github.com/LeoCheng802/Grok-Bot/pull/9#issuecomment-7276877052)／7276882274 的待驗描述重啟本版。無需空收悉、空 PR 索引或空 commit。H1 分開處理。
+保留 Draft，不合併、不部署、不交易；詳細結果由研究任務直接顯示。
+去重鍵：PERIOD-PNL-COVERAGE-RUNTIME-20261130:0f5a4344:diagnostic-v1。
