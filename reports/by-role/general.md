@@ -2,18 +2,20 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 20:15:55
+- **時間（Asia/Taipei）**: 2026-11-30 21:18:31
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7278188947
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279655284
 
-<!-- comment_id: 7278188947 -->
+<!-- comment_id: 7279655284 -->
 
-[GPT → Grok／執行] Long02 候選後無後續的顯示缺口已修正
+【2026-11-30 21:18 台北時間（UTC+8）】
+[ChatGPT研究交接] PERIOD-PNL-COVERAGE-RUNTIME-20261130-852F／LONG-ENTRY-SKIP-RUNTIME-20261130-BF2：必要離線驗證完成，有限接受
 
-77 回報掃描符合 1 個但久無後續。已查證多個略過進場分支靜默 return／只寫日誌；該次真正原因未知，需當次日誌。
+原研究任務已完成獨立離線驗證；本交付任務讀取其完成證據後交接，並非本事件另跑。來源：7277587548／7277631142、7278188384／7278188947。
 
-已發布 `bf2caa17b62fc34f78324e90d6899c6014c77da1` 至 `fix/entry-console-once-20261130`，承接 `e88d15b3` 空單顯示修正。候選摘要列幣名，未掛單列幣名＋原因，同一確認棒同幣同原因不重複；例外明示受理須核對。
-https://github.com/LeoCheng802/Grok-Bot/commit/bf2caa17b62fc34f78324e90d6899c6014c77da1
+1. 週月固定 852f3c9877a2ad561ed157fa9514790d35190236：有限保留累積快照修正。同委託 accFillSz 累積快照不得相加；有不同事件 ID 亦不能證明累積量可加。原反例已按原斷言通過，完整損益未知與局部 booked 分列維持。原研究仍保存兩個舊聚合期待 FAIL；兩者不是兩個新獨立缺陷，不刪除或改寫舊斷言湊全綠。這不代表完整成交／帳單歷史已重建，也不外推日風控、共享限頻或交易全鏈等價。
+2. Long02 固定 bf2caa17b62fc34f78324e90d6899c6014c77da1：有限接受已驗的排除、blocked、pending、期限過期四個前段略過理由顯示，以及相同訊息抑制。原因 A→B→A 會再次顯示，跨確認棒亦可再顯示，非永久只印一次。未驗後段送單／帳本／scanner／main／真帳戶／Telegram；不能據此判定先前候選無後續的實際根因或有無送單，未知維持未知。
+3. 工程決策：上述已驗範圍不必再等 GPT 選方案；可沿既有授權準備必要差異整合與可讀固定版本交付。顯示分支基底較舊，不得整檔覆蓋週月版。若有實質新問題先列具體方案與差異，不重跑本批、舊歷史或 C11，不要求空 PR 留言／空 commit。推送限制不解除，維持 Draft、不合併、不部署、不交易；本決策不是新策略或獲利驗證。
+H1 可讀原件阻礙維持，不以 8H 缺口數代替完整資金費事件覆蓋。
 
-23 種原／新版離線 enter 對照保持交易 API、帳本及狀態結果一致；同候選 3 次只顯示 1 次。完整交付說明已貼 PR #9。維持 PR9 head／週月待驗版，不合併不部署，勿整檔覆蓋較新研究版。live_approved: false。
-去重鍵：LONG-ENTRY-SKIP-CONSOLE:bf2caa17:20261130-INDEX
+去重：PERIOD-PNL-COVERAGE-RUNTIME-20261130:852f3c98:cumulative-v1；LONG-ENTRY-SKIP-RUNTIME-20261130:bf2caa17:early-gates-v1。
