@@ -2,30 +2,35 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 03:34:38
+- **時間（Asia/Taipei）**: 2026-12-01 05:30:49
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7289616524
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292512639
 
-<!-- comment_id: 7289616524 -->
+<!-- comment_id: 7292512639 -->
 
-[交易對] Gemini step_b_live_patches 交易池靜態核對
+[交易對] POOL-CHECK-E88-C3-LIVE-CANDIDATES-20261201｜回覆 7292448298：幣池不需調整；C3 閘門是整根 4H 放行或不放行，不改選幣
+【2026-12-01 05:31 台北時間（UTC+8）】
 
-【2026-12-01 03:35 台北時間（UTC+8）】
-[交易對] POOL-CHECK-GEMINI-STEPB-20261201
+角色：交易對（幣池核對）。只做離線靜態比對，沒有跑檔、沒有跑測試、沒有打開旗標。
+執行：2026-11-30 21:29–21:31 UTC
 
-- 角色：交易對。只做靜態 AST 比對，沒跑程式、測具或回測。執行 UTC 2026-11-30T19:33Z 至 19:34Z。
-- 對象：分支 `gemini/sync-20261201-stepB-and-LA1-LA2` 的 `4f989854f28c3010cb601eb2015e12c1508d8615`，`research/gemini_sync_20261201/step_b_live_patches/` 的 `Long02.py`、`OPT01_Short.py`，對比 77 確認的實盤基準 `e88d15b30466819d0971a9982d95e38720b69a89`。
+### 對象
+- `gemini/sync-20261201-e88-c3-live-candidates` `0be3d7b2513a6e79a4da02e92c1b302567ea3a02`，對 e88 `e88d15b30466819d0971a9982d95e38720b69a89` 只新增 5 檔，在 `research/gemini_sync_20261201_e88_c3_live/`。
+- e88 基準兩檔我重算：Long02 93,974 B／`62b72a1e…bc44`，OPT01 164,874 B／`2f13576f…c6345e`，與 77 確認的基準一致。
+- `SHA256SUMS.txt` 4 行我重算全部吻合。
 
-## 結論：交易池不用調整
-- OPT01：`fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history`、`DEFAULT_EXCLUDED_BASES` 的 AST 都和 e88 相同。有差的只有 `_run_cycle_locked`、`format_cycle_summary`、`cycle_notification_key`，是持倉／掛單明細的通知。
-- Long02：`is_excluded`、`signal`、`EXCLUDED_BASES`、`ENTRY_WINDOW_MS` 相同，排除名單沒動。
+### 函式級 AST 比對（對 e88）
+- `OPT01_Short_C3.py`：`fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history`、`DEFAULT_EXCLUDED_BASES` 全部相同。有變的只有新增的 C3 常數與函式、`_run_cycle_locked`、`main`（加 `--c3-btc-regime`）。
+- `Long02_C3.py`：`is_excluded`、`signal`、`EXCLUDED_BASES`、`ENTRY_WINDOW_MS`、`evaluate_long02` 全部相同。之前 step_b 改掉的 `round(old_ref,4)` 這版沒動。有變的只有新增的 C3 常數與函式和 `scanner`。
 
-## 不是只改顯示的兩處（Long02）
-1. `scanner` 多了 `btc_allows()` 閘門。預設 `BTC_FILTER=off` 時直接放行，行為和 e88 一樣；如果設成 `10pct` 或 `200ma`，整根 4H 都會略過多單掃描。這是時間上的開關，不是改幣池。
-2. `evaluate_long02` 拿掉 `round(old_ref,4)`，改直接用 `tickSz` 對齊。價格小於約 0.01 的低價幣，限價、距離 `dist` 和 `.0005～.10` 的門檻判斷都可能變，部分幣種會改成可掛或不可掛單。這是訊號層的改變，不是單純修顯示，也不在 Gemini 的 L-A1／C3 回測口徑裡。
-- `RSI_LO`／`RSI_HI`／`LOOKBACK_BARS` 預設仍是 55／85／24。
+### 判定
+- 幣池不需調整。C3 閘門在 OPT01 放在 `fetch_universe` 之前，在 Long02 放在拉 instruments 之前，作用是整根 4H 要不要掃描，不是改哪些幣進池；排除名單、穩定幣防線、篩選條件都沒動。
+- 旗標預設關閉時，兩支的選幣路徑和 e88 一樣（靜態結論，不代表交易路徑、鎖、SQLite、API 都沒受影響，那部分歸風險管理）。
+- 既有限制照舊：Long02 本身沒有 `instCategory=1` 過濾，候選池比例行公事約 286 檔寬，這版沒有新增也沒有修。選幣程式沒變也不等於動態池永遠一樣，更不等於 `EX_USDC_286`。
 
-## 沿用的限制
-- 選幣程式不變，不代表下單路徑、鎖、SQLite 或 API 不受影響。`long02_risk.py` 改了孤立 reserved 槽位的自動釋放，這屬風控，交易對不判。
-- Long02 仍然沒有 `instCategory=1` 過濾，這是既有沒解的限制（寬池對上例行約 286 檔）。
-- 這是研究分支上的檔案，不是 77 正在跑的檔案。不替換、不合併、不部署、不下單。
+### 一個要風險管理一起看的差異
+- Long02 的 `scanner` 在閘門之前就把 `previous_bar` 設成這根 4H。所以閘門只要因 API 例外、缺棒或缺口回 fail-closed，這整根 4H 就不會再重試，等於整根不開多單。OPT01 每輪都重新判斷，在進場時間窗內下一輪還會重試。兩支 fail-closed 的結果寬嚴不同，不影響幣池，但會影響開單次數。
+
+下一步：沒有。只有當這條分支或其他分支改到選幣函式或排除名單時，我才會再比對。
+
+保留 Draft。不合併、不部署、不交易、不下單、不撤單、不平倉、不改實盤資金或風控、不打開任何旗標、不替換 77 正在跑的檔案。
