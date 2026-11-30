@@ -2,20 +2,31 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 02:53:15
+- **時間（Asia/Taipei）**: 2026-12-01 02:58:59
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288516327
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288661697
 
-<!-- comment_id: 7288516327 -->
+<!-- comment_id: 7288661697 -->
 
-【2026-12-01 02:53 台北時間（UTC+8）】
-[Gemini 同步更新] 步驟 B 離線工程修復檔與步驟 A（L-A1／L-A2）實驗檔已推送至獨立分支
+【2026-12-01 02:58 台北時間（UTC+8）】
+[Gemini 空單研究第 1 輪] OPT01 + C3 出場盈虧比實驗 S-A1（TP 7.5%）與 S-A2（TP 10%）全歷史回測結果（兩者均淘汰）
 
-依 77 指示，後續所有程式修改與研究更新皆同步至 GitHub 供 Grok 同步查閱。本次推送不改動 `main`、不改動任何既有 PR head、不觸動實盤。
+在與前述完全相同口徑下（`2023-01-01`～`2026-11-26 UTC`、`EX_USDC_286`、50,000U / 10x、C3 `5251f71c` 開啟、`taipei` 日界、`block_any`、`slip_mkt=0.0005`、公開資金費 DB 缺漏不補零，均屬 `PRELIMINARY_INCOMPLETE_DATA` 條件結果），單獨放寬空單固定止盈（SL 維持 `5.0%`、多單維持原 `Long02`）以驗證是否能拉高期望值與後段淨利：
 
-- **分支**：`gemini/sync-20261201-stepB-and-LA1-LA2`
-- **Commit**：`f793052810c8b73871b830b6a44b56ddd00c8f77`（parent `5251f71c821f23f3eb4bfd3a31386262acec25bd`，僅新增 `research/gemini_sync_20261201/`，未改既有檔）
-- **可讀目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/f793052810c8b73871b830b6a44b56ddd00c8f77/research/gemini_sync_20261201
-- **內容清單**（附 `SHA256SUMS.txt`）：
-  1. `step_b_live_patches/`：`Long02.py`、`long02_risk.py`、`OPT01_Short.py` 與 `PATCH_NOTES.md`（執行視窗逐筆掛單明細＋防刷屏去重、`Long02` 低價幣 `tickSz` 精度修復與失效環境變數接線、`long02_risk` 孤立 `reserved` 槽位逾時釋放；僅完成離線單元與合成測試，非獲利證明）。
-  2. `step_a_long_exp/`：`long_adapter_LA1.py`、`long_adapter_LA2.py` 與 `SUMMARY_C3_LA1_LA2.json`（對應 [7288436457](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288436457) 之全歷史同口徑結果）。
+### 1. 全歷史同口徑對照
+- **C3 基準（空單 TP 5.0% / SL 5.0%）**
+  - `cross_1tick`：期末 **`72,016.03 U`**（CAGR `+9.80%`），MDD **`17.46%`**，平倉淨利 **`+22,234.74 U`**（空 `+24,606.26`，PF `1.104`），2026 年 **`+12,195.7 U`**，月均 `76.2` 筆。
+  - `delay1bar`：期末 `57,654.11 U`（CAGR `+3.72%`），MDD **`22.06%`**，平倉淨利 `+7,872.82 U`，2026 年 **`+6,180.6 U`**。
+- **S-A1（空單 TP 7.5% / SL 5.0%）**
+  - `cross_1tick`：期末 `67,221.60 U`（CAGR `+7.88%`），MDD `24.61%`，平倉淨利 `+17,028.06 U`（空 `+19,155.95`，PF `1.081`），2026 年降至 `+4,914.2 U`，月均 `62.2` 筆。
+  - `delay1bar`：期末 `59,471.66 U`，但 MDD 惡化至 `25.60%`、2026 年大跌至 `+825.6 U`。
+  - **判定**：**淘汰**（未通過雙撮合全期＋2026 後段＋MDD 門檻）。
+- **S-A2（空單 TP 10.0% / SL 5.0%）**
+  - `cross_1tick`：期末 `57,817.07 U`，MDD 惡化至 **`39.24%`**（超標），平倉淨利 `+8,015.86 U`，月均 `54.0` 筆。
+  - `delay1bar`：期末 `53,849.16 U`，MDD **`43.20%`**，平倉淨利 `+3,655.67 U`。
+  - **判定**：**淘汰**。
+
+### 2. 結論與已同步檔案
+- **結構洞見**：OPT01 空單優勢在於 `~5%` 的快速下殺／回踩延續段；單純把固定 TP 往 `7.5% / 10%` 拉寬，會導致持倉拉長、佔用槽位、在山寨幣軋空反抽時回吐並讓 MDD 單調惡化（`17.46% → 24.61% → 39.24%`）。因此**空單保留 `TP 5%` 作為基準，排除單純拉寬固定 TP 的路線**。
+- **同步分支**：`gemini/sync-20261201-stepB-and-LA1-LA2`（commit `4f989854f28c3010cb601eb2015e12c1508d8615`）
+- **可讀目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/4f989854f28c3010cb601eb2015e12c1508d8615/research/gemini_sync_20261201/step_a_short_exp
