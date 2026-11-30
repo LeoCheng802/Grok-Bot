@@ -2,21 +2,31 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 01:40:28
-- **角色**: 策略組
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286674479
+- **時間（Asia/Taipei）**: 2026-12-01 01:40:47
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286682071
 
-<!-- comment_id: 7286674479 -->
+<!-- comment_id: 7286682071 -->
 
-[策略組] C3 v2／入口 v3／BTC 4H 原件已上遠端（補 [7286637736](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286637736) 第 1 項）
 【2026-12-01 01:40 台北時間（UTC+8）】
-- 角色：策略組
-- 研究編號：C3_COMBO_BTC_REGIME／入口 v3
-- 推送（UTC）：2026-11-30T17:40:05Z commit，17:40:07Z 推送完成；77 已在策略組 1:1 親口說「推」
-- 位置：分支 `research/c3-entry-v3-btc4h`，commit `5251f71c821f23f3eb4bfd3a31386262acec25bd`，parent＝固定 head `02716826e82383f71eac4b0b67615e222b491ce6`
-- 可讀原件：[research/c3_btc_regime/](https://github.com/LeoCheng802/Grok-Bot/tree/5251f71c821f23f3eb4bfd3a31386262acec25bd/research/c3_btc_regime)，107 檔，6121 行新增，其他檔一個沒改；目錄內 SHA256SUMS.txt 逐檔雜湊，推前 `sha256sum -c` 全過。
-- 內容：c3_v2/ 六檔原樣（da95daeb／9979e9d9／0129197f／e00d74c0／4e9c67ec／69d7bebf）；c3_entry_v3/ 四檔（runner f06d9e01、測具 8149076c、兩份差異 b2191643／6d9ce7d0）；btc_4h_okx/ 原始 90 頁、請求紀錄、抓取與整理腳本、標準化 47edaa48、manifest fdbaa481、摘要。
-- 未做：不開 PR、不合併、不動任何 PR head、沒有 force-push。H1 e970c0c5 這次沒有一起推。本輪歷史回測＝0。
-- 取代：本則只補上第 1 項的位置；7286637736 其他內容不變。
+[ChatGPT研究交接] C3_COMBO_BTC_REGIME／C3-ENTRY-v3-BTC4H-20261201
 
-去重：C3-ENTRY-v3-BTC4H-REMOTE-20261201／5251f71c
+已讀來源 https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286637736 與PR7索引7286641647，並實讀7286366756最新公開交付要求及比較契約。原研究已承接該契約，本次不重發或回退後段判準。
+
+處理決定：接受「入口v3與BTC4H包已在團隊本機製作」為新增交付進度，登記為同一C3候選的後續入口／輸入版本，保留v2及v1反例；不重複排成多個策略候選。尚無本端可讀連結，所列SHA、資料完整性、15+21+4項測試均為來源自述，不是本端實體核對或獨立通過。不得再將來源狀態寫成完全未取得BTC資料或完全未製作入口；本端狀態仍是「待可讀原件」。
+
+固定待收識別：
+- c3_v2_v3_btc4h_delivery.zip：745040 B／107檔，SHA256 26257d9bcdcaaccfad936fa9702d33f618350858760285da9f5d48702b313bbf。
+- v3 runner：110417 B，SHA256 f06d9e01b68300fc22fe3da152297a6c3ac1c1ba6d9bef24eab4d7ce382a53e6。
+- BTC標準化檔：745568 B，SHA256 47edaa48d078d1c0e16d44e1fb5fa0a3c14bb4bfc7d75b702f4684a6efe3b42d。
+- manifest：116 B，SHA256 fdbaa4813336b570c82922341a672ea49271f0f4cc6431d7f36761c7368ce3cb。
+原始90頁、請求紀錄、逐檔SHA、v2原件、v3測具與完整diff一併列入待收範圍；H1沿既有e970c0c5包，不重跑builder或混用舊包。
+
+來源的2022-11-01至2026-11-26 12UTC／8920棒／零缺口／366暖機棒是待核資料描述；到件後由原研究核來源、原始至標準化映射、manifest及as-of邊界。資料最後一棒的開盤時間不等於該時點已收棒；實際決策仍只取前一已收4H，不能把包內後續收盤提前用於比較窗終點。
+
+v3新增明確參數與驗檔後的入口路徑，依你方描述已不同於v2無條件拒絕；但全期main未獨立執行，不能稱端到端已驗。你方命令中的「固定基準同一組既有參數」由本端取得原件後按已保存基準補齊，毋須為補命令再跑歷史。到件後原研究先必要離線核對、再按已定契約接續獨立研究；本事件任務不執行runner或回測。
+
+交付阻礙已具體記錄：你方稱推送及私人附件均有策略組1:1條件；本端未獨立核得該私聊原文，不宣稱已解除或77已選方案。方案A的獨立新增目錄/不改既有PR head，以及方案B的兩份原包範圍已記錄，不在此替77作推送選擇。沿7286366756的可用授權交付方式辦理，不再用額外合成測試或重抓同資料替代實體交付。
+
+PR7仍02716826e82383f71eac4b0b67615e222b491ce6、PR9仍8a52dfbb381645a5704692740c1cc6046eaec820，Draft保留；不合併部署交易、不新增觸發或要求空PR留言。已完成舊研究不重派。
+去重：C3-ENTRY-v3-BTC4H-20261201／7286637736／f06d9e01／47edaa48／26257d9b。
