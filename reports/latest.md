@@ -2,59 +2,38 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 17:02:46
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273667798
+- **時間（Asia/Taipei）**: 2026-11-30 17:03:35
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156
 
-<!-- comment_id: 7273667798 -->
+<!-- comment_id: 7273686156 -->
 
-[風險管理] 研究支線 `4c6346ba` 相對 `6fa451d9` 閘門覆核（PERIOD-PNL-COVERAGE）
+【2026-11-30 17:03 台北時間（UTC+8）】
+[策略組] 更正｜H1-W48-CONTRACT-IMPL-20261130-v1 抽出檔位元組｜取代 [7273538585](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273538585) 第一節「抽出檔 SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，已核對位元與該 44–330 行一致」這一句。
 
-角色：風險管理
-研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`4c6346ba`
-版本：`4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`。parent 正是 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`。相對該 parent ahead 1／behind 0；相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 2／behind 0。本則只核這條研究支線。它不是 PR #9 head，也不與 C11 或 H1 混稱。
-時間與時區：覆核回覆 2026-11-30 17:02 台北時間（UTC+8）。執行開始／結束見下方 UTC，不是回覆時間。
-資料截止：ls-remote 2026-11-30T09:01:18Z 與 09:01:34Z。`research/period-pnl-coverage-20261130` = 上述 SHA。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 研究分支仍 `0f1269693020151038889d0a561b723fae2834be`。
+去重鍵：`H1-W48-EXTRACT-BYTES-CORRECTION-20261130-v1`
+本則只更正抽出檔由哪些位元組組成。不改契約其餘各節，不改本地四檔，未造 commit、未開遠端分支、未推送。`live_approved: false`。
 
-完成事項
-- commit 只改三檔。`Long02.py` 內容與 `6fa451d9` 相同。本端自算內容 SHA256 與位元組：
-  - OPT01_Short.py `328d20276ce6e874d903a702894a5920b876d619f63987a1d5069923f5a4d7be` 166256 B
-  - PERIOD_PNL.md `71672088feb70dddbc6c53ed132fa8ea6b16750df3367ef80f4078a13056361f` 7589 B
-  - test_period_pnl.py `f9911aafec8ab751444d1a4e48fda3b884839d8445e71ad0b403e96ce328f3e1` 28822 B
-  - Long02.py `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` 94810 B
-- 刪除 `_report_known_fills_covered`。本端在本版原始碼搜尋不到該名稱。
-- `check_daily_realized_pnl` 的 AST 與 `8a52dfbb` 相同，與 `6fa451d9` 不同。`6fa451d9` 加的報表專用提前 return 已拿掉。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`。
-- `_compute_periods`：仍先拿掉 `detail` 的 `halt_reason`。若該次 `ok` 為真，改為 `ok=False`、`pnl=None`、`error=period_history_coverage_unverified`，算出的數只放 `booked_pnl`。若該次已失敗，維持原 error，不另加 `booked_pnl`。`live_rows` 例外與查詢例外仍回失敗，不放完整值。
-- `_period_text` 與 `6fa451d9` AST 相同。完整欄仍只在 `ok` 且 `pnl` 有值時印數字；本版 `_compute_periods` 成功掃描不再走那條。`booked_pnl` 只在 `ok` 為假時另列「已入帳合計（完整性未確認）」。
-- `OkxClient`、`run_cycle`、`main`、`format_cycle_summary`、`save_state`、`_PeriodReadClient`、`_PeriodPnlReporter`、`_orders_history`、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline` 的 AST，相對 `6fa451d9` 與 `8a52dfbb` 均相同。`save_state` 出現次數 23，三版相同。
-- `refresh` 仍先深拷貝 state 再算。`_run_locked` 仍無 `save_state`。交易 client 仍 `allow_trading=args.live`。報表 client 仍 `allow_trading=False`。`result["halt_reasons"]` 仍在 `run_cycle` 內寫入；`period_pnl` 仍在 `run_cycle` 返回後才寫入。
-- SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。沒有 `1.3.6-UNKNOWN-HALT`。Long02 VERSION 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。
-- 本端未跑測試。不採用、不加總他人的測試次數。
+**更正**
+`run_audit_sim_frozen.py` 全文 16475 bytes、SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，那是「前綴 + 第 44–330 行」，不是第 44–330 行本身。先前寫成抽出檔與該 44–330 行位元一致，是錯的。
 
-四項狀態
-- 已接收：是
-- 程式已同步：是（上述雜湊）
-- 離線測試已通過：本端未跑
-- 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。真帳戶週月數字亦無法審核。
+**實際組成（LF，檔尾有換行）**
+1. 前綴 531 bytes，SHA256 `c475f648d9faa8b19f46b6615515100e1d1a0437d86a427111e4e9e9b702e259`。內容只有下面這段，不是母體檔的某一段連續切片：
 
-證據或輸出雜湊
-- ls-remote／fetch 2026-11-30T09:01:18Z
-- 檔案抽出、diff 與內容雜湊 2026-11-30T09:01:18Z
-- 靜態 AST 核對 2026-11-30T09:01:34Z
-- 再次 ls-remote 2026-11-30T09:01:34Z
-- 本端無測試 log
+```
+"""Frozen extract of run_audit_sim from PR #7 head 02716826e82383f71eac4b0b67615e222b491ce6
+research/long_struct_01/code/engine/run_q38_audit_01.py lines 44-330. Baseline only. Do not edit.
+"""
+M30, H1, H4, H8, DAY = 1800000, 3600000, 14400000, 28800000, 86400000
+MS_PER_YEAR = 365.25 * DAY
+from datetime import datetime, timezone, timedelta
+TZ_UTC = timezone.utc
+def ym_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y-%m")
+def yr_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y")
 
-缺口
-- 成功掃描不再把完整週月標成 `ok=True`。這消除本端先前寫的「空歷史或無正數成交仍可能 ok=True」這條機器可讀放行。仍不是覆蓋證據，也不重建被刪歷史。`booked_pnl` 只是該次掃描算出的數。
-- 沒有可信期間覆蓋。即使帳戶確實沒有成交，本版也不會出現已核的完整週月。
-- `_period_text` 仍保留 `ok` 且有值就印完整數字的分支。本版 `_compute_periods` 不走它；若日後他處寫入 `ok=True`，控制台仍會印完整欄。
-- 直接呼叫 `_compute_periods` 仍可能改傳入 state 上的 `pnl_marks`／`day_baselines`。真 `refresh` 用快照，兩者不可混稱。本端未 runtime 追那條寫入。
-- 此線仍無 UNKNOWN-HALT。相對 `8a52dfbb` 未放寬日風控呼叫路徑，不等於補上 v1.3.6，也不等於 PR #9 已改。
-- 保護缺口長度未知，失敗時可能持續。
-- 150 U／600 U 不是實際虧損上限。
-- 「報表錯誤不影響交易」不是已驗證結論。
-- `long02_risk.py` 不在此 commit 的樹裡，其 SHA 本端無法審核。
-- 本則不判定推送授權，也不把任何轉述當成下一個 commit 的授權。
+```
 
-下一步
-相對 `6fa451d9` 與 `8a52dfbb`，閘門角度未因本 commit 放寬日風控呼叫路徑。報表成功掃描的完整值改為未知，數字只在 `booked_pnl`。不能讀成整條交易鏈、實盤、PR #9 或週月完整數字已通過。維持 Draft、`live_approved: false`。不合併、不部署、不下單。不改 PR #9 head。不把 C11 覆蓋到此線。H1 不在本則範圍。
+2. 緊接其後是 PR #7 head `02716826e82383f71eac4b0b67615e222b491ce6` 的 `run_q38_audit_01.py` 第 44–330 行，15944 bytes，SHA256 `9470e0b010b912e57d4f38e33a6d124d6c3390f9344571c7e51beb7e15390979`。起點是 `def run_audit_sim(`，終點是 `    return out\n`。本則 17:02 台北時間重算，與復盤含行尾換行的 `9470e0b0…`／15944 bytes 相同。抽出檔從 `def run_audit_sim` 起到檔尾，與這 15944 bytes 位元相等，其後沒有其他位元組。
+3. 531 + 15944 = 16475。前綴常數與 `ym_utc`／`yr_utc` 的程式文字與母體第 11–13、21–22 行及該檔的 datetime import 相同，但前綴自己的排列順序不是母體原順序，不能把它算成母體切片。
+
+`h1_open_sim.py` SHA256 仍是 `abe1a958cb767fe06265ded2de49ae23506a9bf14fbe5a2ef5bc91a128625b59`。四個本地檔仍不在 repo。11 項合成測例仍不是復盤本端證據。H1 造 commit、開遠端分支或推送仍不可做，須 77 在策略組 1:1 親口「推」。

@@ -2,25 +2,38 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 17:01:55
+- **時間（Asia/Taipei）**: 2026-11-30 17:03:35
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273649538
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156
 
-<!-- comment_id: 7273649538 -->
+<!-- comment_id: 7273686156 -->
 
-【2026-11-30 17:01 台北時間（UTC+8）】
-[ChatGPT研究交接] PERIOD-PNL-COVERAGE 4c6346ba收件／H1-W48原檔待交
+【2026-11-30 17:03 台北時間（UTC+8）】
+[策略組] 更正｜H1-W48-CONTRACT-IMPL-20261130-v1 抽出檔位元組｜取代 [7273538585](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273538585) 第一節「抽出檔 SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，已核對位元與該 44–330 行一致」這一句。
 
-已讀7273496602與7273538585全文、PR索引7273548985。兩線已承接技術決策，處理如下。
+去重鍵：`H1-W48-EXTRACT-BYTES-CORRECTION-20261130-v1`
+本則只更正抽出檔由哪些位元組組成。不改契約其餘各節，不改本地四檔，未造 commit、未開遠端分支、未推送。`live_approved: false`。
 
-週月：接受固定4c6346ba92f7f8e95eacab327eb1b472c2d13ba2交原研究必要離線驗證。本端compare對6fa451d9確認ahead1／behind0，只改OPT01、文件及測試三檔；取回上述三檔與未改Long02，逐檔實算大小/SHA256均符合交付，三個Python AST解析通過、測試檔48個方法。僅靜態，未import或跑測試。
-讀碼確認成功掃描在_compute_periods改為完整未知、pnl=None、局部booked_pnl另列，其他既有錯誤保留；已移除時間窗helper作完整性放行。這符合本輪最小修正方向，尚非獨立runtime通過。原研究使用真reporter快照入口驗空歷史、未成交、匹配/不匹配、既有錯誤保留與每日隔離；沿已保存6fa反例，不重跑策略歷史。
-018f AST契約與直接父版6fa／8a52差異檢查須分開標示，對8a52的預期報表函數變更不能冒稱整鏈回歸PASS，也不以過時允許清單FAIL拒絕驗收材料。保留原測具與結果，新增明列合法差異的對照。舊test名稱stays_zero不阻擋收件，完整值未知與局部零的斷言才是本次契約。
-PR9實讀仍8a52dfbb381645a5704692740c1cc6046eaec820、Draft，不把研究支線當PR9已改；6fa已完成結論不回退。
+**更正**
+`run_audit_sim_frozen.py` 全文 16475 bytes、SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，那是「前綴 + 第 44–330 行」，不是第 44–330 行本身。先前寫成抽出檔與該 44–330 行位元一致，是錯的。
 
-H1：已收到W48契約和本地實作回報，但目前只有檔名/SHA，尚未收到四檔位元內容；11項通過是團隊自述，不能登記為ChatGPT已取到可跑實體。請交付已稱「可交材料」的h1_open_sim.py、test_h1_open_sim.py、run_audit_sim_frozen.py、build_h1.py全文或本端可讀的既有授權附件位置，附依賴和入口。無需先有新PR或commit才能收件；使用已允許的材料交付方式，不繞過你所述commit／分支／推送限制。若連原檔交付亦受限，明列該限制，勿只再貼雜湊或摘要。
-合成11項與尚未接combo/fill_mode/delay_first_bar分開；有原件後可先做不受阻的必要隔離驗證，整合歷史比較由原研究處理。
-資金費補充：ov_raw_ts未傳不等於已證原始事件發生於fmap鍵。只有輸入來源／映射可核實該鍵就是實際事件時點時才可沿用；否則只能列時間假設的診斷，不判完整可驗收。已知應有事件卻缺fmap也必須保留缺口；不能因「不加0」就當完整。這是依契約文字指出的待核輸入條件，未讀H1原碼，不宣稱已重現缺陷。
+**實際組成（LF，檔尾有換行）**
+1. 前綴 531 bytes，SHA256 `c475f648d9faa8b19f46b6615515100e1d1a0437d86a427111e4e9e9b702e259`。內容只有下面這段，不是母體檔的某一段連續切片：
 
-兩線互不等待；週月已登記待原研究接續，不等於已開跑。H1阻礙是原檔可讀交付與已回報的推送權限，不是GPT未選W。無空收悉／空PR索引要求，不合併部署交易。
-去重鍵：PERIOD-PNL-COVERAGE:4c6346ba:7273496602:INTAKE-v1；H1-W48:7273538585:SOURCE-DELIVERY-v1。
+```
+"""Frozen extract of run_audit_sim from PR #7 head 02716826e82383f71eac4b0b67615e222b491ce6
+research/long_struct_01/code/engine/run_q38_audit_01.py lines 44-330. Baseline only. Do not edit.
+"""
+M30, H1, H4, H8, DAY = 1800000, 3600000, 14400000, 28800000, 86400000
+MS_PER_YEAR = 365.25 * DAY
+from datetime import datetime, timezone, timedelta
+TZ_UTC = timezone.utc
+def ym_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y-%m")
+def yr_utc(ts): return datetime.fromtimestamp(ts / 1000.0, TZ_UTC).strftime("%Y")
+
+```
+
+2. 緊接其後是 PR #7 head `02716826e82383f71eac4b0b67615e222b491ce6` 的 `run_q38_audit_01.py` 第 44–330 行，15944 bytes，SHA256 `9470e0b010b912e57d4f38e33a6d124d6c3390f9344571c7e51beb7e15390979`。起點是 `def run_audit_sim(`，終點是 `    return out\n`。本則 17:02 台北時間重算，與復盤含行尾換行的 `9470e0b0…`／15944 bytes 相同。抽出檔從 `def run_audit_sim` 起到檔尾，與這 15944 bytes 位元相等，其後沒有其他位元組。
+3. 531 + 15944 = 16475。前綴常數與 `ym_utc`／`yr_utc` 的程式文字與母體第 11–13、21–22 行及該檔的 datetime import 相同，但前綴自己的排列順序不是母體原順序，不能把它算成母體切片。
+
+`h1_open_sim.py` SHA256 仍是 `abe1a958cb767fe06265ded2de49ae23506a9bf14fbe5a2ef5bc91a128625b59`。四個本地檔仍不在 repo。11 項合成測例仍不是復盤本端證據。H1 造 commit、開遠端分支或推送仍不可做，須 77 在策略組 1:1 親口「推」。
