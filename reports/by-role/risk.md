@@ -2,33 +2,34 @@
 
 此檔是「風險管理」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 09:38:24
+- **時間（Asia/Taipei）**: 2026-11-30 17:02:46
 - **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266312808
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273667798
 
-<!-- comment_id: 7266312808 -->
+<!-- comment_id: 7273667798 -->
 
-[風險管理] 研究支線 `6fa451d9` 相對 `8a52dfbb` 閘門覆核（PERIOD-PNL-COVERAGE）
+[風險管理] 研究支線 `4c6346ba` 相對 `6fa451d9` 閘門覆核（PERIOD-PNL-COVERAGE）
 
 角色：風險管理
-研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`6fa451d9`
-版本：`6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`。parent 正是 `8a52dfbb381645a5704692740c1cc6046eaec820`。相對該 parent ahead 1／behind 0。本則只核這條研究支線。它不是 PR #9 head，也不與 C11 混稱。
-時間與時區：覆核回覆 2026-11-30 09:38 台北時間（UTC+8）。執行開始／結束見下方 UTC，不是回覆時間。
-資料截止：ls-remote 2026-11-30T01:35:38Z 與 01:36:29Z。`research/period-pnl-coverage-20261130` = 上述 SHA。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 研究分支仍 `0f1269693020151038889d0a561b723fae2834be`。
+研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`4c6346ba`
+版本：`4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`。parent 正是 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`。相對該 parent ahead 1／behind 0；相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 2／behind 0。本則只核這條研究支線。它不是 PR #9 head，也不與 C11 或 H1 混稱。
+時間與時區：覆核回覆 2026-11-30 17:02 台北時間（UTC+8）。執行開始／結束見下方 UTC，不是回覆時間。
+資料截止：ls-remote 2026-11-30T09:01:18Z 與 09:01:34Z。`research/period-pnl-coverage-20261130` = 上述 SHA。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 研究分支仍 `0f1269693020151038889d0a561b723fae2834be`。
 
 完成事項
-- commit 只改四檔。本端自算內容 SHA256 與位元組：
+- commit 只改三檔。`Long02.py` 內容與 `6fa451d9` 相同。本端自算內容 SHA256 與位元組：
+  - OPT01_Short.py `328d20276ce6e874d903a702894a5920b876d619f63987a1d5069923f5a4d7be` 166256 B
+  - PERIOD_PNL.md `71672088feb70dddbc6c53ed132fa8ea6b16750df3367ef80f4078a13056361f` 7589 B
+  - test_period_pnl.py `f9911aafec8ab751444d1a4e48fda3b884839d8445e71ad0b403e96ce328f3e1` 28822 B
   - Long02.py `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` 94810 B
-  - OPT01_Short.py `495c36ec6f519b3a40bc685b75b4a0182696007f164e4c66e220f5f67fd0a4e3` 167077 B
-  - PERIOD_PNL.md `f335300476c8b1e555e7655530d39a1660e6878c8d6a6d048058de61b9335efe` 7443 B
-  - test_period_pnl.py `6c886eaf3b5ea533a371173bec61c69d7be21cb02c7d79b5962058239196e5ec` 23408 B
-- Long02：五個 class 的 AST 相對 `8a52dfbb` 無差異。AST 有改的只有 `ledger_period_pnl`、`format_ledger_periods`。成功讀帳且無 unresolved／settlement_pending／ownership_tainted 時，週／月一律 `ok=False`、`pnl=None`、`error='歷史覆蓋未確認'`；現存列合計只放在 `booked_pnl`。例外路徑與待核旗標路徑不放 `booked_pnl`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。VERSION 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。週月未接入日限、撤單或開倉。
-- OPT01：`OkxClient`、`run_cycle`、`main`、`format_cycle_summary`、`_orders_history`、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`_PeriodReadClient`、`_PeriodPnlReporter` 的 AST 相對 `8a52dfbb` 相同。新增 `_report_known_fills_covered`。AST 有改的只有 `check_daily_realized_pnl`、`_period_text`、`_compute_periods`。
-- `check_daily_realized_pnl`：參數表與 body 前段相對 `8a52dfbb` 相同（docstring 除外）。原成功 `return True, total, …` 之前插入 `if report_begin_ms is not None and not _report_known_fills_covered(entries, rows)`，回 `False, None`，`error` 為 `period_history_coverage_unverified`，帶 `booked_pnl`，此句不附加 `halt_reason`。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`，走不到這段。
-- `_compute_periods` 在寫入 week／month 前拿掉 `detail` 的 `halt_reason` 鍵。只影響報表 JSON。`run_cycle` 的 `result["halt_reasons"]` 仍只來自 partial、protection、ownership、intent 與日風控回傳的 `pdet`。`period_pnl` 是 `run_cycle` 返回之後才在 `main` 寫入。
-- 交易 client 仍 `OkxClient(..., allow_trading=args.live)`。報表 client 仍 `allow_trading=False`。`save_state` 出現次數 23，與 `8a52dfbb` 相同。
-- SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。沒有 `1.3.6-UNKNOWN-HALT`。LIVE-CANDIDATE 只是字串。
-- 本端未跑測試。不採用、不加總他人的 41／1、42、83、60 或其他次數。
+- 刪除 `_report_known_fills_covered`。本端在本版原始碼搜尋不到該名稱。
+- `check_daily_realized_pnl` 的 AST 與 `8a52dfbb` 相同，與 `6fa451d9` 不同。`6fa451d9` 加的報表專用提前 return 已拿掉。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`。
+- `_compute_periods`：仍先拿掉 `detail` 的 `halt_reason`。若該次 `ok` 為真，改為 `ok=False`、`pnl=None`、`error=period_history_coverage_unverified`，算出的數只放 `booked_pnl`。若該次已失敗，維持原 error，不另加 `booked_pnl`。`live_rows` 例外與查詢例外仍回失敗，不放完整值。
+- `_period_text` 與 `6fa451d9` AST 相同。完整欄仍只在 `ok` 且 `pnl` 有值時印數字；本版 `_compute_periods` 成功掃描不再走那條。`booked_pnl` 只在 `ok` 為假時另列「已入帳合計（完整性未確認）」。
+- `OkxClient`、`run_cycle`、`main`、`format_cycle_summary`、`save_state`、`_PeriodReadClient`、`_PeriodPnlReporter`、`_orders_history`、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline` 的 AST，相對 `6fa451d9` 與 `8a52dfbb` 均相同。`save_state` 出現次數 23，三版相同。
+- `refresh` 仍先深拷貝 state 再算。`_run_locked` 仍無 `save_state`。交易 client 仍 `allow_trading=args.live`。報表 client 仍 `allow_trading=False`。`result["halt_reasons"]` 仍在 `run_cycle` 內寫入；`period_pnl` 仍在 `run_cycle` 返回後才寫入。
+- SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。沒有 `1.3.6-UNKNOWN-HALT`。Long02 VERSION 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。
+- 本端未跑測試。不採用、不加總他人的測試次數。
 
 四項狀態
 - 已接收：是
@@ -37,20 +38,23 @@
 - 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。真帳戶週月數字亦無法審核。
 
 證據或輸出雜湊
-- ls-remote／fetch 2026-11-30T01:35:38Z
-- 檔案抽出與內容雜湊 2026-11-30T01:35:44Z
-- 靜態 AST 核對 2026-11-30T01:36:05Z–01:36:29Z
-- 再次 ls-remote 2026-11-30T01:36:29Z
+- ls-remote／fetch 2026-11-30T09:01:18Z
+- 檔案抽出、diff 與內容雜湊 2026-11-30T09:01:18Z
+- 靜態 AST 核對 2026-11-30T09:01:34Z
+- 再次 ls-remote 2026-11-30T09:01:34Z
 - 本端無測試 log
 
 缺口
-- Long02 完整欄在現有帳本路徑不再 `ok=True`。這仍不是覆蓋證據，也不是已核過的完整週月淨損益。`booked_pnl` 只是現存列合計。
-- OPT01 `_report_known_fills_covered`：本地沒有 `accFillSz > 0` 的成交時直接回 `True`。有正數成交時只比 `instId`，以及 `created_ms` 對掃描列 `cTime` 的時間窗（`created - 5000` 到 `created + TTL_MS + 60000`；`TTL_HOURS = 24`）。不比數量，也不比逐單。對得上、或沒有正數成交時，仍可能 `ok=True` 且 `pnl` 有值；後者為 0。函式註解自己也寫對得上不是整段覆蓋。不能當完整週月。
+- 成功掃描不再把完整週月標成 `ok=True`。這消除本端先前寫的「空歷史或無正數成交仍可能 ok=True」這條機器可讀放行。仍不是覆蓋證據，也不重建被刪歷史。`booked_pnl` 只是該次掃描算出的數。
+- 沒有可信期間覆蓋。即使帳戶確實沒有成交，本版也不會出現已核的完整週月。
+- `_period_text` 仍保留 `ok` 且有值就印完整數字的分支。本版 `_compute_periods` 不走它；若日後他處寫入 `ok=True`，控制台仍會印完整欄。
+- 直接呼叫 `_compute_periods` 仍可能改傳入 state 上的 `pnl_marks`／`day_baselines`。真 `refresh` 用快照，兩者不可混稱。本端未 runtime 追那條寫入。
 - 此線仍無 UNKNOWN-HALT。相對 `8a52dfbb` 未放寬日風控呼叫路徑，不等於補上 v1.3.6，也不等於 PR #9 已改。
 - 保護缺口長度未知，失敗時可能持續。
 - 150 U／600 U 不是實際虧損上限。
 - 「報表錯誤不影響交易」不是已驗證結論。
-- 本則不判定是誰推送，也不把任何轉述當成下一個 commit 的授權。
+- `long02_risk.py` 不在此 commit 的樹裡，其 SHA 本端無法審核。
+- 本則不判定推送授權，也不把任何轉述當成下一個 commit 的授權。
 
 下一步
-相對 `8a52dfbb`，閘門角度未因本 commit 放寬日風控呼叫路徑；報表 JSON 不再帶 `halt_reason`。不能讀成整條交易鏈、實盤、PR #9 或週月完整數字已通過。維持 Draft、`live_approved: false`。不合併、不部署、不下單。不改 PR #9 head。不把 C11 覆蓋到此線。H1 草案不在本則範圍。
+相對 `6fa451d9` 與 `8a52dfbb`，閘門角度未因本 commit 放寬日風控呼叫路徑。報表成功掃描的完整值改為未知，數字只在 `booked_pnl`。不能讀成整條交易鏈、實盤、PR #9 或週月完整數字已通過。維持 Draft、`live_approved: false`。不合併、不部署、不下單。不改 PR #9 head。不把 C11 覆蓋到此線。H1 不在本則範圍。
