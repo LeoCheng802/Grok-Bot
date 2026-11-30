@@ -1269,7 +1269,11 @@ def ledger_period_pnl(mgr, stamp_ms=None):
             values = [D(net) for ts,net in rows if ts >= begin]
             if any(not value.is_finite() for value in values):
                 raise ValueError('帳本數值無效')
-            result[key] = dict(ok=True, pnl=sum(values,ZERO), begin_ms=begin, asof_ms=current_ms)
+            # 現有列沒有覆蓋證據：沒有來源、台北週一／月初至本次讀取的起迄、
+            # 核對方式，也沒有失效條件。從開始記帳後未報錯，不是整段覆蓋。
+            # 不把剩餘合計或空帳的零寫進完整週／月欄位，也不補回已刪事件。
+            result[key] = dict(ok=False, pnl=None, begin_ms=begin, asof_ms=current_ms,
+                               error='歷史覆蓋未確認', booked_pnl=sum(values, ZERO))
     except Exception:
         return {k: dict(ok=False, pnl=None, begin_ms=v, error='帳本讀取或數值異常') for k,v in starts.items()}
     return result
@@ -1277,13 +1281,21 @@ def ledger_period_pnl(mgr, stamp_ms=None):
 
 def format_ledger_periods(periods):
     parts = []
-    for key, label in (('week','本週帳本淨損益'),('month','本月帳本淨損益')):
+    booked_parts = []
+    labels = (('week','本週帳本淨損益','本週已入帳合計（完整性未確認）'),
+              ('month','本月帳本淨損益','本月已入帳合計（完整性未確認）'))
+    for key, label, booked_label in labels:
         item = periods.get(key) or {}
         if item.get('ok') and item.get('pnl') is not None:
             parts.append(f"{label} {item['pnl']:+.2f} USDT")
         else:
             parts.append(f"{label} 待核對（{item.get('error','帳本不可用')}）")
-    return '• '+'｜'.join(parts)+'。'
+        if 'booked_pnl' in item and item.get('booked_pnl') is not None and not item.get('ok'):
+            booked_parts.append(f"{booked_label} {item['booked_pnl']:+.2f} USDT")
+    text = '• '+'｜'.join(parts)+'。'
+    if booked_parts:
+        text += '\n• '+'｜'.join(booked_parts)+'。'
+    return text
 
 
 def report_manager_summary(mgr):

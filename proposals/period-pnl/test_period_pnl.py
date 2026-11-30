@@ -140,7 +140,15 @@ class PeriodTests(unittest.TestCase):
               ('future',L.STRATEGY,NOW+1,'1000')]
         m.ledger.db.executemany('insert into pnl_events values(?,?,?,?)',rows)
         a=L.ledger_period_pnl(m,NOW);b=L.ledger_period_pnl(m,NOW)
-        self.assertEqual(a,b);self.assertEqual(a['week']['pnl'],D('9.50'));self.assertEqual(a['month']['pnl'],D('8.25'))
+        self.assertEqual(a,b)
+        self.assertFalse(a['week']['ok']);self.assertFalse(a['month']['ok'])
+        self.assertIsNone(a['week']['pnl']);self.assertIsNone(a['month']['pnl'])
+        self.assertEqual(a['week']['error'],'歷史覆蓋未確認');self.assertEqual(a['month']['error'],'歷史覆蓋未確認')
+        self.assertEqual(a['week']['booked_pnl'],D('9.50'));self.assertEqual(a['month']['booked_pnl'],D('8.25'))
+        text=L.format_ledger_periods(a)
+        self.assertIn('本週帳本淨損益 待核對（歷史覆蓋未確認）',text)
+        self.assertIn('本月已入帳合計（完整性未確認） +8.25 USDT',text)
+        self.assertNotIn('本週帳本淨損益 +9.50',text);self.assertNotIn('本月帳本淨損益 +8.25',text)
         self.assertEqual(m.ledger.db.execute('select count(*) from pnl_events').fetchone()[0],7)
     def test_long_pending_is_unknown(self):
         m=self.long_manager();m.db.execute("insert into stats values('settlement_pending:TEST','1')")
@@ -151,7 +159,47 @@ class PeriodTests(unittest.TestCase):
     def test_long_missing_ledger_is_unknown(self):
         self.assertFalse(L.ledger_period_pnl(SimpleNamespace(ledger=None),NOW)['week']['ok'])
     def test_long_empty_book_is_zero_booked_only(self):
-        got=L.ledger_period_pnl(self.long_manager(),NOW);self.assertEqual(got['month']['pnl'],D(0))
+        got=L.ledger_period_pnl(self.long_manager(),NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],D(0));self.assertEqual(got['week']['booked_pnl'],D(0))
+    def test_long_initialized_ledger_without_coverage_is_unknown(self):
+        m=self.long_manager()
+        m.ledger.db.execute('create table meta(k text primary key, v text)')
+        m.ledger.db.execute("insert into meta values('schema','present')")
+        got=L.ledger_period_pnl(m,NOW)
+        self.assertFalse(got['week']['ok']);self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['week']['error'],'歷史覆蓋未確認');self.assertEqual(got['week']['booked_pnl'],D(0))
+        text=L.format_ledger_periods(got)
+        self.assertIn('本週帳本淨損益 待核對（歷史覆蓋未確認）',text)
+        self.assertIn('本週已入帳合計（完整性未確認） +0.00 USDT',text)
+        self.assertIn('本月已入帳合計（完整性未確認） +0.00 USDT',text)
+    def test_long_full_delete_is_not_verified_zero(self):
+        m=self.long_manager()
+        m.ledger.db.execute('insert into pnl_events values(?,?,?,?)',('gone',L.STRATEGY,WEEK,'5'))
+        m.ledger.db.execute('delete from pnl_events')
+        got=L.ledger_period_pnl(m,NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],D(0));self.assertNotEqual(got['month'].get('pnl'),D(0))
+    def test_long_partial_delete_remaining_sum_is_not_complete(self):
+        m=self.long_manager()
+        m.ledger.db.executemany('insert into pnl_events values(?,?,?,?)',[
+            ('keep',L.STRATEGY,WEEK,'10'),('drop',L.STRATEGY,WEEK+1,'-4')])
+        m.ledger.db.execute("delete from pnl_events where event_id='drop'")
+        changes=m.ledger.db.total_changes
+        got=L.ledger_period_pnl(m,NOW)
+        self.assertEqual(m.ledger.db.total_changes,changes)
+        self.assertFalse(got['week']['ok']);self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['week']['booked_pnl'],D('10'));self.assertEqual(got['month']['booked_pnl'],D('10'))
+        text=L.format_ledger_periods(got)
+        self.assertIn('本週已入帳合計（完整性未確認） +10.00 USDT',text)
+        self.assertNotIn('本週帳本淨損益 +10.00',text)
+    def test_long_pending_display_stays_attribution_unknown(self):
+        m=self.long_manager();m.db.execute("insert into stats values('ownership_tainted:TEST','1')")
+        got=L.ledger_period_pnl(m,NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl']);self.assertNotIn('booked_pnl',got['month'])
+        self.assertEqual(got['month']['error'],'歸屬或平倉損益待核對')
+        self.assertEqual(L.format_ledger_periods(got),
+            '• 本週帳本淨損益 待核對（歸屬或平倉損益待核對）｜本月帳本淨損益 待核對（歸屬或平倉損益待核對）。')
     def test_background_query_does_not_wait_on_main(self):
         import threading
         gate=threading.Event();entered=threading.Event()
@@ -233,6 +281,46 @@ class PeriodTests(unittest.TestCase):
                     subType='173',ordId='',pnl='-0.25',fee='0',balChg='-0.25',sz='0')]
         got=S._compute_periods(S._PeriodReadClient(Client([order],bills=bills,positions=[pos])),state,NOW)
         self.assertEqual(got['week']['pnl'],-0.25,got);self.assertEqual(got['month']['pnl'],-0.75)
+    def test_opt_known_fill_absent_from_history_is_not_complete_zero(self):
+        state,order,_row=fixture()
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[])),state,NOW)
+        self.assertFalse(got['week']['ok']);self.assertFalse(got['month']['ok'])
+        self.assertIsNone(got['week']['pnl']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['week']['booked_pnl'],0.0);self.assertEqual(got['month']['booked_pnl'],0.0)
+        self.assertNotIn('halt_reason',got['week']);self.assertNotIn('halt_reason',got['month'])
+        text=S._period_text(got)
+        self.assertIn('本週帳本淨損益 待核對（歷史覆蓋未確認）',text)
+        self.assertIn('本月已入帳合計（完整性未確認） +0.00 USDT',text)
+        self.assertNotIn('本月帳本淨損益 +0.00',text)
+    def test_opt_partial_history_delete_remaining_sum_is_not_complete(self):
+        state,order,row=fixture()
+        opened=ms('2026-11-20T16:02:09');closed=ms('2026-11-21T12:00:00')
+        cl2='OP01R12026112008020800000002';inst2='OTHER-USDT-SWAP'
+        order2=dict(order,ordId='1002',clOrdId=cl2,instId=inst2,cTime=str(opened-1000),uTime=str(closed),fillTime=str(opened))
+        state['ledger'][cl2]={**order2,'strategy_family':'OPT01','created_ms':opened-1000}
+        got=S._compute_periods(S._PeriodReadClient(Client([order,order2],[row])),state,NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['month']['booked_pnl'],8.5)
+        self.assertFalse(got['week']['ok']);self.assertIsNone(got['week']['pnl'])
+        self.assertNotIn('halt_reason',got['month'])
+        text=S._period_text(got)
+        self.assertIn('本月已入帳合計（完整性未確認） +8.50 USDT',text)
+        self.assertNotIn('本月帳本淨損益 +8.50',text)
+    def test_opt_unfilled_entry_empty_history_stays_zero(self):
+        state,order,_row=fixture()
+        order={**order,'accFillSz':'0','state':'canceled'}
+        state['ledger'][CL]={**order,'strategy_family':'OPT01','created_ms':int(order['cTime'])}
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[])),state,NOW)
+        self.assertTrue(got['month']['ok']);self.assertEqual(got['month']['pnl'],0.0)
+        self.assertTrue(got['week']['ok']);self.assertEqual(got['week']['pnl'],0.0)
+        self.assertNotIn('booked_pnl',got['month'])
+    def test_daily_ownership_halt_reason_unchanged(self):
+        state,order,row=fixture()
+        ok,pnl,detail=S.check_daily_realized_pnl(Client([order],[row]),state,{'ownership_unknown':['x']})
+        self.assertFalse(ok);self.assertIsNone(pnl)
+        self.assertEqual(detail.get('halt_reason'),'HALT_PNL_OWNERSHIP_UNKNOWN')
     def test_live_strategy_code_unchanged(self):
         for name,allowed in [('Long02',{'report_manager_summary','DISPLAY_VERSION'}),
                              ('OPT01_Short',{'main','format_cycle_summary','check_daily_realized_pnl','_orders_history','_verify_position_ownership','_explained_as_external','recover_closed_position_baseline','SCRIPT_VERSION'})]:

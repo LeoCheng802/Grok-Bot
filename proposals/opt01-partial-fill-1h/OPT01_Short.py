@@ -1496,12 +1496,39 @@ def recover_closed_position_baseline(client, state: Dict[str, Any], latest: Dict
                       "verified_time_offsets": verified_time_offsets}
 
 
+def _report_known_fills_covered(entries: List[Dict[str, Any]], rows: List[Dict[str, Any]]) -> bool:
+    """True when every positive local fill matches a scanned position row.
+
+    A match is not full-period coverage. It only stops a known missing row from
+    being reported as a complete week/month total. Unfilled entries prove nothing.
+    """
+    for entry in entries:
+        qty = _f(entry.get("accFillSz"))
+        if qty is None or qty <= 0:
+            continue
+        inst = entry.get("instId")
+        created = int(entry.get("created_ms") or 0)
+        if not inst or created <= 0:
+            return False
+        matched = False
+        for row in rows:
+            opened = int(_f(row.get("cTime")) or 0)
+            if (row.get("instId") == inst and opened > 0
+                    and created - 5000 <= opened <= created + TTL_MS + 60_000):
+                matched = True
+                break
+        if not matched:
+            return False
+    return True
+
+
 def check_daily_realized_pnl(client, state: Dict[str, Any],
                              rec: Optional[Dict[str, Any]] = None, *,
                              report_begin_ms: Optional[int] = None) -> Tuple[bool, Optional[float], Dict[str, Any]]:
     """
     OPT01 家族台北當日已實現損益；所有權／數值／跨日基準未知時回傳 pnl=None。
-    回傳 (pnl_ok, attributed_pnl, detail)。detail["halt_reason"] 於 pnl_ok=False 時給出。
+    回傳 (pnl_ok, attributed_pnl, detail)。日風控路徑在 pnl_ok=False 時給出 detail["halt_reason"]。
+    週月報表若發現已知成交對不上掃描列，只回 error 與未確認合計，不附 halt_reason。
     """
     emit = log if report_begin_ms is None else (lambda *args, **kwargs: None)
     t0 = now_taipei().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -1708,6 +1735,10 @@ def check_daily_realized_pnl(client, state: Dict[str, Any],
         del marks[k]
     for k in [k for k, v in day_baselines.items() if begin_ms - int(v.get("begin_ms", begin_ms)) > 7 * DAY_MS]:
         del day_baselines[k]
+    if report_begin_ms is not None and not _report_known_fills_covered(entries, rows):
+        # Report only: do not attach halt_reason. Daily risk never enters this branch.
+        return False, None, {**detail, "matched": matched, "excluded": excluded,
+                             "error": "period_history_coverage_unverified", "booked_pnl": total}
     return True, total, {**detail, "matched": matched, "excluded": excluded, "positions": per_pos}
 
 
@@ -2869,6 +2900,8 @@ def _period_starts(stamp_ms):
 
 def _period_text(periods):
     parts = []
+    booked_parts = []
+    booked_names = {"week": "本週已入帳合計（完整性未確認）", "month": "本月已入帳合計（完整性未確認）"}
     for key, name in (("week", "本週帳本淨損益"), ("month", "本月帳本淨損益")):
         item = (periods or {}).get(key) or {}
         value = _f(item.get("pnl"))
@@ -2876,7 +2909,8 @@ def _period_text(periods):
             parts.append(f"{name} {value:+.2f} USDT")
         else:
             error = item.get("error", "pending")
-            reason = ("歷史歸屬資料不足" if error in ("period_history_ownership_missing", "state_lost_unverifiable") else
+            reason = ("歷史覆蓋未確認" if error == "period_history_coverage_unverified" else
+                      "歷史歸屬資料不足" if error in ("period_history_ownership_missing", "state_lost_unverifiable") else
                       "跨期基準不足" if error == "cross_day_baseline_missing" else
                       "持倉費用或歸屬待核對" if error == "period_live_cash_unverified" else
                       "查詢尚未完成" if error == "pending" else
@@ -2889,7 +2923,14 @@ def _period_text(periods):
                       "超出歷史查詢範圍" if error == "opened_before_orders_history_window" else
                       "歷史資料或歸屬未確認")
             parts.append(f"{name} 待核對（{reason}）")
-    return "• " + "｜".join(parts) + "。"
+        if "booked_pnl" in item and not item.get("ok"):
+            booked_value = _f(item.get("booked_pnl"))
+            if booked_value is not None:
+                booked_parts.append(f"{booked_names[key]} {booked_value:+.2f} USDT")
+    text = "• " + "｜".join(parts) + "。"
+    if booked_parts:
+        text += "\n• " + "｜".join(booked_parts) + "。"
+    return text
 
 
 class _PeriodReadClient:
@@ -2995,6 +3036,8 @@ def _compute_periods(client, state, stamp_ms):
         try:
             # Never sum daily cumulative totals or reset a midnight baseline.
             ok, pnl, detail = check_daily_realized_pnl(client, state, rec, report_begin_ms=begin)
+            # Period JSON must not carry the daily halt label. The daily call path is unchanged.
+            detail = {k: v for k, v in detail.items() if k != "halt_reason"}
             periods[key] = {**detail, "ok": ok, "pnl": pnl if ok else None,
                             "begin_ms": begin, "asof_ms": stamp_ms}
         except Exception as exc:
