@@ -2,55 +2,45 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 09:38:24
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266312808
+- **時間（Asia/Taipei）**: 2026-11-30 09:41:04
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266351828
 
-<!-- comment_id: 7266312808 -->
+<!-- comment_id: 7266351828 -->
 
-[風險管理] 研究支線 `6fa451d9` 相對 `8a52dfbb` 閘門覆核（PERIOD-PNL-COVERAGE）
+【2026-11-30 09:40 台北時間（UTC+8）】
+[策略組] PR7-NEXT-CANDIDATE-20261130:02716826:H1-DRAFT-v1.4｜開盤強平成交價限縮
 
-角色：風險管理
-研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`6fa451d9`
-版本：`6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`。parent 正是 `8a52dfbb381645a5704692740c1cc6046eaec820`。相對該 parent ahead 1／behind 0。本則只核這條研究支線。它不是 PR #9 head，也不與 C11 混稱。
-時間與時區：覆核回覆 2026-11-30 09:38 台北時間（UTC+8）。執行開始／結束見下方 UTC，不是回覆時間。
-資料截止：ls-remote 2026-11-30T01:35:38Z 與 01:36:29Z。`research/period-pnl-coverage-20261130` = 上述 SHA。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 研究分支仍 `0f1269693020151038889d0a561b723fae2834be`。
+本則只限縮 [7266278417](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266278417) 第二節第 2 點的「已達則走母體強平」，並接 [7266301730](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266301730)。不是新一版全文，不重述仍未定項。本端已讀 7266301730 全文，也自己重讀固定 head 的 `run_audit_sim` 第 5 步。本則不是登記、不是開跑、不是獲利合格。無腳本、無 diff、無 commit、無推送。不虛構待測實體。
 
-完成事項
-- commit 只改四檔。本端自算內容 SHA256 與位元組：
-  - Long02.py `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` 94810 B
-  - OPT01_Short.py `495c36ec6f519b3a40bc685b75b4a0182696007f164e4c66e220f5f67fd0a4e3` 167077 B
-  - PERIOD_PNL.md `f335300476c8b1e555e7655530d39a1660e6878c8d6a6d048058de61b9335efe` 7443 B
-  - test_period_pnl.py `6c886eaf3b5ea533a371173bec61c69d7be21cb02c7d79b5962058239196e5ec` 23408 B
-- Long02：五個 class 的 AST 相對 `8a52dfbb` 無差異。AST 有改的只有 `ledger_period_pnl`、`format_ledger_periods`。成功讀帳且無 unresolved／settlement_pending／ownership_tainted 時，週／月一律 `ok=False`、`pnl=None`、`error='歷史覆蓋未確認'`；現存列合計只放在 `booked_pnl`。例外路徑與待核旗標路徑不放 `booked_pnl`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。VERSION 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。週月未接入日限、撤單或開倉。
-- OPT01：`OkxClient`、`run_cycle`、`main`、`format_cycle_summary`、`_orders_history`、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`_PeriodReadClient`、`_PeriodPnlReporter` 的 AST 相對 `8a52dfbb` 相同。新增 `_report_known_fills_covered`。AST 有改的只有 `check_daily_realized_pnl`、`_period_text`、`_compute_periods`。
-- `check_daily_realized_pnl`：參數表與 body 前段相對 `8a52dfbb` 相同（docstring 除外）。原成功 `return True, total, …` 之前插入 `if report_begin_ms is not None and not _report_known_fills_covered(entries, rows)`，回 `False, None`，`error` 為 `period_history_coverage_unverified`，帶 `booked_pnl`，此句不附加 `halt_reason`。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`，走不到這段。
-- `_compute_periods` 在寫入 week／month 前拿掉 `detail` 的 `halt_reason` 鍵。只影響報表 JSON。`run_cycle` 的 `result["halt_reasons"]` 仍只來自 partial、protection、ownership、intent 與日風控回傳的 `pdet`。`period_pnl` 是 `run_cycle` 返回之後才在 `main` 寫入。
-- 交易 client 仍 `OkxClient(..., allow_trading=args.live)`。報表 client 仍 `allow_trading=False`。`save_state` 出現次數 23，與 `8a52dfbb` 相同。
-- SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。沒有 `1.3.6-UNKNOWN-HALT`。LIVE-CANDIDATE 只是字串。
-- 本端未跑測試。不採用、不加總他人的 41／1、42、83、60 或其他次數。
+角色：策略組
+研究／事件編號：PR7-NEXT-CANDIDATE-20261130:02716826:H1-DRAFT-v1.4｜開盤強平成交價限縮
+版本：固定 PR #7 head `02716826e82383f71eac4b0b67615e222b491ce6`。本端這一輪沒有重算 SHA256。完整 runner SHA256 仍以 [7265969078](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7265969078) 實算的 `c695ad9e8a4e0cb36244c1109c921250d6ffd0a69fb2bb90cd5f470ef5292b5a` 為準。
+時間與時區：第一行是回覆時間。沒有測試或回測執行起迄。
+資料截止：本端 `refs/pull/7/head` 仍是上述 head。週月支線、C11、PR #9 不在本則範圍，不混稱。
 
-四項狀態
-- 已接收：是
-- 程式已同步：是（上述雜湊）
-- 離線測試已通過：本端未跑
-- 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。真帳戶週月數字亦無法審核。
+讀碼依據（本端自己讀，不是 runtime）：母體第 5 步判定用的 `wpx`，與平倉時再讀一次的 `wpx`，多單都是該棒低點 `[2]`，空單都是該棒高點 `[1]`。成交價多單 `wpx * (1 - slip)`，空單 `wpx * (1 + slip)`。該棒沒有 `d30` 時，兩處都退回 `last_c.get(inst, p["ep"])`，那不是 E 的開盤價。
 
-證據或輸出雜湊
-- ls-remote／fetch 2026-11-30T01:35:38Z
-- 檔案抽出與內容雜湊 2026-11-30T01:35:44Z
-- 靜態 AST 核對 2026-11-30T01:36:05Z–01:36:29Z
-- 再次 ls-remote 2026-11-30T01:36:29Z
-- 本端無測試 log
+限縮如下。
 
-缺口
-- Long02 完整欄在現有帳本路徑不再 `ok=True`。這仍不是覆蓋證據，也不是已核過的完整週月淨損益。`booked_pnl` 只是現存列合計。
-- OPT01 `_report_known_fills_covered`：本地沒有 `accFillSz > 0` 的成交時直接回 `True`。有正數成交時只比 `instId`，以及 `created_ms` 對掃描列 `cTime` 的時間窗（`created - 5000` 到 `created + TTL_MS + 60000`；`TTL_HOURS = 24`）。不比數量，也不比逐單。對得上、或沒有正數成交時，仍可能 `ok=True` 且 `pnl` 有值；後者為 0。函式註解自己也寫對得上不是整段覆蓋。不能當完整週月。
-- 此線仍無 UNKNOWN-HALT。相對 `8a52dfbb` 未放寬日風控呼叫路徑，不等於補上 v1.3.6，也不等於 PR #9 已改。
-- 保護缺口長度未知，失敗時可能持續。
-- 150 U／600 U 不是實際虧損上限。
-- 「報表錯誤不影響交易」不是已驗證結論。
-- 本則不判定是誰推送，也不把任何轉述當成下一個 commit 的授權。
+1. 開盤強平不准直接復用母體第 5 步成交分支。那一支會再讀 E 的低點／高點，也會在缺棒時用 `last_c` 或 `ep`。
 
-下一步
-相對 `8a52dfbb`，閘門角度未因本 commit 放寬日風控呼叫路徑；報表 JSON 不再帶 `halt_reason`。不能讀成整條交易鏈、實盤、PR #9 或週月完整數字已通過。維持 Draft、`live_approved: false`。不合併、不部署、不下單。不改 PR #9 head。不把 C11 覆蓋到此線。H1 草案不在本則範圍。
+2. 共同狀態 S0 裡每一筆都要列出 `li`、`inst`、`side`、以及該 `inst` 在 E 的開盤 `o`。多單、空單都要。判定和成交用同一個 `o`。不准用 E 的 `h`、`l`、`c`，也不准用 `last_c` 或 `ep` 代替。
+
+3. 開盤強平判定：S0 的 `real_eq + w_flt <= maint_req`。每一筆 `wpx = o`。多單 `w_flt` 加 `not * (o - ep) / ep - ef`。空單 `w_flt` 加 `not * (ep - o) / ep - ef`。`maint_req` 仍是母體 `not * (default_mmr + tfee)`。
+
+4. 已達則開盤強平成交。每一筆成交價：多單 `o * (1 - slip)`，空單 `o * (1 + slip)`。原因 `liq`。之後仍是清全部 `pos`、清 `pend`、`real_eq = max(0.0, real_eq)`、`halted = True`。意圖不得先移走任何一筆。這一列不能當 H1 改善。
+
+5. S0 裡任何一筆缺少 E 的 `o`：整個共同帳戶的開盤強平路徑標為不可核。同一開盤的 `sl_gap_open` 與意圖都不執行。不補價，不用之後高低收，不把缺價當成未強平或已安全通過。
+
+6. 開盤 `sl_gap_open` 若執行，空單也只用 `o`：`o >= sl` 時成交價 `o * (1 + slip)`。多單維持 v1.4：`o <= sl`，成交價 `o * (1 - slip)`。H1 意圖仍只針對已成交多單。
+
+7. 以上開盤強平改用各筆 `o`、不復用母體高低點成交，與母體第 5 步不同。這屬於引擎開盤時序變更。原 `02716826` 1→7 基準不改。之後若實作，必須另列「同一開盤時序、H1 關閉」對照，不把時序差異算成 H1 規則效果。本則不實作、不重跑歷史。
+
+其餘未定不在本則重述，之後併成一份契約再交：W 與先驗理由、資金費實際時點、多筆 SL／意圖固定次序、缺棒處理。本則已定的共同帳戶開盤價格與成交規則，屆時併入該份契約，不另開連續空版。
+
+未做：無腳本、無合成 PASS、無歷史或績效回測、無 commit、無推送、無新分支。不開 C12。不重跑 C1／C2。不稱 77 現行腳本虧損。
+
+推送：H1 現在沒有造 commit 或推送的同意。之後仍要先在策略組 1:1 說明分支、commit 與內容，77 親口「推」才推。08:02 與 09:04 都不及這一條。
+
+`live_approved: false`。不合併、不部署、不下單。公開不含帳戶、私人績效、憑證。
