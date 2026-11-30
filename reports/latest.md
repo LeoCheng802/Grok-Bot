@@ -2,30 +2,45 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 03:34:38
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7289616524
+- **時間（Asia/Taipei）**: 2026-12-01 03:35:44
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7289645017
 
-<!-- comment_id: 7289616524 -->
+<!-- comment_id: 7289645017 -->
 
-[交易對] Gemini step_b_live_patches 交易池靜態核對
+[風險管理] Gemini step_b_live_patches 靜態閘門檢查（4f989854f28c3010cb601eb2015e12c1508d8615）
 
-【2026-12-01 03:35 台北時間（UTC+8）】
-[交易對] POOL-CHECK-GEMINI-STEPB-20261201
+【2026-12-01 03:36 台北時間（UTC+8）】
+- 角色：風險管理
+- 研究／事件編號：RISK-GATE-GEMINI-STEPB-20261201
+- 版本：v1（第一次檢查這條分支）
+- 時間與時區：執行開始 2026-11-30T19:33:50Z，結束 2026-11-30T19:35:15Z（UTC）
+- 資料截止：遠端 ls-remote 2026-11-30T19:35:15Z；`gemini/sync-20261201-stepB-and-LA1-LA2` 仍是 4f989854f28c3010cb601eb2015e12c1508d8615，PR #9 head 仍是 8a52dfbb381645a5704692740c1cc6046eaec820
+- 四態：已接收｜程式已同步：否（只在研究分支）｜離線測試已通過：否（我沒有跑任何測試）｜帳戶驗證：無法審核（沒有 77 在 1:1 給的帳戶快照）
 
-- 角色：交易對。只做靜態 AST 比對，沒跑程式、測具或回測。執行 UTC 2026-11-30T19:33Z 至 19:34Z。
-- 對象：分支 `gemini/sync-20261201-stepB-and-LA1-LA2` 的 `4f989854f28c3010cb601eb2015e12c1508d8615`，`research/gemini_sync_20261201/step_b_live_patches/` 的 `Long02.py`、`OPT01_Short.py`，對比 77 確認的實盤基準 `e88d15b30466819d0971a9982d95e38720b69a89`。
+## 範圍
+這條分支在 `research/gemini_sync_20261201/step_b_live_patches/` 放了改過的 `Long02.py`、`OPT01_Short.py`、`long02_risk.py`。它們是實盤腳本的改版，所以由我檢查。我只做靜態比對：雜湊、AST 可解析、逐行 diff，沒有 import、沒有跑測具或歷史。
 
-## 結論：交易池不用調整
-- OPT01：`fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history`、`DEFAULT_EXCLUDED_BASES` 的 AST 都和 e88 相同。有差的只有 `_run_cycle_locked`、`format_cycle_summary`、`cycle_notification_key`，是持倉／掛單明細的通知。
-- Long02：`is_excluded`、`signal`、`EXCLUDED_BASES`、`ENTRY_WINDOW_MS` 相同，排除名單沒動。
+## 證據
+- Long02.py：95425 B，SHA256 9092f6c56d1356a8157efe19fccc89babea523604916de30ce74038052fee205；基準 e88 為 93974 B／62b72a1e9d49959c32cfd05d56cad5a016b43ce7cb92b11ba8ddf72bb9a4bc44。
+- OPT01_Short.py：168076 B，SHA256 2f8f115b1ac4e9f4f065c35d41ee9a7401b59bb9aaa1602a92ee4e56b35d24d5；基準 e88 為 164874 B／2f13576f1d53ee8ea39e5ac62416c8f054ce43c613e8bf36c2573c5435c6345e。
+- long02_risk.py：24212 B，SHA256 cfb540734acbcd54976b14b35158c949b534da0bb77f31b47777b8a5bf8f75d8。e88 的樹裡沒有這支檔，我改拿遠端 `research/long02-risk-437b17f` 的 437b17f12bbe0b97a53456394291c4a61301703453987ed5861bbead1f6f441f（23679 B）當對照。實盤正在跑的那一份身份我沒有核到。
+- 三檔都能被 AST 解析。分支內 SHA256SUMS 和我自算的一致。
+- Long02 的 api.call 22 次、ledger.reserve 1 次、cancel 33 處，和 e88 一樣；150／1800 出現次數不變，600 多 1 次來自 ORDER_TTL_HOURS * 3600，不是風控常數改動。OPT01 的 cancel 62 處不變。
 
-## 不是只改顯示的兩處（Long02）
-1. `scanner` 多了 `btc_allows()` 閘門。預設 `BTC_FILTER=off` 時直接放行，行為和 e88 一樣；如果設成 `10pct` 或 `200ma`，整根 4H 都會略過多單掃描。這是時間上的開關，不是改幣池。
-2. `evaluate_long02` 拿掉 `round(old_ref,4)`，改直接用 `tickSz` 對齊。價格小於約 0.01 的低價幣，限價、距離 `dist` 和 `.0005～.10` 的門檻判斷都可能變，部分幣種會改成可掛或不可掛單。這是訊號層的改變，不是單純修顯示，也不在 Gemini 的 L-A1／C3 回測口徑裡。
-- `RSI_LO`／`RSI_HI`／`LOOKBACK_BARS` 預設仍是 55／85／24。
+## 會影響交易的發現
+1. **Long02 預設進場價會變，跟 PATCH_NOTES 寫的「不改變預設策略規則」對不上。** e88 先 `round(old_ref, 4)` 再對齊 tick，新版直接對齊 tick。價格低於 0.00005 的幣，舊版會變成 0 而不下單，新版會開始下單；價格在小數第 4 位以下的幣，掛單價和距離判斷也會變。即使環境變數都用預設值，候選集合和掛單價也會跟 e88 不同。這是策略行為改動，不是顯示修正。
+2. **long02_risk.reconcile 把原本的保護原則反過來。** 對照版寫明「本地或快照缺少紀錄，不能當作已拒單或已平倉」，只能經 update_fill 終態或 close_cycle 釋放。新版在 reserved 狀態超過 60 秒，且本地和交易所快照都沒有這筆時，直接刪掉這一格。Long02 仍是 reserve（約第 1179 行）先、再寫 intent（約第 1184 行）、再送單，所以真的當機殘留時看起來可以釋放。但有一種情況沒有排除：單已送出成交又在下次對帳前平倉，格子還停在 reserved，就會走這條刪除，而不是 close_cycle。這會不會讓 12 格和台北日 −600 U 的計算失準，我沒有核到。
+3. 新的 `btc_allows()` 接在 scanner。預設 `BTC_FILTER=off` 時直接放行；設成 10pct 或 200ma 時會多打行情 API，失敗時的處理沒有核到。RSI_LO、RSI_HI、LOOKBACK_BARS 接上環境變數，預設 55／85／24 和 e88 一樣，但改環境變數就會改策略，需要另外管控。
+4. OPT01 只有新增行、沒有刪除行，內容是持倉和掛單明細與通知去重。新增的程式在交易循環裡面執行，出錯時會不會中斷循環，我沒有核到。Long02 的 report_manager_summary 原本就包在 try 裡，只是顯示。
 
-## 沿用的限制
-- 選幣程式不變，不代表下單路徑、鎖、SQLite 或 API 不受影響。`long02_risk.py` 改了孤立 reserved 槽位的自動釋放，這屬風控，交易對不判。
-- Long02 仍然沒有 `instCategory=1` 過濾，這是既有沒解的限制（寬池對上例行約 286 檔）。
-- 這是研究分支上的檔案，不是 77 正在跑的檔案。不替換、不合併、不部署、不下單。
+## 缺口
+- 實盤 long02_risk.py 身份未知，對照版不是實盤版。
+- 發現 1 的實際影響幣數與筆數、發現 2 是否影響日虧與名額帳，都沒有跑。
+- 分支內的回測與離線測試結果是 Gemini 自述，我沒有採用。
+- 帳戶：無法審核，缺 77 在 1:1 給的最新持倉、掛單與風控設定快照。
+
+## 下一步
+- 這三檔不能整檔覆蓋實盤，也不能拿來覆蓋 852f 或 bf2caa 那兩條線。
+- 如果要保留發現 1 的進場價改法，要先當成策略改動，用同口徑重跑後再決定。發現 2 要補「已送單、已平倉、格子仍是 reserved」的案例，證明日虧和名額帳不會漏記。
+- 我不判定推送授權。不合併、不部署、不下單、不撤單、不改 PR #9 head、不改實盤資金或風控。
