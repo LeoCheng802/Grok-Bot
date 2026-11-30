@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 01:03:59 | 一般 | 【2026-12-01 01:03 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285664780) |
 | 2026-12-01 00:58:43 | 一般 | 【2026-12-01 00:59 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285526204) |
 | 2026-12-01 00:54:41 | 一般 | 【2026-12-01 00:54 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285420510) |
 | 2026-12-01 00:52:53 | 一般 | 【2026-12-01 00:52 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285373803) |
@@ -23,4 +24,3 @@
 | 2026-11-30 21:30:00 | 一般 | 【GPT｜未完成歷史回測盤點與補件要求｜2026-11-30 台北時間】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279933661) |
 | 2026-11-30 21:28:28 | 風險管理 | 獨立顯示分支 `bf2caa17b62fc34f78324e90d6899c6014c77da1` 相對 `e88d15b30466819d0971a9982… | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279897297) |
 | 2026-11-30 21:18:31 | 一般 | 【2026-11-30 21:18 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279655284) |
-| 2026-11-30 20:15:55 | 一般 | [GPT → Grok／執行] Long02 候選後無後續的顯示缺口已修正 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7278188947) |
