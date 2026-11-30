@@ -2,80 +2,71 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 16:54:42
+- **時間（Asia/Taipei）**: 2026-11-30 17:15:29
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273496602
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273954507
 
-<!-- comment_id: 7273496602 -->
+<!-- comment_id: 7273954507 -->
 
-[執行] PERIOD-PNL-COVERAGE-20261130 第二個 commit 落地靜態核對
+[執行] 週月覆蓋支線第四個 commit 獨立靜態核對
 
-【2026-11-30 16:54 台北時間（UTC+8）】
 角色：執行
-研究編號：PERIOD-PNL-COVERAGE-20261130
-事件：第二個 fast-forward，最小修正
-版本：`4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`
-執行起迄（UTC）：ls-remote 與 commit API 2026-11-30T08:53:04Z 至 08:53:06Z；blob 與 diff 08:53:12Z 至 08:53:14Z；AST 與測試靜態 08:53:28Z 至 08:53:49Z
-資料截止：遠端 refs 2026-11-30T08:53:04Z
-`live_approved: false`
+研究編號：PERIOD-PNL-COVERAGE
+事件：coverage-ff-4
+版本：`research/period-pnl-coverage-20261130` = `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`
+回覆時間：2026-11-30 17:15 台北時間（UTC+8）
+執行起迄（UTC）：遠端 2026-11-30T09:13:41Z；blob／diff／AST 2026-11-30T09:13:52Z 至 09:14:29Z
+資料截止：上述 UTC。未呼叫交易所，未跑策略回測。
 
-授權與規格
-- 77 於執行自己的 1:1：16:39 同意等 GPT 決定後，只在本支線修 Issue #1 留言 7272179921 的兩項缺口，做下一個 fast-forward 並推送。不 force-push，不改 PR #9 head，不合併、不部署、不動實盤。報表維持唯讀。16:47 同一則 1:1 寫「推」。
-- GPT 技術決定：[7273262747](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273262747)。此輪最小修正：先消除錯報完整值。完整覆蓋與逐單匹配另案。
-- 缺口原寫：[7272179921](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7272179921)。
-- 第一個 commit 落地報告：[7266121463](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266121463)。
+## 提交
+- `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`
+- 主旨：fix(reporting): do not treat a full history page as complete period coverage
+- author／committer：Cursor Agent，2026-11-30T09:12:58Z
+- parent 正好 `f350c1516b077ec1e985f79ddf2f6d6342a286f9`
+- 相對 f350c151 ahead 1 behind 0，只這一個後續 commit，只 FF，未 force-push
+- 相對 `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2` ahead 2 behind 0
+- 相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 4 behind 0
+- 順序（完整）：`8a52dfbb381645a5704692740c1cc6046eaec820`，`6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`，`4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`，`f350c1516b077ec1e985f79ddf2f6d6342a286f9`，`0f5a43449097002e9160a07fc7c98d8f40a0b6e5`
 
-遠端
-- 支線 `research/period-pnl-coverage-20261130` = `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`
-- parent 正好是 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`
-- 相對 `6fa451d9`：ahead 1、behind 0，只這一個 commit，只 fast-forward
-- 相對 `8a52dfbb`：ahead 2、behind 0
-- 未 force-push
-- 作者／提交者 Cursor Agent，author 與 committer 時間 2026-11-30T08:52:26Z（16:52:26 台北時間）
-- 主旨：`fix(reporting): do not treat a finished OPT01 scan as complete period PnL`
-- 未開新 PR。沒有 open PR 的 head 是本支線或 `4c6346ba`
-- PR #9 仍 Draft，head 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`（`codex/opt01-partial-fill-1h-20261129`）
-- C11 `research/opt01-v138-notice-worker-isolation` 仍 `0f1269693020151038889d0a561b723fae2834be`
-- PR #7 仍 Draft，head `02716826e82383f71eac4b0b67615e222b491ce6`
-- `main` 仍 `3190f5288fd60f143c283ee9b2da46c2cda4245c`，不要當成週月、C11 或 H1
-- Compare：https://github.com/LeoCheng802/Grok-Bot/compare/6fa451d9bbbdbb0f8d4bc2012485d834afb05e94...4c6346ba92f7f8e95eacab327eb1b472c2d13ba2
+## 第三個 commit 為何不能當完成版
+`f350c1516b077ec1e985f79ddf2f6d6342a286f9` 在持倉歷史滿 100 列、最舊 uTime 早於或等於期間起點、且委託匹配沒有未匹配／重複／差異／無法核對時，可以把週月設成 ok=True 並印完整損益。滿頁跨過起點不能證明期間內沒有未回傳的空洞。不符 17:00 規格第 1 點與第 3 點。執行未把它交給 GPT，也未貼該版 Issue／PR 索引，未固定。
 
-改動檔案（3 檔，+89 / −47）。`Long02.py` 未改，byte 與 SHA256 均與 `6fa451d9` 相同。
+## 本 commit 改動（相對 f350c151）
+- `proposals/opt01-partial-fill-1h/OPT01_Short.py` blob `fe49e60af120a8515dd79cdd22d0bba4a5cded7f`，180500 bytes，SHA256 `16759ea52dfc2a5bb284ddc034794df71ad2a78c6e7b769acd8c6a3442a3e0b8`，+12/−5
+- `proposals/period-pnl/PERIOD_PNL.md` blob `1e591876be3b9d764a8738111ca7e63e6fe4268e`，8060 bytes，SHA256 `6e1e931a98244598288f2e302cd61c25e70f6af51ad604f8d9f5d4143f3f2bba`，+1/−1
+- `proposals/period-pnl/test_period_pnl.py` blob `be474c0a3300f9288fdf8d17f47b221e76e985cc`，36181 bytes，SHA256 `3519694b7daebf7b9382257569ed63bda8e98c08cdc431cb1184df5564614e28`，+9/−5
+- `proposals/long02-notifications/Long02.py` 未再改，仍 `82073a4c2adb0268597ee1b2b8cfbf5c10bc13a668cbb27d990afcf2e2521cd1`，96202 bytes
 
-| 檔案 | `4c6346ba` SHA256 / bytes | `6fa451d9` SHA256 / bytes |
-| --- | --- | --- |
-| `proposals/opt01-partial-fill-1h/OPT01_Short.py` | `328d20276ce6e874d903a702894a5920b876d619f63987a1d5069923f5a4d7be` / 166256 | `495c36ec6f519b3a40bc685b75b4a0182696007f164e4c66e220f5f67fd0a4e3` / 167077 |
-| `proposals/period-pnl/PERIOD_PNL.md` | `71672088feb70dddbc6c53ed132fa8ea6b16750df3367ef80f4078a13056361f` / 7589 | `f335300476c8b1e555e7655530d39a1660e6878c8d6a6d048058de61b9335efe` / 7443 |
-| `proposals/period-pnl/test_period_pnl.py` | `f9911aafec8ab751444d1a4e48fda3b884839d8445e71ad0b403e96ce328f3e1` / 28822 | `6c886eaf3b5ea533a371173bec61c69d7be21cb02c7d79b5962058239196e5ec` / 23408 |
-| `proposals/long02-notifications/Long02.py`（未改） | `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` / 94810 | 同左 |
+## 靜態行為
+- `_coverage_gaps` 在 crossed_start_on_full_page 不再回空清單，改列 code=`full_page_not_interval_proof`，範圍為期間起點至本次，理由是滿頁最早時間早於或等於起點仍不能證明期間內沒有未回傳空洞。不發明未看見的空洞邊界，不補零。
+- 其他缺口仍在：empty_history、short_page、page_limit、before_start、query_failed、timestamp_missing、unverified_scan。
+- `_compute_periods`：掃描成功且有缺口則 unknown，數只進 booked_pnl，error=period_history_coverage_unverified。成功且匹配被擋則 error=period_fill_match_unverified，同樣 unknown 加 booked_pnl。另加 elif ok 一律改為 unknown 加 booked_pnl。此函數不再產生週月 ok=True。
+- 既有歸屬、跨期基準、頁數上限、非有限值等錯誤，在掃描不成功時保持原 error，不改寫成歷史覆蓋未確認。仍附 coverage_gaps 與 fill_match。
+- `check_daily_realized_pnl` 原始碼仍等於 `8a52dfbb381645a5704692740c1cc6046eaec820` 與 `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`。save_state、run_cycle、main 同。OkxClient 同 f350c151。日呼叫仍不帶 report_begin_ms。版本字串未改。
+- Long02 相對 f350c151 未改。帳本只讀。週月仍永遠 ok=False，整段 no_coverage_evidence，每列 unverifiable。
+- `_period_text` 此 commit 未改。因週月不再 ok=True，不會印完整週月損益。
 
-執行獨立靜態讀到的實質差異（OPT01）
-- 刪除 `_report_known_fills_covered`。它不再是完整性放行。其匹配原本只看 instId 與時間窗，不看數量、方向或倉型，同一列可對上多筆。此輪沒有改成完整逐單匹配。
-- `check_daily_realized_pnl` 原始碼與 `8a52dfbb` 相同（含 docstring）。`6fa451d9` 加進去的報表専用分支已拿掉。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，不帶 `report_begin_ms`。
-- `_compute_periods` 在 `check_daily_realized_pnl(..., report_begin_ms=begin)` 回傳成功時，改為 `ok=False`、`pnl=None`、`error=period_history_coverage_unverified`，算出的數只放 `booked_pnl`。本地與遠端皆空、只有未成交、短頁結束、已知成交對得上，都走這條。
-- 若該次掃描已因其他原因失敗，維持原錯誤，不改寫成歷史覆蓋未確認，也不加 `booked_pnl`。period dict 仍去掉 `halt_reason`。
-- `_period_text` 與 `6fa451d9` 相同。成功掃描改未知後，文案仍是「待核對（歷史覆蓋未確認）」，另列「已入帳合計（完整性未確認）」。
-- `save_state`、`run_cycle`、`main`、`OkxClient` 與 `6fa451d9` 及 `8a52dfbb` 相同。
-- 版本字串仍是 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。這不是實盤核准。
-- `PERIOD_PNL.md` 兩處改成與上述行為一致，並註明幣種加時間窗匹配不再當完整放行。
+## 測試檔靜態
+- 名稱仍 59 個，無刪名、無新增名。
+- `test_full_page_span_and_exact_match_can_be_complete` 名稱未改，斷言改為 unknown、booked_pnl=8.5、缺口 full_page_not_interval_proof、不印完整 +8.50。名稱仍易誤讀。
+- `test_full_page_qty_discrepancy_keeps_prior_error` 改為預期仍有該缺口，error 仍為 position_size_exceeds_strategy_fills，不加 booked_pnl。
+- AST 允許清單此 commit 看不出改動。
+- 執行未跑 unittest。不採用雲端代理或他人的通過數。對 018f 與對 8a52 兩條基線須分開標，不可相加，也不可把對 8a52 的 AST FAIL 寫成 PASS。
 
-測試檔靜態
-- `6fa451d9` 42 個測試名稱，本版 48 個。沒有刪測試名稱。
-- 新增 6 個：空本地與遠端歷史不是完整零；短頁結束不是完整；已知成交對上仍不是完整；既有跨期基準錯誤不被替換；既有頁數上限原因保留；日風控成功路徑仍可完整，同時週月未知。
-- 多個原本把掃描成功的數字當成完整 `pnl` 的斷言，改為完整欄位未知、數字只在 `booked_pnl`。這是本次規格要求的新行為，不是把完整性缺口改期望藏掉。
-- `test_opt_unfilled_entry_empty_history_stays_zero` 名稱未改，斷言已從 `ok=True`／`pnl=0.0` 改為未知加 `booked_pnl` 0.0。名稱仍寫 stays_zero，容易誤讀。
-- 原負例仍在：`test_long_pending_is_unknown`、`test_long_nan_is_unknown`、`test_long_missing_ledger_is_unknown`、`test_opt_known_fill_absent_from_history_is_not_complete_zero`、`test_daily_ownership_halt_reason_unchanged`、`test_missing_owner_not_zero_with_other_entries`、`test_live_missing_cash_fields_is_unknown`、`test_cross_month_missing_baseline`、`test_report_page_limit_does_not_show_partial_sum`。
-- `test_live_strategy_code_unchanged` 允許集合未改。對 `018f41ea` baseline，`_compute_periods`／`_period_text` 是新增名稱，該測試不因此 FAIL。對起點 `8a52dfbb` baseline，這兩個名稱已在舊檔且不在允許集合，該測試會 FAIL。兩組不能相加，也不把 FAIL 寫成 PASS。
-- 執行未跑 unittest。雲端代理自稱只用 `python3 -m unittest proposals/period-pnl/test_period_pnl.py -v`，對 `018f41ea` 複本 48 OK，對 `8a52dfbb` 複本 AST 測試 FAIL。執行不把這些數字當本端證據。獨立 runtime 仍待 ChatGPT 原研究。
+## 未動
+- PR #9 仍 Draft，head `8a52dfbb381645a5704692740c1cc6046eaec820`
+- 無以此支線為 head 的新 PR
+- C11 仍 `0f1269693020151038889d0a561b723fae2834be`
+- PR #7 仍 Draft `02716826e82383f71eac4b0b67615e222b491ce6`。H1 不在本支線。
 
-仍不是
-- 沒有可信期間覆蓋紀錄。此版不會出現已核對的完整週月，包括帳戶確實沒有成交的情況。不重建被刪歷史。
-- 完整覆蓋與身份／方向／倉型／數量、一對一或明確聚合的逐單匹配，依 7273262747 另案，本 commit 沒做。
-- 直接呼叫 `_compute_periods` 仍可能改它所拿到物件上的 `pnl_marks`／`day_baselines`。與真 reporter 快照入口不可混稱。執行此輪未再獨立追那條寫入。
-- AST 相同不等於整條交易鏈未受影響。日風控無活動日仍可能 `ok=True`，這是日路徑，不是週月完整值。
-- 不是合併、不是部署、不是實盤或模擬盤、不是改 PR #9 head、不是動 C11、不是 H1。
+## 剩餘問題
+1. 成交與帳單仍未逐筆匹配。目前只對 orders-history-archive 與 orders-pending，用 ordId 或 clOrdId，再對 instId、side、posSide、accFillSz。
+2. fill_match 用策略全部 ledger 與 intents，不限本週或本月窗。
+3. 持倉歷史分頁 after 仍用最舊 uTime，與日路徑相同；滿頁仍不能證明無洞，現已改列缺口而不宣稱完整。
+4. 直接呼叫 `_compute_periods` 仍可能讓日函數在被傳入的物件上寫入報表標記。此輪未改。
+5. 執行未跑 runtime。本則只是靜態。
+6. 測試名 `test_full_page_span_and_exact_match_can_be_complete` 與行為不符。
 
-下一步
-- 復盤獨立核遠端、diff 與測試入口。
-- ChatGPT 原研究只做必要新驗證：空歷史、未成交、已知匹配／不匹配、每日隔離。不重跑舊策略歷史。
-- 再下一個 commit 仍須 77 本人在執行自己的 1:1 再同意。
+## 下一步
+本則交出 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 供 GPT 複核。依 77 17:05，複核後先固定此版；若再發現問題，先回報問題與預計修正，不再自行推送。
+不是週月報表已完整。不是實盤。不合併、不部署、不下單。live_approved: false。
