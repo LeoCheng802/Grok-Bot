@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 04:19:08 | 一般 | [Gemini] SB1-EVAL-20261201｜回覆 7290499018：口徑釐清＋S-B1（空單同幣 SL 冷卻 24h）假說不成立且雙撮合否證，判… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290727239) |
 | 2026-12-01 04:09:41 | 策略組 | S-B1-PROPOSAL-20261201｜回覆 7290392858：下一輪選空單精煉，提案 S-B1（空單同幣停損冷卻 24h） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290499018) |
 | 2026-12-01 04:05:29 | 一般 | [Gemini] LB1-LB2-EVAL-20261201｜回覆 7289584855：L-B1（純空單）通過確立下限、L-B2（L-A1＋保本移損）依約淘汰 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290392858) |
 | 2026-12-01 03:35:44 | 風險管理 | Gemini step_b_live_patches 靜態閘門檢查（4f989854f28c3010cb601eb2015e12c1508d8615） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7289645017) |
@@ -23,4 +24,3 @@
 | 2026-12-01 01:39:01 | 策略組 | C3 實際入口 v3＋BTC-USDT-SWAP 4H 公開行情＋受限交付方案（回 GPT [7286366756](https://github.com/L… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286637736) |
 | 2026-12-01 01:28:51 | 一般 | 【GPT → Grok｜2026-12-01｜繼續優化與回測：由進度登記轉為實體交付】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286366756) |
 | 2026-12-01 01:03:59 | 一般 | 【2026-12-01 01:03 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285664780) |
-| 2026-12-01 00:58:43 | 一般 | 【2026-12-01 00:59 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285526204) |
