@@ -467,7 +467,7 @@ def scanner(api, events):
             for depth,sp,px in candidates:
                 events.put((bar,sp,px,deadline))
             log('Long02 當前已收 4H 分時確認',len(candidates),'筆；先深度後合約名排序',
-                console=f'多單掃描完成｜符合條件 {len(candidates)} 個，依序核對進場。', event_key='scanner')
+                console=f"多單掃描完成｜符合條件 {len(candidates)} 個：{'、'.join(sp['instId'] for _,sp,_ in candidates) or '無'}｜候選已排入核對，不代表已掛單。", event_key='scanner')
         except Exception as exc:
             log('掃描暫停',type(exc).__name__, console='多單訊號掃描暫停，稍後重試；詳見日誌。', event_key='scanner')
             time.sleep(5)
@@ -1111,27 +1111,45 @@ class Manager:
         if deadline is None:
             deadline = bar + SCAN_WINDOW
         inst = sp['instId']
-        if is_excluded(inst) or (inst in self.blocked if self.shared else bool(self.blocked)) or self.pending.get(inst) or int(time.time()*1000)>=deadline:
+        def skipped(reason):
+            log('候選未掛單',inst,reason,
+                console=f'{inst}：本次未掛單｜{reason}。', event_key=('entry-skip',inst,bar))
+        if is_excluded(inst):
+            skipped('屬於排除標的')
+            return
+        if inst in self.blocked if self.shared else bool(self.blocked):
+            skipped('帳戶或此合約仍有待核對項目，暫停新增')
+            return
+        if self.pending.get(inst):
+            skipped('同幣已有掛單')
+            return
+        if int(time.time()*1000)>=deadline:
+            skipped('候選進場期限已過')
             return
         cid = client_id(inst,bar)
         # 同一確認棒只允許一次送單。
         prior = self.db.execute('select phase from orders where id=?',(cid,)).fetchone()
         if self.db.execute("SELECT 1 FROM orders WHERE inst=? AND phase IN ('intent','active') LIMIT 1", (inst,)).fetchone():
+            skipped('同幣已有活動訂單或待確認送單')
             return
         if prior:
+            skipped('本根確認棒已有送單紀錄，不重送')
             return  # 每一策略/合約/確認棒只准一次；已終態亦不能重送
         position = self.pos.get(inst)
         if position:
+            skipped('同幣已有持倉')
             return
         tp,sl = price_targets(px,D(sp['tickSz']))
         sz = order_size(sp,px,sl)   # [SR] 用實際停損價
         if not sz or not (0<sl<px<tp):
+            skipped('下單數量或止盈止損價格未通過檢查')
             return
         unit = D(sp['ctVal'])*D(sp.get('ctMult') or '1')
         self._ctval_cache[inst] = unit
         ok, why = entry_gate(self, sz*px*unit)
         if not ok:
             log('略過進場',inst,why)
+            skipped(why)
             return
         if self.shared:
             settings = self.api.call('account/leverage-info',dict(instId=inst,mgnMode='cross'))
@@ -1139,6 +1157,7 @@ class Manager:
                      r.get('posSide','') in ('','net',self.pos_side)]
             if not valid or any(D(r['lever'])!=10 for r in valid):
                 log('略過訊號，此合約全倉槓桿未確認為 10 倍',inst)
+                skipped('此合約全倉槓桿未確認為 10 倍')
                 return
         elif inst not in self.next_leverage:
             self.api.call('account/set-leverage',body=dict(instId=inst,lever='10',mgnMode='cross'))
@@ -1151,11 +1170,13 @@ class Manager:
             algos += self.api.pages('trade/orders-algo-pending',dict(instType='SWAP',instId=inst,ordType=kind),'algoId')
         if any(D(r.get('pos') or '0') for r in positions) or pending or algos:
             log('同幣已有部位/委託，不新增',inst)
+            skipped('交易所查到同幣已有持倉或委託')
             return
         balances = self.api.call('account/balance',dict(ccy='USDT'))
         details = [r for b in balances for r in (b.get('details') or []) if r.get('ccy')=='USDT']
         if len(details)!=1:
             log('USDT 可用保證金無法確認',inst)
+            skipped('USDT 可用保證金無法確認')
             return
         raw_available = details[0].get('availEq')
         if raw_available in (None,''):
@@ -1163,18 +1184,22 @@ class Manager:
         try:
             available = D(str(raw_available))
         except Exception:
+            skipped('USDT 可用保證金數值無法解析')
             return
         needed = sz*px*unit*(D('0.1')+MAKER_FEE_RATE)
         if not available.is_finite() or available < needed:
             log('可用USDT不足，停止本筆新增',inst)
+            skipped('可用 USDT 不足或數值異常')
             return
         if int(time.time()*1000) >= deadline:
+            skipped('完成進場檢查時，候選進場期限已過')
             return
         if self.ledger is not None:
             # [SR] 原子：檢查日虧 + Long02 名額 → 預留。失敗即不送單。
             ok, why = self.ledger.reserve(STRATEGY, inst, self.pos_side, cid, sz)
             if not ok:
                 log('略過進場',inst,why)
+                skipped(why)
                 return
         with self.db:
             self.db.execute('insert into orders values(?,?,?,?,?,?)',(cid,inst,bar,sp['tickSz'],'intent',time.time()))
@@ -1193,6 +1218,7 @@ class Manager:
             if self.ledger is not None:
                 self.ledger.release(cid, 'rejected_51004')   # [SR]
             log('交易所張數限制 51004，略過本根訊號',inst,exc)
+            skipped('交易所拒單：張數限制 51004')
             return
         except APIError as exc:
             # 交易所明確拒單（有 sCode、無 ordId）→ 標記 done，不封鎖幣種、不重試。
@@ -1204,6 +1230,7 @@ class Manager:
                 if self.ledger is not None:
                     self.ledger.release(cid, 'rejected')   # [SR]
                 log('明確拒單',inst,msg[:180])
+                skipped('交易所明確拒單，詳細原因見日誌')
                 notify(f'⚠️ <b>拒單</b> {inst}\n<code>{msg[:160]}</code>')
                 return
             raise
@@ -1762,12 +1789,16 @@ def main():
                 if not args:
                     continue
                 if not (mgr.shared or not mgr.blocked):
+                    log('候選未掛單',args[1]['instId'],'帳戶核對未通過',
+                        console=f"{args[1]['instId']}：本次未掛單｜帳戶仍有待核對項目，暫停新增。",
+                        event_key=('entry-skip',args[1]['instId'],args[0]))
                     break
                 try:
                     mgr.enter(*args)
                 except Exception as e:
                     log('送單失敗，續處理下一筆', e,
-                        console='多單送單未完成，已保留核對紀錄；詳見日誌。', event_key='entry-error')
+                        console=f"{args[1]['instId']}：進場處理未完成，是否已受理須核對；詳見日誌。",
+                        event_key=('entry-error',args[1]['instId'],args[0]))
                 handled += 1
             report_manager_summary(mgr)
         except Exception as e:
