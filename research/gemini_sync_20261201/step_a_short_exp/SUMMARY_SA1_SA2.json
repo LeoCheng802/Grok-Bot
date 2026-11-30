@@ -1,0 +1,212 @@
+{
+  "c3_baseline_tp5": {
+    "R1_150U|cross_1tick": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 72016.03,
+        "ret_eq_pct": 44.03,
+        "mtm_mdd_pct": 17.46,
+        "cagr_eq_pct": 9.8
+      },
+      "funding": {
+        "f_ev_real_8h": 13261,
+        "f_ev_real_non8h": 4899,
+        "miss_8h_events": 901,
+        "booked_fund_u": -1862.9,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 12,
+        "months_below_band": 33,
+        "months_above_band": 1
+      },
+      "long": {
+        "closed_trades": 236,
+        "win_rate_pct": 59.32,
+        "net_pnl_u_booked": -2371.52,
+        "profit_factor": 0.84
+      },
+      "short": {
+        "closed_trades": 3334,
+        "win_rate_pct": 53.81,
+        "net_pnl_u_booked": 24606.26,
+        "profit_factor": 1.104
+      }
+    },
+    "R1_150U|delay1bar": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 57654.11,
+        "ret_eq_pct": 15.31,
+        "mtm_mdd_pct": 22.06,
+        "cagr_eq_pct": 3.72
+      },
+      "funding": {
+        "f_ev_real_8h": 13127,
+        "f_ev_real_non8h": 4881,
+        "miss_8h_events": 908,
+        "booked_fund_u": -1805.38,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 11,
+        "months_below_band": 34,
+        "months_above_band": 1
+      },
+      "long": {
+        "closed_trades": 236,
+        "win_rate_pct": 59.32,
+        "net_pnl_u_booked": -2371.52,
+        "profit_factor": 0.84
+      },
+      "short": {
+        "closed_trades": 3252,
+        "win_rate_pct": 52.4,
+        "net_pnl_u_booked": 10244.34,
+        "profit_factor": 1.043
+      }
+    }
+  },
+  "c3_SA1_tp7_5": {
+    "R1_150U|cross_1tick": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 67221.6,
+        "ret_eq_pct": 34.44,
+        "mtm_mdd_pct": 24.61,
+        "cagr_eq_pct": 7.88
+      },
+      "funding": {
+        "f_ev_real_8h": 15916,
+        "f_ev_real_non8h": 6108,
+        "miss_8h_events": 890,
+        "booked_fund_u": -1741.63,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 10,
+        "months_below_band": 36,
+        "months_above_band": 0
+      },
+      "long": {
+        "closed_trades": 236,
+        "win_rate_pct": 59.75,
+        "net_pnl_u_booked": -2127.89,
+        "profit_factor": 0.855
+      },
+      "short": {
+        "closed_trades": 2677,
+        "win_rate_pct": 43.03,
+        "net_pnl_u_booked": 19155.95,
+        "profit_factor": 1.081
+      }
+    },
+    "R1_150U|delay1bar": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 59471.66,
+        "ret_eq_pct": 18.94,
+        "mtm_mdd_pct": 25.6,
+        "cagr_eq_pct": 4.55
+      },
+      "funding": {
+        "f_ev_real_8h": 15702,
+        "f_ev_real_non8h": 6019,
+        "miss_8h_events": 895,
+        "booked_fund_u": -1598.97,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 9,
+        "months_below_band": 37,
+        "months_above_band": 0
+      },
+      "long": {
+        "closed_trades": 236,
+        "win_rate_pct": 59.75,
+        "net_pnl_u_booked": -2127.89,
+        "profit_factor": 0.855
+      },
+      "short": {
+        "closed_trades": 2638,
+        "win_rate_pct": 42.27,
+        "net_pnl_u_booked": 11406.01,
+        "profit_factor": 1.049
+      }
+    }
+  },
+  "c3_SA2_tp10": {
+    "R1_150U|cross_1tick": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 57817.07,
+        "ret_eq_pct": 15.63,
+        "mtm_mdd_pct": 39.24,
+        "cagr_eq_pct": 3.79
+      },
+      "funding": {
+        "f_ev_real_8h": 17390,
+        "f_ev_real_non8h": 6680,
+        "miss_8h_events": 1234,
+        "booked_fund_u": -2048.83,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 7,
+        "months_below_band": 39,
+        "months_above_band": 0
+      },
+      "long": {
+        "closed_trades": 237,
+        "win_rate_pct": 59.49,
+        "net_pnl_u_booked": -2283.37,
+        "profit_factor": 0.846
+      },
+      "short": {
+        "closed_trades": 2296,
+        "win_rate_pct": 35.32,
+        "net_pnl_u_booked": 10299.23,
+        "profit_factor": 1.045
+      }
+    },
+    "R1_150U|delay1bar": {
+      "status": "PRELIMINARY_INCOMPLETE_DATA",
+      "account": {
+        "final_eq_u": 53849.16,
+        "ret_eq_pct": 7.7,
+        "mtm_mdd_pct": 43.2,
+        "cagr_eq_pct": 1.92
+      },
+      "funding": {
+        "f_ev_real_8h": 17245,
+        "f_ev_real_non8h": 6708,
+        "miss_8h_events": 1230,
+        "booked_fund_u": -2044.92,
+        "missing_rates_policy": "UNKNOWN_NOT_BOOKED (no zero-fill, no interpolation, no symbol dropped)"
+      },
+      "monthly_summary": {
+        "full_months": 46,
+        "months_in_band": 7,
+        "months_below_band": 39,
+        "months_above_band": 0
+      },
+      "long": {
+        "closed_trades": 237,
+        "win_rate_pct": 59.49,
+        "net_pnl_u_booked": -2283.37,
+        "profit_factor": 0.846
+      },
+      "short": {
+        "closed_trades": 2260,
+        "win_rate_pct": 34.91,
+        "net_pnl_u_booked": 5939.04,
+        "profit_factor": 1.026
+      }
+    }
+  }
+}
