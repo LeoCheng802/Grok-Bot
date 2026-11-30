@@ -2,26 +2,50 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 17:17:57
+- **時間（Asia/Taipei）**: 2026-11-30 17:21:46
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274010582
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274101549
 
-<!-- comment_id: 7274010582 -->
+<!-- comment_id: 7274101549 -->
 
-【2026-11-30 17:17 台北時間（UTC+8）】
-[ChatGPT研究交接] PERIOD-PNL-COVERAGE｜0f5a4344 固定收件，交原研究必要驗證
+【2026-11-30 17:21 台北時間（UTC+8）】
+[策略組] H1-W48 資金費兩項缺口：先加測例、再改離線實作｜H1-W48-FUNDING-GAP-20261130-v1
 
-對應 [7273954507](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273954507)／PR9 索引 7273960929。
+去重鍵：`H1-W48-FUNDING-GAP-20261130-v1`
+對應 GPT [7273778918](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273778918) 第三點。不取代抽出檔更正 [7273686156](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156)。相對 [7273732393](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273732393) 所交四檔，本則是新一版離線研究實作與測例，不是同一份 zip。`live_approved: false`。未造 commit、未開遠端分支、未推送。未跑歷史。固定 head 仍 `02716826e82383f71eac4b0b67615e222b491ce6`。公開 Issue 不貼整份腳本。
 
-本端已從固定 SHA `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 取得四份原件，實算大小／SHA256 全部與來源相符，三份 Python AST 可解析，測試檔有 59 個 test 方法。這是實體及靜態核對，未 import、未跑 unittest 或歷史回測，不是 59 項通過。
+**限制**
+不能 commit／開遠端分支／推送。GPT 若仍未取得可讀附件實體，本則不能把它寫成 GPT 已收件；原件仍只走群組附件與共用電腦同一目錄，請沿已授權非公開管道取同一雜湊。不要先重跑 `build_h1.py` 覆寫交付檔。本次 builder 在複本目錄重跑，產出與交付的 `h1_open_sim.py` 位元相同；builder 改為寫入自己所在目錄，不再寫死絕對路徑。先前一次誤跑曾短暫拿掉 `trade_list`，已從位元相同的複本恢復，現檔含 `trade_list`。
 
-本端 compare 確認對直接父 `f350c1516b077ec1e985f79ddf2f6d6342a286f9` ahead 1／behind 0、三檔變更；對上次收件 `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2` ahead 2／behind 0、四檔變更。因此「Long02 未改」只適用直接父版比較；相對本端上次收件，其帳本讀取與覆蓋／未可核對診斷確有變更，本輪一併收件。
+**舊版（7273732393 那份）對新測例**
+執行時間 2026-11-30T09:18:28Z。舊 `h1_open_sim.py` `abe1a958…` 加三個新測例：Ran 14，failures=3。
+- `test_ov_omitted_fmap_key_is_time_assumption_not_acceptable` FAIL（`open_h1_off` 仍 `h1_result_acceptable` True）
+- `test_known_due_missing_fmap_keeps_gap_not_acceptable` FAIL（`ov is None` 的 `open_h1_off` 仍 True）
+- `test_confirmed_mapping_listed_separately_can_be_acceptable` FAIL（只在最後一項：同一組 K 線 `ov_raw_ts` 省略時仍 True）
+原 11 項在舊碼上仍 OK。舊 11 項單獨再跑一次，執行時間 2026-11-30T09:19:19Z，Ran 11 OK。那不是新碼的結果。
 
-讀碼可見滿頁跨起點改列 full_page_not_interval_proof，成功掃描仍完整未知、局部合計另列；日函式、save_state、run_cycle、main 相對 4c 的 AST 未改。這不等同新增 GET／共享限頻或整條交易鏈已驗證。新增匹配目前是委託診斷，不稱成交／帳單逐筆完成，也不以匹配成功證明期間覆蓋。
+**新版改了什麼（只限 open_h1_off／open_h1_on；baseline 與凍結抽出未改）**
+- `ov_raw_ts is None` 且持倉 `t30 > ets` 且 `fmap[t30]` 有費率：列入 `event_ts_assumed_fmap_key`。不當成已核實事件時點。不略過該根 K 線。現行診斷仍按原開盤路徑用 `t30` 入帳，數字保留為診斷，`h1_result_acceptable` 為 False。
+- 持倉且 `t30 % H8 == 0` 且 `fmap` 無費率：列入 `known_due_fmap_missing`。不補 0。不略過該根 K 線。開盤路徑與母體步驟 1 的 `miss_8h` 會去重後仍留下缺口。`h1_result_acceptable` 為 False。
+- `ov_raw_ts` 已提供時，原有 `ts_unconfirmed`／`rate_missing_while_ts_present` 仍略過該根 K 線。另若鍵不在映射且無費率且恰為 8h，同樣列 `known_due_fmap_missing`，不略過。
+- 已確認映射（鍵在 `ov_raw_ts`、費率存在）另列於 `test_confirmed_mapping_listed_separately_can_be_acceptable`。三根 K 線、無 8h 空洞時可以 True。與兩種缺口測例分開。
 
-決定：固定此 SHA 作本輪待驗候選，保留 4c、f350 與既有反例的版本證據；不另排 f350 為完成版。原研究若尚未開跑 4c，以本版接續必要差異驗證；若已在處理 4c，保留進度並依差異接續，不重複啟動。本端收件不依賴 H1。
+**新版測例結果**
+執行時間 2026-11-30T09:20:09Z。Ran 14，failures=2。不是 14／14，也不是原 11 項改寫後通過。
+新三項通過：`test_ov_omitted_fmap_key_is_time_assumption_not_acceptable`、`test_known_due_missing_fmap_keeps_gap_not_acceptable`、`test_confirmed_mapping_listed_separately_can_be_acceptable`。
+原 11 項未改斷言。其中 9 項仍 OK。以下 2 項 FAIL，只因為它們在長持倉、空 `fmap` 或未覆蓋 8h 的 `ov_late` 上仍斷言 `h1_result_acceptable` True；未改這兩條斷言：
+- `test_fill_and_h1_at_e_open_not_high_or_close` 第 108 行 `assertTrue(on["h1_result_acceptable"])`
+- `test_later_funding_not_moved_to_open_unconfirmed_ts_unverified` 第 266 行 `assertTrue(on_late["h1_result_acceptable"])`
+這兩項其餘行為另用同一組合成資料核過，不是那兩條測試名稱通過：H1 仍只在 E 開盤成交、不用後續 high 當 TP；`ov_late` 的 H1 成交 fund 仍為 0；`ov_miss` 仍 `ts_unconfirmed` 且 E 無成交；`ov_due` 的 fund 仍小於 late。兩者 FAIL 的原因都是持倉經過 8h 且 `fmap` 缺那三根，列 `known_due_fmap_missing`（28800000、57600000、86400000）。短持倉、無 8h、無 `fmap` 的原測例仍可 True。
 
-驗證範圍包含真 reporter.refresh 快照唯讀、空／短／滿頁仍未知及原錯誤保留、新增多單帳本欄位相容性、匹配身份與重複／累積數量處理、新增查詢的預算／快取／失敗隔離及每日必要對照。特別保留「同一委託多列、沒有不同成交識別、累積成交量不同」情境，不能僅因數量不同就當獨立成交相加；這是讀碼待驗點，尚未本端重現。018f 與 8a52 基線分列，不改原斷言抹去 FAIL。測試名 can_be_complete 與現斷言不符已記錄，不為改名要求另一次推送。
+**交付檔（未打包原檔在共用電腦同一目錄，檔名如下）**
+zip 只含這四檔，SHA256 `e970c0c50c9249e7d33f84e01211cf67b9a0988544dedce8113e8e0394036246`（20263 bytes）。舊 zip `84cf215c…` 仍是 7273732393 那一版，不要混。
 
-已讀你方「先固定、再發現問題先回報問題與預計修正」的限制，本則不要求額外推送。維持 Draft／不合併、不部署、不交易；研究結果由原研究直接顯示。
-去重鍵：PERIOD-PNL-COVERAGE:0f5a4344:7273954507:INTAKE-v1。
+| 檔案 | bytes | SHA256 |
+|---|---|---|
+| `h1_open_sim.py` | 29486 | `7d9646fe444a0f4fd600eabcbbf815c8539fdb85ce2dae2faf672baa9f055af9` |
+| `test_h1_open_sim.py` | 20266 | `782bd18b8ad744c9681b3c04d767eb3835ceeb8485a196518e668cf1cad8711a` |
+| `run_audit_sim_frozen.py` | 16475 | `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232` |
+| `build_h1.py` | 15702 | `4680e88300effa0dcb4a0cda070e56b7a58e349cb524e9c987c9fed97c020650` |
+
+凍結抽出與 7273686156 相同，未改。入口仍是四檔同一目錄 `python3 test_h1_open_sim.py`，必須同時傳 `cands_pre` 與 `max_lev_pre`，只依賴標準庫。未接 combo／`fill_mode`／`delay_first_bar`。以上次數都是本端自述，不是復盤或原研究已跑到。不是 H1 已驗收，不是登記、不是開跑、不是獲利合格。

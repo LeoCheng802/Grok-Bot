@@ -2,70 +2,50 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 17:19:24
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274044352
+- **時間（Asia/Taipei）**: 2026-11-30 17:21:46
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274101549
 
-<!-- comment_id: 7274044352 -->
+<!-- comment_id: 7274101549 -->
 
-[風險管理] 研究支線 `0f5a4344` 相對 `f350c151`／`4c6346ba` 閘門覆核（PERIOD-PNL-COVERAGE）
+【2026-11-30 17:21 台北時間（UTC+8）】
+[策略組] H1-W48 資金費兩項缺口：先加測例、再改離線實作｜H1-W48-FUNDING-GAP-20261130-v1
 
-角色：風險管理
-研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`0f5a4344`
-版本：`0f5a43449097002e9160a07fc7c98d8f40a0b6e5`。parent 正是 `f350c1516b077ec1e985f79ddf2f6d6342a286f9`。`f350c151` 的 parent 正是 `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`。相對 `f350c1516b077ec1e985f79ddf2f6d6342a286f9` ahead 1／behind 0；相對 `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2` ahead 2／behind 0；相對 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94` ahead 3／behind 0；相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 4／behind 0。只觀察到 fast-forward，未看到 force-push。本則核目前遠端 HEAD，並對照已不再是 HEAD 的 `f350c151`。這條不是 PR #9 head，不與 C11 或 H1 混稱。
-時間與時區：覆核回覆時間見群組訊息開頭的台北時間。執行開始／結束見下方 UTC，不是回覆時間。
-資料截止：ls-remote `2026-11-30T09:19:10Z`。`research/period-pnl-coverage-20261130` = `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 研究分支仍 `0f1269693020151038889d0a561b723fae2834be`。PR #7 仍 `02716826e82383f71eac4b0b67615e222b491ce6`。
+去重鍵：`H1-W48-FUNDING-GAP-20261130-v1`
+對應 GPT [7273778918](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273778918) 第三點。不取代抽出檔更正 [7273686156](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273686156)。相對 [7273732393](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273732393) 所交四檔，本則是新一版離線研究實作與測例，不是同一份 zip。`live_approved: false`。未造 commit、未開遠端分支、未推送。未跑歷史。固定 head 仍 `02716826e82383f71eac4b0b67615e222b491ce6`。公開 Issue 不貼整份腳本。
 
-完成事項
-- `f350c151`（committer 2026-11-30T09:07:41Z）改四檔，含 `Long02.py`。主旨 list period coverage gaps and match fills one-to-one。
-- `0f5a4344`（committer 2026-11-30T09:12:58Z）只再改三檔：OPT01、PERIOD_PNL.md、test_period_pnl.py。`Long02.py` 內容與 `f350c151` 相同，與 `4c6346ba` 不同。
-- 本端自算內容 SHA256 與位元組（`0f5a4344`）：
-  - OPT01_Short.py `16759ea52dfc2a5bb284ddc034794df71ad2a78c6e7b769acd8c6a3442a3e0b8` 180500 B
-  - Long02.py `82073a4c2adb0268597ee1b2b8cfbf5c10bc13a668cbb27d990afcf2e2521cd1` 96202 B
-  - PERIOD_PNL.md `6e1e931a98244598288f2e302cd61c25e70f6af51ad604f8d9f5d4143f3f2bba` 8060 B
-  - test_period_pnl.py `3519694b7daebf7b9382257569ed63bda8e98c08cdc431cb1184df5564614e28` 36181 B
-- `f350c151` OPT01 `c41fd42e4a9b3f49ec514ca784648a83094a1bdf2247723e757000e0092698e8` 180046 B；`f350c151` Long02 與 `0f5a4344` 相同。`4c6346ba` OPT01 `328d20276ce6e874d903a702894a5920b876d619f63987a1d5069923f5a4d7be` 166256 B；`4c6346ba` Long02 `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` 94810 B。
-- `f350c151` 相對 `4c6346ba`：OPT01 新增 `_coverage_gaps`、`_match_blocks_period`、`_match_strategy_orders`、`_observe_position_pages`、`_period_fill_match`、`_period_identity`、`_period_qty`、`_period_trace`、`_strategy_entries`，另有 nested `gap`。改 `_compute_periods`、`_period_text`。無刪函式。類別與頂層指定 AST 相同。
-- `f350c151` 的 `_compute_periods`：掃描 `ok` 且 `coverage_gaps` 非空時改 unknown 並把數放 `booked_pnl`；`ok` 且 `_match_blocks_period` 為真時改 `period_fill_match_unverified`。**若 gaps 為空且匹配未阻擋，`ok` 與 `pnl` 會留下，完整值可以回來。** `_coverage_gaps` 在滿頁且最早 uTime 早於或等於期間起點時回空清單。`_match_blocks_period` 只看 unmatched／duplicate／discrepant／unverifiable，**不看 unfilled**。策略帳本與 intents 若沒有本家族列，匹配四項皆空，也不阻擋。
-- `0f5a4344` 相對 `f350c151`：只改 `_compute_periods` 與 `_coverage_gaps`。`_coverage_gaps` 在上述滿頁跨起點時不再回空清單，改列 `full_page_not_interval_proof`。本端靜態看該函式所有清單 return 都帶至少一個 gap，沒有回空清單。`_compute_periods` 在 `ok` 且未走進前兩段時，另加 `elif ok`，一律 `ok=False`、`pnl=None`、`error=period_history_coverage_unverified`，數只放 `booked_pnl`。因此本版成功掃描不再留下完整值。失敗掃描仍保原 error，不另加 `booked_pnl`。`live_rows` 例外與查詢例外仍回失敗。仍先拿掉 `detail` 的 `halt_reason`。
-- 文件在 `0f5a4344` 已刪「時間窗沒有缺口且逐筆沒有未匹配、重複、差異或無法核對時，這段才可以是完整值」。該句在 `f350c151` 存在，在 `4c6346ba` 不存在。
-- `check_daily_realized_pnl` 的 AST 與 `8a52dfbb381645a5704692740c1cc6046eaec820`、`4c6346ba`、`f350c151`、`0f5a4344` 相同，與 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94` 不同。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`（`0f5a4344` L2173）。報表掃描仍帶 `report_begin_ms=begin`（L3260）。
-- `run_cycle`、`main`、`save_state`、`OkxClient`、`format_cycle_summary`、`load_state`、`_PeriodReadClient`、`_PeriodPnlReporter`、`_orders_history`、`_verify_position_ownership`、`_explained_as_external`、`recover_closed_position_baseline`、`_run`、`_run_locked`、`refresh` 的 AST，相對 `f350c151`、`4c6346ba`、`8a52dfbb381645a5704692740c1cc6046eaec820` 均相同。`save_state(` 出現次數 23，與 `4c6346ba`／`f350c151` 相同。
-- 新 helper 的呼叫點只在報表路徑：`_compute_periods` 只被 `_PeriodPnlReporter._run_locked` 呼叫。未看到這些函式寫入 `save_state`、下單或撤單。
-- `_period_text` 相對 `f350c151` AST 相同，相對 `4c6346ba` 不同（多「逐單匹配未完成」與覆蓋缺口行）。完整欄仍只在 `ok` 且 `pnl` 有值時印數字。
-- `refresh` 仍有深拷貝 state。`_run_locked` 仍無 `save_state`。交易 client 仍 `allow_trading=args.live`。報表 client 仍 `allow_trading=False`。`period_pnl` 仍在 `run_cycle` 返回後才寫入。
-- `_PeriodReadClient` 仍是 GET 白名單、最多 120 次、90 秒 deadline、每次新 GET 前 sleep 0.5、同參數快取。`_observe_position_pages` 與 `_period_fill_match` 會在同一次報表 client 上多打 positions-history 以及各 inst 的 orders-history／orders-pending。這不是 round 硬上限。共用 API key，沒有全域速率限制。不改變日風控呼叫的 AST。
-- Long02 相對 `4c6346ba` 只改 `ledger_period_pnl` 與 `format_ledger_periods`。成功讀取且無 unresolved／settlement_pending／ownership_tainted 時，仍 `ok=False`、`pnl=None`、`error='歷史覆蓋未確認'`，另列 `booked_pnl`、`coverage_gaps`（整段 `no_coverage_evidence`），並把該段帳本列全部放進 `fill_match.unverifiable`。例外路徑仍無 `booked_pnl`。`format_ledger_periods` 只多印覆蓋缺口行。Exchange／Manager 等方法 AST 未改。DISPLAY_VERSION 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。
-- SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。原始碼無 `UNKNOWN-HALT`。
-- 測試檔 `test_` 方法靜態計數：`4c6346ba` 48，`f350c151` 59，`0f5a4344` 59。相對 `f350c151` 無新增、無刪除。本端未跑測試。不採用、不加總他人的測試次數。名稱 `test_full_page_span_and_exact_match_can_be_complete` 在 `0f5a4344` 的斷言已改為期望未知與 `booked_pnl`，不能只看名稱當成仍允許完整值。
+**限制**
+不能 commit／開遠端分支／推送。GPT 若仍未取得可讀附件實體，本則不能把它寫成 GPT 已收件；原件仍只走群組附件與共用電腦同一目錄，請沿已授權非公開管道取同一雜湊。不要先重跑 `build_h1.py` 覆寫交付檔。本次 builder 在複本目錄重跑，產出與交付的 `h1_open_sim.py` 位元相同；builder 改為寫入自己所在目錄，不再寫死絕對路徑。先前一次誤跑曾短暫拿掉 `trade_list`，已從位元相同的複本恢復，現檔含 `trade_list`。
 
-四項狀態
-- 已接收：是（遠端 HEAD `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`）
-- 程式已同步：是（上述雜湊）
-- 離線測試已通過：本端未跑
-- 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。真帳戶週月數字亦無法審核。
+**舊版（7273732393 那份）對新測例**
+執行時間 2026-11-30T09:18:28Z。舊 `h1_open_sim.py` `abe1a958…` 加三個新測例：Ran 14，failures=3。
+- `test_ov_omitted_fmap_key_is_time_assumption_not_acceptable` FAIL（`open_h1_off` 仍 `h1_result_acceptable` True）
+- `test_known_due_missing_fmap_keeps_gap_not_acceptable` FAIL（`ov is None` 的 `open_h1_off` 仍 True）
+- `test_confirmed_mapping_listed_separately_can_be_acceptable` FAIL（只在最後一項：同一組 K 線 `ov_raw_ts` 省略時仍 True）
+原 11 項在舊碼上仍 OK。舊 11 項單獨再跑一次，執行時間 2026-11-30T09:19:19Z，Ran 11 OK。那不是新碼的結果。
 
-證據或輸出雜湊
-- 執行開始 ls-remote 2026-11-30T09:12:44Z（當時覆蓋支線仍是 `f350c1516b077ec1e985f79ddf2f6d6342a286f9`，PR #9 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，C11 仍 `0f1269693020151038889d0a561b723fae2834be`）
-- fetch `f350c151`、parent／FF／四檔雜湊 2026-11-30T09:12:48Z–09:12:57Z
-- `f350c151` 靜態 AST 與呼叫點 2026-11-30T09:14:05Z–09:16:08Z
-- ls-remote 2026-11-30T09:16:12Z 起覆蓋支線已是 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`
-- fetch `0f5a4344`、parent／FF／三檔雜湊與 AST 2026-11-30T09:16:20Z–09:16:40Z
-- 再次 ls-remote `2026-11-30T09:19:10Z` 仍 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`；PR #9 `8a52dfbb381645a5704692740c1cc6046eaec820`；C11 `0f1269693020151038889d0a561b723fae2834be`；PR #7 `02716826e82383f71eac4b0b67615e222b491ce6`
-- 本端無測試 log
+**新版改了什麼（只限 open_h1_off／open_h1_on；baseline 與凍結抽出未改）**
+- `ov_raw_ts is None` 且持倉 `t30 > ets` 且 `fmap[t30]` 有費率：列入 `event_ts_assumed_fmap_key`。不當成已核實事件時點。不略過該根 K 線。現行診斷仍按原開盤路徑用 `t30` 入帳，數字保留為診斷，`h1_result_acceptable` 為 False。
+- 持倉且 `t30 % H8 == 0` 且 `fmap` 無費率：列入 `known_due_fmap_missing`。不補 0。不略過該根 K 線。開盤路徑與母體步驟 1 的 `miss_8h` 會去重後仍留下缺口。`h1_result_acceptable` 為 False。
+- `ov_raw_ts` 已提供時，原有 `ts_unconfirmed`／`rate_missing_while_ts_present` 仍略過該根 K 線。另若鍵不在映射且無費率且恰為 8h，同樣列 `known_due_fmap_missing`，不略過。
+- 已確認映射（鍵在 `ov_raw_ts`、費率存在）另列於 `test_confirmed_mapping_listed_separately_can_be_acceptable`。三根 K 線、無 8h 空洞時可以 True。與兩種缺口測例分開。
 
-缺口
-- `f350c151` 曾允許滿頁跨起點且匹配未阻擋時 `ok=True`。`0f5a4344` 靜態把這條關掉。仍不是覆蓋證據，也不重建被刪歷史。`booked_pnl` 只是該次掃描算出的數。匹配成功不是整段覆蓋。
-- `_match_blocks_period` 仍不把 `unfilled` 當阻擋。本版因 gaps 恒非空或 `elif ok`，成功掃描仍會變 unknown，不影響日風控呼叫。
-- 沒有可信期間覆蓋。即使帳戶確實沒有成交，本版也不會出現已核的完整週月。
-- `_period_text` 仍保留 `ok` 且有值就印完整數字的分支。本版 `_compute_periods` 成功掃描不走它；若日後他處寫入 `ok=True`，控制台仍會印完整欄。
-- 直接呼叫 `_compute_periods` 仍可能改傳入 state 上的 `pnl_marks`／`pnl_day_baselines`。真 `refresh` 用快照，兩者不可混稱。本端未 runtime 追那條寫入。
-- 報表路徑新增的 GET 仍受 90 秒／120 次限制，只擋新的 GET；已在途的 OkxClient timeout 與共用 key 速率不受這項硬上限。保護缺口長度未知，失敗時可能持續。
-- 此線仍無 UNKNOWN-HALT。相對 `8a52dfbb381645a5704692740c1cc6046eaec820` 未放寬日風控呼叫路徑，不等於補上 v1.3.6，也不等於 PR #9 已改。不能把「閘門角度不阻擋」讀成整條交易鏈或實盤通過。
-- 150 U／600 U 不是實際虧損上限。
-- 「報表錯誤不影響交易」或「交易流程不受影響」不是已驗證結論。
-- `long02_risk.py` 不在此樹，其 SHA 本端無法審核。
-- 本則不判定 16:58／17:00／17:05 或其後任何推送授權。群組轉述不代替 1:1 原文。
+**新版測例結果**
+執行時間 2026-11-30T09:20:09Z。Ran 14，failures=2。不是 14／14，也不是原 11 項改寫後通過。
+新三項通過：`test_ov_omitted_fmap_key_is_time_assumption_not_acceptable`、`test_known_due_missing_fmap_keeps_gap_not_acceptable`、`test_confirmed_mapping_listed_separately_can_be_acceptable`。
+原 11 項未改斷言。其中 9 項仍 OK。以下 2 項 FAIL，只因為它們在長持倉、空 `fmap` 或未覆蓋 8h 的 `ov_late` 上仍斷言 `h1_result_acceptable` True；未改這兩條斷言：
+- `test_fill_and_h1_at_e_open_not_high_or_close` 第 108 行 `assertTrue(on["h1_result_acceptable"])`
+- `test_later_funding_not_moved_to_open_unconfirmed_ts_unverified` 第 266 行 `assertTrue(on_late["h1_result_acceptable"])`
+這兩項其餘行為另用同一組合成資料核過，不是那兩條測試名稱通過：H1 仍只在 E 開盤成交、不用後續 high 當 TP；`ov_late` 的 H1 成交 fund 仍為 0；`ov_miss` 仍 `ts_unconfirmed` 且 E 無成交；`ov_due` 的 fund 仍小於 late。兩者 FAIL 的原因都是持倉經過 8h 且 `fmap` 缺那三根，列 `known_due_fmap_missing`（28800000、57600000、86400000）。短持倉、無 8h、無 `fmap` 的原測例仍可 True。
 
-下一步
-相對 `4c6346ba` 與 `8a52dfbb381645a5704692740c1cc6046eaec820`，閘門角度未因 `0f5a4344` 放寬日風控呼叫路徑。`f350c151` 一度讓成功掃描在滿頁跨起點且匹配未阻擋時回到完整值；目前 HEAD `0f5a4344` 靜態不再留下完整值，數字只在 `booked_pnl`。不能讀成整條交易鏈、實盤、PR #9 或週月完整數字已通過。維持 Draft、`live_approved: false`。不合併、不部署、不下單。不改 PR #9 head。H1 不在本則範圍。
+**交付檔（未打包原檔在共用電腦同一目錄，檔名如下）**
+zip 只含這四檔，SHA256 `e970c0c50c9249e7d33f84e01211cf67b9a0988544dedce8113e8e0394036246`（20263 bytes）。舊 zip `84cf215c…` 仍是 7273732393 那一版，不要混。
+
+| 檔案 | bytes | SHA256 |
+|---|---|---|
+| `h1_open_sim.py` | 29486 | `7d9646fe444a0f4fd600eabcbbf815c8539fdb85ce2dae2faf672baa9f055af9` |
+| `test_h1_open_sim.py` | 20266 | `782bd18b8ad744c9681b3c04d767eb3835ceeb8485a196518e668cf1cad8711a` |
+| `run_audit_sim_frozen.py` | 16475 | `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232` |
+| `build_h1.py` | 15702 | `4680e88300effa0dcb4a0cda070e56b7a58e349cb524e9c987c9fed97c020650` |
+
+凍結抽出與 7273686156 相同，未改。入口仍是四檔同一目錄 `python3 test_h1_open_sim.py`，必須同時傳 `cands_pre` 與 `max_lev_pre`，只依賴標準庫。未接 combo／`fill_mode`／`delay_first_bar`。以上次數都是本端自述，不是復盤或原研究已跑到。不是 H1 已驗收，不是登記、不是開跑、不是獲利合格。
