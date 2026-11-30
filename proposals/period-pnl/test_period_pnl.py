@@ -462,16 +462,20 @@ class PeriodTests(unittest.TestCase):
     def test_full_page_span_and_exact_match_can_be_complete(self):
         state,order,row=fixture()
         got=S._compute_periods(S._PeriodReadClient(Client([order],self.spanned_history(row))),state,NOW)
-        self.assertEqual(got['month']['coverage_gaps'],[])
-        self.assertTrue(got['month']['ok']);self.assertEqual(got['month']['pnl'],8.5)
-        self.assertNotIn('booked_pnl',got['month'])
+        gap=got['month']['coverage_gaps'][0]
+        self.assertEqual(gap['code'],'full_page_not_interval_proof')
+        self.assertEqual((gap['start_ms'],gap['end_ms']),(BEGIN,NOW))
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['error'],'period_history_coverage_unverified')
+        self.assertEqual(got['month']['booked_pnl'],8.5)
         self.assertEqual(len(got['month']['fill_match']['matched']),1)
-        self.assertIn('本月帳本淨損益 +8.50 USDT',S._period_text(got))
+        self.assertNotIn('本月帳本淨損益 +8.50',S._period_text(got))
+        self.assertIn('本月已入帳合計（完整性未確認） +8.50 USDT',S._period_text(got))
     def test_full_page_qty_discrepancy_keeps_prior_error(self):
         state,order,row=fixture()
         wrong={**order,'accFillSz':'9'}
         got=S._compute_periods(S._PeriodReadClient(Client([wrong],self.spanned_history(row))),state,NOW)
-        self.assertEqual(got['month']['coverage_gaps'],[])
+        self.assertEqual(got['month']['coverage_gaps'][0]['code'],'full_page_not_interval_proof')
         self.assertEqual(got['month']['error'],'position_size_exceeds_strategy_fills')
         self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
         self.assertNotIn('booked_pnl',got['month'])

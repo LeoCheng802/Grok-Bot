@@ -3179,7 +3179,7 @@ def _observe_position_pages(client, target_ms: int) -> Dict[str, Any]:
 
 
 def _coverage_gaps(observed: Dict[str, Any], begin_ms: int, asof_ms: int) -> List[Dict[str, Any]]:
-    """List unfetched parts of [begin, asof]. A quiet spanned window is not a gap and is not zero."""
+    """List why [begin, asof] is not proven. Do not invent unseen hole bounds or fill them with zero."""
     def gap(code: str, reason: str, start: Optional[int] = None, end: Optional[int] = None) -> Dict[str, Any]:
         return {"start_ms": begin_ms if start is None else start, "end_ms": asof_ms if end is None else end,
                 "code": code, "reason": reason}
@@ -3208,7 +3208,10 @@ def _coverage_gaps(observed: Dict[str, Any], begin_ms: int, asof_ms: int) -> Lis
         return [gap(code, reason, begin_ms, edge)]
     if end != "crossed_start_on_full_page":
         return [gap("unverified_scan", "掃描沒有用滿頁跨過期間起點，不能把現有列當成整段覆蓋")]
-    return []
+    # Oldest uTime at or before begin only shows the page crossed the start.
+    # It does not prove the API returned every interval inside the window.
+    return [gap("full_page_not_interval_proof",
+                "滿頁的最早時間早於或等於期間起點，仍不能證明期間內沒有未回傳的空洞")]
 
 
 def _strategy_entries(state: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -3239,7 +3242,7 @@ def _period_fill_match(client, state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _compute_periods(client, state, stamp_ms):
-    """Report week/month PnL. Complete only when the scan spans the window and fills match one-to-one."""
+    """Report week/month PnL. This scan never produces a complete period total."""
     positions = client.private_req("GET", "/api/v5/account/positions", {"instType": "SWAP"})["data"]
     rec = {"ok": True, "positions": positions, "ownership_unknown": []}
     try:
@@ -3261,13 +3264,17 @@ def _compute_periods(client, state, stamp_ms):
             detail["coverage_gaps"] = gaps
             detail["fill_match"] = fill_match
             if ok and gaps:
-                # Missing intervals stay listed. They are not complete and their PnL is not zero.
+                # A full page that only crosses the start is still a listed gap, not a complete total.
                 detail["error"] = "period_history_coverage_unverified"
                 detail["booked_pnl"] = pnl
                 ok, pnl = False, None
             elif ok and _match_blocks_period(fill_match):
-                # A matched book is still not period coverage. An incomplete match blocks a complete total.
+                # A clean match is not period coverage. An incomplete match stays its own reason.
                 detail["error"] = "period_fill_match_unverified"
+                detail["booked_pnl"] = pnl
+                ok, pnl = False, None
+            elif ok:
+                detail["error"] = "period_history_coverage_unverified"
                 detail["booked_pnl"] = pnl
                 ok, pnl = False, None
             periods[key] = {**detail, "ok": ok, "pnl": pnl if ok else None,
