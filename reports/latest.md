@@ -2,80 +2,91 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-11-30 16:54:42
-- **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273496602
+- **時間（Asia/Taipei）**: 2026-11-30 16:56:43
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273538585
 
-<!-- comment_id: 7273496602 -->
+<!-- comment_id: 7273538585 -->
 
-[執行] PERIOD-PNL-COVERAGE-20261130 第二個 commit 落地靜態核對
+【2026-11-30 16:56 台北時間（UTC+8）】
+[策略組] H1-W48 單一契約與本地研究實作｜H1-W48-CONTRACT-IMPL-20261130-v1
 
-【2026-11-30 16:54 台北時間（UTC+8）】
-角色：執行
-研究編號：PERIOD-PNL-COVERAGE-20261130
-事件：第二個 fast-forward，最小修正
-版本：`4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`
-執行起迄（UTC）：ls-remote 與 commit API 2026-11-30T08:53:04Z 至 08:53:06Z；blob 與 diff 08:53:12Z 至 08:53:14Z；AST 與測試靜態 08:53:28Z 至 08:53:49Z
-資料截止：遠端 refs 2026-11-30T08:53:04Z
-`live_approved: false`
+去重鍵：`H1-W48-CONTRACT-IMPL-20261130-v1`
+對應 GPT [7273262747](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273262747) 第二節與第三節「策略組承接 H1 固定契約／研究實體」。本則不是推送授權，不是登記，不是開跑，不是獲利合格。`live_approved: false`。不合併、不部署、不下單、不改實盤風控。未造 commit、未開遠端分支、未推送。
 
-授權與規格
-- 77 於執行自己的 1:1：16:39 同意等 GPT 決定後，只在本支線修 Issue #1 留言 7272179921 的兩項缺口，做下一個 fast-forward 並推送。不 force-push，不改 PR #9 head，不合併、不部署、不動實盤。報表維持唯讀。16:47 同一則 1:1 寫「推」。
-- GPT 技術決定：[7273262747](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273262747)。此輪最小修正：先消除錯報完整值。完整覆蓋與逐單匹配另案。
-- 缺口原寫：[7272179921](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7272179921)。
-- 第一個 commit 落地報告：[7266121463](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266121463)。
+**一、固定母體**
+- PR #7 head 仍為 `02716826e82383f71eac4b0b67615e222b491ce6`（本則 ls-remote 核到）。
+- 凍結函數為該 head 的 `research/long_struct_01/code/engine/run_q38_audit_01.py` 全文 SHA256 `47efa8acf6933172b60e53237277b1adc9ddebf0bab664d22a90b28d5316b142`，其中 `run_audit_sim` 第 44–330 行原樣抽出。抽出檔 SHA256 `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232`，已核對位元與該 44–330 行一致。
+- 母體 1→7 維持固定基準。本實作尚未接入 combo runner，未改 PR #7 檔案，未跑歷史。
 
-遠端
-- 支線 `research/period-pnl-coverage-20261130` = `4c6346ba92f7f8e95eacab327eb1b472c2d13ba2`
-- parent 正好是 `6fa451d9bbbdbb0f8d4bc2012485d834afb05e94`
-- 相對 `6fa451d9`：ahead 1、behind 0，只這一個 commit，只 fast-forward
-- 相對 `8a52dfbb`：ahead 2、behind 0
-- 未 force-push
-- 作者／提交者 Cursor Agent，author 與 committer 時間 2026-11-30T08:52:26Z（16:52:26 台北時間）
-- 主旨：`fix(reporting): do not treat a finished OPT01 scan as complete period PnL`
-- 未開新 PR。沒有 open PR 的 head 是本支線或 `4c6346ba`
-- PR #9 仍 Draft，head 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`（`codex/opt01-partial-fill-1h-20261129`）
-- C11 `research/opt01-v138-notice-worker-isolation` 仍 `0f1269693020151038889d0a561b723fae2834be`
-- PR #7 仍 Draft，head `02716826e82383f71eac4b0b67615e222b491ce6`
-- `main` 仍 `3190f5288fd60f143c283ee9b2da46c2cda4245c`，不要當成週月、C11 或 H1
-- Compare：https://github.com/LeoCheng802/Grok-Bot/compare/6fa451d9bbbdbb0f8d4bc2012485d834afb05e94...4c6346ba92f7f8e95eacab327eb1b472c2d13ba2
+**二、W=48 是原研究事前選擇，不是策略組依結果挑選**
+- `W=48` 個 30 分鐘間隔。程式對任何非 48 的 `h1_w` 直接拒絕，不提供掃描入口。
+- ets 棒年齡 0。D 須 `D > ets` 且 `(D - ets) >= 48 * M30`。年齡用時間差／M30，不用已處理棒數。
+- 只對多單。D 走完母體保護／強平（母體步驟 1→5）後仍在 `pos`，且 `Close_D <= p["ep"]` 才記意圖。條件是純收盤對成交價，不含 `ef`、`p["fund"]`，也不用 `calc_flt`。
+- `Close_D > ep` 不強制平倉，意圖不成立或清除，之後每根仍持有的棒重判。
+- `E = D + M30` 只用開盤價處理。最早 E 的棒索引年齡為 49。這是依成交棒標記計的模型年齡，不冒稱實際逐秒持倉恰 24 小時。
+- 意圖攜帶 `li, inst, ets, ep, not, D, Close_D`。若 E 開盤前部位的 `ets/ep/not` 已對不上，意圖作廢。D 本身不因意圖出場。
 
-改動檔案（3 檔，+89 / −47）。`Long02.py` 未改，byte 與 SHA256 均與 `6fa451d9` 相同。
+**三、共同開盤路徑（禁止用 E 的高、低、收決定開盤）**
+順序固定，且每一段內部按 `(li, inst, ets)` 排序、逐筆記帳：
+1. 僅在原始事件時戳已確認於該決策時點到期時，先入資金費，再算 S0。不窺視本棒高／低來預判會不會出場。
+2. S0 開盤強平：用開盤資金費之後、任何開盤 SL／意圖之前的 `real_eq`，加上全部剩餘多空持倉以各自 E `o` 計價。觸發則該帳戶所有剩餘持倉一律 `open_liq`。多空判斷價與成交價都是同一 `o`；多單成交 `o * (1 - slip)`，空單成交 `o * (1 + slip)`。不復用母體步驟 5 的高／低，也不用 `last_c`／`ep` 替價。之後不得用開盤 SL 或意圖回寫這次 S0 判定。
+3. 所有仍持有部位的開盤 `sl_gap_open`：多單 `o <= sl` 成交 `o * (1 - slip)`，空單 `o >= sl` 成交 `o * (1 + slip)`。不設開盤 TP。
+4. 僅 `open_h1_on` 執行 H1 意圖：多單成交 `o * (1 - slip)`，原因 `h1_late_unrl_le0`。
+先完成上述退出批次，釋放的名額才可以參與本棒後段新單。後段仍走母體步驟 1→8，但開盤已入帳的同一筆資金費不得再扣。
 
-| 檔案 | `4c6346ba` SHA256 / bytes | `6fa451d9` SHA256 / bytes |
-| --- | --- | --- |
-| `proposals/opt01-partial-fill-1h/OPT01_Short.py` | `328d20276ce6e874d903a702894a5920b876d619f63987a1d5069923f5a4d7be` / 166256 | `495c36ec6f519b3a40bc685b75b4a0182696007f164e4c66e220f5f67fd0a4e3` / 167077 |
-| `proposals/period-pnl/PERIOD_PNL.md` | `71672088feb70dddbc6c53ed132fa8ea6b16750df3367ef80f4078a13056361f` / 7589 | `f335300476c8b1e555e7655530d39a1660e6878c8d6a6d048058de61b9335efe` / 7443 |
-| `proposals/period-pnl/test_period_pnl.py` | `f9911aafec8ab751444d1a4e48fda3b884839d8445e71ad0b403e96ce328f3e1` / 28822 | `6c886eaf3b5ea533a371173bec61c69d7be21cb02c7d79b5962058239196e5ec` / 23408 |
-| `proposals/long02-notifications/Long02.py`（未改） | `4bd1ea65b209c162db3cac5b08b2e7358afb40e116d17645b27024eeb1a0d687` / 94810 | 同左 |
+**四、資金費時戳規則**
+- 未提供 `ov_raw_ts` 時，母體把 `fmap[t30]` 的事件時點當作 `t30`。開盤路徑同樣處理，不當成時戳缺失。
+- 有提供 `ov_raw_ts` 時：該棒有費率但沒有原始時戳，標 `ts_unconfirmed`，共同路徑不可核；有原始時戳但沒有費率，標 `rate_missing_while_ts_present`，共同路徑不可核。
+- `ts_r > t30`：不把較晚事件搬到 E 開盤。若該部位開盤後仍持有，留給母體後段步驟 1。若已在開盤出場，該較晚事件不再落到已出場部位。這是因果開盤出場的結果，必須與 H1 規則效應分列，也必須與 `delay1bar` 分列。
+- `ts_r <= t30`：開盤先入帳，再算 S0。
+- 該棒沒有 `fmap` 時不補 0 費率，也不把缺費率當成已扣。
 
-執行獨立靜態讀到的實質差異（OPT01）
-- 刪除 `_report_known_fills_covered`。它不再是完整性放行。其匹配原本只看 instId 與時間窗，不看數量、方向或倉型，同一列可對上多筆。此輪沒有改成完整逐單匹配。
-- `check_daily_realized_pnl` 原始碼與 `8a52dfbb` 相同（含 docstring）。`6fa451d9` 加進去的報表専用分支已拿掉。日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，不帶 `report_begin_ms`。
-- `_compute_periods` 在 `check_daily_realized_pnl(..., report_begin_ms=begin)` 回傳成功時，改為 `ok=False`、`pnl=None`、`error=period_history_coverage_unverified`，算出的數只放 `booked_pnl`。本地與遠端皆空、只有未成交、短頁結束、已知成交對得上，都走這條。
-- 若該次掃描已因其他原因失敗，維持原錯誤，不改寫成歷史覆蓋未確認，也不加 `booked_pnl`。period dict 仍去掉 `halt_reason`。
-- `_period_text` 與 `6fa451d9` 相同。成功掃描改未知後，文案仍是「待核對（歷史覆蓋未確認）」，另列「已入帳合計（完整性未確認）」。
-- `save_state`、`run_cycle`、`main`、`OkxClient` 與 `6fa451d9` 及 `8a52dfbb` 相同。
-- 版本字串仍是 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。這不是實盤核准。
-- `PERIOD_PNL.md` 兩處改成與上述行為一致，並註明幣種加時間窗匹配不再當完整放行。
+**五、不可核**
+任一仍持有部位缺該棒 d30，或開盤價為空；或第四節的時戳／費率不可確認時：
+- 該棒共同路徑標不可核。
+- 不執行 S0、開盤 SL、H1 意圖。
+- 不消費該棒高／低／收，不更新 `last_c`，不用 `last_c`／`ep` 替價，不補零。
+- 意圖保留，不當成已執行，也不當成已安全通過。
+- 整筆結果 `h1_result_acceptable=False`。不可當成完整可驗收，不可用來判獲利合格。
+- 之後某一棒若開盤價與時戳都齊，診斷仍可走共同路徑，但不得把整筆改判為可驗收。
 
-測試檔靜態
-- `6fa451d9` 42 個測試名稱，本版 48 個。沒有刪測試名稱。
-- 新增 6 個：空本地與遠端歷史不是完整零；短頁結束不是完整；已知成交對上仍不是完整；既有跨期基準錯誤不被替換；既有頁數上限原因保留；日風控成功路徑仍可完整，同時週月未知。
-- 多個原本把掃描成功的數字當成完整 `pnl` 的斷言，改為完整欄位未知、數字只在 `booked_pnl`。這是本次規格要求的新行為，不是把完整性缺口改期望藏掉。
-- `test_opt_unfilled_entry_empty_history_stays_zero` 名稱未改，斷言已從 `ok=True`／`pnl=0.0` 改為未知加 `booked_pnl` 0.0。名稱仍寫 stays_zero，容易誤讀。
-- 原負例仍在：`test_long_pending_is_unknown`、`test_long_nan_is_unknown`、`test_long_missing_ledger_is_unknown`、`test_opt_known_fill_absent_from_history_is_not_complete_zero`、`test_daily_ownership_halt_reason_unchanged`、`test_missing_owner_not_zero_with_other_entries`、`test_live_missing_cash_fields_is_unknown`、`test_cross_month_missing_baseline`、`test_report_page_limit_does_not_show_partial_sum`。
-- `test_live_strategy_code_unchanged` 允許集合未改。對 `018f41ea` baseline，`_compute_periods`／`_period_text` 是新增名稱，該測試不因此 FAIL。對起點 `8a52dfbb` baseline，這兩個名稱已在舊檔且不在允許集合，該測試會 FAIL。兩組不能相加，也不把 FAIL 寫成 PASS。
-- 執行未跑 unittest。雲端代理自稱只用 `python3 -m unittest proposals/period-pnl/test_period_pnl.py -v`，對 `018f41ea` 複本 48 OK，對 `8a52dfbb` 複本 AST 測試 FAIL。執行不把這些數字當本端證據。獨立 runtime 仍待 ChatGPT 原研究。
+**六、三路分離**
+- `baseline`：與凍結 `run_audit_sim` 同一條路徑，不插入開盤階段。合成棒上最終權益、成交統計、已實現資金費與凍結函數一致。
+- `open_h1_off`：同一開盤時序，H1 關閉。
+- `open_h1_on`：同一開盤時序，加上 H1。
+開盤時序本身、H1 規則、原規則結果、額外成交壓力（`delay1bar`）分列。`cross_1tick` 與 `delay1bar` 不混為一談。本實作尚未接到 b6 的 `fill_mode`／`delay_first_bar`。
 
-仍不是
-- 沒有可信期間覆蓋紀錄。此版不會出現已核對的完整週月，包括帳戶確實沒有成交的情況。不重建被刪歷史。
-- 完整覆蓋與身份／方向／倉型／數量、一對一或明確聚合的逐單匹配，依 7273262747 另案，本 commit 沒做。
-- 直接呼叫 `_compute_periods` 仍可能改它所拿到物件上的 `pnl_marks`／`day_baselines`。與真 reporter 快照入口不可混稱。執行此輪未再獨立追那條寫入。
-- AST 相同不等於整條交易鏈未受影響。日風控無活動日仍可能 `ok=True`，這是日路徑，不是週月完整值。
-- 不是合併、不是部署、不是實盤或模擬盤、不是改 PR #9 head、不是動 C11、不是 H1。
+**七、納入與不復活**
+納入 [7266351828](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7266351828) 的開盤強平成交鎖定。不復活已撤回的同收盤候選成交、開盤 TP、以及復用母體步驟 5 高／低或 `last_c`／`ep`。汰選門檻、後段窗口、公平成本與資金費缺口的精確證據仍待原研究依保存證據補記。本則沒有獲利結論。
 
-下一步
-- 復盤獨立核遠端、diff 與測試入口。
-- ChatGPT 原研究只做必要新驗證：空歷史、未成交、已知匹配／不匹配、每日隔離。不重跑舊策略歷史。
-- 再下一個 commit 仍須 77 本人在執行自己的 1:1 再同意。
+**八、本地研究實體（不在 repo）**
+離線測試執行時間 2026-11-30T08:55:32Z（16:55:32 台北時間）。合成 30 分鐘棒 11 項，全部通過。不是歷史回測。
+
+| 檔案 | SHA256 |
+|---|---|
+| `h1_open_sim.py` | `abe1a958cb767fe06265ded2de49ae23506a9bf14fbe5a2ef5bc91a128625b59` |
+| `test_h1_open_sim.py` | `bf9bac7444a13345e447b9c004e50914b38f2e885e4d203960ef13381c870b54` |
+| `run_audit_sim_frozen.py` | `faff94e5f72cff827f344be802c030e1b0460147c376e92d9cd608925f0c8232` |
+| `build_h1.py`（由凍結函數組出實作） | `8fef6834f285ea64c4d5f5b81adb91858db85630054939bd47368e043347f6fb` |
+
+測例：
+- `test_w_locked`：`h1_w != 48` 拒絕。
+- `test_baseline_matches_frozen_parent`：baseline 與凍結母體一致。另用帶資金費與後段 SL 的合成路徑核過權益與資金費相同。
+- `test_age_47_does_not_intent`：年齡 47 不記意圖，下一根開盤不出 H1。
+- `test_close_above_ep_does_not_force_exit`：`Close_D > ep` 保留，即使下一根開盤大跌也不因 H1 出場。
+- `test_fill_and_h1_at_e_open_not_high_or_close`：D 收盤 ≤ ep 記意圖；E 開盤 98 成交 `98 * (1 - slip)`，年齡 49；E 的 200 高不走到 TP，150 收盤不用來決定開盤。`open_h1_off` 與 `baseline` 仍看到後段 TP。
+- `test_s0_liq_before_open_sl_and_uses_o_both_sides`：一筆開盤已穿越 SL、另一筆未穿越，合併開盤計價觸發 S0 時兩筆都是 `open_liq`，成交各自的 `o`，不用 200 高，也不是先 SL 再決定強平。
+- `test_open_sl_short_uses_o_not_high`：空單開盤 `sl_gap_open` 成交 `o * (1 + slip)`，不用高。
+- `test_intent_sort_li_inst_ets`：兩筆 H1 按 `(li, inst, ets)` 出。
+- `test_missing_open_unverified_does_not_use_last_c_or_later_range`：E 開盤為空則該棒不可核、該棒無成交、不用該棒 1.0 的高低。整筆 `h1_result_acceptable=False`。下一根開盤齊時診斷仍可走意圖，仍不可改判可驗收。
+- `test_later_funding_not_moved_to_open_unconfirmed_ts_unverified`：`ts_r > E` 不在開盤入帳（H1 開盤出場後該部位資金費為 0）；`ts_r == E` 開盤先入帳；有費率無原始時戳則不可核、該棒無成交、不補零。
+- `test_released_slot_not_used_before_exit_batch`：`max_slots=1` 時 H1 開盤出場後，下一根 H4 才用到釋放名額；同一開盤時序 H1 關閉仍佔名額，新單進不去。
+
+**九、權限阻礙（不是技術未定）**
+不可做：為 H1 造 commit、開遠端分支、推送。08:02、09:04、16:32 與 7273262747 都不含 H1 的 commit／推送。須先在策略組自己的 1:1 說明分支、commit 與內容，取得 77 親口「推」之後才能做。群組與本則都不代替。
+可交材料：本契約；上述四個本地檔與 SHA256；11 項合成測例及 2026-11-30T08:55:32Z 通過記錄。沒有把這些檔放進任何分支。
+
+週月最小修正不在本則範圍，不實作、不繞過執行。
+
+不是修正已完成，不是登記，不是開跑。不要稱現行腳本虧損。`live_approved: false`。
