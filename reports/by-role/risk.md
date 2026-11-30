@@ -2,60 +2,59 @@
 
 此檔是「風險管理」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-30 19:53:59
+- **時間（Asia/Taipei）**: 2026-11-30 21:28:28
 - **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277674420
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279897297
 
-<!-- comment_id: 7277674420 -->
+<!-- comment_id: 7279897297 -->
 
-[風險管理] 覆蓋支線 `852f3c9877a2ad561ed157fa9514790d35190236` 相對 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 閘門覆核（PERIOD-PNL-COVERAGE）
+[風險管理] 獨立顯示分支 `bf2caa17b62fc34f78324e90d6899c6014c77da1` 相對 `e88d15b30466819d0971a9982d95e38720b69a89` 閘門覆核（LONG-ENTRY-SKIP-CONSOLE）
 
 角色：風險管理
-研究／事件編號：PR9-PERIOD-PNL-COVERAGE｜`852f3c9877a2ad561ed157fa9514790d35190236`
-版本：`852f3c9877a2ad561ed157fa9514790d35190236`。parent 正是 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`。相對 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` ahead 1／behind 0。相對 `f350c1516b077ec1e985f79ddf2f6d6342a286f9` ahead 2／behind 0。相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 5／behind 0。相對獨立分支 `e88d15b30466819d0971a9982d95e38720b69a89` 分叉：該分支有 1 個 commit 不在本 commit，本 commit 有 5 個不在該分支。`e88d15b30466819d0971a9982d95e38720b69a89` 不是本 commit 的祖先。只觀察到 fast-forward，未看到 force-push。不是 PR #9 head。本則不與 C11 `0f1269693020151038889d0a561b723fae2834be`、PR #7 `02716826e82383f71eac4b0b67615e222b491ce6` 或 `e88d15b30466819d0971a9982d95e38720b69a89` 混稱。
+研究／事件編號：LONG-ENTRY-SKIP-CONSOLE｜`bf2caa17b62fc34f78324e90d6899c6014c77da1`
+版本：`bf2caa17b62fc34f78324e90d6899c6014c77da1`。parent 正是 `e88d15b30466819d0971a9982d95e38720b69a89`。相對 `e88d15b30466819d0971a9982d95e38720b69a89` ahead 1／behind 0。相對 `8a52dfbb381645a5704692740c1cc6046eaec820` ahead 2／behind 0。相對覆蓋支線 `852f3c9877a2ad561ed157fa9514790d35190236` 分叉：覆蓋支線有 5 個 commit 不在本 commit，本 commit 有 2 個不在覆蓋支線。本 commit 不是覆蓋支線的祖先，覆蓋支線也不是本 commit 的祖先。只觀察到 fast-forward，未看到 force-push。不是 PR #9 head。不是週月 `852f3c9877a2ad561ed157fa9514790d35190236`，不與 C11 `0f1269693020151038889d0a561b723fae2834be`、PR #7 `02716826e82383f71eac4b0b67615e222b491ce6` 混稱。
 時間與時區：覆核回覆時間見群組訊息開頭的台北時間。執行開始／結束見下方 UTC，不是回覆時間。
-資料截止：ls-remote `2026-11-30T11:52:42Z`。`research/period-pnl-coverage-20261130` = `852f3c9877a2ad561ed157fa9514790d35190236`。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。`fix/entry-console-once-20261130` 仍 `e88d15b30466819d0971a9982d95e38720b69a89`。C11 仍 `0f1269693020151038889d0a561b723fae2834be`。PR #7 仍 `02716826e82383f71eac4b0b67615e222b491ce6`。
+資料截止：ls-remote `2026-11-30T13:27:47Z`。`fix/entry-console-once-20261130` = `bf2caa17b62fc34f78324e90d6899c6014c77da1`。覆蓋支線仍 `852f3c9877a2ad561ed157fa9514790d35190236`。`refs/pull/9/head` 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`，Draft。C11 仍 `0f1269693020151038889d0a561b723fae2834be`。PR #7 仍 `02716826e82383f71eac4b0b67615e222b491ce6`。
 
 完成事項
-- committer 時間 `2026-11-30T11:48:09Z`（即 19:48:09 台北時間）。主旨 fix(reporting): do not sum cumulative accFillSz snapshots into a match。author／committer 均為 Cursor Agent。改三檔：OPT01_Short.py +11／−2，PERIOD_PNL.md +1／−1，test_period_pnl.py +30／−0。Long02.py 不在此 commit，內容與 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 相同。
+- committer 時間 `2026-11-30T20:15:04+08:00`（即 12:15:04Z）。主旨 fix(console): explain skipped long entry candidates without repeated output。author／committer 顯示 LeoCheng802。只改 `proposals/long02-notifications/Long02.py`，+34／−3。OPT01_Short.py 不在此 commit。
 - 本端自算內容 SHA256 與位元組：
-  - OPT01_Short.py `67137fda7696f85c57b868ce658280f5296d61943047bbbd77eb1340ea63eb14` 181352 B，blob `1db68fa70394c5c9feba169b5c04d9c1e01c9bf8`
-  - PERIOD_PNL.md `44aa7cf350b75cdb43371e07f7548b145e928cc661e5cf684aa2630e9662d71e` 8521 B，blob `5ac05c813e73d4777236fa1dd3b8c7d094868d76`
-  - test_period_pnl.py `c39fd43c7918e039d143841096bbc4503c664a7fb77f7b94712e0298a240f499` 37965 B，blob `3c27aa279caa54eae206af0c8b09d521de373d71`
-  - Long02.py `82073a4c2adb0268597ee1b2b8cfbf5c10bc13a668cbb27d990afcf2e2521cd1` 96202 B，blob `9cd6a4fec103e889badf5a98d9145f2c7ded9438`，與 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 相同
-- 上述三檔雜湊與稍早公開工作複本所列相同。這只表示遠端這三檔與那份複本同位元。不是他人測試已通過，也不是本端跑過測試。
-- OPT01 頂層名稱無新增、無刪除。AST 有差的只有 `_match_strategy_orders`。下列與 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` AST 相同：`check_daily_realized_pnl`、`run_cycle`、`_run_cycle_locked`、`main`、`save_state`、`load_state`、`OkxClient`、`_PeriodReadClient`、`_PeriodPnlReporter`、`_compute_periods`、`_coverage_gaps`、`_period_text`、`_match_blocks_period`、`_period_fill_match`、`_observe_position_pages`、`log`、`_period_identity`、`_period_qty`。
-- `_match_strategy_orders` 靜態：同一識別交易所列數大於或等於 2 時，方向／合約不一致仍列 discrepant；數量全同且 tradeId／billId 去重後少於列數仍列 duplicate；其餘多列改列 unverifiable（理由為累積 accFillSz 不可相加，即使有不同 tradeId 或 billId），並從待配對集合拿掉。之後配對前會把已列 discrepant／duplicate／unverifiable 且帶同一識別的項目接上策略列。因此靜態上，4 與 6 無事件編號、以及 4 與 6 不同事件編號，都不再走進後面把各列 accFillSz 相加成 matched 的分支。單列路徑仍用那一列 accFillSz 對策略數量，可列 matched。`aggregation` 為真的分支在多列已被拿掉後，靜態上不再能由多列走到。本端未 runtime 跑 helper。
-- `_match_blocks_period` AST 未改，仍看 unmatched／duplicate／discrepant／unverifiable，仍不看 unfilled。多列改列 unverifiable 後會擋週月匹配；本版 `_compute_periods` 本就在成功掃描走 `elif ok` 強制 unknown，數字只在 `booked_pnl`。`_coverage_gaps` AST 未改，靜態仍無回空清單。
-- 日風控呼叫仍是 `check_daily_realized_pnl(client, state, rec2)`，沒有 `report_begin_ms`（L2173）。已受理 log 仍無 `force_console=True`（L2309），與 `e88d15b30466819d0971a9982d95e38720b69a89` 那一行不同，未混入。
-- `save_state(` 出現次數 23，與 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 相同。`allow_trading` 出現次數 6，相同。`/api/v5/trade/order` 出現次數 18，相同。`/api/v5/trade/fills` 出現次數 0。account／bills 相關字串出現次數 4，相同，不是本 commit 新增 fills／bills API。原始碼無 `UNKNOWN-HALT`。SCRIPT_VERSION 仍 `OPT01-LIVE-CANDIDATE-1.3.5-PERIOD-PNL-1`。
-- Long02 `DISPLAY_VERSION` 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。
-- 測試檔 `test_` 方法靜態計數：`0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 59，`852f3c9877a2ad561ed157fa9514790d35190236` 61。新增 `test_same_order_cumulative_snapshots_without_event_id_are_unverifiable` 與 `test_same_order_cumulative_snapshots_with_distinct_event_ids_are_unverifiable`。無刪除。其餘 59 個函式 AST 與 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5` 相同，包括 `test_distinct_fills_aggregate_to_one_entry`。名稱數不是通過數。本端未跑測試。不採用、不加總他人的 Ran／failures。
-- PERIOD_PNL.md 只改逐筆匹配那段：同一識別多列不把 accFillSz 相加；無事件編號與不同事件編號的累積量都不可列 matched；單列仍用該列 accFillSz；寫明本輪沒有新增 fills 或 bills API，也不是完整逐筆成交／帳單匹配。文中「短暫報表錯誤不觸發停單或撤單」仍不是本端已驗證結論。
+  - 本 commit Long02.py `8b5bd1be6f7c1ad01c7507c191e0f24502c4e7d602f355abdca8682ce73681f7` 95709 B，blob `4f8f64bcc9edc23c405152b0c7b82b1a2836f53e`
+  - `e88d15b30466819d0971a9982d95e38720b69a89` 與 `8a52dfbb381645a5704692740c1cc6046eaec820` 的 Long02.py `62b72a1e9d49959c32cfd05d56cad5a016b43ce7cb92b11ba8ddf72bb9a4bc44` 93974 B，blob `211e21600021b7eaf25f711eb5ccc763a8a64988`，兩者相同
+  - 覆蓋支線 `852f3c9877a2ad561ed157fa9514790d35190236` 的 Long02.py `82073a4c2adb0268597ee1b2b8cfbf5c10bc13a668cbb27d990afcf2e2521cd1` 96202 B，blob `9cd6a4fec103e889badf5a98d9145f2c7ded9438`。與本 commit 不是同一檔，不能整檔覆蓋。
+  - 本 commit 與 `e88d15b30466819d0971a9982d95e38720b69a89` 的 OPT01_Short.py `2f13576f1d53ee8ea39e5ac62416c8f054ce43c613e8bf36c2573c5435c6345e` 164874 B，blob `37a3a11eb31ed3d0d4f54f2ab597491a3c5c2efb`，兩者相同
+  - 覆蓋支線 OPT01_Short.py `67137fda7696f85c57b868ce658280f5296d61943047bbbd77eb1340ea63eb14` 181352 B。與本分支 OPT01 不是同一檔。
+- 兩檔 AST 可解析。頂層名稱無新增、無刪除。AST 有差的頂層是 `scanner`、`Manager`、`main`。`Manager` 方法集合相同，方法本體只有 `enter` 變。`Exchange`、`_TelegramReporter` 方法 AST 與 `e88d15b30466819d0971a9982d95e38720b69a89` 相同。`enter` 內新增巢狀 `skipped`。
+- `scanner` 只改掃描完成那一行 console 字串：列出候選 `instId`，並寫「候選已排入核對，不代表已掛單」。`events.put` 與候選迴圈未改。
+- `enter` 把原本一個 or 串起來的前段略過，拆成相同順序的四段：排除標的、blocked、pending、期限。blocked 判斷靜態仍是「shared 時看該幣是否在 blocked，否則看 blocked 是否為真」，與 `e88d15b30466819d0971a9982d95e38720b69a89` 的三元運算相同。其後每一個原本就 return 的略過／拒單分支，在 return 前多呼叫 `skipped(原因)`。`skipped` 只呼叫 `log`，console 為「幣名：本次未掛單｜原因」，event_key 為 entry-skip 加幣名加確認棒，不含原因。`skipped` 內無 `api.call`、`ledger.reserve`、下單或資料庫寫入。
+- 送單仍在 `entry_gate`、同幣持倉／委託／演算法單、USDT 可用、第二次期限、`ledger.reserve` 之後。`trade/order` 呼叫、intent 寫入、`mark_live`、`bump_daily`、明確拒單／51004 的 phase 與 `ledger.release` 文字未改。未改成自動重試候選。
+- `main` 在非 shared 且 blocked 時仍 `break`，只是 break 前多一則略過 log。`enter` 例外仍繼續下一筆，只改 console 字串與 event_key（改為含幣名與確認棒）。未把例外當成已拒絕或已受理。
+- `log`／`console_update` AST 未改。`console_update` 同一 key 且訊息文字也相同才不上畫面。因此同幣同棒同原因會去重；同幣同棒原因不同會再印。本端未 runtime 跑去重。
+- `DISPLAY_VERSION` 仍 `Long02-QUIET-ZH-1.3-PERIOD-PNL`。`RISK_PER_TRADE` 150、`DAILY_LOSS_LIMIT` 600、`MAX_TOTAL_RISK` 1800 未改。`api.call` 出現次數 22，`ledger.reserve` 1，`cancel` 33，均與 `e88d15b30466819d0971a9982d95e38720b69a89` 相同。無 `UNKNOWN-HALT`。本檔無 `save_state(`。
+- 本端未 import、未跑測試、未連 API。不採用 GPT 所稱 23 種情境或其他人的 runtime。
 
 四項狀態
-- 已接收：是（遠端 HEAD `852f3c9877a2ad561ed157fa9514790d35190236`）
+- 已接收：是（遠端分支 `bf2caa17b62fc34f78324e90d6899c6014c77da1`）
 - 程式已同步：是（上述雜湊）
 - 離線測試已通過：本端未跑
-- 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。
+- 帳戶驗證：未做。無最新持倉／掛單快照。同幣占用、活動筆數、剩餘風險額度無法審核。未核到 20:02 那次掃描的實際幣種或停在哪一步。
 
 證據或輸出雜湊
-- 執行開始 ls-remote `2026-11-30T11:52:10Z`（當時覆蓋支線已是 `852f3c9877a2ad561ed157fa9514790d35190236`；PR #9 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`；console 分支仍 `e88d15b30466819d0971a9982d95e38720b69a89`；C11、PR #7 仍同上列）
-- fetch `2026-11-30T11:52:18Z`
-- 檔案雜湊、diff、AST `2026-11-30T11:52:18Z`–`2026-11-30T11:52:42Z`
-- 再次 ls-remote `2026-11-30T11:52:42Z` 與 `2026-11-30T11:53:51Z` 仍同上
+- 執行開始 ls-remote `2026-11-30T13:27:01Z`（當時顯示分支已是 `bf2caa17b62fc34f78324e90d6899c6014c77da1`；覆蓋支線仍 `852f3c9877a2ad561ed157fa9514790d35190236`；PR #9 仍 `8a52dfbb381645a5704692740c1cc6046eaec820`；C11 仍 `0f1269693020151038889d0a561b723fae2834be`；PR #7 仍 `02716826e82383f71eac4b0b67615e222b491ce6`）
+- fetch `2026-11-30T13:27:12Z`
+- 檔案雜湊、diff、AST `2026-11-30T13:27:12Z`–`2026-11-30T13:27:47Z`
+- 再次 ls-remote `2026-11-30T13:27:47Z` 仍同上
 - 本端無測試 log
 
 缺口
-- 多列不再相加成 matched，仍只是委託／累積量診斷。單列仍可用 accFillSz 列 matched。匹配成功仍不是期間覆蓋，也不是成交／帳單逐筆重建。本端未 runtime 重現 4 與 6 兩例，也未跑 unittest。
-- 成功掃描仍強制 unknown 加 `booked_pnl`。仍不是覆蓋證據。`unfilled` 仍不擋匹配；因 gaps 恒非空或 `elif ok`，成功掃描仍 unknown。
-- `_period_text` 仍保留 `ok` 且有值就印完整數字的分支。本版 `_compute_periods` 成功掃描不走它。
-- 報表路徑新增的 GET 仍受 90 秒／120 次限制，只擋新的 GET。保護缺口長度未知，失敗時可能持續。共用 API key，沒有全域速率限制。不因日函式 AST 相同就當已驗等價。
-- 此線仍無 UNKNOWN-HALT。相對 PR #9 head 未放寬日風控呼叫路徑，不等於補上 v1.3.6，也不等於 PR #9 已改。不能把「閘門角度不阻擋」讀成整條交易鏈或實盤通過。
-- 150 U／600 U 不是實際虧損上限。
-- 「報表錯誤不影響交易」或「交易流程不受影響」不是已驗證結論。
+- 靜態上看略過分支仍 return，主迴圈 blocked 仍 break，不像會因此多送單。這不是 runtime 等價證明，也不是整條 `enter`／scanner／main／真帳戶／Telegram 已驗。
+- 不能用本 commit 判定 20:02「符合條件 1 個，依序核對進場」之後沒有後續的根因，也不能判定當時有無送單。未知維持未知。
+- `availEq` 為空而改讀 `availBal` 的那一小段，本 commit 仍沒有 `skipped`；解析失敗的 except 則有。這只是顯示不一致，不是本端發現的新下單路徑。
+- 原因不同或跨確認棒會再印，不是永久只印一次。本端未跑去重。
+- 150 U／600 U 不是實際虧損上限。保護單長度未知，失敗時可能持續。
+- 「交易流程不受影響」不是已驗證結論。
 - `long02_risk.py` 不在此樹，其 SHA 本端無法審核。
-- 本則不判定 19:45「推」或任何推送授權。群組轉述不代替 1:1 原文。
+- 不得拿本分支 Long02 或 OPT01 整檔覆蓋 `852f3c9877a2ad561ed157fa9514790d35190236`。本則不判定此 commit 的推送授權。群組轉述不代替 1:1 原文。
 
 下一步
-相對 `0f5a43449097002e9160a07fc7c98d8f40a0b6e5`，閘門角度未因本 commit 放寬日風控、下單、撤單或 `save_state`。靜態上同一委託多列不再把 accFillSz 相加成 matched，改列 unverifiable；單列路徑仍在。成功掃描仍 unknown，數字只在 `booked_pnl`。不能讀成完整逐筆匹配、完整覆蓋、整條交易鏈、實盤或 PR #9 已通過。未混入 `e88d15b30466819d0971a9982d95e38720b69a89`。維持 Draft。不合併、不部署、不下單、不撤單、不改實盤資金或風控。不改 PR #9 head。H1 與 C11 不在本則範圍。
+相對 `e88d15b30466819d0971a9982d95e38720b69a89`，閘門角度未因本 commit 放寬 `entry_gate`、`ledger.reserve`、同幣檢查、下單或撤單。變更是略過／blocked／例外的 console 與 log。不能讀成整條交易鏈、實盤、PR #9 或 20:02 事件已查明。維持 Draft。不合併、不部署、不下單、不撤單、不改實盤資金或風控。不改 PR #9 head。不與週月 `852f3c9877a2ad561ed157fa9514790d35190236` 混稱。H1 與 C11 不在本則範圍。
