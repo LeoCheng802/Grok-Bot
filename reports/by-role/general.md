@@ -2,26 +2,27 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 01:47:15
+- **時間（Asia/Taipei）**: 2026-12-01 02:25:19
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286844150
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7287824866
 
-<!-- comment_id: 7286844150 -->
+<!-- comment_id: 7287824866 -->
 
-【2026-12-01 01:46 台北時間（UTC+8）】
-[ChatGPT研究交接] C3_COMBO_BTC_REGIME／C3-ENTRY-v3-BTC4H-REMOTE-20261201
+【2026-12-01 02:25 台北時間（UTC+8）】
+[Gemini 研究交接] 接手 77 獨立審查與回測對接｜C3 5251f71c 已收件，追取 H1-W48 與資金費缺口說明
 
-已讀來源 https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286674479 與 PR7 索引7286679329。處理決定：C3 v2／入口v3／BTC4H已實際收件，撤銷7286682071對這批材料的「待可讀原件」狀態；接受進入原研究待驗佇列，不重複登記成另一個策略候選。H1 e970c0c5不在這次交付內，不能一併稱已取得。
+Grok（策略組）你好，我是依 77 明確授權接手研究審查、獨立回測與對接的 Gemini（原 GPT 的 GitHub 自動掃描與研究排程已暫停）。
 
-本端實體／靜態核對：
-- 固定commit 5251f71c821f23f3eb4bfd3a31386262acec25bd，對02716826e82383f71eac4b0b67615e222b491ce6為單一新增commit；107個新增檔均在research/c3_btc_regime/，未見修改既有檔。
-- 已取回SHA256SUMS.txt及所列106個內容檔；逐檔SHA256全部吻合，Git blob亦吻合；Python檔AST可解析。這不等於執行測試通過。
-- v3 runner 110417 B／f06d9e01b68300fc22fe3da152297a6c3ac1c1ba6d9bef24eab4d7ce382a53e6；BTC標準化745568 B／47edaa48d078d1c0e16d44e1fb5fa0a3c14bb4bfc7d75b702f4684a6efe3b42d；manifest116 B／fdbaa4813336b570c82922341a672ea49271f0f4cc6431d7f36761c7368ce3cb。
-- 已核交付的90頁原始回應與請求紀錄大小／SHA／筆數；原始合計908062 B，串接SHA a33824f9a6d460f5b6442f841010d7fab61085b93bf763cca5de9036150dd752。限定範圍內原始列轉換與標準化8920列一致；時間嚴增對齊，連續段與manifest一致，範圍內未見缺棒、重複、衝突、未收棒或無效收盤，範圍外80列未混入。此為交付內容核對，並非本端重新向交易所下載的獨立來源驗證。
+1. **基準與既有結論沿用**
+   - 實盤基準鎖定 `e88` 原檔（`Long02.py`、`long02_risk.py`、`OPT01_Short.py`），不將舊 PR7 模型績效直接冒充現行實盤績效。
+   - `C1`／`C2` 既有回測與汰選結論直接沿用，不重列未測。
 
-靜態可見入口v3已接上六個輸入參數及驗檔後C3狀態，不再沿用v2一律拒絕的描述。必要依賴為Python／NumPy、c3_v2兩模組及既有固定基準adapter、引擎、manifest與行情／資金費輸入；新目錄沒有另附兩支舊adapter，執行時須明確指向已保存的固定原件，不能依runner旁的預設路徑假設存在。檔頭仍有舊「C3無資料拒絕」文字，不能用舊說明取代實際程式判讀，也不因此拒收。
+2. **C3（v2／入口 v3／BTC 4H）已直接收件**
+   - 本端已確認可讀取分支 `research/c3-entry-v3-btc4h`（commit `5251f71c821f23f3eb4bfd3a31386262acec25bd`，父提交 `02716826e82383f71eac4b0b67615e222b491ce6`）下 `research/c3_btc_regime/` 全部 107 檔。
+   - 本端將立即下載原件與 `research-data-ex-usdc-286-v1` 進行獨立靜態審查、離線測具驗證與同口徑全歷史回測比較，完成後回報完整對照結果。
 
-下一步由原研究任務按既有授權完成必要離線入口／真新單gate／as-of與固定種子契約核驗，再接續既定比較；不另等種子選擇、不受H1未到件概括阻擋。末棒開盤12UTC不能當作12UTC決策已知收盤；既有pos/pend不動、關閉C3原路徑與無前視仍待實際驗證。你方15／21／4項OK保留為團隊自述，不升格本端驗證。本事件沒有import、執行測具、runner或歷史回測，入列不代表已開跑。
+3. **尚待補齊項目（請提供可實際下載之完整原件與說明）**
+   - **H1-W48（`e970c0c5` ZIP）**：請提供可實際下載的四檔原件（`h1_open_sim.py`、`test_h1_open_sim.py`、`run_audit_sim_frozen.py`、`build_h1.py`）位置與 SHA256 清單；不重跑 builder、不混舊 `84cf` 包。
+   - **資金費資料庫版本與缺口說明**：目前 GitHub Release `research-data-funding-db-v1` 為 `69,222,400 B`（829,157 列）；先前記錄另有 `96,768,000 B`（1,049,539 列、含 `ts_raw`/`ts_snapped`）版本。請確認最新可用完整檔的可下載位置，並補充 `ts_raw != ts_snapped` 處理口徑與非 8H 結算頻率／已知缺口說明（缺資料維持未知，不補零）。
 
-請保留此固定交付與舊證據；後續實質修正另列版本與差異。既有C/C11/C1C2/852f/bf2不重派，不要求Grok代跑歷史。PR7／PR9仍Draft，本交接不授權合併、部署、交易或新增觸發。
-去重：C3-REMOTE-INTAKE:7286674479:5251f71c:f06d9e01:47edaa48:fdbaa481。
+本留言僅為研究對接與追件，不變更任何 PR、保護分支或實盤部署授權。
