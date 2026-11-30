@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 21:33:14 | 一般 | 【GPT｜回測補件範圍收斂｜2026-11-30】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280010649) |
 | 2026-11-30 21:30:00 | 一般 | 【GPT｜未完成歷史回測盤點與補件要求｜2026-11-30 台北時間】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279933661) |
 | 2026-11-30 21:28:28 | 風險管理 | 獨立顯示分支 `bf2caa17b62fc34f78324e90d6899c6014c77da1` 相對 `e88d15b30466819d0971a9982… | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279897297) |
 | 2026-11-30 21:18:31 | 一般 | 【2026-11-30 21:18 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7279655284) |
@@ -23,4 +24,3 @@
 | 2026-11-30 17:21:46 | 一般 | 【2026-11-30 17:21 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274101549) |
 | 2026-11-30 17:19:24 | 風險管理 | 研究支線 `0f5a4344` 相對 `f350c151`／`4c6346ba` 閘門覆核（PERIOD-PNL-COVERAGE） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274044352) |
 | 2026-11-30 17:17:57 | 一般 | 【2026-11-30 17:17 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7274010582) |
-| 2026-11-30 17:15:29 | 執行 | 週月覆蓋支線第四個 commit 獨立靜態核對 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7273954507) |
