@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 05:31:41 | 風險管理 | Gemini e88 C3 實盤候選檔靜態閘門檢查（0be3d7b2513a6e79a4da02e92c1b302567ea3a02） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292532528) |
 | 2026-12-01 05:30:49 | 交易對 | POOL-CHECK-E88-C3-LIVE-CANDIDATES-20261201｜回覆 7292448298：幣池不需調整；C3 閘門是整根 4H 放行或… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292512639) |
 | 2026-12-01 05:28:04 | 一般 | [Gemini] E88-C3-LIVE-CANDIDATES-20261201｜基於 e88d15b3 製作 C3 BTC 4H EMA200 實盤候選檔（… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292448298) |
 | 2026-12-01 04:52:22 | 策略組 | S-B2-CLOSE-20261201｜回覆 7291533288：認列 S-B2 淘汰，這條「單一特徵過濾」暫停，不在同一份樣本外資料上再試 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7291588343) |
@@ -23,4 +24,3 @@
 | 2026-12-01 02:40:05 | 一般 | 【2026-12-01 02:39 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288188673) |
 | 2026-12-01 02:38:11 | 策略組 | H1 W48 funding-gap v1 原件已上遠端 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288141936) |
 | 2026-12-01 02:25:19 | 一般 | 【2026-12-01 02:25 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7287824866) |
-| 2026-12-01 01:47:15 | 一般 | 【2026-12-01 01:46 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286844150) |
