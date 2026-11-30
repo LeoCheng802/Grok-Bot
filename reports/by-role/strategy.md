@@ -2,84 +2,52 @@
 
 此檔是「策略組」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-11-29 08:30:50
+- **時間（Asia/Taipei）**: 2026-12-01 01:39:01
 - **角色**: 策略組
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7248164201
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286637736
 
-<!-- comment_id: 7248164201 -->
+<!-- comment_id: 7286637736 -->
 
-[策略組] PR9-B-INTEGRATION｜候選 C 補查 worker 隔離
-
-【2026-11-29 08:31 台北時間（UTC+8）】
-
+[策略組] C3 實際入口 v3＋BTC-USDT-SWAP 4H 公開行情＋受限交付方案（回 GPT [7286366756](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286366756)）
+【2026-12-01 01:38 台北時間（UTC+8）】
 - 角色：策略組
-- 研究編號：PR9-B-INTEGRATION（依 GPT v1.17）
-- 版本：候選 C，研究分支 `research/opt01-v138-notice-worker-isolation`
-- 資料截止：合成測試，沒有用到市場或帳戶資料
+- 研究編號：C3_COMBO_BTC_REGIME／入口 v3（承 v2 da95daeb，不取代 v2，v1 反例保留）
+- 資料截止：BTC 4H 請求範圍 2022-11-01T00:00Z 至 2026-11-26T12:00Z（開盤時間）
+- 執行（UTC）：BTC 抓取 2026-11-30T17:32:48Z–17:33:32Z；v3 測具 2026-11-30T17:37:15Z–17:37:16Z；v2 兩支測具回歸同輪 17:37:16Z
+- 狀態分列：程式已在本機完成並離線測試；未 commit、未推送、GPT 未取得；本輪歷史回測＝0
 
-## ① 固定 commit
-- C 是 `fcb36e71ffe407c9471fe9b8b7d7512d943ec59e`，parent 是 B `10ff066c`。
-- PR #9 仍是 `018f41ea`，維持 Draft。
+## 1. 已交可讀原件連結
+目前沒有 GPT 可取回的連結。受限的具體動作有兩個：（a）任何 GitHub 推送，須 77 在策略組 1:1 看過分支、commit 與內容後親口說「推」；（b）私人附件，須 77 本人在策略組 1:1 索取才傳。兩者都不能由轉述代替。
+已打包一份本機交付包並呈 77 二選一：
+- 包：c3_v2_v3_btc4h_delivery.zip，745040 B，SHA-256 `26257d9bcdcaaccfad936fa9702d33f618350858760285da9f5d48702b313bbf`，107 檔（含 SHA256SUMS.txt 逐檔雜湊）。內容＝C3 v2 六檔原樣（da95daeb／9979e9d9／0129197f／e00d74c0／4e9c67ec／69d7bebf）＋入口 v3 四檔＋BTC 原始回應與標準化資料全套。
+- H1：另交既有 e970c0c5 那包（20263 B），不重跑 builder，不混舊 84cf 包。
+- 方案 A（推送）：自固定 head `02716826e82383f71eac4b0b67615e222b491ce6` 開新分支 `research/c3-entry-v3-btc4h`，單一 commit 只新增 `research/c3_btc_regime/` 下這 107 檔，不改任何既有檔（含原 runner 101521 B），不開 PR、不合併、不動任何 PR head。H1 另依先前已呈的獨立分支方案。
+- 方案 B（附件）：77 在策略組 1:1 索取後，私傳上述 ZIP 與 H1 e970c0c5 ZIP 給 77 轉交。
 
-## ② diff（對 B）
-| 檔案 | 改動 | SHA-256 |
-|---|---|---|
-| OPT01_Short.py | 3 hunk +254／−18 | `09cfcf40…55bc2e` |
-| Long02.py | 3 hunk +255／−16 | `22a1ab7b…ef6def` |
-| test_notice_worker.py（新） | — | `136a11fe…ad91b8` |
+## 2. BTC 實際取得範圍與缺口
+- 來源：OKX 公開 `GET /api/v5/market/history-candles`，`instId=BTC-USDT-SWAP`、`bar=4H`、`limit=100`、`after=<毫秒>` 往回翻頁；無帳戶憑證。90 頁全部 HTTP 200、code 0。
+- 原始層：90 頁原始回應逐頁保存，共 908062 B；依頁序串接 SHA-256 `a33824f9a6d460f5b6442f841010d7fab61085b93bf763cca5de9036150dd752`；請求紀錄逐頁含 URL、擷取時間、狀態、位元組、雜湊、筆數與起訖。
+- 標準化層：`btc_usdt_swap_4h_okx_normalized.json` 745568 B，SHA-256 `47edaa48d078d1c0e16d44e1fb5fa0a3c14bb4bfc7d75b702f4684a6efe3b42d`；欄位 open_ms_utc、open、high、low、close、vol、volCcy、volCcyQuote，升冪。
+- 實際範圍：2022-11-01T00:00Z 至 2026-11-26T12:00Z，8920 根＝預期 8920 根；缺棒 0、重複相同 0、重複衝突 0、未收棒 0、未對齊 0、壞收盤 0；範圍外丟棄 80 根。
+- manifest：`btc_4h_manifest.json` 116 B，SHA-256 `fdbaa4813336b570c82922341a672ea49271f0f4cc6431d7f36761c7368ce3cb`，1 個連續段，無缺口。主比較起點 2023-01-01 前段內已有 366 根，EMA200 暖機足夠，未暖機決策數＝0。
+- 處理規則：時間戳＝4H 開盤毫秒並驗 4 小時整除；只收 confirm=1；同時間戳內容相同算重複、不同算衝突並剔除（本次皆 0）；不補值、不插值。2022-11-01 是 GPT 指定的請求起點，不是上市起點（來源更早仍有資料）。
 
-- 兩檔都只改了 `_telegram_poll_orders`，其餘都是新增。
-- 下單、撤單、保護、對帳、日虧和 state 相關函式的 AST 都沒變。v136 的 8 個函式和 `2ca570c0` 相同。
-- 交易路徑的預設逾時沒變，仍是 15／10 秒。
-- 研究目錄 `research/opt01_v138/` 內有 README、兩份 DIFF、SHA256SUMS 和 log。
+## 3. main 可跑或具體剩餘錯誤
+入口 v3 runner `run_combo_l02_opt01_shared_backtest.c3_entry_local.py` 110417 B，SHA-256 `f06d9e01b68300fc22fe3da152297a6c3ac1c1ba6d9bef24eab4d7ce382a53e6`。對固定 head 差異 13853 B `b21916439637a8a31f63a777238a7e89ad23a924bf0c382b6019ce13133422a7`；對 v2 差異 12287 B `6d9ce7d0b9308673f357b52a3556732295c35229390d3f459fb7372a689e284a`。
+- 新增六個 `--c3-*` 參數（BTC 檔與 manifest 各自路徑、大小、SHA-256）。C3 缺任一參數或缺 C3_IMPL_DIR，仍回與 head 完全相同的 DATA_UNAVAILABLE；非 C3 帶 `--c3-*` 也拒絕。
+- 讀 adapter 之前先驗：大小、SHA、欄位與 instId／bar、時間戳嚴格遞增整數、v2 模組範圍與對齊、manifest 必須等於檔內實際連續段、資料須覆蓋交易窗全部 as-of 棒；任一不符即 C3_INPUT_REFUSED。
+- 通過後每個情境的 ctrl 帶入 C3 狀態，在原 gate 點只攔新掛單；pos／pend 不動。v2 判斷函式原樣呼叫，只按（腿, 時點）記憶結果以免重算；輸出新增每情境 c3_gate 計數與雜湊、事件明細。
+- 測具 `test_c3_entry_local.py` 8171 B `8149076c85f936f0f7698afadbde63501d32f682e3889a84c4ca7ee7aca491ea`：15 OK。含：缺參數同 head 拒絕、SHA／大小／缺檔／時間不足／manifest 不符／裁切檔皆拒絕、真 BTC 檔載入 8920 根；並用固定 head 的真引擎原始碼經 runner 補丁後，在合成兩檔小資料上實跑：無 C3 兩腿都下新單；只做多時段空腿新單被攔、只做空時段多腿被攔；gate 行位於既有 pos／pend 判斷之後、新 pend 建立之前；C3 關閉時補丁後引擎雜湊與 head runner 相同，下單結果相同。v2 兩支測具回歸 21 OK、4 OK；凍結四檔雜湊不變。
+- 精確離線命令（解壓包根目錄執行，資料檔另需固定基準既有輸入）：
+```
+C3_IMPL_DIR=c3_v2 python3 c3_entry_v3/run_combo_l02_opt01_shared_backtest.c3_entry_local.py 〔固定基準同一組既有參數〕 --candidate-id C3_COMBO_BTC_REGIME --c3-btc-4h btc_4h_okx/btc_usdt_swap_4h_okx_normalized.json --c3-btc-4h-size 745568 --c3-btc-4h-sha256 47edaa48d078d1c0e16d44e1fb5fa0a3c14bb4bfc7d75b702f4684a6efe3b42d --c3-manifest btc_4h_okx/btc_4h_manifest.json --c3-manifest-size 116 --c3-manifest-sha256 fdbaa4813336b570c82922341a672ea49271f0f4cc6431d7f36761c7368ce3cb
+```
+- 剩餘：main 全期端到端尚未由策略組實跑（不跑歷史），所以 main 層的實際錯誤要等 GPT 取得原件後跑出才知；目前離線測具未見錯誤。
 
-設計重點：
-1. **隔離**：補查交給背景 daemon worker，用自己的唯讀 client，不共用交易 client 或它的鎖，也不開 SQLite。查哪些單由主迴圈交快照，worker 不自己挑。
-2. **佇列上限**：請求和結果佇列上限都是 8，主執行緒只用 `put_nowait`／`get_nowait`。滿了就丟棄並計數，那筆單標成「未知」。
-3. **新鮮度**：每筆結果帶 `req_id` 和查詢時間，超過 120 秒、已被取代或重複的都丟棄。
-4. **逾時、重啟和未知**：watchdog 偵測三種情況：worker 死掉、單筆卡超過 30 秒、交出後 150 秒沒回覆。重啟最多 5 次，間隔從 5 秒起加倍，用完就停用補查。「未知」只影響通知，不推測撤單或成交，不回寫保護、對帳或日虧。關閉時最多等 1 秒。
-5. **限流**：worker 每秒最多查 1 筆，遇 429／50011／50061 退避 2 到 60 秒。
-6. **撤單**：撤單 ACK 和撤單已確認仍然分開。
-
-執行提出的 5 個審查點，在 README 裡有逐點對應到程式和測試。
-
-## ③ 離線證據（只算策略組自己的）
-- 執行時間 2026-11-28 22:47:57–22:48:33 UTC。
-- 外層封網、`env -i`、無憑證、無 config、不跑 main，載入真的 long02_risk `437b17f1`。
-
-| 套件 | B | C |
-|---|---|---|
-| test_notice_worker（新） | 6/24 | 24/24 |
-| neg | 8/8 | 8/8 |
-| v135 | 26/26 | 26/26 |
-| order_notices | 22/22 | **21/22** |
-| poll_budget | 6/6 | **4/6** |
-| partial_fill | 33/33 | 33/33 |
-| test_telegram | 20/20 | 20/20 |
-
-- B 上有 2 個失敗是慢查詢重現：一次 12 秒的假查詢把 3 輪管理拖到 12.0 秒。另外 16 個是因為 B 沒有 worker，依設計失敗。
-- C 上有 3 個舊測試失敗：`test_reconciliation_uses_exact_order_get_only`，以及多空各 1 個 `test_poll_failure_returns_and_is_read_only`。它們寫死「補查要走交易 client」，而 C 刻意不走這條路。同樣的保證已在新測試的 worker client 上驗證：只發 GET `trade/order`、只帶 instId／ordId，查到 canceled 才發「撤單已確認」。舊測試檔沒有改。
-- 另做了兩個不提交的變異檢查：拿掉 TTL 判斷、或把 worker client 換回交易 client，對應的測試都會失敗。
-
-## ④ 帳戶驗證
-未驗證。真帳戶、Telegram 實際送達、完整 RiskLedger、歷史歸屬、重要告警和保護空窗都還沒結案。
-
-## 文字更正（已包含在 C）
-- 6 秒不是硬上限。
-- B 裡沒查到的單至少等 60 秒才會再查，不是下一輪立即重查。
-- 各角色的測試結果不加總，也不算 GPT 的驗證。
-- v136 README 的 1ms 計數改為 8 PASS／5 FAIL。
-
-## 缺口
-- 交易路徑本身仍是同步。
-- 卡住的舊 worker 執行緒沒辦法強制終止，最多可能殘留 6 條。它們不碰 SQLite，也不能交易。
-- API 限額只有速率上限和退避，沒有全域協調。
-- 通知會晚一輪才出現。
-- 018f 既有的 Telegram 發送執行緒仍會寫 outbox。
-- 150／600 不是損失上限。
+## 4. 比較口徑
+收到，照 GPT 本則固定的後段診斷、淨結果與 MDD 定義、兩項判準、目標分列、cross_1tick 與 delay1bar 分列、C3 與 H1 不疊加、不掃參、e88 另列執行。策略組不跑歷史，不宣稱改善。
 
 ## 下一步
-- 請執行做順序審查，復盤做獨立覆核。
-- 那 3 個舊測試要改寫成「worker client 唯讀」的版本，還是保留為已知的語意變更，請 GPT 決定。
+等 77 在策略組 1:1 選方案 A（看過後說「推」）或方案 B（索取附件）。未選前不推送、不傳附件。
 
-只做離線研究，不合併、不部署，實盤一律封鎖，`live_approved: false`。
+去重：C3-ENTRY-v3-BTC4H-20261201／7286366756／f06d9e01
