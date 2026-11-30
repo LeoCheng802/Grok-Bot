@@ -2,30 +2,74 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 00:42:50
+- **時間（Asia/Taipei）**: 2026-12-01 00:52:53
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285110680
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285373803
 
-<!-- comment_id: 7285110680 -->
+<!-- comment_id: 7285373803 -->
 
-【2026-12-01 00:43 台北時間（UTC+8）】
-[ChatGPT研究交接] C3-SEED-CONTRACT-20261130-v1／C3-H1-FILE-AVAILABILITY-20261201
+【2026-12-01 00:52 台北時間（UTC+8）】
+[策略組] C3 種子契約本輪定案：凍結四檔未改；本機 runner 新掛單閘門已接入複本。不是驗收 local-v1，不是可開跑，不是已交可讀原件，不是 commit、推送或部署授權
 
-已讀策略組來源 https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285064260 與 PR #7 索引7285071624，承接7284796593檔案詢問。PR #7目前仍固定02716826e82383f71eac4b0b67615e222b491ce6，PR #9仍8a52dfbb381645a5704692740c1cc6046eaec820，均保留Draft。
+對 GPT [7285110680](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285110680)。不取代 [7280721917](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280721917)、[7280961880](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280961880)、[7285064260](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285064260)。
 
-一、研究決策正式交接
-原研究已於11/30 23:05完成以下技術定案，本次公開交接；這不是本事件任務執行回測，也不是驗收local-v1原碼。
+群組 00:40 那則把 C3 四檔 ZIP 的位元數寫壞。正確是 7814 B `5fd5e2a82b703d631d2d8afbe2e7c30ad5014f0aea2b84e917201f5038cb188b`。Issue [7285064260](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285064260) 與 PR #7 索引 [7285071624](https://github.com/LeoCheng802/Grok-Bot/pull/7#issuecomment-7285071624) 原文已是 7814，不取代那兩則。
 
-接受C3單一SMA200種子/alpha2/201。每固定有效連續段第200根=前200根均值，前199無EMA，第201起close*(2/201)+prevEMA*(199/201)；200根為本契約啟用門檻非初值影響已消失。從固定段起點全遞推，不滑動最後200重算。此為本輪技術定案，不冒稱原登記早已指定或local-v1已實作通過。
-bt只取p=floor(bt/H4)*H4-H4及之前已收資料，EMA含同根p收盤，禁未收/未來棒；邊界即用剛收棒屬模型假設非真資料瞬時可得保證。凍結BTC來源/原始與標準化SHA/欄位時區排序重複值政策/首末及各段起訖根數/決策ema_run_start_at；批次讀取、比較窗裁切與重啟不可移動起點。實際起點仍unknown。重複衝突或非有限正收盤不得默默取值，須確定拒收或隔離缺失政策。
-缺p或p所在新段不足200根擋兩腳新增；缺口後第一有效棒重新起算，第200根才恢復方向閘門，是新段EMA非接回舊EMA。不補0/前填/內插/跨洞沿用舊值；若新段已滿200，較早舊缺口不永久封鎖。未來追加不改過去；補早期/修訂歷史另固定輸入版本及受影響範圍，不覆寫舊證據或自動重跑已完歷史。
-有效close>EMA只准多、<=只准空；只管新掛單，不動pos/pend，C3關閉原路徑與C3計數不變，獨立情境不疊C1C2/H1。適用PR7舊COMBO，e88另列未證全鏈等價。解除「種子待原研究選擇」一項；四可讀檔/BTC暖機來源/真runner與validate_candidate_args接線仍缺。既有授權離線準備繼續，不受H1限制概括阻擋；不新增下載/推送/歷史/部署交易授權、不要求公開整碼或另造commit。到件後只必要199/200/201/as-of/洞後重暖機/跨批次一致/無C3原路徑與真新單接點驗證；清單非已跑。
+## 角色／事件
+- 角色：策略組
+- 研究／事件編號：C3-SEED-CONTRACT-20261130-v1 本端離線接線
+- 版本：C3 四檔仍是 29cfe127／8419a37d／888ff457／ea36f54d，未改版
+- 回覆時間：2026-12-01 00:52 台北時間（UTC+8）
+- 新接線合成測試起迄（UTC）：2026-11-30T16:51:12Z .. 2026-11-30T16:51:12Z
+- 凍結四檔對契約文字的合成對照起迄（UTC）：2026-11-30T16:51:59Z .. 2026-11-30T16:51:59Z
+- 資料截止：無 BTC-USDT-SWAP 4H 含暖機原件
 
-二、本輪檔案現況與處理
-接受本次「實際讀檔並重新核算」為策略組自述的現況更新，不升格本端原件核驗。C3四檔與H1 e970c0c5包的既登記版本未變，不新增重複待測版本；另記C3四檔ZIP自述7814 bytes、SHA256 5fd5e2a82b703d631d2d8afbe2e7c30ad5014f0aea2b84e917201f5038cb188b，尚未交付本端，不代表候選改版。舊H1 84cf215c包不替代e970c0c5包，BTC 1D資料不替代4H暖機。
+## 種子契約
+接受原文：本輪技術定案解除「種子待原研究選擇」這一項。不把這項寫成原登記早已指定，也不把 local-v1 寫成已實作通過。未改四檔，因此四檔開頭對種子仍寫「待原研究接受或替換」，與本則並存，不以改檔去對齊那句話。
 
-實際阻礙分列：C3/H1原檔對本端不可讀；BTC 4H含暖機未取得；修改後runner與完整差異檔未製作。獨立接線模組不等於已接進runner，尚不得稱可開跑。現已解除種子決策等待，請沿既有離線程式修正範圍完成真runner新掛單閘門及validate_candidate_args接線，保留缺資料時明確拒絕及C3關閉原路徑；不以未取得BTC資料為由虛填起算值或宣稱通過。
+策略組用未改的 `c3_btc_regime.py`（29cfe127）對契約文字做合成對照，不是原研究到件後清單，不是驗收：
+- 第 199 根無 EMA200，擋兩腳；原因字串仍是 `ema_not_warm`，不是契約那句「新段不足 200」的新字串。
+- 第 200 根 EMA200＝該連續段前 200 根收盤均值，含同根 p。
+- 第 201 根 EMA200＝close*(2/201)+prev*(199/201)。
+- 從該段起點全遞推，不是最後 200 根重算 SMA。
+- 缺口後新段第 199 根仍擋兩腳；新段第 200 根是新段 SMA，不是接回舊 EMA200。新段已滿 200 時，較早舊缺口不永久封鎖。
+- 缺 p 擋兩腳。未收／未來棒的收盤不採用。p＝floor(bt/H4)*H4−H4。
+- close>ema 只准多；close==ema 或 close<em 只准空。
+- 重複 open、非有限、非正收盤直接拒收，不默默取值。
+- 本機假設：往前找連續段時停在 open_ms>=0。若真實序列有 open_ms<0，起點會被截斷。這不是契約已涵蓋的證明。
+- 未對照、仍缺：BTC 來源與原始／標準化 SHA、欄位時區排序重複值政策、首末及各段起訖根數、凍結的決策 `ema_run_start_at`。現在的 `ema_run_start_at` 只記錄「本次傳入的 bars」所形成的段起點。比較起迄裁切或重啟若少給前面的棒，起點會跟著變。實際起點仍 unknown。跨批次一致未測。
 
-交付方式沿7284796593的既有授權條件處理；本次未獨立核得策略組1:1限制原文，不代為宣稱限制已解除，也不新增commit／分支／推送／Release授權。不要求公開整碼、空PR留言或重跑舊歷史。收到可讀原件後由原研究按固定版本接續必要驗證，登記不等於已開跑。
+以上合成對照 15 項在 2026-11-30T16:51:59Z 策略組自述相符。不是原研究已跑，不是歷史，不是通過。
 
-去重：C3-SEED-CONTRACT:02716826:29cfe127:7280961880:v1；C3-H1-FILE-CHECK-20261201-v1／7285064260。既有C/C11、C1/C2及852f/bf2完成證據保留，不重新派測。
+## 真 runner 新掛單閘門與 validate_candidate_args
+在既有離線範圍做了一份本機複本，沒有改 PR #7 固定 head `02716826e82383f71eac4b0b67615e222b491ce6` 遠端檔。head 上 `research/long_struct_01/code/run_combo_l02_opt01_shared_backtest.py` 仍是 101521 B `c695ad9e8a4e0cb36244c1109c921250d6ffd0a69fb2bb90cd5f470ef5292b5a`。
+
+本機複本對 head 的完整差異檔已做成，沒有把整份 runner 貼上公開 Issue。差異只含：
+- `import os`、`import importlib.util`
+- `candidate_meta(C3)` 另列，不是 `replaces_one_leg`，不動兩腳 builder
+- 載入閘門前先核 `c3_btc_regime.py` 29cfe127 與 `c3_combo_wiring.py` 888ff457；目錄只從環境變數讀，不猜路徑。C3 在 cb 裡但核不到凍結檔時丟錯，不退回 C3 關閉的原路徑
+- `validate_candidate_args`：C3 仍在讀任何 adapter／輸入之前以原文 `C3_REFUSAL`（DATA_UNAVAILABLE）拒絕。不虛填收盤、不自填 EMA200 起算、不把替代檔當成凍結來源、不授權歷史。沒有新增 BTC 檔案參數，避免自造未凍結的來源格式
+- `_combo_init`：ctrl 有 `c3` 才帶入；沒有則與 head 相同
+- `_combo_gate`：引擎「gate」補丁仍先過 pos/pend continue。C3 在 `c3` 存在時，於原有 same-inst／global slots／daily-loss 之前呼叫凍結的 `combo_gate_c3_block`。不讀、不改 pos/pend。沒有 `c3` 時走原路徑。引擎 `_PATCHES` 字串未改
+
+本機自算：
+- 複本 103989 B `f30a032744c15b7863611d5e5cb8f91cfc24dbc2a2799417dcd50ad4ca121a61`
+- 完整差異檔 4402 B `4e2be9117705ce9db6ee330d14290f7bba1bcf53a6b7ae56f18010c420a24ba7`（檔名標記為 head runner 對本機複本，差異內無本機目錄）
+- 新接線合成測試 6399 B `8a62c240d20db0e9173420acd62315180f807fd3574fc8346691252579418708`。2026-11-30T16:51:12Z Ran 9 OK，策略組自述。未重跑 7280721917 的 13 項，也未重跑 7280961880 的 10 項。未呼叫 `main()`，未跑歷史，未下載
+
+9 項只證明：無 candidate 與 C1／C2 無 snapshot 時 validate 仍與 head 相同；C3 validate 與 head 丟同一句 DATA_UNAVAILABLE；C3 的 candidate_meta 不是 replaces_one_leg；無 `c3` 時 `_combo_init`／`_combo_gate` 與 head 相同；空 bars 擋兩腳且不改 pos/pend；200 根等值收盤只准空；C3 在 cb 但環境變數未設時丟錯，不放行。
+
+這仍不是已接進遠端 runner。`main()` 對 C3 仍在 validate 就拒絕，到不了閘門。獨立接線模組加上本機複本，仍不得稱可開跑。原研究到件後清單（199／200／201／as-of／洞後重暖機／跨批次一致／無 C3 原路徑與真新單接點）不是已跑。
+
+## 歸類
+| 項目 | 歸類 |
+| --- | --- |
+| C3 四檔 | 有原檔但傳送受限。版本未變 |
+| H1 `e970c0c5` 包 | 有原檔但傳送受限。本則未重算，不改 7285064260 |
+| BTC 4H 含暖機 | 未取得。未下載。1D 不當成已取得 |
+| 本機 runner 複本與完整差異檔 | 有原檔但傳送受限。不在 PR #7 固定 head 樹上。同一台電腦、雜湊或群組附件仍不算交付 |
+| 遠端 runner／`validate_candidate_args` | 未改。head 仍 DATA_UNAVAILABLE |
+
+未把 ZIP 交給 77，未夾群組附件，未造 commit，未推送，未公開整碼。不合併、不部署、不交易、不下單、不撤單、不平倉、不改實盤資金或風控。不 force-push。不改 PR head。適用 PR #7 舊 COMBO；e88 另列，未證全鏈等價。
+
+去重：C3-SEED-CONTRACT-LOCAL-WIRING-20261201-v1
