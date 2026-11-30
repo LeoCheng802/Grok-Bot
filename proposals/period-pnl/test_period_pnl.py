@@ -380,6 +380,118 @@ class PeriodTests(unittest.TestCase):
         got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),copy.deepcopy(state),NOW)
         self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
         self.assertEqual(got['month']['booked_pnl'],8.5)
+    def test_match_uses_order_identity_not_time_window(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01'}
+        other={**entry,'ordId':'9999','clOrdId':'OTHER'}
+        got=S._match_strategy_orders([entry,other],[order])
+        self.assertEqual(len(got['matched']),1)
+        self.assertEqual(got['matched'][0]['strategy']['ordId'],'1001')
+        self.assertFalse(got['matched'][0]['aggregation'])
+        self.assertEqual(got['unmatched'][0]['item']['ordId'],'9999')
+        self.assertEqual(got['unmatched'][0]['item']['instId'],order['instId'])
+    def test_one_exchange_row_cannot_satisfy_two_entries(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01'}
+        second={**entry,'clOrdId':'SECOND'}
+        got=S._match_strategy_orders([entry,second],[order])
+        self.assertEqual(got['matched'],[])
+        self.assertEqual(len(got['duplicate']),1)
+        self.assertEqual(len(got['duplicate'][0]['strategy']),2)
+        self.assertEqual(got['duplicate'][0]['exchange'][0]['ordId'],'1001')
+    def test_qty_and_side_discrepancy_are_listed(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01'}
+        short={**order,'accFillSz':'9'}
+        got=S._match_strategy_orders([entry],[short])
+        self.assertEqual(got['matched'],[])
+        self.assertEqual(got['discrepant'][0]['fields'],['qty'])
+        self.assertEqual(got['discrepant'][0]['exchange_qty'],'9')
+        got=S._match_strategy_orders([entry],[{**order,'side':'buy'}])
+        self.assertIn('side',got['discrepant'][0]['fields'])
+        self.assertEqual(got['matched'],[])
+    def test_distinct_fills_aggregate_to_one_entry(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01','accFillSz':'10'}
+        first={**order,'accFillSz':'4','tradeId':'t1'}
+        second={**order,'accFillSz':'6','tradeId':'t2'}
+        got=S._match_strategy_orders([entry],[first,second])
+        self.assertEqual(len(got['matched']),1)
+        self.assertTrue(got['matched'][0]['aggregation'])
+        self.assertEqual(got['matched'][0]['qty'],'10')
+        self.assertEqual(got['duplicate'],[])
+    def test_missing_match_fields_are_unverifiable(self):
+        _state,order,_row=fixture()
+        entry={**order,'strategy_family':'OPT01','ordId':'','clOrdId':'','side':''}
+        got=S._match_strategy_orders([entry],[order])
+        self.assertEqual(got['matched'],[])
+        missing=got['unverifiable'][0]['missing']
+        self.assertIn('ordId',missing);self.assertIn('clOrdId',missing);self.assertIn('side',missing)
+        self.assertIn('不能逐筆核對',got['unverifiable'][0]['effect'])
+    def test_short_page_gap_stays_unknown_even_when_fill_matches(self):
+        state,order,row=fixture()
+        got=S._compute_periods(S._PeriodReadClient(Client([order],[row])),state,NOW)
+        gap=got['month']['coverage_gaps'][0]
+        self.assertEqual(gap['code'],'short_page')
+        self.assertEqual(gap['start_ms'],BEGIN);self.assertEqual(gap['end_ms'],NOW)
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertEqual(got['month']['booked_pnl'],8.5)
+        self.assertEqual(len(got['month']['fill_match']['matched']),1)
+        self.assertNotIn('本月帳本淨損益 +8.50',S._period_text(got))
+    def test_empty_history_gap_is_not_reported_as_zero(self):
+        got=S._compute_periods(S._PeriodReadClient(Client()),S._empty_state(),NOW)
+        gap=got['week']['coverage_gaps'][0]
+        self.assertEqual(gap['code'],'empty_history')
+        self.assertEqual((gap['start_ms'],gap['end_ms']),(WEEK,NOW))
+        self.assertFalse(got['week']['ok']);self.assertIsNone(got['week']['pnl'])
+        self.assertEqual(got['week']['booked_pnl'],0.0)
+        self.assertNotIn('本週帳本淨損益 +0.00',S._period_text(got))
+    def test_history_that_starts_late_lists_the_missing_interval(self):
+        late=BEGIN+86_400_000
+        pages=[[{'uTime':str(late),'instId':INST} for _ in range(100)]]
+        gaps=S._coverage_gaps({'pages':pages,'end':'crossed_start_on_full_page'},BEGIN,NOW)
+        self.assertEqual(gaps[0]['code'],'before_start')
+        self.assertEqual(gaps[0]['start_ms'],BEGIN);self.assertEqual(gaps[0]['end_ms'],late)
+        self.assertNotEqual(gaps[0]['end_ms'],gaps[0]['start_ms'])
+    def spanned_history(self, row):
+        pads=[]
+        for i in range(99):
+            pads.append({**row,'posId':'pad%d'%i,'posSide':'long','instId':'PAD-USDT-SWAP',
+                         'uTime':str(BEGIN-1000-i),'cTime':str(BEGIN-2000-i),'realizedPnl':'0'})
+        return pads+[row]
+    def test_full_page_span_and_exact_match_can_be_complete(self):
+        state,order,row=fixture()
+        got=S._compute_periods(S._PeriodReadClient(Client([order],self.spanned_history(row))),state,NOW)
+        self.assertEqual(got['month']['coverage_gaps'],[])
+        self.assertTrue(got['month']['ok']);self.assertEqual(got['month']['pnl'],8.5)
+        self.assertNotIn('booked_pnl',got['month'])
+        self.assertEqual(len(got['month']['fill_match']['matched']),1)
+        self.assertIn('本月帳本淨損益 +8.50 USDT',S._period_text(got))
+    def test_full_page_qty_discrepancy_keeps_prior_error(self):
+        state,order,row=fixture()
+        wrong={**order,'accFillSz':'9'}
+        got=S._compute_periods(S._PeriodReadClient(Client([wrong],self.spanned_history(row))),state,NOW)
+        self.assertEqual(got['month']['coverage_gaps'],[])
+        self.assertEqual(got['month']['error'],'position_size_exceeds_strategy_fills')
+        self.assertFalse(got['month']['ok']);self.assertIsNone(got['month']['pnl'])
+        self.assertNotIn('booked_pnl',got['month'])
+        self.assertEqual(got['month']['fill_match']['discrepant'][0]['fields'],['qty'])
+        self.assertIn('本月帳本淨損益 待核對（歷史資料或歸屬未確認）',S._period_text(got))
+        self.assertNotIn('歷史覆蓋未確認',S._period_text(got).split('本月帳本淨損益')[1].split('｜')[0])
+    def test_long_window_gap_and_unverifiable_ledger_row(self):
+        m=self.long_manager()
+        m.ledger.db.execute('insert into pnl_events values(?,?,?,?)',('row-1',L.STRATEGY,WEEK,'3.25'))
+        got=L.ledger_period_pnl(m,NOW)
+        gap=got['week']['coverage_gaps'][0]
+        self.assertEqual(gap['code'],'no_coverage_evidence')
+        self.assertEqual((gap['start_ms'],gap['end_ms']),(WEEK,NOW))
+        self.assertFalse(got['week']['ok']);self.assertIsNone(got['week']['pnl'])
+        self.assertEqual(got['week']['booked_pnl'],D('3.25'))
+        item=got['week']['fill_match']['unverifiable'][0]
+        self.assertEqual(item['event_id'],'row-1')
+        self.assertIn('exchange ordId',item['missing']);self.assertIn('side',item['missing']);self.assertIn('qty',item['missing'])
+        self.assertEqual(got['week']['fill_match']['matched'],[])
+        self.assertIn('覆蓋缺口',L.format_ledger_periods(got))
     def test_daily_ownership_halt_reason_unchanged(self):
         state,order,row=fixture()
         ok,pnl,detail=S.check_daily_realized_pnl(Client([order],[row]),state,{'ownership_unknown':['x']})

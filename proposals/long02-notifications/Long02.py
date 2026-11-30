@@ -1263,17 +1263,26 @@ def ledger_period_pnl(mgr, stamp_ms=None):
         if mgr.unresolved or mgr.db.execute("select 1 from stats where k like 'settlement_pending:%' or k like 'ownership_tainted:%'").fetchone():
             return {k: dict(ok=False, pnl=None, begin_ms=v, error='歸屬或平倉損益待核對') for k,v in starts.items()}
         # One SELECT gives both periods the same snapshot. Decimal avoids SQLite float SUM.
-        rows = mgr.ledger.db.execute('select ts_ms,net from pnl_events where strategy=? and ts_ms>=? and ts_ms<=?',
+        rows = mgr.ledger.db.execute('select event_id,ts_ms,net from pnl_events where strategy=? and ts_ms>=? and ts_ms<=?',
                                      (STRATEGY, min(starts.values()), current_ms)).fetchall()
         for key, begin in starts.items():
-            values = [D(net) for ts,net in rows if ts >= begin]
+            picked = [row for row in rows if row[1] >= begin]
+            values = [D(net) for _,_,net in picked]
             if any(not value.is_finite() for value in values):
                 raise ValueError('帳本數值無效')
             # 現有列沒有覆蓋證據：沒有來源、台北週一／月初至本次讀取的起迄、
             # 核對方式，也沒有失效條件。從開始記帳後未報錯，不是整段覆蓋。
             # 不把剩餘合計或空帳的零寫進完整週／月欄位，也不補回已刪事件。
+            # 帳本讀取沒有交易所 ordId／成交單，不能把列互相或對時間窗當成逐筆匹配。
+            missing = ['exchange ordId', 'exchange clOrdId', 'side', 'posSide', 'qty', 'fill or bill id']
             result[key] = dict(ok=False, pnl=None, begin_ms=begin, asof_ms=current_ms,
-                               error='歷史覆蓋未確認', booked_pnl=sum(values, ZERO))
+                               error='歷史覆蓋未確認', booked_pnl=sum(values, ZERO),
+                               coverage_gaps=[{'start_ms': begin, 'end_ms': current_ms, 'code': 'no_coverage_evidence',
+                                               'reason': '帳本沒有從期間起點到本次讀取的覆蓋證據；現有列不能證明這段是完整的'}],
+                               fill_match={'matched': [], 'unmatched': [], 'duplicate': [], 'discrepant': [], 'unfilled': [],
+                                           'unverifiable': [{'event_id': event_id, 'ts_ms': ts, 'net': str(net), 'missing': missing,
+                                                             'effect': '此帳本列不能與交易所委託或成交逐筆核對'}
+                                                            for event_id, ts, net in picked]})
     except Exception:
         return {k: dict(ok=False, pnl=None, begin_ms=v, error='帳本讀取或數值異常') for k,v in starts.items()}
     return result
@@ -1295,6 +1304,12 @@ def format_ledger_periods(periods):
     text = '• '+'｜'.join(parts)+'。'
     if booked_parts:
         text += '\n• '+'｜'.join(booked_parts)+'。'
+    gap_lines = []
+    for key, name in (('week','本週'),('month','本月')):
+        for gap in (periods.get(key) or {}).get('coverage_gaps') or []:
+            gap_lines.append(f"{name} {gap.get('start_ms')}–{gap.get('end_ms')} {gap.get('reason')}")
+    if gap_lines:
+        text += '\n• 覆蓋缺口：'+'；'.join(gap_lines)+'。'
     return text
 
 

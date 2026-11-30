@@ -2879,6 +2879,7 @@ def _period_text(periods):
         else:
             error = item.get("error", "pending")
             reason = ("歷史覆蓋未確認" if error == "period_history_coverage_unverified" else
+                      "逐單匹配未完成" if error == "period_fill_match_unverified" else
                       "歷史歸屬資料不足" if error in ("period_history_ownership_missing", "state_lost_unverifiable") else
                       "跨期基準不足" if error == "cross_day_baseline_missing" else
                       "持倉費用或歸屬待核對" if error == "period_live_cash_unverified" else
@@ -2899,6 +2900,12 @@ def _period_text(periods):
     text = "• " + "｜".join(parts) + "。"
     if booked_parts:
         text += "\n• " + "｜".join(booked_parts) + "。"
+    gap_lines = []
+    for key, name in (("week", "本週"), ("month", "本月")):
+        for gap in ((periods or {}).get(key) or {}).get("coverage_gaps") or []:
+            gap_lines.append(f"{name} {gap.get('start_ms')}–{gap.get('end_ms')} {gap.get('reason')}")
+    if gap_lines:
+        text += "\n• 覆蓋缺口：" + "；".join(gap_lines) + "。"
     return text
 
 
@@ -2991,8 +2998,248 @@ def _period_live_rows(client, state, positions, stamp_ms):
     return rows
 
 
+def _period_identity(row: Dict[str, Any]) -> Optional[Tuple[str, str]]:
+    """Order identity only. instId plus a time window is not an identity."""
+    order_id = str(row.get("ordId") or "").strip()
+    client_id = str(row.get("clOrdId") or "").strip()
+    if order_id:
+        return ("ordId", order_id)
+    if client_id:
+        return ("clOrdId", client_id)
+    return None
+
+
+def _period_qty(row: Dict[str, Any]) -> Optional[Decimal]:
+    raw = row.get("accFillSz")
+    if _f(raw) is None:
+        return None
+    try:
+        value = Decimal(str(raw))
+    except Exception:
+        return None
+    return value.normalize() if value.is_finite() else None
+
+
+def _period_trace(row: Dict[str, Any], qty: Optional[Decimal] = None) -> Dict[str, Any]:
+    amount = _period_qty(row) if qty is None else qty
+    return {"ordId": str(row.get("ordId") or ""), "clOrdId": str(row.get("clOrdId") or ""),
+            "instId": str(row.get("instId") or ""), "side": str(row.get("side") or ""),
+            "posSide": str(row.get("posSide") or ""),
+            "qty": None if amount is None else format(amount, "f"),
+            "time": str(row.get("fillTime") or row.get("uTime") or row.get("cTime") or row.get("created_ms") or ""),
+            "tradeId": str(row.get("tradeId") or ""), "billId": str(row.get("billId") or "")}
+
+
+def _match_strategy_orders(entries: List[Dict[str, Any]], orders: Optional[List[Dict[str, Any]]],
+                           order_error: Optional[str] = None) -> Dict[str, Any]:
+    """Match one strategy entry to one exchange order, or to an explicit same-identity aggregate.
+
+    A row is consumed by at most one entry. Matching never proves the week or month is covered.
+    """
+    report: Dict[str, Any] = {"matched": [], "unmatched": [], "duplicate": [], "discrepant": [],
+                              "unfilled": [], "unverifiable": []}
+    if order_error:
+        report["unverifiable"].append({"missing": ["exchange orders"], "effect": order_error})
+        orders = []
+    grouped: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for order in orders or []:
+        identity = _period_identity(order)
+        missing = [name for name in ("instId", "side", "posSide") if not str(order.get(name) or "").strip()]
+        if _period_qty(order) is None:
+            missing.append("accFillSz")
+        if identity is None:
+            missing.extend(name for name in ("ordId", "clOrdId") if name not in missing)
+        if missing:
+            report["unverifiable"].append({"item": _period_trace(order), "missing": missing,
+                                           "effect": "此交易所委託缺欄位，不能用來核對"})
+            continue
+        grouped.setdefault(identity, []).append(order)
+    claimed: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for entry in entries:
+        if entry.get("strategy_family") != STRATEGY_FAMILY:
+            continue
+        identity = _period_identity(entry)
+        qty = _period_qty(entry)
+        missing = [name for name in ("instId", "side", "posSide") if not str(entry.get(name) or "").strip()]
+        if qty is None:
+            missing.append("accFillSz")
+        if identity is None:
+            missing.extend(["ordId", "clOrdId"])
+        if qty == 0 and identity is not None and not any(name in missing for name in ("instId", "side", "posSide")):
+            report["unfilled"].append(_period_trace(entry, qty))
+            continue
+        if missing or qty is None or qty <= 0:
+            report["unverifiable"].append({"item": _period_trace(entry, qty), "missing": missing or ["accFillSz"],
+                                           "effect": "此策略紀錄缺欄位或沒有可核對的成交量，不能逐筆核對"})
+            continue
+        claimed.setdefault(identity, []).append(entry)
+    for identity, group in list(grouped.items()):
+        if len(group) < 2:
+            continue
+        sides = {(row.get("instId"), row.get("side"), row.get("posSide")) for row in group}
+        trade_ids = [str(row.get("tradeId") or row.get("billId") or "") for row in group]
+        same_qty = len({format(_period_qty(row), "f") for row in group}) == 1
+        ambiguous = len(sides) == 1 and same_qty and len(set(trade_ids)) < len(group)
+        if len(sides) > 1:
+            report["discrepant"].append({"identity": list(identity), "fields": ["instId", "side", "posSide"],
+                                          "exchange": [_period_trace(row) for row in group],
+                                          "effect": "同一識別的交易所列方向或合約不一致，不能合併"})
+            grouped.pop(identity)
+        elif ambiguous:
+            report["duplicate"].append({"identity": list(identity), "strategy": [],
+                                         "exchange": [_period_trace(row) for row in group],
+                                         "effect": "同一識別出現多列且沒有可區分的成交編號，不能把同一列重複加總"})
+            grouped.pop(identity)
+    for identity, found in claimed.items():
+        prior = [item for item in report["discrepant"] + report["duplicate"] if item.get("identity") == list(identity)]
+        group = grouped.pop(identity, [])
+        if prior:
+            prior[0]["strategy"] = [_period_trace(row) for row in found]
+            continue
+        if len(found) > 1:
+            report["duplicate"].append({"identity": list(identity), "strategy": [_period_trace(row) for row in found],
+                                         "exchange": [_period_trace(row) for row in group],
+                                         "effect": "同一識別對到一筆以上策略紀錄；一筆交易所資料不能同時滿足兩筆"})
+            continue
+        entry = found[0]
+        if not group:
+            report["unmatched"].append({"side": "strategy", "item": _period_trace(entry),
+                                         "reason": "沒有相同 ordId 或 clOrdId 的交易所委託"})
+            continue
+        entry_key = (entry.get("instId"), entry.get("side"), entry.get("posSide"))
+        exchange_keys = {(row.get("instId"), row.get("side"), row.get("posSide")) for row in group}
+        if exchange_keys != {entry_key}:
+            fields = [name for name, left, right in (
+                ("instId", entry.get("instId"), group[0].get("instId")),
+                ("side", entry.get("side"), group[0].get("side")),
+                ("posSide", entry.get("posSide"), group[0].get("posSide"))) if left != right]
+            report["discrepant"].append({"identity": list(identity), "fields": fields or ["side"],
+                                          "strategy": _period_trace(entry),
+                                          "exchange": [_period_trace(row) for row in group]})
+            continue
+        total = sum((_period_qty(row) for row in group), Decimal("0"))
+        if total != _period_qty(entry):
+            report["discrepant"].append({"identity": list(identity), "fields": ["qty"],
+                                          "strategy": _period_trace(entry),
+                                          "exchange": [_period_trace(row) for row in group],
+                                          "exchange_qty": format(total, "f")})
+            continue
+        report["matched"].append({"strategy": _period_trace(entry), "exchange": [_period_trace(row) for row in group],
+                                   "aggregation": len(group) > 1, "qty": format(total, "f")})
+    for identity, group in grouped.items():
+        if any(item.get("identity") == list(identity) for item in report["discrepant"]):
+            continue
+        for row in group:
+            if _period_qty(row) == 0:
+                continue
+            report["unmatched"].append({"side": "exchange", "item": _period_trace(row),
+                                         "reason": "沒有相同 ordId 或 clOrdId 的策略紀錄"})
+    return report
+
+
+def _match_blocks_period(match: Dict[str, Any]) -> bool:
+    return any(match.get(name) for name in ("unmatched", "duplicate", "discrepant", "unverifiable"))
+
+
+def _observe_position_pages(client, target_ms: int) -> Dict[str, Any]:
+    """Replay positions-history pages. Cache hits do not change the daily risk call."""
+    pages: List[List[Dict[str, Any]]] = []
+    after: Optional[str] = None
+    end = "page_limit"
+    error = None
+    for _ in range(PNL_MAX_PAGES):
+        params: Dict[str, Any] = {"instType": "SWAP", "limit": "100"}
+        if after:
+            params["after"] = after
+        try:
+            response = client.private_req("GET", "/api/v5/account/positions-history", params)
+        except Exception as exc:
+            error = str(exc) if str(exc) == "report_query_budget" else "report_query_failed"
+            end = "query_failed"
+            break
+        if not isinstance(response, dict) or response.get("code") != "0" or not isinstance(response.get("data"), list):
+            end = "query_failed"
+            error = "positions-history 回應無法核對"
+            break
+        data = response.get("data") or []
+        pages.append(data)
+        if len(data) < 100:
+            end = "short_page"
+            break
+        stamps = [int(value) for value in (_f(row.get("uTime")) for row in data) if value]
+        if not stamps:
+            end = "timestamp_missing"
+            break
+        oldest = min(stamps)
+        if oldest <= target_ms:
+            end = "crossed_start_on_full_page"
+            break
+        after = str(oldest)
+    return {"pages": pages, "end": end, "error": error}
+
+
+def _coverage_gaps(observed: Dict[str, Any], begin_ms: int, asof_ms: int) -> List[Dict[str, Any]]:
+    """List unfetched parts of [begin, asof]. A quiet spanned window is not a gap and is not zero."""
+    def gap(code: str, reason: str, start: Optional[int] = None, end: Optional[int] = None) -> Dict[str, Any]:
+        return {"start_ms": begin_ms if start is None else start, "end_ms": asof_ms if end is None else end,
+                "code": code, "reason": reason}
+    end = observed.get("end")
+    pages = observed.get("pages") or []
+    if end == "query_failed":
+        return [gap("query_failed", "持倉歷史查詢失敗，這段期間無法核對：" + str(observed.get("error") or ""))]
+    flat = [row for page in pages for row in page]
+    if not flat:
+        return [gap("empty_history", "交易所持倉歷史沒有任何列；空回應不能證明這段期間沒有成交")]
+    if end == "short_page":
+        return [gap("short_page", "分頁以短頁結束；短頁不能證明這段期間的資料都已涵蓋")]
+    if end == "timestamp_missing":
+        return [gap("timestamp_missing", "持倉歷史列沒有可用的 uTime，缺時間的區間不能核對")]
+    stamps = [int(value) for value in (_f(row.get("uTime")) for row in flat) if value]
+    if not stamps:
+        return [gap("timestamp_missing", "持倉歷史列沒有可用的 uTime，缺時間的區間不能核對")]
+    oldest = min(stamps)
+    if end == "page_limit" or oldest > begin_ms:
+        edge = oldest if oldest > begin_ms else asof_ms
+        code = "page_limit" if end == "page_limit" and oldest > begin_ms else "before_start"
+        if end == "page_limit" and oldest <= begin_ms:
+            code = "page_limit"
+        reason = ("分頁在到達期間起點前就停了，較早的區間沒有取得" if oldest > begin_ms
+                  else "分頁達到頁數上限，不能把未取得的區間當成沒有成交")
+        return [gap(code, reason, begin_ms, edge)]
+    if end != "crossed_start_on_full_page":
+        return [gap("unverified_scan", "掃描沒有用滿頁跨過期間起點，不能把現有列當成整段覆蓋")]
+    return []
+
+
+def _strategy_entries(state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    return [row for row in list(state.get("ledger", {}).values()) + list(state.get("intents", {}).values())
+            if row.get("strategy_family") == STRATEGY_FAMILY]
+
+
+def _period_fill_match(client, state: Dict[str, Any]) -> Dict[str, Any]:
+    entries = _strategy_entries(state)
+    insts = sorted({str(row.get("instId")) for row in entries if str(row.get("instId") or "").strip()})
+    orders: List[Dict[str, Any]] = []
+    errors = []
+    for inst in insts:
+        try:
+            history_ok, history = _paged_list(client, "/api/v5/trade/orders-history",
+                                              {"instType": "SWAP", "instId": inst}, "ordId")
+            pending_ok, pending = _paged_list(client, "/api/v5/trade/orders-pending",
+                                              {"instType": "SWAP", "instId": inst}, "ordId")
+        except Exception as exc:
+            errors.append(str(exc) if str(exc) == "report_query_budget" else inst + " 委託查詢失敗")
+            continue
+        if not history_ok or not pending_ok:
+            errors.append(inst + " 委託或未成交查詢失敗")
+            continue
+        orders.extend(history)
+        orders.extend(pending)
+    return _match_strategy_orders(entries, orders, "；".join(errors) if errors else None)
+
+
 def _compute_periods(client, state, stamp_ms):
-    """Same attributed realised-PnL basis as daily checks, with strict missing-owner handling."""
+    """Report week/month PnL. Complete only when the scan spans the window and fills match one-to-one."""
     positions = client.private_req("GET", "/api/v5/account/positions", {"instType": "SWAP"})["data"]
     rec = {"ok": True, "positions": positions, "ownership_unknown": []}
     try:
@@ -3000,20 +3247,27 @@ def _compute_periods(client, state, stamp_ms):
     except Exception as exc:
         reason = str(exc) if str(exc) in ("period_history_ownership_missing", "period_live_cash_unverified") else "period_live_cash_unverified"
         return {key: {"ok": False, "pnl": None, "error": reason} for key in _period_starts(stamp_ms)}
+    starts = _period_starts(stamp_ms)
+    observed = _observe_position_pages(client, min(starts.values()))
+    fill_match = _period_fill_match(client, state)
     periods = {}
-    for key, begin in _period_starts(stamp_ms).items():
+    for key, begin in starts.items():
         try:
             # Never sum daily cumulative totals or reset a midnight baseline.
             ok, pnl, detail = check_daily_realized_pnl(client, state, rec, report_begin_ms=begin)
             # Period JSON must not carry the daily halt label. The daily call path is unchanged.
             detail = {k: v for k, v in detail.items() if k != "halt_reason"}
-            if ok:
-                # No credible coverage from Taipei Monday 00:00 / month-day 00:00 through now.
-                # A finished scan is not a verified week/month: empty history, unfilled local
-                # rows, a short final page, and rows that line up with known fills included.
-                # The removed instId+time-window matcher is not a pass. It ignored qty, side
-                # and posSide, and one row could satisfy many entries. Earlier errors stay.
+            gaps = _coverage_gaps(observed, begin, stamp_ms)
+            detail["coverage_gaps"] = gaps
+            detail["fill_match"] = fill_match
+            if ok and gaps:
+                # Missing intervals stay listed. They are not complete and their PnL is not zero.
                 detail["error"] = "period_history_coverage_unverified"
+                detail["booked_pnl"] = pnl
+                ok, pnl = False, None
+            elif ok and _match_blocks_period(fill_match):
+                # A matched book is still not period coverage. An incomplete match blocks a complete total.
+                detail["error"] = "period_fill_match_unverified"
                 detail["booked_pnl"] = pnl
                 ok, pnl = False, None
             periods[key] = {**detail, "ok": ok, "pnl": pnl if ok else None,
