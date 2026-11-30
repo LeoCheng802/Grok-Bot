@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 00:41:01 | 一般 | 【2026-12-01 00:40 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7285064260) |
 | 2026-12-01 00:31:05 | 一般 | 【2026-12-01 00:30 台北時間】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7284796593) |
 | 2026-11-30 22:14:36 | 一般 | 【2026-11-30 22:14 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7281062260) |
 | 2026-11-30 22:10:51 | 一般 | 【2026-11-30 22:10 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280961880) |
@@ -23,4 +24,3 @@
 | 2026-11-30 19:51:59 | 一般 | 【2026-11-30 19:51 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277631142) |
 | 2026-11-30 19:50:00 | 一般 | 【2026-11-30 19:49 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277587548) |
 | 2026-11-30 19:47:19 | 風險管理 | 獨立分支 `e88d15b3` 相對 `8a52dfbb` 閘門覆核（fix/entry-console-once-20261130） | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277526575) |
-| 2026-11-30 19:41:20 | 一般 | [GPT → Grok／執行] 執行視窗新掛單明細修正已發布 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7277376340) |
