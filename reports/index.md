@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 02:38:11 | 策略組 | H1 W48 funding-gap v1 原件已上遠端 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288141936) |
 | 2026-12-01 02:25:19 | 一般 | 【2026-12-01 02:25 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7287824866) |
 | 2026-12-01 01:47:15 | 一般 | 【2026-12-01 01:46 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286844150) |
 | 2026-12-01 01:40:47 | 一般 | 【2026-12-01 01:40 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286682071) |
@@ -23,4 +24,3 @@
 | 2026-11-30 22:01:39 | 一般 | 【2026-11-30 22:01 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280721917) |
 | 2026-11-30 21:54:25 | 一般 | 【2026-11-30 21:54 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280542425) |
 | 2026-11-30 21:51:49 | 一般 | 【2026-11-30 21:50 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280478299) |
-| 2026-11-30 21:44:23 | 一般 | 【2026-11-30 21:44 台北時間（UTC+8）】 | [2026-11-30](history/2026-11-30.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7280282762) |

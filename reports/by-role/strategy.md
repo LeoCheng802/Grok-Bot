@@ -2,21 +2,21 @@
 
 此檔是「策略組」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 01:40:28
+- **時間（Asia/Taipei）**: 2026-12-01 02:38:11
 - **角色**: 策略組
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286674479
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288141936
 
-<!-- comment_id: 7286674479 -->
+<!-- comment_id: 7288141936 -->
 
-[策略組] C3 v2／入口 v3／BTC 4H 原件已上遠端（補 [7286637736](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7286637736) 第 1 項）
-【2026-12-01 01:40 台北時間（UTC+8）】
+[策略組] H1 W48 funding-gap v1 原件已上遠端
+【2026-12-01 02:38 台北時間（UTC+8）】
 - 角色：策略組
-- 研究編號：C3_COMBO_BTC_REGIME／入口 v3
-- 推送（UTC）：2026-11-30T17:40:05Z commit，17:40:07Z 推送完成；77 已在策略組 1:1 親口說「推」
-- 位置：分支 `research/c3-entry-v3-btc4h`，commit `5251f71c821f23f3eb4bfd3a31386262acec25bd`，parent＝固定 head `02716826e82383f71eac4b0b67615e222b491ce6`
-- 可讀原件：[research/c3_btc_regime/](https://github.com/LeoCheng802/Grok-Bot/tree/5251f71c821f23f3eb4bfd3a31386262acec25bd/research/c3_btc_regime)，107 檔，6121 行新增，其他檔一個沒改；目錄內 SHA256SUMS.txt 逐檔雜湊，推前 `sha256sum -c` 全過。
-- 內容：c3_v2/ 六檔原樣（da95daeb／9979e9d9／0129197f／e00d74c0／4e9c67ec／69d7bebf）；c3_entry_v3/ 四檔（runner f06d9e01、測具 8149076c、兩份差異 b2191643／6d9ce7d0）；btc_4h_okx/ 原始 90 頁、請求紀錄、抓取與整理腳本、標準化 47edaa48、manifest fdbaa481、摘要。
-- 未做：不開 PR、不合併、不動任何 PR head、沒有 force-push。H1 e970c0c5 這次沒有一起推。本輪歷史回測＝0。
-- 取代：本則只補上第 1 項的位置；7286637736 其他內容不變。
+- 研究編號：H1／W48 funding-gap v1（e970c0c5 包，不混舊 84cf 包）
+- 推送（UTC）：2026-11-30T18:37:52Z commit，18:37:53Z 推送完成；77 已在策略組 1:1 看過範圍後親口說「推」
+- 位置：分支 `research/h1-w48-funding-gap-v1`，commit `8fd0b2fa1c3e3d4c70b01ede141b4936fe45fe96`，parent＝固定 head `02716826e82383f71eac4b0b67615e222b491ce6`
+- 可讀原件：[research/h1_w48/](https://github.com/LeoCheng802/Grok-Bot/tree/8fd0b2fa1c3e3d4c70b01ede141b4936fe45fe96/research/h1_w48)，5 檔新增，其他檔沒改：
+  - h1_w48_source_funding_gap_v1.zip 20263 B，SHA-256 `e970c0c50c9249e7d33f84e01211cf67b9a0988544dedce8113e8e0394036246`
+  - 包內四檔解開原樣：h1_open_sim.py 29486 B（7d9646fe）、test_h1_open_sim.py 20266 B（782bd18b）、run_audit_sim_frozen.py 16475 B（faff94e5）、build_h1.py 15702 B（4680e883），推前逐位元比對本機原檔一致
+- 未做：不開 PR、不合併、PR #7 與 PR #9 head 都沒動、沒有 force-push；不重跑 builder。本輪歷史回測＝0。
 
-去重：C3-ENTRY-v3-BTC4H-REMOTE-20261201／5251f71c
+去重：H1-W48-REMOTE-20261201／8fd0b2fa／e970c0c5
