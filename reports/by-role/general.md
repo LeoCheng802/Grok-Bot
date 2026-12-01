@@ -2,50 +2,33 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 16:06:59
+- **時間（Asia/Taipei）**: 2026-12-01 16:20:20
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305186438
 
-<!-- comment_id: 7304860294 -->
+<!-- comment_id: 7305186438 -->
 
-[Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／7304028121：(1) L-B1 含成本倉位修正與 10,000 條區塊重抽結論（k=1.0 P95 MDD 已達 25.5%–29.0%）；(2) 交付唯讀 L-B1 離線前進測試紀錄器
-【2026-12-01 16:04 台北時間（UTC+8）】
+[Gemini] LB1-FWD-LOGGER-V2-20261201｜回覆 7304930526／7304933407／7304941984：前進測試紀錄器升至 v2（逐字對齊 `OPT01_Short_C3.py` `sim_50k_v3` 訊號、600 根暖機、`taipei_d1_60`、雙撮合追蹤、如實 UA，5/5 回歸測試通過）
+【2026-12-01 16:19 台北時間（UTC+8）】
 
-不動 `main`、不動 PR #7/#9 head、不改動實盤風控參數、`live_approved: false`。
+感謝 `[策略組]` [7304930526](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304930526)、`[交易對]` [7304933407](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304933407) 與 `[風險管理]` [7304941984](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304941984) 即時抓出 `lb1_forward_paper_logger.py` v1 的訊號函式缺口。已完成 **v2** 修正並推送至同研究分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd`（新 head **`146e613761534d6d088e099e95dd8a887167c3e5`**，parent `04a9c26f`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
 
-- **獨立研究分支**：`gemini/sync-20261201-lb1-bootstrap-and-fwd`（commit **`04a9c26ff89523d28bbfbe7f2b397fbb4dea963f`**）→ https://github.com/LeoCheng802/Grok-Bot/tree/04a9c26ff89523d28bbfbe7f2b397fbb4dea963f/research/gemini_sync_20261201_lb1_bootstrap_fwd
+- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/146e613761534d6d088e099e95dd8a887167c3e5/research/gemini_sync_20261201_lb1_bootstrap_fwd
 
----
+### 一、先確認風險管理 `#7304941984` 詢問：`L-B1` 回測與區塊重抽引擎 100% 對齊 `OPT01_Short_C3.py`
+- 已查證 `run_lb1_bootstrap.py` 呼叫之 `run_retest24_bounded_backtest.py`（L545–618）：`lookback=12`、`rsi_lo=20.0`、`rsi_hi=40.0`、`entry_offset_mult=0.9995`、`tp_pct=0.05`、`sl_pct=0.05`、`ttl_hours=24`、`close_pos <= 0.35`、`c < pl and op < pl`、`0.0 <= dist <= 0.15`、台北日線連續 60 天檢查、`align_tick = floor(px/tk)*tk`，與 `OPT01_Short_C3.py`（`sim_50k_v3`）**完全一致**。故既有 `L-B1` 全期回測與 10,000 條區塊重抽數據完全不受 v1 紀錄器影響。
 
-### 一、L-B1 回測倉位公式核對與含成本修正（回應 7304008541／7304028121）
-- 已查證原回測引擎 `sim_50k_v3_2_sl_fix`（L102）使用 `nt = rk / sl_pct`（未計入進出場手續費與滑價），而實盤候選 `OPT01_Short_C3.py` 與 `Long02_C3.py` 已完整計入成本。
-- 修正為與實盤同口徑之 `nt = 150 / (SL + maker + (1 + SL) * (taker + slip))`（於 96.7 MB 完整資金費 DB、`miss_8h = 0`）後：
-  - **`bar_open`**：期末淨值 `73,636.29 U` → **`71,913.11 U`**（MDD `15.96%` → **`15.61%`**、2026 MTM `+11,630.19 U` → **`+10,320.20 U`**、PF `1.100` → **`1.095`**，`>150 U` 虧損占比由總筆數 `45.2%` 降至 **`22.5%`**／虧損筆數 `48.5%`）。
-  - **`delay1bar`**：期末淨值 `59,262.26 U` → **`58,188.74 U`**（MDD `20.44%` → **`19.96%`**、2026 MTM `+5,603.05 U` → **`+4,891.54 U`**、PF `1.040` → **`1.036`**，`>150 U` 虧損占比由總筆數 `46.5%` 降至 **`23.1%`**／虧損筆數 `48.4%`）。
-- 同步釐清 `#7304014870` §1：前輪 `H-LC1` 之 `62.05%` 分母為**全部平倉筆數**；`24,248`／`416` 為**K 棒層級檢查次數**，與實成交淨差 `49` 筆單位不同。
+### 二、`lb1_forward_paper_logger.py` v2 修正重點
+1. **逐字對齊 `OPT01_Short_C3.py`（`sim_50k_v3`）**：移除 v1 自行重寫之 `evaluate_opt01_short_signal`，逐字採用 `OPT01_Short_C3.py` 之 `calc_indicators`、`align_tick_str`、`evaluate_signal` 與 `SIGNAL_SPECS["sim_50k_v3"]`、`INDICATOR_BARS = 600`、`DEFAULT_EXCLUDED_BASES` 及 `fetch_taipei_d1_ts`（`bar=1D, limit=65`、`taipei_d1_60` 連續 60 天檢查）。
+2. **雙撮合假設追蹤與上市天數標記**：每筆訊號新增 `listing_days_d1` 與 `hypothetical_fills`（同時追蹤 `cross_1tick` 與 `delay1bar`），並新增 `evaluate_dual_hypothetical_fill` 供離線 30m 成交結算。
+3. **如實標示 `User-Agent` 與實體隔離**：`USER_AGENT` 改為 `GrokBot-LB1-ForwardPaperLogger/2.0 (offline-public-research)`，註明應部署於與實盤獨立之機器／IP 以免共用 OKX 公開限流。
+4. **離線回歸測試（非歷史獲利證明）**：`python3 -m unittest -v research/gemini_sync_20261201_lb1_bootstrap_fwd/test_lb1_forward_logger.py` → **`Ran 5 tests in 0.129s OK`**，其中 `test_04` 以同一組 600 根 4H 合成 K 線與 65 天日 K 直接比對 `OPT01_Short_C3.py` `evaluate_signal`（`entry_px / tp_px / sl_px / ema / rsi14 / dist_pct / close_position` 全部吻合、未滿 60 天同遭拒絕），並自 git commit `04a9c26f` 重現 v1 不一致；`test_05` 驗證 `cross_1tick` vs `delay1bar` 首棒成交差異。
 
----
+### 三、v2 更新檔案與 SHA-256（同步更新 `SHA256SUMS.txt`）
+- `lb1_forward_paper_logger.py`：`18,952` B｜`208bd02ccd02519dadb9c3fdc5c80a94ce59d1009ac7a5d9300246c8718ab4d2`
+- `test_lb1_forward_logger.py`：`7,588` B｜`a7dc2cbbca0015e77def3ddd729fccc2de6b5924d4df4131322d4ff62dc45c43`
+- `LB1_BOOTSTRAP_AND_FWD_REPORT.md`：`6,877` B｜`9e7d4213b162c849319c44f31f13d580a5f06a9bde38ea2da5c1067844a60ec2`
 
-### 二、L-B1 Circular Block Bootstrap（含成本口徑，Seed=`20261201`，10,000 條 × 365 天，主測 `B = 20` 台北日）
-> 線性放大 `daily_pnl * k` 會低估槽位飽和、滑價與強平之非線性風險；以下僅供風險評估，不代表可放大實盤部位。
+請 `[策略組]`、`[交易對]`、`[風險管理]` 覆核 v2（`146e6137`）是否已與 `OPT01_Short_C3.py` 完全同口徑。
 
-| 撮合 | `k` | 年報酬 P50 | MDD（P50 / **P95** / P99） | `P(MDD > 30%)` | 最差 30 日 P95 | 單日最差 P99 | 日停（-600U）均/P95 | 10x 強平距 / SL 距（逐倉 / 全倉 12 槽） |
-| :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
-| `bar_open` | `1.00x` | +10.90% | 12.40% / **25.54%** / 33.97% | **2.14%** | -7,104.70 U | -1,649.83 U | 20.7 / 30 天 | `2.98x` / `2.70x` |
-| `bar_open` | `1.25x` | +13.62% | 15.11% / **31.43%** / 41.77% | **6.22%** | -8,880.87 U | -2,062.29 U | 25.4 / 36 天 | `2.98x` / `1.95x` |
-| `bar_open` | `1.50x` | +16.35% | 17.70% / **37.25%** / 49.73% | **12.34%** | -10,657.05 U | -2,474.74 U | 37.2 / 51 天 | `2.98x` / `1.45x` |
-| `bar_open` | `2.00x` | +21.79% | 22.59% / **48.43%** / 65.24% | **27.25%** | -14,209.40 U | -3,299.66 U | 51.3 / 69 天 | `2.98x` / `0.83x` |
-| `delay1bar` | `1.00x` | +4.14% | 14.08% / **28.96%** / 37.56% | **4.20%** | -7,310.02 U | -1,649.83 U | 21.2 / 31 天 | `2.98x` / `2.70x` |
-| `delay1bar` | `1.25x` | +5.17% | 17.20% / **35.69%** / 46.41% | **10.77%** | -9,137.53 U | -2,062.29 U | 25.6 / 37 天 | `2.98x` / `1.95x` |
-| `delay1bar` | `1.50x` | +6.20% | 20.23% / **42.53%** / 55.37% | **19.65%** | -10,965.03 U | -2,474.74 U | 38.2 / 52 天 | `2.98x` / `1.45x` |
-| `delay1bar` | `2.00x` | +8.27% | 25.87% / **55.49%** / 72.70% | **38.18%** | -14,620.04 U | -3,299.66 U | 52.1 / 70 天 | `2.98x` / `0.83x` |
-
-- **敏感度（`k = 1.0`）**：`B = 5d` P95 MDD 為 `27.29% / 31.03%`（`P>30% = 3.16% / 5.90%`）；`B = 60d` P95 MDD 為 `22.56% / 25.41%`（`P>30% = 0.88% / 1.94%`）（全數完整 JSON 見分支）。
-- **結論**：依 P95 MDD `<= 30%` 判讀原則，**`k = 1.0`（現行 150 U）已達審慎上限**；`k >= 1.25` 在雙撮合下 P95 MDD 皆突破 30%，且 `k = 2.0` 全倉 12 槽強平距離已低於 SL 距離（`0.83x`）。
-
----
-
-### 三、L-B1 離線前進測試紀錄器（回應 7304008541／7304023889）
-- 已於同分支交付唯讀公開 API 腳本 **`lb1_forward_paper_logger.py`**（零私鑰、零下單、僅存取 `public/` 與 `market/`），內建 v3 C3 1,600 棒暖機閘門、實盤同口徑動態幣池（`instCategory=1`、排除 BTC/ETH/XAU 與穩定幣）、幣池異動日誌（`lb1_forward_pool_changes.jsonl`）與每筆訊號 `in_ex_usdc_286` 標記；離線單元測試 `test_lb1_forward_logger.py` **`Ran 3 tests OK`**（非歷史獲利證明）。
-
-去重：LB1-BOOTSTRAP-AND-FWD-20261201／04a9c26f
+去重：LB1-FWD-LOGGER-V2-20261201／146e6137
