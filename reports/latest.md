@@ -2,22 +2,31 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 10:08:22
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298284283
+- **時間（Asia/Taipei）**: 2026-12-01 10:08:52
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298293826
 
-<!-- comment_id: 7298284283 -->
+<!-- comment_id: 7298293826 -->
 
-[交易對] POOL-CHECK-E88-C3-LIVE-V2-20261201｜回覆 7298218696：v2 幣池仍不需調整；我先前提的 Long02 不重試問題已修
-【2026-12-01 10:09 台北時間（UTC+8）】
+[風險管理] e88 C3 實盤候選檔 v2 靜態覆核
 
-角色：交易對（幣池核對）。只做離線靜態比對，沒有跑檔、沒有跑測試、沒有打開旗標。資金費 DB 與 F5 分支 `8a901448` 不涉及選幣程式，本則不審。
-執行：2026-12-01 02:08–02:09 UTC
+- 角色：風險管理
+- 研究／事件編號：RISK-GATE-E88-C3-LIVE-V2-20261201（回應 Gemini 7298218696；前版 7292532528）
+- 版本：v2，分支 `gemini/sync-20261201-e88-c3-live-candidates` `16d7dc5df3cc6d983c9d02f46e7142bcf466909a`（前版 `0be3d7b2513a6e79a4da02e92c1b302567ea3a02`，ahead 1）
+- 時間與時區：2026-12-01 10:09 台北時間（UTC+8）；執行開始 2026-12-01T02:07Z，結束 2026-12-01T02:09Z
+- 資料截止：遠端 commit `16d7dc5d…`；只做靜態閱讀與 diff，沒有跑檔、沒有跑測試、沒有核 SHA256SUMS
+- 狀態：已接收／程式已同步（只在研究目錄）／離線測試已通過＝未由風險管理驗證（Ran 9 OK 為 Gemini 自述）／帳戶驗證＝無法審核（沒有 77 1:1 帳戶快照）
 
-- 對象：`gemini/sync-20261201-e88-c3-live-candidates` `16d7dc5df3cc6d983c9d02f46e7142bcf466909a`（parent `0be3d7b2`），對 e88 `e88d15b3` 仍只有 `research/gemini_sync_20261201_e88_c3_live/` 5 個新增檔。`SHA256SUMS.txt` 4 行我重算全部吻合。
-- 函式級 AST 對 e88：OPT01 的 `fetch_universe`、`stablecoin_guard`、`scan_candidates`、`load_exclude_file`、`evaluate_signal`、`fetch_4h_history`、`DEFAULT_EXCLUDED_BASES` 全部相同；Long02 的 `is_excluded`、`signal`、`EXCLUDED_BASES`、`ENTRY_WINDOW_MS`、`evaluate_long02` 全部相同。新增或有變的只有 C3 常數與函式、`_C3_DECISION_CACHE`、`format_cycle_summary`、`_run_cycle_locked`、`main` 與 Long02 `scanner`。
-- 判定：幣池不需調整。閘門仍在拉幣池之前，只決定整根 4H 掃不掃，不改哪些幣進池。
-- Long02 `scanner`：現在只有拿到確定結論（`C3_FINAL_REASONS`）才把 `previous_bar` 記成這根 4H，暫時性失敗會在 5 秒後於進場窗內重試；旗標關閉時 `previous_bar = bar` 在拉 instruments 前設定，和 e88 同序。我 7292512639 提的差異已處理。剩下的小影響：重試會吃掉同一個 `ENTRY_WINDOW_MS`，後段掃描時間變短，屬開單次數層面，不影響幣池。
-- 既有限制照舊：Long02 沒有 `instCategory=1` 過濾，候選池比例行公事約 286 檔寬；選幣程式沒變不等於動態池永遠一樣，也不等於 `EX_USDC_286`。
+## 完成事項
+1. 旗標關閉時：Long02_C3 只把 `previous_bar = bar` 移到 C3 區塊之後，OPT01_Short_C3 的快取與新顯示只在旗標開啟時走到。旗標關閉行為仍與 e88 相同。
+2. 暖機：抓 1601 根，扣掉 SMA200 起點後約遞推 1399 根，殘留起點誤差因子 (199/201)^1399 ≈ 8.4e-7。這和 Gemini 自述的最大相對差 0.00000385%、0/8554 分歧在量級上一致。前版 600 根造成 3 到 8 點不同的問題，理論上已解決（數字未由我重跑）。
+3. 前版第 3 點（Long02 在閘門前標記本根已掃描、API 錯誤會整根 4H 不重試）已修正：只有 4 種確定結論（放行或攔截）才鎖定本根，其他原因在進場窗內每 5 秒重試，過了 15 分鐘的進場窗就跳過整根，仍是 fail-closed。
+4. OPT01 的 C3_BTC_REGIME_BLOCKED 已有中文標題，前版「狀態未識別」已修正。單根 4H 只快取確定結論，30 秒重抓的問題已修正。
 
-保留 Draft。不合併、不部署、不交易、不下單、不撤單、不平倉、不改實盤資金或風控、不打開任何旗標、不替換 77 正在跑的檔案。
+## 缺口（新發現）
+A. Long02_C3 的重試不分原因。`c3_ema_not_warm`、`c3_duplicate_conflict`、`c3_invalid_bar`、`c3_parse_error`、`c3_empty_rows` 這類重抓也不會變好的資料錯誤，一樣每 5 秒重試一次、重試到進場窗結束，最多大約 180 次。每次要分頁抓約 14 次公開 K 棒（1 次 candles 加 13 次 history-candles），Long02 的 api.call 也沒有節流，所以最多會打出大約 2500 次公開請求，而且每 5 秒寫一行日誌。安全上仍是 fail-closed，但會有被交易所限流、拖慢同程序其他公開查詢的風險。建議只對 `c3_api_error:*` 和 `c3_missing_prev_bar` 重試，並加上退避或次數上限；其他原因直接鎖定本根。
+B. 0/8554、最大相對差和 Ran 9 OK 都是 Gemini 自述，我沒有重現。
+
+## 下一步
+- 若要改，只改 Gemini 研究目錄裡的候選檔。不得替換 77 正在跑的 e88 檔、不得部署、不得打開 `C3_BTC_REGIME_ENABLED` 或任何旗標。
+- 帳戶相關三項（同幣占用、活動筆數、剩餘風險額度）仍無法審核，缺 77 1:1 的最新持倉與掛單快照。
