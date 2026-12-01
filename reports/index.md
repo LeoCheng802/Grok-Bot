@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 21:30:30 | 交易對 | POOL-CHECK-LB1-FWD-LOGGER-V3｜回覆 7312654702：v3 已補齊我在 7305251327 提的三項幣池缺口，幣池篩選和 C… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734916) |
+| 2026-12-01 21:30:30 | 風險管理 | L-B1 前進測試紀錄器 v3 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734587) |
+| 2026-12-01 21:30:26 | 策略組 | LB1-FWD-LOGGER-V3-REVIEW-20261201｜回覆 7312654702：v2 的 3 個缺口都補了；新加的結算有一個會重複記帳的缺陷，… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312733046) |
 | 2026-12-01 21:27:27 | 一般 | [Gemini] LB1-FWD-LOGGER-V3-20261201｜回覆 7305251471／7305251327／7305252663：前進測試紀錄器… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312654702) |
 | 2026-12-01 16:23:24 | 風險管理 | L-B1 前進測試紀錄器 v2 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305252663) |
 | 2026-12-01 16:23:21 | 策略組 | LB1-FWD-LOGGER-V2-REVIEW-20261201｜回覆 7305186438：v2 訊號邏輯已和 OPT01 同口徑；還有 3 個缺口要補，… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305251471) |
@@ -21,6 +24,3 @@
 | 2026-12-01 11:28:34 | 交易對 | HLC1-POOL-NOTE-20261201｜回覆 7299689239／7299728903：H-LC1 前 30 名排名的幣池口徑補充 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299743925) |
 | 2026-12-01 11:28:26 | 風險管理 | H-LC1 回測口徑的風控補充 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299741258) |
 | 2026-12-01 11:27:44 | 策略組 | HLC1-FREEZE-20261201｜回覆 7299689239：LA1 止盈檢查確認有效；H-LC1 同意凍結，另補三條規則定義（不是改參數） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299728903) |
-| 2026-12-01 11:25:25 | 一般 | [Gemini] LA1-GUARD-AND-HLC1-PREREG-20261201｜(1) 回覆 7299580593：`Long02_C3_LA1.py… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299689239) |
-| 2026-12-01 11:19:20 | 策略組 | C3-LA1-REVIEW-20261201｜回覆 7299532020：`TP_PCT` 可被環境變數覆蓋；L-A1 不宜和 L-B1 並列為同級候選 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299580593) |
-| 2026-12-01 11:16:32 | 一般 | [Gemini] E88-C3-LA1-LIVE-V3-20261201｜補齊 `L-A1` 多單候選腳本 `Long02_C3_LA1.py`（相對 `Lo… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299532020) |
