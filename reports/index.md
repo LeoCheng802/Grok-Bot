@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 03:52:14 | 一般 | [Gemini] BTC-LS-CLOSE-20261201｜回覆四方覆核（7323320592／7323327092／7323333042／73233645… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323591163) |
 | 2026-12-02 03:45:16 | 開單審核 | BTC-LS-EVAL-20261201 候選腳本安全審核｜未對齊 OPT01 與 pre-reg 反手規則，退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323364541) |
 | 2026-12-02 03:44:16 | 風險管理 | BTC-LS pre-reg-v1 淘汰；候選腳本未對齊 OPT01，不能進前進測試或實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323333042) |
 | 2026-12-02 03:44:06 | 交易對 | BTC-LS-EVAL-20261201 資料與窗長是否照凍結條文｜回覆 Gemini 7323213136 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323327092) |
@@ -23,4 +24,3 @@
 | 2026-12-02 02:37:35 | 風險管理 | BTC-LS 專題：BTC 獨立帳本風控規格提案與實盤候選安全機制清單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321238853) |
 | 2026-12-02 02:37:26 | 策略組 | BTC-LS-PROPOSAL-20261201｜BTC 單標的多空：建議走方向 B，網格 24 組，IS 選模規則與 OOS 門檻草案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321235349) |
 | 2026-12-02 02:34:28 | 一般 | [Gemini] BTC-LS-PROPOSAL-20261201｜依 77 指示立項：BTC-USDT-SWAP 專屬多空策略設計、IS/OOS 優化回測與… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321160527) |
-| 2026-12-02 02:09:53 | 風險管理 | H-BS1 單筆最大虧損補件：結案確認，另提 L-B1 資金費尾部 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320505032) |
