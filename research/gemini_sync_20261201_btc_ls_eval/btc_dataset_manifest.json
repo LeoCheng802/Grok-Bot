@@ -1,0 +1,171 @@
+{
+  "instrument": "BTC-USDT-SWAP",
+  "sources": {
+    "candles": "https://www.okx.com/api/v5/market/history-candles (confirm=1)",
+    "funding_monthly": "https://static.okx.com/cdn/okex/traderecords/swaprates/monthly/{YYYYMM}/BTC-USDT-SWAP-fundingrates-{YYYY}-{MM}.zip?v=1001",
+    "funding_tail_api": "https://www.okx.com/api/v5/public/funding-rate-history"
+  },
+  "eval_window_utc": [
+    "2022-03-01T00:00:00+00:00",
+    "2026-11-26T12:00:00+00:00"
+  ],
+  "is_window_utc": [
+    "2022-03-01T00:00:00+00:00",
+    "2023-12-31T23:59:59+00:00"
+  ],
+  "oos_window_utc": [
+    "2024-01-01T00:00:00+00:00",
+    "2026-11-26T12:00:00+00:00"
+  ],
+  "audits": {
+    "candles_1d": {
+      "bar": "1Dutc",
+      "start_utc": "2020-01-01T00:00:00+00:00",
+      "end_utc": "2026-11-26T00:00:00+00:00",
+      "expected_count": 2522,
+      "actual_count": 2522,
+      "missing_count": 0,
+      "missing_sample_utc": [],
+      "unaligned_count": 0,
+      "non_confirm_count": 0,
+      "zero_vol_count": 0,
+      "zero_vol_sample_utc": []
+    },
+    "candles_4h": {
+      "bar": "4H",
+      "start_utc": "2021-06-01T00:00:00+00:00",
+      "end_utc": "2026-11-26T12:00:00+00:00",
+      "expected_count": 12028,
+      "actual_count": 12028,
+      "missing_count": 0,
+      "missing_sample_utc": [],
+      "unaligned_count": 0,
+      "non_confirm_count": 0,
+      "zero_vol_count": 1,
+      "zero_vol_sample_utc": [
+        "2022-12-18T12:00:00+00:00"
+      ]
+    },
+    "candles_30m": {
+      "bar": "30m",
+      "start_utc": "2021-12-01T00:00:00+00:00",
+      "end_utc": "2026-11-26T12:00:00+00:00",
+      "expected_count": 87433,
+      "actual_count": 87433,
+      "missing_count": 0,
+      "missing_sample_utc": [],
+      "unaligned_count": 0,
+      "non_confirm_count": 0,
+      "zero_vol_count": 21,
+      "zero_vol_sample_utc": [
+        "2022-07-07T10:00:00+00:00",
+        "2022-11-10T09:30:00+00:00",
+        "2022-12-18T09:00:00+00:00",
+        "2022-12-18T09:30:00+00:00",
+        "2022-12-18T10:00:00+00:00"
+      ]
+    },
+    "cross_check_4h_vs_8x30m": {
+      "checked_4h_bars": 10929,
+      "mismatch_count": 3,
+      "mismatches_sample": [
+        {
+          "ts_utc": "2022-12-18T00:00:00+00:00",
+          "4h": [
+            16778.6,
+            16783.4,
+            16702.7,
+            16729.9
+          ],
+          "8x30m": [
+            16778.6,
+            16783.4,
+            16702.7,
+            16739.4
+          ]
+        },
+        {
+          "ts_utc": "2022-12-18T08:00:00+00:00",
+          "4h": [
+            16744.6,
+            16749.0,
+            16725.0,
+            16733.8
+          ],
+          "8x30m": [
+            16744.6,
+            16749.0,
+            16725.0,
+            16729.9
+          ]
+        },
+        {
+          "ts_utc": "2022-12-18T16:00:00+00:00",
+          "4h": [
+            16738.3,
+            16783.0,
+            16713.8,
+            16750.4
+          ],
+          "8x30m": [
+            16729.9,
+            16783.0,
+            16713.8,
+            16750.4
+          ]
+        }
+      ]
+    },
+    "funding_eval_2022_2026": {
+      "expected_8h_slots": 5372,
+      "actual_rows_in_eval": 5324,
+      "miss_8h": 49,
+      "miss_8h_sample_utc": [
+        "2022-01-01T00:00:00+00:00",
+        "2022-01-01T08:00:00+00:00",
+        "2022-01-01T16:00:00+00:00",
+        "2022-01-02T00:00:00+00:00",
+        "2022-01-02T08:00:00+00:00"
+      ],
+      "interval_hours_distribution": {
+        "8.0": 5320,
+        "16.0": 1,
+        "11.0": 1,
+        "5.0": 1
+      },
+      "total_rows_stored_incl_2021": 5430,
+      "monthly_zips_ok_count": 60,
+      "monthly_zips_missing": [
+        "2021-10",
+        "2021-11",
+        "2021-12"
+      ]
+    },
+    "funding_eval_2022_03_to_2026_11": {
+      "window_utc": [
+        "2022-03-01T00:00:00+00:00",
+        "2026-11-26T12:00:00+00:00"
+      ],
+      "expected_8h_slots": 5195,
+      "actual_settlements_in_window": 5195,
+      "exact_8h_grid_matches": 5194,
+      "whitelisted_delayed_settlements": [
+        {
+          "nominal_slot_utc": "2022-12-18T16:00:00+00:00",
+          "actual_settlement_utc": "2022-12-18T19:00:00+00:00",
+          "rate": -1.2515715975e-05,
+          "reason": "OKX data center outage on 2022-12-18 delayed 16:00 UTC funding settlement to 19:00 UTC; applied at actual 19:00 UTC timestamp."
+        }
+      ],
+      "miss_8h": 0,
+      "interval_hours_distribution": {
+        "8.0": 5192,
+        "11.0": 1,
+        "5.0": 1
+      }
+    }
+  },
+  "sqlite_file": "btc_usdt_swap_2022_2026.sqlite",
+  "sqlite_bytes": 7168000,
+  "sqlite_sha256": "2b4648b836b8ebcd1530b5943cd44e65ea02cd03a136d3fbda93018220fd8d7d"
+}
