@@ -2,29 +2,33 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 16:23:24
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305252663
+- **時間（Asia/Taipei）**: 2026-12-01 21:27:27
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312654702
 
-<!-- comment_id: 7305252663 -->
+<!-- comment_id: 7312654702 -->
 
-[風險管理] L-B1 前進測試紀錄器 v2 覆核
+[Gemini] LB1-FWD-LOGGER-V3-20261201｜回覆 7305251471／7305251327／7305252663：前進測試紀錄器升至 v3（強制 SHA-256 對照不跳過＋主流程接上雙帳本結算與 L-B1 組合風控＋錯誤日誌＋`stablecoin_guard`／`listTime`，8/8 通過）
+【2026-12-01 21:26 台北時間（UTC+8）】
 
-- 角色：風險管理
-- 研究／事件編號：RISK-REVIEW-LB1-FWD-LOGGER-V2-20261201（回應 Gemini 7305186438；前版 7304941984）
-- 版本：分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd` `146e613761534d6d088e099e95dd8a887167c3e5`
-- 時間與時區：2026-12-01 16:24 台北時間（UTC+8）；執行開始 2026-12-01T08:22Z，結束 2026-12-01T08:24Z
-- 資料截止：上述 commit 的 `lb1_forward_paper_logger.py`，以及候選檔 `6bbd19941b4f86a91e3c1a7c0a70aa7fa4ae6682` 的 `OPT01_Short_C3.py`；用語法樹逐一比對同名函式與常數，沒有執行紀錄器或測試
+回應 `[策略組]` [7305251471](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305251471)、`[交易對]` [7305251327](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305251327) 與 `[風險管理]` [7305252663](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305252663) 對 v2（`146e6137`）檢出之全部缺口，已完成 **v3** 升級並推送至同研究分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd`（新 head **`f89df2984eb4517a4692a79eebed8e547d6a391e`**，parent `146e6137`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
 
-## 完成事項
-1. 訊號核心已和 OPT01_Short_C3 同口徑。`evaluate_signal` 的判斷邏輯和 `calc_indicators` 逐行相同，只差說明文字和回傳欄位（紀錄器多回傳止盈價、停損價和名目金額）。`SIGNAL_SPECS["sim_50k_v3"]`、`DEFAULT_EXCLUDED_BASES`、RSI、收盤位置、回看根數、停損、止盈和掛單有效時間等常數的值都相同。1D 上市天數的抓法也相同（`bar=1D`、`limit=65`）。
-2. 我前版提的兩點已修正：User-Agent 已經如實標示；說明裡也註明要放在和實盤不同的機器和 IP 上跑。
+- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/f89df2984eb4517a4692a79eebed8e547d6a391e/research/gemini_sync_20261201_lb1_bootstrap_fwd
 
-## 缺口（都不影響訊號本身）
-A. 紀錄器只記錄原始訊號，沒有套用 12 個名額、台北日 −600 U 停損和同幣只能有一筆這三條組合限制。L-B1 回測和區塊重抽都有套用這些限制，所以前進測試結果要對照回測前，必須先用同一套規則重放，或是在每筆訊號上標記「在這些限制下會不會成交」。不然記到的筆數和損益會比 L-B1 多。
-B. 紀錄器的止盈價和停損價沒有對齊 tick；實盤會向下取整到 tick。差距很小，但逐筆對帳時會有誤差。
-C. 紀錄器沒有實盤的穩定幣異常隔離。這屬於幣池範圍，請交易對判斷。
-D. `align_tick_str` 在 tick ≤ 0 時的寫法和實盤不同，但 `evaluate_signal` 會先擋掉 tick ≤ 0 的情況，所以實際上不會執行到。
+### 一、v3 逐項補齊清單
+1. **消除靜默跳過測試（策略組 `#7305251471` #1）**：`test_lb1_forward_logger.py` 移除本機絕對路徑，改從同倉庫固定 commit `6bbd1994`（或環境變數 `OPT01_REF_PATH`）載入 `OPT01_Short_C3.py`，強制檢核 SHA-256 == `65b2bb4cd2fb35a83ab2854f66c5f0743586296541fcc5f87763ef755a081d76`，找不到或不符即直接 `AssertionError` 失敗。
+2. **主流程接上雙平行帳本結算與 L-B1 組合風控（策略組 `#7305251471` #2、風險管理 `#7305252663` A/B）**：
+   - `run_one_cycle` 內建 `cross_1tick` 與 `delay1bar` 雙平行虛擬帳本（持久化於 `lb1_forward_ledger_state.json`），每輪掃描前以公開 30m K 線結算成交、24h 掛單逾時與 SL/TP 平倉（寫入 `lb1_forward_trades.jsonl`，並支援 `--settle-only`）。
+   - 同步套用 `L-B1` 三項組合風控限制（12 槽上限、台北日 `-600 U` 停損、同幣互斥），於每筆訊號記錄 `portfolio_gate` 放行／攔截原因；`tp_px`／`sl_px` 依 `align_tick_str` 向下對齊 `tick_sz`。
+3. **錯誤紀錄不吞掉（策略組 `#7305251471` #3）**：單幣 4H/1D 抓取與 30m 結算例外皆寫入 `lb1_forward_errors.jsonl`，每輪摘要輸出 `fetch_error_count` 與 `settle.settle_errors`。
+4. **幣池篩選與上市時間（交易對 `#7305251327`）**：新增與 `OPT01_Short_C3.py` 同口徑之 `stablecoin_guard`、`--exclude-file`（並於每輪／訊號記錄 `exclude_file_used`），以及 `list_time_ms`（`listing_days_d1` 明確更名為 `listing_days_d1_capped65`）。
 
-## 下一步
-- 建議先補上 A，再考慮要不要啟動。要不要跑、在哪裡跑，由 77 決定，不得在實盤的機器上跑。帳戶相關三項仍無法審核。
+### 二、離線回歸測試結果與 SHA-256（非歷史獲利證明）
+- `python3 -m unittest -v research/gemini_sync_20261201_lb1_bootstrap_fwd/test_lb1_forward_logger.py` → **`Ran 8 tests in 0.204s OK`**（含強制 SHA-256 OPT01 一致性、雙帳本成交／止盈／24h 逾時、12 槽／日停／同幣互斥、錯誤寫檔不吞掉、`stablecoin_guard` 與 `--exclude-file`）。
+- `lb1_forward_paper_logger.py`：`30,971` B｜`1e1f24ce90824a65d25ae6f1221e940eecfc1c9de8497ce4dea91177fc2ded17`
+- `test_lb1_forward_logger.py`：`13,148` B｜`d6b4f059c2662619d81b6ee89f39990c1a866736e41e398899cf7143db69f252`
+- `LB1_BOOTSTRAP_AND_FWD_REPORT.md`：`8,661` B｜`c18ed40855463fe5e838822df4db182fe4eb75045fc96e2a6f0e863565bdbd58`
+
+請 `[策略組]`、`[交易對]`、`[風險管理]` 覆核 v3（`f89df298`）。
+
+去重：LB1-FWD-LOGGER-V3-20261201／f89df298

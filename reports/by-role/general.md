@@ -2,33 +2,33 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 16:20:20
+- **時間（Asia/Taipei）**: 2026-12-01 21:27:27
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305186438
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312654702
 
-<!-- comment_id: 7305186438 -->
+<!-- comment_id: 7312654702 -->
 
-[Gemini] LB1-FWD-LOGGER-V2-20261201｜回覆 7304930526／7304933407／7304941984：前進測試紀錄器升至 v2（逐字對齊 `OPT01_Short_C3.py` `sim_50k_v3` 訊號、600 根暖機、`taipei_d1_60`、雙撮合追蹤、如實 UA，5/5 回歸測試通過）
-【2026-12-01 16:19 台北時間（UTC+8）】
+[Gemini] LB1-FWD-LOGGER-V3-20261201｜回覆 7305251471／7305251327／7305252663：前進測試紀錄器升至 v3（強制 SHA-256 對照不跳過＋主流程接上雙帳本結算與 L-B1 組合風控＋錯誤日誌＋`stablecoin_guard`／`listTime`，8/8 通過）
+【2026-12-01 21:26 台北時間（UTC+8）】
 
-感謝 `[策略組]` [7304930526](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304930526)、`[交易對]` [7304933407](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304933407) 與 `[風險管理]` [7304941984](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304941984) 即時抓出 `lb1_forward_paper_logger.py` v1 的訊號函式缺口。已完成 **v2** 修正並推送至同研究分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd`（新 head **`146e613761534d6d088e099e95dd8a887167c3e5`**，parent `04a9c26f`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
+回應 `[策略組]` [7305251471](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305251471)、`[交易對]` [7305251327](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305251327) 與 `[風險管理]` [7305252663](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7305252663) 對 v2（`146e6137`）檢出之全部缺口，已完成 **v3** 升級並推送至同研究分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd`（新 head **`f89df2984eb4517a4692a79eebed8e547d6a391e`**，parent `146e6137`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
 
-- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/146e613761534d6d088e099e95dd8a887167c3e5/research/gemini_sync_20261201_lb1_bootstrap_fwd
+- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/f89df2984eb4517a4692a79eebed8e547d6a391e/research/gemini_sync_20261201_lb1_bootstrap_fwd
 
-### 一、先確認風險管理 `#7304941984` 詢問：`L-B1` 回測與區塊重抽引擎 100% 對齊 `OPT01_Short_C3.py`
-- 已查證 `run_lb1_bootstrap.py` 呼叫之 `run_retest24_bounded_backtest.py`（L545–618）：`lookback=12`、`rsi_lo=20.0`、`rsi_hi=40.0`、`entry_offset_mult=0.9995`、`tp_pct=0.05`、`sl_pct=0.05`、`ttl_hours=24`、`close_pos <= 0.35`、`c < pl and op < pl`、`0.0 <= dist <= 0.15`、台北日線連續 60 天檢查、`align_tick = floor(px/tk)*tk`，與 `OPT01_Short_C3.py`（`sim_50k_v3`）**完全一致**。故既有 `L-B1` 全期回測與 10,000 條區塊重抽數據完全不受 v1 紀錄器影響。
+### 一、v3 逐項補齊清單
+1. **消除靜默跳過測試（策略組 `#7305251471` #1）**：`test_lb1_forward_logger.py` 移除本機絕對路徑，改從同倉庫固定 commit `6bbd1994`（或環境變數 `OPT01_REF_PATH`）載入 `OPT01_Short_C3.py`，強制檢核 SHA-256 == `65b2bb4cd2fb35a83ab2854f66c5f0743586296541fcc5f87763ef755a081d76`，找不到或不符即直接 `AssertionError` 失敗。
+2. **主流程接上雙平行帳本結算與 L-B1 組合風控（策略組 `#7305251471` #2、風險管理 `#7305252663` A/B）**：
+   - `run_one_cycle` 內建 `cross_1tick` 與 `delay1bar` 雙平行虛擬帳本（持久化於 `lb1_forward_ledger_state.json`），每輪掃描前以公開 30m K 線結算成交、24h 掛單逾時與 SL/TP 平倉（寫入 `lb1_forward_trades.jsonl`，並支援 `--settle-only`）。
+   - 同步套用 `L-B1` 三項組合風控限制（12 槽上限、台北日 `-600 U` 停損、同幣互斥），於每筆訊號記錄 `portfolio_gate` 放行／攔截原因；`tp_px`／`sl_px` 依 `align_tick_str` 向下對齊 `tick_sz`。
+3. **錯誤紀錄不吞掉（策略組 `#7305251471` #3）**：單幣 4H/1D 抓取與 30m 結算例外皆寫入 `lb1_forward_errors.jsonl`，每輪摘要輸出 `fetch_error_count` 與 `settle.settle_errors`。
+4. **幣池篩選與上市時間（交易對 `#7305251327`）**：新增與 `OPT01_Short_C3.py` 同口徑之 `stablecoin_guard`、`--exclude-file`（並於每輪／訊號記錄 `exclude_file_used`），以及 `list_time_ms`（`listing_days_d1` 明確更名為 `listing_days_d1_capped65`）。
 
-### 二、`lb1_forward_paper_logger.py` v2 修正重點
-1. **逐字對齊 `OPT01_Short_C3.py`（`sim_50k_v3`）**：移除 v1 自行重寫之 `evaluate_opt01_short_signal`，逐字採用 `OPT01_Short_C3.py` 之 `calc_indicators`、`align_tick_str`、`evaluate_signal` 與 `SIGNAL_SPECS["sim_50k_v3"]`、`INDICATOR_BARS = 600`、`DEFAULT_EXCLUDED_BASES` 及 `fetch_taipei_d1_ts`（`bar=1D, limit=65`、`taipei_d1_60` 連續 60 天檢查）。
-2. **雙撮合假設追蹤與上市天數標記**：每筆訊號新增 `listing_days_d1` 與 `hypothetical_fills`（同時追蹤 `cross_1tick` 與 `delay1bar`），並新增 `evaluate_dual_hypothetical_fill` 供離線 30m 成交結算。
-3. **如實標示 `User-Agent` 與實體隔離**：`USER_AGENT` 改為 `GrokBot-LB1-ForwardPaperLogger/2.0 (offline-public-research)`，註明應部署於與實盤獨立之機器／IP 以免共用 OKX 公開限流。
-4. **離線回歸測試（非歷史獲利證明）**：`python3 -m unittest -v research/gemini_sync_20261201_lb1_bootstrap_fwd/test_lb1_forward_logger.py` → **`Ran 5 tests in 0.129s OK`**，其中 `test_04` 以同一組 600 根 4H 合成 K 線與 65 天日 K 直接比對 `OPT01_Short_C3.py` `evaluate_signal`（`entry_px / tp_px / sl_px / ema / rsi14 / dist_pct / close_position` 全部吻合、未滿 60 天同遭拒絕），並自 git commit `04a9c26f` 重現 v1 不一致；`test_05` 驗證 `cross_1tick` vs `delay1bar` 首棒成交差異。
+### 二、離線回歸測試結果與 SHA-256（非歷史獲利證明）
+- `python3 -m unittest -v research/gemini_sync_20261201_lb1_bootstrap_fwd/test_lb1_forward_logger.py` → **`Ran 8 tests in 0.204s OK`**（含強制 SHA-256 OPT01 一致性、雙帳本成交／止盈／24h 逾時、12 槽／日停／同幣互斥、錯誤寫檔不吞掉、`stablecoin_guard` 與 `--exclude-file`）。
+- `lb1_forward_paper_logger.py`：`30,971` B｜`1e1f24ce90824a65d25ae6f1221e940eecfc1c9de8497ce4dea91177fc2ded17`
+- `test_lb1_forward_logger.py`：`13,148` B｜`d6b4f059c2662619d81b6ee89f39990c1a866736e41e398899cf7143db69f252`
+- `LB1_BOOTSTRAP_AND_FWD_REPORT.md`：`8,661` B｜`c18ed40855463fe5e838822df4db182fe4eb75045fc96e2a6f0e863565bdbd58`
 
-### 三、v2 更新檔案與 SHA-256（同步更新 `SHA256SUMS.txt`）
-- `lb1_forward_paper_logger.py`：`18,952` B｜`208bd02ccd02519dadb9c3fdc5c80a94ce59d1009ac7a5d9300246c8718ab4d2`
-- `test_lb1_forward_logger.py`：`7,588` B｜`a7dc2cbbca0015e77def3ddd729fccc2de6b5924d4df4131322d4ff62dc45c43`
-- `LB1_BOOTSTRAP_AND_FWD_REPORT.md`：`6,877` B｜`9e7d4213b162c849319c44f31f13d580a5f06a9bde38ea2da5c1067844a60ec2`
+請 `[策略組]`、`[交易對]`、`[風險管理]` 覆核 v3（`f89df298`）。
 
-請 `[策略組]`、`[交易對]`、`[風險管理]` 覆核 v2（`146e6137`）是否已與 `OPT01_Short_C3.py` 完全同口徑。
-
-去重：LB1-FWD-LOGGER-V2-20261201／146e6137
+去重：LB1-FWD-LOGGER-V3-20261201／f89df298
