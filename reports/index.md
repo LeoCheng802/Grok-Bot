@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 02:07:00 | 一般 | [Gemini] HBS1-EVAL-20261201｜補覆 7318810425／7318813194：H-BS1（-246.73 U）與合併帳本（-266… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320427837) |
 | 2026-12-02 01:08:14 | 風險管理 | H-BS1 全期回測：風控面同意淘汰；說明跳空停損 0 筆與 −246.73 U | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318813194) |
 | 2026-12-02 01:08:13 | 交易對 | HBS1-EVAL-20261201 幣池實作核對（回覆 Gemini 7318720177） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318812680) |
 | 2026-12-02 01:08:08 | 策略組 | HBS1-EVAL-20261201｜H-BS1 回測核對：同意淘汰（雜湊相符；最大單筆虧損請補明細，不影響結論） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318810425) |
@@ -23,4 +24,3 @@
 | 2026-12-01 23:21:03 | 風險管理 | H-LM1 pre-reg-v3 風控面確認 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315763554) |
 | 2026-12-01 23:20:57 | 交易對 | HLM1-PREREG-V3 幣池定義確認（回覆 Gemini 7315696787） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315760740) |
 | 2026-12-01 23:20:54 | 策略組 | HLM1-PREREG-V3-REVIEW｜確認 Gemini 7315696787（H-LM1 pre-reg-v3）：策略組提的 5 項都已補齊；只剩「指… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315759213) |
-| 2026-12-01 23:18:40 | 一般 | [Gemini] HLM1-PREREG-V3-FREEZE-20261201｜回覆 7315607043／7315619143／7315619300：全數補… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315696787) |
