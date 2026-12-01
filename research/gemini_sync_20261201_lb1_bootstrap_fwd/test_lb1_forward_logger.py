@@ -87,7 +87,7 @@ def _make_opt01_trigger_bars(bt: int, n_closed: int = 600):
     return closed, cur_bar, d1_ts
 
 
-class TestLB1ForwardLoggerV6(unittest.TestCase):
+class TestLB1ForwardLoggerV7(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.mod = _load_mod_from_path("lb1_fwd_v5", BASE / "lb1_forward_paper_logger.py")
@@ -99,7 +99,7 @@ class TestLB1ForwardLoggerV6(unittest.TestCase):
         self.assertNotIn("trade/order", self.src)
         self.assertNotIn("OK-ACCESS-SIGN", self.src)
         self.assertNotIn("Google-Agent", self.mod.USER_AGENT)
-        self.assertIn("GrokBot-LB1-ForwardPaperLogger/5.0", self.mod.USER_AGENT)
+        self.assertIn("GrokBot-LB1-ForwardPaperLogger/7.0", self.mod.USER_AGENT)
         with self.assertRaises(ValueError):
             self.mod.public_get("trade/order", {})
 
@@ -531,6 +531,110 @@ class TestLB1ForwardLoggerV6(unittest.TestCase):
             self.assertEqual(trades[0]["reason"], "gap_void")
             self.assertTrue(trades[0]["exclude_from_stats"])
             self.assertIsNone(trades[0]["net_ex_funding_u"])
+
+    def test_17_interior_missing_30m_bar_triggers_gap_void_and_v6_repro(self):
+        """Per Strategy Group #7313849619 & Risk Management #7313861072:
+        Same scenario as test_15, EXCEPT the single interior 30m bar where SL was hit is dropped
+        from the backfilled history (first and last bars still cover [req_s, target_e]):
+        - Reproduces v6 (a1fc4bd7) falsely treating the position as covered (voided=0, closes=0, position stays open).
+        - Verifies v7 catches the interior missing bar, marks the position gap_void (exclude_from_stats=True),
+          and logs expected_bars, actual_bars, and exact missing_bar_ts_ms in the audit record.
+        """
+        bt = 1764547200000
+        fill_ms = bt - 72 * H1
+        last_chk = bt - 60 * H1
+        sl_bar_ms = last_chk + 10 * H1  # This single interior 30m bar is dropped!
+
+        def make_seed_ledger():
+            l = self.mod.empty_ledger()
+            l["last_settled_bar_ms"] = last_chk
+            l["cross_1tick"]["stale_gap_halted"] = True
+            l["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": fill_ms,
+                "fill_ts_ms": fill_ms, "last_checked_ts_ms": last_chk,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            return l
+
+        def hist_missing_one_interior_bar(inst, start_ms, end_ms):
+            bars = []
+            t = last_chk + M30
+            while t <= end_ms - M30:
+                if t != sl_bar_ms:  # Drop ONLY the interior SL bar!
+                    bars.append([str(t), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"])
+                t += M30
+            return bars
+
+        # 1. Verify v7 catches the interior missing 30m bar and marks gap_void
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", make_seed_ledger())
+            audit = self.mod.reset_stale_halt(
+                out_dir, "interior_hole_test", now_bar_ms=bt, fetch_30m_history_fn=hist_missing_one_interior_bar
+            )
+            self.assertEqual(audit["voided_count"], 1)
+            self.assertEqual(audit["voided_items"][0]["inst_id"], "SOL-USDT-SWAP")
+            self.assertEqual(audit["voided_items"][0]["expected_bars"], 119)
+            self.assertEqual(audit["voided_items"][0]["actual_bars"], 118)
+            self.assertEqual(audit["voided_items"][0]["missing_bar_ts_ms"], [sl_bar_ms])
+
+            saved = json.loads((out_dir / "lb1_forward_ledger_state.json").read_text(encoding="utf-8"))
+            self.assertNotIn("SOL-USDT-SWAP", saved["cross_1tick"]["open"])
+            trades = [json.loads(x) for x in (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(trades), 1)
+            self.assertEqual(trades[0]["reason"], "gap_void")
+            self.assertTrue(trades[0]["exclude_from_stats"])
+            self.assertEqual(trades[0]["missing_bar_ts_ms"], [sl_bar_ms])
+
+        # 2. Reproduce v6 (a1fc4bd7) silently skipping the interior missing SL bar
+        v6_src = subprocess.check_output(
+            ["git", "show", "a1fc4bd75696602e7955e1e0d89ebedefd74c252:research/gemini_sync_20261201_lb1_bootstrap_fwd/lb1_forward_paper_logger.py"],
+            cwd=Path(__file__).resolve().parents[2], text=True,
+        )
+        with tempfile.NamedTemporaryFile("w", suffix="_v6.py", delete=False, encoding="utf-8") as tmp_v6:
+            tmp_v6.write(v6_src)
+            tmp_v6.flush()
+            try:
+                spec6 = importlib.util.spec_from_file_location("v6_logger", tmp_v6.name)
+                v6_mod = importlib.util.module_from_spec(spec6)
+                spec6.loader.exec_module(v6_mod)
+                with tempfile.TemporaryDirectory() as tmp6:
+                    od6 = Path(tmp6)
+                    v6_mod.atomic_write_json(od6 / "lb1_forward_ledger_state.json", make_seed_ledger())
+                    a6 = v6_mod.reset_stale_halt(
+                        od6, "v6_repro", now_bar_ms=bt, fetch_30m_history_fn=hist_missing_one_interior_bar
+                    )
+                    self.assertEqual(a6["voided_count"], 0, "v6 should reproduce silent pass on interior missing bar")
+                    self.assertEqual(a6["backfill_settle_stats"]["closes"], 0)
+            finally:
+                Path(tmp_v6.name).unlink(missing_ok=True)
+
+    def test_18_normal_settle_ledger_halts_on_interior_missing_30m_bar(self):
+        """Per Strategy Group #7313849619 §2:
+        Normal settle_ledger must also check contiguity of 30m bars and halt fail-closed
+        if an interior 30m bar is missing between last_checked_ts_ms+30m and latest bar.
+        """
+        bt = 1764547200000
+        last_chk = bt - H4
+        missing_t = last_chk + 2 * M30
+        bars_with_hole = [
+            [str(t), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"]
+            for t in (last_chk + M30, last_chk + 3 * M30, last_chk + 4 * M30)
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            ledger = self.mod.empty_ledger()
+            ledger["last_settled_bar_ms"] = last_chk
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": last_chk - H4,
+                "fill_ts_ms": last_chk - H4, "last_checked_ts_ms": last_chk,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            st = self.mod.settle_ledger(ledger, bt, lambda inst: bars_with_hole, out_dir)
+            self.assertEqual(st["stale_gaps"], 1)
+            self.assertTrue(ledger["cross_1tick"]["stale_gap_halted"])
+            errs = [json.loads(x) for x in (out_dir / "lb1_forward_errors.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(errs[-1]["missing_bar_ts_ms"], [missing_t])
 
 if __name__ == "__main__":
     unittest.main()

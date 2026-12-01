@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v5.0)
+"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v7.0)
 Per Strategy Group #7313026801 & Risk Management #7313025538:
   - STRICTLY READ-ONLY PUBLIC OKX API ONLY (zero private keys, zero orders, zero live interference).
   - Exact OPT01_Short_C3.py (sim_50k_v3) signal engine + tick-aligned TP/SL (floor to tick_sz).
@@ -81,7 +81,7 @@ DEFAULT_EXCLUDED_BASES: Set[str] = {
 }
 
 OKX_BASE = "https://www.okx.com/api/v5"
-USER_AGENT = "GrokBot-LB1-ForwardPaperLogger/5.0 (offline-public-research)"
+USER_AGENT = "GrokBot-LB1-ForwardPaperLogger/7.0 (offline-public-research)"
 
 _C3_DECISION_CACHE: Dict[int, Tuple[bool, str, Dict[str, Any]]] = {}
 
@@ -481,6 +481,20 @@ def empty_ledger() -> Dict[str, Any]:
     }
 
 
+def find_missing_30m_bars(bar_ts_set: Set[int], req_s: int, target_e: int) -> List[int]:
+    """Return all missing 30m timestamps in the inclusive grid [req_s, req_s+30m, ..., target_e]."""
+    if req_s > target_e:
+        return []
+    missing: List[int] = []
+    t = int(req_s)
+    end_t = int(target_e)
+    while t <= end_t:
+        if t not in bar_ts_set:
+            missing.append(t)
+        t += M30_MS
+    return missing
+
+
 def reset_stale_halt(
     out_dir: Path,
     reason: str,
@@ -543,7 +557,7 @@ def reset_stale_halt(
                 "error_msg": str(exc),
             })
 
-    # Phase B: Fail-closed gap_void for any item whose gap is NOT covered by history
+    # Phase B: Fail-closed gap_void for any item whose gap has ANY missing 30m bar in [req_s, target_e]
     voided_items: List[Dict[str, Any]] = []
     for m in ("cross_1tick", "delay1bar"):
         ms = ledger[m]
@@ -553,9 +567,11 @@ def reset_stale_halt(
             req_s = last_chk + M30_MS
             target_e = reset_bar - M30_MS
             bars = hist_bars_by_inst.get(inst, [])
-            covered = (req_s > target_e) or (
-                bool(bars) and int(bars[0][0]) <= req_s and int(bars[-1][0]) >= target_e
-            )
+            bar_ts_set = {int(r[0]) for r in bars}
+            missing_ts = find_missing_30m_bars(bar_ts_set, req_s, target_e)
+            expected_bars = max(0, (target_e - req_s) // M30_MS + 1) if req_s <= target_e else 0
+            actual_bars = expected_bars - len(missing_ts)
+            covered = len(missing_ts) == 0
             if not covered:
                 void_info = {
                     "mode": m,
@@ -564,6 +580,10 @@ def reset_stale_halt(
                     "fill_ts_ms": pos["fill_ts_ms"],
                     "last_checked_ts_ms": last_chk,
                     "gap_window_ms": [req_s, reset_bar],
+                    "expected_bars": expected_bars,
+                    "actual_bars": actual_bars,
+                    "missing_bars_count": len(missing_ts),
+                    "missing_bar_ts_ms": missing_ts[:50],
                     "reason": "gap_void_uncovered_history",
                 }
                 voided_items.append(void_info)
@@ -579,6 +599,10 @@ def reset_stale_halt(
                     "reason": "gap_void",
                     "exclude_from_stats": True,
                     "gap_window_ms": [req_s, reset_bar],
+                    "expected_bars": expected_bars,
+                    "actual_bars": actual_bars,
+                    "missing_bars_count": len(missing_ts),
+                    "missing_bar_ts_ms": missing_ts[:50],
                     "net_ex_funding_u": None,
                 })
                 del ms["open"][inst]
@@ -589,9 +613,11 @@ def reset_stale_halt(
             req_s = last_chk + M30_MS
             target_e = min(int(od["expires_ms"]), reset_bar) - M30_MS
             bars = hist_bars_by_inst.get(inst, [])
-            covered = (req_s > target_e) or (
-                bool(bars) and int(bars[0][0]) <= req_s and int(bars[-1][0]) >= target_e
-            )
+            bar_ts_set = {int(r[0]) for r in bars}
+            missing_ts = find_missing_30m_bars(bar_ts_set, req_s, target_e)
+            expected_bars = max(0, (target_e - req_s) // M30_MS + 1) if req_s <= target_e else 0
+            actual_bars = expected_bars - len(missing_ts)
+            covered = len(missing_ts) == 0
             if not covered:
                 voided_items.append({
                     "mode": m,
@@ -600,6 +626,10 @@ def reset_stale_halt(
                     "bar_ms": od.get("bar_ms"),
                     "last_checked_ts_ms": last_chk,
                     "gap_window_ms": [req_s, min(int(od["expires_ms"]), reset_bar)],
+                    "expected_bars": expected_bars,
+                    "actual_bars": actual_bars,
+                    "missing_bars_count": len(missing_ts),
+                    "missing_bar_ts_ms": missing_ts[:50],
                     "reason": "gap_void_uncovered_history",
                 })
                 del ms["pending"][inst]
@@ -736,13 +766,16 @@ def settle_ledger(
         if ms.get("stale_gap_halted"):
             continue
 
-        # 1. Pre-check 30m window coverage against per-item last_checked_ts_ms (not original fill_ts_ms)
+        # 1. Pre-check 30m window coverage AND interior 30m bar contiguity against per-item last_checked_ts_ms
         gap_hit = False
         for inst, pos in ms["open"].items():
             if inst not in oldest_by_inst:
                 continue
             ref_checked = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"]))
-            if oldest_by_inst[inst] > ref_checked + M30_MS:
+            bmap_inst = bars_by_inst.get(inst, {})
+            latest_inst_ms = max(bmap_inst.keys()) if bmap_inst else (now_bar_ms - M30_MS)
+            missing_ts = find_missing_30m_bars(set(bmap_inst.keys()), ref_checked + M30_MS, latest_inst_ms)
+            if oldest_by_inst[inst] > ref_checked + M30_MS or missing_ts:
                 ms["stale_gap_halted"] = True
                 stale_gaps += 1
                 gap_hit = True
@@ -754,7 +787,9 @@ def settle_ledger(
                     "stage": "stale_30m_gap_halted",
                     "oldest_30m_ms": oldest_by_inst[inst],
                     "last_checked_ts_ms": ref_checked,
-                    "error_msg": "Oldest fetched 30m bar is later than position last_checked_ts_ms+30m; ledger halted fail-closed.",
+                    "missing_bars_count": len(missing_ts),
+                    "missing_bar_ts_ms": missing_ts[:50],
+                    "error_msg": "Fetched 30m bars have a start gap or interior missing 30m bar(s); ledger halted fail-closed.",
                 })
                 break
         if gap_hit:
@@ -764,7 +799,11 @@ def settle_ledger(
             if inst not in oldest_by_inst:
                 continue
             ref_checked = int(od.get("last_checked_ts_ms", int(od["eligible_from_ms"]) - M30_MS))
-            if oldest_by_inst[inst] > ref_checked + M30_MS:
+            bmap_inst = bars_by_inst.get(inst, {})
+            latest_inst_ms = max(bmap_inst.keys()) if bmap_inst else (now_bar_ms - M30_MS)
+            target_end_ms = min(int(od["expires_ms"]) - M30_MS, latest_inst_ms)
+            missing_ts = find_missing_30m_bars(set(bmap_inst.keys()), ref_checked + M30_MS, target_end_ms)
+            if oldest_by_inst[inst] > ref_checked + M30_MS or missing_ts:
                 ms["stale_gap_halted"] = True
                 stale_gaps += 1
                 gap_hit = True
@@ -776,7 +815,9 @@ def settle_ledger(
                     "stage": "stale_30m_gap_halted",
                     "oldest_30m_ms": oldest_by_inst[inst],
                     "last_checked_ts_ms": ref_checked,
-                    "error_msg": "Oldest fetched 30m bar is later than pending last_checked_ts_ms+30m; ledger halted fail-closed.",
+                    "missing_bars_count": len(missing_ts),
+                    "missing_bar_ts_ms": missing_ts[:50],
+                    "error_msg": "Fetched 30m bars have a start gap or interior missing 30m bar(s) for pending order; ledger halted fail-closed.",
                 })
                 break
         if gap_hit:
@@ -1078,7 +1119,7 @@ def run_one_cycle(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v6 (Public Read-Only)")
+    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v7 (Public Read-Only)")
     parser.add_argument("--out-dir", type=Path, default=Path("./lb1_forward_logs"))
     parser.add_argument("--ex286-file", type=Path, default=Path(__file__).resolve().parent / "ex_usdc_286_symbols.json")
     parser.add_argument("--exclude-file", type=Path, default=None)

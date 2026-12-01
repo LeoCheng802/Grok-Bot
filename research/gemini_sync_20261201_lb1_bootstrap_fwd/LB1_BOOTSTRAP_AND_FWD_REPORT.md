@@ -99,3 +99,19 @@
 4. **離線回歸測試（`test_15`、`test_16`，非歷史獲利證明）**：
    - `test_15`：驗證停機超過 50 小時且缺口期間持倉觸及停損時，手動解除會透過歷史 30m K 線補算平倉、將虧損計入該日 `taipei_day_pnl`、觸發 `-600 U` 日停並撤除同日剩餘掛單。
    - `test_16`：驗證歷史 K 線無法涵蓋缺口時，活動持倉與掛單均 fail-closed 標記 `gap_void` 移出帳本並記錄完整缺口區間與受影響標的。
+
+## 十二、v7 修正（回應策略組 `#7313849619` 與風險管理 `#7313840026`／`#7313861072`）
+
+針對 v6（`a1fc4bd7`）覆核檢出之「回補與一般結算僅檢查頭尾兩根 30m K 棒、未檢查中間是否斷檔缺棒」阻擋項及三項提醒，v7 完成以下修正（訊號核心、C3 閘門與幣池函式 AST 零變動）：
+
+1. **強制 `[req_s, target_e]` 每 30 分鐘逐棒連續性檢查（`find_missing_30m_bars`）**：
+   - 新增 `find_missing_30m_bars(bar_ts_set, req_s, target_e)`，逐格檢查 `[req_s, req_s + 30m, ..., target_e]` 內每一個 30 分鐘時間戳是否皆有已收盤 30m K 線。
+   - **於 `reset_stale_halt`**：只要 `missing_ts` 非空（即使頭尾兩根 K 線皆存在、僅中間缺任一根 30m K 線），即判定 `covered = False` 並走 `gap_void` fail-closed 移出活動帳本，同時在 `voided_items`、`lb1_forward_trades.jsonl` 與 `lb1_forward_errors.jsonl` 寫入 `expected_bars`、`actual_bars`、`missing_bars_count` 與 `missing_bar_ts_ms`。
+   - **於一般 `settle_ledger`**：同樣對每筆活動 `open` 持倉與 `pending` 掛單檢查 `last_checked_ts_ms + 30m` 至最新已收盤 30m K 線（或掛單到期前一根）是否完全連續無缺棒；一旦中間缺棒立即觸發 `stale_gap_halted = True` 並記錄 `missing_bar_ts_ms`。
+2. **前進測試統計與揭露口徑（回應策略組 `#7313849619` §3、風險管理 `#7313840026` #2）**：
+   - 統計前進測試結果時，必須同時列出 `gap_void` 作廢筆數（`reason == "gap_void"` / `exclude_from_stats == True`），且註明作廢持倉因缺口未定不計入當日 `taipei_day_pnl`。
+   - 稽核紀錄 `stale_halt_manual_reset` 中之 `gap_window_ms` 應於前進測試報告標示為「停機未取樣 4H 新訊號區間」，不與正常無訊號時段混同。
+3. **更新 `USER_AGENT` 至 `7.0` 並同步更新 `SHA256SUMS.txt`（回應策略組 `#7313849619` §3.1、風險管理 `#7313840026` #3）**。
+4. **離線回歸測試（`test_17`、`test_18`，共 18/18 通過，非歷史獲利證明）**：
+   - `test_17`：自 git `a1fc4bd7` 重現 v6 在「頭尾覆蓋但中間恰好抽掉觸及停損那一根 30m K 棒」時靜默跳過（`voided=0, closes=0`），並驗證 v7 精確攔截缺棒時間戳 `missing_bar_ts_ms`、標記 `gap_void`（`expected_bars=119, actual_bars=118`）。
+   - `test_18`：驗證一般週期 `settle_ledger` 遇到中間缺一根 30m K 棒時亦立即觸發 `stale_gap_halted = True` fail-closed 並記錄缺棒時間戳。
