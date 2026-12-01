@@ -333,20 +333,48 @@ class TestE88C3LiveGateV3(unittest.TestCase):
             self.assertFalse(self.l02_retryable(r), f"Long02 must NOT retry {r}")
 
 
-    def test_12_long02_c3_la1_single_line_diff_and_tp5(self):
-        """Verifies Long02_C3_LA1.py (L-A1: C3 + Long TP 5%) has exact 1-line diff vs Long02_C3.py v3."""
+    def test_12_long02_c3_la1_ast_and_tp5_guard_present(self):
+        """Verifies Long02_C3_LA1.py (L-A1 control arm) locks TP_PCT=0.05 and logs effective TP/SL at startup."""
         la1_src = (BASE / "Long02_C3_LA1.py").read_text(encoding="utf-8")
         ast.parse(la1_src)
-        l02_lines = self.l02_src.splitlines()
-        la1_lines = la1_src.splitlines()
-        self.assertEqual(len(l02_lines), len(la1_lines))
-        diffs = [(i + 1, a, b) for i, (a, b) in enumerate(zip(l02_lines, la1_lines)) if a != b]
-        self.assertEqual(len(diffs), 1)
-        self.assertEqual(diffs[0][1], "TP_PCT = _num('TP_PCT', '0.025')")
-        self.assertEqual(diffs[0][2], "TP_PCT = _num('TP_PCT', '0.05')")
+        self.assertIn("EXPECTED_TP_PCT = D('0.05')", la1_src)
+        self.assertIn("if TP_PCT != EXPECTED_TP_PCT:", la1_src)
+        self.assertIn("止盈止損設定｜TP_PCT=", la1_src)
         self.assertIn("SL_PCT = _num('SL_PCT', '0.04')", la1_src)
         self.assertIn("C3_MIN_WARMUP_BARS = C3_HISTORY_BARS", la1_src)
         self.assertIn("C3_MAX_RETRIES_PER_BAR = 5", la1_src)
+
+    def test_13_long02_c3_la1_rejects_mismatched_tp_env_override(self):
+        """Regression per Strategy Group #7299580593:
+        Setting TP_PCT=0.025 in environment must cause Long02_C3_LA1.py to reject startup (SystemExit).
+        Uses a temporary stub long02_risk module on PYTHONPATH so the script loads offline.
+        """
+        import os, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmpdir:
+            (Path(tmpdir) / "long02_risk.py").write_text("SR_VERSION = 'stub'\nstrategy_for_prefix = lambda p: 'long02'\nclass RiskLedger:\n    pass\n", encoding="utf-8")
+            base_env = dict(os.environ)
+            base_env["PYTHONPATH"] = tmpdir + (os.pathsep + base_env["PYTHONPATH"] if base_env.get("PYTHONPATH") else "")
+
+            env_bad = dict(base_env)
+            env_bad["TP_PCT"] = "0.025"
+            proc_bad = subprocess.run(
+                [sys.executable, str(BASE / "Long02_C3_LA1.py"), "--help"],
+                env=env_bad,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(proc_bad.returncode, 0)
+            self.assertIn("Long02_C3_LA1 僅允許 TP_PCT=0.05", proc_bad.stderr + proc_bad.stdout)
+
+            env_ok = dict(base_env)
+            env_ok["TP_PCT"] = "0.05"
+            proc_ok = subprocess.run(
+                [sys.executable, str(BASE / "Long02_C3_LA1.py"), "--help"],
+                env=env_ok,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc_ok.returncode, 0)
 
 
 if __name__ == "__main__":

@@ -83,7 +83,14 @@ if LOSS_STREAK_LIMIT < 0 or LOSS_STREAK_PAUSE_HOURS < 0:
 LOSS_STREAK_PAUSE_MS = int(LOSS_STREAK_PAUSE_HOURS*3_600_000)
 if not 0 <= PROTECTION_GRACE_SECONDS <= 1800:
     raise SystemExit('PROTECTION_GRACE_SECONDS 必須介於 0 與 1800 秒')
+EXPECTED_TP_PCT = D('0.05')
+TP_PCT_SOURCE = 'env' if os.getenv('TP_PCT') is not None else 'default'
 TP_PCT = _num('TP_PCT', '0.05')
+if TP_PCT != EXPECTED_TP_PCT:
+    raise SystemExit(
+        f'Long02_C3_LA1 僅允許 TP_PCT={EXPECTED_TP_PCT}，偵測到 TP_PCT={TP_PCT}（來源={TP_PCT_SOURCE}），拒絕啟動。'
+    )
+SL_PCT_SOURCE = 'env' if os.getenv('SL_PCT') is not None else 'default'
 SL_PCT = _num('SL_PCT', '0.04')
 if not (D(0) < TP_PCT < D(1) and D(0) < SL_PCT < D(1)):
     raise SystemExit('TP_PCT / SL_PCT 必須介於 0 與 1')
@@ -1844,6 +1851,7 @@ def main():
         except EOFError:
             return
     log('版本', VERSION, DISPLAY_VERSION)   # [SR]
+    log(f'止盈止損設定｜TP_PCT={fmt(TP_PCT)}（來源={TP_PCT_SOURCE}）｜SL_PCT={fmt(SL_PCT)}（來源={SL_PCT_SOURCE}）｜C3_BTC_REGIME_ENABLED={C3_BTC_REGIME_ENABLED}')
     start_message = 'Long02 多單啟動｜'+('唯讀檢查' if args.check else '實盤交易')+'｜正在核對帳戶'
     log(start_message, console=start_message, event_key='startup')
     api=Exchange(json.loads((ROOT/'config.json').read_text(encoding='utf-8-sig')),read_only=args.check)

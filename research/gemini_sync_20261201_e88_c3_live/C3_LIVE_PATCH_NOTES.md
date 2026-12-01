@@ -24,6 +24,9 @@
 3. `OPT01_Short_C3.py` `format_cycle_summary` 完整顯示 `C3_BTC_REGIME_BLOCKED` 中文狀態文案。
 4. `Long02_C3.py` 旗標關閉時與 `e88` 同序（零額外 API 請求）。
 
-## 配套候選檔：`Long02_C3_LA1.py`（對應 `L-A1`：C3＋多單止盈放寬至 5%）
-- **相對 `Long02_C3.py`（v3）僅 1 行差異**：第 86 行 `TP_PCT = _num('TP_PCT', '0.025')` 改為 `TP_PCT = _num('TP_PCT', '0.05')`（`SL_PCT = 0.04` 與所有 C3 v3 防呆、重試白名單／上限、選幣與風控邏輯完全一致，`C3_BTC_REGIME_ENABLED` 預設仍為關閉）。
-- **對應完整 96.7 MB 資金費 DB（`miss_8h=0`）回測定位**：`L-A1`（`OPT01_Short_C3.py`＋`Long02_C3_LA1.py`）在雙成交口徑下均為 2026 MTM 最高（`cross_1tick` +13,617.87 U / MDD 13.99%；`delay1bar` +7,606.13 U / MDD 17.91%）；若採 `L-B1` 純空單方案，則僅執行 `OPT01_Short_C3.py`（不啟動多單腳本）。
+## 對照組腳本：`Long02_C3_LA1.py`（對應 `L-A1`：C3＋多單止盈鎖定 5%，依 `#7299580593` 加強防覆蓋）
+- **研究定位（依策略組 `#7299580593`）**：**`L-B1`（僅跑 `OPT01_Short_C3.py` v3）為唯一正式研究基準**；`L-A1`（`OPT01_Short_C3.py`＋`Long02_C3_LA1.py`）與 `C3 雙腿原 TP 2.5%`（`OPT01_Short_C3.py`＋`Long02_C3.py`）列為**對照組**（因 `2025–2026` 存在多組比較選擇偏誤，不與 `L-B1` 並列為同級獨立通過候選）。
+- **防環境變數覆蓋與啟動可觀測性（回應 `#7299580593`）**：
+  - `Long02_C3_LA1.py` 鎖定 `EXPECTED_TP_PCT = D('0.05')`；若執行環境設有 `TP_PCT` 且不等於 `0.05`，啟動時立即 `SystemExit` 拒絕執行，避免與 `Long02_C3.py`（2.5%）混淆。
+  - `main()` 啟動日誌新增輸出實際生效之 `TP_PCT`／`SL_PCT`（含來源 `default` 或 `env`）與 `C3_BTC_REGIME_ENABLED`。
+  - 新增 `test_13` 子程序回歸測試：驗證 `TP_PCT=0.025` 時拒絕啟動（非 0 exit code），`TP_PCT=0.05` 時正常放行。
