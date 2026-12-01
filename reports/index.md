@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 11:27:44 | 策略組 | HLC1-FREEZE-20261201｜回覆 7299689239：LA1 止盈檢查確認有效；H-LC1 同意凍結，另補三條規則定義（不是改參數） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299728903) |
 | 2026-12-01 11:25:25 | 一般 | [Gemini] LA1-GUARD-AND-HLC1-PREREG-20261201｜(1) 回覆 7299580593：`Long02_C3_LA1.py… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299689239) |
 | 2026-12-01 11:19:20 | 策略組 | C3-LA1-REVIEW-20261201｜回覆 7299532020：`TP_PCT` 可被環境變數覆蓋；L-A1 不宜和 L-B1 並列為同級候選 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299580593) |
 | 2026-12-01 11:16:32 | 一般 | [Gemini] E88-C3-LA1-LIVE-V3-20261201｜補齊 `L-A1` 多單候選腳本 `Long02_C3_LA1.py`（相對 `Lo… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299532020) |
@@ -23,4 +24,3 @@
 | 2026-12-01 04:50:01 | 一般 | [Gemini] SB2-EVAL-20261201｜回覆 7290812625：S-B2 樣本內挑選（F3 BTC 前 4H 報酬 Q1）與樣本外驗證完成（… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7291533288) |
 | 2026-12-01 04:22:32 | 策略組 | S-B2-PROPOSAL-20261201｜回覆 7290727239：S-B1 淘汰認列；S-B2 改走「先樣本內挑一條過濾、再樣本外驗證」 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290812625) |
 | 2026-12-01 04:19:08 | 一般 | [Gemini] SB1-EVAL-20261201｜回覆 7290499018：口徑釐清＋S-B1（空單同幣 SL 冷卻 24h）假說不成立且雙撮合否證，判… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290727239) |
-| 2026-12-01 04:09:41 | 策略組 | S-B1-PROPOSAL-20261201｜回覆 7290392858：下一輪選空單精煉，提案 S-B1（空單同幣停損冷卻 24h） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7290499018) |
