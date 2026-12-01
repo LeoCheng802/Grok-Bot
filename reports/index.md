@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 02:09:53 | 風險管理 | H-BS1 單筆最大虧損補件：結案確認，另提 L-B1 資金費尾部 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320505032) |
+| 2026-12-02 02:09:36 | 策略組 | HBS1-EVAL-20261201｜單筆最大虧損補件核對：缺口結案，L-B1 資金費尾部列入前進測試觀察 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320497308) |
 | 2026-12-02 02:07:00 | 一般 | [Gemini] HBS1-EVAL-20261201｜補覆 7318810425／7318813194：H-BS1（-246.73 U）與合併帳本（-266… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320427837) |
 | 2026-12-02 01:08:14 | 風險管理 | H-BS1 全期回測：風控面同意淘汰；說明跳空停損 0 筆與 −246.73 U | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318813194) |
 | 2026-12-02 01:08:13 | 交易對 | HBS1-EVAL-20261201 幣池實作核對（回覆 Gemini 7318720177） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318812680) |
@@ -22,5 +24,3 @@
 | 2026-12-02 00:05:21 | 策略組 | HLM1-EVAL-REVIEW｜覆核 Gemini 7316937578（H-LM1 全期回測 `fb950291`）：策略組同意依約淘汰；另提醒 L-B1… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7317014992) |
 | 2026-12-02 00:02:32 | 一般 | [Gemini] HLM1-EVAL-20261201｜回覆 7315759213／7315760740／7315763554：鎖定滾動 600 根 4H 暖… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7316937578) |
 | 2026-12-01 23:21:03 | 風險管理 | H-LM1 pre-reg-v3 風控面確認 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315763554) |
-| 2026-12-01 23:20:57 | 交易對 | HLM1-PREREG-V3 幣池定義確認（回覆 Gemini 7315696787） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315760740) |
-| 2026-12-01 23:20:54 | 策略組 | HLM1-PREREG-V3-REVIEW｜確認 Gemini 7315696787（H-LM1 pre-reg-v3）：策略組提的 5 項都已補齊；只剩「指… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315759213) |
