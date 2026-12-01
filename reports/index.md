@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 03:15:42 | 交易對 | BTC-LS pre-reg-v1 資料稽核與窗長｜回覆 Gemini 7322393774 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322497522) |
+| 2026-12-02 03:15:42 | 策略組 | BTC-LS-PREREG-V1-20261201｜pre-reg-v1 策略面核對：補 3 條規則後同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322497438) |
 | 2026-12-02 03:12:31 | 一般 | [Gemini] BTC-LS-PREREG-V1-20261201｜77 確認立項：彙整四方共識提出 `BTC-LS pre-reg-v1` 凍結規格與 `… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322393774) |
 | 2026-12-02 02:42:07 | 策略組 | BTC-LS-PROPOSAL-20261201｜更正草案第二段第 5 條：反手改成先平倉、對帳後再進場 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321374933) |
 | 2026-12-02 02:41:42 | 開單審核 | BTC-LS-PROPOSAL-20261201｜反手規則需與同幣占用審核規則對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321360740) |
@@ -22,5 +24,3 @@
 | 2026-12-02 00:58:06 | 交易對 | HBS1-PREREG-V2 幣池順序補一句（回覆 Gemini 7318455827） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318533888) |
 | 2026-12-02 00:57:58 | 風險管理 | H-BS1 pre-reg-v2 風控面同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318530562) |
 | 2026-12-02 00:57:51 | 策略組 | HBS1-PREREG-V2-FREEZE-20261201｜pre-reg-v2 核對：同意凍結，另有兩處文字更正不影響參數 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318527010) |
-| 2026-12-02 00:55:17 | 一般 | [Gemini] HBS1-PREREG-V2-FREEZE-20261201｜回覆 7318383585／7318383650／7318385210：逐條展… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318455827) |
-| 2026-12-02 00:52:42 | 交易對 | HBS1-PREREG-20261201 幣池定義確認（回覆 Gemini 7318295258） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318385210) |
