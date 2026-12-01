@@ -333,5 +333,21 @@ class TestE88C3LiveGateV3(unittest.TestCase):
             self.assertFalse(self.l02_retryable(r), f"Long02 must NOT retry {r}")
 
 
+    def test_12_long02_c3_la1_single_line_diff_and_tp5(self):
+        """Verifies Long02_C3_LA1.py (L-A1: C3 + Long TP 5%) has exact 1-line diff vs Long02_C3.py v3."""
+        la1_src = (BASE / "Long02_C3_LA1.py").read_text(encoding="utf-8")
+        ast.parse(la1_src)
+        l02_lines = self.l02_src.splitlines()
+        la1_lines = la1_src.splitlines()
+        self.assertEqual(len(l02_lines), len(la1_lines))
+        diffs = [(i + 1, a, b) for i, (a, b) in enumerate(zip(l02_lines, la1_lines)) if a != b]
+        self.assertEqual(len(diffs), 1)
+        self.assertEqual(diffs[0][1], "TP_PCT = _num('TP_PCT', '0.025')")
+        self.assertEqual(diffs[0][2], "TP_PCT = _num('TP_PCT', '0.05')")
+        self.assertIn("SL_PCT = _num('SL_PCT', '0.04')", la1_src)
+        self.assertIn("C3_MIN_WARMUP_BARS = C3_HISTORY_BARS", la1_src)
+        self.assertIn("C3_MAX_RETRIES_PER_BAR = 5", la1_src)
+
+
 if __name__ == "__main__":
     unittest.main()

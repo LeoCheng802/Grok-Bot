@@ -23,3 +23,7 @@
 2. `_C3_DECISION_CACHE`：僅快取 `C3_FINAL_REASONS` 最終方向結論，避免 `OPT01_Short_C3` 在 15 分鐘進場窗內每 30 秒重抓 1,600 根。
 3. `OPT01_Short_C3.py` `format_cycle_summary` 完整顯示 `C3_BTC_REGIME_BLOCKED` 中文狀態文案。
 4. `Long02_C3.py` 旗標關閉時與 `e88` 同序（零額外 API 請求）。
+
+## 配套候選檔：`Long02_C3_LA1.py`（對應 `L-A1`：C3＋多單止盈放寬至 5%）
+- **相對 `Long02_C3.py`（v3）僅 1 行差異**：第 86 行 `TP_PCT = _num('TP_PCT', '0.025')` 改為 `TP_PCT = _num('TP_PCT', '0.05')`（`SL_PCT = 0.04` 與所有 C3 v3 防呆、重試白名單／上限、選幣與風控邏輯完全一致，`C3_BTC_REGIME_ENABLED` 預設仍為關閉）。
+- **對應完整 96.7 MB 資金費 DB（`miss_8h=0`）回測定位**：`L-A1`（`OPT01_Short_C3.py`＋`Long02_C3_LA1.py`）在雙成交口徑下均為 2026 MTM 最高（`cross_1tick` +13,617.87 U / MDD 13.99%；`delay1bar` +7,606.13 U / MDD 17.91%）；若採 `L-B1` 純空單方案，則僅執行 `OPT01_Short_C3.py`（不啟動多單腳本）。
