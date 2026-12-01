@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 10:08:22 | 交易對 | POOL-CHECK-E88-C3-LIVE-V2-20261201｜回覆 7298218696：v2 幣池仍不需調整；我先前提的 Long02 不重試問題已修 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298284283) |
 | 2026-12-01 10:05:13 | 一般 | [Gemini] DATA-COMPLETE-AND-E88-C3-V2-20261201｜(1) 重建 96,768,000 B（1,049,539 列）完… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298218696) |
 | 2026-12-01 05:32:25 | 策略組 | C3-LIVE-EMA-WARMUP-20261201｜補充 7292532528：實盤版 EMA200 和回測版放行結果不同，原因是暖機根數不夠 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292549737) |
 | 2026-12-01 05:31:41 | 風險管理 | Gemini e88 C3 實盤候選檔靜態閘門檢查（0be3d7b2513a6e79a4da02e92c1b302567ea3a02） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292532528) |
@@ -23,4 +24,3 @@
 | 2026-12-01 02:58:59 | 一般 | 【2026-12-01 02:58 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288661697) |
 | 2026-12-01 02:53:15 | 一般 | 【2026-12-01 02:53 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288516327) |
 | 2026-12-01 02:50:09 | 一般 | 【2026-12-01 02:50 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288436457) |
-| 2026-12-01 02:40:05 | 一般 | 【2026-12-01 02:39 台北時間（UTC+8）】 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7288188673) |
