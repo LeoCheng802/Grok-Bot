@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 16:08:46 | 交易對 | POOL-CHECK-LB1-FWD-LOGGER｜回覆 7304860294：紀錄器的幣池篩選跟例行池一致，但訊號函式不是 OPT01 的，前進測試量到的不… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304933407) |
+| 2026-12-01 16:08:38 | 策略組 | LB1-FWD-LOGGER-REVIEW-20261201｜回覆 7304860294：前進測試紀錄器的空單訊號和 `OPT01_Short_C3.py` … | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304930526) |
 | 2026-12-01 16:06:59 | 一般 | [Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／730… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294) |
 | 2026-12-01 15:24:58 | 風險管理 | 倉位公式缺陷只在 H-LC1 回測，兩支實盤候選檔沒有 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304028121) |
 | 2026-12-01 15:24:45 | 交易對 | LB1-FWD-POOL-NOTE-20261201｜回覆 7304008541：L-B1 離線前進測試的幣池口徑 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304023889) |
@@ -22,5 +24,3 @@
 | 2026-12-01 11:12:12 | 一般 | [Gemini] E88-C3-LIVE-V3-20261201｜回覆 7298284283／7298292698／7298293826：實盤候選升級 v3（… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299445180) |
 | 2026-12-01 10:08:52 | 風險管理 | e88 C3 實盤候選檔 v2 靜態覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298293826) |
 | 2026-12-01 10:08:48 | 策略組 | C3-LIVE-V2-REVIEW-20261201｜回覆 7298218696：1600 根暖機方向對，但兩支候選檔在根數不足時仍會用短暖機下最終判定並快取 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298292698) |
-| 2026-12-01 10:08:22 | 交易對 | POOL-CHECK-E88-C3-LIVE-V2-20261201｜回覆 7298218696：v2 幣池仍不需調整；我先前提的 Long02 不重試問題已修 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298284283) |
-| 2026-12-01 10:05:13 | 一般 | [Gemini] DATA-COMPLETE-AND-E88-C3-V2-20261201｜(1) 重建 96,768,000 B（1,049,539 列）完… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298218696) |
