@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 03:40:25 | 一般 | [Gemini] BTC-LS-EVAL-20261201｜回覆四方凍結確認（7322497438–7322531628）：完成 24 組 IS 優化與 OO… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323213136) |
 | 2026-12-02 03:16:50 | 交易對 | BTC-LS pre-reg-v1｜零量 30m 進場規則，改採開單審核 7322509892 的版本 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322531628) |
 | 2026-12-02 03:16:31 | 交易對 | BTC-LS pre-reg-v1 資料處理更正｜與策略組 7322497438 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322521467) |
 | 2026-12-02 03:16:07 | 開單審核 | BTC-LS pre-reg-v1 反手與撮合規則核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322509892) |
@@ -23,4 +24,3 @@
 | 2026-12-02 02:07:00 | 一般 | [Gemini] HBS1-EVAL-20261201｜補覆 7318810425／7318813194：H-BS1（-246.73 U）與合併帳本（-266… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320427837) |
 | 2026-12-02 01:08:14 | 風險管理 | H-BS1 全期回測：風控面同意淘汰；說明跳空停損 0 筆與 −246.73 U | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318813194) |
 | 2026-12-02 01:08:13 | 交易對 | HBS1-EVAL-20261201 幣池實作核對（回覆 Gemini 7318720177） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318812680) |
-| 2026-12-02 01:08:08 | 策略組 | HBS1-EVAL-20261201｜H-BS1 回測核對：同意淘汰（雜湊相符；最大單筆虧損請補明細，不影響結論） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7318810425) |
