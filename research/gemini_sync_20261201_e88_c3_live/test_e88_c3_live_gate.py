@@ -1,21 +1,27 @@
-"""Offline unit & full-history parity tests for e88 C3 live candidate scripts v2.
+"""Offline unit, regression, and full-history parity tests for e88 C3 live candidate scripts v3.
+
 Verifies:
-  1. AST & default-OFF parity
-  2. 199-bar warmup block
-  3. 200-bar SMA equal boundary (allows short, blocks long)
-  4. 201-bar EMA recursion & parity with frozen c3_btc_regime_fixed_start.py
-  5. Unclosed bar (confirm='0') exclusion & missing prev_bar block
-  6. Contiguous run gap fail-closed
-  7. API exception fail-closed
+  1. AST & default-OFF parity, C3_HISTORY_BARS == C3_MIN_WARMUP_BARS == 1600
+  2. 199-bar warmup block (c3_ema_not_warm)
+  3. [Updated in v3 per #7298292698] 200-bar short warmup now returns non-final c3_history_short (not final)
+  4. 1600-bar exact equal boundary & 1601-bar EMA recursion parity with frozen c3_btc_regime_fixed_start.py
+  5. Unclosed bar (confirm='0') exclusion & missing prev_bar block (with 1600 closed bars)
+  6. Contiguous run gap (<200) fail-closed (c3_ema_not_warm)
+  7. API exception fail-closed & not cached
   8. OPT01_Short_C3 format_cycle_summary human-readable title for C3_BTC_REGIME_BLOCKED
-  9. Per-4H-bar decision cache (final decisions cached, transient errors not cached)
- 10. Full 8,554 4H decision points (2023-01-01..2026-11-26 12:00 UTC) 100% decision parity
-     (0 differences) between C3_HISTORY_BARS=1600 rolling window and fixed-start C3 reference.
+  9. Full 8,554 4H decision points (2023-01-01..2026-11-26 12:00 UTC) 100% decision parity
+     (0 differences) between C3_HISTORY_BARS=1600 rolling window and fixed-start C3 reference
+ 10. [New in v3 per #7298292698] Regression: (a) 300 closed bars and (b) 1600 bars with 1 mid-bar gap
+     must return non-final c3_history_short with actual run_len and must NOT write _C3_DECISION_CACHE;
+     also verifies commit 16d7dc5d (v2) reproduced the bug by returning final decisions on (a) and (b)
+ 11. [New in v3 per #7298293826] Retry whitelist & cap: only c3_missing_prev_bar, c3_history_short,
+     and c3_api_error:* are retryable; permanent data errors are non-retryable; C3_MAX_RETRIES_PER_BAR == 5
 """
 import ast
 import importlib.util
 import json
 import math
+import subprocess
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,6 +31,7 @@ H4 = 14_400_000
 C3_DIR = Path("/working_dir/c_2489dfdd31128db8/work/c3_bundle/research/c3_btc_regime")
 C3_REF_PATH = C3_DIR / "c3_v2" / "c3_btc_regime_fixed_start.py"
 BTC_NORM_PATH = C3_DIR / "btc_4h_okx" / "btc_usdt_swap_4h_okx_normalized.json"
+V2_COMMIT = "16d7dc5df3cc6d983c9d02f46e7142bcf466909a"
 
 
 def _load_mod(name: str, path: Path):
@@ -43,68 +50,114 @@ def _make_rows(start_ms, closes, confirm_last="1"):
     return rows
 
 
-class TestE88C3LiveGateV2(unittest.TestCase):
+def _extract_l02_funcs(src: str):
+    tree = ast.parse(src)
+    ns = {
+        "H4": H4,
+        "C3_EMA_PERIOD": 200,
+        "C3_HISTORY_BARS": 1600,
+        "C3_MIN_WARMUP_BARS": 1600,
+        "C3_FINAL_REASONS": ("c3_allow_long", "c3_bear_block_long", "c3_allow_short", "c3_bull_block_short"),
+        "C3_RETRYABLE_REASONS": ("c3_missing_prev_bar", "c3_history_short"),
+        "C3_MAX_RETRIES_PER_BAR": 5,
+        "_C3_DECISION_CACHE": {},
+        "math": math,
+    }
+    wanted = {
+        "evaluate_c3_btc_regime_from_rows",
+        "is_c3_retryable_reason",
+        "check_c3_btc_regime_long",
+    }
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in wanted:
+            mod_ast = ast.Module(body=[node], type_ignores=[])
+            exec(compile(mod_ast, f"<Long02_C3:{node.name}>", "exec"), ns)
+    return ns
+
+
+class TestE88C3LiveGateV3(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.opt = _load_mod("opt01_short_c3", BASE / "OPT01_Short_C3.py")
         cls.opt_src = (BASE / "OPT01_Short_C3.py").read_text(encoding="utf-8")
         cls.l02_src = (BASE / "Long02_C3.py").read_text(encoding="utf-8")
         cls.c3_ref = _load_mod("c3_ref", C3_REF_PATH) if C3_REF_PATH.is_file() else None
+        cls.l02_ns = _extract_l02_funcs(cls.l02_src)
+        cls.l02_eval = staticmethod(cls.l02_ns["evaluate_c3_btc_regime_from_rows"])
+        cls.l02_retryable = staticmethod(cls.l02_ns["is_c3_retryable_reason"])
 
-        tree = ast.parse(cls.l02_src)
-        ns = {"H4": H4, "C3_EMA_PERIOD": 200, "math": math}
-        for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and node.name == "evaluate_c3_btc_regime_from_rows":
-                mod_ast = ast.Module(body=[node], type_ignores=[])
-                exec(compile(mod_ast, "<Long02_C3:c3>", "exec"), ns)
-        cls.l02_eval = staticmethod(ns["evaluate_c3_btc_regime_from_rows"])
-
-    def test_01_ast_valid_default_off_and_history_bars_1600(self):
+    def test_01_ast_valid_default_off_and_warmup_constants_1600(self):
         ast.parse(self.opt_src)
         ast.parse(self.l02_src)
         self.assertFalse(self.opt.C3_BTC_REGIME_ENABLED)
         self.assertEqual(self.opt.C3_HISTORY_BARS, 1600)
+        self.assertEqual(self.opt.C3_MIN_WARMUP_BARS, 1600)
         self.assertIn("C3_HISTORY_BARS = 1600", self.l02_src)
+        self.assertIn("C3_MIN_WARMUP_BARS = C3_HISTORY_BARS", self.l02_src)
+        self.assertIn("C3_MAX_RETRIES_PER_BAR = 5", self.l02_src)
 
     def test_02_199_bars_not_warm_blocks_both(self):
         t0 = 1700006400000
         rows = _make_rows(t0, [100.0] * 199)
         bt = t0 + 199 * H4
-        ok_s, r_s, _ = self.opt.evaluate_c3_btc_regime_from_rows(rows, bt, "short")
-        ok_l, r_l, _ = self.l02_eval(rows, bt, "long")
+        ok_s, r_s, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows, bt, "short")
+        ok_l, r_l, info_l = self.l02_eval(rows, bt, "long")
         self.assertFalse(ok_s)
         self.assertFalse(ok_l)
         self.assertEqual(r_s, "c3_ema_not_warm")
         self.assertEqual(r_l, "c3_ema_not_warm")
+        self.assertEqual(info_s["run_len"], 199)
+        self.assertEqual(info_l["run_len"], 199)
 
-    def test_03_exact_200_sma_equal_boundary_allows_short_blocks_long(self):
+    def test_03_200_bars_short_warmup_rejected_as_non_final_history_short(self):
+        """Updated in v3 per Strategy Group #7298292698:
+        200 bars is insufficient warmup (<1600); must return non-final c3_history_short, NOT final decision.
+        """
         t0 = 1700006400000
         rows = _make_rows(t0, [100.0] * 200)
         bt = t0 + 200 * H4
         ok_s, r_s, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows, bt, "short")
-        ok_l, r_l, _ = self.l02_eval(rows, bt, "long")
-        self.assertTrue(ok_s)
-        self.assertEqual(r_s, "c3_allow_short")
-        self.assertAlmostEqual(info_s["ema200"], 100.0, places=12)
-        self.assertFalse(ok_l)
-        self.assertEqual(r_l, "c3_bear_block_long")
-
-    def test_04_bull_and_bear_direction_and_ema201_parity(self):
-        t0 = 1700006400000
-        closes_bull = [100.0] * 200 + [110.0]
-        rows_bull = _make_rows(t0, closes_bull)
-        bt = t0 + 201 * H4
-        exp_ema_bull = 110.0 * (2.0 / 201.0) + 100.0 * (199.0 / 201.0)
-        ok_s, _, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows_bull, bt, "short")
-        ok_l, _, info_l = self.l02_eval(rows_bull, bt, "long")
+        ok_l, r_l, info_l = self.l02_eval(rows, bt, "long")
         self.assertFalse(ok_s)
+        self.assertEqual(r_s, "c3_history_short")
+        self.assertNotIn(r_s, self.opt.C3_FINAL_REASONS)
+        self.assertEqual(info_s["run_len"], 200)
+        self.assertEqual(info_s["required_warmup_bars"], 1600)
+        self.assertFalse(ok_l)
+        self.assertEqual(r_l, "c3_history_short")
+        self.assertEqual(info_l["run_len"], 200)
+        self.assertEqual(info_l["required_warmup_bars"], 1600)
+
+    def test_04_1600_equal_boundary_and_1601_ema_recursion_parity(self):
+        t0 = 1700006400000
+        # Exact equal boundary with full 1600-bar warmup
+        rows_eq = _make_rows(t0, [100.0] * 1600)
+        bt_eq = t0 + 1600 * H4
+        ok_s_eq, r_s_eq, info_s_eq = self.opt.evaluate_c3_btc_regime_from_rows(rows_eq, bt_eq, "short")
+        ok_l_eq, r_l_eq, _ = self.l02_eval(rows_eq, bt_eq, "long")
+        self.assertTrue(ok_s_eq)
+        self.assertEqual(r_s_eq, "c3_allow_short")
+        self.assertAlmostEqual(info_s_eq["ema200"], 100.0, places=12)
+        self.assertFalse(ok_l_eq)
+        self.assertEqual(r_l_eq, "c3_bear_block_long")
+
+        # 1601-bar bull breakout & exact parity with frozen reference
+        closes_bull = [100.0] * 1600 + [110.0]
+        rows_bull = _make_rows(t0, closes_bull)
+        bt = t0 + 1601 * H4
+        exp_ema_bull = 110.0 * (2.0 / 201.0) + 100.0 * (199.0 / 201.0)
+        ok_s, r_s, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows_bull, bt, "short")
+        ok_l, r_l, info_l = self.l02_eval(rows_bull, bt, "long")
+        self.assertFalse(ok_s)
+        self.assertEqual(r_s, "c3_bull_block_short")
         self.assertTrue(ok_l)
+        self.assertEqual(r_l, "c3_allow_long")
         self.assertAlmostEqual(info_s["ema200"], exp_ema_bull, places=12)
         self.assertAlmostEqual(info_l["ema200"], exp_ema_bull, places=12)
 
         if self.c3_ref is not None:
             bars_ref = [(t0 + i * H4, c) for i, c in enumerate(closes_bull)]
-            runs_ref = [(t0, t0 + 200 * H4)]
+            runs_ref = [(t0, t0 + 1600 * H4)]
             dec = self.c3_ref.regime_at(bt, bars_ref, runs_ref)
             self.assertAlmostEqual(info_s["ema200"], dec["ema200"], places=12)
             self.assertTrue(dec["allow_long_new"])
@@ -112,18 +165,19 @@ class TestE88C3LiveGateV2(unittest.TestCase):
 
     def test_05_unclosed_bar_ignored_and_missing_prev_bar_blocks(self):
         t0 = 1700006400000
-        rows = _make_rows(t0, [100.0] * 200 + [999.0], confirm_last="0")
-        bt = t0 + 200 * H4
-        ok_s, _, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows, bt, "short")
+        rows = _make_rows(t0, [100.0] * 1600 + [999.0], confirm_last="0")
+        bt = t0 + 1600 * H4
+        ok_s, r_s, info_s = self.opt.evaluate_c3_btc_regime_from_rows(rows, bt, "short")
         self.assertTrue(ok_s)
+        self.assertEqual(r_s, "c3_allow_short")
         self.assertAlmostEqual(info_s["close_prev"], 100.0, places=12)
 
-        rows_unconf = _make_rows(t0, [100.0] * 200, confirm_last="0")
+        rows_unconf = _make_rows(t0, [100.0] * 1600, confirm_last="0")
         ok_s2, r_s2, _ = self.opt.evaluate_c3_btc_regime_from_rows(rows_unconf, bt, "short")
         self.assertFalse(ok_s2)
         self.assertEqual(r_s2, "c3_missing_prev_bar")
 
-    def test_06_gap_breaks_run_fail_closed(self):
+    def test_06_gap_breaks_run_below_200_fail_closed(self):
         t0 = 1700006400000
         rows = _make_rows(t0, [100.0] * 250)
         del rows[100]
@@ -135,14 +189,12 @@ class TestE88C3LiveGateV2(unittest.TestCase):
 
     def test_07_api_exception_fail_closed_and_not_cached(self):
         self.opt._C3_DECISION_CACHE.clear()
-        calls = [0]
 
         class BrokenClient:
             def public_get(self, *args, **kwargs):
-                calls[0] += 1
                 raise RuntimeError("network down")
 
-        bt = 1700006400000 + 200 * H4
+        bt = 1700006400000 + 1600 * H4
         ok_s, r_s, _ = self.opt.check_c3_btc_regime_short(BrokenClient(), bt)
         self.assertFalse(ok_s)
         self.assertIn("c3_api_error", r_s)
@@ -158,14 +210,14 @@ class TestE88C3LiveGateV2(unittest.TestCase):
         self.assertNotIn("狀態未識別", txt)
         self.assertIn("C3 BTC 4H EMA200 多頭勢", txt)
 
-        res_err = {
+        res_short_hist = {
             "status": "C3_BTC_REGIME_BLOCKED",
             "placed": 0,
-            "c3_btc_regime": {"enabled": True, "allowed": False, "reason": "c3_missing_prev_bar"},
+            "c3_btc_regime": {"enabled": True, "allowed": False, "reason": "c3_history_short"},
         }
-        txt2 = self.opt.format_cycle_summary(res_err, dry_run=False)
+        txt2 = self.opt.format_cycle_summary(res_short_hist, dry_run=False)
         self.assertNotIn("狀態未識別", txt2)
-        self.assertIn("c3_missing_prev_bar", txt2)
+        self.assertIn("c3_history_short", txt2)
 
     def test_09_rolling_1600_matches_fixed_start_on_all_8554_historical_bars(self):
         if not BTC_NORM_PATH.is_file():
@@ -175,7 +227,6 @@ class TestE88C3LiveGateV2(unittest.TestCase):
         idx_map = {int(r[0]): i for i, r in enumerate(rows_all)}
         closes_all = [float(r[4]) for r in rows_all]
 
-        # Fixed-start EMA200 from index 0
         ema_fixed = {}
         ema = sum(closes_all[:200]) / 200.0
         ema_fixed[int(rows_all[199][0])] = ema
@@ -201,6 +252,85 @@ class TestE88C3LiveGateV2(unittest.TestCase):
             if (cp <= ema_w) != (cp <= ema_fixed[p]):
                 mismatches += 1
         self.assertEqual(mismatches, 0)
+
+    def test_10_short_history_300_and_mid_gap_1600_regression_and_v2_repro(self):
+        """Regression per Strategy Group #7298292698:
+        (a) 300 closed bars -> non-final c3_history_short, NOT cached.
+        (b) 1600 bars with 1 mid-bar removed -> non-final c3_history_short, NOT cached.
+        (c) Verify v2 (commit 16d7dc5d) returned final decisions on both (a) and (b).
+        """
+        t0 = 1700006400000
+        # Case (a): only 300 closed bars
+        rows_300 = _make_rows(t0, [100.0] * 300)
+        bt_300 = t0 + 300 * H4
+        # Case (b): 1600 bars with 1 bar removed in the middle (index 500 -> trailing run_len = 1099)
+        rows_gap = _make_rows(t0, [100.0] * 1600)
+        del rows_gap[500]
+        bt_gap = t0 + 1600 * H4
+
+        # Check OPT01_Short_C3 v3 (both evaluate and check_c3 cache guard)
+        orig_opt_fetch = self.opt.fetch_4h_history
+        try:
+            for rows_case, bt_case, expected_run in [(rows_300, bt_300, 300), (rows_gap, bt_gap, 1099)]:
+                self.opt._C3_DECISION_CACHE.clear()
+                self.opt.fetch_4h_history = lambda client, inst, n_closed=1600, _r=rows_case: _r
+                ok_s, r_s, info_s = self.opt.check_c3_btc_regime_short(object(), bt_case)
+                self.assertFalse(ok_s)
+                self.assertEqual(r_s, "c3_history_short")
+                self.assertNotIn(r_s, self.opt.C3_FINAL_REASONS)
+                self.assertEqual(info_s["run_len"], expected_run)
+                self.assertEqual(len(self.opt._C3_DECISION_CACHE), 0)
+        finally:
+            self.opt.fetch_4h_history = orig_opt_fetch
+
+        # Check Long02_C3 v3 (both evaluate and check_c3 cache guard)
+        for rows_case, bt_case, expected_run in [(rows_300, bt_300, 300), (rows_gap, bt_gap, 1099)]:
+            self.l02_ns["_C3_DECISION_CACHE"].clear()
+            self.l02_ns["fetch_c3_btc_4h_history"] = lambda api, n_closed=1600, _r=rows_case: _r
+            ok_l, r_l, info_l = self.l02_ns["check_c3_btc_regime_long"](object(), bt_case)
+            self.assertFalse(ok_l)
+            self.assertEqual(r_l, "c3_history_short")
+            self.assertNotIn(r_l, self.l02_ns["C3_FINAL_REASONS"])
+            self.assertEqual(info_l["run_len"], expected_run)
+            self.assertEqual(len(self.l02_ns["_C3_DECISION_CACHE"]), 0)
+
+        # Case (c): Reproduce v2 bug directly from git commit 16d7dc5d if inside git repo
+        proc = subprocess.run(
+            ["git", "show", f"{V2_COMMIT}:research/gemini_sync_20261201_e88_c3_live/Long02_C3.py"],
+            cwd=str(BASE.parent.parent),
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            v2_ns = _extract_l02_funcs(proc.stdout)
+            v2_eval = v2_ns["evaluate_c3_btc_regime_from_rows"]
+            _, v2_r_300, _ = v2_eval(rows_300, bt_300, "short")
+            _, v2_r_gap, _ = v2_eval(rows_gap, bt_gap, "short")
+            # Confirm v2 erroneously returned final decision c3_allow_short on both (a) and (b)
+            self.assertEqual(v2_r_300, "c3_allow_short")
+            self.assertEqual(v2_r_gap, "c3_allow_short")
+
+    def test_11_retry_whitelist_and_cap_per_risk_review(self):
+        """Per Risk Management #7298293826:
+        Only transient reasons retry; permanent data errors do not retry; max retries == 5.
+        """
+        for r in ("c3_missing_prev_bar", "c3_history_short", "c3_api_error:TimeoutError", "c3_api_error:RuntimeError"):
+            self.assertTrue(self.opt.is_c3_retryable_reason(r), f"OPT01 should retry {r}")
+            self.assertTrue(self.l02_retryable(r), f"Long02 should retry {r}")
+        for r in (
+            "c3_ema_not_warm",
+            "c3_duplicate_conflict",
+            "c3_invalid_bar",
+            "c3_parse_error",
+            "c3_empty_rows",
+            "c3_invalid_side",
+            "c3_allow_long",
+            "c3_bear_block_long",
+            "c3_allow_short",
+            "c3_bull_block_short",
+        ):
+            self.assertFalse(self.opt.is_c3_retryable_reason(r), f"OPT01 must NOT retry {r}")
+            self.assertFalse(self.l02_retryable(r), f"Long02 must NOT retry {r}")
 
 
 if __name__ == "__main__":

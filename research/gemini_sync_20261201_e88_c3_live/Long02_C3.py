@@ -113,7 +113,10 @@ C3_BTC_REGIME_ENABLED = os.getenv('C3_BTC_REGIME_ENABLED', '0').strip().lower() 
 C3_BTC_INST = 'BTC-USDT-SWAP'
 C3_EMA_PERIOD = 200
 C3_HISTORY_BARS = 1600
+C3_MIN_WARMUP_BARS = C3_HISTORY_BARS
 C3_FINAL_REASONS = ('c3_allow_long', 'c3_bear_block_long', 'c3_allow_short', 'c3_bull_block_short')
+C3_RETRYABLE_REASONS = ('c3_missing_prev_bar', 'c3_history_short')
+C3_MAX_RETRIES_PER_BAR = 5
 _C3_DECISION_CACHE = {}
 if not (D(0) < ENTRY_LEVEL < D(1)):
     raise SystemExit('ENTRY_LEVEL 必須介於 0 與 1')
@@ -477,6 +480,9 @@ def evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, side='long'):
     info['ema_run_start_ms'] = run_ts + H4
     if run_len < C3_EMA_PERIOD:
         return False, 'c3_ema_not_warm', info
+    if run_len < C3_MIN_WARMUP_BARS:
+        info['required_warmup_bars'] = C3_MIN_WARMUP_BARS
+        return False, 'c3_history_short', info
     closes = list(reversed(closes_rev))
     ema = sum(closes[:C3_EMA_PERIOD]) / float(C3_EMA_PERIOD)
     alpha = 2.0 / float(C3_EMA_PERIOD + 1)
@@ -517,6 +523,10 @@ def fetch_c3_btc_4h_history(api, n_closed=C3_HISTORY_BARS):
     return [bars[k] for k in sorted(bars)]
 
 
+def is_c3_retryable_reason(reason):
+    return reason in C3_RETRYABLE_REASONS or str(reason).startswith('c3_api_error:')
+
+
 def check_c3_btc_regime_long(api, current_bar_ms):
     cache_key = (int(current_bar_ms), 'long')
     cached = _C3_DECISION_CACHE.get(cache_key)
@@ -537,6 +547,8 @@ def check_c3_btc_regime_long(api, current_bar_ms):
 
 def scanner(api, events):
     previous_bar = None
+    c3_retry_bar = None
+    c3_retry_count = 0
     while True:
         try:
             now = int(time.time()*1000)
@@ -549,13 +561,35 @@ def scanner(api, events):
                 if not c3_ok:
                     if c3_reason in C3_FINAL_REASONS:
                         previous_bar = bar
+                        c3_retry_bar = None
+                        c3_retry_count = 0
                         log('C3 BTC 4H EMA200 閘門攔截新多單', c3_reason, c3_info.get('close_prev'), c3_info.get('ema200'),
                             console=f'C3 閘門攔截新多單｜{c3_reason}，本根 4H 不開新多單。', event_key='scanner')
+                    elif is_c3_retryable_reason(c3_reason):
+                        if c3_retry_bar != bar:
+                            c3_retry_bar = bar
+                            c3_retry_count = 0
+                        c3_retry_count += 1
+                        if c3_retry_count <= C3_MAX_RETRIES_PER_BAR:
+                            backoff_s = min(30, 5 * c3_retry_count)
+                            log('C3 BTC 4H EMA200 暫時未就緒，稍後重試', c3_reason, c3_retry_count, C3_MAX_RETRIES_PER_BAR, backoff_s,
+                                console=f'C3 閘門暫時未就緒（{c3_reason}，第 {c3_retry_count}/{C3_MAX_RETRIES_PER_BAR} 次重試），{backoff_s} 秒後於進場窗內重試。', event_key='scanner')
+                            time.sleep(backoff_s)
+                        else:
+                            previous_bar = bar
+                            c3_retry_bar = None
+                            c3_retry_count = 0
+                            log('C3 BTC 4H EMA200 重試達上限，本根跳過', c3_reason, C3_MAX_RETRIES_PER_BAR,
+                                console=f'C3 閘門重試已達上限（{c3_reason}），本根 4H 不開新多單。', event_key='scanner')
                     else:
-                        log('C3 BTC 4H EMA200 暫時未就緒，稍後重試', c3_reason,
-                            console=f'C3 閘門暫時未就緒（{c3_reason}），5 秒後於進場窗內重試。', event_key='scanner')
-                        time.sleep(5)
+                        previous_bar = bar
+                        c3_retry_bar = None
+                        c3_retry_count = 0
+                        log('C3 BTC 4H EMA200 非暫時性資料異常，本根跳過', c3_reason,
+                            console=f'C3 閘門資料異常（{c3_reason}），本根 4H 不重試且不開新多單。', event_key='scanner')
                     continue
+                c3_retry_bar = None
+                c3_retry_count = 0
             previous_bar = bar
             specs = api.call('public/instruments',dict(instType='SWAP'),private=False)
             deadline = bar + ENTRY_WINDOW_MS

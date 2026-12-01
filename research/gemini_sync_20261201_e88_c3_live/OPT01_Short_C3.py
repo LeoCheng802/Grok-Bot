@@ -123,7 +123,9 @@ C3_BTC_REGIME_ENABLED = os.getenv("C3_BTC_REGIME_ENABLED", "0").strip().lower() 
 C3_BTC_INST = "BTC-USDT-SWAP"
 C3_EMA_PERIOD = 200
 C3_HISTORY_BARS = 1600
+C3_MIN_WARMUP_BARS = C3_HISTORY_BARS
 C3_FINAL_REASONS = ("c3_allow_short", "c3_bull_block_short", "c3_allow_long", "c3_bear_block_long")
+C3_RETRYABLE_REASONS = ("c3_missing_prev_bar", "c3_history_short")
 _C3_DECISION_CACHE: Dict[Tuple[int, str], Tuple[bool, str, Dict[str, Any]]] = {}
 ENTRY_WINDOW_MS = 15 * 60 * 1000
 MANAGE_INTERVAL_SECONDS = 30
@@ -1957,6 +1959,9 @@ def evaluate_c3_btc_regime_from_rows(rows: Optional[List[List[Any]]], current_ba
     info["ema_run_start_ms"] = run_ts + H4_MS
     if run_len < C3_EMA_PERIOD:
         return False, "c3_ema_not_warm", info
+    if run_len < C3_MIN_WARMUP_BARS:
+        info["required_warmup_bars"] = C3_MIN_WARMUP_BARS
+        return False, "c3_history_short", info
     closes = list(reversed(closes_rev))
     ema = sum(closes[:C3_EMA_PERIOD]) / float(C3_EMA_PERIOD)
     alpha = 2.0 / float(C3_EMA_PERIOD + 1)
@@ -1975,6 +1980,10 @@ def evaluate_c3_btc_regime_from_rows(rows: Optional[List[List[Any]]], current_ba
             return True, "c3_allow_long", info
         return False, "c3_bear_block_long", info
     return False, "c3_invalid_side", info
+
+
+def is_c3_retryable_reason(reason: str) -> bool:
+    return reason in C3_RETRYABLE_REASONS or str(reason).startswith("c3_api_error:")
 
 
 def check_c3_btc_regime_short(client, current_bar_ms: int) -> Tuple[bool, str, Dict[str, Any]]:
