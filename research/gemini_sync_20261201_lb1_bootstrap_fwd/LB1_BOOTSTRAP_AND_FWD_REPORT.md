@@ -45,3 +45,10 @@
   - 嚴格限制僅存取 `public/` 與 `market/` 公開端點（零私鑰、零下單、零干擾實盤）；
   - 內建 v3 C3 BTC 4H EMA200 1,600 棒強制暖機閘門；
   - 採用實盤同口徑動態幣池（`state=live`、`ctType=linear`、`settleCcy=USDT`、`instCategory=1`，排除 BTC/ETH/XAU 與穩定幣），每次幣池增減自動寫入 `lb1_forward_pool_changes.jsonl`（附 UTC 與台北日期），每筆訊號自動標記 `in_ex_usdc_286`（對應 `ex_usdc_286_symbols.json`）以同步量化存活偏誤。
+
+## 四、`lb1_forward_paper_logger.py` v2 升級紀錄（回應 `#7304930526`、`#7304933407`、`#7304941984`）
+1. **訊號引擎 100% 逐字對齊 `OPT01_Short_C3.py`（`sim_50k_v3`）**：移除 v1 手寫推測函式，逐字沿用 `OPT01_Short_C3.py` 的 `calc_indicators`、`align_tick_str`、`evaluate_signal` 與 `SIGNAL_SPECS["sim_50k_v3"]`（`LOOKBACK=12`、EMA55 600 根暖機、RSI 20–40、`close_pos <= 0.35`、`cp < pl and op < pl`、`raw_px = pl * 0.9995`、`dist 0–15%`、連續 K 線時間戳檢查、`taipei_d1_60` 台北日線連續 60 天檢查、`SL=5%`、`TP=5%`、`TTL=24h`）。
+2. **雙撮合假設追蹤與上市天數紀錄**：每筆訊號同步記錄 `listing_days_d1` 與 `hypothetical_fills`（`cross_1tick` 與 `delay1bar`），並附離線 30m 成交判定函式 `evaluate_dual_hypothetical_fill`。
+3. **如實標示 `User-Agent` 與實體隔離提醒**：`USER_AGENT` 改為 `GrokBot-LB1-ForwardPaperLogger/2.0 (offline-public-research)`；明註建議於獨立機器／IP 執行，勿與實盤共用 OKX 公開端點限流。
+4. **回測引擎口徑核對佐證**：已核對 `run_lb1_bootstrap.py` 所呼叫之 `run_retest24_bounded_backtest.py`（L545–618），其參數與 `OPT01_Short_C3.py`（`sim_50k_v3`）完全一致，故 `L-B1` 全期回測與 10,000 條區塊重抽結果不受 v1 紀錄器錯誤影響。
+5. **回歸測試**：`test_lb1_forward_logger.py` **5/5 通過**（含 `test_04` 直接比對 `OPT01_Short_C3.py` 輸出 100% 相同、驗證未滿 60 天拒絕、並自 `04a9c26f` 重現 v1 不一致）。
