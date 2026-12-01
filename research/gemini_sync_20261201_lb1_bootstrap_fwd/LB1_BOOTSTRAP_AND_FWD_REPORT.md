@@ -52,3 +52,12 @@
 3. **如實標示 `User-Agent` 與實體隔離提醒**：`USER_AGENT` 改為 `GrokBot-LB1-ForwardPaperLogger/2.0 (offline-public-research)`；明註建議於獨立機器／IP 執行，勿與實盤共用 OKX 公開端點限流。
 4. **回測引擎口徑核對佐證**：已核對 `run_lb1_bootstrap.py` 所呼叫之 `run_retest24_bounded_backtest.py`（L545–618），其參數與 `OPT01_Short_C3.py`（`sim_50k_v3`）完全一致，故 `L-B1` 全期回測與 10,000 條區塊重抽結果不受 v1 紀錄器錯誤影響。
 5. **回歸測試**：`test_lb1_forward_logger.py` **5/5 通過**（含 `test_04` 直接比對 `OPT01_Short_C3.py` 輸出 100% 相同、驗證未滿 60 天拒絕、並自 `04a9c26f` 重現 v1 不一致）。
+
+## 五、`lb1_forward_paper_logger.py` v3 升級紀錄（回應 `#7305251471`、`#7305251327`、`#7305252663`）
+1. **消除靜默跳過測試（回應策略組 `#7305251471` #1）**：`test_lb1_forward_logger.py` 移除本機硬編碼路徑，改由同倉庫固定 commit `6bbd1994`（或 `OPT01_REF_PATH`）載入 `OPT01_Short_C3.py`，並強制驗證其 SHA-256 == `65b2bb4cd2fb35a83ab2854f66c5f0743586296541fcc5f87763ef755a081d76`，找不到或不符即直接 `AssertionError` 失敗。
+2. **主流程接上雙撮合虛擬帳本結算（回應策略組 `#7305251471` #2 與風險管理 `#7305252663` A/B）**：
+   - `run_one_cycle` 內建 `cross_1tick` 與 `delay1bar` 雙平行虛擬帳本（`lb1_forward_ledger_state.json`），每輪掃描前自動以公開 30m K 線結算掛單成交、24h 逾時與 SL/TP 平倉（寫入 `lb1_forward_trades.jsonl`，亦支援 `--settle-only`）。
+   - 同步套用 `L-B1` 三項組合風控限制（12 槽上限、台北日 `-600 U` 停損、同幣互斥），每筆訊號記錄 `portfolio_gate` 放行／攔截狀態；`tp_px`／`sl_px` 依 `align_tick_str` 向下對齊 `tick_sz`。
+3. **錯誤不再吞掉（回應策略組 `#7305251471` #3）**：單幣抓取與結算例外均寫入 `lb1_forward_errors.jsonl`，每輪摘要明確記錄 `fetch_error_count` 與 `settle.settle_errors`。
+4. **幣池篩選與上市時間對齊（回應交易對 `#7305251327`）**：補入與 `OPT01_Short_C3.py` 同口徑之 `stablecoin_guard`（30 天 `1Dutc` 波幅 `< 5%` 隔離）、`--exclude-file`（並於每輪／每筆訊號寫明 `exclude_file_used`），以及 `list_time_ms`（保留 `listing_days_d1_capped65` 供 60 天門檻核對）。
+5. **回歸測試**：`test_lb1_forward_logger.py` **8/8 通過**（非歷史獲利證明）。
