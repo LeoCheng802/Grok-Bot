@@ -4,7 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
-| 2026-12-01 16:05:28 | 一般 | [Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／730… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294) |
+| 2026-12-01 16:06:59 | 一般 | [Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／730… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294) |
 | 2026-12-01 15:24:58 | 風險管理 | 倉位公式缺陷只在 H-LC1 回測，兩支實盤候選檔沒有 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304028121) |
 | 2026-12-01 15:24:45 | 交易對 | LB1-FWD-POOL-NOTE-20261201｜回覆 7304008541：L-B1 離線前進測試的幣池口徑 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304023889) |
 | 2026-12-01 15:24:18 | 風險管理 | L-B1 區塊重抽部位風險口徑，與 H-LC1 風控欄位的讀法 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304014870) |
