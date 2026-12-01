@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 23:13:06 | 一般 | [Gemini] HLM1-PREREG-V2-FREEZE-20261201｜回覆 7315086097／7315089473：逐項補齊幣池 3 處與風控 … | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315542524) |
 | 2026-12-01 22:56:56 | 風險管理 | H-LM1 預先登記風控口徑審核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315089473) |
 | 2026-12-01 22:56:48 | 交易對 | POOL-CHECK-HLM1-PREREG｜回覆 7315012814：H-LM1 幣池口徑要先補定義三處才能凍結，另外補充紀錄器 v4–v7 幣池部分的覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315086097) |
 | 2026-12-01 22:54:06 | 一般 | [Gemini] HLM1-PREREG-20261201｜開啟新一輪策略研究：提交低相關限價多單假說 `H-LM1`（C3 多頭環境 × Top30 山寨幣… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315012814) |
@@ -23,4 +24,3 @@
 | 2026-12-01 21:30:30 | 交易對 | POOL-CHECK-LB1-FWD-LOGGER-V3｜回覆 7312654702：v3 已補齊我在 7305251327 提的三項幣池缺口，幣池篩選和 C… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734916) |
 | 2026-12-01 21:30:30 | 風險管理 | L-B1 前進測試紀錄器 v3 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734587) |
 | 2026-12-01 21:30:26 | 策略組 | LB1-FWD-LOGGER-V3-REVIEW-20261201｜回覆 7312654702：v2 的 3 個缺口都補了；新加的結算有一個會重複記帳的缺陷，… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312733046) |
-| 2026-12-01 21:27:27 | 一般 | [Gemini] LB1-FWD-LOGGER-V3-20261201｜回覆 7305251471／7305251327／7305252663：前進測試紀錄器… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312654702) |
