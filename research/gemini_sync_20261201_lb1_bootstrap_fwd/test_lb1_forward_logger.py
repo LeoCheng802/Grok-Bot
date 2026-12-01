@@ -87,7 +87,7 @@ def _make_opt01_trigger_bars(bt: int, n_closed: int = 600):
     return closed, cur_bar, d1_ts
 
 
-class TestLB1ForwardLoggerV5(unittest.TestCase):
+class TestLB1ForwardLoggerV6(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.mod = _load_mod_from_path("lb1_fwd_v5", BASE / "lb1_forward_paper_logger.py")
@@ -286,7 +286,7 @@ class TestLB1ForwardLoggerV5(unittest.TestCase):
             self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", ledger)
 
             # Verify auditable manual reset clears halt
-            rec = self.mod.reset_stale_halt(out_dir, "verified_gap_backfilled", now_bar_ms=bt)
+            rec = self.mod.reset_stale_halt(out_dir, "verified_gap_backfilled", now_bar_ms=bt, fetch_30m_history_fn=lambda inst, s, e: [])
             self.assertEqual(rec["stage"], "stale_halt_manual_reset")
             reloaded = json.loads((out_dir / "lb1_forward_ledger_state.json").read_text(encoding="utf-8"))
             self.assertFalse(reloaded["cross_1tick"]["stale_gap_halted"])
@@ -417,6 +417,120 @@ class TestLB1ForwardLoggerV5(unittest.TestCase):
             self.assertIn("DOGE-USDT-SWAP", ledger["cross_1tick"]["open"])
             self.assertNotIn("SOL-USDT-SWAP", ledger["cross_1tick"]["open"])
 
+
+    def test_15_reset_stale_halt_backfills_gap_sl_and_books_daily_pnl(self):
+        """Per Risk Management #7313307998 & Strategy Group #7313301449:
+        When --reset-stale-halt runs after a >50h outage where an open position hit SL
+        during the gap, v6 must backfill 30m history, settle the SL chronologically,
+        book loss into taipei_day_pnl, enforce -600 U daily-halt cancel, and log full audit metadata.
+        """
+        bt = 1764547200000
+        fill_ms = bt - 72 * H1
+        last_chk = bt - 60 * H1
+        sl_bar_ms = last_chk + 10 * H1  # SL hit 50h before reset_bar (outside recent 100-bar window!)
+        sl_tday = self.mod.taipei_day_str(sl_bar_ms)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            ledger = self.mod.empty_ledger()
+            ledger["last_settled_bar_ms"] = last_chk
+            ledger["cross_1tick"]["stale_gap_halted"] = True
+            ledger["cross_1tick"]["taipei_day_pnl"][sl_tday] = -460.0
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": fill_ms,
+                "fill_ts_ms": fill_ms, "last_checked_ts_ms": last_chk,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            ledger["cross_1tick"]["pending"]["DOGE-USDT-SWAP"] = {
+                "inst_id": "DOGE-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": last_chk,
+                "eligible_from_ms": last_chk + M30, "last_checked_ts_ms": last_chk,
+                "expires_ms": bt + 24 * H1, "entry_px": 0.25, "tp_px": 0.23, "sl_px": 0.27,
+                "tick_sz": 0.0001, "est_notional_u": 2926.83,
+            }
+            self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", ledger)
+
+            def fake_hist(inst, start_ms, end_ms):
+                bars = []
+                t = last_chk + M30
+                while t <= end_ms - M30:
+                    if inst == "SOL-USDT-SWAP" and t == sl_bar_ms:
+                        bars.append([str(t), "101.0", "106.5", "100.0", "105.8", "10", "10", "1000", "1"])
+                    elif inst == "SOL-USDT-SWAP":
+                        bars.append([str(t), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"])
+                    else:
+                        bars.append([str(t), "0.20", "0.21", "0.19", "0.20", "10", "10", "1000", "1"])
+                    t += M30
+                return bars
+
+            audit = self.mod.reset_stale_halt(out_dir, "outage_recovered", now_bar_ms=bt, fetch_30m_history_fn=fake_hist)
+            self.assertEqual(audit["voided_count"], 0)
+            self.assertEqual(audit["backfill_settle_stats"]["closes"], 1)
+            self.assertEqual(audit["backfill_settle_stats"]["cancelled_daily_halt"], 1)
+            self.assertEqual(audit["affected_symbols"], ["DOGE-USDT-SWAP", "SOL-USDT-SWAP"])
+            self.assertEqual(audit["gap_window_ms"], [last_chk + M30, bt])
+
+            saved = json.loads((out_dir / "lb1_forward_ledger_state.json").read_text(encoding="utf-8"))
+            self.assertFalse(saved["cross_1tick"]["stale_gap_halted"])
+            self.assertNotIn("SOL-USDT-SWAP", saved["cross_1tick"]["open"])
+            self.assertNotIn("DOGE-USDT-SWAP", saved["cross_1tick"]["pending"])
+            self.assertLess(saved["cross_1tick"]["taipei_day_pnl"][sl_tday], -600.0)
+
+            trades = [json.loads(x) for x in (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(trades), 1)
+            self.assertEqual(trades[0]["reason"], "sl")
+            self.assertEqual(trades[0]["exit_ts_ms"], sl_bar_ms)
+
+    def test_16_reset_stale_halt_voids_uncovered_items_fail_closed(self):
+        """Per Risk Management #7313307998 & Strategy Group #7313301449:
+        If history-candles cannot cover the gap window during --reset-stale-halt,
+        active open/pending items must be removed as gap_void (exclude_from_stats=True),
+        never silently fast-forwarded.
+        """
+        bt = 1764547200000
+        fill_ms = bt - 72 * H1
+        last_chk = bt - 60 * H1
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            ledger = self.mod.empty_ledger()
+            ledger["last_settled_bar_ms"] = last_chk
+            ledger["cross_1tick"]["stale_gap_halted"] = True
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": fill_ms,
+                "fill_ts_ms": fill_ms, "last_checked_ts_ms": last_chk,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            ledger["cross_1tick"]["pending"]["AVAX-USDT-SWAP"] = {
+                "inst_id": "AVAX-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": last_chk,
+                "eligible_from_ms": last_chk + M30, "last_checked_ts_ms": last_chk,
+                "expires_ms": bt + 24 * H1, "entry_px": 40.0, "tp_px": 38.0, "sl_px": 42.0,
+                "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", ledger)
+
+            # Incomplete history: only returns last 10 hours (missing first 50h of gap)
+            def incomplete_hist(inst, start_ms, end_ms):
+                bars = []
+                t = bt - 10 * H1
+                while t <= end_ms - M30:
+                    bars.append([str(t), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"])
+                    t += M30
+                return bars
+
+            audit = self.mod.reset_stale_halt(out_dir, "history_unavailable", now_bar_ms=bt, fetch_30m_history_fn=incomplete_hist)
+            self.assertEqual(audit["voided_count"], 2)
+            self.assertEqual(audit["affected_symbols"], ["AVAX-USDT-SWAP", "SOL-USDT-SWAP"])
+            self.assertEqual(audit["gap_window_ms"], [last_chk + M30, bt])
+
+            saved = json.loads((out_dir / "lb1_forward_ledger_state.json").read_text(encoding="utf-8"))
+            self.assertFalse(saved["cross_1tick"]["stale_gap_halted"])
+            self.assertEqual(saved["cross_1tick"]["open"], {})
+            self.assertEqual(saved["cross_1tick"]["pending"], {})
+
+            trades = [json.loads(x) for x in (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(trades), 1)
+            self.assertEqual(trades[0]["inst_id"], "SOL-USDT-SWAP")
+            self.assertEqual(trades[0]["reason"], "gap_void")
+            self.assertTrue(trades[0]["exclude_from_stats"])
+            self.assertIsNone(trades[0]["net_ex_funding_u"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -129,6 +129,37 @@ def fetch_30m_recent(inst_id: str, limit: int = SETTLE_30M_LIMIT) -> List[List[A
     return public_get("market/candles", {"instId": inst_id, "bar": "30m", "limit": str(limit)})
 
 
+def fetch_30m_history_range(
+    inst_id: str,
+    start_ms: int,
+    end_ms: int,
+    max_pages: int = 30,
+) -> List[List[Any]]:
+    """Paginate OKX public 30m candles + history-candles backwards to cover [start_ms, end_ms]."""
+    rows = public_get("market/candles", {"instId": inst_id, "bar": "30m", "limit": "100"})
+    bars: Dict[int, List[Any]] = {}
+    for x in rows or []:
+        if len(x) >= 9 and str(x[8]) == "1":
+            bars[int(x[0])] = x
+    pages = 0
+    while bars and min(bars) > start_ms and pages < max_pages:
+        oldest = min(bars)
+        hist = public_get(
+            "market/history-candles",
+            {"instId": inst_id, "bar": "30m", "after": str(oldest), "limit": "100"},
+        )
+        pages += 1
+        if not hist:
+            break
+        old_n = len(bars)
+        for x in hist:
+            if len(x) >= 9 and str(x[8]) == "1":
+                bars[int(x[0])] = x
+        if len(bars) == old_n or len(hist) < 100:
+            break
+    return [bars[k] for k in sorted(bars) if k <= end_ms]
+
+
 def load_exclude_file(path: Optional[Path]) -> Set[str]:
     if not path:
         return set()
@@ -450,25 +481,156 @@ def empty_ledger() -> Dict[str, Any]:
     }
 
 
-def reset_stale_halt(out_dir: Path, reason: str, now_bar_ms: Optional[int] = None) -> Dict[str, Any]:
-    """Explicit auditable recovery from stale_gap_halted."""
+def reset_stale_halt(
+    out_dir: Path,
+    reason: str,
+    now_bar_ms: Optional[int] = None,
+    fetch_30m_history_fn: Optional[Callable[[str, int, int], List[List[Any]]]] = None,
+) -> Dict[str, Any]:
+    """Fail-closed auditable recovery from stale_gap_halted (v6):
+    1. Attempts to backfill missing 30m bars via OKX history-candles for all active symbols.
+    2. For any open position / pending order whose gap CANNOT be covered by history-candles,
+       marks it `gap_void` and removes it from the active ledger (never silently fast-forwarding
+       `last_checked_ts_ms` across an unchecked gap); voided open positions are logged to
+       `lb1_forward_trades.jsonl` with `reason="gap_void"` and `exclude_from_stats=True`.
+    3. Runs full chronological `settle_ledger` over the backfilled 30m bars for all covered items
+       (booking SL/TP exits, `taipei_day_pnl`, and `-600 U` daily-halt cancellations).
+    4. Writes a complete audit record including `gap_window_ms`, `affected_symbols`,
+       `backfill_settle_stats`, and `voided_items` to `lb1_forward_errors.jsonl`.
+    """
     ledger_path = out_dir / "lb1_forward_ledger_state.json"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else empty_ledger()
     reset_bar = int(now_bar_ms) if now_bar_ms is not None else (int(time.time() * 1000) // H4_MS) * H4_MS
+    prev_last_settled = ledger.get("last_settled_bar_ms")
+    hist_fn = fetch_30m_history_fn or fetch_30m_history_range
+
+    # Gather required history start per symbol across both modes
+    req_start_by_inst: Dict[str, int] = {}
+    affected_symbols_set: Set[str] = set()
+    earliest_req: Optional[int] = None
     for m in ("cross_1tick", "delay1bar"):
         ms = ledger[m]
+        for inst, pos in ms["open"].items():
+            affected_symbols_set.add(inst)
+            req_s = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"])) + M30_MS
+            req_start_by_inst[inst] = min(req_start_by_inst.get(inst, req_s), req_s)
+            earliest_req = req_s if earliest_req is None else min(earliest_req, req_s)
+        for inst, od in ms["pending"].items():
+            affected_symbols_set.add(inst)
+            req_s = int(od.get("last_checked_ts_ms", int(od["eligible_from_ms"]) - M30_MS)) + M30_MS
+            req_start_by_inst[inst] = min(req_start_by_inst.get(inst, req_s), req_s)
+            earliest_req = req_s if earliest_req is None else min(earliest_req, req_s)
+
+    gap_start_ms = earliest_req if earliest_req is not None else (int(prev_last_settled) if prev_last_settled is not None else reset_bar)
+    affected_symbols = sorted(affected_symbols_set)
+
+    # Phase A: Backfill 30m history per affected symbol
+    hist_bars_by_inst: Dict[str, List[List[Any]]] = {}
+    backfill_errors: List[Dict[str, Any]] = []
+    for inst in affected_symbols:
+        try:
+            raw = hist_fn(inst, req_start_by_inst[inst], reset_bar)
+            closed = sorted(
+                [r for r in (raw or []) if len(r) >= 9 and str(r[8]) == "1" and int(r[0]) <= reset_bar],
+                key=lambda x: int(x[0]),
+            )
+            hist_bars_by_inst[inst] = closed
+        except Exception as exc:
+            hist_bars_by_inst[inst] = []
+            backfill_errors.append({
+                "inst_id": inst,
+                "error_type": type(exc).__name__,
+                "error_msg": str(exc),
+            })
+
+    # Phase B: Fail-closed gap_void for any item whose gap is NOT covered by history
+    voided_items: List[Dict[str, Any]] = []
+    for m in ("cross_1tick", "delay1bar"):
+        ms = ledger[m]
+        for inst in sorted(list(ms["open"].keys())):
+            pos = ms["open"][inst]
+            last_chk = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"]))
+            req_s = last_chk + M30_MS
+            target_e = reset_bar - M30_MS
+            bars = hist_bars_by_inst.get(inst, [])
+            covered = (req_s > target_e) or (
+                bool(bars) and int(bars[0][0]) <= req_s and int(bars[-1][0]) >= target_e
+            )
+            if not covered:
+                void_info = {
+                    "mode": m,
+                    "item_type": "open",
+                    "inst_id": inst,
+                    "fill_ts_ms": pos["fill_ts_ms"],
+                    "last_checked_ts_ms": last_chk,
+                    "gap_window_ms": [req_s, reset_bar],
+                    "reason": "gap_void_uncovered_history",
+                }
+                voided_items.append(void_info)
+                append_trade_dedup(out_dir, ledger, {
+                    "mode": m,
+                    "inst_id": inst,
+                    "in_ex_usdc_286": pos.get("in_ex_usdc_286"),
+                    "signal_bar_ms": pos.get("bar_ms"),
+                    "fill_ts_ms": pos["fill_ts_ms"],
+                    "exit_ts_ms": reset_bar,
+                    "entry_px": pos["entry_px"],
+                    "exit_px": None,
+                    "reason": "gap_void",
+                    "exclude_from_stats": True,
+                    "gap_window_ms": [req_s, reset_bar],
+                    "net_ex_funding_u": None,
+                })
+                del ms["open"][inst]
+
+        for inst in sorted(list(ms["pending"].keys())):
+            od = ms["pending"][inst]
+            last_chk = int(od.get("last_checked_ts_ms", int(od["eligible_from_ms"]) - M30_MS))
+            req_s = last_chk + M30_MS
+            target_e = min(int(od["expires_ms"]), reset_bar) - M30_MS
+            bars = hist_bars_by_inst.get(inst, [])
+            covered = (req_s > target_e) or (
+                bool(bars) and int(bars[0][0]) <= req_s and int(bars[-1][0]) >= target_e
+            )
+            if not covered:
+                voided_items.append({
+                    "mode": m,
+                    "item_type": "pending",
+                    "inst_id": inst,
+                    "bar_ms": od.get("bar_ms"),
+                    "last_checked_ts_ms": last_chk,
+                    "gap_window_ms": [req_s, min(int(od["expires_ms"]), reset_bar)],
+                    "reason": "gap_void_uncovered_history",
+                })
+                del ms["pending"][inst]
+
         ms["stale_gap_halted"] = False
-        for pos in ms["open"].values():
-            pos["last_checked_ts_ms"] = max(int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"])), reset_bar - M30_MS)
-        for od in ms["pending"].values():
-            od["last_checked_ts_ms"] = max(int(od.get("last_checked_ts_ms", od["eligible_from_ms"] - M30_MS)), reset_bar - M30_MS)
+
+    # Phase C: Chronological backfill settlement for all covered items
+    settle_stats = settle_ledger(
+        ledger,
+        reset_bar,
+        lambda inst: hist_bars_by_inst.get(inst, []),
+        out_dir,
+        skip_downtime_check=True,
+    )
     ledger["last_settled_bar_ms"] = reset_bar
     atomic_write_json(ledger_path, ledger)
+
+    # Phase D: Full auditable record
     audit_rec = {
         "ts_utc": datetime.now(timezone.utc).isoformat(),
         "bar_ms": reset_bar,
         "stage": "stale_halt_manual_reset",
         "reason": str(reason),
+        "prev_last_settled_bar_ms": prev_last_settled,
+        "gap_window_ms": [gap_start_ms, reset_bar],
+        "gap_hours": round(max(0, reset_bar - gap_start_ms) / float(H1_MS), 2),
+        "affected_symbols": affected_symbols,
+        "backfill_settle_stats": settle_stats,
+        "voided_count": len(voided_items),
+        "voided_items": voided_items,
+        "backfill_errors": backfill_errors,
     }
     append_jsonl(out_dir / "lb1_forward_errors.jsonl", audit_rec)
     return audit_rec
@@ -501,6 +663,7 @@ def settle_ledger(
     now_bar_ms: int,
     fetch_30m_fn: Callable[[str], List[List[Any]]],
     out_dir: Path,
+    skip_downtime_check: bool = False,
 ) -> Dict[str, int]:
     """Chronological bar-by-bar 30m settlement across all active symbols for BOTH modes:
     - Uses per-item last_checked_ts_ms for gap checks (long-held >50h positions never false-halt).
@@ -520,7 +683,7 @@ def settle_ledger(
         if ms.get("stale_gap_halted"):
             continue
         has_active = bool(ms["open"] or ms["pending"])
-        if last_bar is not None and has_active and (now_bar_ms - int(last_bar)) > MAX_SAFE_GAP_MS:
+        if (not skip_downtime_check) and last_bar is not None and has_active and (now_bar_ms - int(last_bar)) > MAX_SAFE_GAP_MS:
             ms["stale_gap_halted"] = True
             stale_gaps += 1
             append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
@@ -915,7 +1078,7 @@ def run_one_cycle(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v5 (Public Read-Only)")
+    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v6 (Public Read-Only)")
     parser.add_argument("--out-dir", type=Path, default=Path("./lb1_forward_logs"))
     parser.add_argument("--ex286-file", type=Path, default=Path(__file__).resolve().parent / "ex_usdc_286_symbols.json")
     parser.add_argument("--exclude-file", type=Path, default=None)

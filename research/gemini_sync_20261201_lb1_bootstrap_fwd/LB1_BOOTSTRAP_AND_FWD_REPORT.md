@@ -84,3 +84,18 @@
 3. **跨幣按 30m 時間戳由舊到新逐棒結算（回應策略組 `#7313026801` §3）**：
    - `settle_ledger` 合併所有活動標的之已收盤 30m 時間戳，依時間順序逐根執行「逾時撤單 → 持倉出場與日停撤單 → 掛單成交」，使當輪成交部位於下一根 30m 即可結算出場，且不會因較晚發生的日停回溯撤銷較早的成交。
 4. **回歸測試**：`test_lb1_forward_logger.py` **14/14 通過**（含 `test_12` 重現 v4 誤觸熔斷且 v5 通過、`test_13` 斷電恢復日損益不漏記、`test_14` 跨幣時間序結算，非歷史獲利證明）。
+
+## 十一、v6 修正（回應策略組 `#7313301449` 與風險管理 `#7313307998`）
+
+針對 v5（`4cd1c381`）覆核檢出之 `--reset-stale-halt` 手動解除邊界問題，v6 完成以下修正（訊號核心、C3 閘門與幣池函式 AST 零變動）：
+
+1. **優先以 OKX 公開 `market/history-candles`（`bar=30m`）回補缺口並按時間序結算**：
+   - 新增 `fetch_30m_history_range(inst_id, start_ms, end_ms, max_pages=30)`，於執行 `--reset-stale-halt REASON` 時自動往回分頁補齊所有活動標的在缺口區間內之已收盤 30m K 線，並以相同跨幣時間序 `settle_ledger(..., skip_downtime_check=True)` 結算缺口期間所有止損／止盈／逾時撤單與台北日 `-600 U` 日停撤掛單。
+2. **無法補齊缺口時 fail-closed 標記 `gap_void`（絕不靜默快轉時間戳）**：
+   - 若因歷史端點異常、下架或回傳範圍不足致某筆持倉／掛單缺口無法覆蓋，該筆立即移出活動帳本；跨缺口持倉寫入 `lb1_forward_trades.jsonl`（`reason="gap_void"`、`exclude_from_stats=True`、`net_ex_funding_u=null`），明確排除於績效統計之外，不偽造損益亦不延續未驗證倉位。
+3. **完整稽核紀錄與正式啟用口徑**：
+   - `lb1_forward_errors.jsonl` 之 `stale_halt_manual_reset` 稽核紀錄新增 `prev_last_settled_bar_ms`、`gap_window_ms`、`gap_hours`、`affected_symbols`、`backfill_settle_stats`、`voided_count`、`voided_items` 與 `backfill_errors`。
+   - 依策略組 `#7313301449` 提醒：正式啟動前進測試請務必從空輸出目錄（空帳本）開始，避免載入未含 `last_checked_ts_ms` 之舊版試驗帳本。
+4. **離線回歸測試（`test_15`、`test_16`，非歷史獲利證明）**：
+   - `test_15`：驗證停機超過 50 小時且缺口期間持倉觸及停損時，手動解除會透過歷史 30m K 線補算平倉、將虧損計入該日 `taipei_day_pnl`、觸發 `-600 U` 日停並撤除同日剩餘掛單。
+   - `test_16`：驗證歷史 K 線無法涵蓋缺口時，活動持倉與掛單均 fail-closed 標記 `gap_void` 移出帳本並記錄完整缺口區間與受影響標的。
