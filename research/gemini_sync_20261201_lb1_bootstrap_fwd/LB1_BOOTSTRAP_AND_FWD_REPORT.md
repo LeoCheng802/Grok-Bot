@@ -74,3 +74,13 @@
    - 每輪摘要與平倉紀錄明標 `pnl_excludes_funding: True` 與 30m K 棒開盤歸日誤差說明。
 3. **幣池隔離紀錄去重（回應交易對 `#7312734916`）**：`lb1_forward_pool_changes.jsonl` 僅於 `added`/`removed` 非空或 `isolated_stablecoins` 集合變動時寫入。
 4. **回歸測試**：`test_lb1_forward_logger.py` **11/11 通過**（非歷史獲利證明）。
+
+## 七、`lb1_forward_paper_logger.py` v5 升級紀錄（回應 `#7313025538`、`#7313026801`）
+1. **長抱持倉（> 50 小時）不再誤觸停機缺口熔斷（回應策略組 `#7313026801` #2 與風險管理 `#7313025538` #2）**：
+   - 每筆 `open` 持倉與 `pending` 掛單改為維護 `last_checked_ts_ms`（每次掃過未觸發出場／成交之 30m K 線即推進），30m 缺口檢查改為對照 `oldest_30m > last_checked_ts_ms + 30m`（不再對照原始 `fill_ts_ms`），確保正常每 4H 運轉下即使持倉抱滿數週也不會誤觸 `stale_gap_halted`。
+   - 新增可稽核手動解除指令 `--reset-stale-halt REASON`（`reset_stale_halt`），解除時同步寫入 `stale_halt_manual_reset` 紀錄於 `lb1_forward_errors.jsonl`。
+2. **`taipei_day_pnl` 無條件與帳本持倉移除同步入帳（回應風險管理 `#7313025538` #1）**：
+   - 移除 `if wrote:` 條件，損益累加直接與帳本移除持倉綁在同一次原子存檔；`append_trade_dedup` 僅負責防止 `lb1_forward_trades.jsonl` 重複寫行，徹底消除極窄斷電視窗導致 `-600 U` 日停 fail-open 的風險。
+3. **跨幣按 30m 時間戳由舊到新逐棒結算（回應策略組 `#7313026801` §3）**：
+   - `settle_ledger` 合併所有活動標的之已收盤 30m 時間戳，依時間順序逐根執行「逾時撤單 → 持倉出場與日停撤單 → 掛單成交」，使當輪成交部位於下一根 30m 即可結算出場，且不會因較晚發生的日停回溯撤銷較早的成交。
+4. **回歸測試**：`test_lb1_forward_logger.py` **14/14 通過**（含 `test_12` 重現 v4 誤觸熔斷且 v5 通過、`test_13` 斷電恢復日損益不漏記、`test_14` 跨幣時間序結算，非歷史獲利證明）。

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v4.0)
-Per Strategy Group #7312733046, Risk Management #7312734587, and Pool Check #7312734916:
+"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v5.0)
+Per Strategy Group #7313026801 & Risk Management #7313025538:
   - STRICTLY READ-ONLY PUBLIC OKX API ONLY (zero private keys, zero orders, zero live interference).
   - Exact OPT01_Short_C3.py (sim_50k_v3) signal engine + tick-aligned TP/SL (floor to tick_sz).
   - Exact C3 BTC 4H EMA200 v3 gate: C3_HISTORY_BARS=1600, C3_MIN_WARMUP_BARS=1600, c3_history_short fail-closed.
   - Dynamic live-equivalent OKX SWAP pool + stablecoin_guard + --exclude-file + listTime + in_ex_usdc_286.
   - Dual parallel paper ledgers (cross_1tick & delay1bar) with:
+      * Chronological bar-by-bar 30m settlement across all active symbols (expire -> exit -> daily-halt cancel -> fill)
+      * Per-position & per-order last_checked_ts_ms for 30m gap detection (long-held >50h positions never false-halt)
+      * Explicit --reset-stale-halt REASON audit recovery command
+      * Unconditional taipei_day_pnl accounting coupled to ledger position removal + trade_key dedup on trades.jsonl
       * Immediate atomic save (.tmp + os.replace) right after settle_ledger BEFORE universe scan
-      * Unique trade_key (mode:inst_id:fill_ts_ms) deduplication (prevents duplicate trade logging on mid-cycle crash)
-      * Daily -600 U Taipei halt immediately cancels all remaining pending orders (matches OPT01 cancel_family_entries_on_daily_halt)
-      * Fail-closed 30m window gap detection (stale_gap_halted=True if downtime > 30m lookback window)
       * Explicit pnl_excludes_funding=True & 30m bar-open day-attribution disclosure
   - Honest User-Agent header; run on a separate machine/IP from live trading bots.
 """
@@ -80,7 +81,7 @@ DEFAULT_EXCLUDED_BASES: Set[str] = {
 }
 
 OKX_BASE = "https://www.okx.com/api/v5"
-USER_AGENT = "GrokBot-LB1-ForwardPaperLogger/4.0 (offline-public-research)"
+USER_AGENT = "GrokBot-LB1-ForwardPaperLogger/5.0 (offline-public-research)"
 
 _C3_DECISION_CACHE: Dict[int, Tuple[bool, str, Dict[str, Any]]] = {}
 
@@ -388,7 +389,6 @@ def taipei_day_str(ts_ms: int) -> str:
 
 
 def atomic_write_json(path: Path, data: Any) -> None:
-    """Atomic file write (.tmp + os.replace) to prevent partial state writes."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -421,7 +421,9 @@ def _load_existing_trade_keys(trades_path: Path) -> Set[str]:
 
 
 def append_trade_dedup(out_dir: Path, ledger: Dict[str, Any], rec: Dict[str, Any]) -> bool:
-    """Write closed trade with unique key (mode:inst_id:fill_ts_ms) deduplication."""
+    """Write closed trade with unique key (mode:inst_id:fill_ts_ms) deduplication.
+    Only guards file-line idempotency; ledger taipei_day_pnl updates happen unconditionally on position removal.
+    """
     trades_path = out_dir / "lb1_forward_trades.jsonl"
     tk = f"{rec['mode']}:{rec['inst_id']}:{rec['fill_ts_ms']}"
     rec["trade_key"] = tk
@@ -430,6 +432,8 @@ def append_trade_dedup(out_dir: Path, ledger: Dict[str, Any], rec: Dict[str, Any
     seen_mem = set(ledger.get("recorded_trade_keys") or [])
     seen_disk = _load_existing_trade_keys(trades_path)
     if tk in seen_mem or tk in seen_disk:
+        seen_mem.add(tk)
+        ledger["recorded_trade_keys"] = sorted(seen_mem)
         return False
     append_jsonl(trades_path, rec)
     seen_mem.add(tk)
@@ -444,6 +448,30 @@ def empty_ledger() -> Dict[str, Any]:
         "cross_1tick": {"pending": {}, "open": {}, "taipei_day_pnl": {}, "stale_gap_halted": False},
         "delay1bar": {"pending": {}, "open": {}, "taipei_day_pnl": {}, "stale_gap_halted": False},
     }
+
+
+def reset_stale_halt(out_dir: Path, reason: str, now_bar_ms: Optional[int] = None) -> Dict[str, Any]:
+    """Explicit auditable recovery from stale_gap_halted."""
+    ledger_path = out_dir / "lb1_forward_ledger_state.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else empty_ledger()
+    reset_bar = int(now_bar_ms) if now_bar_ms is not None else (int(time.time() * 1000) // H4_MS) * H4_MS
+    for m in ("cross_1tick", "delay1bar"):
+        ms = ledger[m]
+        ms["stale_gap_halted"] = False
+        for pos in ms["open"].values():
+            pos["last_checked_ts_ms"] = max(int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"])), reset_bar - M30_MS)
+        for od in ms["pending"].values():
+            od["last_checked_ts_ms"] = max(int(od.get("last_checked_ts_ms", od["eligible_from_ms"] - M30_MS)), reset_bar - M30_MS)
+    ledger["last_settled_bar_ms"] = reset_bar
+    atomic_write_json(ledger_path, ledger)
+    audit_rec = {
+        "ts_utc": datetime.now(timezone.utc).isoformat(),
+        "bar_ms": reset_bar,
+        "stage": "stale_halt_manual_reset",
+        "reason": str(reason),
+    }
+    append_jsonl(out_dir / "lb1_forward_errors.jsonl", audit_rec)
+    return audit_rec
 
 
 def check_portfolio_gate(mode_state: Dict[str, Any], inst_id: str, bar_ms: int) -> Tuple[bool, str]:
@@ -461,7 +489,6 @@ def check_portfolio_gate(mode_state: Dict[str, Any], inst_id: str, bar_ms: int) 
 
 
 def _cancel_pending_on_daily_halt(mode_state: Dict[str, Any], tday: str) -> int:
-    """Match OPT01 cancel_family_entries_on_daily_halt: cancel all pending entries when Taipei daily loss <= -600 U."""
     if float(mode_state["taipei_day_pnl"].get(tday, 0.0)) <= -DAILY_LOSS_LIMIT_U and mode_state["pending"]:
         n = len(mode_state["pending"])
         mode_state["pending"].clear()
@@ -475,10 +502,10 @@ def settle_ledger(
     fetch_30m_fn: Callable[[str], List[List[Any]]],
     out_dir: Path,
 ) -> Dict[str, int]:
-    """Settle open positions & pending orders for BOTH modes with:
-    - fail-closed 30m downtime gap detection (stale_gap_halted)
-    - daily -600 U halt cancelling remaining pending orders
-    - unique trade_key deduplication.
+    """Chronological bar-by-bar 30m settlement across all active symbols for BOTH modes:
+    - Uses per-item last_checked_ts_ms for gap checks (long-held >50h positions never false-halt).
+    - Updates taipei_day_pnl unconditionally whenever a position is removed from the ledger.
+    - Enforces chronological order: expire -> open exits + daily-halt cancel -> pending fills.
     """
     fills_count = 0
     closes_count = 0
@@ -513,14 +540,21 @@ def settle_ledger(
         needed_insts.update(ledger[m]["pending"].keys())
         needed_insts.update(ledger[m]["open"].keys())
 
-    bars_cache: Dict[str, List[List[Any]]] = {}
+    bars_by_inst: Dict[str, Dict[int, List[Any]]] = {}
+    oldest_by_inst: Dict[str, int] = {}
+    all_t30: Set[int] = set()
     for inst in sorted(needed_insts):
         try:
             raw30 = fetch_30m_fn(inst)
-            bars_cache[inst] = sorted(
+            closed30 = sorted(
                 [r for r in raw30 if len(r) >= 9 and str(r[8]) == "1"],
                 key=lambda x: int(x[0]),
             )
+            if closed30:
+                oldest_by_inst[inst] = int(closed30[0][0])
+                bmap = {int(r[0]): r for r in closed30}
+                bars_by_inst[inst] = bmap
+                all_t30.update(bmap.keys())
         except Exception as exc:
             settle_errors += 1
             append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
@@ -532,41 +566,83 @@ def settle_ledger(
                 "error_msg": str(exc),
             })
 
-    now_tday = taipei_day_str(now_bar_ms)
+    sorted_t30 = sorted(all_t30)
+
     for mode_name in ("cross_1tick", "delay1bar"):
         ms = ledger[mode_name]
         if ms.get("stale_gap_halted"):
             continue
 
-        # 1. Check 30m window coverage for open positions & settle SL/TP
-        for inst in list(ms["open"].keys()):
-            pos = ms["open"][inst]
-            bars30 = bars_cache.get(inst)
-            if not bars30:
+        # 1. Pre-check 30m window coverage against per-item last_checked_ts_ms (not original fill_ts_ms)
+        gap_hit = False
+        for inst, pos in ms["open"].items():
+            if inst not in oldest_by_inst:
                 continue
-            oldest_30m = int(bars30[0][0])
-            if oldest_30m > int(pos["fill_ts_ms"]) + M30_MS:
+            ref_checked = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"]))
+            if oldest_by_inst[inst] > ref_checked + M30_MS:
                 ms["stale_gap_halted"] = True
                 stale_gaps += 1
+                gap_hit = True
                 append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
                     "ts_utc": datetime.now(timezone.utc).isoformat(),
                     "bar_ms": now_bar_ms,
                     "mode": mode_name,
                     "inst_id": inst,
                     "stage": "stale_30m_gap_halted",
-                    "oldest_30m_ms": oldest_30m,
-                    "fill_ts_ms": pos["fill_ts_ms"],
-                    "error_msg": "Oldest fetched 30m bar is later than position fill_ts_ms+30m; ledger halted fail-closed.",
+                    "oldest_30m_ms": oldest_by_inst[inst],
+                    "last_checked_ts_ms": ref_checked,
+                    "error_msg": "Oldest fetched 30m bar is later than position last_checked_ts_ms+30m; ledger halted fail-closed.",
                 })
                 break
-            for r in bars30:
-                t30 = int(r[0])
-                if t30 <= pos["fill_ts_ms"]:
+        if gap_hit:
+            continue
+
+        for inst, od in ms["pending"].items():
+            if inst not in oldest_by_inst:
+                continue
+            ref_checked = int(od.get("last_checked_ts_ms", int(od["eligible_from_ms"]) - M30_MS))
+            if oldest_by_inst[inst] > ref_checked + M30_MS:
+                ms["stale_gap_halted"] = True
+                stale_gaps += 1
+                gap_hit = True
+                append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
+                    "ts_utc": datetime.now(timezone.utc).isoformat(),
+                    "bar_ms": now_bar_ms,
+                    "mode": mode_name,
+                    "inst_id": inst,
+                    "stage": "stale_30m_gap_halted",
+                    "oldest_30m_ms": oldest_by_inst[inst],
+                    "last_checked_ts_ms": ref_checked,
+                    "error_msg": "Oldest fetched 30m bar is later than pending last_checked_ts_ms+30m; ledger halted fail-closed.",
+                })
+                break
+        if gap_hit:
+            continue
+
+        # 2. Chronological bar-by-bar processing across all active symbols
+        for t30 in sorted_t30:
+            tday = taipei_day_str(t30)
+
+            # 2a. Expire pending orders whose TTL elapsed at t30
+            for inst in list(ms["pending"].keys()):
+                if t30 >= int(ms["pending"][inst]["expires_ms"]):
+                    del ms["pending"][inst]
+                    expired_count += 1
+
+            # 2b. Settle open positions at t30 (SL first on same-bar collision)
+            for inst in sorted(list(ms["open"].keys())):
+                pos = ms["open"][inst]
+                r = bars_by_inst.get(inst, {}).get(t30)
+                if r is None:
+                    continue
+                last_chk = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"]))
+                if t30 <= last_chk:
                     continue
                 o, h, l = float(r[1]), float(r[2]), float(r[3])
                 slh = h >= pos["sl_px"]
                 tph = l <= pos["tp_px"]
                 if not slh and not tph:
+                    pos["last_checked_ts_ms"] = t30
                     continue
                 if slh:
                     epx = (o if o >= pos["sl_px"] else pos["sl_px"]) * (1.0 + SLIP_MKT)
@@ -579,8 +655,9 @@ def settle_ledger(
                 xf = nt * (epx / pos["entry_px"]) * TAKER_FEE
                 gross = nt * (pos["entry_px"] - epx) / pos["entry_px"]
                 net_ex_fund = gross - ef - xf
-                tday = taipei_day_str(t30)
-                wrote = append_trade_dedup(out_dir, ledger, {
+                # Unconditional ledger PnL accounting coupled with position removal
+                ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
+                append_trade_dedup(out_dir, ledger, {
                     "mode": mode_name,
                     "inst_id": inst,
                     "in_ex_usdc_286": pos["in_ex_usdc_286"],
@@ -592,65 +669,36 @@ def settle_ledger(
                     "reason": reason,
                     "net_ex_funding_u": round(net_ex_fund, 4),
                 })
-                if wrote:
-                    ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
-                    closes_count += 1
                 del ms["open"][inst]
-                # If closing this trade pushed today's Taipei PnL <= -600 U, cancel remaining pending entries
-                if tday == now_tday:
-                    cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, now_tday)
-                break
+                closes_count += 1
+                cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, tday)
 
-        if ms.get("stale_gap_halted"):
-            continue
+            # 2c. If daily halt already active for tday, cancel remaining pending before fills
+            cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, tday)
 
-        # Also check if already at daily halt before allowing pending orders to fill
-        cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, now_tday)
-
-        # 2. Settle pending orders (fill or 24h expire)
-        for inst in list(ms["pending"].keys()):
-            od = ms["pending"][inst]
-            bars30 = bars_cache.get(inst)
-            if not bars30:
-                if now_bar_ms >= od["expires_ms"]:
-                    del ms["pending"][inst]
-                    expired_count += 1
-                continue
-            oldest_30m = int(bars30[0][0])
-            if oldest_30m > int(od["eligible_from_ms"]):
-                ms["stale_gap_halted"] = True
-                stale_gaps += 1
-                append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
-                    "ts_utc": datetime.now(timezone.utc).isoformat(),
-                    "bar_ms": now_bar_ms,
-                    "mode": mode_name,
-                    "inst_id": inst,
-                    "stage": "stale_30m_gap_halted",
-                    "oldest_30m_ms": oldest_30m,
-                    "eligible_from_ms": od["eligible_from_ms"],
-                    "error_msg": "Oldest fetched 30m bar is later than pending eligible_from_ms; ledger halted fail-closed.",
-                })
-                break
-            min_ts = od["eligible_from_ms"]
-            exp_ms = od["expires_ms"]
-            thresh = od["entry_px"] + od["tick_sz"] * (1.0 - 1e-9)
-            filled_bar = None
-            for r in bars30:
-                t30 = int(r[0])
-                if t30 < min_ts or t30 >= exp_ms:
+            # 2d. Process pending fills at t30
+            for inst in sorted(list(ms["pending"].keys())):
+                if inst not in ms["pending"]:
                     continue
-                if float(r[2]) >= thresh:
-                    filled_bar = r
-                    break
-            if filled_bar is not None:
-                t30 = int(filled_bar[0])
-                h = float(filled_bar[2])
+                od = ms["pending"][inst]
+                r = bars_by_inst.get(inst, {}).get(t30)
+                if r is None:
+                    continue
+                last_chk = int(od.get("last_checked_ts_ms", int(od["eligible_from_ms"]) - M30_MS))
+                if t30 < int(od["eligible_from_ms"]) or t30 <= last_chk or t30 >= int(od["expires_ms"]):
+                    continue
+                thresh = od["entry_px"] + od["tick_sz"] * (1.0 - 1e-9)
+                h = float(r[2])
+                if h < thresh:
+                    od["last_checked_ts_ms"] = t30
+                    continue
+                # Filled at t30
                 if h >= od["sl_px"]:
                     epx = od["sl_px"] * (1.0 + SLIP_MKT)
                     nt = float(od["est_notional_u"])
                     net_ex_fund = nt * (od["entry_px"] - epx) / od["entry_px"] - nt * MAKER_FEE - nt * (epx / od["entry_px"]) * TAKER_FEE
-                    tday = taipei_day_str(t30)
-                    wrote = append_trade_dedup(out_dir, ledger, {
+                    ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
+                    append_trade_dedup(out_dir, ledger, {
                         "mode": mode_name,
                         "inst_id": inst,
                         "in_ex_usdc_286": od["in_ex_usdc_286"],
@@ -662,24 +710,24 @@ def settle_ledger(
                         "reason": "same_bar_sl",
                         "net_ex_funding_u": round(net_ex_fund, 4),
                     })
-                    if wrote:
-                        ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
-                        closes_count += 1
                     del ms["pending"][inst]
                     fills_count += 1
-                    if tday == now_tday:
-                        cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, now_tday)
-                        if float(ms["taipei_day_pnl"].get(now_tday, 0.0)) <= -DAILY_LOSS_LIMIT_U:
-                            break
+                    closes_count += 1
+                    cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, tday)
                 else:
                     od_open = dict(od)
                     od_open["fill_ts_ms"] = t30
+                    od_open["last_checked_ts_ms"] = t30
                     ms["open"][inst] = od_open
                     del ms["pending"][inst]
                     fills_count += 1
-            elif now_bar_ms >= exp_ms:
+
+        # 3. Expire any pending orders past now_bar_ms even if no 30m bars were returned
+        for inst in list(ms["pending"].keys()):
+            if now_bar_ms >= int(ms["pending"][inst]["expires_ms"]):
                 del ms["pending"][inst]
                 expired_count += 1
+        cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, taipei_day_str(now_bar_ms))
 
     ledger["last_settled_bar_ms"] = now_bar_ms
     return {
@@ -709,13 +757,13 @@ def run_one_cycle(
     extra_excl = load_exclude_file(exclude_file)
     excluded_bases = set(DEFAULT_EXCLUDED_BASES) | extra_excl
 
-    # Step 1: Load, settle, and IMMEDIATELY atomically persist ledger BEFORE any universe/scan API calls
+    # Step 1: Load, settle chronologically, and IMMEDIATELY atomically persist ledger
     ledger_path = out_dir / "lb1_forward_ledger_state.json"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else empty_ledger()
     settle_stats = settle_ledger(ledger, current_bar_ms, fetch_30m_fn, out_dir)
     atomic_write_json(ledger_path, ledger)
 
-    # Step 2: Check C3 & fetch dynamic pool (protected with explicit error logging)
+    # Step 2: Check C3 & fetch dynamic pool
     c3_ok, c3_reason, c3_info = c3_check_fn(current_bar_ms)
     fetch_error_count = 0
     universe: List[Dict[str, Any]] = []
@@ -803,11 +851,13 @@ def run_one_cycle(
             ok_g, reason_g = check_portfolio_gate(ledger[mode_name], inst, bt)
             gate_result[mode_name] = {"accepted": ok_g, "reason": reason_g}
             if ok_g:
+                elig_ms = bt + offset_ms
                 ledger[mode_name]["pending"][inst] = {
                     "inst_id": inst,
                     "in_ex_usdc_286": inst in ex286_set,
                     "bar_ms": bt,
-                    "eligible_from_ms": bt + offset_ms,
+                    "eligible_from_ms": elig_ms,
+                    "last_checked_ts_ms": elig_ms - M30_MS,
                     "expires_ms": bt + TTL_HOURS * H1_MS,
                     "entry_px": sig["entry_px"],
                     "tp_px": sig["tp_px"],
@@ -865,14 +915,20 @@ def run_one_cycle(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v4 (Public Read-Only)")
+    parser = argparse.ArgumentParser(description="L-B1 Offline Forward-Test Paper Logger v5 (Public Read-Only)")
     parser.add_argument("--out-dir", type=Path, default=Path("./lb1_forward_logs"))
     parser.add_argument("--ex286-file", type=Path, default=Path(__file__).resolve().parent / "ex_usdc_286_symbols.json")
     parser.add_argument("--exclude-file", type=Path, default=None)
+    parser.add_argument("--reset-stale-halt", type=str, default=None, help="Auditable manual reset of stale_gap_halted with reason")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--settle-only", action="store_true")
     parser.add_argument("--loop", action="store_true")
     args = parser.parse_args()
+
+    if args.reset_stale_halt:
+        rec = reset_stale_halt(args.out_dir, args.reset_stale_halt)
+        print(json.dumps(rec, ensure_ascii=False))
+        return
 
     ex286_set: Set[str] = set()
     if args.ex286_file.is_file():

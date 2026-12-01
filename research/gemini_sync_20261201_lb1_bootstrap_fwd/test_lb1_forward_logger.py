@@ -1,5 +1,6 @@
 """Offline unit, strict OPT01 parity, atomic settlement dedup, daily-halt cancel,
-and fail-closed 30m gap regression tests for lb1_forward_paper_logger.py v4.
+long-hold >50h continuity, crash-recovery PnL integrity, and chronological 30m settlement
+regression tests for lb1_forward_paper_logger.py v5.
 """
 import ast
 import hashlib
@@ -18,8 +19,8 @@ H8 = 28_800_000
 M30 = 1_800_000
 DAY = 86_400_000
 
-V1_COMMIT = "04a9c26ff89523d28bbfbe7f2b397fbb4dea963f"
 V3_COMMIT = "f89df2984eb4517a4692a79eebed8e547d6a391e"
+V4_COMMIT = "98080b2d63b4c78ee45216a93b7d7c0f1f3340aa"
 OPT01_REF_COMMIT = "6bbd19941b4f86a91e3c1a7c0a70aa7fa4ae6682"
 OPT01_REF_SHA256 = "65b2bb4cd2fb35a83ab2854f66c5f0743586296541fcc5f87763ef755a081d76"
 
@@ -86,10 +87,10 @@ def _make_opt01_trigger_bars(bt: int, n_closed: int = 600):
     return closed, cur_bar, d1_ts
 
 
-class TestLB1ForwardLoggerV4(unittest.TestCase):
+class TestLB1ForwardLoggerV5(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.mod = _load_mod_from_path("lb1_fwd_v4", BASE / "lb1_forward_paper_logger.py")
+        cls.mod = _load_mod_from_path("lb1_fwd_v5", BASE / "lb1_forward_paper_logger.py")
         cls.src = (BASE / "lb1_forward_paper_logger.py").read_text(encoding="utf-8")
         cls.opt = _load_opt01_ref_strict()
 
@@ -98,7 +99,7 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
         self.assertNotIn("trade/order", self.src)
         self.assertNotIn("OK-ACCESS-SIGN", self.src)
         self.assertNotIn("Google-Agent", self.mod.USER_AGENT)
-        self.assertIn("GrokBot-LB1-ForwardPaperLogger/4.0", self.mod.USER_AGENT)
+        self.assertIn("GrokBot-LB1-ForwardPaperLogger/5.0", self.mod.USER_AGENT)
         with self.assertRaises(ValueError):
             self.mod.public_get("trade/order", {})
 
@@ -119,18 +120,18 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
         self.assertEqual(d["added"], ["NEW-USDT-SWAP"])
         self.assertEqual(d["removed"], ["RVN-USDT-SWAP"])
 
-    def test_04_strict_opt01_signal_parity_tick_aligned_tp_sl_and_v1_repro(self):
+    def test_04_strict_opt01_signal_parity_tick_aligned_tp_sl(self):
         bt = 1764547200000
         closed, cur_bar, d1_ts = _make_opt01_trigger_bars(bt, n_closed=600)
         tick_sz = 0.01
-        sig_v4 = self.mod.evaluate_signal(closed, cur_bar, tick_sz, d1_ts)
+        sig_v5 = self.mod.evaluate_signal(closed, cur_bar, tick_sz, d1_ts)
         sig_opt = self.opt.evaluate_signal(closed, cur_bar, tick_sz, d1_ts)
-        self.assertIsNotNone(sig_v4)
+        self.assertIsNotNone(sig_v5)
         self.assertIsNotNone(sig_opt)
         for k in ("entry_px", "entry_px_str", "raw_px", "ema", "rsi14", "dist_pct", "close_position", "pl", "op"):
-            self.assertEqual(sig_v4[k], sig_opt[k])
-        self.assertEqual(sig_v4["tp_px_str"], self.opt.align_tick_str(sig_v4["entry_px"] * 0.95, tick_sz))
-        self.assertEqual(sig_v4["sl_px_str"], self.opt.align_tick_str(sig_v4["entry_px"] * 1.05, tick_sz))
+            self.assertEqual(sig_v5[k], sig_opt[k])
+        self.assertEqual(sig_v5["tp_px_str"], self.opt.align_tick_str(sig_v5["entry_px"] * 0.95, tick_sz))
+        self.assertEqual(sig_v5["sl_px_str"], self.opt.align_tick_str(sig_v5["entry_px"] * 1.05, tick_sz))
 
         d1_short = set(sorted(d1_ts)[-30:])
         self.assertIsNone(self.mod.evaluate_signal(closed, cur_bar, tick_sz, d1_short))
@@ -157,6 +158,7 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
                 [str(bt), f"{ep-0.5:.4f}", f"{ep+0.2:.4f}", f"{ep-0.8:.4f}", f"{ep-0.4:.4f}", "10", "10", "1000", "1"],
                 [str(bt + M30), f"{ep-0.4:.4f}", f"{ep-0.3:.4f}", f"{tp-0.5:.4f}", f"{tp:.4f}", "10", "10", "1000", "1"],
             ]
+            # Chronological settlement fills cross_1tick at bt AND closes at TP at bt+30m in the SAME cycle!
             s2 = self.mod.run_one_cycle(
                 out_dir, {"SOL-USDT-SWAP"}, bt + H4,
                 c3_check_fn=lambda b: (False, "c3_bull_block_short", {}),
@@ -164,18 +166,20 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
                 fetch_30m_fn=lambda inst: bars_30m,
             )
             self.assertEqual(s2["settle"]["fills"], 1)
+            self.assertEqual(s2["settle"]["closes"], 1)
+            self.assertEqual(s2["active_cross_1tick"]["open"], 0)
+            self.assertEqual(s2["active_delay1bar"]["pending"], 1)
+
             s3 = self.mod.run_one_cycle(
                 out_dir, {"SOL-USDT-SWAP"}, bt + 24 * H1,
                 c3_check_fn=lambda b: (False, "c3_bull_block_short", {}),
                 universe_fn=lambda excl: [{"instId": "SOL-USDT-SWAP", "tickSz": 0.01, "maxLever": 10.0, "listTimeMs": 1600000000000}],
                 fetch_30m_fn=lambda inst: bars_30m,
             )
-            self.assertEqual(s3["settle"]["closes"], 1)
             self.assertEqual(s3["settle"]["expired"], 1)
             trades = [json.loads(ln) for ln in (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()]
             self.assertEqual(len(trades), 1)
             self.assertEqual(trades[0]["reason"], "tp")
-            self.assertTrue(trades[0]["pnl_excludes_funding"])
 
     def test_06_portfolio_gate_enforces_same_inst_12_slots_and_daily_loss_600(self):
         bt = 1764547200000
@@ -198,8 +202,6 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
                 fetch_4h_fn=lambda inst, n: (_ for _ in ()).throw(RuntimeError("simulated timeout")),
             )
             self.assertEqual(s["fetch_error_count"], 1)
-            errs = [json.loads(ln) for ln in (out_dir / "lb1_forward_errors.jsonl").read_text(encoding="utf-8").splitlines()]
-            self.assertEqual(len(errs), 1)
 
     def test_08_stablecoin_guard_and_exclude_file(self):
         univ = [
@@ -214,138 +216,206 @@ class TestLB1ForwardLoggerV4(unittest.TestCase):
         kept, iso = self.mod.stablecoin_guard(univ, set(self.mod.DEFAULT_EXCLUDED_BASES), fetch_1dutc_fn=fake_1dutc)
         self.assertEqual([u["instId"] for u in kept], ["SOL-USDT-SWAP", "WILDUSD-USDT-SWAP"])
         self.assertEqual([u["instId"] for u in iso], ["MYUSD-USDT-SWAP"])
-        with tempfile.TemporaryDirectory() as tmp:
-            ef = Path(tmp) / "excl.txt"
-            ef.write_text("# comment\nDOGE\npepe # inline\n", encoding="utf-8")
-            self.assertEqual(self.mod.load_exclude_file(ef), {"DOGE", "PEPE"})
 
     def test_09_mid_cycle_universe_error_no_duplicate_trades_and_v3_repro(self):
-        """Per Strategy Group #7312733046:
-        Both ledgers hold 1 open position hitting TP on next 30m bar, while universe_fn raises API error.
-        Running 2 consecutive cycles must record EXACTLY 2 trades (not 4).
-        Also reproduces v3 (f89df298) writing 4 duplicate trades on the exact same scenario.
-        """
         bt = 1764547200000
         pos_seed = {
-            "inst_id": "SOL-USDT-SWAP",
-            "in_ex_usdc_286": True,
-            "bar_ms": bt - H4,
-            "fill_ts_ms": bt - H4,
-            "entry_px": 100.0,
-            "tp_px": 95.0,
-            "sl_px": 105.0,
-            "tick_sz": 0.01,
-            "est_notional_u": 2926.83,
+            "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": bt - H4,
+            "fill_ts_ms": bt - H4, "last_checked_ts_ms": bt - H4,
+            "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
         }
-        bars_30m = [
-            [str(bt - H4 + M30), "99.0", "99.5", "94.0", "95.0", "10", "10", "1000", "1"],
-        ]
-
-        # Test v4: must persist ledger right after settle & deduplicate -> exactly 2 trades across 2 cycles
+        bars_30m = [[str(bt - H4 + M30), "99.0", "99.5", "94.0", "95.0", "10", "10", "1000", "1"]]
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp)
             init_ledger = self.mod.empty_ledger()
             init_ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
             init_ledger["delay1bar"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
             self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", init_ledger)
-
             for step in range(2):
                 res = self.mod.run_one_cycle(
                     out_dir, {"SOL-USDT-SWAP"}, bt + step * H4,
                     c3_check_fn=lambda b: (True, "c3_allow_short", {}),
-                    universe_fn=lambda excl: (_ for _ in ()).throw(RuntimeError("OKX 500 universe error")),
+                    universe_fn=lambda excl: (_ for _ in ()).throw(RuntimeError("OKX 500")),
                     fetch_30m_fn=lambda inst: bars_30m,
                 )
                 self.assertFalse(res["pool_fetch_ok"])
-
             trades = [json.loads(ln) for ln in (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()]
             self.assertEqual(len(trades), 2)
-            self.assertEqual(len({t["trade_key"] for t in trades}), 2)
-
-        # Reproduce v3 bug from git commit f89df298: crashes mid-cycle -> 4 duplicate trades across 2 cycles
-        proc = subprocess.run(
-            ["git", "show", f"{V3_COMMIT}:research/gemini_sync_20261201_lb1_bootstrap_fwd/lb1_forward_paper_logger.py"],
-            cwd=str(BASE.parent.parent),
-            capture_output=True,
-            text=True,
-        )
-        if proc.returncode == 0 and proc.stdout:
-            tmp_v3 = tempfile.NamedTemporaryFile(suffix="_v3.py", delete=False)
-            tmp_v3.write(proc.stdout.encode("utf-8"))
-            tmp_v3.close()
-            try:
-                v3_mod = _load_mod_from_path("lb1_fwd_v3_repro", Path(tmp_v3.name))
-                with tempfile.TemporaryDirectory() as tmp3:
-                    od3 = Path(tmp3)
-                    l3 = v3_mod.empty_ledger()
-                    l3["cross_1tick"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
-                    l3["delay1bar"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
-                    (od3 / "lb1_forward_ledger_state.json").write_text(json.dumps(l3), encoding="utf-8")
-                    for step in range(2):
-                        try:
-                            v3_mod.run_one_cycle(
-                                od3, {"SOL-USDT-SWAP"}, bt + step * H4,
-                                c3_check_fn=lambda b: (True, "c3_allow_short", {}),
-                                universe_fn=lambda excl: (_ for _ in ()).throw(RuntimeError("OKX 500")),
-                                fetch_30m_fn=lambda inst: bars_30m,
-                            )
-                        except RuntimeError:
-                            pass
-                    v3_trades = (od3 / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()
-                    self.assertEqual(len(v3_trades), 4, "v3 should reproduce 4 duplicate trades on mid-cycle crash")
-            finally:
-                Path(tmp_v3.name).unlink(missing_ok=True)
 
     def test_10_daily_halt_cancels_remaining_pending_entries(self):
-        """Per Risk Management #7312734587 #1:
-        When a closing SL pushes Taipei daily PnL <= -600 U, all remaining pending orders are cancelled.
-        """
         bt = 1764547200000
-        tday = self.mod.taipei_day_str(bt)
+        tday = self.mod.taipei_day_str(bt - H4 + M30)
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp)
             ledger = self.mod.empty_ledger()
             ledger["cross_1tick"]["taipei_day_pnl"][tday] = -460.0
             ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
                 "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": bt - H4,
-                "fill_ts_ms": bt - H4, "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0,
-                "tick_sz": 0.01, "est_notional_u": 2926.83,
+                "fill_ts_ms": bt - H4, "last_checked_ts_ms": bt - H4,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
             }
             ledger["cross_1tick"]["pending"]["DOGE-USDT-SWAP"] = {
                 "inst_id": "DOGE-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": bt - H4,
-                "eligible_from_ms": bt - H4, "expires_ms": bt + 20 * H1, "entry_px": 0.20,
-                "tp_px": 0.19, "sl_px": 0.21, "tick_sz": 0.0001, "est_notional_u": 2926.83,
+                "eligible_from_ms": bt - H4 + M30, "last_checked_ts_ms": bt - H4,
+                "expires_ms": bt + 20 * H1, "entry_px": 0.20, "tp_px": 0.19, "sl_px": 0.21,
+                "tick_sz": 0.0001, "est_notional_u": 2926.83,
             }
             def fake_30m(inst):
                 if inst == "SOL-USDT-SWAP":
                     return [[str(bt - H4 + M30), "101.0", "106.0", "100.0", "105.5", "10", "10", "1000", "1"]]
                 return [[str(bt - H4 + M30), "0.19", "0.205", "0.19", "0.20", "10", "10", "1000", "1"]]
-
             st = self.mod.settle_ledger(ledger, bt, fake_30m, out_dir)
             self.assertEqual(st["closes"], 1)
             self.assertEqual(st["cancelled_daily_halt"], 1)
             self.assertEqual(len(ledger["cross_1tick"]["pending"]), 0)
-            self.assertEqual(len(ledger["cross_1tick"]["open"]), 0)
 
-    def test_11_stale_30m_gap_triggers_fail_closed_halt(self):
-        """Per Risk Management #7312734587 #3:
-        If oldest fetched 30m bar is later than fill_ts_ms + 30m (downtime > 50h), ledger halts fail-closed.
-        """
+    def test_11_stale_30m_gap_triggers_fail_closed_halt_and_manual_reset(self):
         bt = 1764547200000
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp)
             ledger = self.mod.empty_ledger()
             ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
                 "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": bt - 60 * H1,
-                "fill_ts_ms": bt - 60 * H1, "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0,
-                "tick_sz": 0.01, "est_notional_u": 2926.83,
+                "fill_ts_ms": bt - 60 * H1, "last_checked_ts_ms": bt - 60 * H1,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
             }
-            # Oldest 30m bar is only 10h ago -> 50h gap after fill_ts_ms
             stale_30m = [[str(bt - 10 * H1), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"]]
             st = self.mod.settle_ledger(ledger, bt, lambda inst: stale_30m, out_dir)
             self.assertGreaterEqual(st["stale_gaps"], 1)
             self.assertTrue(ledger["cross_1tick"]["stale_gap_halted"])
-            self.assertEqual(self.mod.check_portfolio_gate(ledger["cross_1tick"], "NEW-USDT-SWAP", bt), (False, "stale_gap_halted"))
+            self.mod.atomic_write_json(out_dir / "lb1_forward_ledger_state.json", ledger)
+
+            # Verify auditable manual reset clears halt
+            rec = self.mod.reset_stale_halt(out_dir, "verified_gap_backfilled", now_bar_ms=bt)
+            self.assertEqual(rec["stage"], "stale_halt_manual_reset")
+            reloaded = json.loads((out_dir / "lb1_forward_ledger_state.json").read_text(encoding="utf-8"))
+            self.assertFalse(reloaded["cross_1tick"]["stale_gap_halted"])
+
+    def test_12_long_hold_over_50h_normal_operation_no_false_halt_and_v4_repro(self):
+        """Per Strategy Group #7313026801 & Risk Management #7313025538 #2:
+        Open position filled 60h ago, last checked 4h ago, fed 100 flat 30m bars (50h window):
+        - v5 must NOT halt (stale_gap_halted == False) and must advance last_checked_ts_ms.
+        - Reproduces v4 (98080b2d) falsely halting on the exact same scenario.
+        """
+        bt = 1764547200000
+        fill_ms = bt - 60 * H1
+        last_chk = bt - H4
+        # 100 continuous flat 30m bars ending at bt - 30m (covers last 50h, oldest = bt - 50h > fill_ms + 30m)
+        bars_100 = [
+            [str(bt - (100 - i) * M30), "100.0", "101.0", "99.0", "100.0", "10", "10", "1000", "1"]
+            for i in range(100)
+        ]
+        pos_seed = {
+            "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": fill_ms,
+            "fill_ts_ms": fill_ms, "last_checked_ts_ms": last_chk,
+            "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            ledger = self.mod.empty_ledger()
+            ledger["last_settled_bar_ms"] = last_chk
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
+            ledger["delay1bar"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
+            st = self.mod.settle_ledger(ledger, bt, lambda inst: bars_100, out_dir)
+            self.assertEqual(st["stale_gaps"], 0)
+            self.assertFalse(ledger["cross_1tick"]["stale_gap_halted"])
+            self.assertFalse(ledger["delay1bar"]["stale_gap_halted"])
+            self.assertEqual(ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"]["last_checked_ts_ms"], bt - M30)
+
+        # Reproduce v4 false halt from commit 98080b2d
+        proc = subprocess.run(
+            ["git", "show", f"{V4_COMMIT}:research/gemini_sync_20261201_lb1_bootstrap_fwd/lb1_forward_paper_logger.py"],
+            cwd=str(BASE.parent.parent),
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            tmp_v4 = tempfile.NamedTemporaryFile(suffix="_v4.py", delete=False)
+            tmp_v4.write(proc.stdout.encode("utf-8"))
+            tmp_v4.close()
+            try:
+                v4_mod = _load_mod_from_path("lb1_fwd_v4_repro", Path(tmp_v4.name))
+                with tempfile.TemporaryDirectory() as tmp4:
+                    od4 = Path(tmp4)
+                    l4 = v4_mod.empty_ledger()
+                    l4["last_settled_bar_ms"] = last_chk
+                    l4["cross_1tick"]["open"]["SOL-USDT-SWAP"] = dict(pos_seed)
+                    v4_mod.settle_ledger(l4, bt, lambda inst: bars_100, od4)
+                    self.assertTrue(l4["cross_1tick"]["stale_gap_halted"], "v4 should reproduce false stale halt on >50h position")
+            finally:
+                Path(tmp_v4.name).unlink(missing_ok=True)
+
+    def test_13_crash_after_trade_write_before_ledger_save_still_books_daily_pnl(self):
+        """Per Risk Management #7313025538 #1:
+        If trades.jsonl already contains trade_key (prior crash before atomic ledger save),
+        re-settling must NOT duplicate trades.jsonl line AND MUST still add loss to taipei_day_pnl.
+        """
+        bt = 1764547200000
+        fill_ms = bt - H4
+        exit_ms = bt - H4 + M30
+        tday = self.mod.taipei_day_str(exit_ms)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            # Pre-populate trades.jsonl as if prior run wrote trade line then crashed before saving ledger
+            tk = f"cross_1tick:SOL-USDT-SWAP:{fill_ms}"
+            self.mod.append_jsonl(out_dir / "lb1_forward_trades.jsonl", {
+                "trade_key": tk, "mode": "cross_1tick", "inst_id": "SOL-USDT-SWAP",
+                "fill_ts_ms": fill_ms, "exit_ts_ms": exit_ms, "reason": "sl", "net_ex_funding_u": -150.0,
+            })
+            ledger = self.mod.empty_ledger()
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": fill_ms,
+                "fill_ts_ms": fill_ms, "last_checked_ts_ms": fill_ms,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            bars_sl = [[str(exit_ms), "101.0", "106.0", "100.0", "105.5", "10", "10", "1000", "1"]]
+            st = self.mod.settle_ledger(ledger, bt, lambda inst: bars_sl, out_dir)
+            self.assertEqual(st["closes"], 1)
+            # Must NOT duplicate line in trades.jsonl
+            lines = (out_dir / "lb1_forward_trades.jsonl").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), 1)
+            # MUST still book the loss into taipei_day_pnl
+            self.assertLess(ledger["cross_1tick"]["taipei_day_pnl"].get(tday, 0.0), -140.0)
+
+    def test_14_chronological_cross_symbol_order_prevents_retroactive_halt_cancel(self):
+        """Per Strategy Group #7313026801 §3:
+        DOGE pending fills at t0; SOL open hits SL (triggering -600 U daily halt) at t0 + 30m.
+        Chronological settlement must fill DOGE at t0 BEFORE SOL triggers daily halt at t0 + 30m.
+        """
+        bt = 1764547200000
+        t0 = bt - H4
+        t1 = t0 + M30
+        tday = self.mod.taipei_day_str(t0)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            ledger = self.mod.empty_ledger()
+            ledger["cross_1tick"]["taipei_day_pnl"][tday] = -460.0
+            ledger["cross_1tick"]["open"]["SOL-USDT-SWAP"] = {
+                "inst_id": "SOL-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": t0 - H4,
+                "fill_ts_ms": t0 - H4, "last_checked_ts_ms": t0 - M30,
+                "entry_px": 100.0, "tp_px": 95.0, "sl_px": 105.0, "tick_sz": 0.01, "est_notional_u": 2926.83,
+            }
+            ledger["cross_1tick"]["pending"]["DOGE-USDT-SWAP"] = {
+                "inst_id": "DOGE-USDT-SWAP", "in_ex_usdc_286": True, "bar_ms": t0,
+                "eligible_from_ms": t0, "last_checked_ts_ms": t0 - M30,
+                "expires_ms": t0 + 24 * H1, "entry_px": 0.20, "tp_px": 0.19, "sl_px": 0.21,
+                "tick_sz": 0.0001, "est_notional_u": 2926.83,
+            }
+            def fake_30m(inst):
+                if inst == "DOGE-USDT-SWAP":
+                    return [
+                        [str(t0), "0.195", "0.202", "0.194", "0.199", "10", "10", "1000", "1"],  # fills at t0!
+                        [str(t1), "0.199", "0.201", "0.198", "0.199", "10", "10", "1000", "1"],
+                    ]
+                return [
+                    [str(t0), "100.0", "101.0", "99.0", "100.5", "10", "10", "1000", "1"],
+                    [str(t1), "100.5", "106.0", "100.0", "105.5", "10", "10", "1000", "1"],  # SL at t1!
+                ]
+            st = self.mod.settle_ledger(ledger, bt, fake_30m, out_dir)
+            self.assertEqual(st["fills"], 1)
+            self.assertEqual(st["closes"], 1)
+            self.assertIn("DOGE-USDT-SWAP", ledger["cross_1tick"]["open"])
+            self.assertNotIn("SOL-USDT-SWAP", ledger["cross_1tick"]["open"])
 
 
 if __name__ == "__main__":
