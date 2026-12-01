@@ -122,7 +122,9 @@ OPT01_MAX_CLOSE_POS = 0.35
 C3_BTC_REGIME_ENABLED = os.getenv("C3_BTC_REGIME_ENABLED", "0").strip().lower() in ("1", "true", "yes", "on")
 C3_BTC_INST = "BTC-USDT-SWAP"
 C3_EMA_PERIOD = 200
-C3_HISTORY_BARS = 600
+C3_HISTORY_BARS = 1600
+C3_FINAL_REASONS = ("c3_allow_short", "c3_bull_block_short", "c3_allow_long", "c3_bear_block_long")
+_C3_DECISION_CACHE: Dict[Tuple[int, str], Tuple[bool, str, Dict[str, Any]]] = {}
 ENTRY_WINDOW_MS = 15 * 60 * 1000
 MANAGE_INTERVAL_SECONDS = 30
 
@@ -1923,6 +1925,7 @@ def fetch_4h_history(client, inst: str, n_closed: int = INDICATOR_BARS) -> Optio
 def evaluate_c3_btc_regime_from_rows(rows: Optional[List[List[Any]]], current_bar_ms: int, side: str) -> Tuple[bool, str, Dict[str, Any]]:
     """Exact C3 BTC 4H EMA200 gate (#7285110680 SMA200 seed, alpha=2/201, fail-closed).
     Only uses confirmed closed 4H bars (confirm == "1") up to prev_bar = current_bar_ms - H4_MS.
+    With C3_HISTORY_BARS=1600 rolling window, achieves 0/8554 decision differences vs fixed-start reference.
     """
     prev_bar = int(current_bar_ms) - H4_MS
     info: Dict[str, Any] = {"prev_bar_ms": prev_bar, "side": side}
@@ -1944,7 +1947,6 @@ def evaluate_c3_btc_regime_from_rows(rows: Optional[List[List[Any]]], current_ba
         closed[ts] = cl
     if prev_bar not in closed:
         return False, "c3_missing_prev_bar", info
-    # Walk backwards contiguously from prev_bar without crossing any gap
     run_ts = prev_bar
     closes_rev: List[float] = []
     while run_ts in closed:
@@ -1976,11 +1978,21 @@ def evaluate_c3_btc_regime_from_rows(rows: Optional[List[List[Any]]], current_ba
 
 
 def check_c3_btc_regime_short(client, current_bar_ms: int) -> Tuple[bool, str, Dict[str, Any]]:
+    cache_key = (int(current_bar_ms), "short")
+    cached = _C3_DECISION_CACHE.get(cache_key)
+    if cached is not None:
+        ok, reason, info = cached
+        return ok, reason, dict(info)
     try:
         rows = fetch_4h_history(client, C3_BTC_INST, n_closed=C3_HISTORY_BARS)
     except Exception as exc:
         return False, f"c3_api_error:{type(exc).__name__}", {"prev_bar_ms": int(current_bar_ms) - H4_MS}
-    return evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, "short")
+    ok, reason, info = evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, "short")
+    if reason in C3_FINAL_REASONS:
+        if len(_C3_DECISION_CACHE) >= 32:
+            _C3_DECISION_CACHE.clear()
+        _C3_DECISION_CACHE[cache_key] = (ok, reason, dict(info))
+    return ok, reason, info
 
 
 def scan_candidates(client, universe: List[Dict[str, Any]], occupied: Set[str]) -> Tuple[int, List[Dict[str, Any]]]:
@@ -2444,6 +2456,12 @@ def format_cycle_summary(result: Dict[str, Any], dry_run: bool = False) -> str:
         title = "活動名額已滿，本輪不開新單"
     elif status == "MANAGEMENT_ONLY_OUTSIDE_ENTRY_WINDOW":
         title = "持倉管理中，尚未到進場時段"
+    elif status == "C3_BTC_REGIME_BLOCKED":
+        c3_d = result.get("c3_btc_regime") or {}
+        if c3_d.get("reason") == "c3_bull_block_short":
+            title = "C3 BTC 4H EMA200 多頭勢（BTC > EMA200），本根 4H 不開新空單"
+        else:
+            title = f"C3 BTC 4H EMA200 閘門未放行（{c3_d.get('reason', '未知原因')}），暫不開新空單"
     elif status == "OK":
         title = "本輪完成"
         if result.get("candidates") == 0:

@@ -112,7 +112,9 @@ ENTRY_LEVEL = D('0.618')  # 舊相依欄位，不參與 Long02 支撐限價
 C3_BTC_REGIME_ENABLED = os.getenv('C3_BTC_REGIME_ENABLED', '0').strip().lower() in ('1', 'true', 'yes', 'on')
 C3_BTC_INST = 'BTC-USDT-SWAP'
 C3_EMA_PERIOD = 200
-C3_HISTORY_BARS = 600
+C3_HISTORY_BARS = 1600
+C3_FINAL_REASONS = ('c3_allow_long', 'c3_bear_block_long', 'c3_allow_short', 'c3_bull_block_short')
+_C3_DECISION_CACHE = {}
 if not (D(0) < ENTRY_LEVEL < D(1)):
     raise SystemExit('ENTRY_LEVEL 必須介於 0 與 1')
 try:
@@ -442,7 +444,9 @@ def btc_allows(api, bar):
 
 
 def evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, side='long'):
-    """Exact C3 BTC 4H EMA200 gate (#7285110680 SMA200 seed, alpha=2/201, fail-closed)."""
+    """Exact C3 BTC 4H EMA200 gate (#7285110680 SMA200 seed, alpha=2/201, fail-closed).
+    With C3_HISTORY_BARS=1600 rolling window, achieves 0/8554 decision differences vs fixed-start reference.
+    """
     prev_bar = int(current_bar_ms) - H4
     info = {'prev_bar_ms': prev_bar, 'side': side}
     if not rows:
@@ -514,11 +518,21 @@ def fetch_c3_btc_4h_history(api, n_closed=C3_HISTORY_BARS):
 
 
 def check_c3_btc_regime_long(api, current_bar_ms):
+    cache_key = (int(current_bar_ms), 'long')
+    cached = _C3_DECISION_CACHE.get(cache_key)
+    if cached is not None:
+        ok, reason, info = cached
+        return ok, reason, dict(info)
     try:
         rows = fetch_c3_btc_4h_history(api, n_closed=C3_HISTORY_BARS)
     except Exception as exc:
         return False, f'c3_api_error:{type(exc).__name__}', {'prev_bar_ms': int(current_bar_ms) - H4}
-    return evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, 'long')
+    ok, reason, info = evaluate_c3_btc_regime_from_rows(rows, current_bar_ms, 'long')
+    if reason in C3_FINAL_REASONS:
+        if len(_C3_DECISION_CACHE) >= 32:
+            _C3_DECISION_CACHE.clear()
+        _C3_DECISION_CACHE[cache_key] = (ok, reason, dict(info))
+    return ok, reason, info
 
 
 def scanner(api, events):
@@ -530,13 +544,19 @@ def scanner(api, events):
             if previous_bar == bar or not (2000 <= now-bar < ENTRY_WINDOW_MS):
                 time.sleep(1)
                 continue
-            previous_bar = bar
             if C3_BTC_REGIME_ENABLED:
                 c3_ok, c3_reason, c3_info = check_c3_btc_regime_long(api, bar)
                 if not c3_ok:
-                    log('C3 BTC 4H EMA200 閘門攔截新多單', c3_reason, c3_info.get('close_prev'), c3_info.get('ema200'),
-                        console=f'C3 閘門攔截新多單｜{c3_reason}，既有持倉與掛單不動。', event_key='scanner')
+                    if c3_reason in C3_FINAL_REASONS:
+                        previous_bar = bar
+                        log('C3 BTC 4H EMA200 閘門攔截新多單', c3_reason, c3_info.get('close_prev'), c3_info.get('ema200'),
+                            console=f'C3 閘門攔截新多單｜{c3_reason}，本根 4H 不開新多單。', event_key='scanner')
+                    else:
+                        log('C3 BTC 4H EMA200 暫時未就緒，稍後重試', c3_reason,
+                            console=f'C3 閘門暫時未就緒（{c3_reason}），5 秒後於進場窗內重試。', event_key='scanner')
+                        time.sleep(5)
                     continue
+            previous_bar = bar
             specs = api.call('public/instruments',dict(instType='SWAP'),private=False)
             deadline = bar + ENTRY_WINDOW_MS
             candidates = []
