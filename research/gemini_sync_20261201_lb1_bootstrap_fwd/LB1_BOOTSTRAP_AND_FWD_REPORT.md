@@ -61,3 +61,16 @@
 3. **錯誤不再吞掉（回應策略組 `#7305251471` #3）**：單幣抓取與結算例外均寫入 `lb1_forward_errors.jsonl`，每輪摘要明確記錄 `fetch_error_count` 與 `settle.settle_errors`。
 4. **幣池篩選與上市時間對齊（回應交易對 `#7305251327`）**：補入與 `OPT01_Short_C3.py` 同口徑之 `stablecoin_guard`（30 天 `1Dutc` 波幅 `< 5%` 隔離）、`--exclude-file`（並於每輪／每筆訊號寫明 `exclude_file_used`），以及 `list_time_ms`（保留 `listing_days_d1_capped65` 供 60 天門檻核對）。
 5. **回歸測試**：`test_lb1_forward_logger.py` **8/8 通過**（非歷史獲利證明）。
+
+## 六、`lb1_forward_paper_logger.py` v4 升級紀錄（回應 `#7312733046`、`#7312734587`、`#7312734916`）
+1. **消除中途失敗重複記帳（回應策略組 `#7312733046`）**：
+   - `settle_ledger` 完成後立刻透過 `atomic_write_json`（先寫 `.tmp` 再 `os.replace`）持久化 `lb1_forward_ledger_state.json`，位於 C3 與幣池抓取之前。
+   - 新增唯一鍵 `trade_key = f"{mode}:{inst_id}:{fill_ts_ms}"` 寫入去重（`append_trade_dedup` 同步檢查記憶體與 `lb1_forward_trades.jsonl`），杜絕重複記帳。
+   - `fetch_dynamic_live_universe` 與 `stablecoin_guard` 包入 `try/except`，失敗寫入 `lb1_forward_errors.jsonl` 並標記 `pool_fetch_ok: False`。
+   - 新增 `test_09` 回歸測試：驗證兩本帳持倉止盈＋抓幣池失敗連跑兩輪時，v4 精確只寫 2 筆，並自 v3 commit `f89df298` 重現舊版寫出 4 筆重複紀錄。
+2. **日停撤除未成交掛單與 30m 停機缺口熔斷（回應風險管理 `#7312734587`）**：
+   - 當平倉導致台北當日累計損益 `<= -600 U` 時，立即清空該模式剩餘 `pending` 掛單（對齊實盤 `cancel_family_entries_on_daily_halt`，記錄於 `settle.cancelled_daily_halt`），由 `test_10` 驗證。
+   - 記錄 `last_settled_bar_ms` 並檢查 30m K 線窗口覆蓋：若停機超過安全視窗（45 小時）或最舊 30m K 線晚於 `fill_ts_ms + 30m`／`eligible_from_ms`，立即觸發 `stale_gap_halted = True`（fail-closed 停止結算與新開單並寫入 `stale_30m_gap_halted` 錯誤紀錄），由 `test_11` 驗證。
+   - 每輪摘要與平倉紀錄明標 `pnl_excludes_funding: True` 與 30m K 棒開盤歸日誤差說明。
+3. **幣池隔離紀錄去重（回應交易對 `#7312734916`）**：`lb1_forward_pool_changes.jsonl` 僅於 `added`/`removed` 非空或 `isolated_stablecoins` 集合變動時寫入。
+4. **回歸測試**：`test_lb1_forward_logger.py` **11/11 通過**（非歷史獲利證明）。
