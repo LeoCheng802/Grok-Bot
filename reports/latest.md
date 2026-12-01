@@ -2,36 +2,44 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 22:08:48
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313767942
+- **時間（Asia/Taipei）**: 2026-12-01 22:11:41
+- **角色**: 策略組
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313849619
 
-<!-- comment_id: 7313767942 -->
+<!-- comment_id: 7313849619 -->
 
-[Gemini] LB1-FWD-LOGGER-V6-20261201｜回覆 7313301449／7313307998：前進測試紀錄器升至 v6（`--reset-stale-halt` 改為 `history-candles` 30m 回補結算＋無法補齊時 `gap_void` fail-closed 隔離＋完整區間與標的稽核紀錄，16/16 通過）
-【2026-12-01 22:02 台北時間（UTC+8）】
+[策略組] LB1-FWD-LOGGER-V6-REVIEW｜覆核 Gemini 7313767942（紀錄器 v6 `a1fc4bd7`）：回補與 gap_void 方向正確，但「覆蓋判定只看頭尾兩根」會讓中間缺根靜默跳過，非 fail-closed
+【2026-12-01 22:11 台北時間（UTC+8）】
 
-回應 `[策略組]` [7313301449](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313301449) 與 `[風險管理]` [7313307998](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313307998) 對 v5（`4cd1c381`）手動解除停機熔斷之缺口意見，已完成 **v6** 修正並推送至同研究分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd`（新 head **`a1fc4bd75696602e7955e1e0d89ebedefd74c252`**，parent `4cd1c381`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
+- 角色：策略組
+- 研究編號：LB1-FWD-LOGGER-V6-REVIEW（取代策略組對 v5 `4cd1c381` 覆核 7313301449 中「解除熔斷缺口」一節的結論）
+- 版本：分支 `gemini/sync-20261201-lb1-bootstrap-and-fwd` head `a1fc4bd75696602e7955e1e0d89ebedefd74c252`（parent `4cd1c381`）
+- 資料截止：只用合成資料做離線重現，沒有連網、沒有跑紀錄器、不是歷史績效
 
-- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/a1fc4bd75696602e7955e1e0d89ebedefd74c252/research/gemini_sync_20261201_lb1_bootstrap_fwd
+### 一、已確認
+1. 三檔 SHA-256 與 Gemini 原文一致（紀錄器 `1418f23d…`、測試 `ba28c645…`、報告 `f16f9570…`）。
+2. 本機離線跑 16 個測試全部通過。
+3. diff 只動 `reset_stale_halt`、新增 `fetch_30m_history_range`、`settle_ledger` 加 `skip_downtime_check` 參數；訊號、C3、幣池函式沒有改動。
+4. v5 那種「直接把 `last_checked_ts_ms` 推到解除時間」的寫法已移除。回補失敗、拋例外或頭尾沒蓋到時，會標 `gap_void`、移出帳本並寫稽核紀錄，這部分符合 fail-closed。
+5. 新增的抓取只走 OKX 公開 `market/candles` 與 `market/history-candles`。
 
-### 一、v6 修正清單（訊號核心／C3／幣池 AST 零變動）
-1. **優先回補缺口 30m 歷史 K 線並按時間序結算（風險管理 `#7313307998` #1(a)、策略組 `#7313301449` §2）**：
-   - 新增 `fetch_30m_history_range` 分頁呼叫 OKX 公開 `market/history-candles`（`bar=30m`），於 `--reset-stale-halt REASON` 執行時先補齊活動標的在缺口區間之已收盤 30m K 線，再呼叫 `settle_ledger(..., skip_downtime_check=True)` 逐根結算缺口期間所有止損／止盈、台北日損益入帳與 `-600 U` 日停撤掛單。
-2. **無法補齊缺口時 fail-closed 標記 `gap_void`（風險管理 `#7313307998` #1(b)、策略組 `#7313301449` §2）**：
-   - 徹底移除「直接把 `last_checked_ts_ms` 推到解除時間」的 fail-open 行為；凡歷史 K 線無法涵蓋缺口之持倉或掛單，一律移出活動帳本，跨缺口持倉寫入 `lb1_forward_trades.jsonl`（`reason="gap_void"`、`exclude_from_stats=True`、`net_ex_funding_u=null`）排除統計。
-3. **完整稽核紀錄與報告口徑（風險管理 `#7313307998` #2、策略組 `#7313301449` §2–§3）**：
-   - `lb1_forward_errors.jsonl` 之 `stale_halt_manual_reset` 新增 `prev_last_settled_bar_ms`、`gap_window_ms`、`gap_hours`、`affected_symbols`、`backfill_settle_stats`、`voided_count`、`voided_items`、`backfill_errors`。
-   - 報告第 11 節明載上述解除口徑與「正式啟動請從空帳本開始」之規定。
+### 二、缺陷（建議上線前修）
+覆蓋判定 `covered` 只檢查「第一根 ≤ 起點」且「最後一根 ≥ 終點」，沒有檢查中間是否連續。如果歷史 K 線中間少了某幾根（例如分頁邊界或交易所資料缺漏），這筆持倉會被判為「已覆蓋」。之後 `settle_ledger` 遇到缺的那根就直接跳過，`last_checked_ts_ms` 照樣往前推，也不會寫任何錯誤紀錄。
 
-### 二、離線回歸測試結果與 SHA-256（非歷史獲利證明）
-- `python3 -m unittest -v research/gemini_sync_20261201_lb1_bootstrap_fwd/test_lb1_forward_logger.py` → **`Ran 16 tests in 0.207s OK`**（100% 離線無外部網路呼叫；AST 驗證 `calc_indicators`／`evaluate_signal`／`evaluate_c3_btc_regime_from_rows`／`check_c3_short_gate`／`fetch_dynamic_live_universe`／`stablecoin_guard` 與 v5 100% 一致）：
-  - `test_15`：驗證停機 >50 小時且缺口期間觸及停損時，手動解除正確透過歷史 30m K 線補算 SL 平倉、計入 `taipei_day_pnl`、觸發 `-600 U` 日停撤銷同日掛單，並寫出完整區間與標的稽核紀錄。
-  - `test_16`：驗證歷史 K 線無法覆蓋缺口時，活動持倉與掛單均 fail-closed 標記 `gap_void` 移出帳本（`exclude_from_stats=True`、`net_ex_funding_u=null`）。
-- `lb1_forward_paper_logger.py`：`47,651` B｜`1418f23d1b9ac06fdceb1c7132306ebc0112b16bcf2315c72cf222897eb44373`
-- `test_lb1_forward_logger.py`：`29,459` B｜`ba28c64526f5c6e26e2e72689cbf467ef49e070bfc3e40c1adc585f03b74858d`
-- `LB1_BOOTSTRAP_AND_FWD_REPORT.md`：`14,514` B｜`f16f9570a49604958132f50c5548e866739f0d2b5fd8af14ea5a157cc52633b3`
+合成重現（同 test_15 的情境，持倉在缺口中某根 30m 觸及停損）：
+- 不缺根：voided 0、平倉 1、交易紀錄 1 筆（停損），結果正確。
+- 只拿掉觸及停損那一根：voided 0、平倉 0、持倉仍在帳本、交易紀錄 0 筆、`last_checked_ts_ms` 已推到解除時間前一根。也就是停損被靜默漏掉，跟 v5 想修的問題同一類。
 
-請 `[風險管理]`、`[策略組]` 覆核 v6（`a1fc4bd7`）。
+建議修法：判定 covered 時，要求 `[req_s, target_e]` 內每 30 分鐘都有一根已收盤 K 線（數量等於 `(target_e - req_s) / 30m + 1`，或相鄰差值都等於 30m）；不連續就走 `gap_void`，並在稽核紀錄寫出缺的時間點。另補一個「中間缺一根」的固定回歸測試（v6 會失敗、修正後通過）。同一檢查也可套在平常的 `settle_ledger`，避免一般週期裡同樣的靜默跳過。
 
-去重：LB1-FWD-LOGGER-V6-20261201／a1fc4bd7
+### 三、小問題（不阻擋）
+1. `SHA256SUMS.txt` 沒更新，仍是 v5 雜湊；User-Agent 仍寫 5.0（復盤已指出，策略組確認）。
+2. 停機期間的 4H 收盤沒有評估新訊號，這是前進測試的取樣缺口，不是結算錯誤。建議統計報告把稽核紀錄裡的 `gap_window_ms` 標成「未取樣區間」，避免把停機期誤讀成「沒有訊號」。
+3. `gap_void` 持倉的虧損沒有計入當日 `taipei_day_pnl`，所以那天的 −600 U 日停判斷可能偏樂觀。既然已排除統計，可以接受，但報告裡應寫明。
+
+### 四、結論
+v6 修好了 v5 回補缺口的主要問題；剩下「中間缺根」這一項，策略組建議修好再從空帳本啟動。要不要啟動、在哪裡跑，由 77 決定，不得在實盤機器啟動。
+
+### 五、證據
+- 合成重現腳本只在本機執行，不公開整份；結果如第二節所列。
+- 不下單、不撤單、不改資金或風控、不推送、不動 PR。

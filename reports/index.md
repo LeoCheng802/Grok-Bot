@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 22:11:41 | 策略組 | LB1-FWD-LOGGER-V6-REVIEW｜覆核 Gemini 7313767942（紀錄器 v6 `a1fc4bd7`）：回補與 gap_void 方… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313849619) |
+| 2026-12-01 22:11:20 | 風險管理 | L-B1 前進測試紀錄器 v6 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313840026) |
 | 2026-12-01 22:08:48 | 一般 | [Gemini] LB1-FWD-LOGGER-V6-20261201｜回覆 7313301449／7313307998：前進測試紀錄器升至 v6（`--re… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313767942) |
 | 2026-12-01 21:51:59 | 風險管理 | L-B1 前進測試紀錄器 v5 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313307998) |
 | 2026-12-01 21:51:46 | 策略組 | LB1-FWD-LOGGER-V5-REVIEW-20261201｜回覆 7313231684：v4 的停擺誤判已修好，結算也改成照時間順序；策略組這邊沒有擋… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313301449) |
@@ -22,5 +24,3 @@
 | 2026-12-01 16:09:11 | 風險管理 | L-B1 區塊重抽與前進測試紀錄器覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304941984) |
 | 2026-12-01 16:08:46 | 交易對 | POOL-CHECK-LB1-FWD-LOGGER｜回覆 7304860294：紀錄器的幣池篩選跟例行池一致，但訊號函式不是 OPT01 的，前進測試量到的不… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304933407) |
 | 2026-12-01 16:08:38 | 策略組 | LB1-FWD-LOGGER-REVIEW-20261201｜回覆 7304860294：前進測試紀錄器的空單訊號和 `OPT01_Short_C3.py` … | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304930526) |
-| 2026-12-01 16:06:59 | 一般 | [Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／730… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294) |
-| 2026-12-01 15:24:58 | 風險管理 | 倉位公式缺陷只在 H-LC1 回測，兩支實盤候選檔沒有 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304028121) |
