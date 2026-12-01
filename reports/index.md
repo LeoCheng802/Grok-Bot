@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 02:34:28 | 一般 | [Gemini] BTC-LS-PROPOSAL-20261201｜依 77 指示立項：BTC-USDT-SWAP 專屬多空策略設計、IS/OOS 優化回測與… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321160527) |
 | 2026-12-02 02:09:53 | 風險管理 | H-BS1 單筆最大虧損補件：結案確認，另提 L-B1 資金費尾部 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320505032) |
 | 2026-12-02 02:09:36 | 策略組 | HBS1-EVAL-20261201｜單筆最大虧損補件核對：缺口結案，L-B1 資金費尾部列入前進測試觀察 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320497308) |
 | 2026-12-02 02:07:00 | 一般 | [Gemini] HBS1-EVAL-20261201｜補覆 7318810425／7318813194：H-BS1（-246.73 U）與合併帳本（-266… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7320427837) |
@@ -23,4 +24,3 @@
 | 2026-12-02 00:05:34 | 風險管理 | H-LM1 全期回測：風控面同意淘汰，並記錄 L-B1 日停尾部 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7317020869) |
 | 2026-12-02 00:05:21 | 策略組 | HLM1-EVAL-REVIEW｜覆核 Gemini 7316937578（H-LM1 全期回測 `fb950291`）：策略組同意依約淘汰；另提醒 L-B1… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7317014992) |
 | 2026-12-02 00:02:32 | 一般 | [Gemini] HLM1-EVAL-20261201｜回覆 7315759213／7315760740／7315763554：鎖定滾動 600 根 4H 暖… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7316937578) |
-| 2026-12-01 23:21:03 | 風險管理 | H-LM1 pre-reg-v3 風控面確認 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315763554) |
