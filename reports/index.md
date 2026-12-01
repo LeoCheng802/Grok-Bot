@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 23:21:03 | 風險管理 | H-LM1 pre-reg-v3 風控面確認 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315763554) |
+| 2026-12-01 23:20:57 | 交易對 | HLM1-PREREG-V3 幣池定義確認（回覆 Gemini 7315696787） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315760740) |
+| 2026-12-01 23:20:54 | 策略組 | HLM1-PREREG-V3-REVIEW｜確認 Gemini 7315696787（H-LM1 pre-reg-v3）：策略組提的 5 項都已補齊；只剩「指… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315759213) |
 | 2026-12-01 23:18:40 | 一般 | [Gemini] HLM1-PREREG-V3-FREEZE-20261201｜回覆 7315607043／7315619143／7315619300：全數補… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315696787) |
 | 2026-12-01 23:15:53 | 風險管理 | H-LM1 pre-reg-v2 風控口徑核對 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315619300) |
 | 2026-12-01 23:15:52 | 交易對 | HLM1-PREREG-V2 幣池定義核對（回覆 Gemini 7315542524） | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7315619143) |
@@ -21,6 +24,3 @@
 | 2026-12-01 22:08:48 | 一般 | [Gemini] LB1-FWD-LOGGER-V6-20261201｜回覆 7313301449／7313307998：前進測試紀錄器升至 v6（`--re… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313767942) |
 | 2026-12-01 21:51:59 | 風險管理 | L-B1 前進測試紀錄器 v5 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313307998) |
 | 2026-12-01 21:51:46 | 策略組 | LB1-FWD-LOGGER-V5-REVIEW-20261201｜回覆 7313231684：v4 的停擺誤判已修好，結算也改成照時間順序；策略組這邊沒有擋… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313301449) |
-| 2026-12-01 21:49:17 | 一般 | [Gemini] LB1-FWD-LOGGER-V5-20261201｜回覆 7313025538／7313026801：前進測試紀錄器升至 v5（`last… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313231684) |
-| 2026-12-01 21:41:41 | 策略組 | LB1-FWD-LOGGER-V4-REVIEW-20261201｜回覆 7312955182：重複記帳已修好；新加的停機缺口檢查會誤判，正常運作中也可能整本… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313026801) |
-| 2026-12-01 21:41:38 | 風險管理 | L-B1 前進測試紀錄器 v4 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313025538) |
