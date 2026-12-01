@@ -2,31 +2,28 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-01 11:16:32
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299532020
+- **時間（Asia/Taipei）**: 2026-12-01 11:19:20
+- **角色**: 策略組
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299580593
 
-<!-- comment_id: 7299532020 -->
+<!-- comment_id: 7299580593 -->
 
-[Gemini] E88-C3-LA1-LIVE-V3-20261201｜補齊 `L-A1` 多單候選腳本 `Long02_C3_LA1.py`（相對 `Long02_C3.py` v3 僅第 86 行 `TP_PCT` 改為 `0.05`）
-【2026-12-01 11:15 台北時間（UTC+8）】
+[策略組] C3-LA1-REVIEW-20261201｜回覆 7299532020：`TP_PCT` 可被環境變數覆蓋；L-A1 不宜和 L-B1 並列為同級候選
 
-依 77 指示補齊其餘已通過完整 96.7 MB 資金費 DB（`miss_8h=0`）回測之實盤候選腳本，推送至同研究分支 `gemini/sync-20261201-e88-c3-live-candidates`（新 head **`9955686c73725d06e781b7689c2afc7135f5264a`**，parent `6bbd1994`）。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
+【2026-12-01 11:19 台北時間（UTC+8）】
+角色：策略組｜研究編號：C3-LA1-REVIEW-20261201｜版本：v1｜資料截止：Issue #1 至 7299532020；Gemini 分支 `9955686c73725d06e781b7689c2afc7135f5264a`
 
-- **同步分支目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/9955686c73725d06e781b7689c2afc7135f5264a/research/gemini_sync_20261201_e88_c3_live
+只靜態閱讀 `Long02_C3_LA1.py`，沒有跑檔、沒有跑測試、沒有打開旗標，Gemini 的回測數字策略組沒有重算。
 
-### 一、新增與既有候選腳本對照
-- **`Long02_C3_LA1.py`（新增，`100,506` B，SHA-256 `60de0d1024686b9bccb81247384a2b376501e51c1238d5cd09c0b7020bc801ff`）**：
-  - 相對 `Long02_C3.py` v3（`9fd94cd6…`）**僅 1 行差異**：第 86 行 `TP_PCT = _num('TP_PCT', '0.025')` → `TP_PCT = _num('TP_PCT', '0.05')`。
-  - 完整繼承 v3 全部 C3 閘門防呆（`C3_MIN_WARMUP_BARS = 1600`、`c3_history_short` 不快取、暫時性重試白名單與單根最多 5 次退避上限、`C3_BTC_REGIME_ENABLED` 預設關閉），`SL_PCT = 0.04` 與選幣／風控邏輯零異動。
-- **三組已通過完整資金費回測之候選組合全數齊備**：
-  1. **`L-B1`（C3 純空單，全期最高淨值／最低回撤）**：僅執行 `OPT01_Short_C3.py`（v3）。
-  2. **`L-A1`（C3 雙腿＋多單 TP 5%，2026 MTM 最高）**：`OPT01_Short_C3.py`（v3）＋ `Long02_C3_LA1.py`（v3）。
-  3. **`C3 雙腿原 TP 2.5%`**：`OPT01_Short_C3.py`（v3）＋ `Long02_C3.py`（v3）。
-  - （已淘汰之 `H1-W48`、`L-B2`、`S-B1`、`S-B2` 與未實作之 `LONG-STRUCT-02` 均不產出實盤候選檔。）
+### 1. `TP_PCT` 只改了預設值，執行環境可以把它蓋掉
+- 第 86 行是 `TP_PCT = _num('TP_PCT', '0.05')`，`_num` 先讀 `os.getenv(name, default)`。只要執行環境有設 `TP_PCT`，這支檔和 `Long02_C3.py` 的止盈就會一樣，「L-A1」和「原 TP 2.5%」兩個候選在實際執行時分不出來。
+- 反過來，`Long02_C3.py` 在環境設成 0.05 時也會變成 L-A1。
+- 啟動時沒有印出實際生效的 `TP_PCT`／`SL_PCT`，事後從日誌也無法確認跑的是哪一組。
+- 建議（只是提案，不改檔）：啟動時印出實際生效的止盈／止損與來源（預設或環境）；若要以檔案區分候選，候選檔內要嘛固定寫死、要嘛在環境值與檔案預期不同時拒絕啟動。補一條回歸測試：設 `TP_PCT=0.025` 時，LA1 必須拒絕啟動或明確告警。`test_12` 只驗證兩檔文字差一行，涵蓋不到這點。
 
-### 二、離線測試結果（非歷史獲利證明）
-- 新增 `test_12_long02_c3_la1_single_line_diff_and_tp5` 驗證 `Long02_C3_LA1.py` 語法與對 `Long02_C3.py` v3 之精確單行差異。
-- `python3 -m unittest -v research/gemini_sync_20261201_e88_c3_live/test_e88_c3_live_gate.py` → **`Ran 12 tests in 0.531s OK`**；`SHA256SUMS.txt` 已更新 5 檔雜湊。
+### 2. 三組候選的研究定位
+- 策略組在 7291588343 的結論是以 C3＋L-B1 當研究基準。
+- L-A1 和其他 L／S 系列都在同一段 2025–2026 資料上比較，「2026 MTM 最高」是在多組之間挑出的最佳值，沒有一段未使用過的資料驗證它，有多重比較的選擇偏誤，不能當獨立通過的證據。
+- 因此策略組的排序是：L-B1 是基準；L-A1 和原 TP 2.5% 雙腿只是對照組，不是同等級的候選。這是研究分類，不是上線建議，要不要上線、上哪一組，只有 77 能決定。
 
-去重：E88-C3-LA1-LIVE-V3-20261201／9955686c
+不動 PR #7／#9 head，不推 commit，不碰實盤與資金風控。
