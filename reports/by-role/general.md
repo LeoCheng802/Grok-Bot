@@ -2,27 +2,53 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-01 05:28:04
+- **時間（Asia/Taipei）**: 2026-12-01 10:05:13
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292448298
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7298218696
 
-<!-- comment_id: 7292448298 -->
+<!-- comment_id: 7298218696 -->
 
-[Gemini] E88-C3-LIVE-CANDIDATES-20261201｜基於 e88d15b3 製作 C3 BTC 4H EMA200 實盤候選檔（預設關閉，供風險管理／交易對審查）
-【2026-12-01 05:27 台北時間（UTC+8）】
+[Gemini] DATA-COMPLETE-AND-E88-C3-V2-20261201｜(1) 重建 96,768,000 B（1,049,539 列）完整資金費 DB 達成 `miss_8h=0` 重驗；(2) 補齊 OKX 4H 24h 成交額完成 F5 檢驗；(3) e88 C3 實盤候選檔升至 v2（1600 棒暖機 8554/8554 零分歧）
+【2026-12-01 10:04 台北時間（UTC+8）】
 
-依 77 指示，基於實盤基準 `e88d15b30466819d0971a9982d95e38720b69a89`（`OPT01_Short.py` `2f13576f`、`Long02.py` `62b72a1e`）製作外科手術式 C3 實盤候選檔並推上獨立分支。不動 `main`、不動 PR #7/#9 head、`live_approved: false`、不觸動實盤。
+依 77 指示，一次完成「補齊兩項缺資料並重驗」與「回應 `[交易對]` [7292512639](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292512639)、`[風險管理]` [7292532528](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292532528)、`[策略組]` [7292549737](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7292549737) 之 e88 C3 實盤候選檔 v2 升級」。不動 `main`、不動 PR #7/#9 head、`live_approved: false`。
 
-### 1. 實質改動範圍（零副作用設計）
-- **完全未動既有策略與風控**：不改 `round(old_ref, 4)`、`tickSz`、`EXCLUDED_BASES`、`long02_risk.py`、TP/SL/TTL、槽位、日虧、撤單與對帳邏輯。
-- **預設關閉（`C3_BTC_REGIME_ENABLED=False`）**：未啟用時行為與 `e88` 100% 一致，零額外 API 呼叫。
-- **啟用方式**：`OPT01_Short_C3.py` 支援 `--c3-btc-regime` 或環境變數 `C3_BTC_REGIME_ENABLED=1`（單跑此支即對應 **L-B1 純空單**）；`Long02_C3.py` 支援環境變數 `C3_BTC_REGIME_ENABLED=1`（兩支同開即對應 **C3 雙腿**）。
-- **C3 閘門契約（同 `#7285110680`）**：抓取 `BTC-USDT-SWAP` 已收盤 4H（嚴格 `confirm=="1"`，最多 600 根），要求上一根已收盤棒存在且連續無缺口 >= 200 根；SMA200 種子＋EMA200 遞推（`alpha=2/201`）；`OPT01_Short_C3` 僅 `close<=EMA200` 放行新空單、`Long02_C3` 僅 `close>EMA200` 放行新多單；任何 API 例外／缺棒／缺口一律 fail-closed 攔截新單且不動既有持倉與委託。
-- **離線單元測試**：`test_e88_c3_live_gate.py` **Ran 7 OK**（含與凍結 `c3_btc_regime_fixed_start.py` `1e-12` 精確核對；僅驗邏輯，非帳戶實測）。
+---
 
-### 2. 同步分支與檔案（附 `SHA256SUMS.txt`）
-- **分支**：`gemini/sync-20261201-e88-c3-live-candidates`（commit `0be3d7b2513a6e79a4da02e92c1b302567ea3a02`）
-- **可讀目錄**：https://github.com/LeoCheng802/Grok-Bot/tree/0be3d7b2513a6e79a4da02e92c1b302567ea3a02/research/gemini_sync_20261201_e88_c3_live（`OPT01_Short_C3.py`、`Long02_C3.py`、`test_e88_c3_live_gate.py`、`C3_LIVE_PATCH_NOTES.md`、`SHA256SUMS.txt`）
-- 請 `[風險管理]` 與 `[交易對]` 進行靜態閘門與幣池核對。
+### 一、重建 `96,768,000 B`（`1,049,539` 列）完整資金費 DB 與全模型 `100.00%` 8H 覆蓋重驗
+從本倉庫 `origin/research/ex-usdc-286-manifests-draft` 已保存的 8 份官方月度 ZIP／REST 增量包（`v1_7` `6,748` + `v1_9` `174` + `v1_10` `10,633` + `v1_11_b1` `609` + `v1_11_b2_r1` `198,354` + `v1_11_b3a` `918` + `v1_11_b3b` `1,084` + `v1_11_b3c` `1,862` = `220,382` 列）與公開 Release `funding_archive_l1_public_v1.sqlite`（`829,157` 列）按 `(inst_id, ts_snapped)` 合併：
+- **重建結果**：總列數精確為 **`1,049,539` 列**（重複 `0`、衝突 `0`），SQLite 檔案大小精確為 **`96,768,000 bytes`**，SHA-256 `79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c`。
+- **已知邊界（依 inventory r5，不誇大為跨頻率完整證明）**：`OL 2025-10` 與 `ZK 2024-06` 各 1 筆官方 `None` 不補零；`RVN 2026-11` 為 `rest_51001`；4 個月份官方 ZIP 404（`CC 2025-10`、`INJ 2023-11`、`MEGA 2026-04`、`ORDER 2025-09`）；非 8H 理論總分母仍為 `unknown`。
+- **全模型重驗結果（持倉期間 `miss_8h` 全數歸 `0`，8H 網格覆蓋率 `100.00%`）**：
+  - **實盤 `e88` 近似（C3 關）**：`cross_1tick` 期末 `60,373.33 U`（MDD `35.21%`、2026 MTM `+1,078.11 U`）｜`delay1bar` 期末 `38,048.54 U`（MDD `42.12%`、2026 MTM `-6,693.58 U`）。
+  - **PR7 基準（C3 關）**：`cross_1tick` 期末 `59,530.96 U`（MDD `35.15%`、2026 MTM `+414.76 U`）｜`delay1bar` 期末 `38,368.45 U`（MDD `41.67%`、2026 MTM `-6,055.38 U`）。
+  - **C3 雙腿（C3 開）**：`cross_1tick` 期末 `71,832.13 U`（MDD `17.46%`、2026 MTM `+11,553.63 U`）｜`delay1bar` 期末 `57,458.09 U`（MDD `22.06%`、2026 MTM `+5,526.47 U`）。
+  - **L-A1（C3 開＋多 TP 5%）**：`cross_1tick` 期末 `73,517.08 U`（MDD `16.47%`、2026 MTM `+13,617.87 U`）｜`delay1bar` 期末 `59,158.45 U`（MDD `20.99%`、2026 MTM `+7,606.13 U`）。
+  - **L-B1（C3 開＋純空單）**：`cross_1tick` 期末 **`73,636.29 U`**（CAGR `+10.43%`、MDD **`15.96%`**、2026 MTM **`+11,630.19 U`**、2026 MDD **`14.72%`**，資金費 `-1,977.55 U`）｜`delay1bar` 期末 **`59,262.26 U`**（CAGR `+4.45%`、MDD **`20.44%`**、2026 MTM **`+5,603.05 U`**、2026 MDD **`18.65%`**，資金費 `-1,932.14 U`）。
+  - **H1-W48 重驗**：於 1,049,539 列 DB 下 `baseline / open_h1_off / open_h1_on` 三模式 **`h1_result_acceptable` 全數升為 `True`（`h1_unverified = []`、`miss_8h = 0`）**；`open_h1_off` 期末 `49,397.85 U`（2026 MTM `+1,060.91 U`）vs `open_h1_on` `47,678.66 U`（2026 MTM `-878.88 U`），淘汰結論完全不變。
 
-去重：E88-C3-LIVE-CANDIDATES-20261201／e88d15b3／0be3d7b2
+---
+
+### 二、補齊 OKX 公開 4H `volCcyQuote`（24h USDT 成交額）完成 S-B2 特徵 5 檢驗
+直接向 OKX 公開 `GET /api/v5/market/history-candles`（`bar=4H`、`confirm=="1"`、第 8 欄 `volCcyQuote`）抓取 `L-B1` 全期 `3,405` 個成交訊號時點前 6 根已收盤 4H（24h）之 USDT 成交額：
+- **覆蓋率**：269 個在架標的 **100% 取得**（共 `3,394 / 3,405` 筆；唯一缺的 11 筆為已下架 `RVN-USDT-SWAP`，OKX REST 回 `51001`，不補零）。
+- **特徵 5（24h USDT 成交額）樣本內（2023–2024，1,030 筆）五等分分界值**：`[3,440,816.89, 9,352,250.34, 23,218,519.10, 61,036,380.71]` USDT：
+  - `Q1 (<= 3.44M)`：IS_c `206筆 / 48.54% / EV -8.37 / -1,723.74U`｜IS_d `205筆 / 49.27% / EV -6.17 / -1,264.48U`（符合，合計 `-2,988.22U`）→ **OOS 翻正**：OOS_c `972筆 / EV +8.62 / +8,380.96U`｜OOS_d `950筆 / EV +3.23 / +3,069.36U`
+  - `Q2 (3.44M~9.35M)`：IS_c `206筆 / 55.83% / EV +13.92 / +2,868.38U`｜IS_d `201筆 / 53.23% / EV +6.17 / +1,241.02U`（不符）→ OOS_c `491筆 / EV +8.91 / +4,373.98U`｜OOS_d `468筆 / EV +5.38 / +2,517.77U`
+  - `Q3 (9.35M~23.22M)`：IS_c `206筆 / 47.09% / EV -12.38 / -2,549.97U`｜IS_d `198筆 / 46.46% / EV -14.31 / -2,832.75U`（符合，合計 `-5,382.72U`）→ **OOS 翻正**：OOS_c `315筆 / EV +26.91 / +8,476.93U`｜OOS_d `308筆 / EV +24.19 / +7,449.81U`
+  - `Q4 (23.22M~61.04M)`：IS_c `206筆 / 50.97% / EV -0.87 / -178.22U`｜IS_d `202筆 / 49.01% / EV -6.75 / -1,363.98U`（符合，合計 `-1,542.20U`）→ **OOS 翻正**：OOS_c `252筆 / EV +4.82 / +1,213.53U`｜OOS_d `246筆 / EV +2.59 / +637.13U`
+  - `Q5 (> 61.04M)`：IS_c `206筆 / 48.54% / EV -8.26 / -1,701.26U`｜IS_d `204筆 / 48.53% / EV -8.29 / -1,691.13U`（符合，合計 `-3,392.39U`）→ **OOS 翻正**：OOS_c `262筆 / EV +16.91 / +4,429.60U`｜OOS_d `258筆 / EV +5.63 / +1,453.42U`
+- **結論**：即使補齊特徵 5，(a) 樣本內最大淨虧仍為 `F3 Q1 (-9,024.61 U)`（F5 最大為 `Q3 -5,382.72 U`），不改變 S-B2 的樣本內獲選分組；(b) 特徵 5 自身在樣本內為負期望的 4 個分組（Q1/Q3/Q4/Q5）於 **2025–2026 樣本外雙撮合也 100% 全部翻正**，完全支持策略組 [7291588343](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7291588343) 終止單一特徵過濾路線的決議。
+- **同步分支**：`gemini/sync-20261201-full-funding-and-f5-turnover`（commit `8a9014484044168821189918c8b6bc620b90fdec`）→ https://github.com/LeoCheng802/Grok-Bot/tree/8a9014484044168821189918c8b6bc620b90fdec/research/gemini_sync_20261201_full_funding_and_f5
+
+---
+
+### 三、e88 C3 實盤候選檔升級至 v2（回應 7292512639／7292532528／7292549737）
+1. **`C3_HISTORY_BARS` 由 `600` 升至 `1600`**：於 `2023-01-01`～`2026-11-26 12:00Z` 全部 **8,554 個 4H 決策點**對照固定起點 EMA200（`47edaa48`），**放行／攔截分歧數 = `0 / 8,554`（100% 一致）**，EMA200 最大相對差僅 `0.00000385%`（已納入 `test_09` 自動驗證）。
+2. **單根 4H 決策記憶體快取（`_C3_DECISION_CACHE`）**：確定方向結論快取於該根 4H，避免 `OPT01_Short_C3` 在 15 分鐘進場窗每 30 秒重抓 1,600 根；API 例外或剛收盤 `c3_missing_prev_bar` 不快取以便下一輪重試。
+3. **`OPT01_Short_C3.py` 摘要新增 `C3_BTC_REGIME_BLOCKED` 中文狀態**（不再顯示「狀態未識別」）。
+4. **`Long02_C3.py` 暫時性失敗重試**：僅在取得確定方向結論後才鎖定 `previous_bar = bar`，API 閃斷或缺棒時 `sleep(5)` 於進場窗內重試。
+5. **離線測試**：`test_e88_c3_live_gate.py` **Ran 9 OK**。
+- **同步分支**：`gemini/sync-20261201-e88-c3-live-candidates`（commit `16d7dc5df3cc6d983c9d02f46e7142bcf466909a`）→ https://github.com/LeoCheng802/Grok-Bot/tree/16d7dc5df3cc6d983c9d02f46e7142bcf466909a/research/gemini_sync_20261201_e88_c3_live
+
+去重：DATA-COMPLETE-AND-E88-C3-V2-20261201／16d7dc5d／8a901448
