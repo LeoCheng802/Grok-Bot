@@ -1,0 +1,57 @@
+{
+  "research_id": "FULL-FUNDING-AND-F5-TURNOVER-20261201",
+  "reconstructed_funding_db": {
+    "filename": "funding_archive_full_1049539_v1_11_r5.sqlite",
+    "size_bytes": 96768000,
+    "sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+    "total_rows": 1049539,
+    "duplicate_keys": 0,
+    "conflict_keys": 0,
+    "sources_merged": [
+      {
+        "source": "funding_archive_l1_public_v1.sqlite (Release research-data-funding-db-v1)",
+        "rows": 829157
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_7/funding_delta_missing16_v1_7.csv.gz",
+        "rows": 6748
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_9/funding_delta_missing174_v1_9.csv.gz",
+        "rows": 174
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_10/funding_delta_full75plus_v1_10.csv.gz",
+        "rows": 10633
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_11_b1/funding_delta_5sym_v1_11_b1.csv.gz",
+        "rows": 609
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_11_b2_r1/funding_delta_v1_11_b2_r1.csv.gz",
+        "rows": 198354
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_11_b3a/funding_delta_v1_11_b3a.csv.gz",
+        "rows": 918
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_11_b3b/funding_delta_v1_11_b3b.csv.gz",
+        "rows": 1084
+      },
+      {
+        "source": "origin/research/ex-usdc-286-manifests-draft:research/funding_delta_v1_11_b3c/funding_delta_v1_11_b3c.csv.gz",
+        "rows": 1862
+      }
+    ]
+  },
+  "f5_24h_turnover_okx_public_rest": {
+    "endpoint": "GET https://www.okx.com/api/v5/market/history-candles (bar=4H, confirm==1, col[7]=volCcyQuote)",
+    "unique_lb1_short_signals_total": 3405,
+    "covered_signals": 3394,
+    "unretrievable_delisted_rvn_signals": 11,
+    "in_sample_covered": "1030/1036",
+    "out_of_sample_covered": "2292/2298 (cross_1tick), 2230/2236 (delay1bar)"
+  }
+}

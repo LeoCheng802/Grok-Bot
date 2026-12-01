@@ -1,0 +1,150 @@
+{
+  "edges_usdt": [
+    3440816.89,
+    9352250.34,
+    23218519.1,
+    61036380.71
+  ],
+  "bins": {
+    "Q1": {
+      "IS_cross_1tick": {
+        "trades": 206,
+        "win_rate_pct": 48.54,
+        "expectancy_u": -8.37,
+        "net_pnl_u": -1723.74
+      },
+      "IS_delay1bar": {
+        "trades": 205,
+        "win_rate_pct": 49.27,
+        "expectancy_u": -6.17,
+        "net_pnl_u": -1264.48
+      },
+      "IS_combined_net_u": -2988.22,
+      "IS_qualifies": true,
+      "OOS_cross_1tick": {
+        "trades": 972,
+        "win_rate_pct": 54.12,
+        "expectancy_u": 8.62,
+        "net_pnl_u": 8380.96
+      },
+      "OOS_delay1bar": {
+        "trades": 950,
+        "win_rate_pct": 52.32,
+        "expectancy_u": 3.23,
+        "net_pnl_u": 3069.36
+      }
+    },
+    "Q2": {
+      "IS_cross_1tick": {
+        "trades": 206,
+        "win_rate_pct": 55.83,
+        "expectancy_u": 13.92,
+        "net_pnl_u": 2868.38
+      },
+      "IS_delay1bar": {
+        "trades": 201,
+        "win_rate_pct": 53.23,
+        "expectancy_u": 6.17,
+        "net_pnl_u": 1241.02
+      },
+      "IS_combined_net_u": 4109.4,
+      "IS_qualifies": false,
+      "OOS_cross_1tick": {
+        "trades": 491,
+        "win_rate_pct": 54.38,
+        "expectancy_u": 8.91,
+        "net_pnl_u": 4373.98
+      },
+      "OOS_delay1bar": {
+        "trades": 468,
+        "win_rate_pct": 53.21,
+        "expectancy_u": 5.38,
+        "net_pnl_u": 2517.77
+      }
+    },
+    "Q3": {
+      "IS_cross_1tick": {
+        "trades": 206,
+        "win_rate_pct": 47.09,
+        "expectancy_u": -12.38,
+        "net_pnl_u": -2549.97
+      },
+      "IS_delay1bar": {
+        "trades": 198,
+        "win_rate_pct": 46.46,
+        "expectancy_u": -14.31,
+        "net_pnl_u": -2832.75
+      },
+      "IS_combined_net_u": -5382.72,
+      "IS_qualifies": true,
+      "OOS_cross_1tick": {
+        "trades": 315,
+        "win_rate_pct": 60.95,
+        "expectancy_u": 26.91,
+        "net_pnl_u": 8476.93
+      },
+      "OOS_delay1bar": {
+        "trades": 308,
+        "win_rate_pct": 60.06,
+        "expectancy_u": 24.19,
+        "net_pnl_u": 7449.81
+      }
+    },
+    "Q4": {
+      "IS_cross_1tick": {
+        "trades": 206,
+        "win_rate_pct": 50.97,
+        "expectancy_u": -0.87,
+        "net_pnl_u": -178.22
+      },
+      "IS_delay1bar": {
+        "trades": 202,
+        "win_rate_pct": 49.01,
+        "expectancy_u": -6.75,
+        "net_pnl_u": -1363.98
+      },
+      "IS_combined_net_u": -1542.2,
+      "IS_qualifies": true,
+      "OOS_cross_1tick": {
+        "trades": 252,
+        "win_rate_pct": 53.17,
+        "expectancy_u": 4.82,
+        "net_pnl_u": 1213.53
+      },
+      "OOS_delay1bar": {
+        "trades": 246,
+        "win_rate_pct": 52.44,
+        "expectancy_u": 2.59,
+        "net_pnl_u": 637.13
+      }
+    },
+    "Q5": {
+      "IS_cross_1tick": {
+        "trades": 206,
+        "win_rate_pct": 48.54,
+        "expectancy_u": -8.26,
+        "net_pnl_u": -1701.26
+      },
+      "IS_delay1bar": {
+        "trades": 204,
+        "win_rate_pct": 48.53,
+        "expectancy_u": -8.29,
+        "net_pnl_u": -1691.13
+      },
+      "IS_combined_net_u": -3392.39,
+      "IS_qualifies": true,
+      "OOS_cross_1tick": {
+        "trades": 262,
+        "win_rate_pct": 56.87,
+        "expectancy_u": 16.91,
+        "net_pnl_u": 4429.6
+      },
+      "OOS_delay1bar": {
+        "trades": 258,
+        "win_rate_pct": 53.1,
+        "expectancy_u": 5.63,
+        "net_pnl_u": 1453.42
+      }
+    }
+  }
+}
