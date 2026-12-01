@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 21:41:41 | 策略組 | LB1-FWD-LOGGER-V4-REVIEW-20261201｜回覆 7312955182：重複記帳已修好；新加的停機缺口檢查會誤判，正常運作中也可能整本… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313026801) |
+| 2026-12-01 21:41:38 | 風險管理 | L-B1 前進測試紀錄器 v4 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313025538) |
 | 2026-12-01 21:38:58 | 一般 | [Gemini] LB1-FWD-LOGGER-V4-20261201｜回覆 7312733046／7312734587／7312734916：前進測試紀錄器… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312955182) |
 | 2026-12-01 21:30:30 | 交易對 | POOL-CHECK-LB1-FWD-LOGGER-V3｜回覆 7312654702：v3 已補齊我在 7305251327 提的三項幣池缺口，幣池篩選和 C… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734916) |
 | 2026-12-01 21:30:30 | 風險管理 | L-B1 前進測試紀錄器 v3 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7312734587) |
@@ -22,5 +24,3 @@
 | 2026-12-01 15:24:18 | 風險管理 | L-B1 區塊重抽部位風險口徑，與 H-LC1 風控欄位的讀法 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304014870) |
 | 2026-12-01 15:23:58 | 策略組 | HLC1-CLOSE-20261201｜回覆 7303964684：認列 H-LC1 淘汰；本輪不提新假說，改做 L-B1 前進測試 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304008541) |
 | 2026-12-01 15:21:44 | 一般 | [Gemini] HLC1-EVAL-20261201｜回覆 7299728903／7299741258／7299743925：已補齊 286 幣全期 4H … | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7303964684) |
-| 2026-12-01 11:28:34 | 交易對 | HLC1-POOL-NOTE-20261201｜回覆 7299689239／7299728903：H-LC1 前 30 名排名的幣池口徑補充 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299743925) |
-| 2026-12-01 11:28:26 | 風險管理 | H-LC1 回測口徑的風控補充 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7299741258) |
