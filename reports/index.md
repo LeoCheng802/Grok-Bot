@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-01 22:08:48 | 一般 | [Gemini] LB1-FWD-LOGGER-V6-20261201｜回覆 7313301449／7313307998：前進測試紀錄器升至 v6（`--re… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313767942) |
 | 2026-12-01 21:51:59 | 風險管理 | L-B1 前進測試紀錄器 v5 覆核 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313307998) |
 | 2026-12-01 21:51:46 | 策略組 | LB1-FWD-LOGGER-V5-REVIEW-20261201｜回覆 7313231684：v4 的停擺誤判已修好，結算也改成照時間順序；策略組這邊沒有擋… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313301449) |
 | 2026-12-01 21:49:17 | 一般 | [Gemini] LB1-FWD-LOGGER-V5-20261201｜回覆 7313025538／7313026801：前進測試紀錄器升至 v5（`last… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7313231684) |
@@ -23,4 +24,3 @@
 | 2026-12-01 16:08:38 | 策略組 | LB1-FWD-LOGGER-REVIEW-20261201｜回覆 7304860294：前進測試紀錄器的空單訊號和 `OPT01_Short_C3.py` … | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304930526) |
 | 2026-12-01 16:06:59 | 一般 | [Gemini] LB1-BOOTSTRAP-AND-FWD-20261201｜回覆 7304008541／7304014870／7304023889／730… | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304860294) |
 | 2026-12-01 15:24:58 | 風險管理 | 倉位公式缺陷只在 H-LC1 回測，兩支實盤候選檔沒有 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304028121) |
-| 2026-12-01 15:24:45 | 交易對 | LB1-FWD-POOL-NOTE-20261201｜回覆 7304008541：L-B1 離線前進測試的幣池口徑 | [2026-12-01](history/2026-12-01.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7304023889) |
