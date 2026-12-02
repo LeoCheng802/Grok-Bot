@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:57 UTC+8",
+  "updated_taipei": "2026-12-02 21:09 UTC+8",
   "pool_total_pass_ready": 42,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -57,7 +57,9 @@
         "mdd_pct": 1.2
       },
       "py_file": "H14_001_AAVE_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 31.62
     },
     {
       "coin_code": "002",
@@ -112,7 +114,9 @@
         "mdd_pct": 2.14
       },
       "py_file": "H14_002_ADA_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 31.64
     },
     {
       "coin_code": "003",
@@ -167,7 +171,9 @@
         "mdd_pct": 1.07
       },
       "py_file": "H14_003_APT_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 6.85
     },
     {
       "coin_code": "004",
@@ -222,7 +228,9 @@
         "mdd_pct": 0.57
       },
       "py_file": "H14_004_ARB_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 26.08
     },
     {
       "coin_code": "005",
@@ -277,7 +285,9 @@
         "mdd_pct": 2.24
       },
       "py_file": "H14_005_ATOM_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 3.97
     },
     {
       "coin_code": "008",
@@ -332,7 +342,9 @@
         "mdd_pct": 0.89
       },
       "py_file": "H14_008_BCH_OKX.py",
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 34.57
     },
     {
       "coin_code": "009",
@@ -387,7 +399,9 @@
         "pf": 3.15,
         "mdd_pct": 0.77
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 5.68
     },
     {
       "coin_code": "010",
@@ -442,7 +456,9 @@
         "pf": 2.481,
         "mdd_pct": 1.29
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 42.63
     },
     {
       "coin_code": "011",
@@ -497,7 +513,9 @@
         "pf": 1.361,
         "mdd_pct": 2.18
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 7.31
     },
     {
       "coin_code": "012",
@@ -552,7 +570,9 @@
         "pf": 1.946,
         "mdd_pct": 0.76
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 184.84
     },
     {
       "coin_code": "013",
@@ -607,7 +627,9 @@
         "pf": 1.695,
         "mdd_pct": 1.1
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 10.58
     },
     {
       "coin_code": "014",
@@ -662,7 +684,9 @@
         "pf": 1.621,
         "mdd_pct": 0.9
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 5.61
     },
     {
       "coin_code": "015",
@@ -717,7 +741,9 @@
         "pf": 1.643,
         "mdd_pct": 1.85
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 5.64
     },
     {
       "coin_code": "017",
@@ -772,7 +798,9 @@
         "pf": 1.965,
         "mdd_pct": 0.68
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 5.57
     },
     {
       "coin_code": "018",
@@ -827,7 +855,9 @@
         "pf": 2.368,
         "mdd_pct": 1.21
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 7.88
     },
     {
       "coin_code": "019",
@@ -882,7 +912,9 @@
         "pf": 1.369,
         "mdd_pct": 1.07
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 22.68
     },
     {
       "coin_code": "022",
@@ -937,7 +969,9 @@
         "pf": 1.92,
         "mdd_pct": 1.91
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 34.35
     },
     {
       "coin_code": "024",
@@ -992,7 +1026,9 @@
         "pf": 2.397,
         "mdd_pct": 1.2
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 109.13
     },
     {
       "coin_code": "025",
@@ -1047,7 +1083,9 @@
         "pf": 2.047,
         "mdd_pct": 1.55
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 10.05
     },
     {
       "coin_code": "026",
@@ -1102,7 +1140,9 @@
         "pf": 5.102,
         "mdd_pct": 1.3
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 3.12
     },
     {
       "coin_code": "028",
@@ -1157,7 +1197,9 @@
         "pf": 2.558,
         "mdd_pct": 0.73
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 3.09
     },
     {
       "coin_code": "029",
@@ -1212,7 +1254,9 @@
         "pf": 2.382,
         "mdd_pct": 0.9
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 3.43
     },
     {
       "coin_code": "030",
@@ -1267,7 +1311,9 @@
         "pf": 1.717,
         "mdd_pct": 0.99
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 4.11
     },
     {
       "coin_code": "032",
@@ -1322,7 +1368,9 @@
         "pf": 1.774,
         "mdd_pct": 1.48
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 809.06
     },
     {
       "coin_code": "033",
@@ -1377,7 +1425,9 @@
         "pf": 3.006,
         "mdd_pct": 1.44
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 17.01
     },
     {
       "coin_code": "034",
@@ -1432,7 +1482,9 @@
         "pf": 3.843,
         "mdd_pct": 0.6
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 4.11
     },
     {
       "coin_code": "035",
@@ -1487,7 +1539,9 @@
         "pf": 2.326,
         "mdd_pct": 0.9
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 52.48
     },
     {
       "coin_code": "036",
@@ -1542,7 +1596,9 @@
         "pf": 1.925,
         "mdd_pct": 0.79
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 8.19
     },
     {
       "coin_code": "037",
@@ -1597,7 +1653,9 @@
         "pf": 2.096,
         "mdd_pct": 0.9
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 11.3
     },
     {
       "coin_code": "038",
@@ -1652,7 +1710,9 @@
         "pf": 1.789,
         "mdd_pct": 2.01
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 81.29
     },
     {
       "coin_code": "039",
@@ -1707,7 +1767,9 @@
         "pf": 2.234,
         "mdd_pct": 1.46
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 4.61
     },
     {
       "coin_code": "040",
@@ -1762,7 +1824,9 @@
         "pf": 2.461,
         "mdd_pct": 0.85
       },
-      "is_note": "短IS(2023/2024上市)"
+      "is_note": "短IS(2023/2024上市)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 66.17
     },
     {
       "coin_code": "041",
@@ -1817,7 +1881,9 @@
         "pf": 1.807,
         "mdd_pct": 1.42
       },
-      "is_note": "完整IS(2023-2024)"
+      "is_note": "完整IS(2023-2024)",
+      "pool": "HIGH_LIQ_42",
+      "vol_30d_m": 10.35
     }
   ],
   "skipped_coins": [
@@ -1910,6 +1976,3952 @@
       "is_pass": 50,
       "robust": 0,
       "reason": "252 組參數中 50 組過 IS，0 組同時通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    }
+  ],
+  "extended_pool_total": 78,
+  "too_new_no_is_count": 166,
+  "extended_coins": [
+    {
+      "coin_code": "E101",
+      "base": "1INCH",
+      "inst_id": "1INCH-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.42,
+      "is_note": "擴展池(2020-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E101_1INCH_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E101_1INCH_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 20,
+        "net_pnl": 925.14,
+        "pf": 1.744,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.8
+      },
+      "OOS": {
+        "trades": 20,
+        "net_pnl": 2018.55,
+        "pf": 3.684,
+        "wr_pct": 45.0,
+        "mdd_pct": 0.54
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 485.02,
+        "pf": 2.201
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 1533.53,
+        "pf": 5.405
+      },
+      "FULL": {
+        "trades": 40,
+        "net_pnl": 2943.7,
+        "pf": 2.475,
+        "wr_pct": 42.5,
+        "mdd_pct": 1.8,
+        "funding_pnl": 56.2,
+        "avg_hold_h": 286.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 20,
+        "net_pnl": 1875.55,
+        "pf": 3.421,
+        "mdd_pct": 0.55
+      }
+    },
+    {
+      "coin_code": "E102",
+      "base": "ACH",
+      "inst_id": "ACH-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.19,
+      "is_note": "擴展池(2024-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E102_ACH_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E102_ACH_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 10,
+        "net_pnl": 240.78,
+        "pf": 1.228,
+        "wr_pct": 30.0,
+        "mdd_pct": 2.09
+      },
+      "OOS": {
+        "trades": 15,
+        "net_pnl": 1961.42,
+        "pf": 2.645,
+        "wr_pct": 46.7,
+        "mdd_pct": 0.9
+      },
+      "Y2025": {
+        "trades": 10,
+        "net_pnl": 962.13,
+        "pf": 2.07
+      },
+      "Y2026": {
+        "trades": 5,
+        "net_pnl": 999.29,
+        "pf": 4.408
+      },
+      "FULL": {
+        "trades": 25,
+        "net_pnl": 2202.2,
+        "pf": 1.979,
+        "wr_pct": 40.0,
+        "mdd_pct": 2.09,
+        "funding_pnl": 97.06,
+        "avg_hold_h": 310.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 15,
+        "net_pnl": 1862.53,
+        "pf": 2.562,
+        "mdd_pct": 0.9
+      }
+    },
+    {
+      "coin_code": "E103",
+      "base": "AEVO",
+      "inst_id": "AEVO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.23,
+      "is_note": "擴展池(2024-03~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E103_AEVO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E103_AEVO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 10,
+        "net_pnl": 163.81,
+        "pf": 1.155,
+        "wr_pct": 30.0,
+        "mdd_pct": 1.49
+      },
+      "OOS": {
+        "trades": 27,
+        "net_pnl": 2392.75,
+        "pf": 2.004,
+        "wr_pct": 40.7,
+        "mdd_pct": 2.06
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 1144.99,
+        "pf": 1.767
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 1247.75,
+        "pf": 2.402
+      },
+      "FULL": {
+        "trades": 37,
+        "net_pnl": 2556.55,
+        "pf": 1.743,
+        "wr_pct": 37.8,
+        "mdd_pct": 2.05,
+        "funding_pnl": -86.67,
+        "avg_hold_h": 249.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 27,
+        "net_pnl": 2235.12,
+        "pf": 1.938,
+        "mdd_pct": 2.09
+      }
+    },
+    {
+      "coin_code": "E104",
+      "base": "AGLD",
+      "inst_id": "AGLD-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.62,
+      "is_note": "擴展池(2021-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E104_AGLD_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E104_AGLD_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 568.78,
+        "pf": 1.449,
+        "wr_pct": 38.9,
+        "mdd_pct": 0.83
+      },
+      "OOS": {
+        "trades": 30,
+        "net_pnl": 1063.28,
+        "pf": 1.622,
+        "wr_pct": 46.7,
+        "mdd_pct": 1.01
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 607.12,
+        "pf": 1.592
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 456.16,
+        "pf": 1.666
+      },
+      "FULL": {
+        "trades": 48,
+        "net_pnl": 1632.06,
+        "pf": 1.548,
+        "wr_pct": 43.8,
+        "mdd_pct": 1.1,
+        "funding_pnl": 8.02,
+        "avg_hold_h": 133.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 30,
+        "net_pnl": 927.33,
+        "pf": 1.536,
+        "mdd_pct": 1.04
+      }
+    },
+    {
+      "coin_code": "E105",
+      "base": "ALGO",
+      "inst_id": "ALGO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 3.05,
+      "is_note": "擴展池(2020-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E105_ALGO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E105_ALGO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 14,
+        "net_pnl": 808.97,
+        "pf": 1.606,
+        "wr_pct": 35.7,
+        "mdd_pct": 1.16
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 2660.04,
+        "pf": 3.214,
+        "wr_pct": 52.9,
+        "mdd_pct": 0.59
+      },
+      "Y2025": {
+        "trades": 10,
+        "net_pnl": 1449.85,
+        "pf": 2.946
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 1210.19,
+        "pf": 3.65
+      },
+      "FULL": {
+        "trades": 31,
+        "net_pnl": 3469.01,
+        "pf": 2.367,
+        "wr_pct": 45.2,
+        "mdd_pct": 1.16,
+        "funding_pnl": 18.43,
+        "avg_hold_h": 260.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 2510.03,
+        "pf": 3.087,
+        "mdd_pct": 0.59
+      }
+    },
+    {
+      "coin_code": "E106",
+      "base": "APE",
+      "inst_id": "APE-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.7,
+      "is_note": "擴展池(2022-03~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "Donchian(48) + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E106_APE_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E106_APE_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 22,
+        "net_pnl": 618.95,
+        "pf": 1.469,
+        "wr_pct": 36.4,
+        "mdd_pct": 1.09
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 1889.22,
+        "pf": 2.257,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.9
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 401.54,
+        "pf": 1.383
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 1487.67,
+        "pf": 4.272
+      },
+      "FULL": {
+        "trades": 50,
+        "net_pnl": 2508.17,
+        "pf": 1.888,
+        "wr_pct": 44.0,
+        "mdd_pct": 1.42,
+        "funding_pnl": -206.15,
+        "avg_hold_h": 147.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 1725.21,
+        "pf": 2.135,
+        "mdd_pct": 0.95
+      }
+    },
+    {
+      "coin_code": "E107",
+      "base": "API3",
+      "inst_id": "API3-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.64,
+      "is_note": "擴展池(2022-03~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_E107_API3_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E107_API3_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 78,
+        "net_pnl": 2651.11,
+        "pf": 1.464,
+        "wr_pct": 38.5,
+        "mdd_pct": 2.14
+      },
+      "OOS": {
+        "trades": 40,
+        "net_pnl": 4001.42,
+        "pf": 2.583,
+        "wr_pct": 42.5,
+        "mdd_pct": 0.9
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 1510.05,
+        "pf": 2.309
+      },
+      "Y2026": {
+        "trades": 22,
+        "net_pnl": 2491.37,
+        "pf": 2.814
+      },
+      "FULL": {
+        "trades": 118,
+        "net_pnl": 6652.53,
+        "pf": 1.808,
+        "wr_pct": 39.8,
+        "mdd_pct": 2.14,
+        "funding_pnl": -24.42,
+        "avg_hold_h": 18.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 40,
+        "net_pnl": 3178.87,
+        "pf": 2.229,
+        "mdd_pct": 0.96
+      }
+    },
+    {
+      "coin_code": "E108",
+      "base": "AR",
+      "inst_id": "AR-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.93,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "Donchian(72) + EMA55 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E108_AR_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E108_AR_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 26,
+        "net_pnl": 1990.98,
+        "pf": 2.117,
+        "wr_pct": 26.9,
+        "mdd_pct": 1.39
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 1364.51,
+        "pf": 2.35,
+        "wr_pct": 47.1,
+        "mdd_pct": 0.84
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 437.06,
+        "pf": 1.541
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 927.45,
+        "pf": 5.584
+      },
+      "FULL": {
+        "trades": 43,
+        "net_pnl": 3355.49,
+        "pf": 2.201,
+        "wr_pct": 34.9,
+        "mdd_pct": 2.09,
+        "funding_pnl": -167.35,
+        "avg_hold_h": 106.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 1245.93,
+        "pf": 2.22,
+        "mdd_pct": 0.84
+      }
+    },
+    {
+      "coin_code": "E109",
+      "base": "ATH",
+      "inst_id": "ATH-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.63,
+      "is_note": "擴展池(2024-06~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E109_ATH_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E109_ATH_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 8,
+        "net_pnl": 1075.89,
+        "pf": 2.731,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.62
+      },
+      "OOS": {
+        "trades": 25,
+        "net_pnl": 2081.48,
+        "pf": 1.918,
+        "wr_pct": 40.0,
+        "mdd_pct": 0.88
+      },
+      "Y2025": {
+        "trades": 10,
+        "net_pnl": 218.46,
+        "pf": 1.208
+      },
+      "Y2026": {
+        "trades": 15,
+        "net_pnl": 1863.02,
+        "pf": 2.532
+      },
+      "FULL": {
+        "trades": 33,
+        "net_pnl": 3157.37,
+        "pf": 2.093,
+        "wr_pct": 42.4,
+        "mdd_pct": 0.87,
+        "funding_pnl": -51.53,
+        "avg_hold_h": 161.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 25,
+        "net_pnl": 1916.55,
+        "pf": 1.845,
+        "mdd_pct": 0.88
+      }
+    },
+    {
+      "coin_code": "E111",
+      "base": "AXS",
+      "inst_id": "AXS-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.11,
+      "is_note": "擴展池(2021-07~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E111_AXS_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E111_AXS_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 25,
+        "net_pnl": 648.52,
+        "pf": 1.263,
+        "wr_pct": 36.0,
+        "mdd_pct": 1.8
+      },
+      "OOS": {
+        "trades": 25,
+        "net_pnl": 962.96,
+        "pf": 1.372,
+        "wr_pct": 36.0,
+        "mdd_pct": 1.97
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 203.82,
+        "pf": 1.168
+      },
+      "Y2026": {
+        "trades": 13,
+        "net_pnl": 759.14,
+        "pf": 1.55
+      },
+      "FULL": {
+        "trades": 50,
+        "net_pnl": 1611.48,
+        "pf": 1.319,
+        "wr_pct": 36.0,
+        "mdd_pct": 1.95,
+        "funding_pnl": -279.25,
+        "avg_hold_h": 119.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 25,
+        "net_pnl": 788.34,
+        "pf": 1.305,
+        "mdd_pct": 1.99
+      }
+    },
+    {
+      "coin_code": "E112",
+      "base": "BAND",
+      "inst_id": "BAND-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.23,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "RSI14(35/65) + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_E112_BAND_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E112_BAND_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 14,
+        "net_pnl": 1173.86,
+        "pf": 2.449,
+        "wr_pct": 28.6,
+        "mdd_pct": 0.67
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 1468.73,
+        "pf": 2.128,
+        "wr_pct": 36.8,
+        "mdd_pct": 0.98
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 108.87,
+        "pf": 1.157
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 1359.87,
+        "pf": 3.239
+      },
+      "FULL": {
+        "trades": 33,
+        "net_pnl": 2642.59,
+        "pf": 2.251,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.05,
+        "funding_pnl": 27.65,
+        "avg_hold_h": 115.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 1308.93,
+        "pf": 1.99,
+        "mdd_pct": 1.0
+      }
+    },
+    {
+      "coin_code": "E113",
+      "base": "BICO",
+      "inst_id": "BICO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.66,
+      "is_note": "擴展池(2021-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E113_BICO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E113_BICO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 37,
+        "net_pnl": 2003.42,
+        "pf": 1.596,
+        "wr_pct": 40.5,
+        "mdd_pct": 1.82
+      },
+      "OOS": {
+        "trades": 31,
+        "net_pnl": 2050.38,
+        "pf": 1.766,
+        "wr_pct": 41.9,
+        "mdd_pct": 1.79
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 519.0,
+        "pf": 1.315
+      },
+      "Y2026": {
+        "trades": 14,
+        "net_pnl": 1531.37,
+        "pf": 2.485
+      },
+      "FULL": {
+        "trades": 68,
+        "net_pnl": 4053.8,
+        "pf": 1.671,
+        "wr_pct": 41.2,
+        "mdd_pct": 1.82,
+        "funding_pnl": 48.65,
+        "avg_hold_h": 95.5
+      },
+      "STRESS_2X_OOS": {
+        "trades": 31,
+        "net_pnl": 1850.4,
+        "pf": 1.691,
+        "mdd_pct": 1.85
+      }
+    },
+    {
+      "coin_code": "E114",
+      "base": "BIGTIME",
+      "inst_id": "BIGTIME-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 2.22,
+      "is_note": "擴展池(2023-10~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(48) + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E114_BIGTIME_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E114_BIGTIME_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 16,
+        "net_pnl": 159.39,
+        "pf": 1.177,
+        "wr_pct": 31.2,
+        "mdd_pct": 1.22
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 2049.24,
+        "pf": 2.422,
+        "wr_pct": 60.7,
+        "mdd_pct": 1.7
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 439.63,
+        "pf": 1.41
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 1609.61,
+        "pf": 5.373
+      },
+      "FULL": {
+        "trades": 44,
+        "net_pnl": 2208.63,
+        "pf": 1.943,
+        "wr_pct": 50.0,
+        "mdd_pct": 2.1,
+        "funding_pnl": 72.69,
+        "avg_hold_h": 236.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 1912.85,
+        "pf": 2.322,
+        "mdd_pct": 1.73
+      }
+    },
+    {
+      "coin_code": "E115",
+      "base": "BONK",
+      "inst_id": "BONK-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 2.8,
+      "is_note": "擴展池(2024-01~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E115_BONK_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E115_BONK_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 807.74,
+        "pf": 1.446,
+        "wr_pct": 33.3,
+        "mdd_pct": 2.05
+      },
+      "OOS": {
+        "trades": 23,
+        "net_pnl": 1746.86,
+        "pf": 1.822,
+        "wr_pct": 39.1,
+        "mdd_pct": 1.49
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1140.46,
+        "pf": 2.086
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 606.4,
+        "pf": 1.564
+      },
+      "FULL": {
+        "trades": 41,
+        "net_pnl": 2554.6,
+        "pf": 1.649,
+        "wr_pct": 36.6,
+        "mdd_pct": 2.05,
+        "funding_pnl": -99.85,
+        "avg_hold_h": 228.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 23,
+        "net_pnl": 1623.23,
+        "pf": 1.764,
+        "mdd_pct": 1.5
+      }
+    },
+    {
+      "coin_code": "E116",
+      "base": "CELO",
+      "inst_id": "CELO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.33,
+      "is_note": "擴展池(2021-09~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E116_CELO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E116_CELO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 59,
+        "net_pnl": 3724.39,
+        "pf": 1.672,
+        "wr_pct": 39.0,
+        "mdd_pct": 2.44
+      },
+      "OOS": {
+        "trades": 47,
+        "net_pnl": 2733.19,
+        "pf": 1.626,
+        "wr_pct": 38.3,
+        "mdd_pct": 3.1
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 1338.37,
+        "pf": 2.26
+      },
+      "Y2026": {
+        "trades": 34,
+        "net_pnl": 1394.82,
+        "pf": 1.422
+      },
+      "FULL": {
+        "trades": 106,
+        "net_pnl": 6457.59,
+        "pf": 1.652,
+        "wr_pct": 38.7,
+        "mdd_pct": 2.89,
+        "funding_pnl": -347.55,
+        "avg_hold_h": 30.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 47,
+        "net_pnl": 1945.45,
+        "pf": 1.446,
+        "mdd_pct": 3.48
+      }
+    },
+    {
+      "coin_code": "E117",
+      "base": "CFX",
+      "inst_id": "CFX-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.75,
+      "is_note": "擴展池(2021-03~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E117_CFX_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E117_CFX_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 63,
+        "net_pnl": 1136.11,
+        "pf": 1.227,
+        "wr_pct": 31.7,
+        "mdd_pct": 5.83
+      },
+      "OOS": {
+        "trades": 51,
+        "net_pnl": 2222.73,
+        "pf": 1.712,
+        "wr_pct": 41.2,
+        "mdd_pct": 1.18
+      },
+      "Y2025": {
+        "trades": 27,
+        "net_pnl": 1308.26,
+        "pf": 1.782
+      },
+      "Y2026": {
+        "trades": 24,
+        "net_pnl": 914.47,
+        "pf": 1.631
+      },
+      "FULL": {
+        "trades": 114,
+        "net_pnl": 3358.83,
+        "pf": 1.413,
+        "wr_pct": 36.0,
+        "mdd_pct": 6.29,
+        "funding_pnl": -106.73,
+        "avg_hold_h": 96.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 51,
+        "net_pnl": 1968.75,
+        "pf": 1.623,
+        "mdd_pct": 1.22
+      }
+    },
+    {
+      "coin_code": "E118",
+      "base": "CHZ",
+      "inst_id": "CHZ-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.29,
+      "is_note": "擴展池(2021-03~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E118_CHZ_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E118_CHZ_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 87,
+        "net_pnl": 1380.7,
+        "pf": 1.151,
+        "wr_pct": 29.9,
+        "mdd_pct": 3.25
+      },
+      "OOS": {
+        "trades": 100,
+        "net_pnl": 4034.49,
+        "pf": 1.408,
+        "wr_pct": 34.0,
+        "mdd_pct": 3.31
+      },
+      "Y2025": {
+        "trades": 56,
+        "net_pnl": 1706.29,
+        "pf": 1.299
+      },
+      "Y2026": {
+        "trades": 44,
+        "net_pnl": 2328.2,
+        "pf": 1.557
+      },
+      "FULL": {
+        "trades": 187,
+        "net_pnl": 5415.19,
+        "pf": 1.285,
+        "wr_pct": 32.1,
+        "mdd_pct": 3.25,
+        "funding_pnl": -16.56,
+        "avg_hold_h": 54.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 100,
+        "net_pnl": 2849.36,
+        "pf": 1.288,
+        "mdd_pct": 3.39
+      }
+    },
+    {
+      "coin_code": "E120",
+      "base": "CORE",
+      "inst_id": "CORE-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 2.16,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E120_CORE_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E120_CORE_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 21,
+        "net_pnl": 739.01,
+        "pf": 1.67,
+        "wr_pct": 57.1,
+        "mdd_pct": 0.99
+      },
+      "OOS": {
+        "trades": 20,
+        "net_pnl": 3759.76,
+        "pf": 7.73,
+        "wr_pct": 60.0,
+        "mdd_pct": 0.33
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1494.51,
+        "pf": 5.749
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 2265.25,
+        "pf": 10.287
+      },
+      "FULL": {
+        "trades": 41,
+        "net_pnl": 4498.77,
+        "pf": 3.707,
+        "wr_pct": 58.5,
+        "mdd_pct": 0.99,
+        "funding_pnl": -31.74,
+        "avg_hold_h": 252.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 20,
+        "net_pnl": 3600.98,
+        "pf": 7.29,
+        "mdd_pct": 0.34
+      }
+    },
+    {
+      "coin_code": "E121",
+      "base": "CRO",
+      "inst_id": "CRO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.83,
+      "is_note": "擴展池(2021-04~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E121_CRO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E121_CRO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 31,
+        "net_pnl": 1061.9,
+        "pf": 1.595,
+        "wr_pct": 45.2,
+        "mdd_pct": 1.51
+      },
+      "OOS": {
+        "trades": 34,
+        "net_pnl": 1659.25,
+        "pf": 1.928,
+        "wr_pct": 44.1,
+        "mdd_pct": 1.71
+      },
+      "Y2025": {
+        "trades": 19,
+        "net_pnl": 923.11,
+        "pf": 1.821
+      },
+      "Y2026": {
+        "trades": 15,
+        "net_pnl": 736.14,
+        "pf": 2.11
+      },
+      "FULL": {
+        "trades": 65,
+        "net_pnl": 2721.14,
+        "pf": 1.762,
+        "wr_pct": 44.6,
+        "mdd_pct": 1.68,
+        "funding_pnl": -133.06,
+        "avg_hold_h": 149.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 34,
+        "net_pnl": 1410.52,
+        "pf": 1.767,
+        "mdd_pct": 1.74
+      }
+    },
+    {
+      "coin_code": "E122",
+      "base": "CVX",
+      "inst_id": "CVX-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.38,
+      "is_note": "擴展池(2024-06~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E122_CVX_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E122_CVX_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 30,
+        "net_pnl": 3316.95,
+        "pf": 2.99,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.22
+      },
+      "OOS": {
+        "trades": 130,
+        "net_pnl": 4608.68,
+        "pf": 1.509,
+        "wr_pct": 34.6,
+        "mdd_pct": 2.72
+      },
+      "Y2025": {
+        "trades": 61,
+        "net_pnl": 2807.23,
+        "pf": 1.631
+      },
+      "Y2026": {
+        "trades": 69,
+        "net_pnl": 1801.45,
+        "pf": 1.39
+      },
+      "FULL": {
+        "trades": 160,
+        "net_pnl": 7925.63,
+        "pf": 1.739,
+        "wr_pct": 34.4,
+        "mdd_pct": 2.56,
+        "funding_pnl": 151.1,
+        "avg_hold_h": 47.5
+      },
+      "STRESS_2X_OOS": {
+        "trades": 130,
+        "net_pnl": 3530.8,
+        "pf": 1.383,
+        "mdd_pct": 3.4
+      }
+    },
+    {
+      "coin_code": "E123",
+      "base": "DYDX",
+      "inst_id": "DYDX-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.36,
+      "is_note": "擴展池(2021-09~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E123_DYDX_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E123_DYDX_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 109,
+        "net_pnl": 1634.6,
+        "pf": 1.246,
+        "wr_pct": 36.7,
+        "mdd_pct": 2.23
+      },
+      "OOS": {
+        "trades": 107,
+        "net_pnl": 3997.79,
+        "pf": 1.57,
+        "wr_pct": 38.3,
+        "mdd_pct": 1.55
+      },
+      "Y2025": {
+        "trades": 53,
+        "net_pnl": 1117.08,
+        "pf": 1.317
+      },
+      "Y2026": {
+        "trades": 54,
+        "net_pnl": 2880.7,
+        "pf": 1.827
+      },
+      "FULL": {
+        "trades": 216,
+        "net_pnl": 5632.39,
+        "pf": 1.412,
+        "wr_pct": 37.5,
+        "mdd_pct": 2.23,
+        "funding_pnl": -201.04,
+        "avg_hold_h": 30.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 107,
+        "net_pnl": 2939.15,
+        "pf": 1.41,
+        "mdd_pct": 1.66
+      }
+    },
+    {
+      "coin_code": "E124",
+      "base": "EGLD",
+      "inst_id": "EGLD-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.4,
+      "is_note": "擴展池(2020-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E124_EGLD_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E124_EGLD_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 19,
+        "net_pnl": 1925.47,
+        "pf": 2.224,
+        "wr_pct": 42.1,
+        "mdd_pct": 1.08
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 2798.65,
+        "pf": 2.176,
+        "wr_pct": 42.9,
+        "mdd_pct": 1.75
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 1110.73,
+        "pf": 1.75
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 1687.93,
+        "pf": 2.879
+      },
+      "FULL": {
+        "trades": 47,
+        "net_pnl": 4724.13,
+        "pf": 2.195,
+        "wr_pct": 42.6,
+        "mdd_pct": 1.69,
+        "funding_pnl": 195.23,
+        "avg_hold_h": 251.5
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 2574.97,
+        "pf": 2.081,
+        "mdd_pct": 1.75
+      }
+    },
+    {
+      "coin_code": "E125",
+      "base": "ENJ",
+      "inst_id": "ENJ-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.32,
+      "is_note": "擴展池(2024-03~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E125_ENJ_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E125_ENJ_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 1165.01,
+        "pf": 2.432,
+        "wr_pct": 44.4,
+        "mdd_pct": 0.61
+      },
+      "OOS": {
+        "trades": 42,
+        "net_pnl": 2963.38,
+        "pf": 2.034,
+        "wr_pct": 40.5,
+        "mdd_pct": 1.28
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 8.7,
+        "pf": 1.007
+      },
+      "Y2026": {
+        "trades": 24,
+        "net_pnl": 2954.67,
+        "pf": 2.788
+      },
+      "FULL": {
+        "trades": 60,
+        "net_pnl": 4128.38,
+        "pf": 2.122,
+        "wr_pct": 41.7,
+        "mdd_pct": 1.35,
+        "funding_pnl": 523.42,
+        "avg_hold_h": 27.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 42,
+        "net_pnl": 2376.27,
+        "pf": 1.818,
+        "mdd_pct": 1.32
+      }
+    },
+    {
+      "coin_code": "E126",
+      "base": "ENS",
+      "inst_id": "ENS-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.93,
+      "is_note": "擴展池(2021-11~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "Donchian(72) + EMA55 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E126_ENS_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E126_ENS_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 40,
+        "net_pnl": 877.35,
+        "pf": 1.203,
+        "wr_pct": 30.0,
+        "mdd_pct": 3.76
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 3114.89,
+        "pf": 2.39,
+        "wr_pct": 46.4,
+        "mdd_pct": 0.87
+      },
+      "Y2025": {
+        "trades": 19,
+        "net_pnl": 1841.45,
+        "pf": 2.121
+      },
+      "Y2026": {
+        "trades": 9,
+        "net_pnl": 1273.44,
+        "pf": 3.132
+      },
+      "FULL": {
+        "trades": 68,
+        "net_pnl": 3992.25,
+        "pf": 1.609,
+        "wr_pct": 36.8,
+        "mdd_pct": 3.76,
+        "funding_pnl": -119.36,
+        "avg_hold_h": 348.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 2932.33,
+        "pf": 2.309,
+        "mdd_pct": 0.88
+      }
+    },
+    {
+      "coin_code": "E127",
+      "base": "ETHW",
+      "inst_id": "ETHW-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.9,
+      "is_note": "擴展池(2022-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "RSI14(35/65) + EMA200｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_E127_ETHW_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E127_ETHW_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 22,
+        "net_pnl": 775.85,
+        "pf": 1.47,
+        "wr_pct": 36.4,
+        "mdd_pct": 0.84
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 3791.65,
+        "pf": 3.754,
+        "wr_pct": 60.7,
+        "mdd_pct": 0.86
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 3153.45,
+        "pf": 4.544
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 638.2,
+        "pf": 2.31
+      },
+      "FULL": {
+        "trades": 50,
+        "net_pnl": 4567.5,
+        "pf": 2.508,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.85,
+        "funding_pnl": 130.65,
+        "avg_hold_h": 102.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 3521.49,
+        "pf": 3.539,
+        "mdd_pct": 0.86
+      }
+    },
+    {
+      "coin_code": "E128",
+      "base": "FLOKI",
+      "inst_id": "FLOKI-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.87,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E128_FLOKI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E128_FLOKI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 29,
+        "net_pnl": 912.93,
+        "pf": 1.31,
+        "wr_pct": 31.0,
+        "mdd_pct": 2.38
+      },
+      "OOS": {
+        "trades": 25,
+        "net_pnl": 2034.22,
+        "pf": 1.896,
+        "wr_pct": 40.0,
+        "mdd_pct": 0.92
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 954.63,
+        "pf": 1.789
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 1079.59,
+        "pf": 2.018
+      },
+      "FULL": {
+        "trades": 54,
+        "net_pnl": 2947.16,
+        "pf": 1.566,
+        "wr_pct": 35.2,
+        "mdd_pct": 2.38,
+        "funding_pnl": -57.7,
+        "avg_hold_h": 117.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 25,
+        "net_pnl": 1874.42,
+        "pf": 1.827,
+        "mdd_pct": 0.95
+      }
+    },
+    {
+      "coin_code": "E129",
+      "base": "FLOW",
+      "inst_id": "FLOW-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.61,
+      "is_note": "擴展池(2023-11~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E129_FLOW_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E129_FLOW_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 399.17,
+        "pf": 1.296,
+        "wr_pct": 30.8,
+        "mdd_pct": 1.5
+      },
+      "OOS": {
+        "trades": 26,
+        "net_pnl": 1670.22,
+        "pf": 1.671,
+        "wr_pct": 38.5,
+        "mdd_pct": 1.76
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 709.52,
+        "pf": 1.39
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 960.7,
+        "pf": 2.429
+      },
+      "FULL": {
+        "trades": 39,
+        "net_pnl": 2069.39,
+        "pf": 1.539,
+        "wr_pct": 35.9,
+        "mdd_pct": 1.9,
+        "funding_pnl": -178.96,
+        "avg_hold_h": 272.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 26,
+        "net_pnl": 1493.52,
+        "pf": 1.6,
+        "mdd_pct": 1.77
+      }
+    },
+    {
+      "coin_code": "E130",
+      "base": "GALA",
+      "inst_id": "GALA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.82,
+      "is_note": "擴展池(2021-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "RSI14(35/65) + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E130_GALA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E130_GALA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 15,
+        "net_pnl": 1239.83,
+        "pf": 1.906,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.49
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 2556.41,
+        "pf": 2.882,
+        "wr_pct": 52.6,
+        "mdd_pct": 0.89
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 1558.74,
+        "pf": 3.568
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 997.67,
+        "pf": 2.328
+      },
+      "FULL": {
+        "trades": 34,
+        "net_pnl": 3796.23,
+        "pf": 2.393,
+        "wr_pct": 47.1,
+        "mdd_pct": 1.49,
+        "funding_pnl": -17.55,
+        "avg_hold_h": 181.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 2390.1,
+        "pf": 2.761,
+        "mdd_pct": 0.89
+      }
+    },
+    {
+      "coin_code": "E131",
+      "base": "GAS",
+      "inst_id": "GAS-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.25,
+      "is_note": "擴展池(2023-10~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E131_GAS_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E131_GAS_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 50,
+        "net_pnl": 1613.33,
+        "pf": 1.322,
+        "wr_pct": 32.0,
+        "mdd_pct": 2.38
+      },
+      "OOS": {
+        "trades": 97,
+        "net_pnl": 3620.37,
+        "pf": 1.377,
+        "wr_pct": 34.0,
+        "mdd_pct": 3.04
+      },
+      "Y2025": {
+        "trades": 44,
+        "net_pnl": 1773.88,
+        "pf": 1.406
+      },
+      "Y2026": {
+        "trades": 53,
+        "net_pnl": 1846.5,
+        "pf": 1.352
+      },
+      "FULL": {
+        "trades": 147,
+        "net_pnl": 5233.7,
+        "pf": 1.358,
+        "wr_pct": 33.3,
+        "mdd_pct": 2.95,
+        "funding_pnl": 311.34,
+        "avg_hold_h": 46.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 97,
+        "net_pnl": 2169.87,
+        "pf": 1.225,
+        "mdd_pct": 3.11
+      }
+    },
+    {
+      "coin_code": "E132",
+      "base": "GLM",
+      "inst_id": "GLM-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.23,
+      "is_note": "擴展池(2024-05~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E132_GLM_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E132_GLM_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 31,
+        "net_pnl": 2028.32,
+        "pf": 1.772,
+        "wr_pct": 45.2,
+        "mdd_pct": 1.0
+      },
+      "OOS": {
+        "trades": 100,
+        "net_pnl": 5691.55,
+        "pf": 1.662,
+        "wr_pct": 44.0,
+        "mdd_pct": 2.45
+      },
+      "Y2025": {
+        "trades": 56,
+        "net_pnl": 2889.65,
+        "pf": 1.584
+      },
+      "Y2026": {
+        "trades": 44,
+        "net_pnl": 2801.9,
+        "pf": 1.769
+      },
+      "FULL": {
+        "trades": 131,
+        "net_pnl": 7719.87,
+        "pf": 1.688,
+        "wr_pct": 44.3,
+        "mdd_pct": 2.36,
+        "funding_pnl": -390.1,
+        "avg_hold_h": 36.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 100,
+        "net_pnl": 4006.46,
+        "pf": 1.467,
+        "mdd_pct": 2.7
+      }
+    },
+    {
+      "coin_code": "E133",
+      "base": "GMT",
+      "inst_id": "GMT-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.5,
+      "is_note": "擴展池(2022-04~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E133_GMT_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E133_GMT_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 26,
+        "net_pnl": 671.79,
+        "pf": 1.244,
+        "wr_pct": 30.8,
+        "mdd_pct": 1.88
+      },
+      "OOS": {
+        "trades": 26,
+        "net_pnl": 4188.33,
+        "pf": 3.296,
+        "wr_pct": 53.8,
+        "mdd_pct": 0.86
+      },
+      "Y2025": {
+        "trades": 14,
+        "net_pnl": 1979.82,
+        "pf": 2.849
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 2208.51,
+        "pf": 3.931
+      },
+      "FULL": {
+        "trades": 52,
+        "net_pnl": 4860.12,
+        "pf": 2.062,
+        "wr_pct": 42.3,
+        "mdd_pct": 1.88,
+        "funding_pnl": -56.82,
+        "avg_hold_h": 142.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 26,
+        "net_pnl": 3898.92,
+        "pf": 3.138,
+        "mdd_pct": 0.86
+      }
+    },
+    {
+      "coin_code": "E135",
+      "base": "GRT",
+      "inst_id": "GRT-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.31,
+      "is_note": "擴展池(2020-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E135_GRT_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E135_GRT_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 782.62,
+        "pf": 1.443,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.19
+      },
+      "OOS": {
+        "trades": 24,
+        "net_pnl": 2782.77,
+        "pf": 2.431,
+        "wr_pct": 45.8,
+        "mdd_pct": 1.16
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 2239.86,
+        "pf": 2.892
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 542.92,
+        "pf": 1.713
+      },
+      "FULL": {
+        "trades": 42,
+        "net_pnl": 3565.39,
+        "pf": 1.96,
+        "wr_pct": 40.5,
+        "mdd_pct": 1.19,
+        "funding_pnl": 49.08,
+        "avg_hold_h": 213.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 24,
+        "net_pnl": 2568.78,
+        "pf": 2.32,
+        "mdd_pct": 1.17
+      }
+    },
+    {
+      "coin_code": "E136",
+      "base": "IMX",
+      "inst_id": "IMX-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.34,
+      "is_note": "擴展池(2021-11~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "Donchian(72) + EMA55 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E136_IMX_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E136_IMX_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 40,
+        "net_pnl": 3547.39,
+        "pf": 2.011,
+        "wr_pct": 32.5,
+        "mdd_pct": 2.19
+      },
+      "OOS": {
+        "trades": 37,
+        "net_pnl": 2647.62,
+        "pf": 2.387,
+        "wr_pct": 56.8,
+        "mdd_pct": 1.23
+      },
+      "Y2025": {
+        "trades": 20,
+        "net_pnl": 1560.3,
+        "pf": 2.233
+      },
+      "Y2026": {
+        "trades": 17,
+        "net_pnl": 1087.32,
+        "pf": 2.69
+      },
+      "FULL": {
+        "trades": 77,
+        "net_pnl": 6195.01,
+        "pf": 2.143,
+        "wr_pct": 44.2,
+        "mdd_pct": 2.19,
+        "funding_pnl": -221.79,
+        "avg_hold_h": 221.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 37,
+        "net_pnl": 2473.19,
+        "pf": 2.289,
+        "mdd_pct": 1.26
+      }
+    },
+    {
+      "coin_code": "E137",
+      "base": "IOST",
+      "inst_id": "IOST-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.45,
+      "is_note": "擴展池(2020-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E137_IOST_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E137_IOST_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 428.49,
+        "pf": 1.329,
+        "wr_pct": 30.8,
+        "mdd_pct": 1.42
+      },
+      "OOS": {
+        "trades": 16,
+        "net_pnl": 1566.88,
+        "pf": 2.091,
+        "wr_pct": 43.8,
+        "mdd_pct": 1.2
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1018.88,
+        "pf": 1.898
+      },
+      "Y2026": {
+        "trades": 4,
+        "net_pnl": 548.01,
+        "pf": 2.824
+      },
+      "FULL": {
+        "trades": 29,
+        "net_pnl": 1995.38,
+        "pf": 1.729,
+        "wr_pct": 37.9,
+        "mdd_pct": 1.49,
+        "funding_pnl": -47.47,
+        "avg_hold_h": 345.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 16,
+        "net_pnl": 1463.16,
+        "pf": 2.02,
+        "mdd_pct": 1.2
+      }
+    },
+    {
+      "coin_code": "E138",
+      "base": "IOTA",
+      "inst_id": "IOTA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.45,
+      "is_note": "擴展池(2020-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E138_IOTA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E138_IOTA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 25,
+        "net_pnl": 1988.47,
+        "pf": 1.851,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.61
+      },
+      "OOS": {
+        "trades": 31,
+        "net_pnl": 2427.93,
+        "pf": 1.886,
+        "wr_pct": 38.7,
+        "mdd_pct": 1.99
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 989.1,
+        "pf": 1.831
+      },
+      "Y2026": {
+        "trades": 18,
+        "net_pnl": 1438.83,
+        "pf": 1.929
+      },
+      "FULL": {
+        "trades": 56,
+        "net_pnl": 4416.4,
+        "pf": 1.87,
+        "wr_pct": 39.3,
+        "mdd_pct": 1.92,
+        "funding_pnl": -1.25,
+        "avg_hold_h": 228.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 31,
+        "net_pnl": 2201.51,
+        "pf": 1.802,
+        "mdd_pct": 2.0
+      }
+    },
+    {
+      "coin_code": "E139",
+      "base": "KSM",
+      "inst_id": "KSM-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.4,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "Donchian(72) + EMA55 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E139_KSM_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E139_KSM_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 25,
+        "net_pnl": 2223.45,
+        "pf": 2.084,
+        "wr_pct": 36.0,
+        "mdd_pct": 1.83
+      },
+      "OOS": {
+        "trades": 15,
+        "net_pnl": 2079.34,
+        "pf": 3.931,
+        "wr_pct": 46.7,
+        "mdd_pct": 1.04
+      },
+      "Y2025": {
+        "trades": 8,
+        "net_pnl": 272.53,
+        "pf": 1.477
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 1806.81,
+        "pf": 14.056
+      },
+      "FULL": {
+        "trades": 40,
+        "net_pnl": 4302.79,
+        "pf": 2.559,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.83,
+        "funding_pnl": 46.67,
+        "avg_hold_h": 81.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 15,
+        "net_pnl": 1920.36,
+        "pf": 3.651,
+        "mdd_pct": 1.07
+      }
+    },
+    {
+      "coin_code": "E140",
+      "base": "LDO",
+      "inst_id": "LDO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 3.04,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E140_LDO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E140_LDO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 26,
+        "net_pnl": 390.02,
+        "pf": 1.296,
+        "wr_pct": 42.3,
+        "mdd_pct": 1.16
+      },
+      "OOS": {
+        "trades": 23,
+        "net_pnl": 1371.26,
+        "pf": 2.015,
+        "wr_pct": 47.8,
+        "mdd_pct": 1.06
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 514.04,
+        "pf": 1.531
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 857.22,
+        "pf": 3.234
+      },
+      "FULL": {
+        "trades": 49,
+        "net_pnl": 1761.28,
+        "pf": 1.66,
+        "wr_pct": 44.9,
+        "mdd_pct": 1.2,
+        "funding_pnl": 90.45,
+        "avg_hold_h": 219.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 23,
+        "net_pnl": 1280.54,
+        "pf": 1.94,
+        "mdd_pct": 1.08
+      }
+    },
+    {
+      "coin_code": "E142",
+      "base": "LQTY",
+      "inst_id": "LQTY-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.15,
+      "is_note": "擴展池(2024-01~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E142_LQTY_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E142_LQTY_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 9,
+        "net_pnl": 462.82,
+        "pf": 1.532,
+        "wr_pct": 33.3,
+        "mdd_pct": 0.88
+      },
+      "OOS": {
+        "trades": 16,
+        "net_pnl": 1798.75,
+        "pf": 2.354,
+        "wr_pct": 43.8,
+        "mdd_pct": 0.9
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 1021.41,
+        "pf": 1.85
+      },
+      "Y2026": {
+        "trades": 3,
+        "net_pnl": 777.34,
+        "pf": 7.156
+      },
+      "FULL": {
+        "trades": 25,
+        "net_pnl": 2261.57,
+        "pf": 2.029,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.48,
+        "funding_pnl": 121.91,
+        "avg_hold_h": 508.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 16,
+        "net_pnl": 1721.49,
+        "pf": 2.295,
+        "mdd_pct": 0.9
+      }
+    },
+    {
+      "coin_code": "E143",
+      "base": "LUNA",
+      "inst_id": "LUNA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.58,
+      "is_note": "擴展池(2022-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E143_LUNA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E143_LUNA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 17,
+        "net_pnl": 879.96,
+        "pf": 2.159,
+        "wr_pct": 52.9,
+        "mdd_pct": 0.88
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 1180.05,
+        "pf": 3.705,
+        "wr_pct": 57.9,
+        "mdd_pct": 0.47
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 743.07,
+        "pf": 7.938
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 436.97,
+        "pf": 2.328
+      },
+      "FULL": {
+        "trades": 36,
+        "net_pnl": 2060.0,
+        "pf": 2.723,
+        "wr_pct": 55.6,
+        "mdd_pct": 0.88,
+        "funding_pnl": 27.65,
+        "avg_hold_h": 166.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 1073.76,
+        "pf": 3.361,
+        "mdd_pct": 0.49
+      }
+    },
+    {
+      "coin_code": "E144",
+      "base": "MAGIC",
+      "inst_id": "MAGIC-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 3.35,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "Donchian(48) + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E144_MAGIC_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E144_MAGIC_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 22,
+        "net_pnl": 630.12,
+        "pf": 1.566,
+        "wr_pct": 45.5,
+        "mdd_pct": 0.9
+      },
+      "OOS": {
+        "trades": 27,
+        "net_pnl": 1249.89,
+        "pf": 2.022,
+        "wr_pct": 48.1,
+        "mdd_pct": 1.04
+      },
+      "Y2025": {
+        "trades": 16,
+        "net_pnl": 511.43,
+        "pf": 1.571
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 738.45,
+        "pf": 3.258
+      },
+      "FULL": {
+        "trades": 49,
+        "net_pnl": 1880.01,
+        "pf": 1.805,
+        "wr_pct": 46.9,
+        "mdd_pct": 1.1,
+        "funding_pnl": -61.66,
+        "avg_hold_h": 137.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 27,
+        "net_pnl": 1123.34,
+        "pf": 1.899,
+        "mdd_pct": 1.06
+      }
+    },
+    {
+      "coin_code": "E145",
+      "base": "MANA",
+      "inst_id": "MANA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.42,
+      "is_note": "擴展池(2021-03~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "Donchian(48) + EMA200 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E145_MANA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E145_MANA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 17,
+        "net_pnl": 435.67,
+        "pf": 1.386,
+        "wr_pct": 47.1,
+        "mdd_pct": 0.93
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 1502.46,
+        "pf": 2.276,
+        "wr_pct": 47.4,
+        "mdd_pct": 0.97
+      },
+      "Y2025": {
+        "trades": 11,
+        "net_pnl": 636.32,
+        "pf": 1.809
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 866.14,
+        "pf": 3.219
+      },
+      "FULL": {
+        "trades": 36,
+        "net_pnl": 1938.13,
+        "pf": 1.841,
+        "wr_pct": 47.2,
+        "mdd_pct": 1.08,
+        "funding_pnl": -56.27,
+        "avg_hold_h": 267.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 1404.87,
+        "pf": 2.182,
+        "mdd_pct": 0.97
+      }
+    },
+    {
+      "coin_code": "E148",
+      "base": "MERL",
+      "inst_id": "MERL-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 3.59,
+      "is_note": "擴展池(2024-04~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E148_MERL_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E148_MERL_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 9,
+        "net_pnl": 190.89,
+        "pf": 1.503,
+        "wr_pct": 44.4,
+        "mdd_pct": 0.3
+      },
+      "OOS": {
+        "trades": 25,
+        "net_pnl": 1446.53,
+        "pf": 2.305,
+        "wr_pct": 56.0,
+        "mdd_pct": 0.49
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 660.03,
+        "pf": 2.242
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 786.49,
+        "pf": 2.363
+      },
+      "FULL": {
+        "trades": 34,
+        "net_pnl": 1637.41,
+        "pf": 2.1,
+        "wr_pct": 52.9,
+        "mdd_pct": 0.49,
+        "funding_pnl": -49.29,
+        "avg_hold_h": 162.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 25,
+        "net_pnl": 1361.39,
+        "pf": 2.216,
+        "mdd_pct": 0.52
+      }
+    },
+    {
+      "coin_code": "E149",
+      "base": "METIS",
+      "inst_id": "METIS-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.22,
+      "is_note": "擴展池(2023-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E149_METIS_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E149_METIS_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 12,
+        "net_pnl": 703.04,
+        "pf": 1.661,
+        "wr_pct": 41.7,
+        "mdd_pct": 0.89
+      },
+      "OOS": {
+        "trades": 26,
+        "net_pnl": 4273.34,
+        "pf": 3.859,
+        "wr_pct": 61.5,
+        "mdd_pct": 1.16
+      },
+      "Y2025": {
+        "trades": 15,
+        "net_pnl": 2353.86,
+        "pf": 3.613
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 1919.48,
+        "pf": 4.231
+      },
+      "FULL": {
+        "trades": 38,
+        "net_pnl": 4976.38,
+        "pf": 2.945,
+        "wr_pct": 55.3,
+        "mdd_pct": 1.15,
+        "funding_pnl": -25.33,
+        "avg_hold_h": 136.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 26,
+        "net_pnl": 4032.12,
+        "pf": 3.697,
+        "mdd_pct": 1.16
+      }
+    },
+    {
+      "coin_code": "E150",
+      "base": "MEW",
+      "inst_id": "MEW-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.91,
+      "is_note": "擴展池(2024-04~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_E150_MEW_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E150_MEW_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 41,
+        "net_pnl": 638.61,
+        "pf": 1.217,
+        "wr_pct": 39.0,
+        "mdd_pct": 1.97
+      },
+      "OOS": {
+        "trades": 112,
+        "net_pnl": 4362.41,
+        "pf": 1.552,
+        "wr_pct": 40.2,
+        "mdd_pct": 1.91
+      },
+      "Y2025": {
+        "trades": 58,
+        "net_pnl": 1759.31,
+        "pf": 1.43
+      },
+      "Y2026": {
+        "trades": 54,
+        "net_pnl": 2603.1,
+        "pf": 1.682
+      },
+      "FULL": {
+        "trades": 153,
+        "net_pnl": 5001.02,
+        "pf": 1.461,
+        "wr_pct": 39.9,
+        "mdd_pct": 2.86,
+        "funding_pnl": -94.2,
+        "avg_hold_h": 19.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 112,
+        "net_pnl": 2905.29,
+        "pf": 1.361,
+        "mdd_pct": 1.99
+      }
+    },
+    {
+      "coin_code": "E151",
+      "base": "MINA",
+      "inst_id": "MINA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.52,
+      "is_note": "擴展池(2021-06~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E151_MINA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E151_MINA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 22,
+        "net_pnl": 843.79,
+        "pf": 1.376,
+        "wr_pct": 31.8,
+        "mdd_pct": 1.48
+      },
+      "OOS": {
+        "trades": 16,
+        "net_pnl": 2080.85,
+        "pf": 2.794,
+        "wr_pct": 50.0,
+        "mdd_pct": 1.14
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1155.68,
+        "pf": 2.124
+      },
+      "Y2026": {
+        "trades": 4,
+        "net_pnl": 925.17,
+        "pf": 8.02
+      },
+      "FULL": {
+        "trades": 38,
+        "net_pnl": 2924.64,
+        "pf": 1.859,
+        "wr_pct": 39.5,
+        "mdd_pct": 1.48,
+        "funding_pnl": -33.25,
+        "avg_hold_h": 467.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 16,
+        "net_pnl": 1990.3,
+        "pf": 2.713,
+        "mdd_pct": 1.14
+      }
+    },
+    {
+      "coin_code": "E152",
+      "base": "NEO",
+      "inst_id": "NEO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.31,
+      "is_note": "擴展池(2020-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E152_NEO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E152_NEO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 21,
+        "net_pnl": 950.65,
+        "pf": 1.459,
+        "wr_pct": 33.3,
+        "mdd_pct": 2.01
+      },
+      "OOS": {
+        "trades": 26,
+        "net_pnl": 1953.23,
+        "pf": 1.807,
+        "wr_pct": 38.5,
+        "mdd_pct": 1.73
+      },
+      "Y2025": {
+        "trades": 14,
+        "net_pnl": 1448.83,
+        "pf": 2.22
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 504.39,
+        "pf": 1.409
+      },
+      "FULL": {
+        "trades": 47,
+        "net_pnl": 2903.88,
+        "pf": 1.647,
+        "wr_pct": 36.2,
+        "mdd_pct": 2.01,
+        "funding_pnl": 46.85,
+        "avg_hold_h": 243.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 26,
+        "net_pnl": 1789.76,
+        "pf": 1.739,
+        "mdd_pct": 1.73
+      }
+    },
+    {
+      "coin_code": "E153",
+      "base": "NMR",
+      "inst_id": "NMR-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.96,
+      "is_note": "擴展池(2024-01~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E153_NMR_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E153_NMR_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 31,
+        "net_pnl": 1377.72,
+        "pf": 1.447,
+        "wr_pct": 35.5,
+        "mdd_pct": 2.85
+      },
+      "OOS": {
+        "trades": 47,
+        "net_pnl": 2741.59,
+        "pf": 1.639,
+        "wr_pct": 38.3,
+        "mdd_pct": 1.29
+      },
+      "Y2025": {
+        "trades": 25,
+        "net_pnl": 737.97,
+        "pf": 1.298
+      },
+      "Y2026": {
+        "trades": 22,
+        "net_pnl": 2003.62,
+        "pf": 2.107
+      },
+      "FULL": {
+        "trades": 78,
+        "net_pnl": 4119.31,
+        "pf": 1.559,
+        "wr_pct": 37.2,
+        "mdd_pct": 2.85,
+        "funding_pnl": -96.71,
+        "avg_hold_h": 29.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 47,
+        "net_pnl": 1899.64,
+        "pf": 1.443,
+        "mdd_pct": 1.37
+      }
+    },
+    {
+      "coin_code": "E154",
+      "base": "NOT",
+      "inst_id": "NOT-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.45,
+      "is_note": "擴展池(2024-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E154_NOT_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E154_NOT_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 8,
+        "net_pnl": 196.91,
+        "pf": 1.341,
+        "wr_pct": 37.5,
+        "mdd_pct": 0.55
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 1455.85,
+        "pf": 2.148,
+        "wr_pct": 60.7,
+        "mdd_pct": 0.85
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 1174.8,
+        "pf": 2.36
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 281.05,
+        "pf": 1.695
+      },
+      "FULL": {
+        "trades": 36,
+        "net_pnl": 1652.76,
+        "pf": 1.896,
+        "wr_pct": 55.6,
+        "mdd_pct": 0.84,
+        "funding_pnl": 72.2,
+        "avg_hold_h": 180.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 1328.16,
+        "pf": 2.039,
+        "mdd_pct": 0.85
+      }
+    },
+    {
+      "coin_code": "E155",
+      "base": "ONE",
+      "inst_id": "ONE-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 17.13,
+      "is_note": "擴展池(2024-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E155_ONE_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E155_ONE_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 8,
+        "net_pnl": 552.81,
+        "pf": 1.744,
+        "wr_pct": 37.5,
+        "mdd_pct": 0.61
+      },
+      "OOS": {
+        "trades": 22,
+        "net_pnl": 1809.62,
+        "pf": 1.945,
+        "wr_pct": 40.9,
+        "mdd_pct": 0.84
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1189.56,
+        "pf": 2.144
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 620.06,
+        "pf": 1.709
+      },
+      "FULL": {
+        "trades": 30,
+        "net_pnl": 2362.42,
+        "pf": 1.889,
+        "wr_pct": 40.0,
+        "mdd_pct": 0.83,
+        "funding_pnl": 65.94,
+        "avg_hold_h": 331.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 22,
+        "net_pnl": 1712.67,
+        "pf": 1.893,
+        "mdd_pct": 0.84
+      }
+    },
+    {
+      "coin_code": "E156",
+      "base": "ONT",
+      "inst_id": "ONT-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.36,
+      "is_note": "擴展池(2020-05~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E156_ONT_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E156_ONT_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 36,
+        "net_pnl": 811.59,
+        "pf": 1.215,
+        "wr_pct": 30.6,
+        "mdd_pct": 2.74
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 2853.35,
+        "pf": 2.17,
+        "wr_pct": 42.9,
+        "mdd_pct": 0.91
+      },
+      "Y2025": {
+        "trades": 13,
+        "net_pnl": 931.73,
+        "pf": 1.775
+      },
+      "Y2026": {
+        "trades": 15,
+        "net_pnl": 1921.62,
+        "pf": 2.555
+      },
+      "FULL": {
+        "trades": 64,
+        "net_pnl": 3664.94,
+        "pf": 1.59,
+        "wr_pct": 35.9,
+        "mdd_pct": 3.6,
+        "funding_pnl": 29.49,
+        "avg_hold_h": 147.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 2591.87,
+        "pf": 2.064,
+        "mdd_pct": 0.9
+      }
+    },
+    {
+      "coin_code": "E157",
+      "base": "PEOPLE",
+      "inst_id": "PEOPLE-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 2.59,
+      "is_note": "擴展池(2021-12~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E157_PEOPLE_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E157_PEOPLE_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 25,
+        "net_pnl": 1713.05,
+        "pf": 2.296,
+        "wr_pct": 56.0,
+        "mdd_pct": 0.67
+      },
+      "OOS": {
+        "trades": 30,
+        "net_pnl": 1151.89,
+        "pf": 1.689,
+        "wr_pct": 43.3,
+        "mdd_pct": 1.29
+      },
+      "Y2025": {
+        "trades": 21,
+        "net_pnl": 130.29,
+        "pf": 1.101
+      },
+      "Y2026": {
+        "trades": 9,
+        "net_pnl": 1021.59,
+        "pf": 3.679
+      },
+      "FULL": {
+        "trades": 55,
+        "net_pnl": 2864.94,
+        "pf": 1.957,
+        "wr_pct": 49.1,
+        "mdd_pct": 1.25,
+        "funding_pnl": 143.23,
+        "avg_hold_h": 238.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 30,
+        "net_pnl": 1042.02,
+        "pf": 1.616,
+        "mdd_pct": 1.33
+      }
+    },
+    {
+      "coin_code": "E159",
+      "base": "RSR",
+      "inst_id": "RSR-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 4.25,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_E159_RSR_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E159_RSR_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 274.65,
+        "pf": 1.533,
+        "wr_pct": 38.5,
+        "mdd_pct": 0.65
+      },
+      "OOS": {
+        "trades": 29,
+        "net_pnl": 826.61,
+        "pf": 1.464,
+        "wr_pct": 48.3,
+        "mdd_pct": 1.11
+      },
+      "Y2025": {
+        "trades": 15,
+        "net_pnl": 530.93,
+        "pf": 1.551
+      },
+      "Y2026": {
+        "trades": 14,
+        "net_pnl": 295.68,
+        "pf": 1.362
+      },
+      "FULL": {
+        "trades": 42,
+        "net_pnl": 1101.26,
+        "pf": 1.479,
+        "wr_pct": 45.2,
+        "mdd_pct": 1.11,
+        "funding_pnl": 45.27,
+        "avg_hold_h": 104.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 29,
+        "net_pnl": 673.92,
+        "pf": 1.375,
+        "mdd_pct": 1.14
+      }
+    },
+    {
+      "coin_code": "E160",
+      "base": "RVN",
+      "inst_id": "RVN-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.0,
+      "is_note": "擴展池(2021-04~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E160_RVN_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E160_RVN_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 16,
+        "net_pnl": 597.87,
+        "pf": 1.372,
+        "wr_pct": 31.2,
+        "mdd_pct": 1.75
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 2437.74,
+        "pf": 2.987,
+        "wr_pct": 52.9,
+        "mdd_pct": 1.77
+      },
+      "Y2025": {
+        "trades": 10,
+        "net_pnl": 241.34,
+        "pf": 1.226
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 2196.4,
+        "pf": 14.956
+      },
+      "FULL": {
+        "trades": 33,
+        "net_pnl": 3035.61,
+        "pf": 2.07,
+        "wr_pct": 42.4,
+        "mdd_pct": 2.62,
+        "funding_pnl": -35.69,
+        "avg_hold_h": 577.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 2325.39,
+        "pf": 2.894,
+        "mdd_pct": 1.77
+      }
+    },
+    {
+      "coin_code": "E161",
+      "base": "SATS",
+      "inst_id": "SATS-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.52,
+      "is_note": "擴展池(2023-12~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E161_SATS_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E161_SATS_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 60,
+        "net_pnl": 1140.66,
+        "pf": 1.193,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.89
+      },
+      "OOS": {
+        "trades": 146,
+        "net_pnl": 5129.41,
+        "pf": 1.378,
+        "wr_pct": 37.7,
+        "mdd_pct": 3.4
+      },
+      "Y2025": {
+        "trades": 71,
+        "net_pnl": 3262.73,
+        "pf": 1.509
+      },
+      "Y2026": {
+        "trades": 75,
+        "net_pnl": 1866.67,
+        "pf": 1.261
+      },
+      "FULL": {
+        "trades": 206,
+        "net_pnl": 6270.06,
+        "pf": 1.322,
+        "wr_pct": 36.4,
+        "mdd_pct": 3.33,
+        "funding_pnl": 292.3,
+        "avg_hold_h": 32.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 146,
+        "net_pnl": 3393.86,
+        "pf": 1.25,
+        "mdd_pct": 3.81
+      }
+    },
+    {
+      "coin_code": "E164",
+      "base": "SUSHI",
+      "inst_id": "SUSHI-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.8,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E164_SUSHI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E164_SUSHI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 905.49,
+        "pf": 1.512,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.45
+      },
+      "OOS": {
+        "trades": 16,
+        "net_pnl": 1192.0,
+        "pf": 1.819,
+        "wr_pct": 37.5,
+        "mdd_pct": 1.12
+      },
+      "Y2025": {
+        "trades": 8,
+        "net_pnl": 595.34,
+        "pf": 1.812
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 596.66,
+        "pf": 1.826
+      },
+      "FULL": {
+        "trades": 34,
+        "net_pnl": 2097.49,
+        "pf": 1.651,
+        "wr_pct": 35.3,
+        "mdd_pct": 1.74,
+        "funding_pnl": 159.87,
+        "avg_hold_h": 534.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 16,
+        "net_pnl": 1108.6,
+        "pf": 1.76,
+        "mdd_pct": 1.13
+      }
+    },
+    {
+      "coin_code": "E165",
+      "base": "THETA",
+      "inst_id": "THETA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.4,
+      "is_note": "擴展池(2020-06~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E165_THETA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E165_THETA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 15,
+        "net_pnl": 652.76,
+        "pf": 1.438,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.2
+      },
+      "OOS": {
+        "trades": 24,
+        "net_pnl": 3421.34,
+        "pf": 2.921,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.86
+      },
+      "Y2025": {
+        "trades": 15,
+        "net_pnl": 1842.71,
+        "pf": 2.554
+      },
+      "Y2026": {
+        "trades": 9,
+        "net_pnl": 1578.63,
+        "pf": 3.651
+      },
+      "FULL": {
+        "trades": 39,
+        "net_pnl": 4074.1,
+        "pf": 2.246,
+        "wr_pct": 43.6,
+        "mdd_pct": 1.49,
+        "funding_pnl": 79.35,
+        "avg_hold_h": 203.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 24,
+        "net_pnl": 3206.9,
+        "pf": 2.798,
+        "mdd_pct": 0.87
+      }
+    },
+    {
+      "coin_code": "E166",
+      "base": "TRB",
+      "inst_id": "TRB-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.9,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E166_TRB_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E166_TRB_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 80,
+        "net_pnl": 998.69,
+        "pf": 1.171,
+        "wr_pct": 40.0,
+        "mdd_pct": 3.09
+      },
+      "OOS": {
+        "trades": 64,
+        "net_pnl": 4651.61,
+        "pf": 2.046,
+        "wr_pct": 39.1,
+        "mdd_pct": 1.48
+      },
+      "Y2025": {
+        "trades": 30,
+        "net_pnl": 263.27,
+        "pf": 1.125
+      },
+      "Y2026": {
+        "trades": 34,
+        "net_pnl": 4388.33,
+        "pf": 2.872
+      },
+      "FULL": {
+        "trades": 144,
+        "net_pnl": 5650.29,
+        "pf": 1.548,
+        "wr_pct": 39.6,
+        "mdd_pct": 3.09,
+        "funding_pnl": -64.66,
+        "avg_hold_h": 23.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 64,
+        "net_pnl": 3651.45,
+        "pf": 1.806,
+        "mdd_pct": 1.76
+      }
+    },
+    {
+      "coin_code": "E167",
+      "base": "TURBO",
+      "inst_id": "TURBO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.4,
+      "is_note": "擴展池(2023-12~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E167_TURBO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E167_TURBO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 59,
+        "net_pnl": 1689.94,
+        "pf": 1.295,
+        "wr_pct": 35.6,
+        "mdd_pct": 2.64
+      },
+      "OOS": {
+        "trades": 147,
+        "net_pnl": 4707.9,
+        "pf": 1.338,
+        "wr_pct": 37.4,
+        "mdd_pct": 3.21
+      },
+      "Y2025": {
+        "trades": 70,
+        "net_pnl": 2790.76,
+        "pf": 1.43
+      },
+      "Y2026": {
+        "trades": 77,
+        "net_pnl": 1917.14,
+        "pf": 1.258
+      },
+      "FULL": {
+        "trades": 206,
+        "net_pnl": 6397.84,
+        "pf": 1.326,
+        "wr_pct": 36.9,
+        "mdd_pct": 3.11,
+        "funding_pnl": -241.1,
+        "avg_hold_h": 29.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 147,
+        "net_pnl": 3102.29,
+        "pf": 1.223,
+        "mdd_pct": 3.42
+      }
+    },
+    {
+      "coin_code": "E169",
+      "base": "W",
+      "inst_id": "W-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 3.13,
+      "is_note": "擴展池(2024-04~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E169_W_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E169_W_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 20,
+        "net_pnl": 420.62,
+        "pf": 1.199,
+        "wr_pct": 30.0,
+        "mdd_pct": 1.28
+      },
+      "OOS": {
+        "trades": 39,
+        "net_pnl": 1527.42,
+        "pf": 1.391,
+        "wr_pct": 33.3,
+        "mdd_pct": 2.09
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 865.79,
+        "pf": 1.523
+      },
+      "Y2026": {
+        "trades": 22,
+        "net_pnl": 661.63,
+        "pf": 1.294
+      },
+      "FULL": {
+        "trades": 59,
+        "net_pnl": 1948.04,
+        "pf": 1.323,
+        "wr_pct": 32.2,
+        "mdd_pct": 2.12,
+        "funding_pnl": -70.66,
+        "avg_hold_h": 33.5
+      },
+      "STRESS_2X_OOS": {
+        "trades": 39,
+        "net_pnl": 1166.77,
+        "pf": 1.299,
+        "mdd_pct": 2.09
+      }
+    },
+    {
+      "coin_code": "E170",
+      "base": "WOO",
+      "inst_id": "WOO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.32,
+      "is_note": "擴展池(2023-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E170_WOO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E170_WOO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 10,
+        "net_pnl": 305.95,
+        "pf": 1.301,
+        "wr_pct": 30.0,
+        "mdd_pct": 1.18
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 2168.62,
+        "pf": 2.62,
+        "wr_pct": 47.1,
+        "mdd_pct": 1.44
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 1613.21,
+        "pf": 3.738
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 555.41,
+        "pf": 1.741
+      },
+      "FULL": {
+        "trades": 27,
+        "net_pnl": 2474.57,
+        "pf": 2.051,
+        "wr_pct": 40.7,
+        "mdd_pct": 1.43,
+        "funding_pnl": 82.67,
+        "avg_hold_h": 332.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 2058.89,
+        "pf": 2.536,
+        "mdd_pct": 1.45
+      }
+    },
+    {
+      "coin_code": "E171",
+      "base": "XTZ",
+      "inst_id": "XTZ-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.9,
+      "is_note": "擴展池(2020-04~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E171_XTZ_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E171_XTZ_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 301.94,
+        "pf": 1.219,
+        "wr_pct": 30.8,
+        "mdd_pct": 0.85
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 2870.56,
+        "pf": 3.132,
+        "wr_pct": 52.6,
+        "mdd_pct": 0.86
+      },
+      "Y2025": {
+        "trades": 8,
+        "net_pnl": 2203.58,
+        "pf": 8.298
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 666.97,
+        "pf": 1.639
+      },
+      "FULL": {
+        "trades": 32,
+        "net_pnl": 3172.5,
+        "pf": 2.163,
+        "wr_pct": 43.8,
+        "mdd_pct": 0.86,
+        "funding_pnl": -92.81,
+        "avg_hold_h": 236.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 2658.93,
+        "pf": 2.972,
+        "mdd_pct": 0.86
+      }
+    },
+    {
+      "coin_code": "E172",
+      "base": "YFI",
+      "inst_id": "YFI-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.7,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E172_YFI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E172_YFI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 19,
+        "net_pnl": 1853.17,
+        "pf": 2.186,
+        "wr_pct": 42.1,
+        "mdd_pct": 0.87
+      },
+      "OOS": {
+        "trades": 20,
+        "net_pnl": 2243.09,
+        "pf": 2.386,
+        "wr_pct": 45.0,
+        "mdd_pct": 0.89
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 1109.22,
+        "pf": 2.066
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 1133.87,
+        "pf": 2.961
+      },
+      "FULL": {
+        "trades": 39,
+        "net_pnl": 4096.27,
+        "pf": 2.287,
+        "wr_pct": 43.6,
+        "mdd_pct": 0.87,
+        "funding_pnl": 135.25,
+        "avg_hold_h": 425.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 20,
+        "net_pnl": 2059.99,
+        "pf": 2.27,
+        "mdd_pct": 0.89
+      }
+    },
+    {
+      "coin_code": "E173",
+      "base": "YGG",
+      "inst_id": "YGG-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.68,
+      "is_note": "擴展池(2021-08~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.5 ATR｜TP 3.0R",
+      "pine_file": "H14_E173_YGG_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E173_YGG_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 16,
+        "net_pnl": 584.02,
+        "pf": 1.357,
+        "wr_pct": 31.2,
+        "mdd_pct": 1.17
+      },
+      "OOS": {
+        "trades": 16,
+        "net_pnl": 1643.16,
+        "pf": 2.248,
+        "wr_pct": 43.8,
+        "mdd_pct": 1.16
+      },
+      "Y2025": {
+        "trades": 11,
+        "net_pnl": 739.12,
+        "pf": 1.723
+      },
+      "Y2026": {
+        "trades": 5,
+        "net_pnl": 904.04,
+        "pf": 4.065
+      },
+      "FULL": {
+        "trades": 32,
+        "net_pnl": 2227.19,
+        "pf": 1.754,
+        "wr_pct": 37.5,
+        "mdd_pct": 1.17,
+        "funding_pnl": 119.51,
+        "avg_hold_h": 487.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 16,
+        "net_pnl": 1569.53,
+        "pf": 2.19,
+        "mdd_pct": 1.19
+      }
+    },
+    {
+      "coin_code": "E174",
+      "base": "ZETA",
+      "inst_id": "ZETA-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.38,
+      "is_note": "擴展池(2024-02~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_E174_ZETA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E174_ZETA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 15,
+        "net_pnl": 1279.56,
+        "pf": 1.95,
+        "wr_pct": 40.0,
+        "mdd_pct": 1.47
+      },
+      "OOS": {
+        "trades": 24,
+        "net_pnl": 2307.34,
+        "pf": 2.178,
+        "wr_pct": 41.7,
+        "mdd_pct": 0.88
+      },
+      "Y2025": {
+        "trades": 14,
+        "net_pnl": 1353.76,
+        "pf": 2.146
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 953.58,
+        "pf": 2.228
+      },
+      "FULL": {
+        "trades": 39,
+        "net_pnl": 3586.9,
+        "pf": 2.086,
+        "wr_pct": 41.0,
+        "mdd_pct": 1.47,
+        "funding_pnl": 4.53,
+        "avg_hold_h": 357.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 24,
+        "net_pnl": 2121.9,
+        "pf": 2.081,
+        "mdd_pct": 0.88
+      }
+    },
+    {
+      "coin_code": "E175",
+      "base": "ZIL",
+      "inst_id": "ZIL-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 1.91,
+      "is_note": "擴展池(2020-09~)",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "Donchian(48) + EMA200 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_E175_ZIL_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E175_ZIL_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 18,
+        "net_pnl": 409.08,
+        "pf": 1.343,
+        "wr_pct": 44.4,
+        "mdd_pct": 1.3
+      },
+      "OOS": {
+        "trades": 23,
+        "net_pnl": 1005.82,
+        "pf": 1.827,
+        "wr_pct": 43.5,
+        "mdd_pct": 0.83
+      },
+      "Y2025": {
+        "trades": 12,
+        "net_pnl": 422.7,
+        "pf": 1.551
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 583.12,
+        "pf": 2.301
+      },
+      "FULL": {
+        "trades": 41,
+        "net_pnl": 1414.9,
+        "pf": 1.588,
+        "wr_pct": 43.9,
+        "mdd_pct": 2.01,
+        "funding_pnl": -107.64,
+        "avg_hold_h": 222.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 23,
+        "net_pnl": 900.33,
+        "pf": 1.729,
+        "mdd_pct": 0.86
+      }
+    },
+    {
+      "coin_code": "E177",
+      "base": "ZRO",
+      "inst_id": "ZRO-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 12.95,
+      "is_note": "擴展池(2024-06~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_E177_ZRO_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E177_ZRO_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 23,
+        "net_pnl": 214.46,
+        "pf": 1.152,
+        "wr_pct": 39.1,
+        "mdd_pct": 1.09
+      },
+      "OOS": {
+        "trades": 98,
+        "net_pnl": 1430.55,
+        "pf": 1.211,
+        "wr_pct": 39.8,
+        "mdd_pct": 4.74
+      },
+      "Y2025": {
+        "trades": 52,
+        "net_pnl": 531.51,
+        "pf": 1.16
+      },
+      "Y2026": {
+        "trades": 46,
+        "net_pnl": 899.04,
+        "pf": 1.261
+      },
+      "FULL": {
+        "trades": 121,
+        "net_pnl": 1645.01,
+        "pf": 1.201,
+        "wr_pct": 39.7,
+        "mdd_pct": 4.72,
+        "funding_pnl": -41.3,
+        "avg_hold_h": 27.3
+      },
+      "STRESS_2X_OOS": {
+        "trades": 98,
+        "net_pnl": 720.4,
+        "pf": 1.105,
+        "mdd_pct": 5.36
+      }
+    },
+    {
+      "coin_code": "E178",
+      "base": "ZRX",
+      "inst_id": "ZRX-USDT-SWAP",
+      "pool": "EXTENDED_78",
+      "vol_30d_m": 0.22,
+      "is_note": "擴展池(2020-08~)",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_E178_ZRX_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_E178_ZRX_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 114,
+        "net_pnl": 2018.87,
+        "pf": 1.18,
+        "wr_pct": 34.2,
+        "mdd_pct": 4.64
+      },
+      "OOS": {
+        "trades": 140,
+        "net_pnl": 2764.63,
+        "pf": 1.203,
+        "wr_pct": 35.7,
+        "mdd_pct": 4.62
+      },
+      "Y2025": {
+        "trades": 71,
+        "net_pnl": 2379.39,
+        "pf": 1.359
+      },
+      "Y2026": {
+        "trades": 69,
+        "net_pnl": 385.24,
+        "pf": 1.055
+      },
+      "FULL": {
+        "trades": 254,
+        "net_pnl": 4783.5,
+        "pf": 1.192,
+        "wr_pct": 35.0,
+        "mdd_pct": 4.64,
+        "funding_pnl": -190.63,
+        "avg_hold_h": 32.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 140,
+        "net_pnl": 972.99,
+        "pf": 1.071,
+        "mdd_pct": 5.54
+      }
+    }
+  ],
+  "extended_skipped_coins": [
+    {
+      "coin_code": "E110",
+      "base": "AUCTION",
+      "inst_id": "AUCTION-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 47,
+      "robust": 0,
+      "avg_30d_vol_u": 383191.07,
+      "reason": "擴展池掃描 252 組（47 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E119",
+      "base": "COMP",
+      "inst_id": "COMP-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 37,
+      "robust": 0,
+      "avg_30d_vol_u": 999489.44,
+      "reason": "擴展池掃描 252 組（37 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E134",
+      "base": "GMX",
+      "inst_id": "GMX-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 97,
+      "robust": 0,
+      "avg_30d_vol_u": 326562.51,
+      "reason": "擴展池掃描 252 組（97 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E141",
+      "base": "LPT",
+      "inst_id": "LPT-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 78,
+      "robust": 0,
+      "avg_30d_vol_u": 743880.47,
+      "reason": "擴展池掃描 252 組（78 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E146",
+      "base": "MASK",
+      "inst_id": "MASK-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 32,
+      "robust": 0,
+      "avg_30d_vol_u": 551509.65,
+      "reason": "擴展池掃描 252 組（32 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E147",
+      "base": "MEME",
+      "inst_id": "MEME-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 45,
+      "robust": 0,
+      "avg_30d_vol_u": 601815.57,
+      "reason": "擴展池掃描 252 組（45 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E158",
+      "base": "QTUM",
+      "inst_id": "QTUM-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 41,
+      "robust": 0,
+      "avg_30d_vol_u": 216981.53,
+      "reason": "擴展池掃描 252 組（41 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E162",
+      "base": "SNX",
+      "inst_id": "SNX-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 56,
+      "robust": 0,
+      "avg_30d_vol_u": 875747.97,
+      "reason": "擴展池掃描 252 組（56 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E163",
+      "base": "SSV",
+      "inst_id": "SSV-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 10,
+      "robust": 0,
+      "avg_30d_vol_u": 1516195.23,
+      "reason": "擴展池掃描 252 組（10 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E168",
+      "base": "UMA",
+      "inst_id": "UMA-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 6,
+      "robust": 0,
+      "avg_30d_vol_u": 163937.17,
+      "reason": "擴展池掃描 252 組（6 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E176",
+      "base": "ZK",
+      "inst_id": "ZK-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 17,
+      "robust": 0,
+      "avg_30d_vol_u": 2104837.04,
+      "reason": "擴展池掃描 252 組（17 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
     }
   ]
 }
