@@ -275,60 +275,6 @@
       "py_file": "H14_005_ATOM_OKX.py"
     },
     {
-      "coin_code": "006",
-      "base": "AVAX",
-      "inst_id": "AVAX-USDT-SWAP",
-      "timeframe": "1H",
-      "timeframe_label": "1H K棒",
-      "direction": "LONG",
-      "use_c3": true,
-      "strategy_rule": "EMA20/55 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
-      "pine_file": "H14_006_AVAX_TradingView.pine",
-      "pine_version": 6,
-      "status": "TV_VERIFY_READY",
-      "live_approved": false,
-      "IS": {
-        "trades": 66,
-        "net_pnl": 2641.37,
-        "pf": 1.656,
-        "wr_pct": 45.5,
-        "mdd_pct": 1.23
-      },
-      "OOS": {
-        "trades": 54,
-        "net_pnl": 2109.06,
-        "pf": 1.499,
-        "wr_pct": 29.6,
-        "mdd_pct": 3.06
-      },
-      "Y2025": {
-        "trades": 24,
-        "net_pnl": 1728.83,
-        "pf": 2.113
-      },
-      "Y2026": {
-        "trades": 30,
-        "net_pnl": 380.24,
-        "pf": 1.142
-      },
-      "FULL": {
-        "trades": 120,
-        "net_pnl": 4750.44,
-        "pf": 1.576,
-        "wr_pct": 38.3,
-        "mdd_pct": 2.91,
-        "funding_pnl": -246.02,
-        "avg_hold_h": 29.0
-      },
-      "STRESS_2X_OOS": {
-        "trades": 54,
-        "net_pnl": 1449.07,
-        "pf": 1.336,
-        "mdd_pct": 3.26
-      },
-      "py_file": "H14_006_AVAX_OKX.py"
-    },
-    {
       "coin_code": "008",
       "base": "BCH",
       "inst_id": "BCH-USDT-SWAP",
