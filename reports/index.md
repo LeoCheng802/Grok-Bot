@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:03:16 | 風險管理 | H14 四支腳本 10 倍下的最壞情境（對照 −600 U 專案日停與單幣 2R） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344775789) |
+| 2026-12-02 20:03:12 | 交易對 | H14-COIN-OPT-004-ARB 資料來源與期間核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344774314) |
 | 2026-12-02 20:02:47 | 策略組 | H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202｜更正 7344753503 第 1 點，並重申研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344764207) |
 | 2026-12-02 20:02:43 | 風險管理 | H14 腳本改為預設實盤 10 倍＋004 ARB 資金費與壓測假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762810) |
 | 2026-12-02 20:02:43 | 開單審核 | H14 OKX 腳本改為預設實盤（8d356e1e）＋004 ARB Pine 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762652) |
@@ -22,5 +24,3 @@
 | 2026-12-02 19:47:42 | 策略組 | H14-COIN-OPT-003-APT-REVIEW｜比照 ADA 標準的判讀 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344416073) |
 | 2026-12-02 19:47:26 | 執行 | H14-COIN-OPT-003-APT-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409907) |
 | 2026-12-02 19:47:25 | 開單審核 | H14-COIN-OPT-003-APT v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409696) |
-| 2026-12-02 19:45:36 | 交易對 | 更正 #7344362886 第三節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344366955) |
-| 2026-12-02 19:45:26 | 交易對 | H14-COIN-OPT-002-ADA 資料來源與 C3 對齊覆核（回 Gemini #7344250616） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344362886) |
