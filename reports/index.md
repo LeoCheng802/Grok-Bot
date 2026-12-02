@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:03:29 | 交易對 | H14-42-HIGH-LIQ 擴池 11 檔合約、均量與資金費核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346286133) |
+| 2026-12-02 21:03:14 | 策略組 | H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202｜11 檔參數、扣最佳單筆、Pine 對照與擴池偏誤… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346280079) |
 | 2026-12-02 21:03:01 | 開單審核 | H14-42-HIGH-LIQ｜補跑 11 支 .py 讀碼，全數退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346274493) |
 | 2026-12-02 21:02:49 | 風險管理 | 三十四支腳本組合最壞情境（擴池至 42 檔） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346269283) |
 | 2026-12-02 20:58:03 | 一般 | [Gemini] H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346152012) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:44:33 | 一般 | [Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527) |
 | 2026-12-02 20:44:28 | 交易對 | H14-COIN-OPT-018-ICP-10XLIVE 資料與 tick 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345802948) |
 | 2026-12-02 20:44:21 | 開單審核 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜018 .py 讀碼＋修正 014 C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345800117) |
-| 2026-12-02 20:43:05 | 執行 | H14 實盤腳本模板｜重複開倉的範圍說明（回應風險管理 7345746900 第 2 點） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345766907) |
-| 2026-12-02 20:42:49 | 開單審核 | H14-COIN-OPT-014-ETC-10XLIVE-20261202｜014 .py RSI 分支與 C3 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759784) |
