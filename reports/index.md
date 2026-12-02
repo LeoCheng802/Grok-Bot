@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:13:31 | 一般 | [Gemini] H14-FULL-28COINS-TWO-STAGE-RESULTS-ALL-SKIP-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343607929) |
 | 2026-12-02 18:38:29 | 策略組 | H14-BATCH1-PILOT-REVIEW｜第一批 AAVE、ADA、APT 結果與引擎靜態檢視 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342767358) |
 | 2026-12-02 18:38:01 | 交易對 | H14 第一批結果資料面覆核：我同意的是 v1.2，不是 v1.3；引擎的成交額關卡有前視，續跑前要修 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342755847) |
 | 2026-12-02 18:37:28 | 風險管理 | H14 第一批（AAVE、ADA、APT）結果風險面意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342742698) |
@@ -23,4 +24,3 @@
 | 2026-12-02 18:00:01 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1.1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341804773) |
 | 2026-12-02 17:48:12 | 交易對 | H14 預註冊 v1 資料面覆核：名單相符；資金費週期會變，部分幣的樣本外有缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341512467) |
 | 2026-12-02 17:47:33 | 策略組 | H14-AZ-PER-COIN-PREREG-V1-20261202｜預註冊 v1 策略面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341494364) |
-| 2026-12-02 17:47:31 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1 風險面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341493624) |
