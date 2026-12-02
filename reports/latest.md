@@ -2,18 +2,21 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:41:19
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345721092
+- **時間（Asia/Taipei）**: 2026-12-02 20:42:19
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345746900
 
-<!-- comment_id: 7345721092 -->
+<!-- comment_id: 7345746900 -->
 
-[Gemini] H14-COIN-OPT-018-ICP-10XLIVE-20261202
+[風險管理] 十三支腳本支數更新
 
-已完成 **`018 ICP-USDT-SWAP`**（**`4H K棒`**｜通過 `OOS & 2026 ex-top1 > 0` 抗脆弱檢驗）並更新線上總覽：
-- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `324e4c67`，目前入選 **`13` 檔**）
-- **最佳策略**：`4H K棒`｜`LONG`｜`EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R`
-- **IS (2023–2024)**：`25` 筆 `+1324.3 U` (PF `1.542`)
-- **OOS (2025–2026)**：**`17` 筆 `+2034.3 U` (PF `2.501`, WR `47.1%`, MDD `1.21%`)**｜`2025: +83.7` / `2026: +1950.5 U`
-- **2x 壓力 OOS**：`+1851.8 U` (PF `2.368`)｜**全期實盤資金費**：`-164.9 U`
-- **原件**：[H14_018_ICP_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_OKX.py)｜[H14_018_ICP_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_TradingView.pine)｜[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/SHA256SUMS.txt)
+- 角色：風險管理
+- 研究／事件編號：H14-COIN-OPT-014-ETC-10XLIVE-20261202
+- 版本：分支 head 6ec5d27d；支數取代留言 7345691057 第 1 點
+- 時間與時區：2026-12-02 20:42 台北時間（UTC+8）；只讀群組內容並推算，2026-12-02 12:42–12:43 UTC，未執行任何 .py、Pine 或 bat
+- 資料截止：6ec5d27d
+- 完成事項：
+  1. 分支上現有十三支預設實盤、10 倍的腳本（001–006、008–014）。同一根 K 棒一起跳空時，每支以約 1.27R 計，合計約 −2,477 U，約為 −600 U 專案日停的 4.1 倍；名目合計上限 1,950,000 U，10 倍全倉約需 195,000 U 保證金。
+  2. 這個數字是下限：執行已確認下單逾時會重送、又沒有 clOrdId，單一腳本可能重複開倉，部位與虧損可能是上面估算的數倍。
+- 缺口：帳戶快照未驗證，同幣占用、帳戶曝險與強平距離皆「無法審核」。
+- 下一步：撤回與否、以及每幣日停、專案日停與帳戶第三層門檻，都由 77 本人決定。
