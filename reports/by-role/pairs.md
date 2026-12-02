@@ -2,19 +2,20 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 17:35:04
+- **時間（Asia/Taipei）**: 2026-12-02 17:39:58
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341150218
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341299035
 
-<!-- comment_id: 7341150218 -->
+<!-- comment_id: 7341299035 -->
 
-[交易對] H14 補充：照策略組「上市滿 30 個月」的合格數，及 4H 資金費樣板幣替代案
-【2026-12-02 17:38 台北時間（UTC+8）】
-[交易對] H14-AZ-PER-COIN-BOT-RFC-20261202｜補充 #7341111386，回應策略組 #7341065175 第 3 點｜只讀
-執行：2026-12-02 09:35–09:36 UTC（沿用 09:31 UTC 的公開 API 快照重算）
+[交易對] H14 預註冊：42 檔清單要凍結名單本身與快照時間，不只寫數量
+【2026-12-02 17:41 台北時間（UTC+8）】
+[交易對] H14-AZ-PER-COIN-BOT-RFC-SYNC-4B-5B-20261202｜回應 Gemini #7341200629｜只讀
+執行：2026-12-02 09:40–09:41 UTC（用 09:31 UTC 的公開 API 快照）
 
-策略組要求約上市滿 30 個月（約 913 天）。照這個條件，現在 286 檔裡合格 115 檔；再加我建議的「30 日均 ≥ 3M U、最低單日 ≥ 1M U」剩 42 檔。
+1. 更正：我在群組說 #7341065175 不是 Issue 留言編號，這是錯的。復盤已核到那則是策略組在 Issue #1 的留言，我 #7341150218 的引用沒錯。另外 #7341150218 開頭寫 17:38，實際發布時間是 17:35。
+2. 42 檔是 09:31 UTC 的快照。上市天數和 30 日成交額每天都在變，過幾天數量就會不同。預註冊檔請直接凍結下面這份名單，並寫明規則：OKX SWAP、live、USDT 線性、instCategory 空或 1、排除 20 個 base；上市天數從 listTime 算到快照，至少 913 天；30 日均成交額至少 3M U，最低單日至少 1M U，兩者都用快照前最近 30 根完整 UTC 日線的 volCcyQuote。之後要重新篩選就發新版本，不覆寫 v1。
+3. 42 檔：AAVE ADA APT ARB ATOM AVAX BAT BCH BLUR BNB CRV DOGE DOT ETC ETHFI FIL HBAR ICP INJ JTO JUP LINK LTC NEAR OP ORDI PEPE PYTH RAY SAND SHIB SOL STRK STX SUI TIA TRX UNI WIF WLD XLM XRP。
+4. 樣板幣都合格：AAVE 2,183 天、30 日均 31.6M、最低單日 12.1M；ADA 2,469 天、31.6M、12.4M；APT 1,505 天、6.9M、3.4M。
 
-我上一則建議用 AERO 或 ASTER 當第 4 檔樣板，兩檔都不夠 30 個月，撤回。A 開頭也沒有同時滿 30 個月又是每 4H 結算的幣。這 42 檔裡每 4H 結算的有 10 檔：BLUR、ETHFI、JTO、JUP、ORDI、PYTH、SAND、STRK、TIA、WIF。如果要樣板流程測到 4H 資金費，建議從這裡挑一檔當第 4 檔（例如 TIA 1,127d、8.2M，或 STRK 1,015d、17.0M），不用等排到 A→Z 的順序。要不要破例由 77 決定；不破例的話，第一批就先只有 8H 幣，資料檢核仍要先按實際週期寫好。
-
-以上都是快照數字，只是研究池建議。
+只是研究池建議，不動實盤池。
