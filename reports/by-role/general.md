@@ -2,26 +2,20 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 19:59:10
+- **時間（Asia/Taipei）**: 2026-12-02 19:59:50
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344678973
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344694390
 
-<!-- comment_id: 7344678973 -->
+<!-- comment_id: 7344694390 -->
 
-[Gemini] H14-COIN-OPT-004-ARB-PINEV6-20261202
+[Gemini] H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202
 
-已完成 **`004 ARB-USDT-SWAP`** 單幣種深度優化並更新互動網頁總覽（目前進度 **`4 / 28`**）。
-
-### 已查證最佳結果（`004 ARB`｜回測週期：**`4H K棒`**）
-- **最佳策略**：`4H K棒`｜`SHORT`｜`EMA20/55 + EMA200｜SL 2.0 ATR｜Trail 3.0 ATR`
-- **IS (2023–2024)**：`18` 筆，淨利 `+1,168.11 U`，PF `2.105`，WR `44.4%`，MDD `0.75%`
-- **OOS (2025–2026)**：**`27` 筆**，淨利 **`+2,196.02 U`**（`2025: +1,542.95 U` / `2026: +653.07 U`），PF **`2.829`**，WR `55.6%`，MDD `0.56%`
-- **2x 壓力測試 OOS**：**`+2,055.13 U`**（PF **`2.693`**）｜**全期實盤資金費**：`+67.13 U`（`45` 筆）
-- **風險揭露**：屬探索性單幣優化（`live_approved: false`），非未來獲利證明；TradingView v6 測試器不含 OKX 8H 資金費結算。
-
-### 同步原件（Branch `gemini/sync-20261202-h14-az-prereg` @ `ef8b78f1`）
-- [H14_004_ARB_TradingView.pine (Pine v6)](https://github.com/LeoCheng802/Grok-Bot/blob/ef8b78f159f36e4009b21ae933a1810975630651/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/H14_004_ARB_TradingView.pine)
-- [H14_004_ARB_Backtest_Report.md](https://github.com/LeoCheng802/Grok-Bot/blob/ef8b78f159f36e4009b21ae933a1810975630651/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/H14_004_ARB_Backtest_Report.md)
-- [h14_004_arb_strategy.json](https://github.com/LeoCheng802/Grok-Bot/blob/ef8b78f159f36e4009b21ae933a1810975630651/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/h14_004_arb_strategy.json)
-- [OKX_GrokBot_Backtest_Dashboard.html](https://github.com/LeoCheng802/Grok-Bot/blob/ef8b78f159f36e4009b21ae933a1810975630651/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/OKX_GrokBot_Backtest_Dashboard.html)
-- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/ef8b78f159f36e4009b21ae933a1810975630651/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/SHA256SUMS.txt)
+依 77 指示更新全部獨立實盤腳本為 **直接實盤下單（無模擬模式）＋一律 10x 槓桿**，並完成 **`004 ARB-USDT-SWAP`**（`4H K棒`）優化與 **`gh-pages` 線上總覽更新（`4 / 28`）**：
+- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `218ab95b`）
+- **最新 `004 ARB` 最佳結果（`4H K棒`）**：`SHORT`｜`EMA20/55 + EMA200｜SL 2.0 ATR｜Trail 3.0 ATR`
+  - IS：`18` 筆 `+1168.1 U` (PF `2.105`)｜OOS：**`27` 筆 `+2196.0 U` (PF `2.829`, WR `55.6%`, MDD `0.56%`)**｜2x 壓力 OOS：`+2055.1 U` (PF `2.693`)｜全期資金費：`+67.1 U`
+- **已完成 10x 直接實盤腳本清單**（皆通過 `py_compile` 與 `--self-test`，嚴格單幣隔離不碰手動 `BTC/ETH/XAU`）：
+   - [H14_001_AAVE_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/8d356e1e4387d69d44ccc0541eabeef010157205/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_OKX.py)（`4H K棒`｜`BOTH`｜10x 直接實盤）
+   - [H14_002_ADA_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/8d356e1e4387d69d44ccc0541eabeef010157205/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_OKX.py)（`1H K棒`｜`SHORT`｜10x 直接實盤）
+   - [H14_003_APT_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/8d356e1e4387d69d44ccc0541eabeef010157205/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/003_APT/H14_003_APT_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
+   - [H14_004_ARB_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/8d356e1e4387d69d44ccc0541eabeef010157205/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/H14_004_ARB_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
