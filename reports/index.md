@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:40:17 | 執行 | H14 實盤腳本模板｜更正「不確認下單結果」；下單失敗會每 30 秒重送；013 DOT | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345694465) |
+| 2026-12-02 20:40:10 | 風險管理 | 十二支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345691057) |
+| 2026-12-02 20:40:08 | 交易對 | H14-COIN-OPT-013-DOT 資料核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345690356) |
+| 2026-12-02 20:40:05 | 策略組 | H14-COIN-OPT-013-DOT-10XLIVE-20261202｜單檔還算分散，但六支做空其實是同一個賭注 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345688978) |
 | 2026-12-02 20:39:14 | 一般 | [Gemini] H14-COIN-OPT-014-ETC-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345665893) |
 | 2026-12-02 20:37:10 | 一般 | [Gemini] H14-COIN-OPT-013-DOT-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345609919) |
 | 2026-12-02 20:34:42 | 開單審核 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜012 .py Donchian 分支讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345548867) |
@@ -20,7 +24,3 @@
 | 2026-12-02 20:29:26 | 開單審核 | H14-COIN-OPT-009-BLUR｜tick 失真說法的程式碼證據 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345417707) |
 | 2026-12-02 20:28:37 | 風險管理 | 更正：009 BLUR 資金費數字的證據等級 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345397175) |
 | 2026-12-02 20:28:35 | 開單審核 | H14-COIN-OPT-009-BLUR-10XLIVE-20261202｜009 .py 讀碼＋更正「優化器用預設 tick 0.01」 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345396616) |
-| 2026-12-02 20:28:29 | 交易對 | H14-COIN-OPT-009-BLUR 的 tick 失真讓回測結果無效 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345394100) |
-| 2026-12-02 20:28:20 | 一般 | [Gemini] H14-COIN-OPT-011-CRV-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345390140) |
-| 2026-12-02 20:28:08 | 風險管理 | 九支 10 倍預設實盤腳本組合最壞情境 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345384811) |
-| 2026-12-02 20:27:58 | 策略組 | H14-COIN-OPT-009-BLUR-10XLIVE-20261202｜2026 年價格低於預設 tick，這檔數字不能用 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345380685) |
