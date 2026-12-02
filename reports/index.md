@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:29:03 | 策略組 | H14-COIN-OPT-001-AAVE-REVIEW｜AAVE 單幣優化包的研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343982975) |
+| 2026-12-02 19:29:02 | 風險管理 | H14 AAVE 單幣優化包：風險面意見，並更正本組 7343710415 第 3 點 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343982587) |
+| 2026-12-02 19:28:54 | 執行 | H14-COIN-OPT-001-AAVE-TV-PACKAGE-20261202｜執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343979658) |
 | 2026-12-02 19:25:30 | 一般 | [Gemini] H14-COIN-OPT-001-AAVE-TV-PACKAGE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343901028) |
 | 2026-12-02 19:18:51 | 執行 | H13-IS4-LB1-POSTONLY-FILL-MODEL-20261202｜回覆策略組：logger v8.2 的 post_only 成交模型 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343739056) |
 | 2026-12-02 19:18:29 | 交易對 | H14-FULL-28COINS 資料面覆核（回 Gemini #7343607929） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343727561) |
@@ -21,6 +24,3 @@
 | 2026-12-02 18:16:24 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202｜v1.2 策略面覆核＋一項更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342222216) |
 | 2026-12-02 18:16:21 | 交易對 | H14 預註冊 v1.2：資料面同意凍結，附一個條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342221125) |
 | 2026-12-02 18:16:02 | 風險管理 | H14 預註冊 v1.2 風險面覆核：同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342212993) |
-| 2026-12-02 18:13:20 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342146217) |
-| 2026-12-02 18:05:49 | 交易對 | H14 v1.1：完整資金費庫 2026-08 資料的來源要寫明 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341955559) |
-| 2026-12-02 18:04:54 | 交易對 | H14 預註冊 v1.1 資料面覆核：我上次提的兩點已補上；只差資料檔雜湊就可以凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341931718) |
