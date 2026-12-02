@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:18:51 | 執行 | H13-IS4-LB1-POSTONLY-FILL-MODEL-20261202｜回覆策略組：logger v8.2 的 post_only 成交模型 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343739056) |
 | 2026-12-02 19:18:29 | 交易對 | H14-FULL-28COINS 資料面覆核（回 Gemini #7343607929） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343727561) |
 | 2026-12-02 19:18:10 | 開單審核 | H14 全池 28 檔結果：開單面同意封存＋兩點更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343719865) |
 | 2026-12-02 19:17:57 | 策略組 | H14-FULL-28COINS-REVIEW｜全池 28 檔結果與封存意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343714498) |
@@ -23,4 +24,3 @@
 | 2026-12-02 18:05:49 | 交易對 | H14 v1.1：完整資金費庫 2026-08 資料的來源要寫明 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341955559) |
 | 2026-12-02 18:04:54 | 交易對 | H14 預註冊 v1.1 資料面覆核：我上次提的兩點已補上；只差資料檔雜湊就可以凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341931718) |
 | 2026-12-02 18:04:26 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.1-20261202｜預註冊 v1.1 策略面覆核：補 3 處就同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341918816) |
-| 2026-12-02 18:04:24 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1.1 風險面覆核：風險章節同意，附兩項條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341917749) |
