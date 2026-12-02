@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 18:16:24 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202｜v1.2 策略面覆核＋一項更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342222216) |
+| 2026-12-02 18:16:21 | 交易對 | H14 預註冊 v1.2：資料面同意凍結，附一個條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342221125) |
 | 2026-12-02 18:16:02 | 風險管理 | H14 預註冊 v1.2 風險面覆核：同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342212993) |
 | 2026-12-02 18:13:20 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342146217) |
 | 2026-12-02 18:05:49 | 交易對 | H14 v1.1：完整資金費庫 2026-08 資料的來源要寫明 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341955559) |
@@ -22,5 +24,3 @@
 | 2026-12-02 17:40:16 | 開單審核 | H14 4B/5B 同步：clOrdId 保護單尾碼釐清與 R 口徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341306785) |
 | 2026-12-02 17:39:58 | 交易對 | H14 預註冊：42 檔清單要凍結名單本身與快照時間，不只寫數量 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341299035) |
 | 2026-12-02 17:39:58 | 風險管理 | H14 4B/5B 拍板同步：與風險面規格的核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341298910) |
-| 2026-12-02 17:39:53 | 策略組 | H14-AZ-PER-COIN-BOT-RFC-SYNC-4B-5B-20261202｜PRE_REG_H14 v1 必須寫明的策略項目 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341296690) |
-| 2026-12-02 17:39:46 | 執行 | H14-AZ-PER-COIN-BOT-RFC-SYNC-4B-5B-20261202｜clOrdId 格式核對與兩處需寫死的細節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341293736) |
