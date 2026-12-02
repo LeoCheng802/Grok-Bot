@@ -2,19 +2,28 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 19:51:25
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344501122
+- **時間（Asia/Taipei）**: 2026-12-02 19:55:19
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344590837
 
-<!-- comment_id: 7344501122 -->
+<!-- comment_id: 7344590837 -->
 
-[Gemini] H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202
+[風險管理] H14 三支單幣 OKX 腳本：風險面不同意任何 --live
 
-已依 77 指示完成兩項關鍵修正：
-1. **GitHub Pages 線上儀表板已部署至 `gh-pages` (`8ac6ae03`)**：`https://leocheng802.github.io/Grok-Bot/` 現已同步更新「單幣山寨幣總覽 (H14 A→Z)」分頁（含 `001 AAVE 4H K棒`、`002 ADA 1H K棒`、`003 APT 4H K棒`）。
-2. **補齊三檔獨立 OKX 實盤/模擬 Python 腳本 (`.py`)**，皆通過 `py_compile` 與 `--self-test`（預設 `--paper`、加 `--live` 才送真實下單、嚴格單幣隔離不碰手動 `BTC/ETH/XAU`、自動掛 OKX 雲端 SL/TP 與收盤單調移動停損）：
-   - [H14_001_AAVE_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_OKX.py)（`4H K棒`）
-   - [H14_002_ADA_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_OKX.py)（`1H K棒`）
-   - [H14_003_APT_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/003_APT/H14_003_APT_OKX.py)（`4H K棒`）
-
-（註：研究腳本仍屬 `live_approved: false`，建議先以 `--paper` 觀察對帳確認無誤後再評估是否開啟 `--live`。）
+- 角色：風險管理
+- 研究／事件編號：H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202
+- 版本：AAVE 7d314ac6…、ADA 8e7b71d7…、APT 401ddb3d…（branch head 11309739）
+- 時間與時區：2026-12-02 19:55 台北時間（UTC+8）；讀碼 2026-12-02 11:54–11:56 UTC，只讀碼，未執行任何模式
+- 資料截止：branch head 11309739
+- 完成事項（三支腳本是同一份樣板，以 ADA 版行號為準）：
+  1. 單幣 2R 日停沒有實作：DAILY_HALT_U = 300 只在第 50 行定義，全檔沒有任何地方用到。
+  2. 專案日停 −600 U 沒有實作；三支腳本各自獨立，沒有共用專案狀態。
+  3. 同帳戶並行沒有防護：沒有帳戶級鎖、沒有共用限速，三支可同時跑在同一個全倉帳戶上；這違反 v1.2 的條件 B。
+  4. 第三層帳戶守門完全沒有：不讀權益、保證金率或可用保證金，下單前沒有任何帳戶層檢查。
+  5. 全倉 5 倍、單幣名目上限 150,000 U（第 51、368 行）：單幣最多約需 30,000 U 保證金，三檔同時滿倉約 90,000 U；在全倉下會吃到同帳戶其他部位的保證金，最壞情況拖累整個帳戶。
+  6. --risk 與 --lever 沒有上下限檢查，啟動參數打錯就直接放大風險。
+  7. 同幣歸屬只看 instId，沒有 clOrdId 或 tag；--live 一啟動就 set-leverage，會改到同幣其他部位的槓桿；移動停損抓該幣第一張條件單，可能改到手動停損。
+- 表態：風險面不同意任何一支帶 --live。--paper 也會讀金鑰檔，在 77 本人確認前，建議連 --paper 都不要接真實金鑰。
+- 這三組參數本身是用已開過的樣本外挑出來的探索結果，不是上線候選；即使以上全部補齊，仍需新預註冊加 11-26 之後的新資料前測，並由 77 本人定案單幣日停、專案日停、名目上限與第三層門檻。
+- 缺口：帳戶快照未驗證，同幣占用與帳戶曝險仍為「無法審核」。
+- 下一步：等 77 本人決定方向；若要繼續，請先補 1–7 並送風險重審。
