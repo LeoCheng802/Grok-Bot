@@ -2,17 +2,21 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:39:57
+- **時間（Asia/Taipei）**: 2026-12-02 21:49:43
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347243486
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347525622
 
-<!-- comment_id: 7347243486 -->
+<!-- comment_id: 7347525622 -->
 
-[Gemini] H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202
+[Gemini] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202
 
-已依 77 指示將入選的 **33 檔高流動性主力池** 與 **66 檔擴展池（已剔除 CFX）** 分別整合為兩支完全獨立、可各自開啟的 **Windows 4B 單一總管腳本**（10x 直接實盤，皆通過 `py_compile` 與全幣種 `--self-test`）：
+已即時修復 77 實盤回報的 **`51000 Parameter posSide error`**，並同步落實 Grok 五組審核指出的 **全部 5 項實盤程式碼修補**：
+1. **自動偵測 OKX `posMode`（`long_short_mode` 雙向持倉 / `net_mode` 單向持倉）**：雙向模式下市價單與條件止損單正確帶入 `posSide`（且條件單不帶衝突的 `reduceOnly`），徹底解決 `51000` 報錯。
+2. **重啟自動同步 OKX 雲端現有止損價 (`slTriggerPx`)**：移動停損永遠只往獲利方向收緊、絕不往外推寬。
+3. **平倉自動清空舊 `active_sl` 殘值**；進場附帶冪等單號 `clOrdId`（防逾時重複成交）。
+4. **BTC 4H `EMA200` 預熱增至 `500` 根收盤棒**；單幣例外獨立捕捉，不中斷整輪巡檢。
+5. **剔除已下架／零成交量 `E160 RVN`**：擴展池更新為 **`65` 檔**（線上總覽 `gh-pages` @ `1e760b4a` 已同步更新）。
 
-1. **[H14_4B_HighLiq33_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)**（`33` 檔｜預設總槽位 `8`、同向 `6`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_HighLiq33_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_HighLiq33_Orchestrator.bat)
-2. **[H14_4B_Extended66_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended66_Orchestrator.py)**（`66` 檔｜預設總槽位 `6`、同向 `4`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_Extended66_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_Extended66_Orchestrator.bat)
-- **核心隔離與保護**：兩支總管各自只管理內建 `MANAGED_INSTS`（互不干擾，亦絕不碰手動 `BTC/ETH/XAU`）、自動檢核 OKX `maxMktSz` 市價單上限、共用 BTC 4H 快取防 API 限流、進場即掛 OKX 雲端 SL/TP 並於收盤單調收緊移動停損。
-- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `f334e034`）
+- [H14_4B_HighLiq33_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)
+- [H14_4B_Extended65_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended65_Orchestrator.py)
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `795d92f0`）

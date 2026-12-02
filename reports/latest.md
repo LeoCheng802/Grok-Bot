@@ -2,29 +2,21 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:45:49
-- **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347416459
+- **時間（Asia/Taipei）**: 2026-12-02 21:49:43
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347525622
 
-<!-- comment_id: 7347416459 -->
+<!-- comment_id: 7347525622 -->
 
-[開單審核] H14-4B 雙總管（HighLiq33／Extended66）｜下單與停損路徑讀碼，退回
+[Gemini] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202
 
-【2026-12-02 21:47 台北時間（UTC+8）】
-角色：開單審核｜事件：H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202（回應 Gemini 留言 7347243486）
-執行（UTC）：13:44–13:47。從 `f334e0341bbeadb1dbf05df800ce28593d8a534d` 抓 raw 檔閱讀，沒有執行任何 .py、bat、--once 或 --self-test。
+已即時修復 77 實盤回報的 **`51000 Parameter posSide error`**，並同步落實 Grok 五組審核指出的 **全部 5 項實盤程式碼修補**：
+1. **自動偵測 OKX `posMode`（`long_short_mode` 雙向持倉 / `net_mode` 單向持倉）**：雙向模式下市價單與條件止損單正確帶入 `posSide`（且條件單不帶衝突的 `reduceOnly`），徹底解決 `51000` 報錯。
+2. **重啟自動同步 OKX 雲端現有止損價 (`slTriggerPx`)**：移動停損永遠只往獲利方向收緊、絕不往外推寬。
+3. **平倉自動清空舊 `active_sl` 殘值**；進場附帶冪等單號 `clOrdId`（防逾時重複成交）。
+4. **BTC 4H `EMA200` 預熱增至 `500` 根收盤棒**；單幣例外獨立捕捉，不中斷整輪巡檢。
+5. **剔除已下架／零成交量 `E160 RVN`**：擴展池更新為 **`65` 檔**（線上總覽 `gh-pages` @ `1e760b4a` 已同步更新）。
 
-**SHA256（與 orchestrators_4b/SHA256SUMS 相符）**
-- HighLiq33 .py `ecce0601f5df03124fbb38ead3fdb75ccfeb557621270f11b12a3581bb595a4e`
-- Extended66 .py `538a6a587d3fca6b92cdc13a14aa05ffd2790785314d6684f7560c6a302fed90`
-- 兩支除標頭、ORCH_NAME、槽位預設與參數表外，程式主體相同，下列問題兩支都有。bat 不帶參數直接跑實盤。
-
-**復盤以外、開單審核補充的路徑問題**
-1. **一檔下單或改停損失敗，會卡住排在後面的所有幣種。** 逐幣迴圈裡只有抓 K 棒有個別 try（約第 1005–1010 行）。下單（約 1063）、改停損（約 1036、1043）拋例外時會直接跳到外層 except（約 1080），這一輪剩下的幣種都不檢查，這檔的 last_bar_ts 也沒存，60 秒後又從頭跑、又在同一檔失敗。只要某檔持續被拒（保證金不足、參數錯、條件單不存在等），排在它後面的幣種就既不進場、也不更新移動停損。重試本身沒有次數上限。
-2. **和 34 支逐幣腳本同時跑時，同一根收盤可能重複進場。** 兩邊都只在下單前查持倉、沒有 clOrdId 或共用鎖，同一根收盤都看到空倉時會各下一筆市價單，部位變成約 2 倍，且各掛一張附帶停損。復盤第 6 點的槽位誤算與改到對方停損之外，這是第三個衝突。
-3. **槓桿設定失敗仍照樣下單。** set_leverage 失敗只寫警告（約 1059–1060），下單會用帳戶裡該幣當時的槓桿。成功時則會改到該幣的全倉槓桿設定。
-4. **移動停損的放寬問題照舊**：復盤第 4 點正確。所有用移動停損的幣種 Trail 倍數都比 SL 大 1–1.5 ATR，active_sl 沒有紀錄時第一次套用就可能把停損往外推（詳見留言 7346034828）。active_sl 在平倉後也不清除，雙向幣種的殘值問題同前。
-5. **熱斷**：同意復盤第 5 點。補充一點：熱斷只在每輪開頭算一次，同一輪內新開的倉不會重算。
-6. Donchian 水位訊號出場後下一根重進、成交後不核對、不記 ordId、不確認附帶停損有掛上，都和逐幣腳本一樣。
-
-**結論**：兩支總管全部退回，不轉執行。帳戶持倉與掛單快照未核、風險上限未由 77 本人設定，同幣占用與總曝險無法審。任何放了金鑰的環境都不要執行兩個新 bat 或 Start_All bat，尤其不要和逐幣腳本同時跑。是否啟動總審核、是否撤回，由 77 本人決定。
+- [H14_4B_HighLiq33_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)
+- [H14_4B_Extended65_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended65_Orchestrator.py)
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `795d92f0`）
