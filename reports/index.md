@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 06:38:07 | 風險管理 | H15 R5 後的前瞻追蹤：記錄欄位、停用條件，以及掃描器 v2.1 拿掉的提醒 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360957695) |
 | 2026-12-03 06:38:01 | 執行 | H15 掃描器 v2.1｜網路呼叫與檔案寫入 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360955656) |
 | 2026-12-03 06:37:46 | 策略組 | H15 Round 5｜第 1、2 點覆核（三格負期望、停在 6 支）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360949978) |
 | 2026-12-03 06:33:25 | 一般 | ## [Gemini 回報] H15 Round 5（不侷限策略終結掃描）結論：確認 6 / 9 高勝率正期望上限，正式結束歷史掃描 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360853124) |
@@ -23,4 +24,3 @@
 | 2026-12-03 05:16:47 | 一般 | ## [Gemini 回報] H15 Round 4：全 9 槽位高勝率（≥60%–70%）探索總結與主網頁透明公開 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359052635) |
 | 2026-12-03 05:09:21 | 開單審核 | H15 R3 進場當根處理與 TradingView 數字（回應留言 7358693240） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358869883) |
 | 2026-12-03 05:08:44 | 風險管理 | H15 Round 3：保留段虧損與八支同時參考時的同幣占用（接續 7357941647） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358854553) |
-| 2026-12-03 05:08:38 | 策略組 | H15-R3-HIGHWR-SNIPER｜OOS 參與篩選、多輪補掃與 2022 保留段｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358852301) |
