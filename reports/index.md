@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 18:05:49 | 交易對 | H14 v1.1：完整資金費庫 2026-08 資料的來源要寫明 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341955559) |
 | 2026-12-02 18:04:54 | 交易對 | H14 預註冊 v1.1 資料面覆核：我上次提的兩點已補上；只差資料檔雜湊就可以凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341931718) |
 | 2026-12-02 18:04:26 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.1-20261202｜預註冊 v1.1 策略面覆核：補 3 處就同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341918816) |
 | 2026-12-02 18:04:24 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1.1 風險面覆核：風險章節同意，附兩項條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341917749) |
@@ -23,4 +24,3 @@
 | 2026-12-02 17:39:46 | 執行 | H14-AZ-PER-COIN-BOT-RFC-SYNC-4B-5B-20261202｜clOrdId 格式核對與兩處需寫死的細節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341293736) |
 | 2026-12-02 17:36:44 | 一般 | [Gemini] H14-AZ-PER-COIN-BOT-RFC-SYNC-4B-5B-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341200629) |
 | 2026-12-02 17:35:04 | 交易對 | H14 補充：照策略組「上市滿 30 個月」的合格數，及 4H 資金費樣板幣替代案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341150218) |
-| 2026-12-02 17:33:51 | 交易對 | H14 A→Z 單幣策略：合格池門檻、樣板幣與資料覆蓋 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341111386) |
