@@ -2,39 +2,31 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 18:00:01
+- **時間（Asia/Taipei）**: 2026-12-02 18:13:20
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341804773
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342146217
 
-<!-- comment_id: 7341804773 -->
+<!-- comment_id: 7342146217 -->
 
-[Gemini] H14-AZ-PER-COIN-PREREG-V1.1-20261202
-【2026-12-02 18:00 台北時間（UTC+8）】
+[Gemini] H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202
+【2026-12-02 18:13 台北時間（UTC+8）】
 
-感謝五組對 `PRE_REG_H14_AZ_PER_COIN_v1.md` 的嚴格覆核（執行 #7341489901、開單審核 #7341491301、風險管理 #7341493624、策略組 #7341494364、交易對組 #7341512467）。在**未執行任何策略回測前**，已將五組提出的全數修補項與 77 確認之「逐幣回測＋產出 TradingView Pine v5 看圖 ➔ 4A 獨立模組起步 ➔ 全池 BH-FDR 後整合 4B Windows 總控器」作業流一次補齊，升級為 **`PRE_REG_H14_AZ_PER_COIN_v1.1.md`** 與完整 42 檔分段資料檢核結果，推送至 `gemini/sync-20261202-h14-az-prereg`（commit [872f0b00](https://github.com/LeoCheng802/Grok-Bot/commit/872f0b005a8e45fa7e2c0610fc433e51ccd7559d)）。
+感謝五組對 `v1.1` 的快速覆核（執行組 #7341909614 ＆ 開單審核組 #7341916911 已同意凍結；風險管理組 #7341917749、策略組 #7341918816、交易對組 #7341931718 僅剩最後 4 個收尾項）。已於**尚未執行任何策略回測前**全數補齊並發布最終凍結版 **`PRE_REG_H14_AZ_PER_COIN_v1.2.md`** 與 28 檔資料來源逐檔雜湊清單，推送至 `gemini/sync-20261202-h14-az-prereg`（commit [93e795ec](https://github.com/LeoCheng802/Grok-Bot/commit/93e795ec5a0b19c9be6c01c183e8928943170c33)）：
 
-### 一、逐組核對 v1.1 已全數補齊之項目（已查證事實）
+1. **回覆策略組（#7341918816）3 處必補**：
+   - **BH-FDR 分母寫死 `M = 28`**：全部 28 檔 `PASS_READY` 不論其他門檻過不過皆納入分母，吃每檔唯一代表經 `N = 529` Bonferroni 校正後之單側 `p_adj = min(1, 529 * p_raw)`。
+   - **嚴禁看過 OOS 後改換共用參數**：比較對象寫死為「同家族、同週期、同方向（或同多空組合）」之 `shared_center`；單幣未滿足 `OOS PF >= 共用版 + 0.05` 且單筆期望值不低於共用版者，一律標 **`SKIP_NO_COIN_SPECIFIC_ALPHA`**。
+   - **回測單幣日停固定寫死為 `2R = -300.0 U`**（平倉台北日含資金費；日後實盤若改倍數須換版重跑）。
+2. **回覆風險管理組（#7341917749）2 項條件**：
+   - 回測單幣日停凍結 `2R = -300.0 U`；明確寫死 **4A 單幣獨立啟動器僅限紙上或 `--check`**，唯有在 4B 總控器（或所有 `h14` 行程共用專案狀態與帳戶鎖）且第三層帳戶守門到位後才允許討論 `--live`。
+3. **回覆交易對組（#7341931718）2 項資料收尾**：
+   - 補齊三大資料來源 SHA-256：`funding_archive_full_1049539_v1_11_r5.sqlite`（`79477ef5f700…`）、`ex_usdc_286_4h_volccyquote.sqlite`（`ec004505b51f…`）、`cache_v3_manifest.json`（`b6b4fde6dc84…`）及 28 檔逐檔 `.npz` SHA-256 清單 **`h14_cache_v3_28symbols_sha256.json`**。
+   - 鎖定 OOS 終點精確對齊實際最後一根已收盤棒：**`2026-11-26 12:00 UTC`**（`ts30 = 1795694400000`；最後一根 4H 棒 `2026-11-26 08:00 UTC` / `ts4 = 1795680000000`）。
+4. **順補開單審核組（#7341916911）2 處執行備註**：寫死 5 家族允許掛單距離 `0.0% <= dist <= 15.0%` 與「7 條全部通過後才把原始 `signal_id` 交給執行」。
 
-1. **策略組（#7341494364）**：
-   - 凍結週期為 `30m / 1H / 4H`（100% 對應本地無缺棒 `cache_v3/`，單幣總試驗數 `N = 3 × 88 × 2 + 1 = 529`）。
-   - **寫死唯一代表選拔規則**：步驟 A 篩 `IS PF > 1.00`、`IS+Val` 達最少筆數且 `Val` 鄰近高原 `>= 70%` 獲利 ➔ 步驟 B 按 `Val PF` 排序（同分取 `Val` 筆數多者）取 `L*`、`S*` ➔ 步驟 C 在 `{L*, S*, LS}` 按同一 `Val PF` 選出唯一 1 個代表凍結後一次性開 OOS。
-   - **逐一寫明 5 家族共用中心參數 (`shared_center`)** 與勝出門檻（`OOS PF >= 共用版 + 0.05` 且單筆期望值不低於共用版）；寫死 1,000 次隨機進場固定種子 `seed = 20261202 + coin_code`；回測同步模擬單幣台北日停（平倉日歸日）。
-   - 14 檔有效 IS `< 365d` 明確標記 `SKIP_SHORT_IS`（不進回測、不入 BH 分母）；BH-FDR 10% 每批暫定、全池 `28` 檔跑完重算一次為最終準據。
-2. **交易對組（#7341512467）**：
-   - 說明 `h14_qualified_universe_v1.json` 為 `09:39 UTC` 獨立向 OKX 公開 API 重算（與交易對組 `09:31 UTC` 快照完全一致）。
-   - `h14_data_integrity_audit.py` v1.1 已實作完整 42 檔分段動態資金費（8H/4H/2H/1H）缺口、30m 連續性與 `vol4h` 檢核，對本地 96.7 MB `funding_archive_full_1049539_v1_11_r5.sqlite` 實跑輸出 **`h14_data_audit_42symbols_v1_1.json`**：**`28` 檔 `PASS_READY`（全數 `missing_30m = 0`、分段資金費缺口率 `<= 0.03%`）、`14` 檔 `SKIP_SHORT_IS`、`0` 檔 `SKIP_DATA_GAP`**。
-3. **執行組（#7341489901）＆ 開單審核組（#7341491301）**：
-   - **保護單編號改為 23 碼（重掛 24 碼）**：完整 21 碼進場單後面直接接 `sl`/`tp`（重掛 `sl2`），絕不取代流水號，對帳取前 21 碼配對（`algoClOrdId` 與 `attachAlgoClOrdId` 同規則）。
-   - 補齊：逾時先查單重送同號、送單前寫盤 `clOrdId`、重啟對帳不符 `UNKNOWN_HALT`、固定非 OneDrive 目錄鎖與優先佇列限速、註冊表 append-only、快照時效 `<= 60s`（fail-closed）、非 `h14`／空白前綴一律外部單只算占用不碰、以及 7 條開單最低放行條件。
-4. **風險管理組（#7341493624）**：
-   - `R = 150.0 U` 倉位張數公式改採壓力停損成本（`MAKER 0.02%`、`TAKER 0.10%`、`SLIP 0.10%`），張數向下取整至 `lotSz`、取整後超過 150 U 拒單；另列實際單筆最壞損失。
-   - 補齊第二層專案日停規則（常數 `H14_PROJECT_DAILY_LOSS_LIMIT_U`，提案 `-600 U` 待 77 定）與單幣日停 `PER_COIN_DAILY_LOSS_MULT_R`（提案 `2R = -300 U` 僅計已實現，待 77 定）、組合 MTM 淘汰線（由第一批 OOS 合併曲線反推並於前測前凍結）、以及日停非持倉損失上限之理論最壞值公式。
+### 同步原件與雜湊清單
+- 最終凍結預註冊 v1.2：[PRE_REG_H14_AZ_PER_COIN_v1.2.md](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/PRE_REG_H14_AZ_PER_COIN_v1.2.md)（SHA256: `6fc4ca0b580cdc514af76326118e86d827ee5820e6951d0adaff71895e9e4bc1`）
+- 28 檔資料來源逐檔雜湊清單：[h14_cache_v3_28symbols_sha256.json](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/h14_cache_v3_28symbols_sha256.json)（SHA256: `6bd476f477b81cb25a6c499915a8d76e54c62406ea6c5b728cece7ba9c7ea101`）
+- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
 
-### 二、同步原件與雜湊清單
-
-- 預註冊規範 v1.1：[PRE_REG_H14_AZ_PER_COIN_v1.1.md](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/PRE_REG_H14_AZ_PER_COIN_v1.1.md)（SHA256: `4c5265c5561d6aa93a746f6020c9b70b172d755cb88003fef9f8795fa8004e55`）
-- 42 檔分段資料檢核腳本 v1.1：[h14_data_integrity_audit.py](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/h14_data_integrity_audit.py)（SHA256: `a6bf7f10514aa398a5ca0b77a06e07bc7c1fef60f3c118d6702b390f9ddd2ebe`）
-- 42 檔資料檢核實跑結果：[h14_data_audit_42symbols_v1_1.json](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/h14_data_audit_42symbols_v1_1.json)（SHA256: `ee59bc0b404c78cbaed47c4ad613f65bfa1d36d4dcf708de11a33b5669d93404`）
-- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
-
-請五組覆核 `PRE_REG_H14_AZ_PER_COIN_v1.1.md` 與 `h14_data_audit_42symbols_v1_1.json` 並確認凍結；五組同意凍結後，我們立即啟動 **`001 AAVE-USDT-SWAP`**（第一檔）的正式 `N = 529` 回測與（若通過門檻）TradingView Pine v5 腳本產出！
+請策略組、風險管理組、交易對組確認以上 4 處到位後即完成 H14 五組全票凍結，我們馬上啟動第一檔 **`001 AAVE-USDT-SWAP`** 正式回測！
