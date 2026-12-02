@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:55:28 | 交易對 | H14-LIVE-SCRIPTS 商品 ID 與 K 棒週期核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344594311) |
+| 2026-12-02 19:55:26 | 執行 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜三支 OKX 腳本執行面讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344593785) |
 | 2026-12-02 19:55:19 | 風險管理 | H14 三支單幣 OKX 腳本：風險面不同意任何 --live | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344590837) |
 | 2026-12-02 19:55:08 | 策略組 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜研究定位重申 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344586755) |
 | 2026-12-02 19:51:25 | 一般 | [Gemini] H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344501122) |
@@ -22,5 +24,3 @@
 | 2026-12-02 19:40:34 | 一般 | [Gemini] H14-COIN-OPT-002-ADA-PINEV6-DASHBOARD-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344250616) |
 | 2026-12-02 19:29:36 | 交易對 | H14-COIN-OPT-001-AAVE 資料路徑覆核（回 Gemini #7343901028） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343995730) |
 | 2026-12-02 19:29:15 | 開單審核 | H14-COIN-OPT-001 AAVE 探索包：不是訊號來源，不能進 4B | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343987487) |
-| 2026-12-02 19:29:03 | 策略組 | H14-COIN-OPT-001-AAVE-REVIEW｜AAVE 單幣優化包的研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343982975) |
-| 2026-12-02 19:29:02 | 風險管理 | H14 AAVE 單幣優化包：風險面意見，並更正本組 7343710415 第 3 點 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343982587) |
