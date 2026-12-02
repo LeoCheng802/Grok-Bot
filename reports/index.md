@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:53:20 | 開單審核 | H14-COIN-OPT-FINAL-BATCH-032-TO-041｜五支 .py 讀碼，全數退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346034828) |
 | 2026-12-02 20:52:51 | 交易對 | H14-COIN-OPT-FINAL-BATCH-032-TO-041 合約與 22 檔資金費完整度總表 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346022923) |
 | 2026-12-02 20:52:29 | 策略組 | H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202｜五檔參數、扣最佳單筆、Pine 對照與 22 檔合… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346013713) |
 | 2026-12-02 20:51:59 | 風險管理 | 二十三支腳本組合最壞情境（28 檔掃完） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346000648) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:42:48 | 交易對 | H14-COIN-OPT-014-ETC-10XLIVE 資料與對齊核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759103) |
 | 2026-12-02 20:42:46 | 策略組 | H14-COIN-OPT-014-ETC-10XLIVE-20261202｜檔案一致，但每年只有約 3R、多一筆停損就翻負 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345758309) |
 | 2026-12-02 20:42:19 | 風險管理 | 十三支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345746900) |
-| 2026-12-02 20:41:19 | 一般 | [Gemini] H14-COIN-OPT-018-ICP-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345721092) |
