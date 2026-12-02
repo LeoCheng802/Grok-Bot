@@ -1,0 +1,1584 @@
+{
+  "BTC-USDT-SWAP|1H": {
+    "inst_id": "BTC-USDT-SWAP",
+    "bar": "1H",
+    "tested": 552,
+    "robust_count": 0,
+    "top5": []
+  },
+  "BTC-USDT-SWAP|4H": {
+    "inst_id": "BTC-USDT-SWAP",
+    "bar": "4H",
+    "tested": 552,
+    "robust_count": 7,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 2.0,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 1.2,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 30,
+          "net_pnl": 454.9,
+          "pf": 1.216,
+          "wr_pct": 53.3,
+          "mdd_pct": 1.8,
+          "best_trade": 175.44,
+          "worst_trade": -155.74
+        },
+        "OOS": {
+          "trades": 21,
+          "net_pnl": 1850.09,
+          "pf": 3.434,
+          "wr_pct": 76.2,
+          "mdd_pct": 0.31,
+          "best_trade": 173.77,
+          "worst_trade": -158.8
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 1320.43,
+          "pf": 5.255,
+          "wr_pct": 83.3,
+          "mdd_pct": 0.31,
+          "best_trade": 173.77,
+          "worst_trade": -158.8
+        },
+        "Y2026": {
+          "trades": 9,
+          "net_pnl": 529.65,
+          "pf": 2.178,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.3,
+          "best_trade": 172.12,
+          "worst_trade": -152.25
+        },
+        "FULL": {
+          "trades": 51,
+          "net_pnl": 2304.99,
+          "pf": 1.804,
+          "wr_pct": 62.7,
+          "mdd_pct": 1.8,
+          "best_trade": 175.44,
+          "worst_trade": -158.8
+        },
+        "STRESS_2X_OOS": {
+          "trades": 21,
+          "net_pnl": 1591.6,
+          "pf": 3.097,
+          "wr_pct": 76.2,
+          "mdd_pct": 0.31,
+          "best_trade": 161.66,
+          "worst_trade": -158.16
+        }
+      },
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 2.0,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 28,
+          "net_pnl": 347.45,
+          "pf": 1.193,
+          "wr_pct": 57.1,
+          "mdd_pct": 1.84,
+          "best_trade": 146.84,
+          "worst_trade": -155.03
+        },
+        "OOS": {
+          "trades": 21,
+          "net_pnl": 1435.87,
+          "pf": 2.891,
+          "wr_pct": 76.2,
+          "mdd_pct": 0.31,
+          "best_trade": 146.06,
+          "worst_trade": -157.36
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 1061.96,
+          "pf": 4.43,
+          "wr_pct": 83.3,
+          "mdd_pct": 0.31,
+          "best_trade": 146.06,
+          "worst_trade": -157.36
+        },
+        "Y2026": {
+          "trades": 9,
+          "net_pnl": 373.92,
+          "pf": 1.831,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.3,
+          "best_trade": 144.26,
+          "worst_trade": -151.87
+        },
+        "FULL": {
+          "trades": 49,
+          "net_pnl": 1783.33,
+          "pf": 1.698,
+          "wr_pct": 65.3,
+          "mdd_pct": 1.84,
+          "best_trade": 146.84,
+          "worst_trade": -157.36
+        },
+        "STRESS_2X_OOS": {
+          "trades": 21,
+          "net_pnl": 1234.66,
+          "pf": 2.628,
+          "wr_pct": 76.2,
+          "mdd_pct": 0.31,
+          "best_trade": 136.21,
+          "worst_trade": -156.87
+        }
+      },
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 1.8,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 32,
+          "net_pnl": 325.82,
+          "pf": 1.156,
+          "wr_pct": 56.2,
+          "mdd_pct": 2.14,
+          "best_trade": 146.84,
+          "worst_trade": -155.03
+        },
+        "OOS": {
+          "trades": 24,
+          "net_pnl": 1560.34,
+          "pf": 2.737,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.57,
+          "best_trade": 146.06,
+          "worst_trade": -157.36
+        },
+        "Y2025": {
+          "trades": 14,
+          "net_pnl": 1052.79,
+          "pf": 3.347,
+          "wr_pct": 78.6,
+          "mdd_pct": 0.57,
+          "best_trade": 146.06,
+          "worst_trade": -157.36
+        },
+        "Y2026": {
+          "trades": 10,
+          "net_pnl": 507.55,
+          "pf": 2.129,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.3,
+          "best_trade": 144.26,
+          "worst_trade": -151.87
+        },
+        "FULL": {
+          "trades": 56,
+          "net_pnl": 1886.16,
+          "pf": 1.633,
+          "wr_pct": 64.3,
+          "mdd_pct": 2.14,
+          "best_trade": 146.84,
+          "worst_trade": -157.36
+        },
+        "STRESS_2X_OOS": {
+          "trades": 24,
+          "net_pnl": 1328.68,
+          "pf": 2.479,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.58,
+          "best_trade": 136.21,
+          "worst_trade": -156.87
+        }
+      },
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 2.2,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 28,
+          "net_pnl": 594.04,
+          "pf": 1.36,
+          "wr_pct": 60.7,
+          "mdd_pct": 0.99,
+          "best_trade": 146.04,
+          "worst_trade": -155.74
+        },
+        "OOS": {
+          "trades": 20,
+          "net_pnl": 1264.59,
+          "pf": 2.686,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.3,
+          "best_trade": 142.39,
+          "worst_trade": -152.25
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 1036.23,
+          "pf": 4.448,
+          "wr_pct": 83.3,
+          "mdd_pct": 0.3,
+          "best_trade": 141.16,
+          "worst_trade": -151.54
+        },
+        "Y2026": {
+          "trades": 8,
+          "net_pnl": 228.36,
+          "pf": 1.508,
+          "wr_pct": 62.5,
+          "mdd_pct": 0.3,
+          "best_trade": 142.39,
+          "worst_trade": -152.25
+        },
+        "FULL": {
+          "trades": 48,
+          "net_pnl": 1858.62,
+          "pf": 1.775,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.99,
+          "best_trade": 146.04,
+          "worst_trade": -155.74
+        },
+        "STRESS_2X_OOS": {
+          "trades": 20,
+          "net_pnl": 1045.12,
+          "pf": 2.393,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.3,
+          "best_trade": 132.88,
+          "worst_trade": -151.96
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 12,
+            "slow": 36,
+            "trend": 200
+          },
+          "direction": "SHORT",
+          "sl_atr": 2.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 21,
+          "net_pnl": 279.87,
+          "pf": 1.213,
+          "wr_pct": 57.1,
+          "mdd_pct": 1.2,
+          "best_trade": 147.29,
+          "worst_trade": -148.85
+        },
+        "OOS": {
+          "trades": 37,
+          "net_pnl": 818.48,
+          "pf": 1.398,
+          "wr_pct": 62.2,
+          "mdd_pct": 0.95,
+          "best_trade": 141.66,
+          "worst_trade": -149.19
+        },
+        "Y2025": {
+          "trades": 18,
+          "net_pnl": 426.08,
+          "pf": 1.416,
+          "wr_pct": 61.1,
+          "mdd_pct": 0.59,
+          "best_trade": 141.66,
+          "worst_trade": -149.19
+        },
+        "Y2026": {
+          "trades": 19,
+          "net_pnl": 392.4,
+          "pf": 1.381,
+          "wr_pct": 63.2,
+          "mdd_pct": 0.95,
+          "best_trade": 137.81,
+          "worst_trade": -148.82
+        },
+        "FULL": {
+          "trades": 58,
+          "net_pnl": 1098.35,
+          "pf": 1.326,
+          "wr_pct": 60.3,
+          "mdd_pct": 1.2,
+          "best_trade": 147.29,
+          "worst_trade": -149.19
+        },
+        "STRESS_2X_OOS": {
+          "trades": 37,
+          "net_pnl": 392.62,
+          "pf": 1.19,
+          "wr_pct": 59.5,
+          "mdd_pct": 1.1,
+          "best_trade": 132.71,
+          "worst_trade": -149.35
+        }
+      }
+    ]
+  },
+  "BTC-USDT-SWAP|1D": {
+    "inst_id": "BTC-USDT-SWAP",
+    "bar": "1D",
+    "tested": 552,
+    "robust_count": 3,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 9,
+            "slow": 21,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 13,
+          "net_pnl": 431.84,
+          "pf": 1.576,
+          "wr_pct": 61.5,
+          "mdd_pct": 0.64,
+          "best_trade": 214.44,
+          "worst_trade": -156.97
+        },
+        "OOS": {
+          "trades": 13,
+          "net_pnl": 708.77,
+          "pf": 2.204,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.32,
+          "best_trade": 175.74,
+          "worst_trade": -162.25
+        },
+        "Y2025": {
+          "trades": 8,
+          "net_pnl": 516.79,
+          "pf": 2.649,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.32,
+          "best_trade": 148.12,
+          "worst_trade": -162.25
+        },
+        "Y2026": {
+          "trades": 5,
+          "net_pnl": 191.97,
+          "pf": 1.697,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.28,
+          "best_trade": 175.74,
+          "worst_trade": -140.04
+        },
+        "FULL": {
+          "trades": 26,
+          "net_pnl": 1140.61,
+          "pf": 1.852,
+          "wr_pct": 65.4,
+          "mdd_pct": 0.64,
+          "best_trade": 214.44,
+          "worst_trade": -162.25
+        },
+        "STRESS_2X_OOS": {
+          "trades": 13,
+          "net_pnl": 620.65,
+          "pf": 2.054,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.32,
+          "best_trade": 162.11,
+          "worst_trade": -161.63
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 9,
+            "slow": 21,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.0,
+          "tp_rr": 0.8,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 13,
+          "net_pnl": 243.13,
+          "pf": 1.324,
+          "wr_pct": 61.5,
+          "mdd_pct": 0.67,
+          "best_trade": 214.44,
+          "worst_trade": -156.97
+        },
+        "OOS": {
+          "trades": 13,
+          "net_pnl": 478.29,
+          "pf": 1.813,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.32,
+          "best_trade": 175.74,
+          "worst_trade": -162.25
+        },
+        "Y2025": {
+          "trades": 8,
+          "net_pnl": 344.97,
+          "pf": 2.101,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.32,
+          "best_trade": 118.85,
+          "worst_trade": -162.25
+        },
+        "Y2026": {
+          "trades": 5,
+          "net_pnl": 133.32,
+          "pf": 1.484,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.31,
+          "best_trade": 175.74,
+          "worst_trade": -140.04
+        },
+        "FULL": {
+          "trades": 26,
+          "net_pnl": 721.42,
+          "pf": 1.539,
+          "wr_pct": 65.4,
+          "mdd_pct": 0.67,
+          "best_trade": 214.44,
+          "worst_trade": -162.25
+        },
+        "STRESS_2X_OOS": {
+          "trades": 13,
+          "net_pnl": 397.55,
+          "pf": 1.675,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.33,
+          "best_trade": 162.11,
+          "worst_trade": -161.63
+        }
+      },
+      {
+        "cfg": {
+          "arch": "RSI_Connors_MR",
+          "params": {
+            "rsi_len": 2,
+            "os": 10,
+            "ob": 90,
+            "trend": 50
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.0,
+          "tp_rr": 0.7,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 23,
+          "net_pnl": 433.62,
+          "pf": 1.404,
+          "wr_pct": 69.6,
+          "mdd_pct": 1.02,
+          "best_trade": 98.77,
+          "worst_trade": -172.5
+        },
+        "OOS": {
+          "trades": 21,
+          "net_pnl": 368.56,
+          "pf": 1.368,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.6,
+          "best_trade": 121.76,
+          "worst_trade": -176.86
+        },
+        "Y2025": {
+          "trades": 15,
+          "net_pnl": 252.09,
+          "pf": 1.342,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.6,
+          "best_trade": 121.76,
+          "worst_trade": -176.86
+        },
+        "Y2026": {
+          "trades": 6,
+          "net_pnl": 116.47,
+          "pf": 1.439,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.29,
+          "best_trade": 99.97,
+          "worst_trade": -145.15
+        },
+        "FULL": {
+          "trades": 44,
+          "net_pnl": 802.18,
+          "pf": 1.386,
+          "wr_pct": 68.2,
+          "mdd_pct": 1.02,
+          "best_trade": 121.76,
+          "worst_trade": -176.86
+        },
+        "STRESS_2X_OOS": {
+          "trades": 21,
+          "net_pnl": 266.89,
+          "pf": 1.266,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.6,
+          "best_trade": 116.27,
+          "worst_trade": -175.73
+        }
+      }
+    ]
+  },
+  "ETH-USDT-SWAP|1H": {
+    "inst_id": "ETH-USDT-SWAP",
+    "bar": "1H",
+    "tested": 552,
+    "robust_count": 0,
+    "top5": []
+  },
+  "ETH-USDT-SWAP|4H": {
+    "inst_id": "ETH-USDT-SWAP",
+    "bar": "4H",
+    "tested": 552,
+    "robust_count": 8,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "RSI_Connors_MR",
+          "params": {
+            "rsi_len": 5,
+            "os": 25,
+            "ob": 75,
+            "trend": 50
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 0.8,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 25,
+          "net_pnl": 358.91,
+          "pf": 1.266,
+          "wr_pct": 64.0,
+          "mdd_pct": 0.89,
+          "best_trade": 126.01,
+          "worst_trade": -157.76
+        },
+        "OOS": {
+          "trades": 26,
+          "net_pnl": 777.66,
+          "pf": 1.652,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.97,
+          "best_trade": 115.76,
+          "worst_trade": -152.42
+        },
+        "Y2025": {
+          "trades": 14,
+          "net_pnl": 257.26,
+          "pf": 1.344,
+          "wr_pct": 64.3,
+          "mdd_pct": 0.97,
+          "best_trade": 115.7,
+          "worst_trade": -152.42
+        },
+        "Y2026": {
+          "trades": 12,
+          "net_pnl": 520.39,
+          "pf": 2.167,
+          "wr_pct": 75.0,
+          "mdd_pct": 0.68,
+          "best_trade": 115.76,
+          "worst_trade": -152.3
+        },
+        "FULL": {
+          "trades": 51,
+          "net_pnl": 1136.57,
+          "pf": 1.447,
+          "wr_pct": 66.7,
+          "mdd_pct": 1.28,
+          "best_trade": 126.01,
+          "worst_trade": -157.76
+        },
+        "STRESS_2X_OOS": {
+          "trades": 26,
+          "net_pnl": 607.22,
+          "pf": 1.509,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.99,
+          "best_trade": 110.78,
+          "worst_trade": -152.21
+        }
+      },
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 2.0,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 0.8,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 30,
+          "net_pnl": 627.8,
+          "pf": 1.417,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.6,
+          "best_trade": 111.83,
+          "worst_trade": -153.92
+        },
+        "OOS": {
+          "trades": 23,
+          "net_pnl": 430.87,
+          "pf": 1.36,
+          "wr_pct": 65.2,
+          "mdd_pct": 0.69,
+          "best_trade": 114.37,
+          "worst_trade": -150.62
+        },
+        "Y2025": {
+          "trades": 13,
+          "net_pnl": 391.01,
+          "pf": 1.654,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.67,
+          "best_trade": 114.37,
+          "worst_trade": -150.62
+        },
+        "Y2026": {
+          "trades": 10,
+          "net_pnl": 39.86,
+          "pf": 1.067,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.45,
+          "best_trade": 112.78,
+          "worst_trade": -150.2
+        },
+        "FULL": {
+          "trades": 53,
+          "net_pnl": 1058.67,
+          "pf": 1.392,
+          "wr_pct": 66.0,
+          "mdd_pct": 0.68,
+          "best_trade": 114.37,
+          "worst_trade": -153.92
+        },
+        "STRESS_2X_OOS": {
+          "trades": 23,
+          "net_pnl": 273.38,
+          "pf": 1.229,
+          "wr_pct": 65.2,
+          "mdd_pct": 0.79,
+          "best_trade": 108.67,
+          "worst_trade": -150.46
+        }
+      },
+      {
+        "cfg": {
+          "arch": "RSI_Connors_MR",
+          "params": {
+            "rsi_len": 5,
+            "os": 25,
+            "ob": 75,
+            "trend": 50
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 23,
+          "net_pnl": 326.77,
+          "pf": 1.217,
+          "wr_pct": 56.5,
+          "mdd_pct": 0.87,
+          "best_trade": 155.2,
+          "worst_trade": -159.15
+        },
+        "OOS": {
+          "trades": 24,
+          "net_pnl": 751.68,
+          "pf": 1.553,
+          "wr_pct": 62.5,
+          "mdd_pct": 1.21,
+          "best_trade": 150.34,
+          "worst_trade": -172.5
+        },
+        "Y2025": {
+          "trades": 13,
+          "net_pnl": 700.49,
+          "pf": 2.188,
+          "wr_pct": 69.2,
+          "mdd_pct": 0.62,
+          "best_trade": 150.06,
+          "worst_trade": -152.39
+        },
+        "Y2026": {
+          "trades": 11,
+          "net_pnl": 51.19,
+          "pf": 1.067,
+          "wr_pct": 54.5,
+          "mdd_pct": 1.22,
+          "best_trade": 150.34,
+          "worst_trade": -172.5
+        },
+        "FULL": {
+          "trades": 47,
+          "net_pnl": 1078.46,
+          "pf": 1.376,
+          "wr_pct": 59.6,
+          "mdd_pct": 1.2,
+          "best_trade": 155.2,
+          "worst_trade": -172.5
+        },
+        "STRESS_2X_OOS": {
+          "trades": 24,
+          "net_pnl": 620.21,
+          "pf": 1.456,
+          "wr_pct": 62.5,
+          "mdd_pct": 1.21,
+          "best_trade": 145.41,
+          "worst_trade": -171.53
+        }
+      },
+      {
+        "cfg": {
+          "arch": "RSI_Connors_MR",
+          "params": {
+            "rsi_len": 5,
+            "os": 25,
+            "ob": 75,
+            "trend": 50
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.2,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 23,
+          "net_pnl": 399.58,
+          "pf": 1.242,
+          "wr_pct": 52.2,
+          "mdd_pct": 0.88,
+          "best_trade": 184.72,
+          "worst_trade": -159.15
+        },
+        "OOS": {
+          "trades": 23,
+          "net_pnl": 1019.64,
+          "pf": 1.75,
+          "wr_pct": 60.9,
+          "mdd_pct": 1.2,
+          "best_trade": 182.78,
+          "worst_trade": -172.5
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 796.84,
+          "pf": 2.351,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.6,
+          "best_trade": 182.78,
+          "worst_trade": -152.39
+        },
+        "Y2026": {
+          "trades": 11,
+          "net_pnl": 222.8,
+          "pf": 1.289,
+          "wr_pct": 54.5,
+          "mdd_pct": 1.22,
+          "best_trade": 180.03,
+          "worst_trade": -172.5
+        },
+        "FULL": {
+          "trades": 46,
+          "net_pnl": 1419.22,
+          "pf": 1.472,
+          "wr_pct": 56.5,
+          "mdd_pct": 1.19,
+          "best_trade": 184.72,
+          "worst_trade": -172.5
+        },
+        "STRESS_2X_OOS": {
+          "trades": 23,
+          "net_pnl": 883.88,
+          "pf": 1.651,
+          "wr_pct": 60.9,
+          "mdd_pct": 1.2,
+          "best_trade": 176.37,
+          "worst_trade": -171.53
+        }
+      },
+      {
+        "cfg": {
+          "arch": "BB_RSI_MR",
+          "params": {
+            "bb_len": 20,
+            "bb_k": 2.0,
+            "os": 35,
+            "ob": 65,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 1.2,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 29,
+          "net_pnl": 339.43,
+          "pf": 1.161,
+          "wr_pct": 51.7,
+          "mdd_pct": 1.22,
+          "best_trade": 169.22,
+          "worst_trade": -157.53
+        },
+        "OOS": {
+          "trades": 22,
+          "net_pnl": 804.14,
+          "pf": 1.595,
+          "wr_pct": 59.1,
+          "mdd_pct": 0.86,
+          "best_trade": 174.48,
+          "worst_trade": -154.88
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 420.47,
+          "pf": 1.559,
+          "wr_pct": 58.3,
+          "mdd_pct": 0.86,
+          "best_trade": 174.48,
+          "worst_trade": -154.88
+        },
+        "Y2026": {
+          "trades": 10,
+          "net_pnl": 383.67,
+          "pf": 1.642,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.3,
+          "best_trade": 171.44,
+          "worst_trade": -150.2
+        },
+        "FULL": {
+          "trades": 51,
+          "net_pnl": 1143.57,
+          "pf": 1.331,
+          "wr_pct": 54.9,
+          "mdd_pct": 1.22,
+          "best_trade": 174.48,
+          "worst_trade": -157.53
+        },
+        "STRESS_2X_OOS": {
+          "trades": 22,
+          "net_pnl": 635.28,
+          "pf": 1.47,
+          "wr_pct": 59.1,
+          "mdd_pct": 0.88,
+          "best_trade": 166.3,
+          "worst_trade": -154.61
+        }
+      }
+    ]
+  },
+  "ETH-USDT-SWAP|1D": {
+    "inst_id": "ETH-USDT-SWAP",
+    "bar": "1D",
+    "tested": 552,
+    "robust_count": 1,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "RSI_Connors_MR",
+          "params": {
+            "rsi_len": 2,
+            "os": 15,
+            "ob": 85,
+            "trend": 50
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 16,
+          "net_pnl": 198.03,
+          "pf": 1.188,
+          "wr_pct": 56.2,
+          "mdd_pct": 0.67,
+          "best_trade": 153.36,
+          "worst_trade": -169.75
+        },
+        "OOS": {
+          "trades": 17,
+          "net_pnl": 1318.3,
+          "pf": 3.187,
+          "wr_pct": 76.5,
+          "mdd_pct": 0.32,
+          "best_trade": 166.83,
+          "worst_trade": -160.27
+        },
+        "Y2025": {
+          "trades": 10,
+          "net_pnl": 879.89,
+          "pf": 3.886,
+          "wr_pct": 80.0,
+          "mdd_pct": 0.32,
+          "best_trade": 160.84,
+          "worst_trade": -160.27
+        },
+        "Y2026": {
+          "trades": 7,
+          "net_pnl": 438.41,
+          "pf": 2.471,
+          "wr_pct": 71.4,
+          "mdd_pct": 0.3,
+          "best_trade": 166.83,
+          "worst_trade": -152.11
+        },
+        "FULL": {
+          "trades": 33,
+          "net_pnl": 1516.34,
+          "pf": 1.915,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.67,
+          "best_trade": 166.83,
+          "worst_trade": -169.75
+        },
+        "STRESS_2X_OOS": {
+          "trades": 17,
+          "net_pnl": 1271.82,
+          "pf": 3.11,
+          "wr_pct": 76.5,
+          "mdd_pct": 0.32,
+          "best_trade": 164.24,
+          "worst_trade": -160.0
+        }
+      }
+    ]
+  },
+  "XAU-USDT-SWAP|1H": {
+    "inst_id": "XAU-USDT-SWAP",
+    "bar": "1H",
+    "tested": 552,
+    "robust_count": 0,
+    "top5": []
+  },
+  "XAU-USDT-SWAP|4H": {
+    "inst_id": "XAU-USDT-SWAP",
+    "bar": "4H",
+    "tested": 552,
+    "robust_count": 6,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 12,
+            "slow": 36,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 10,
+          "net_pnl": 179.22,
+          "pf": 1.383,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.93,
+          "best_trade": 111.95,
+          "worst_trade": -167.31
+        },
+        "OOS": {
+          "trades": 22,
+          "net_pnl": 851.02,
+          "pf": 1.851,
+          "wr_pct": 68.2,
+          "mdd_pct": 0.66,
+          "best_trade": 140.94,
+          "worst_trade": -167.04
+        },
+        "Y2025": {
+          "trades": 10,
+          "net_pnl": 179.22,
+          "pf": 1.383,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.93,
+          "best_trade": 111.95,
+          "worst_trade": -167.31
+        },
+        "Y2026": {
+          "trades": 22,
+          "net_pnl": 851.02,
+          "pf": 1.851,
+          "wr_pct": 68.2,
+          "mdd_pct": 0.66,
+          "best_trade": 140.94,
+          "worst_trade": -167.04
+        },
+        "FULL": {
+          "trades": 32,
+          "net_pnl": 1030.24,
+          "pf": 1.702,
+          "wr_pct": 68.8,
+          "mdd_pct": 0.93,
+          "best_trade": 140.94,
+          "worst_trade": -167.31
+        },
+        "STRESS_2X_OOS": {
+          "trades": 22,
+          "net_pnl": 487.13,
+          "pf": 1.485,
+          "wr_pct": 68.2,
+          "mdd_pct": 0.68,
+          "best_trade": 118.87,
+          "worst_trade": -165.52
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 20,
+            "slow": 55,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 12,
+          "net_pnl": 166.73,
+          "pf": 1.251,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.41,
+          "best_trade": 129.29,
+          "worst_trade": -203.87
+        },
+        "OOS": {
+          "trades": 15,
+          "net_pnl": 550.27,
+          "pf": 1.785,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.68,
+          "best_trade": 141.34,
+          "worst_trade": -166.83
+        },
+        "Y2025": {
+          "trades": 12,
+          "net_pnl": 166.73,
+          "pf": 1.251,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.41,
+          "best_trade": 129.29,
+          "worst_trade": -203.87
+        },
+        "Y2026": {
+          "trades": 15,
+          "net_pnl": 550.27,
+          "pf": 1.785,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.68,
+          "best_trade": 141.34,
+          "worst_trade": -166.83
+        },
+        "FULL": {
+          "trades": 27,
+          "net_pnl": 717.0,
+          "pf": 1.525,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.68,
+          "best_trade": 141.34,
+          "worst_trade": -203.87
+        },
+        "STRESS_2X_OOS": {
+          "trades": 15,
+          "net_pnl": 318.94,
+          "pf": 1.453,
+          "wr_pct": 66.7,
+          "mdd_pct": 0.72,
+          "best_trade": 121.91,
+          "worst_trade": -165.29
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 9,
+            "slow": 21,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 1.2,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 15,
+          "net_pnl": 239.38,
+          "pf": 1.272,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.88,
+          "best_trade": 148.84,
+          "worst_trade": -153.2
+        },
+        "OOS": {
+          "trades": 36,
+          "net_pnl": 1457.85,
+          "pf": 1.781,
+          "wr_pct": 63.9,
+          "mdd_pct": 0.86,
+          "best_trade": 180.18,
+          "worst_trade": -153.93
+        },
+        "Y2025": {
+          "trades": 15,
+          "net_pnl": 239.38,
+          "pf": 1.272,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.88,
+          "best_trade": 148.84,
+          "worst_trade": -153.2
+        },
+        "Y2026": {
+          "trades": 36,
+          "net_pnl": 1457.85,
+          "pf": 1.781,
+          "wr_pct": 63.9,
+          "mdd_pct": 0.86,
+          "best_trade": 180.18,
+          "worst_trade": -153.93
+        },
+        "FULL": {
+          "trades": 51,
+          "net_pnl": 1697.23,
+          "pf": 1.618,
+          "wr_pct": 62.7,
+          "mdd_pct": 0.88,
+          "best_trade": 180.18,
+          "worst_trade": -153.93
+        },
+        "STRESS_2X_OOS": {
+          "trades": 36,
+          "net_pnl": 776.94,
+          "pf": 1.415,
+          "wr_pct": 63.9,
+          "mdd_pct": 0.88,
+          "best_trade": 163.81,
+          "worst_trade": -153.23
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 12,
+            "slow": 36,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 3.0,
+          "tp_rr": 1.5,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 10,
+          "net_pnl": 292.91,
+          "pf": 1.461,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.94,
+          "best_trade": 178.26,
+          "worst_trade": -168.15
+        },
+        "OOS": {
+          "trades": 21,
+          "net_pnl": 1304.55,
+          "pf": 2.113,
+          "wr_pct": 61.9,
+          "mdd_pct": 1.28,
+          "best_trade": 212.15,
+          "worst_trade": -171.23
+        },
+        "Y2025": {
+          "trades": 10,
+          "net_pnl": 292.91,
+          "pf": 1.461,
+          "wr_pct": 60.0,
+          "mdd_pct": 0.94,
+          "best_trade": 178.26,
+          "worst_trade": -168.15
+        },
+        "Y2026": {
+          "trades": 21,
+          "net_pnl": 1304.55,
+          "pf": 2.113,
+          "wr_pct": 61.9,
+          "mdd_pct": 1.28,
+          "best_trade": 212.15,
+          "worst_trade": -171.23
+        },
+        "FULL": {
+          "trades": 31,
+          "net_pnl": 1597.46,
+          "pf": 1.884,
+          "wr_pct": 61.3,
+          "mdd_pct": 1.27,
+          "best_trade": 212.15,
+          "worst_trade": -171.23
+        },
+        "STRESS_2X_OOS": {
+          "trades": 21,
+          "net_pnl": 913.13,
+          "pf": 1.778,
+          "wr_pct": 61.9,
+          "mdd_pct": 1.27,
+          "best_trade": 186.44,
+          "worst_trade": -169.31
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Cross_HighWR",
+          "params": {
+            "fast": 20,
+            "slow": 55,
+            "trend": 200
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 15,
+          "net_pnl": 253.04,
+          "pf": 1.323,
+          "wr_pct": 66.7,
+          "mdd_pct": 1.01,
+          "best_trade": 125.59,
+          "worst_trade": -171.38
+        },
+        "OOS": {
+          "trades": 18,
+          "net_pnl": 347.93,
+          "pf": 1.354,
+          "wr_pct": 61.1,
+          "mdd_pct": 1.76,
+          "best_trade": 144.18,
+          "worst_trade": -157.14
+        },
+        "Y2025": {
+          "trades": 15,
+          "net_pnl": 253.04,
+          "pf": 1.323,
+          "wr_pct": 66.7,
+          "mdd_pct": 1.01,
+          "best_trade": 125.59,
+          "worst_trade": -171.38
+        },
+        "Y2026": {
+          "trades": 18,
+          "net_pnl": 347.93,
+          "pf": 1.354,
+          "wr_pct": 61.1,
+          "mdd_pct": 1.76,
+          "best_trade": 144.18,
+          "worst_trade": -157.14
+        },
+        "FULL": {
+          "trades": 33,
+          "net_pnl": 600.97,
+          "pf": 1.34,
+          "wr_pct": 63.6,
+          "mdd_pct": 1.75,
+          "best_trade": 144.18,
+          "worst_trade": -171.38
+        },
+        "STRESS_2X_OOS": {
+          "trades": 18,
+          "net_pnl": 51.36,
+          "pf": 1.052,
+          "wr_pct": 61.1,
+          "mdd_pct": 1.77,
+          "best_trade": 113.51,
+          "worst_trade": -156.36
+        }
+      }
+    ]
+  },
+  "XAU-USDT-SWAP|1D": {
+    "inst_id": "XAU-USDT-SWAP",
+    "bar": "1D",
+    "tested": 552,
+    "robust_count": 3,
+    "top5": [
+      {
+        "cfg": {
+          "arch": "EMA_Pullback_Reclaim",
+          "params": {
+            "fast": 10,
+            "slow": 30,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.0,
+          "tp_rr": 1.0,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 6,
+          "net_pnl": 658.82,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 124.26,
+          "worst_trade": 71.64
+        },
+        "OOS": {
+          "trades": 17,
+          "net_pnl": 969.05,
+          "pf": 2.321,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.61,
+          "best_trade": 171.62,
+          "worst_trade": -157.39
+        },
+        "Y2025": {
+          "trades": 6,
+          "net_pnl": 658.82,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 124.26,
+          "worst_trade": 71.64
+        },
+        "Y2026": {
+          "trades": 17,
+          "net_pnl": 969.05,
+          "pf": 2.321,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.61,
+          "best_trade": 171.62,
+          "worst_trade": -157.39
+        },
+        "FULL": {
+          "trades": 23,
+          "net_pnl": 1627.88,
+          "pf": 3.22,
+          "wr_pct": 78.3,
+          "mdd_pct": 0.6,
+          "best_trade": 171.62,
+          "worst_trade": -157.39
+        },
+        "STRESS_2X_OOS": {
+          "trades": 17,
+          "net_pnl": 796.66,
+          "pf": 2.085,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.63,
+          "best_trade": 158.85,
+          "worst_trade": -156.9
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Pullback_Reclaim",
+          "params": {
+            "fast": 10,
+            "slow": 30,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.5,
+          "tp_rr": 0.8,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 6,
+          "net_pnl": 534.96,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 100.81,
+          "worst_trade": 58.37
+        },
+        "OOS": {
+          "trades": 17,
+          "net_pnl": 636.42,
+          "pf": 1.86,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.66,
+          "best_trade": 138.46,
+          "worst_trade": -157.28
+        },
+        "Y2025": {
+          "trades": 6,
+          "net_pnl": 534.96,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 100.81,
+          "worst_trade": 58.37
+        },
+        "Y2026": {
+          "trades": 17,
+          "net_pnl": 636.42,
+          "pf": 1.86,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.66,
+          "best_trade": 138.46,
+          "worst_trade": -157.28
+        },
+        "FULL": {
+          "trades": 23,
+          "net_pnl": 1171.38,
+          "pf": 2.583,
+          "wr_pct": 78.3,
+          "mdd_pct": 0.66,
+          "best_trade": 138.46,
+          "worst_trade": -157.28
+        },
+        "STRESS_2X_OOS": {
+          "trades": 17,
+          "net_pnl": 508.99,
+          "pf": 1.688,
+          "wr_pct": 70.6,
+          "mdd_pct": 0.69,
+          "best_trade": 129.15,
+          "worst_trade": -156.86
+        }
+      },
+      {
+        "cfg": {
+          "arch": "EMA_Pullback_Reclaim",
+          "params": {
+            "fast": 10,
+            "slow": 30,
+            "trend": 100
+          },
+          "direction": "BOTH",
+          "sl_atr": 2.0,
+          "tp_rr": 0.8,
+          "max_hold": 0
+        },
+        "IS": {
+          "trades": 6,
+          "net_pnl": 500.58,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 97.97,
+          "worst_trade": 44.48
+        },
+        "OOS": {
+          "trades": 20,
+          "net_pnl": 678.02,
+          "pf": 1.769,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.66,
+          "best_trade": 132.01,
+          "worst_trade": -157.39
+        },
+        "Y2025": {
+          "trades": 6,
+          "net_pnl": 500.58,
+          "pf": 99.0,
+          "wr_pct": 100.0,
+          "mdd_pct": 0.0,
+          "best_trade": 97.97,
+          "worst_trade": 44.48
+        },
+        "Y2026": {
+          "trades": 20,
+          "net_pnl": 678.02,
+          "pf": 1.769,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.66,
+          "best_trade": 132.01,
+          "worst_trade": -157.39
+        },
+        "FULL": {
+          "trades": 26,
+          "net_pnl": 1178.6,
+          "pf": 2.337,
+          "wr_pct": 76.9,
+          "mdd_pct": 0.65,
+          "best_trade": 132.01,
+          "worst_trade": -157.39
+        },
+        "STRESS_2X_OOS": {
+          "trades": 20,
+          "net_pnl": 496.95,
+          "pf": 1.563,
+          "wr_pct": 70.0,
+          "mdd_pct": 0.69,
+          "best_trade": 117.35,
+          "worst_trade": -156.9
+        }
+      }
+    ]
+  }
+}
