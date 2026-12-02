@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
-H15 BTC / ETH / XAU 即時點位播報器 v2.1（不中斷、重開顯示快照但 TG 不重複推播、極簡單行）
+H15 BTC / ETH / XAU 即時點位播報器 v2.2（不中斷、不重複播報、已止盈/已止損點位自動過濾不再推播）
 輸出欄位：幣種、週期、時間、勝率、現價、方向、Entry、TP/SL
-純 OKX 公開行情唯讀（零私鑰、絕不自動下單）｜700 根 K 棒完整 EMA200 暖機
+升級項目：
+  1. 已經觸及止盈 (TP / TP1 / TP2) 或止損 (SL) 的舊點位自動過濾，不再顯示也不再推播
+  2. 700 根 K 棒啟動暖機＋記憶體增量更新（每輪僅抓最新 5 根，徹底杜絕 OKX 限流）
+  3. 僅在 Telegram 實際推播成功時寫入 h15_tg_sent_signals.json，絕不漏推也不重推
+  4. 純 OKX 公開行情唯讀（零私鑰、絕不自動下單）
 """
 import argparse
 import ctypes
@@ -14,7 +18,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 TW_TZ = timezone(timedelta(hours=8))
-UA = "H15-Spot-Scanner/2.1"
+UA = "H15-Spot-Scanner/2.2"
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "h15_tg_sent_signals.json")
 
 TG_BOT_TOKEN = os.environ.get("H15_TG_TOKEN", "").strip()
@@ -76,8 +80,9 @@ def send_telegram(text):
         url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
         payload = json.dumps({"chat_id": TG_CHAT_ID, "text": text}).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json", "User-Agent": UA}, method="POST")
-        urllib.request.urlopen(req, timeout=8).read()
-        return True
+        with urllib.request.urlopen(req, timeout=8) as r:
+            res = json.loads(r.read().decode("utf-8"))
+            return bool(res.get("ok"))
     except Exception:
         return False
 
@@ -88,28 +93,40 @@ def fetch_live_price(inst_id):
     return float(arr[0]["last"]) if arr else None
 
 
-def fetch_closed_candles(inst_id, bar, need=700):
-    rows = {}
-    after = ""
-    for step in range(9):
-        if step == 0:
-            url = f"https://www.okx.com/api/v5/market/candles?instId={inst_id}&bar={bar}&limit=100"
-        else:
-            url = f"https://www.okx.com/api/v5/market/history-candles?instId={inst_id}&bar={bar}&limit=100&after={after}"
+def fetch_closed_candles_cached(cache_dict, inst_id, bar, need=700):
+    """首次抓滿 700 根暖機，後續每輪僅增量抓最新 5 根（極省請求數、不撞限流）。"""
+    key = (inst_id, bar)
+    if key not in cache_dict or len(cache_dict[key]) < 210:
+        rows = {}
+        after = ""
+        for step in range(9):
+            if step == 0:
+                url = f"https://www.okx.com/api/v5/market/candles?instId={inst_id}&bar={bar}&limit=100"
+            else:
+                url = f"https://www.okx.com/api/v5/market/history-candles?instId={inst_id}&bar={bar}&limit=100&after={after}"
+            d = http_get_json(url)
+            arr = d.get("data", [])
+            if not arr:
+                break
+            for c in arr:
+                if c[8] == "1":
+                    ts = int(c[0])
+                    rows[ts] = (ts, float(c[1]), float(c[2]), float(c[3]), float(c[4]))
+            after = arr[-1][0]
+            if len(rows) >= need:
+                break
+            time.sleep(0.08)
+        cache_dict[key] = [rows[k] for k in sorted(rows.keys())][-need:]
+    else:
+        url = f"https://www.okx.com/api/v5/market/candles?instId={inst_id}&bar={bar}&limit=5"
         d = http_get_json(url)
-        arr = d.get("data", [])
-        if not arr:
-            break
-        for c in arr:
+        rows = {x[0]: x for x in cache_dict[key]}
+        for c in d.get("data", []):
             if c[8] == "1":
                 ts = int(c[0])
                 rows[ts] = (ts, float(c[1]), float(c[2]), float(c[3]), float(c[4]))
-        after = arr[-1][0]
-        if len(rows) >= need:
-            break
-        time.sleep(0.06)
-    ordered = [rows[k] for k in sorted(rows.keys())]
-    return ordered[-need:]
+        cache_dict[key] = [rows[k] for k in sorted(rows.keys())][-need:]
+    return cache_dict[key]
 
 
 def calc_ema(vals, n):
@@ -178,6 +195,24 @@ def r_px(px, tick):
     return f"{round(round(px / tick) * tick, dec):.{dec}f}"
 
 
+def is_already_finished(d, entry_p, sl_val, tp1_val, h, l, idx, live_px):
+    """檢查該點位在後續 K 棒或即時現價中是否已經觸及止盈 (TP/TP1) 或止損 (SL)。已達標即回傳 True（不再推播）。"""
+    n = len(h)
+    for j in range(idx + 1, n):
+        if d == 1:
+            if h[j] >= tp1_val or l[j] <= sl_val:
+                return True
+        else:
+            if l[j] <= tp1_val or h[j] >= sl_val:
+                return True
+    if live_px is not None:
+        if d == 1 and (live_px >= tp1_val or live_px <= sl_val):
+            return True
+        if d == -1 and (live_px <= tp1_val or live_px >= sl_val):
+            return True
+    return False
+
+
 def check_signal(cfg, candles, live_px):
     ts = [x[0] for x in candles]
     o  = [x[1] for x in candles]
@@ -235,7 +270,7 @@ def check_signal(cfg, candles, live_px):
             if cc[i - 1] <= -100 and cc[i] > -100 and c[i] > o[i] and c[i] > et[i]: sigs[i] = 1
             elif cc[i - 1] >= 100 and cc[i] < 100 and c[i] < o[i] and c[i] < et[i]: sigs[i] = -1
 
-    def make_msg(idx):
+    def make_active_msg(idx):
         d = sigs[idx]
         if d == 0:
             return None
@@ -243,8 +278,15 @@ def check_signal(cfg, candles, live_px):
         cur_p = live_px if live_px is not None else c[-1]
         entry_p = c[idx] if idx == n - 1 else o[idx + 1]
         rd = cfg["sl_atr"] * atr14[idx]
-        sl_p = r_px(entry_p - d * rd, tick)
-        tp1_p = r_px(entry_p + d * cfg["tp1_rr"] * rd, tick)
+        sl_val = entry_p - d * rd
+        tp1_val = entry_p + d * cfg["tp1_rr"] * rd
+
+        # 若該點位已經止盈 (TP/TP1) 或已經止損 (SL)，直接過濾不再顯示/不再推播！
+        if is_already_finished(d, entry_p, sl_val, tp1_val, h, l, idx, live_px):
+            return None
+
+        sl_p = r_px(sl_val, tick)
+        tp1_p = r_px(tp1_val, tick)
         if cfg["tp2_rr"] > 0:
             tp2_p = r_px(entry_p + d * cfg["tp2_rr"] * rd, tick)
             tp_str = f"TP1:{tp1_p} / TP2:{tp2_p} | SL:{sl_p}"
@@ -259,13 +301,14 @@ def check_signal(cfg, candles, live_px):
         sig_key = f"{cfg['id']}_{ts[idx]}_{d}"
         return (sig_key, line)
 
-    latest = make_msg(n - 1)
-    recent = None
+    latest = make_active_msg(n - 1)
+    recent_active = None
     for j in range(n - 1, -1, -1):
         if sigs[j] != 0:
-            recent = make_msg(j)
+            # 只檢查最近那一筆訊號是否仍有效（未止盈/未止損）；若已結束就不顯示
+            recent_active = make_active_msg(j)
             break
-    return latest, recent
+    return latest, recent_active
 
 
 def main():
@@ -275,43 +318,42 @@ def main():
     parser.add_argument("--once", action="store_true", help="僅執行一次測試後退出")
     args = parser.parse_args()
 
-    tg_sent = load_tg_sent()      # 永久紀錄：Telegram 絕不重複推播
-    printed_session = set()       # 本次視窗紀錄：開窗先印一次現況，之後不重複刷屏
+    tg_sent = load_tg_sent()
+    printed_session = set()
+    candle_cache = {}
 
     now_s = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
-    print(f"[{now_s}] H15 即時點位偵測 v2.1 已啟動 (700根暖機｜每 {args.interval} 秒偵測｜重開顯示快照，TG絕不重推)")
+    print(f"[{now_s}] H15 即時點位偵測 v2.2 已啟動 (增量快取｜已止盈/止損點位自動過濾｜TG絕不重推)")
     print("-" * 105)
 
     first_boot = True
     while True:
         live_prices = {}
-        candle_cache = {}
         for cfg in STRATEGIES:
             try:
                 inst, bar = cfg["inst"], cfg["bar"]
                 if inst not in live_prices:
                     live_prices[inst] = fetch_live_price(inst)
-                if (inst, bar) not in candle_cache:
-                    candle_cache[(inst, bar)] = fetch_closed_candles(inst, bar, need=700)
-                latest, recent = check_signal(cfg, candle_cache[(inst, bar)], live_prices[inst])
+                candles = fetch_closed_candles_cached(candle_cache, inst, bar, need=700)
+                latest, recent_active = check_signal(cfg, candles, live_prices[inst])
 
-                # 每次啟動視窗時：畫面上必先顯示各策略最近一次點位快照（僅顯示於畫面，不重發 TG）
-                if first_boot and latest is None and recent is not None:
-                    r_key, r_line = recent
+                # 啟動時只顯示「尚未止盈、尚未止損」的有效點位快照
+                if first_boot and latest is None and recent_active is not None:
+                    r_key, r_line = recent_active
                     if r_key not in printed_session:
                         print(r_line)
                         printed_session.add(r_key)
 
-                # 當根最新收線訊號：畫面在本視窗只印一次；Telegram 永久只推播一次
+                # 新收線且未止盈/未止損的全新訊號：畫面印一次；TG 僅在推播成功後永久去重
                 if latest is not None:
                     l_key, l_line = latest
                     if l_key not in printed_session:
                         print(l_line)
                         printed_session.add(l_key)
                     if l_key not in tg_sent:
-                        send_telegram(l_line)
-                        tg_sent.add(l_key)
-                        save_tg_sent(tg_sent)
+                        if send_telegram(l_line):
+                            tg_sent.add(l_key)
+                            save_tg_sent(tg_sent)
                         if os.name == "nt":
                             try:
                                 import winsound
@@ -321,6 +363,8 @@ def main():
             except Exception:
                 pass
 
+        if first_boot and not printed_session:
+            print("(目前 6 支策略皆無尚未止盈/止損之進行中點位，等待新訊號觸發...)")
         first_boot = False
         if args.once:
             break
