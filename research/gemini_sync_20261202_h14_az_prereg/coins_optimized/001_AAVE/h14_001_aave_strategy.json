@@ -1,0 +1,101 @@
+{
+  "schema_version": "h14_coin_opt_v1",
+  "coin_code": "001",
+  "base": "AAVE",
+  "inst_id": "AAVE-USDT-SWAP",
+  "status": "RESEARCH_CANDIDATE_TV_VERIFY",
+  "live_approved": false,
+  "generated_utc": "2026-12-02T11:25:00Z",
+  "risk_model": {
+    "init_capital_u": 50000.0,
+    "risk_u": 150.0,
+    "max_notional_u": 150000.0,
+    "base_fee_per_side": 0.0005,
+    "base_slip_per_side": 0.0005,
+    "stress_fee_per_side": 0.001,
+    "stress_slip_per_side": 0.001,
+    "funding_db": "funding_archive_full_1049539_v1_11_r5.sqlite"
+  },
+  "search_summary": {
+    "total_tested": 252,
+    "is_pass_count": 43,
+    "robust_count": 17
+  },
+  "presets": [
+    {
+      "preset_id": "P1_DEFAULT_BOTH",
+      "label": "Preset 1: 雙向均衡主推 (EMA12/36, BOTH, SL2.0, TP3.0R)",
+      "timeframe": "4H",
+      "archetype": "EMA_Cross_Trail",
+      "direction": "BOTH",
+      "use_c3_btc_filter": false,
+      "params": {
+        "fast": 12,
+        "slow": 36,
+        "trend": 200,
+        "atr_len": 14,
+        "sl_atr": 2.0,
+        "trail_atr": 0.0,
+        "tp_rr": 3.0
+      },
+      "metrics": {
+        "IS": {"trades": 54, "net_pnl": 1611.39, "pf": 1.288, "wr_pct": 31.5, "mdd_pct": 2.15, "funding_pnl": -85.14},
+        "OOS": {"trades": 41, "net_pnl": 4273.51, "pf": 2.239, "wr_pct": 43.9, "mdd_pct": 1.16, "funding_pnl": 1.13},
+        "Y2025": {"trades": 24, "net_pnl": 2778.72, "pf": 2.426, "wr_pct": 45.8, "mdd_pct": 0.91},
+        "Y2026": {"trades": 17, "net_pnl": 1494.79, "pf": 1.995, "wr_pct": 41.2, "mdd_pct": 1.22},
+        "FULL": {"trades": 95, "net_pnl": 5884.90, "pf": 1.650, "wr_pct": 36.8, "mdd_pct": 2.15, "fee_cost": 264.08, "funding_pnl": -84.01},
+        "STRESS_2X_OOS": {"trades": 41, "net_pnl": 3925.64, "pf": 2.137, "mdd_pct": 1.20}
+      }
+    },
+    {
+      "preset_id": "P2_SHORT_HIGH_WR",
+      "label": "Preset 2: 純空高勝率低回撤 (EMA20/55, SHORT, SL2.0, TP2.5R)",
+      "timeframe": "4H",
+      "archetype": "EMA_Cross_Trail",
+      "direction": "SHORT",
+      "use_c3_btc_filter": false,
+      "params": {
+        "fast": 20,
+        "slow": 55,
+        "trend": 200,
+        "atr_len": 14,
+        "sl_atr": 2.0,
+        "trail_atr": 0.0,
+        "tp_rr": 2.5
+      },
+      "metrics": {
+        "IS": {"trades": 22, "net_pnl": 1190.63, "pf": 1.592, "wr_pct": 40.9, "mdd_pct": 0.91, "funding_pnl": 31.66},
+        "OOS": {"trades": 22, "net_pnl": 2313.19, "pf": 2.407, "wr_pct": 50.0, "mdd_pct": 0.58, "funding_pnl": 30.11},
+        "Y2025": {"trades": 14, "net_pnl": 1994.71, "pf": 3.225, "wr_pct": 57.1, "mdd_pct": 0.58},
+        "Y2026": {"trades": 8, "net_pnl": 318.48, "pf": 1.426, "wr_pct": 37.5, "mdd_pct": 0.60},
+        "FULL": {"trades": 44, "net_pnl": 3503.82, "pf": 1.959, "wr_pct": 45.5, "mdd_pct": 0.91, "fee_cost": 114.63, "funding_pnl": 61.77},
+        "STRESS_2X_OOS": {"trades": 22, "net_pnl": 2133.48, "pf": 2.296, "mdd_pct": 0.59}
+      }
+    },
+    {
+      "preset_id": "P3_SHORT_TRAIL",
+      "label": "Preset 3: 純空移動停損 (EMA12/36, SHORT, SL2.5, Trail3.5)",
+      "timeframe": "4H",
+      "archetype": "EMA_Cross_Trail",
+      "direction": "SHORT",
+      "use_c3_btc_filter": false,
+      "params": {
+        "fast": 12,
+        "slow": 36,
+        "trend": 200,
+        "atr_len": 14,
+        "sl_atr": 2.5,
+        "trail_atr": 3.5,
+        "tp_rr": 0.0
+      },
+      "metrics": {
+        "IS": {"trades": 26, "net_pnl": 1155.47, "pf": 1.989, "wr_pct": 53.8, "mdd_pct": 0.91, "funding_pnl": 37.75},
+        "OOS": {"trades": 32, "net_pnl": 1917.32, "pf": 2.108, "wr_pct": 46.9, "mdd_pct": 1.36, "funding_pnl": 21.56},
+        "Y2025": {"trades": 15, "net_pnl": 1364.16, "pf": 2.965, "wr_pct": 53.3, "mdd_pct": 0.42},
+        "Y2026": {"trades": 17, "net_pnl": 553.16, "pf": 1.534, "wr_pct": 41.2, "mdd_pct": 1.39},
+        "FULL": {"trades": 58, "net_pnl": 3072.79, "pf": 2.060, "wr_pct": 50.0, "mdd_pct": 1.33, "fee_cost": 139.25, "funding_pnl": 59.31},
+        "STRESS_2X_OOS": {"trades": 32, "net_pnl": 1721.45, "pf": 1.981, "mdd_pct": 1.41}
+      }
+    }
+  ]
+}
