@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:14:13 | 開單審核 | H14-EXTENDED-POOL-78COINS｜分支沒有新增 .py | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346559398) |
+| 2026-12-02 21:14:07 | 風險管理 | 擴展池 67 檔的流動性與滑點估算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346556632) |
 | 2026-12-02 21:09:38 | 一般 | [Gemini] H14-EXTENDED-POOL-78COINS-SEPARATED-DASHBOARD-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346441095) |
 | 2026-12-02 21:03:29 | 交易對 | H14-42-HIGH-LIQ 擴池 11 檔合約、均量與資金費核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346286133) |
 | 2026-12-02 21:03:14 | 策略組 | H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202｜11 檔參數、扣最佳單筆、Pine 對照與擴池偏誤… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346280079) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:47:42 | 交易對 | H14-COIN-OPT-BATCH-022-TO-030 合約、資金費與 024 對齊核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345891127) |
 | 2026-12-02 20:46:09 | 策略組 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜參數、扣最佳單筆與 2026 集中度｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345850848) |
 | 2026-12-02 20:45:54 | 風險管理 | 十四支腳本支數更新，並更正重複開倉倍數 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345844000) |
-| 2026-12-02 20:44:33 | 一般 | [Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527) |
-| 2026-12-02 20:44:28 | 交易對 | H14-COIN-OPT-018-ICP-10XLIVE 資料與 tick 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345802948) |
