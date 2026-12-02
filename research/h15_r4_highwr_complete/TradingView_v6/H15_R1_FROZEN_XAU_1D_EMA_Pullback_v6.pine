@@ -1,0 +1,81 @@
+//@version=6
+strategy("H15 XAU 1D — EMA Pullback 凍結驗證版 (1D K棒)", shorttitle="H15 XAU 1D", overlay=true,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
+
+// === K棒週期防呆檢查 (必須開在 1D 圖表) ===
+string expectedTf = "1D"
+bool tfOk = (expectedTf == "4H" and timeframe.period == "240") or (expectedTf == "1D" and timeframe.isdaily)
+var table warnTbl = table.new(position.top_right, 1, 1, bgcolor=color.new(color.black, 20), border_width=1)
+if barstate.islast
+    table.cell(warnTbl, 0, 0, tfOk ? "週期正確: " + expectedTf + " K棒" : "⚠ 週期錯誤！請切換到 " + expectedTf + " K棒",
+         text_color=color.white, bgcolor=tfOk ? color.new(color.teal, 20) : color.new(color.red, 0), text_size=size.small)
+
+// === 回測區間與倉位設定 ===
+string winMode = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "Holdout 2022 (熊市考試)", "All History"])
+float riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+
+int t2022S = timestamp("UTC", 2022, 1, 1, 0, 0)
+int tIsS   = timestamp("UTC", 2025, 4, 9, 0, 0)
+int tIsE   = timestamp("UTC", 2026, 1, 1, 0, 0)
+int tOosS  = timestamp("UTC", 2026, 1, 1, 0, 0)
+
+bool inWindow = switch winMode
+    "Full (IS+OOS)" => time >= tIsS
+    "IS (樣本內)" => time >= tIsS and time < tIsE
+    "OOS (樣本外)" => time >= tOosS
+    "Holdout 2022 (熊市考試)" => time >= t2022S and time < tIsS
+    => true
+
+calcQty(float riskDist) =>
+    float pv = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float rawQty = riskDist > 0 ? riskUsdt / (riskDist * pv) : 0.0
+    float maxQty = (strategy.equity * maxLev) / (close * pv)
+    math.min(rawQty, maxQty)
+
+// === 策略參數 (R1 凍結冠軍，TradingView 實測 69.23% WR / PF 1.833) ===
+int   fastLen  = input.int(10, "快線 EMA", minval=2)
+int   slowLen  = input.int(30, "慢線 EMA", minval=5)
+int   trendLen = input.int(100, "趨勢 EMA", minval=20)
+float slMult   = input.float(2.0, "止損 ATR 倍數", minval=0.5, step=0.1)
+float tpRr     = input.float(1.0, "止盈盈虧比 (R)", minval=0.5, step=0.1)
+
+float atr14 = ta.atr(14)
+float emaF  = ta.ema(close, fastLen)
+float emaS  = ta.ema(close, slowLen)
+float emaT  = ta.ema(close, trendLen)
+
+bool longSig  = inWindow and tfOk and close > emaT and emaF > emaS and low <= emaF and close > emaF and not na(atr14)
+bool shortSig = inWindow and tfOk and close < emaT and emaF < emaS and high >= emaF and close < emaF and not na(atr14)
+
+var float slPx = na
+var float tpPx = na
+
+if strategy.position_size == 0
+    slPx := na
+    tpPx := na
+    if longSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Long", strategy.long, qty=q)
+            slPx := close - rDist
+            tpPx := close + tpRr * rDist
+    else if shortSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Short", strategy.short, qty=q)
+            slPx := close + rDist
+            tpPx := close - tpRr * rDist
+
+if strategy.position_size > 0
+    strategy.exit("Long Exit", "Long", stop=slPx, limit=tpPx)
+if strategy.position_size < 0
+    strategy.exit("Short Exit", "Short", stop=slPx, limit=tpPx)
+
+plot(emaF, "EMA 10", color=color.aqua)
+plot(emaS, "EMA 30", color=color.fuchsia)
+plot(emaT, "EMA 100", color=color.orange, linewidth=2)
