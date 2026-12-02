@@ -10,7 +10,12 @@
       "age_days": 2183.2,
       "avg_30d_vol_u": 31624558.87,
       "min_30d_vol_u": 12086855.72,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.01,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 0.1,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "002",
@@ -20,7 +25,12 @@
       "age_days": 2468.9,
       "avg_30d_vol_u": 31644153.29,
       "min_30d_vol_u": 12383503.57,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 100.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "003",
@@ -30,7 +40,12 @@
       "age_days": 1505.3,
       "avg_30d_vol_u": 6854979.36,
       "min_30d_vol_u": 3365102.85,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "004",
@@ -40,7 +55,12 @@
       "age_days": 1349.8,
       "avg_30d_vol_u": 26079172.96,
       "min_30d_vol_u": 8996081.6,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "005",
@@ -50,7 +70,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 3972594.81,
       "min_30d_vol_u": 1686556.96,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "006",
@@ -60,7 +85,12 @@
       "age_days": 2261.2,
       "avg_30d_vol_u": 23631214.1,
       "min_30d_vol_u": 8254569.26,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "007",
@@ -70,7 +100,12 @@
       "age_days": 2287.0,
       "avg_30d_vol_u": 3387223.73,
       "min_30d_vol_u": 1049804.04,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "008",
@@ -80,7 +115,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 34574898.55,
       "min_30d_vol_u": 17654601.91,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.01,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 0.1,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "009",
@@ -90,7 +130,12 @@
       "age_days": 1386.3,
       "avg_30d_vol_u": 5681714.19,
       "min_30d_vol_u": 1028255.04,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 1e-06,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "010",
@@ -100,7 +145,12 @@
       "age_days": 1440.1,
       "avg_30d_vol_u": 42632094.09,
       "min_30d_vol_u": 10997320.16,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.01,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 0.01,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "011",
@@ -110,7 +160,12 @@
       "age_days": 2280.0,
       "avg_30d_vol_u": 7305226.32,
       "min_30d_vol_u": 3553832.15,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "012",
@@ -120,7 +175,12 @@
       "age_days": 2416.0,
       "avg_30d_vol_u": 184837520.22,
       "min_30d_vol_u": 64296918.48,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 0.01,
+      "min_sz": 0.01,
+      "ct_val": 1000.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "013",
@@ -130,7 +190,12 @@
       "age_days": 2290.0,
       "avg_30d_vol_u": 10584597.09,
       "min_30d_vol_u": 5315895.84,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "014",
@@ -140,7 +205,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 5614097.63,
       "min_30d_vol_u": 2261919.73,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 0.01,
+      "min_sz": 0.01,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "015",
@@ -150,7 +220,12 @@
       "age_days": 988.9,
       "avg_30d_vol_u": 5640557.83,
       "min_30d_vol_u": 2423376.23,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "016",
@@ -160,7 +235,12 @@
       "age_days": 2671.0,
       "avg_30d_vol_u": 34615159.88,
       "min_30d_vol_u": 18804165.02,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 0.1,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "017",
@@ -170,7 +250,12 @@
       "age_days": 1204.2,
       "avg_30d_vol_u": 5572582.37,
       "min_30d_vol_u": 2563405.47,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 100.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "018",
@@ -180,7 +265,12 @@
       "age_days": 2028.0,
       "avg_30d_vol_u": 7882373.23,
       "min_30d_vol_u": 2228884.26,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 0.01,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "019",
@@ -190,7 +280,12 @@
       "age_days": 1097.9,
       "avg_30d_vol_u": 22680558.76,
       "min_30d_vol_u": 7592815.95,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 0.1,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "020",
@@ -200,7 +295,12 @@
       "age_days": 1059.1,
       "avg_30d_vol_u": 3400141.88,
       "min_30d_vol_u": 1549531.25,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "021",
@@ -210,7 +310,12 @@
       "age_days": 1035.7,
       "avg_30d_vol_u": 6056759.8,
       "min_30d_vol_u": 1065086.23,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "022",
@@ -220,7 +325,12 @@
       "age_days": 2468.9,
       "avg_30d_vol_u": 34353598.17,
       "min_30d_vol_u": 18185282.53,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "023",
@@ -230,7 +340,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 24382848.99,
       "min_30d_vol_u": 10301019.57,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.01,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "024",
@@ -240,7 +355,12 @@
       "age_days": 2172.0,
       "avg_30d_vol_u": 109127413.67,
       "min_30d_vol_u": 41056887.82,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "025",
@@ -250,7 +370,12 @@
       "age_days": 1645.2,
       "avg_30d_vol_u": 10045208.91,
       "min_30d_vol_u": 4475250.74,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "026",
@@ -260,7 +385,12 @@
       "age_days": 1291.0,
       "avg_30d_vol_u": 3122285.87,
       "min_30d_vol_u": 1178528.92,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 0.1,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "027",
@@ -270,7 +400,12 @@
       "age_days": 1309.2,
       "avg_30d_vol_u": 200021624.14,
       "min_30d_vol_u": 89459187.61,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-10,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 10000000.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "028",
@@ -280,7 +415,12 @@
       "age_days": 1107.8,
       "avg_30d_vol_u": 3090521.06,
       "min_30d_vol_u": 1252500.87,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "029",
@@ -290,7 +430,12 @@
       "age_days": 995.0,
       "avg_30d_vol_u": 3434633.96,
       "min_30d_vol_u": 1466938.99,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "030",
@@ -300,7 +445,12 @@
       "age_days": 2070.0,
       "avg_30d_vol_u": 4105497.91,
       "min_30d_vol_u": 1632126.82,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "031",
@@ -310,7 +460,12 @@
       "age_days": 2033.0,
       "avg_30d_vol_u": 8287063.59,
       "min_30d_vol_u": 3933565.51,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-09,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 1000000.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "032",
@@ -320,7 +475,12 @@
       "age_days": 2140.1,
       "avg_30d_vol_u": 809063604.95,
       "min_30d_vol_u": 244739310.54,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.01,
+      "lot_sz": 0.01,
+      "min_sz": 0.01,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "033",
@@ -330,7 +490,12 @@
       "age_days": 1015.9,
       "avg_30d_vol_u": 17005863.82,
       "min_30d_vol_u": 6140037.69,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "034",
@@ -340,7 +505,12 @@
       "age_days": 1380.0,
       "avg_30d_vol_u": 4111556.2,
       "min_30d_vol_u": 1337160.17,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 10.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "035",
@@ -350,7 +520,12 @@
       "age_days": 1307.2,
       "avg_30d_vol_u": 52481261.23,
       "min_30d_vol_u": 21102858.51,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "036",
@@ -360,7 +535,12 @@
       "age_days": 1127.6,
       "avg_30d_vol_u": 8191080.43,
       "min_30d_vol_u": 3211143.28,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "037",
@@ -370,7 +550,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 11303074.58,
       "min_30d_vol_u": 5251943.39,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 0.01,
+      "min_sz": 0.01,
+      "ct_val": 1000.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "038",
@@ -380,7 +565,12 @@
       "age_days": 2267.2,
       "avg_30d_vol_u": 81291945.91,
       "min_30d_vol_u": 32739033.29,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "039",
@@ -390,7 +580,12 @@
       "age_days": 961.0,
       "avg_30d_vol_u": 4605306.57,
       "min_30d_vol_u": 1494712.54,
-      "funding_interval_hours": 4.0
+      "funding_interval_hours": 4.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "040",
@@ -400,7 +595,12 @@
       "age_days": 1226.9,
       "avg_30d_vol_u": 66173779.27,
       "min_30d_vol_u": 25287583.01,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 1.0,
+      "min_sz": 1.0,
+      "ct_val": 1.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "041",
@@ -410,7 +610,12 @@
       "age_days": 2416.0,
       "avg_30d_vol_u": 10354398.27,
       "min_30d_vol_u": 3664115.17,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 1e-05,
+      "lot_sz": 0.1,
+      "min_sz": 0.1,
+      "ct_val": 100.0,
+      "ct_mult": 1.0
     },
     {
       "coin_code": "042",
@@ -420,7 +625,12 @@
       "age_days": 2576.9,
       "avg_30d_vol_u": 262119016.44,
       "min_30d_vol_u": 108567575.83,
-      "funding_interval_hours": 8.0
+      "funding_interval_hours": 8.0,
+      "tick_sz": 0.0001,
+      "lot_sz": 0.01,
+      "min_sz": 0.01,
+      "ct_val": 100.0,
+      "ct_mult": 1.0
     }
   ]
 }

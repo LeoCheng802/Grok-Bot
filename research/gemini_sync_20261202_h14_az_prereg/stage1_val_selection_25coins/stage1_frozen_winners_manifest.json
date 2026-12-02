@@ -1,0 +1,928 @@
+{
+  "elapsed_sec": 418.5,
+  "coins_count": 25,
+  "manifest": [
+    {
+      "coin_code": "004",
+      "base": "ARB",
+      "inst_id": "ARB-USDT-SWAP",
+      "eff_is_start_ms": 1684764094937,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "cce6267fb5db2c430c6e139471e5fb5d3c99cc9f1040e644b7079a35947951fa",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "TF",
+          "side": "S",
+          "coords": [
+            0,
+            0,
+            0
+          ],
+          "grid_idx": 0,
+          "params": {
+            "N": 20,
+            "sl": 0.03,
+            "tp": 0.036,
+            "rr": 1.2,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 70,
+          "is_pf": 1.2821,
+          "is_net_u": 1331.05,
+          "is_mdd_pct": 2.81,
+          "val_trades": 36,
+          "val_pf": 0.9995,
+          "val_net_u": -1.47,
+          "val_mdd_pct": 2.39,
+          "val_plateau_rate": 0.7143
+        },
+        "val_pf": 0.9995,
+        "val_trades": 36
+      }
+    },
+    {
+      "coin_code": "005",
+      "base": "ATOM",
+      "inst_id": "ATOM-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "35ba1a4ad82f747ea92b8b93af33032ddd104e25b16f09bc92f7b9fbaff80e27",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            0,
+            0,
+            2
+          ],
+          "grid_idx": 20,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.049,
+            "rr": 1.4,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 79,
+          "is_pf": 1.5172,
+          "is_net_u": 2763.89,
+          "is_mdd_pct": 1.93,
+          "val_trades": 30,
+          "val_pf": 1.9682,
+          "val_net_u": 1697.07,
+          "val_mdd_pct": 2.25,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 1.9682,
+        "val_trades": 30
+      }
+    },
+    {
+      "coin_code": "006",
+      "base": "AVAX",
+      "inst_id": "AVAX-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "770d11b1f72b12df102bbaccd59a5ed0da0ce28b05b3302d000d3d2fb7a84e0e",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "TF",
+          "side": "S",
+          "coords": [
+            0,
+            1,
+            0
+          ],
+          "grid_idx": 2,
+          "params": {
+            "N": 20,
+            "sl": 0.045,
+            "tp": 0.054,
+            "rr": 1.2,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 80,
+          "is_pf": 1.1527,
+          "is_net_u": 892.47,
+          "is_mdd_pct": 2.39,
+          "val_trades": 27,
+          "val_pf": 1.8523,
+          "val_net_u": 1265.46,
+          "val_mdd_pct": 1.21,
+          "val_plateau_rate": 0.7273
+        },
+        "val_pf": 1.8523,
+        "val_trades": 27
+      }
+    },
+    {
+      "coin_code": "007",
+      "base": "BAT",
+      "inst_id": "BAT-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "5b5ef47d266d74919b594b18c5fbbd30bbd5e55ed684edc91511d562995d8bb1",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "VC",
+          "side": "L",
+          "coords": [
+            2,
+            0,
+            0
+          ],
+          "grid_idx": 48,
+          "params": {
+            "W": 48,
+            "K": 1.5,
+            "sl": 0.03,
+            "tp": 0.045,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 85,
+          "is_pf": 1.1076,
+          "is_net_u": 742.63,
+          "is_mdd_pct": 2.31,
+          "val_trades": 19,
+          "val_pf": 1.5453,
+          "val_net_u": 717.15,
+          "val_mdd_pct": 1.29,
+          "val_plateau_rate": 0.8571
+        },
+        "val_pf": 1.5453,
+        "val_trades": 19
+      }
+    },
+    {
+      "coin_code": "008",
+      "base": "BCH",
+      "inst_id": "BCH-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "SKIP_NO_VAL_SURVIVOR",
+      "oos_opened": false,
+      "winner_hash": null,
+      "winner_selection": null
+    },
+    {
+      "coin_code": "009",
+      "base": "BLUR",
+      "inst_id": "BLUR-USDT-SWAP",
+      "eff_is_start_ms": 1681613700181,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "19ce5600537fdd2cf755834a83333007e3a531e8a38605b82a8e02045a892d14",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "VC",
+          "side": "S",
+          "coords": [
+            1,
+            0,
+            0
+          ],
+          "grid_idx": 42,
+          "params": {
+            "W": 32,
+            "K": 1.5,
+            "sl": 0.03,
+            "tp": 0.045,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 84,
+          "is_pf": 1.4839,
+          "is_net_u": 2867.86,
+          "is_mdd_pct": 2.09,
+          "val_trades": 29,
+          "val_pf": 1.7401,
+          "val_net_u": 1394.73,
+          "val_mdd_pct": 1.56,
+          "val_plateau_rate": 0.7273
+        },
+        "val_pf": 1.7401,
+        "val_trades": 29
+      }
+    },
+    {
+      "coin_code": "010",
+      "base": "BNB",
+      "inst_id": "BNB-USDT-SWAP",
+      "eff_is_start_ms": 1676962428049,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "cc75d643834a2da90c942c05322557f13e0e535dd2d506e5672e230cfcfc38a8",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "TF",
+          "side": "L",
+          "coords": [
+            0,
+            0,
+            1
+          ],
+          "grid_idx": 1,
+          "params": {
+            "N": 20,
+            "sl": 0.03,
+            "tp": 0.054,
+            "rr": 1.8,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 71,
+          "is_pf": 1.1559,
+          "is_net_u": 937.2,
+          "is_mdd_pct": 3.02,
+          "val_trades": 29,
+          "val_pf": 0.796,
+          "val_net_u": -570.38,
+          "val_mdd_pct": 2.17,
+          "val_plateau_rate": 0.7143
+        },
+        "val_pf": 0.796,
+        "val_trades": 29
+      }
+    },
+    {
+      "coin_code": "011",
+      "base": "CRV",
+      "inst_id": "CRV-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "52070d2d853ce26c953e8006254abadac8954c322c052807ed92ceb810f59880",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "VC",
+          "side": "L",
+          "coords": [
+            2,
+            0,
+            0
+          ],
+          "grid_idx": 48,
+          "params": {
+            "W": 48,
+            "K": 1.5,
+            "sl": 0.03,
+            "tp": 0.045,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 64,
+          "is_pf": 1.1401,
+          "is_net_u": 722.55,
+          "is_mdd_pct": 2.37,
+          "val_trades": 42,
+          "val_pf": 0.9482,
+          "val_net_u": -189.12,
+          "val_mdd_pct": 2.35,
+          "val_plateau_rate": 0.8571
+        },
+        "val_pf": 0.9482,
+        "val_trades": 42
+      }
+    },
+    {
+      "coin_code": "012",
+      "base": "DOGE",
+      "inst_id": "DOGE-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "d70d6e136fbc249a49ed4853ea66e369e0a95dfbc8a205e7516379a694d9bec1",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "30m",
+          "family": "TF",
+          "side": "L",
+          "coords": [
+            1,
+            0,
+            0
+          ],
+          "grid_idx": 6,
+          "params": {
+            "N": 36,
+            "sl": 0.03,
+            "tp": 0.036,
+            "rr": 1.2,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 105,
+          "is_pf": 1.0932,
+          "is_net_u": 712.41,
+          "is_mdd_pct": 2.14,
+          "val_trades": 54,
+          "val_pf": 1.0241,
+          "val_net_u": 98.68,
+          "val_mdd_pct": 2.55,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 1.0241,
+        "val_trades": 54
+      }
+    },
+    {
+      "coin_code": "013",
+      "base": "DOT",
+      "inst_id": "DOT-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "298ce8754f5f4d88859706ce33bcd80e54c07277736324338190ff5da9c1f8f2",
+      "winner_selection": {
+        "kind": "LS",
+        "rec_L": {
+          "tf": "1H",
+          "family": "TF",
+          "side": "L",
+          "coords": [
+            0,
+            1,
+            0
+          ],
+          "grid_idx": 2,
+          "params": {
+            "N": 20,
+            "sl": 0.045,
+            "tp": 0.054,
+            "rr": 1.2,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 77,
+          "is_pf": 1.0553,
+          "is_net_u": 320.05,
+          "is_mdd_pct": 2.62,
+          "val_trades": 30,
+          "val_pf": 1.4685,
+          "val_net_u": 903.77,
+          "val_mdd_pct": 1.11,
+          "val_plateau_rate": 1.0
+        },
+        "rec_S": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            1,
+            0,
+            0
+          ],
+          "grid_idx": 24,
+          "params": {
+            "L": 12,
+            "sl": 0.035,
+            "tp": 0.035,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 90,
+          "is_pf": 1.2411,
+          "is_net_u": 1347.36,
+          "is_mdd_pct": 1.39,
+          "val_trades": 39,
+          "val_pf": 1.629,
+          "val_net_u": 1285.83,
+          "val_mdd_pct": 0.97,
+          "val_plateau_rate": 0.8182
+        },
+        "is_pf": 1.145,
+        "is_mdd_pct": 2.08,
+        "is_trades": 144,
+        "val_pf": 1.9007,
+        "val_trades": 61,
+        "val_net_u": 2790.78
+      }
+    },
+    {
+      "coin_code": "014",
+      "base": "ETC",
+      "inst_id": "ETC-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "SKIP_NO_VAL_SURVIVOR",
+      "oos_opened": false,
+      "winner_hash": null,
+      "winner_selection": null
+    },
+    {
+      "coin_code": "016",
+      "base": "FIL",
+      "inst_id": "FIL-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "af11e850e41cce4c9e5e725b6e256e1eba86e35a498418f9b9ec7df4712b51b0",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "30m",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            1,
+            0,
+            0
+          ],
+          "grid_idx": 24,
+          "params": {
+            "L": 12,
+            "sl": 0.035,
+            "tp": 0.035,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 121,
+          "is_pf": 1.145,
+          "is_net_u": 1147.28,
+          "is_mdd_pct": 2.68,
+          "val_trades": 57,
+          "val_pf": 1.7434,
+          "val_net_u": 2158.91,
+          "val_mdd_pct": 1.14,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 1.7434,
+        "val_trades": 57
+      }
+    },
+    {
+      "coin_code": "018",
+      "base": "ICP",
+      "inst_id": "ICP-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "61050e34b0d3e786a847183add5743c5109cfc0688d0cf5fb5a9709aae1e98a2",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "30m",
+          "family": "TF",
+          "side": "L",
+          "coords": [
+            2,
+            0,
+            0
+          ],
+          "grid_idx": 12,
+          "params": {
+            "N": 55,
+            "sl": 0.03,
+            "tp": 0.036,
+            "rr": 1.2,
+            "ttl_bars": 4
+          },
+          "is_shared_center": false,
+          "is_trades": 106,
+          "is_pf": 1.1822,
+          "is_net_u": 1366.65,
+          "is_mdd_pct": 2.69,
+          "val_trades": 55,
+          "val_pf": 0.9223,
+          "val_net_u": -340.24,
+          "val_mdd_pct": 2.73,
+          "val_plateau_rate": 0.7143
+        },
+        "val_pf": 0.9223,
+        "val_trades": 55
+      }
+    },
+    {
+      "coin_code": "022",
+      "base": "LINK",
+      "inst_id": "LINK-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "d63a6d950048cac77843cd6534b8b9986afcf06924045d76391b5f765f1dea04",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "30m",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            0,
+            0,
+            2
+          ],
+          "grid_idx": 20,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.049,
+            "rr": 1.4,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 109,
+          "is_pf": 1.0996,
+          "is_net_u": 863.14,
+          "is_mdd_pct": 3.05,
+          "val_trades": 54,
+          "val_pf": 1.0595,
+          "val_net_u": 259.73,
+          "val_mdd_pct": 3.33,
+          "val_plateau_rate": 0.8571
+        },
+        "val_pf": 1.0595,
+        "val_trades": 54
+      }
+    },
+    {
+      "coin_code": "023",
+      "base": "LTC",
+      "inst_id": "LTC-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "SKIP_NO_VAL_SURVIVOR",
+      "oos_opened": false,
+      "winner_hash": null,
+      "winner_selection": null
+    },
+    {
+      "coin_code": "024",
+      "base": "NEAR",
+      "inst_id": "NEAR-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "6adeea316068f59d52f4bf205f90934363a91ccecc6b7736e19ce92fee55dc0b",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            1,
+            1,
+            0
+          ],
+          "grid_idx": 27,
+          "params": {
+            "L": 12,
+            "sl": 0.05,
+            "tp": 0.05,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 80,
+          "is_pf": 1.0616,
+          "is_net_u": 343.04,
+          "is_mdd_pct": 2.37,
+          "val_trades": 44,
+          "val_pf": 1.7977,
+          "val_net_u": 1756.45,
+          "val_mdd_pct": 1.17,
+          "val_plateau_rate": 0.7273
+        },
+        "val_pf": 1.7977,
+        "val_trades": 44
+      }
+    },
+    {
+      "coin_code": "025",
+      "base": "OP",
+      "inst_id": "OP-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "3604fa4bc45d4460f1d1c7c1be4140e2e27f1b2e8efba92c65784afe3badbd39",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "30m",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            1,
+            0,
+            2
+          ],
+          "grid_idx": 26,
+          "params": {
+            "L": 12,
+            "sl": 0.035,
+            "tp": 0.049,
+            "rr": 1.4,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 123,
+          "is_pf": 1.1581,
+          "is_net_u": 1506.62,
+          "is_mdd_pct": 3.25,
+          "val_trades": 46,
+          "val_pf": 1.5829,
+          "val_net_u": 1777.86,
+          "val_mdd_pct": 2.4,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 1.5829,
+        "val_trades": 46
+      }
+    },
+    {
+      "coin_code": "030",
+      "base": "SAND",
+      "inst_id": "SAND-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "95610e1b157b2abd77494d07b2366aa050b5ae7b43a77c0e9cecf656e73b0d27",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "L",
+          "coords": [
+            0,
+            0,
+            0
+          ],
+          "grid_idx": 18,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.035,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 108,
+          "is_pf": 1.142,
+          "is_net_u": 1003.13,
+          "is_mdd_pct": 2.33,
+          "val_trades": 34,
+          "val_pf": 1.486,
+          "val_net_u": 930.36,
+          "val_mdd_pct": 0.89,
+          "val_plateau_rate": 0.8571
+        },
+        "val_pf": 1.486,
+        "val_trades": 34
+      }
+    },
+    {
+      "coin_code": "031",
+      "base": "SHIB",
+      "inst_id": "SHIB-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "3d9d57224151b24f09e4c4298435bff4c405730b86be2248b71df02e3cd4c2c4",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "VC",
+          "side": "S",
+          "coords": [
+            2,
+            0,
+            0
+          ],
+          "grid_idx": 48,
+          "params": {
+            "W": 48,
+            "K": 1.5,
+            "sl": 0.03,
+            "tp": 0.045,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 74,
+          "is_pf": 1.2819,
+          "is_net_u": 1583.78,
+          "is_mdd_pct": 2.16,
+          "val_trades": 30,
+          "val_pf": 1.8375,
+          "val_net_u": 1579.39,
+          "val_mdd_pct": 1.43,
+          "val_plateau_rate": 0.8571
+        },
+        "val_pf": 1.8375,
+        "val_trades": 30
+      }
+    },
+    {
+      "coin_code": "032",
+      "base": "SOL",
+      "inst_id": "SOL-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "50f8952bd1f80ce6465ec7a9a2b59e57095188bc3db4da35f6e0b3d7aabd0511",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "L",
+          "coords": [
+            0,
+            0,
+            1
+          ],
+          "grid_idx": 19,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.0385,
+            "rr": 1.1,
+            "ttl_bars": 2
+          },
+          "is_shared_center": false,
+          "is_trades": 90,
+          "is_pf": 1.0583,
+          "is_net_u": 377.88,
+          "is_mdd_pct": 3.51,
+          "val_trades": 40,
+          "val_pf": 0.9157,
+          "val_net_u": -261.58,
+          "val_mdd_pct": 2.21,
+          "val_plateau_rate": 0.7273
+        },
+        "val_pf": 0.9157,
+        "val_trades": 40
+      }
+    },
+    {
+      "coin_code": "034",
+      "base": "STX",
+      "inst_id": "STX-USDT-SWAP",
+      "eff_is_start_ms": 1682153758164,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "370badbf958bec323f62e8222ef1ca54a38710f3fba526e5c764f419996d6744",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            0,
+            1,
+            2
+          ],
+          "grid_idx": 23,
+          "params": {
+            "L": 8,
+            "sl": 0.05,
+            "tp": 0.07,
+            "rr": 1.4,
+            "ttl_bars": 3
+          },
+          "is_shared_center": false,
+          "is_trades": 72,
+          "is_pf": 1.2895,
+          "is_net_u": 1563.59,
+          "is_mdd_pct": 3.11,
+          "val_trades": 31,
+          "val_pf": 2.136,
+          "val_net_u": 1998.79,
+          "val_mdd_pct": 1.24,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 2.136,
+        "val_trades": 31
+      }
+    },
+    {
+      "coin_code": "037",
+      "base": "TRX",
+      "inst_id": "TRX-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "SKIP_NO_VAL_SURVIVOR",
+      "oos_opened": false,
+      "winner_hash": null,
+      "winner_selection": null
+    },
+    {
+      "coin_code": "038",
+      "base": "UNI",
+      "inst_id": "UNI-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "SKIP_NO_VAL_SURVIVOR",
+      "oos_opened": false,
+      "winner_hash": null,
+      "winner_selection": null
+    },
+    {
+      "coin_code": "041",
+      "base": "XLM",
+      "inst_id": "XLM-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "bbcdf8cc9b3f19b0a3bc4d9bc78eac418b2cbdf64e021d146745fe3b641d30d1",
+      "winner_selection": {
+        "kind": "S",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "S",
+          "coords": [
+            0,
+            0,
+            0
+          ],
+          "grid_idx": 18,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.035,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 75,
+          "is_pf": 1.3019,
+          "is_net_u": 1372.48,
+          "is_mdd_pct": 2.5,
+          "val_trades": 38,
+          "val_pf": 1.2936,
+          "val_net_u": 683.32,
+          "val_mdd_pct": 1.44,
+          "val_plateau_rate": 0.7143
+        },
+        "val_pf": 1.2936,
+        "val_trades": 38
+      }
+    },
+    {
+      "coin_code": "042",
+      "base": "XRP",
+      "inst_id": "XRP-USDT-SWAP",
+      "eff_is_start_ms": 1672531200000,
+      "stage1_verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS",
+      "oos_opened": false,
+      "winner_hash": "1d5c9b62d706a1f41515df947c321045d485c3cf69975d1c175f0bbdc61a4433",
+      "winner_selection": {
+        "kind": "L",
+        "rec": {
+          "tf": "1H",
+          "family": "PB",
+          "side": "L",
+          "coords": [
+            0,
+            0,
+            0
+          ],
+          "grid_idx": 18,
+          "params": {
+            "L": 8,
+            "sl": 0.035,
+            "tp": 0.035,
+            "rr": 1.0,
+            "ttl_bars": 6
+          },
+          "is_shared_center": false,
+          "is_trades": 85,
+          "is_pf": 1.1005,
+          "is_net_u": 565.79,
+          "is_mdd_pct": 2.19,
+          "val_trades": 34,
+          "val_pf": 1.921,
+          "val_net_u": 1492.47,
+          "val_mdd_pct": 0.93,
+          "val_plateau_rate": 1.0
+        },
+        "val_pf": 1.921,
+        "val_trades": 34
+      }
+    }
+  ]
+}

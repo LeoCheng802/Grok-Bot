@@ -1,0 +1,349 @@
+{
+  "database_filename": "funding_archive_full_1049539_v1_11_r5.sqlite",
+  "database_size_bytes": 96768000,
+  "database_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+  "total_rows": 1049539,
+  "reconstructed_at_utc": "2026-12-01T02:05:10Z",
+  "reference_commit": "8a9014484044168821189918c8b6bc620b90fdec",
+  "provenance_explanation": "Merged without duplicate or conflicting primary keys (inst_id, ts_snapped) from (1) base Release research-data-funding-db-v1 funding_archive_l1_public_v1.sqlite (829,157 rows) plus (2) the 8 official monthly/symbol delta archives from branch origin/research/ex-usdc-286-manifests-draft (v1_7: 6,748 rows; v1_9: 174 rows; v1_10: 10,633 rows; v1_11_b1: 609 rows; v1_11_b2_r1: 198,354 rows covering 2026-08~2026-11 monthly shards; v1_11_b3a: 918 rows; v1_11_b3b: 1,084 rows; v1_11_b3c: 1,862 rows). Total = 829,157 + 220,382 = 1,049,539 rows.",
+  "delta_files_sha256": [
+    {
+      "filename": "funding_delta_5sym_v1_11_b1.csv.gz",
+      "size_bytes": 8286,
+      "sha256": "2ab89d43188e38c0b34ea04513d9c199eee2fa7fc5bfac891993db2006d48bbb"
+    },
+    {
+      "filename": "funding_delta_full75plus_v1_10.csv.gz",
+      "size_bytes": 158227,
+      "sha256": "4fe33c0efe78f1398b02cb231760d3817b13f985de013e51df9c273dec7c999b"
+    },
+    {
+      "filename": "funding_delta_missing16_v1_7.csv.gz",
+      "size_bytes": 91491,
+      "sha256": "34743db093b5673233693b0bfd4fa020abeb3928f7d4c0c29603c4d4c01311be"
+    },
+    {
+      "filename": "funding_delta_missing174_v1_9.csv.gz",
+      "size_bytes": 3547,
+      "sha256": "01ed8da28efa7038d03369b0b02b78f5777d3f21d95e5a95ca1e26221bb3340e"
+    },
+    {
+      "filename": "funding_delta_v1_11_b2_r1.csv.gz",
+      "size_bytes": 3035583,
+      "sha256": "ac3890c5de16b7254ef3b51afbb9af7826467a3c14fe193ce3a04ddc583d2e86"
+    },
+    {
+      "filename": "funding_delta_v1_11_b3a.csv.gz",
+      "size_bytes": 10941,
+      "sha256": "0950a0d28966560a84b49a896e418f86ea2af8e866f61f6a15a9d321568cbaab"
+    },
+    {
+      "filename": "funding_delta_v1_11_b3b.csv.gz",
+      "size_bytes": 12039,
+      "sha256": "f7b139a597e0257283a1c32dd632d6ef39a5822c15a03c929d1d433b53b66b9e"
+    },
+    {
+      "filename": "funding_delta_v1_11_b3c.csv.gz",
+      "size_bytes": 23008,
+      "sha256": "8f49f40fa0d47297ab7f4d3b5d21a7b60177f1936079519eccba05ab7137cfda"
+    },
+    {
+      "filename": "funding_month_inventory_v1_11_r5.csv",
+      "size_bytes": 806951,
+      "sha256": "27361ccc0aeec209979965d72fa235f8fb80818b2c9c813927f80469cf6603f9"
+    },
+    {
+      "filename": "funding_null_rate_rows_v1_11_b3c.csv",
+      "size_bytes": 195,
+      "sha256": "2d9b5d2900837efbc42086e8f0f37a909d34658b5aa2cc27d8fe880b10657021"
+    }
+  ],
+  "verified_2026_07_to_11_coverage_for_11_queried_symbols": {
+    "DOGE-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "v1_10_okx_cdn_swaprates_monthly_zip",
+        "rows": 174,
+        "min_ts_ms": 1751299200000,
+        "max_ts_ms": 1759219200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 639,
+        "min_ts_ms": 1761926400000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      },
+      {
+        "source_ym": "v1_9_okx_cdn_swaprates_monthly_zip",
+        "rows": 9,
+        "min_ts_ms": 1751932800000,
+        "max_ts_ms": 1758124800000
+      }
+    ],
+    "SOL-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 369,
+        "min_ts_ms": 1772294400000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "SUI-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 895,
+        "min_ts_ms": 1683273600000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "XLM-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "v1_10_okx_cdn_swaprates_monthly_zip",
+        "rows": 88,
+        "min_ts_ms": 1756656000000,
+        "max_ts_ms": 1759219200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 369,
+        "min_ts_ms": 1777564800000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      },
+      {
+        "source_ym": "v1_9_okx_cdn_swaprates_monthly_zip",
+        "rows": 2,
+        "min_ts_ms": 1758787200000,
+        "max_ts_ms": 1758816000000
+      }
+    ],
+    "XRP-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 369,
+        "min_ts_ms": 1751299200000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "BNB-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "2026-08",
+        "rows": 93,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788163200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 369,
+        "min_ts_ms": 1672502400000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "HBAR-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "2026-08",
+        "rows": 93,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788163200000
+      },
+      {
+        "source_ym": "v1_10_okx_cdn_swaprates_monthly_zip",
+        "rows": 85,
+        "min_ts_ms": 1761926400000,
+        "max_ts_ms": 1764489600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 412,
+        "min_ts_ms": 1692172800000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      },
+      {
+        "source_ym": "v1_9_okx_cdn_swaprates_monthly_zip",
+        "rows": 5,
+        "min_ts_ms": 1761984000000,
+        "max_ts_ms": 1762992000000
+      }
+    ],
+    "JTO-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 186,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785499200000
+      },
+      {
+        "source_ym": "2026-08",
+        "rows": 186,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788177600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 523,
+        "min_ts_ms": 1704700800000,
+        "max_ts_ms": 1793448000000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 156,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795694400000
+      }
+    ],
+    "LTC-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "2026-08",
+        "rows": 93,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788163200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 459,
+        "min_ts_ms": 1753977600000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "PEPE-USDT-SWAP": [
+      {
+        "source_ym": "2026-07",
+        "rows": 93,
+        "min_ts_ms": 1782835200000,
+        "max_ts_ms": 1785484800000
+      },
+      {
+        "source_ym": "2026-08",
+        "rows": 93,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788163200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 1183,
+        "min_ts_ms": 1683100800000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ],
+    "SHIB-USDT-SWAP": [
+      {
+        "source_ym": "2026-08",
+        "rows": 93,
+        "min_ts_ms": 1785513600000,
+        "max_ts_ms": 1788163200000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_cdn_swaprates_monthly_zip",
+        "rows": 1191,
+        "min_ts_ms": 1688140800000,
+        "max_ts_ms": 1793433600000
+      },
+      {
+        "source_ym": "v1_11_b2_okx_funding_rate_history",
+        "rows": 78,
+        "min_ts_ms": 1793462400000,
+        "max_ts_ms": 1795680000000
+      }
+    ]
+  }
+}

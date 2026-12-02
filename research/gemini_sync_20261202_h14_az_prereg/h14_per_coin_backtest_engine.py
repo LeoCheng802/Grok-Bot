@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""H14 A->Z Per-Coin Backtest Engine (Aligned 100% with PRE_REG_H14_AZ_PER_COIN_v1.3.md)
-- Frozen 3 timeframes: 30m, 1H, 4H
-- Frozen 5 strategy families (TF, PB, VC, MR, FC), <= 3 free params, 16-18 grid points each
-- Total explicit candidates per coin: N = 3 * 88 * 2 + 1 (LS) = 529
-- Exact delay1bar fill model (+1 tick cross, 30m delay, SL first on collision)
-- Real settled funding from 96.7 MB funding_archive_full_1049539_v1_11_r5.sqlite
-- Trailing 30D rolling turnover >= 1,000,000 U gate from ex_usdc_286_4h_volccyquote.sqlite
-- Conservative stress sizing R = 150.0 U (maker 0.02%, taker 0.10%, slip 0.10%)
-- Standard backtest PnL cost (maker 0.02%, taker 0.05%, slip 0.05%) & 2x stress (0.04% / 0.10% / 0.10%)
-- Per-coin Taipei daily realized halt: 2R = -300.0 U (close Taipei day incl. funding)
-- Selection strictly on IS + Val (Val PF descending, Val plateau >= 70%); Locked OOS opened ONCE.
+"""H14 A->Z Per-Coin Backtest Engine v1.1 (Aligned with PRE_REG_H14_AZ_PER_COIN_v1.3.md & 5-Role Engine Audit)
+Fixes incorporated from Strategy (#7342767358), Trading Pair (#7342755847), and Execution (#7342739426):
+  1. Defect A fix: 4H turnover lookahead eliminated (`v_ts + H4_MS <= ts30 + M30_MS`) and insufficient (<180 4H bars) defaults to False (not allowed).
+  2. Defect B fix: Effective IS start is `eff_is_start = max(IS_START, list_time_ms + 60 * DAY_MS)`.
+  3. Execution sizing & post_only fix:
+     - Contract size rounded down to `lot_sz` using `ct_val * ct_mult`; rejected if `< min_sz` or estimated SL loss `> 150.0 U`.
+     - Directional SL/TP tick rounding (short SL ceil to tick_sz, long SL floor to tick_sz).
+     - `post_only` open-cross check: if the 30m bar open has already crossed the limit price (`o > epx` for short, `o < epx` for long), the limit order is rejected (`post_only_rejected_count += 1`) and does not fill.
+  4. LS union neighbors: when winner is LS, plateau checks both L-neighbors (with S* fixed) and S-neighbors (with L* fixed).
+  5. Two-stage commit support (`--stage select-val` vs `--stage eval-oos` vs `--stage full`).
 """
 import argparse
 import hashlib
@@ -21,7 +20,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
-# Fixed calendar timestamps (UTC ms)
 IS_START  = int(datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc).timestamp() * 1000)
 IS_END    = int(datetime(2024, 6, 30, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000)
 VAL_START = int(datetime(2024, 7, 1, 0, 0, tzinfo=timezone.utc).timestamp() * 1000)
@@ -121,10 +119,68 @@ def rolling_std(arr: np.ndarray, win: int) -> np.ndarray:
     return out
 
 
+def build_vol_ok_30m_no_lookahead(ts30: np.ndarray, v_ts: np.ndarray, v_q: np.ndarray, threshold_u: float = 1_000_000.0) -> np.ndarray:
+    """Defect A fix: For each 30m bar closing at `ts30 + M30_MS`, only use closed 4H bars with `v_ts + H4_MS <= ts30 + M30_MS`.
+    If fewer than 180 closed 4H bars exist up to that point, return False (insufficient history -> do not pass).
+    """
+    vol_ok = np.zeros(len(ts30), dtype=bool)
+    if len(v_ts) < 180:
+        return vol_ok
+    cs_v = np.cumsum(np.insert(v_q, 0, 0.0))
+    davg_4h = np.full(len(v_ts), 0.0, dtype=np.float64)
+    davg_4h[179:] = (cs_v[180:] - cs_v[:-180]) / 30.0
+    v_close_ts = v_ts + H4_MS
+    bar30_close_ts = ts30 + M30_MS
+    j_v = np.searchsorted(v_close_ts, bar30_close_ts, side="right") - 1
+    valid_idx = j_v >= 179
+    clipped = np.clip(j_v, 0, len(v_ts) - 1)
+    vol_ok = np.where(valid_idx, davg_4h[clipped] >= threshold_u, False)
+    return vol_ok
+
+
+def compute_contract_order_plan(
+    side: str,
+    epx: float,
+    slp: float,
+    tpp: float,
+    spec_info: Dict[str, float],
+) -> Optional[Dict[str, float]]:
+    """Execution #7342739426 fix: directional SL/TP tick rounding + contract lotSz floor + minSz & <= 150 U check."""
+    tick_sz = float(spec_info.get("tick_sz", 0.0001))
+    lot_sz  = float(spec_info.get("lot_sz", 1.0))
+    min_sz  = float(spec_info.get("min_sz", 1.0))
+    unit    = float(spec_info.get("ct_val", 1.0)) * float(spec_info.get("ct_mult", 1.0))
+    if epx <= 0 or tick_sz <= 0 or lot_sz <= 0 or unit <= 0:
+        return None
+    if side == "S":
+        # Short SL rounds UP to tick_sz, TP rounds DOWN to tick_sz
+        sl_px = math.ceil((epx * (1.0 + slp) - 1e-12) / tick_sz) * tick_sz
+        tp_px = math.floor((epx * (1.0 - tpp) + 1e-12) / tick_sz) * tick_sz
+        if not (0 < tp_px < epx < sl_px):
+            return None
+        loss_per_contract = unit * ((sl_px - epx) + epx * MAKER_FEE + sl_px * (SIZE_TAKER_STRESS + SIZE_SLIP_STRESS))
+    else:
+        # Long SL rounds DOWN to tick_sz, TP rounds UP to tick_sz
+        sl_px = math.floor((epx * (1.0 - slp) + 1e-12) / tick_sz) * tick_sz
+        tp_px = math.ceil((epx * (1.0 + tpp) - 1e-12) / tick_sz) * tick_sz
+        if not (0 < sl_px < epx < tp_px):
+            return None
+        loss_per_contract = unit * ((epx - sl_px) + epx * MAKER_FEE + sl_px * (SIZE_TAKER_STRESS + SIZE_SLIP_STRESS))
+    if loss_per_contract <= 0:
+        return None
+    raw_contracts = RISK_U / loss_per_contract
+    contracts = math.floor((raw_contracts + 1e-12) / lot_sz) * lot_sz
+    if contracts < min_sz or contracts <= 0:
+        return None
+    est_loss_u = contracts * loss_per_contract
+    if est_loss_u > RISK_U + 1e-6:
+        return None
+    notional_u = contracts * unit * epx
+    return {"sl_px": sl_px, "tp_px": tp_px, "contracts": contracts, "nt": notional_u, "est_loss_u": est_loss_u}
+
+
 def build_grid() -> List[Dict[str, Any]]:
-    """Return all 88 frozen parameter grid specs across the 5 families, with explicit grid coords & shared_center flags."""
     grid: List[Dict[str, Any]] = []
-    # 1. TF (3 x 3 x 2 = 18)
     for i0, n_len in enumerate((20, 36, 55)):
         for i1, sl in enumerate((0.03, 0.045, 0.06)):
             for i2, rr in enumerate((1.2, 1.8)):
@@ -133,7 +189,6 @@ def build_grid() -> List[Dict[str, Any]]:
                     "params": {"N": n_len, "sl": sl, "tp": round(sl * rr, 6), "rr": rr, "ttl_bars": 4},
                     "is_shared_center": (n_len == 36 and sl == 0.045 and rr == 1.2),
                 })
-    # 2. PB (3 x 2 x 3 = 18)
     for i0, lb in enumerate((8, 12, 20)):
         for i1, sl in enumerate((0.035, 0.05)):
             for i2, (rr, ttl) in enumerate(((1.0, 6), (1.1, 2), (1.4, 3))):
@@ -142,7 +197,6 @@ def build_grid() -> List[Dict[str, Any]]:
                     "params": {"L": lb, "sl": sl, "tp": round(sl * rr, 6), "rr": rr, "ttl_bars": ttl},
                     "is_shared_center": (lb == 12 and sl == 0.05 and rr == 1.1 and ttl == 2),
                 })
-    # 3. VC (3 x 2 x 3 = 18)
     for i0, w_len in enumerate((20, 32, 48)):
         for i1, k_atr in enumerate((1.5, 2.0)):
             for i2, (sl, tp) in enumerate(((0.03, 0.045), (0.045, 0.0675), (0.05, 0.055))):
@@ -151,7 +205,6 @@ def build_grid() -> List[Dict[str, Any]]:
                     "params": {"W": w_len, "K": k_atr, "sl": sl, "tp": tp, "ttl_bars": 3},
                     "is_shared_center": (w_len == 32 and k_atr == 1.5 and sl == 0.045 and tp == 0.0675),
                 })
-    # 4. MR (3 x 2 x 3 = 18)
     for i0, z_atr in enumerate((2.2, 2.8, 3.4)):
         for i1, (r_lo, r_hi) in enumerate(((22.0, 78.0), (18.0, 82.0))):
             for i2, (sl, tp) in enumerate(((0.03, 0.03), (0.04, 0.045), (0.05, 0.055))):
@@ -160,7 +213,6 @@ def build_grid() -> List[Dict[str, Any]]:
                     "params": {"Z": z_atr, "r_lo": r_lo, "r_hi": r_hi, "sl": sl, "tp": tp, "ttl_bars": 2},
                     "is_shared_center": (z_atr == 2.8 and r_lo == 22.0 and sl == 0.04 and tp == 0.045),
                 })
-    # 5. FC (2 x 2 x 4 = 16)
     for i0, q_pct in enumerate((0.85, 0.92)):
         for i1, m_len in enumerate((12, 24)):
             for i2, (sl, tp) in enumerate(((0.035, 0.045), (0.045, 0.06), (0.05, 0.055), (0.05, 0.075))):
@@ -181,10 +233,9 @@ def precompute_tf_features(ts: np.ndarray, ohlc: np.ndarray, fund_ts: np.ndarray
     rsi14 = calc_wilder_rsi(c, 14)
     atr14 = calc_atr(h, l, c, 14)
     rng = h - l
-    close_pos = np.where(rng > 0, (c - l) / rng, 0.5)
+    close_pos = np.divide(c - l, rng, out=np.full_like(c, 0.5), where=rng > 0)
     p_hi = {w: rolling_max_prev(h, w) for w in (8, 12, 20, 24, 36, 55)}
     p_lo = {w: rolling_min_prev(l, w) for w in (8, 12, 20, 24, 36, 55)}
-    # BB width & rolling 25th percentile for VC
     bb_std = {w: rolling_std(c, w) for w in (20, 32, 48)}
     bb_ma = {}
     bb_comp = {}
@@ -193,14 +244,13 @@ def precompute_tf_features(ts: np.ndarray, ohlc: np.ndarray, fund_ts: np.ndarray
         ma = np.full(len(c), np.nan)
         ma[w - 1 :] = (cs[w:] - cs[:-w]) / w
         bb_ma[w] = ma
-        bw = np.where(ma > 0, (4.0 * bb_std[w]) / ma, np.nan)
+        bw = np.divide(4.0 * bb_std[w], ma, out=np.full_like(ma, np.nan), where=ma > 0)
         comp = np.zeros(len(c), dtype=bool)
         for i in range(2 * w, len(c)):
             win_bw = bw[i - w : i]
             if not np.isnan(bw[i - 1]) and not np.any(np.isnan(win_bw)):
                 comp[i] = bw[i - 1] <= np.percentile(win_bw, 25.0)
         bb_comp[w] = comp
-    # Rolling 30D funding percentile aligned to each bar's close
     f_pct = np.full(len(ts), np.nan, dtype=np.float64)
     if len(fund_ts) > 10:
         j_hi = np.searchsorted(fund_ts, ts, side="right")
@@ -221,11 +271,9 @@ def precompute_tf_features(ts: np.ndarray, ohlc: np.ndarray, fund_ts: np.ndarray
 
 
 def generate_signals(feat: Dict[str, Any], tf_ms: int, spec: Dict[str, Any], side: str, tick_sz: float) -> List[Tuple[int, float, int]]:
-    """Return list of (signal_close_ms, entry_px, ttl_ms) for a (tf, spec, side)."""
     fam = spec["family"]
     p = spec["params"]
     ts, o, h, l, c = feat["ts"], feat["o"], feat["h"], feat["l"], feat["c"]
-    n = len(ts)
     ttl_ms = int(p["ttl_bars"]) * tf_ms
     sigs: List[Tuple[int, float, int]] = []
 
@@ -263,11 +311,13 @@ def generate_signals(feat: Dict[str, Any], tf_ms: int, spec: Dict[str, Any], sid
     elif fam == "MR":
         Z, r_lo, r_hi = p["Z"], p["r_lo"], p["r_hi"]
         ema20, atr, rsi14 = feat["ema20"], feat["atr14"], feat["rsi14"]
+        valid_atr = (~np.isnan(ema20)) & (~np.isnan(atr)) & (atr > 0) & (~np.isnan(rsi14))
+        z_stretch = np.divide(ema20 - c if side == "L" else c - ema20, atr, out=np.full_like(c, -1.0), where=valid_atr)
         if side == "L":
-            mask = (~np.isnan(ema20)) & (~np.isnan(atr)) & (atr > 0) & (~np.isnan(rsi14)) & ((ema20 - c) / atr >= Z) & (rsi14 <= r_lo)
+            mask = valid_atr & (z_stretch >= Z) & (rsi14 <= r_lo)
             raw_px = c * 0.999
         else:
-            mask = (~np.isnan(ema20)) & (~np.isnan(atr)) & (atr > 0) & (~np.isnan(rsi14)) & ((c - ema20) / atr >= Z) & (rsi14 >= r_hi)
+            mask = valid_atr & (z_stretch >= Z) & (rsi14 >= r_hi)
             raw_px = c * 1.001
     elif fam == "FC":
         Q, M = p["Q"], p["M"]
@@ -300,24 +350,23 @@ def simulate_window(
     ohlc30: np.ndarray,
     fund_map: Dict[int, float],
     vol_ok_arr: np.ndarray,
-    signals: List[Tuple[int, str, float, float, float, int]],  # (sig_close_ms, side, entry_px, sl_pct, tp_pct, ttl_ms)
+    signals: List[Tuple[int, str, float, float, float, int]],
     win_start_ms: int,
     win_end_ms: int,
-    tick_sz: float,
+    spec_info: Dict[str, float],
     cost_mult: float = 1.0,
 ) -> Dict[str, Any]:
-    """Chronological 30m delay1bar simulation with real funding, 2R Taipei daily halt, and mark-to-market end close."""
+    """Chronological 30m delay1bar simulation with contract lotSz rounding, post_only open-cross reject, real funding, and 2R daily halt."""
+    tick_sz = float(spec_info.get("tick_sz", 0.0001))
     maker_f = MAKER_FEE * cost_mult
     taker_f = TAKER_FEE * cost_mult
     slip_f = SLIP_MKT * cost_mult
 
-    # Slice 30m indices in [win_start_ms, win_end_ms]
     i_s = int(np.searchsorted(ts30, win_start_ms, side="left"))
     i_e = int(np.searchsorted(ts30, win_end_ms, side="right"))
     if i_e <= i_s:
-        return {"trades": 0, "net_pnl_u": 0.0, "pf": 0.0, "mdd_pct": 0.0, "worst_trade_u": 0.0, "trade_pnls": [], "trade_exits": []}
+        return {"trades": 0, "net_pnl_u": 0.0, "pf": 0.0, "mdd_pct": 0.0, "worst_trade_u": 0.0, "post_only_rejected": 0, "trade_pnls": [], "trade_exits": [], "trade_holds": [], "trade_sides": []}
 
-    # Index signals by eligible_from_ms = sig_close_ms + M30_MS (delay1bar!)
     sig_by_close: Dict[int, Tuple[str, float, float, float, int]] = {}
     for sc, sd, epx, slp, tpp, ttl in signals:
         if win_start_ms <= sc <= win_end_ms:
@@ -330,8 +379,9 @@ def simulate_window(
     max_mdd = 0.0
     dpnl: Dict[int, float] = {}
 
-    pending = None  # dict
-    pos = None      # dict
+    pending = None
+    pos = None
+    post_only_rejected = 0
     trade_pnls: List[float] = []
     trade_exits: List[int] = []
     trade_holds: List[int] = []
@@ -342,11 +392,9 @@ def simulate_window(
         tday = (t30 + H8_MS) // DAY_MS
         o, h, l, c = float(o_arr[idx]), float(h_arr[idx]), float(l_arr[idx]), float(c_arr[idx])
 
-        # 1. Expire pending
         if pending is not None and t30 >= pending["expires_ms"]:
             pending = None
 
-        # 2. Funding & Exit for open position
         if pos is not None:
             if t30 > pos["fill_ts"] and t30 in fund_map:
                 fr = fund_map[t30]
@@ -359,9 +407,7 @@ def simulate_window(
                 if slh or tph:
                     epx_x = ((o if o >= pos["sl_px"] else pos["sl_px"]) if slh else pos["tp_px"]) * (1.0 + slip_f)
                     gross = pos["nt"] * (pos["epx"] - epx_x) / pos["epx"]
-                    ef = pos["nt"] * maker_f
-                    xf = pos["nt"] * (epx_x / pos["epx"]) * taker_f
-                    net_exf = gross - ef - xf
+                    net_exf = gross - pos["nt"] * maker_f - pos["nt"] * (epx_x / pos["epx"]) * taker_f
                     net_tot = net_exf + pos["fund_u"]
                     real_eq += net_exf
                     dpnl[tday] = dpnl.get(tday, 0.0) + net_tot
@@ -378,9 +424,7 @@ def simulate_window(
                 if slh or tph:
                     epx_x = ((o if o <= pos["sl_px"] else pos["sl_px"]) if slh else pos["tp_px"]) * (1.0 - slip_f)
                     gross = pos["nt"] * (epx_x - pos["epx"]) / pos["epx"]
-                    ef = pos["nt"] * maker_f
-                    xf = pos["nt"] * (epx_x / pos["epx"]) * taker_f
-                    net_exf = gross - ef - xf
+                    net_exf = gross - pos["nt"] * maker_f - pos["nt"] * (epx_x / pos["epx"]) * taker_f
                     net_tot = net_exf + pos["fund_u"]
                     real_eq += net_exf
                     dpnl[tday] = dpnl.get(tday, 0.0) + net_tot
@@ -392,54 +436,50 @@ def simulate_window(
                     if dpnl[tday] <= -PER_COIN_DAILY_HALT_U:
                         pending = None
 
-        # 3. Daily halt cancels pending
         if pending is not None and dpnl.get(tday, 0.0) <= -PER_COIN_DAILY_HALT_U:
             pending = None
 
-        # 4. Fill pending (delay1bar + 1 tick cross)
+        # 4. Fill pending (delay1bar + post_only open-cross rejection + 1 tick cross)
         if pending is not None and pos is None and t30 >= pending["eligible_ms"] and t30 < pending["expires_ms"]:
             sd = pending["side"]
             epx = pending["epx"]
-            filled = (h >= epx + tick_sz * (1.0 - 1e-9)) if sd == "S" else (l <= epx - tick_sz * (1.0 - 1e-9))
-            if filled:
-                nt = pending["nt"]
-                sl_px = pending["sl_px"]
-                tp_px = pending["tp_px"]
-                same_sl = (h >= sl_px) if sd == "S" else (l <= sl_px)
-                if same_sl:
-                    epx_x = sl_px * (1.0 + slip_f) if sd == "S" else sl_px * (1.0 - slip_f)
-                    gross = (nt * (epx - epx_x) / epx) if sd == "S" else (nt * (epx_x - epx) / epx)
-                    net_exf = gross - nt * maker_f - nt * (epx_x / epx) * taker_f
-                    real_eq += net_exf
-                    dpnl[tday] = dpnl.get(tday, 0.0) + net_exf
-                    trade_pnls.append(net_exf)
-                    trade_exits.append(t30)
-                    trade_holds.append(1)
-                    trade_sides.append(sd)
-                    pending = None
-                else:
-                    pos = {"side": sd, "epx": epx, "sl_px": sl_px, "tp_px": tp_px, "nt": nt, "fill_ts": t30, "fund_u": 0.0}
-                    pending = None
+            # On the first eligible bar (t30 == eligible_ms), if open already crossed limit price, post_only rejects the order!
+            if t30 == pending["eligible_ms"] and ((sd == "S" and o > epx) or (sd == "L" and o < epx)):
+                post_only_rejected += 1
+                pending = None
+            else:
+                filled = (h >= epx + tick_sz * (1.0 - 1e-9)) if sd == "S" else (l <= epx - tick_sz * (1.0 - 1e-9))
+                if filled:
+                    nt = pending["nt"]
+                    sl_px = pending["sl_px"]
+                    tp_px = pending["tp_px"]
+                    same_sl = (h >= sl_px) if sd == "S" else (l <= sl_px)
+                    if same_sl:
+                        epx_x = sl_px * (1.0 + slip_f) if sd == "S" else sl_px * (1.0 - slip_f)
+                        gross = (nt * (epx - epx_x) / epx) if sd == "S" else (nt * (epx_x - epx) / epx)
+                        net_exf = gross - nt * maker_f - nt * (epx_x / epx) * taker_f
+                        real_eq += net_exf
+                        dpnl[tday] = dpnl.get(tday, 0.0) + net_exf
+                        trade_pnls.append(net_exf)
+                        trade_exits.append(t30)
+                        trade_holds.append(1)
+                        trade_sides.append(sd)
+                        pending = None
+                    else:
+                        pos = {"side": sd, "epx": epx, "sl_px": sl_px, "tp_px": tp_px, "nt": nt, "fill_ts": t30, "fund_u": 0.0}
+                        pending = None
 
-        # 5. New signal at bar close (t30 + M30_MS) -> eligible at (t30 + 2*M30_MS) = sig_close + M30_MS
         bar_close_ms = t30 + M30_MS
         if pos is None and pending is None and bar_close_ms in sig_by_close:
             if dpnl.get(tday, 0.0) > -PER_COIN_DAILY_HALT_U and bool(vol_ok_arr[idx]):
                 sd, epx, slp, tpp, ttl = sig_by_close[bar_close_ms]
-                denom = slp + MAKER_FEE + (1.0 + slp) * (SIZE_TAKER_STRESS + SIZE_SLIP_STRESS)
-                nt = RISK_U / denom
-                if sd == "S":
-                    sl_px = math.floor((epx * (1.0 + slp)) / tick_sz) * tick_sz
-                    tp_px = math.floor((epx * (1.0 - tpp)) / tick_sz) * tick_sz
-                else:
-                    sl_px = math.floor((epx * (1.0 - slp)) / tick_sz) * tick_sz
-                    tp_px = math.floor((epx * (1.0 + tpp)) / tick_sz) * tick_sz
-                pending = {
-                    "side": sd, "epx": epx, "sl_px": sl_px, "tp_px": tp_px, "nt": nt,
-                    "eligible_ms": bar_close_ms + M30_MS, "expires_ms": bar_close_ms + ttl,
-                }
+                plan = compute_contract_order_plan(sd, epx, slp, tpp, spec_info)
+                if plan is not None:
+                    pending = {
+                        "side": sd, "epx": epx, "sl_px": plan["sl_px"], "tp_px": plan["tp_px"], "nt": plan["nt"],
+                        "eligible_ms": bar_close_ms + M30_MS, "expires_ms": bar_close_ms + ttl,
+                    }
 
-        # 6. MTM equity & MDD update
         unrl = 0.0
         if pos is not None:
             unrl = (pos["nt"] * (pos["epx"] - c) / pos["epx"] if pos["side"] == "S" else pos["nt"] * (c - pos["epx"]) / pos["epx"]) - pos["nt"] * maker_f
@@ -450,7 +490,6 @@ def simulate_window(
         if dd > max_mdd:
             max_mdd = dd
 
-    # Settle any open position at last closed 30m bar close price (per PRE_REG v1.3)
     if pos is not None:
         last_t = int(ts30[i_e - 1])
         last_c = float(c_arr[i_e - 1])
@@ -475,6 +514,7 @@ def simulate_window(
         "expectancy_u": round(sum(trade_pnls) / len(trade_pnls), 4) if trade_pnls else 0.0,
         "mdd_pct": round(max_mdd, 2),
         "worst_trade_u": round(min(trade_pnls), 2) if trade_pnls else 0.0,
+        "post_only_rejected": post_only_rejected,
         "trade_pnls": trade_pnls,
         "trade_exits": trade_exits,
         "trade_holds": trade_holds,
@@ -483,7 +523,6 @@ def simulate_window(
 
 
 def one_sided_t_pvalue(pnls: List[float]) -> Tuple[float, float]:
-    """Return (t_stat, one_sided_p_raw) using normal/student-t approximation via math.erfc."""
     n = len(pnls)
     if n < 2:
         return 0.0, 1.0
@@ -493,7 +532,6 @@ def one_sided_t_pvalue(pnls: List[float]) -> Tuple[float, float]:
     if std <= 0:
         return (99.0, 0.0) if mean > 0 else (0.0, 1.0)
     t_stat = mean / (std / math.sqrt(n))
-    # Accurate one-sided normal upper tail (for n >= 50, t and normal agree closely; also compute exact scipy if available)
     try:
         from scipy import stats as sp_stats
         p_raw = float(sp_stats.t.sf(t_stat, df=n - 1))
@@ -503,9 +541,9 @@ def one_sided_t_pvalue(pnls: List[float]) -> Tuple[float, float]:
 
 
 def monte_carlo_random_p95(
-    ts30: np.ndarray, ohlc30: np.ndarray, fund_map: Dict[int, float],
+    ts30: np.ndarray, ohlc30: np.ndarray,
     trade_holds: List[int], trade_sides: List[str], sl_pct: float, tp_pct: float,
-    win_start_ms: int, win_end_ms: int, seed: int, n_trials: int = 1000,
+    win_start_ms: int, win_end_ms: int, spec_info: Dict[str, float], seed: int, n_trials: int = 1000,
 ) -> float:
     rng = np.random.default_rng(seed)
     i_s = int(np.searchsorted(ts30, win_start_ms, side="left"))
@@ -514,8 +552,6 @@ def monte_carlo_random_p95(
     if n_trades == 0 or i_e - i_s < 10:
         return 0.0
     o_arr, c_arr = ohlc30[:, 0], ohlc30[:, 3]
-    denom = sl_pct + MAKER_FEE + (1.0 + sl_pct) * (SIZE_TAKER_STRESS + SIZE_SLIP_STRESS)
-    nt = RISK_U / denom
     totals = np.empty(n_trials, dtype=np.float64)
     for k in range(n_trials):
         tot = 0.0
@@ -524,6 +560,10 @@ def monte_carlo_random_p95(
             ex_i = min(i_e - 1, int(st_i) + int(hd))
             epx = float(o_arr[st_i])
             xpx = float(c_arr[ex_i])
+            plan = compute_contract_order_plan(sd, epx, sl_pct, tp_pct, spec_info)
+            if plan is None:
+                continue
+            nt = plan["nt"]
             epx_x = xpx * (1.0 + SLIP_MKT) if sd == "S" else xpx * (1.0 - SLIP_MKT)
             gross = (nt * (epx - epx_x) / epx) if sd == "S" else (nt * (epx_x - epx) / epx)
             tot += gross - nt * MAKER_FEE - nt * (epx_x / epx) * TAKER_FEE
@@ -531,7 +571,27 @@ def monte_carlo_random_p95(
     return round(float(np.percentile(totals, 95.0)), 2)
 
 
-def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund_db: Path, vol_db: Path, out_json: Path) -> Dict[str, Any]:
+def run_coin_stage(
+    coin_meta: Dict[str, Any],
+    cache_dir: Path,
+    fund_db: Path,
+    vol_db: Path,
+    out_json: Path,
+    stage: str = "full",
+) -> Dict[str, Any]:
+    coin_code = str(coin_meta["coin_code"])
+    inst_id   = str(coin_meta["inst_id"])
+    list_time_ms = int(coin_meta.get("list_time_ms", 0))
+    eff_is_start = max(IS_START, list_time_ms + 60 * DAY_MS)
+    spec_info = {
+        "tick_sz": float(coin_meta.get("tick_sz", 0.0001)),
+        "lot_sz":  float(coin_meta.get("lot_sz", 1.0)),
+        "min_sz":  float(coin_meta.get("min_sz", 1.0)),
+        "ct_val":  float(coin_meta.get("ct_val", 1.0)),
+        "ct_mult": float(coin_meta.get("ct_mult", 1.0)),
+    }
+    tick_sz = spec_info["tick_sz"]
+
     z = np.load(cache_dir / f"{inst_id}.npz", allow_pickle=True)
     ts30, ohlc30 = z["ts30"], z["ohlc30"]
     tf_data = {
@@ -540,7 +600,6 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
         "4H":  (H4_MS,  z["ts4"],  z["ohlc4"]),
     }
 
-    # Load funding from 96.7 MB sqlite
     fconn = sqlite3.connect(f"file:{fund_db}?mode=ro", uri=True)
     frows = fconn.execute("SELECT ts_snapped, rate FROM funding_archive WHERE inst_id = ? ORDER BY ts_snapped ASC", (inst_id,)).fetchall()
     fconn.close()
@@ -548,25 +607,16 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
     fund_rates = np.array([float(r[1]) for r in frows], dtype=np.float64)
     fund_map = {int(r[0]): float(r[1]) for r in frows}
 
-    # Load 4H turnover -> build 30D rolling daily average USDT turnover >= 1M U aligned to ts30
     vconn = sqlite3.connect(f"file:{vol_db}?mode=ro", uri=True)
     vrows = vconn.execute("SELECT ts, vol_ccy_quote FROM vol4h WHERE inst_id = ? ORDER BY ts ASC", (inst_id,)).fetchall()
     vconn.close()
     v_ts = np.array([int(r[0]) for r in vrows], dtype=np.int64)
     v_q = np.array([float(r[1]) for r in vrows], dtype=np.float64)
-    # 30D = 180 4H bars -> daily avg = sum(180 bars) / 30
-    vol_ok_arr = np.ones(len(ts30), dtype=bool)
-    if len(v_ts) >= 180:
-        cs_v = np.cumsum(np.insert(v_q, 0, 0.0))
-        davg_4h = np.full(len(v_ts), 1e9, dtype=np.float64)
-        davg_4h[179:] = (cs_v[180:] - cs_v[:-180]) / 30.0
-        j_v = np.searchsorted(v_ts, ts30, side="right") - 1
-        vol_ok_arr = np.where(j_v >= 179, davg_4h[np.clip(j_v, 0, len(v_ts) - 1)] >= 1_000_000.0, True)
+    vol_ok_arr = build_vol_ok_30m_no_lookahead(ts30, v_ts, v_q, threshold_u=1_000_000.0)
 
     feats = {tf: precompute_tf_features(ts, ohlc, fund_ts, fund_rates) for tf, (_, ts, ohlc) in tf_data.items()}
     grid = build_grid()
 
-    # Step A & B: Run all 528 single-direction candidates on IS and Val
     all_records: List[Dict[str, Any]] = []
     rec_lookup: Dict[Tuple[str, str, str, Tuple[int, int, int]], Dict[str, Any]] = {}
     sigs_cache: Dict[Tuple[str, str, str, Tuple[int, int, int]], List[Tuple[int, str, float, float, float, int]]] = {}
@@ -576,9 +626,9 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
             for side in ("L", "S"):
                 raw_sigs = generate_signals(feats[tf_name], tf_ms, spec, side, tick_sz)
                 slp, tpp = spec["params"]["sl"], spec["params"]["tp"]
-                full_sigs = [(sc, side, epx, slp, tpp, ttl) for sc, epx, ttl in raw_sigs]
-                r_is = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, full_sigs, IS_START, IS_END, tick_sz)
-                r_val = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, full_sigs, VAL_START, VAL_END, tick_sz)
+                full_sigs = [(sc, side, epx, slp, tpp, ttl) for sc, epx, ttl in raw_sigs if sc >= eff_is_start]
+                r_is = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, full_sigs, eff_is_start, IS_END, spec_info)
+                r_val = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, full_sigs, VAL_START, VAL_END, spec_info)
                 key = (tf_name, spec["family"], side, spec["coords"])
                 rec = {
                     "tf": tf_name, "family": spec["family"], "side": side,
@@ -599,7 +649,6 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
                     out_nb.append(r)
         return out_nb
 
-    # Step A Filter + Step B Rank for L* and S*
     best_by_side: Dict[str, Optional[Dict[str, Any]]] = {"L": None, "S": None}
     for side in ("L", "S"):
         passing = []
@@ -618,7 +667,6 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
         if passing:
             best_by_side[side] = passing[0]
 
-    # Step C: Form LS if both L* and S* exist, then pick single winner by Val PF
     candidates_final: List[Dict[str, Any]] = []
     if best_by_side["L"] is not None:
         candidates_final.append({"kind": "L", "rec": best_by_side["L"], "val_pf": best_by_side["L"]["val_pf"], "val_trades": best_by_side["L"]["val_trades"]})
@@ -630,8 +678,8 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
             sigs_cache[(rL["tf"], rL["family"], "L", tuple(rL["coords"]))] + sigs_cache[(rS["tf"], rS["family"], "S", tuple(rS["coords"]))],
             key=lambda x: x[0],
         )
-        ls_is = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, comb_sigs, IS_START, IS_END, tick_sz)
-        ls_val = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, comb_sigs, VAL_START, VAL_END, tick_sz)
+        ls_is = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, comb_sigs, eff_is_start, IS_END, spec_info)
+        ls_val = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, comb_sigs, VAL_START, VAL_END, spec_info)
         candidates_final.append({
             "kind": "LS", "rec_L": rL, "rec_S": rS,
             "is_pf": ls_is["pf"], "is_mdd_pct": ls_is["mdd_pct"], "is_trades": ls_is["trades"],
@@ -640,8 +688,9 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
 
     if not candidates_final:
         summary = {
-            "coin_code": coin_code, "inst_id": inst_id, "N_candidates": 529,
-            "verdict": "SKIP_NO_VAL_SURVIVOR", "oos_opened": False,
+            "coin_code": coin_code, "inst_id": inst_id, "eff_is_start_ms": eff_is_start, "N_candidates": 529,
+            "stage": stage, "verdict": "SKIP_NO_VAL_SURVIVOR", "oos_opened": False,
+            "winner_hash": None,
             "top5_val_all": sorted(all_records, key=lambda x: (-x["val_pf"], -x["val_trades"]))[:5],
         }
         out_json.write_text(json.dumps({"summary": summary, "all_528_is_val": all_records}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -649,8 +698,24 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
 
     candidates_final.sort(key=lambda x: (-x["val_pf"], -x["val_trades"]))
     winner = candidates_final[0]
+    winner_hash = hashlib.sha256(json.dumps(winner, sort_keys=True).encode("utf-8")).hexdigest()
 
-    # === OPEN LOCKED OOS ONCE ON SINGLE WINNER ===
+    if stage == "select-val":
+        summary = {
+            "coin_code": coin_code, "inst_id": inst_id, "eff_is_start_ms": eff_is_start, "N_candidates": 529,
+            "stage": "select-val", "verdict": "STAGE1_VAL_WINNER_FROZEN_PENDING_OOS", "oos_opened": False,
+            "winner_hash": winner_hash,
+            "winner_selection": winner,
+        }
+        out_json.write_text(json.dumps({"summary": summary, "all_528_is_val": all_records}, indent=2, ensure_ascii=False), encoding="utf-8")
+        return summary
+
+    # Stage 2 (or full): Evaluate Locked OOS ONCE on the frozen winner
+    if stage == "eval-oos" and out_json.is_file():
+        prior = json.loads(out_json.read_text(encoding="utf-8")).get("summary", {})
+        if prior.get("winner_hash") and prior["winner_hash"] != winner_hash:
+            raise RuntimeError(f"Winner hash mismatch on {inst_id}: stage1={prior['winner_hash']} vs stage2={winner_hash}")
+
     if winner["kind"] in ("L", "S"):
         wr = winner["rec"]
         w_key = (wr["tf"], wr["family"], wr["side"], tuple(wr["coords"]))
@@ -658,7 +723,6 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
         is_mdd_ref = wr["is_mdd_pct"]
         min_oos_trades = 100 if wr["tf"] == "30m" else 50
         w_sl, w_tp = wr["params"]["sl"], wr["params"]["tp"]
-        # Shared center comparison (same tf, family, side)
         sc_rec = [r for r in all_records if r["tf"] == wr["tf"] and r["family"] == wr["family"] and r["side"] == wr["side"] and r["is_shared_center"]][0]
         sc_sigs = sigs_cache[(sc_rec["tf"], sc_rec["family"], sc_rec["side"], tuple(sc_rec["coords"]))]
         nbs = get_neighbors(wr["tf"], wr["family"], wr["side"], tuple(wr["coords"]))
@@ -676,27 +740,29 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
         scL = [r for r in all_records if r["tf"] == rL["tf"] and r["family"] == rL["family"] and r["side"] == "L" and r["is_shared_center"]][0]
         scS = [r for r in all_records if r["tf"] == rS["tf"] and r["family"] == rS["family"] and r["side"] == "S" and r["is_shared_center"]][0]
         sc_sigs = sorted(sigs_cache[(scL["tf"], scL["family"], "L", tuple(scL["coords"]))] + sigs_cache[(scS["tf"], scS["family"], "S", tuple(scS["coords"]))], key=lambda x: x[0])
-        nbs = get_neighbors(rL["tf"], rL["family"], "L", tuple(rL["coords"]))
-        nb_sigs_list = [sorted(sigs_cache[(nb["tf"], nb["family"], "L", tuple(nb["coords"]))] + sigs_cache[(rS["tf"], rS["family"], "S", tuple(rS["coords"]))], key=lambda x: x[0]) for nb in nbs]
+        # Union of L-neighbors (with S* fixed) and S-neighbors (with L* fixed) per Strategy Group #7342767358
+        nbs_L = get_neighbors(rL["tf"], rL["family"], "L", tuple(rL["coords"]))
+        nbs_S = get_neighbors(rS["tf"], rS["family"], "S", tuple(rS["coords"]))
+        nb_sigs_list = (
+            [sorted(sigs_cache[(nb["tf"], nb["family"], "L", tuple(nb["coords"]))] + sigs_cache[(rS["tf"], rS["family"], "S", tuple(rS["coords"]))], key=lambda x: x[0]) for nb in nbs_L]
+            + [sorted(sigs_cache[(rL["tf"], rL["family"], "L", tuple(rL["coords"]))] + sigs_cache[(nb["tf"], nb["family"], "S", tuple(nb["coords"]))], key=lambda x: x[0]) for nb in nbs_S]
+        )
 
-    oos_main = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, w_sigs, OOS_START, OOS_END, tick_sz, cost_mult=1.0)
-    oos_2x   = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, w_sigs, OOS_START, OOS_END, tick_sz, cost_mult=2.0)
-    oos_sc   = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, sc_sigs, OOS_START, OOS_END, tick_sz, cost_mult=1.0)
+    oos_main = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, w_sigs, OOS_START, OOS_END, spec_info, cost_mult=1.0)
+    oos_2x   = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, w_sigs, OOS_START, OOS_END, spec_info, cost_mult=2.0)
+    oos_sc   = simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, sc_sigs, OOS_START, OOS_END, spec_info, cost_mult=1.0)
 
-    # Split 2025 vs 2026 PnL
     pnl_2025 = round(sum(p for p, ex in zip(oos_main["trade_pnls"], oos_main["trade_exits"]) if ex < OOS_Y26), 2)
     pnl_2026 = round(sum(p for p, ex in zip(oos_main["trade_pnls"], oos_main["trade_exits"]) if ex >= OOS_Y26), 2)
     t_stat, p_raw = one_sided_t_pvalue(oos_main["trade_pnls"])
 
-    # OOS Neighbor plateau
-    nb_oos_pfs = [simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, ns, OOS_START, OOS_END, tick_sz, cost_mult=1.0)["pf"] for ns in nb_sigs_list]
+    nb_oos_pfs = [simulate_window(ts30, ohlc30, fund_map, vol_ok_arr, ns, OOS_START, OOS_END, spec_info, cost_mult=1.0)["pf"] for ns in nb_sigs_list]
     oos_plateau_rate = round(sum(1 for x in nb_oos_pfs if x > 1.00) / len(nb_oos_pfs), 4) if nb_oos_pfs else 0.0
     oos_plateau_med = round(float(np.median(nb_oos_pfs)), 4) if nb_oos_pfs else 0.0
 
-    # Random entry P95 (seed = 20261202 + int(coin_code))
     rand_p95 = monte_carlo_random_p95(
-        ts30, ohlc30, fund_map, oos_main["trade_holds"], oos_main["trade_sides"],
-        w_sl, w_tp, OOS_START, OOS_END, seed=20261202 + int(coin_code), n_trials=1000,
+        ts30, ohlc30, oos_main["trade_holds"], oos_main["trade_sides"],
+        w_sl, w_tp, OOS_START, OOS_END, spec_info, seed=20261202 + int(coin_code), n_trials=1000,
     )
 
     gates = {
@@ -717,7 +783,8 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
         verdict = "SKIP_FAILED_OOS_GATES"
 
     summary = {
-        "coin_code": coin_code, "inst_id": inst_id, "N_candidates": 529, "oos_opened": True,
+        "coin_code": coin_code, "inst_id": inst_id, "eff_is_start_ms": eff_is_start, "N_candidates": 529,
+        "stage": stage, "oos_opened": True, "winner_hash": winner_hash,
         "verdict": verdict,
         "winner_selection": winner,
         "oos_metrics": {
@@ -726,7 +793,9 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
             "pf": oos_main["pf"], "win_rate_pct": oos_main["win_rate_pct"],
             "expectancy_u": oos_main["expectancy_u"], "mdd_pct": oos_main["mdd_pct"],
             "is_mdd_ref_pct": is_mdd_ref, "worst_single_trade_u": oos_main["worst_trade_u"],
+            "post_only_rejected": oos_main["post_only_rejected"],
             "t_stat": t_stat, "p_raw_one_sided": p_raw,
+            "p_bonf_529_v12_ref": min(1.0, 529.0 * p_raw),
             "oos_2x_pf": oos_2x["pf"], "oos_2x_net_u": oos_2x["net_pnl_u"],
             "shared_center_oos_pf": oos_sc["pf"], "shared_center_oos_exp_u": oos_sc["expectancy_u"],
             "oos_plateau_rate": oos_plateau_rate, "oos_plateau_median_pf": oos_plateau_med,
@@ -736,21 +805,3 @@ def run_coin(coin_code: str, inst_id: str, tick_sz: float, cache_dir: Path, fund
     }
     out_json.write_text(json.dumps({"summary": summary, "all_528_is_val": all_records}, indent=2, ensure_ascii=False), encoding="utf-8")
     return summary
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--coin-code", required=True)
-    parser.add_argument("--inst-id", required=True)
-    parser.add_argument("--tick-sz", type=float, required=True)
-    parser.add_argument("--cache-dir", type=Path, required=True)
-    parser.add_argument("--funding-db", type=Path, required=True)
-    parser.add_argument("--vol-db", type=Path, required=True)
-    parser.add_argument("--out-json", type=Path, required=True)
-    args = parser.parse_args()
-    res = run_coin(args.coin_code, args.inst_id, args.tick_sz, args.cache_dir, args.funding_db, args.vol_db, args.out_json)
-    print(json.dumps(res, indent=2, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()

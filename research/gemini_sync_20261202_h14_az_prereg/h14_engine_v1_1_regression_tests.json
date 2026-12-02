@@ -1,0 +1,31 @@
+{
+  "test_A_turnover_no_lookahead": {
+    "old_buggy_output": [
+      true,
+      true,
+      true
+    ],
+    "new_fixed_output": [
+      false,
+      false,
+      true
+    ],
+    "verified": true
+  },
+  "test_B_effective_is_start_list_plus_60d": {
+    "old_signals_in_first_60d": 2,
+    "new_signals_after_60d_filter": 1,
+    "verified": true
+  },
+  "test_C_contract_lot_rounding_and_min_sz_reject": {
+    "valid_plan": {
+      "sl_px": 105.0,
+      "tp_px": 94.5,
+      "contracts": 286.8,
+      "nt": 2868.0000000000005,
+      "est_loss_u": 149.99640000000002
+    },
+    "oversized_min_lot_rejected": true,
+    "verified": true
+  }
+}
