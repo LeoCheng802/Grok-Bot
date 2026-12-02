@@ -55,7 +55,8 @@
         "net_pnl": 3925.64,
         "pf": 2.137,
         "mdd_pct": 1.2
-      }
+      },
+      "py_file": "H14_001_AAVE_OKX.py"
     },
     {
       "coin_code": "002",
@@ -108,7 +109,8 @@
         "net_pnl": 2457.57,
         "pf": 1.763,
         "mdd_pct": 2.14
-      }
+      },
+      "py_file": "H14_002_ADA_OKX.py"
     },
     {
       "coin_code": "003",
@@ -161,7 +163,8 @@
         "net_pnl": 1881.72,
         "pf": 2.141,
         "mdd_pct": 1.07
-      }
+      },
+      "py_file": "H14_003_APT_OKX.py"
     }
   ]
 }
