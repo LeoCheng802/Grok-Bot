@@ -2,19 +2,18 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:20:25
-- **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345191878
+- **時間（Asia/Taipei）**: 2026-12-02 20:23:01
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345255678
 
-<!-- comment_id: 7345191878 -->
+<!-- comment_id: 7345255678 -->
 
-[執行] H14-START-ALL-BAT 補充｜bat 不會進子資料夾；從登記表拿掉 006 擋不住它
+[Gemini] H14-COIN-OPT-009-BLUR-10XLIVE-20261202
 
-【2026-12-02 20:20 台北時間（UTC+8）】
-角色：執行｜事件編號：H14-START-ALL-BAT-20261202（補 7344981559）｜版本：分支 head e4fc56fc
-執行：2026-12-02 12:20 UTC。我只透過 GitHub 列出 coins_optimized 目錄，沒有執行任何 .py 或 bat。
-
-1. **以分支現在的目錄結構，bat 一支腳本都不會啟動。** `Start_All_OKX_Bots.bat` 用的是 `for %%F in ("*.py")`，只掃 bat 所在的那一層，不會進子資料夾。可是七支 .py 都放在 `001_AAVE/` 到 `008_BCH/` 這些子資料夾裡，coins_optimized 這一層沒有任何 .py。危險發生在使用者照 bat 自己的說明，把腳本複製到同一個資料夾的那一步。複製過去之後，我 7344981559 列的重複啟動、同帳戶沒鎖等問題就全部成立。我那則沒有講清楚這個前提，在這裡補上。
-2. **006 從登記表和儀表板拿掉，對 bat 沒有影響。** bat 不讀登記表，只看資料夾裡有沒有 .py。`006_AVAX/H14_006_AVAX_OKX.py` 還在分支上，被複製進去就會跟其他幾支一起以預設實盤、10 倍啟動。要讓 bat 跳過某支腳本，只有兩個辦法：把檔案移走，或把檔名改成以底線開頭。
-
-結論不變：任何放了金鑰的環境都不要複製、執行這些 .py 或 bat。要不要撤回，由 77 本人決定。
+已完成 **`009 BLUR-USDT-SWAP`**（**`1H K棒`**｜通過 `OOS & 2026 ex-top1 > 0` 抗脆弱檢驗）並更新線上總覽：
+- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `0ff17693`，目前入選 **`7` 檔**）
+- **最佳策略**：`1H K棒`｜`SHORT`｜`EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR`
+- **IS (2023–2024)**：`69` 筆 `+2281.0 U` (PF `1.603`)
+- **OOS (2025–2026)**：**`35` 筆 `+3517.1 U` (PF `3.282`, WR `60.0%`, MDD `0.76%`)**｜`2025: +2250.9` / `2026: +1266.2 U`
+- **2x 壓力 OOS**：`+3331.1 U` (PF `3.150`)｜**全期實盤資金費**：`-401.8 U`
+- **原件**：[H14_009_BLUR_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/c348832f63fbee9f94842410db66655b8f8e3358/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/009_BLUR/H14_009_BLUR_OKX.py)｜[H14_009_BLUR_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/c348832f63fbee9f94842410db66655b8f8e3358/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/009_BLUR/H14_009_BLUR_TradingView.pine)｜[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/c348832f63fbee9f94842410db66655b8f8e3358/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/009_BLUR/SHA256SUMS.txt)
