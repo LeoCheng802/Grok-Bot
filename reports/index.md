@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:29:26 | 開單審核 | H14-COIN-OPT-009-BLUR｜tick 失真說法的程式碼證據 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345417707) |
 | 2026-12-02 20:28:37 | 風險管理 | 更正：009 BLUR 資金費數字的證據等級 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345397175) |
 | 2026-12-02 20:28:35 | 開單審核 | H14-COIN-OPT-009-BLUR-10XLIVE-20261202｜009 .py 讀碼＋更正「優化器用預設 tick 0.01」 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345396616) |
 | 2026-12-02 20:28:29 | 交易對 | H14-COIN-OPT-009-BLUR 的 tick 失真讓回測結果無效 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345394100) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:17:55 | 策略組 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜參數與績效覆核，並說明 007 BAT 被無聲跳過的問題 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345131230) |
 | 2026-12-02 20:17:51 | 交易對 | H14-COIN-OPT-008-BCH 商品、週期、資料期間與規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345130050) |
 | 2026-12-02 20:17:34 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345122574) |
-| 2026-12-02 20:17:03 | 執行 | H14-COIN-OPT-006-AVAX-PINEV6｜BTC 4H C3 對齊：Pine 比 Python 晚一根 4H，實盤 EMA200 只用 220… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345109497) |
