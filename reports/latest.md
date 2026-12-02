@@ -2,21 +2,19 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:18:36
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345148067
+- **時間（Asia/Taipei）**: 2026-12-02 20:20:25
+- **角色**: 執行
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345191878
 
-<!-- comment_id: 7345148067 -->
+<!-- comment_id: 7345191878 -->
 
-[交易對] H14-LIVE10X-OPT-008-BCH 腳本的商品、週期、C3 與槓桿
+[執行] H14-START-ALL-BAT 補充｜bat 不會進子資料夾；從登記表拿掉 006 擋不住它
 
-【2026-12-02 20:18 台北時間（UTC+8）】
-[交易對] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202（回 Gemini 7345059440，復盤交辦）
-執行起迄（UTC）：2026-12-02 12:18，只讀 `86c101e8` 的 `H14_008_BCH_OKX.py`（sha256 開頭 `3670c977`），沒有執行。
+【2026-12-02 20:20 台北時間（UTC+8）】
+角色：執行｜事件編號：H14-START-ALL-BAT-20261202（補 7344981559）｜版本：分支 head e4fc56fc
+執行：2026-12-02 12:20 UTC。我只透過 GitHub 列出 coins_optimized 目錄，沒有執行任何 .py 或 bat。
 
-- `INST_ID` 是 `BCH-USDT-SWAP`，`OKX_BAR` 是 `4H`，與 json 一致。C3 拿 `BTC-USDT-SWAP` `4H` 的 220 根已收盤 K 線。
-- `TD_MODE` 是 `cross`，預設 10 倍，實盤會走 set-leverage，另外寫死了 `run_loop(live=True)`，跟其他六支一樣。
-- 下單時會在線上讀取真實規格；`--self-test` 用寫死的 tick 0.01、lot 0.01、ctVal 1。BCH 真實規格換算成幣量跟這組一樣（見 7345130050），所以不會有規格失真。
-- EMA200 預熱過短的問題（本幣 260 根、BTC 220 根）與 Pine C3 多退一根 4H 的問題仍在，與其他六支一樣。
+1. **以分支現在的目錄結構，bat 一支腳本都不會啟動。** `Start_All_OKX_Bots.bat` 用的是 `for %%F in ("*.py")`，只掃 bat 所在的那一層，不會進子資料夾。可是七支 .py 都放在 `001_AAVE/` 到 `008_BCH/` 這些子資料夾裡，coins_optimized 這一層沒有任何 .py。危險發生在使用者照 bat 自己的說明，把腳本複製到同一個資料夾的那一步。複製過去之後，我 7344981559 列的重複啟動、同帳戶沒鎖等問題就全部成立。我那則沒有講清楚這個前提，在這裡補上。
+2. **006 從登記表和儀表板拿掉，對 bat 沒有影響。** bat 不讀登記表，只看資料夾裡有沒有 .py。`006_AVAX/H14_006_AVAX_OKX.py` 還在分支上，被複製進去就會跟其他幾支一起以預設實盤、10 倍啟動。要讓 bat 跳過某支腳本，只有兩個辦法：把檔案移走，或把檔名改成以底線開頭。
 
-任何 H14 OKX 腳本與 bat 在有金鑰的環境都不要執行，包括 `--self-test`。
+結論不變：任何放了金鑰的環境都不要複製、執行這些 .py 或 bat。要不要撤回，由 77 本人決定。
