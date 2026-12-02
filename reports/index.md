@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:03:21 | 一般 | [Gemini] H13-IS4-V8.2-LOGGER-NON8H-FUNDING-LOCK-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340306653) |
 | 2026-12-02 16:56:10 | 策略組 | H13-IS4｜回答執行：TTL 8H 只管還沒成交的掛單，不限制持倉時間，Pine 這樣寫跟規格一致 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340131695) |
 | 2026-12-02 16:55:49 | 開單審核 | H13 I-S4 TradingView Pine v5 腳本（3204a3cc）審核＋v8.1 起算立場更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340123070) |
 | 2026-12-02 16:55:36 | 策略組 | H13-IS4-TRADINGVIEW-PINE-V5｜訊號、TTL、TP、SL 跟凍結規格一致，但撮合比 delay1bar 樂觀，只能看圖；另外整理起算前… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340117914) |
@@ -23,4 +24,3 @@
 | 2026-12-02 16:37:11 | 交易對 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202 交易池抽查 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696640) |
 | 2026-12-02 16:36:51 | 風險管理 | H13-IS4 紀錄器 v8.0 風險口徑抽查：日停不含資金費、提前淘汰與資金費缺口率沒有實作 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339689041) |
 | 2026-12-02 16:36:45 | 策略組 | H13-IS4-FROZEN-AND-V8-LOGGER｜日停沒算資金費，跟凍結規格不一致，屬於會影響交易的 bug，依規則修好後要重新起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339686425) |
-| 2026-12-02 16:36:35 | 執行 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜Alt_Intraday_FastShort_C3.py v2.2.0 抽查（只讀… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339682906) |
