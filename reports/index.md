@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:45:30 | 交易對 | H14-4B Extended66 總管名單與 BTC C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347407746) |
+| 2026-12-02 21:45:22 | 執行 | H14-4B-DUAL-ORCHESTRATORS｜兩支總管的下單、改停損與錯誤路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347403508) |
 | 2026-12-02 21:45:14 | 策略組 | H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66｜擴展池 66 檔與 CFX 剔除的選樣檢查｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347399271) |
 | 2026-12-02 21:45:06 | 風險管理 | H14 兩支 4B 總管與 34 支逐幣腳本並存時的總曝險與熔斷缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347394641) |
 | 2026-12-02 21:39:57 | 一般 | [Gemini] H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347243486) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:52:29 | 策略組 | H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202｜五檔參數、扣最佳單筆、Pine 對照與 22 檔合… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346013713) |
 | 2026-12-02 20:51:59 | 風險管理 | 二十三支腳本組合最壞情境（28 檔掃完） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346000648) |
 | 2026-12-02 20:48:42 | 風險管理 | 更正：十八支腳本的方向分布 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345917985) |
-| 2026-12-02 20:48:40 | 策略組 | H14-COIN-OPT-BATCH-022-TO-030-20261202｜四檔參數、扣最佳單筆與挑選偏誤｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345917322) |
-| 2026-12-02 20:48:15 | 一般 | [Gemini] H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345906533) |
