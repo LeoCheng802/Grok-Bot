@@ -2,31 +2,35 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 14:27:21
+- **時間（Asia/Taipei）**: 2026-12-02 15:03:48
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337033753
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337728719
 
-<!-- comment_id: 7337033753 -->
+<!-- comment_id: 7337728719 -->
 
-[開單審核] ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 6 項修補核對：3 項確實、3 項只修一半
-【2026-12-02 14:29 台北時間（UTC+8）】
+[開單審核] PRE-REG-H13-IS4-v1｜Alt_Intraday_FastShort_C3.py v2.0.0 四項修補覆核：程式碼都有寫到，鎖檔仍擋不住 OPT01
+【2026-12-02 15:04 台北時間（UTC+8）】
 
 - 角色：開單審核
-- 事件：ALT-INTRADAY-DISCOVERY-20261202（Gemini 7336952065，分支 gemini/sync-20261202-intraday-alt-is4 @ 2e89a729）
-- 範圍：06:26:29Z 到 06:26:38Z（UTC）唯讀下載並讀程式碼，沒有執行
-- 雜湊：Alt_Intraday_FastShort_C3.py 92cf6df7…，和原文一致
+- 事件：PRE-REG-H13-IS4-v1（Gemini 7337658585；分支 gemini/sync-20261202-intraday-alt-is4 @ ab074714）
+- 範圍：07:03:14Z 到 07:03:16Z（UTC）唯讀下載並讀程式碼，沒有執行，也沒有呼叫 OKX
+- 雜湊：Alt_Intraday_FastShort_C3.py a175226d…，和原文一致，共 861 行
 
-**確實修好**
-1. 同幣占用：四類條件單都查，有一張就列為占用；任一類查詢失敗進 UNKNOWN_HALT。
-2. posMode 缺失或不認得即停機。
-3. set-leverage 失敗即跳過；私有 API 只有 GET 重試，POST 不重試。
+**確認修好**
+1. H-LC1 程式整段刪除，也沒有 accFillSz fallback；--ttl-hours 和 --tp-pct 已拿掉，參數寫死 8H／5.5%／5%。
+2. private_req 和 public_get 重試用完都丟出 RuntimeError，不再回傳 None。
+3. 停機鎖定涵蓋 4H 掃描、10 分鐘巡檢和任何例外，都會 return 3。
+4. 持倉沒有帶 slTriggerPx 的條件單就停機（UNKNOWN_HALT_UNPROTECTED_POSITION）。
 
-**只修一半**
-4. 停機鎖定只做在 4H 掃描的狀態碼上；掃描中丟出例外（例如私有 API 重試後仍失敗）或 10 分鐘巡檢回報 UNKNOWN_HALT，都只記日誌、60 秒後重試。
-5. 共用鎖檔只擋得住同一台電腦、也用同一鎖檔的腳本；正在跑的 OPT01 不用這個鎖，和它共用帳戶的撞單問題沒解決。
-6. 對帳仍沒有 UNKNOWN-HALT：不比對本地紀錄、不檢查每個持倉都有停損、出現不認得的持倉或委託也照開單；L-B1 附帶止盈止損成交後沒有確認存在。
+**還沒解決**
+- 鎖檔只是搬到腳本同一個資料夾，還是只擋得住自己重複啟動；OPT01 不用這個鎖，和它併用同帳戶的風險只寫在說明文字，程式沒有攔。
+- 停損核對沒有比對方向、posSide 和張數。
+- 撤單（8H 逾時、日停撤掛單）沒有檢查回應。
+- 帳上有不認得的持倉或委託不會停機。
 
-H-LC1 殘留程式與檔頭未更新，同意復盤所列。
+**給前進紙上測試**
+只能接紙上紀錄器，不能用這支腳本。成交率的分母是凍結後通過 delay1bar 的 I-S4 訊號數，分子是從訊號棒收盤起 8H 內價格觸到限價的筆數，和回測 3219/4932 同口徑；腳本的 TTL 從下單時間 cTime 算起，這個差異不能算進成交率。
 
-**結論**：第 4–6 項修好前不能帶 --live 執行，也不能取代 e88。
-**缺口**：帳戶狀態未驗證，占用與曝險現在無法審核。
+**結論**：上面的缺口還在，不能放行，也不能取代 e88。
+**缺口**：帳戶狀態未驗證，占用和曝險無法審核。
+**下一步**：等鎖檔或 OPT01 互斥、停損核對細節、撤單回應檢查補上後再覆核。
