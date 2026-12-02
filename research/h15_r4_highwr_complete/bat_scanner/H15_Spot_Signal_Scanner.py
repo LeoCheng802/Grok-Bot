@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-H15 BTC / ETH / XAU 即時點位播報器 v2.2（不中斷、不重複播報、已止盈/已止損點位自動過濾不再推播）
-輸出欄位：幣種、週期、時間、勝率、現價、方向、Entry、TP/SL
-升級項目：
-  1. 已經觸及止盈 (TP / TP1 / TP2) 或止損 (SL) 的舊點位自動過濾，不再顯示也不再推播
-  2. 700 根 K 棒啟動暖機＋記憶體增量更新（每輪僅抓最新 5 根，徹底杜絕 OKX 限流）
-  3. 僅在 Telegram 實際推播成功時寫入 h15_tg_sent_signals.json，絕不漏推也不重推
-  4. 純 OKX 公開行情唯讀（零私鑰、絕不自動下單）
+H15 BTC / ETH / XAU 即時點位播報器 v2.3
+修正重點：
+  1. 只要是「尚未止盈 (TP/TP1)、尚未止損 (SL)」的所有進行中有效點位，畫面與 Telegram 全部同步推播（解決只推播 1 個、漏推另外 2 個進行中點位的問題）！
+  2. 已推播過的有效點位記錄於 h15_tg_sent_signals.json，重開 .bat 時畫面仍會顯示，但 Telegram 絕不重複推播。
+  3. 已經觸及止盈或止損的歷史點位自動過濾，不再顯示也不再推播。
+  4. 700 根 K 棒啟動暖機＋記憶體增量快取（每 20 秒只抓最新 5 根，不撞 OKX 限流）。
 """
 import argparse
 import ctypes
@@ -18,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 TW_TZ = timezone(timedelta(hours=8))
-UA = "H15-Spot-Scanner/2.2"
+UA = "H15-Spot-Scanner/2.3"
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "h15_tg_sent_signals.json")
 
 TG_BOT_TOKEN = os.environ.get("H15_TG_TOKEN", "").strip()
@@ -94,7 +93,6 @@ def fetch_live_price(inst_id):
 
 
 def fetch_closed_candles_cached(cache_dict, inst_id, bar, need=700):
-    """首次抓滿 700 根暖機，後續每輪僅增量抓最新 5 根（極省請求數、不撞限流）。"""
     key = (inst_id, bar)
     if key not in cache_dict or len(cache_dict[key]) < 210:
         rows = {}
@@ -195,8 +193,7 @@ def r_px(px, tick):
     return f"{round(round(px / tick) * tick, dec):.{dec}f}"
 
 
-def is_already_finished(d, entry_p, sl_val, tp1_val, h, l, idx, live_px):
-    """檢查該點位在後續 K 棒或即時現價中是否已經觸及止盈 (TP/TP1) 或止損 (SL)。已達標即回傳 True（不再推播）。"""
+def is_already_finished(d, sl_val, tp1_val, h, l, idx, live_px):
     n = len(h)
     for j in range(idx + 1, n):
         if d == 1:
@@ -213,7 +210,8 @@ def is_already_finished(d, entry_p, sl_val, tp1_val, h, l, idx, live_px):
     return False
 
 
-def check_signal(cfg, candles, live_px):
+def get_active_signal(cfg, candles, live_px):
+    """回傳該策略目前唯一有效的（尚未止盈、尚未止損）點位訊號；若已止盈或止損則回傳 None。"""
     ts = [x[0] for x in candles]
     o  = [x[1] for x in candles]
     h  = [x[2] for x in candles]
@@ -221,7 +219,7 @@ def check_signal(cfg, candles, live_px):
     c  = [x[4] for x in candles]
     n = len(c)
     if n < 205:
-        return None, None
+        return None
 
     atr14 = calc_atr(h, l, c, 14)
     arch = cfg["arch"]
@@ -270,45 +268,42 @@ def check_signal(cfg, candles, live_px):
             if cc[i - 1] <= -100 and cc[i] > -100 and c[i] > o[i] and c[i] > et[i]: sigs[i] = 1
             elif cc[i - 1] >= 100 and cc[i] < 100 and c[i] < o[i] and c[i] < et[i]: sigs[i] = -1
 
-    def make_active_msg(idx):
-        d = sigs[idx]
-        if d == 0:
-            return None
-        tick = TICKS[cfg["inst"]]
-        cur_p = live_px if live_px is not None else c[-1]
-        entry_p = c[idx] if idx == n - 1 else o[idx + 1]
-        rd = cfg["sl_atr"] * atr14[idx]
-        sl_val = entry_p - d * rd
-        tp1_val = entry_p + d * cfg["tp1_rr"] * rd
-
-        # 若該點位已經止盈 (TP/TP1) 或已經止損 (SL)，直接過濾不再顯示/不再推播！
-        if is_already_finished(d, entry_p, sl_val, tp1_val, h, l, idx, live_px):
-            return None
-
-        sl_p = r_px(sl_val, tick)
-        tp1_p = r_px(tp1_val, tick)
-        if cfg["tp2_rr"] > 0:
-            tp2_p = r_px(entry_p + d * cfg["tp2_rr"] * rd, tick)
-            tp_str = f"TP1:{tp1_p} / TP2:{tp2_p} | SL:{sl_p}"
-        else:
-            tp_str = f"TP:{tp1_p} | SL:{sl_p}"
-        t_str = datetime.fromtimestamp(ts[idx] / 1000, tz=TW_TZ).strftime("%Y-%m-%d %H:%M")
-        dir_str = "做多 LONG" if d == 1 else "做空 SHORT"
-        line = (
-            f"幣種:{cfg['coin']} | 週期:{cfg['tf']} | 時間:{t_str} | 勝率:{cfg['wr']} | "
-            f"現價:{r_px(cur_p, tick)} | 方向:{dir_str} | Entry:{r_px(entry_p, tick)} | {tp_str}"
-        )
-        sig_key = f"{cfg['id']}_{ts[idx]}_{d}"
-        return (sig_key, line)
-
-    latest = make_active_msg(n - 1)
-    recent_active = None
+    # Find the most recent signal bar
+    idx = None
     for j in range(n - 1, -1, -1):
         if sigs[j] != 0:
-            # 只檢查最近那一筆訊號是否仍有效（未止盈/未止損）；若已結束就不顯示
-            recent_active = make_active_msg(j)
+            idx = j
             break
-    return latest, recent_active
+    if idx is None:
+        return None
+
+    d = sigs[idx]
+    tick = TICKS[cfg["inst"]]
+    cur_p = live_px if live_px is not None else c[-1]
+    entry_p = c[idx] if idx == n - 1 else o[idx + 1]
+    rd = cfg["sl_atr"] * atr14[idx]
+    sl_val = entry_p - d * rd
+    tp1_val = entry_p + d * cfg["tp1_rr"] * rd
+
+    # 若該點位已經止盈 (TP/TP1) 或已經止損 (SL)，直接回傳 None！
+    if is_already_finished(d, sl_val, tp1_val, h, l, idx, live_px):
+        return None
+
+    sl_p = r_px(sl_val, tick)
+    tp1_p = r_px(tp1_val, tick)
+    if cfg["tp2_rr"] > 0:
+        tp2_p = r_px(entry_p + d * cfg["tp2_rr"] * rd, tick)
+        tp_str = f"TP1:{tp1_p} / TP2:{tp2_p} | SL:{sl_p}"
+    else:
+        tp_str = f"TP:{tp1_p} | SL:{sl_p}"
+    t_str = datetime.fromtimestamp(ts[idx] / 1000, tz=TW_TZ).strftime("%Y-%m-%d %H:%M")
+    dir_str = "做多 LONG" if d == 1 else "做空 SHORT"
+    line = (
+        f"幣種:{cfg['coin']} | 週期:{cfg['tf']} | 時間:{t_str} | 勝率:{cfg['wr']} | "
+        f"現價:{r_px(cur_p, tick)} | 方向:{dir_str} | Entry:{r_px(entry_p, tick)} | {tp_str}"
+    )
+    sig_key = f"{cfg['id']}_{ts[idx]}_{d}"
+    return (sig_key, line)
 
 
 def main():
@@ -323,7 +318,7 @@ def main():
     candle_cache = {}
 
     now_s = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
-    print(f"[{now_s}] H15 即時點位偵測 v2.2 已啟動 (增量快取｜已止盈/止損點位自動過濾｜TG絕不重推)")
+    print(f"[{now_s}] H15 即時點位偵測 v2.3 已啟動 (所有未止盈/未止損有效點位全數同步推播｜TG絕不重推)")
     print("-" * 105)
 
     first_boot = True
@@ -335,24 +330,19 @@ def main():
                 if inst not in live_prices:
                     live_prices[inst] = fetch_live_price(inst)
                 candles = fetch_closed_candles_cached(candle_cache, inst, bar, need=700)
-                latest, recent_active = check_signal(cfg, candles, live_prices[inst])
+                active_sig = get_active_signal(cfg, candles, live_prices[inst])
 
-                # 啟動時只顯示「尚未止盈、尚未止損」的有效點位快照
-                if first_boot and latest is None and recent_active is not None:
-                    r_key, r_line = recent_active
-                    if r_key not in printed_session:
-                        print(r_line)
-                        printed_session.add(r_key)
-
-                # 新收線且未止盈/未止損的全新訊號：畫面印一次；TG 僅在推播成功後永久去重
-                if latest is not None:
-                    l_key, l_line = latest
-                    if l_key not in printed_session:
-                        print(l_line)
-                        printed_session.add(l_key)
-                    if l_key not in tg_sent:
-                        if send_telegram(l_line):
-                            tg_sent.add(l_key)
+                # 只要是尚未止盈/尚未止損的有效點位：
+                # 1) 本次視窗沒印過就印在畫面上（3 個都會印）
+                # 2) Telegram 沒推播過就全部推播到 TG（3 個都會推播，且推成功後寫入 h15_tg_sent_signals.json 永不重推）
+                if active_sig is not None:
+                    s_key, s_line = active_sig
+                    if s_key not in printed_session:
+                        print(s_line)
+                        printed_session.add(s_key)
+                    if s_key not in tg_sent:
+                        if send_telegram(s_line):
+                            tg_sent.add(s_key)
                             save_tg_sent(tg_sent)
                         if os.name == "nt":
                             try:
