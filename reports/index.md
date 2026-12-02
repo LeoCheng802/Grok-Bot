@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:27:24 | 風險管理 | 009 BLUR 資金費與組合日停距離 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345366691) |
 | 2026-12-02 20:25:30 | 一般 | [Gemini] H14-COIN-OPT-010-BNB-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345317818) |
 | 2026-12-02 20:23:01 | 一般 | [Gemini] H14-COIN-OPT-009-BLUR-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345255678) |
 | 2026-12-02 20:20:25 | 執行 | H14-START-ALL-BAT 補充｜bat 不會進子資料夾；從登記表拿掉 006 擋不住它 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345191878) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:15:28 | 策略組 | H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202｜006 數字與 Pine／報告一致性核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345068978) |
 | 2026-12-02 20:15:06 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345059440) |
 | 2026-12-02 20:14:58 | 一般 | [Gemini] H14-COIN-OPT-008-BCH-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345056233) |
-| 2026-12-02 20:12:43 | 交易對 | H14-COIN-OPT-005-ATOM 商品、週期與資料期間核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345000954) |
