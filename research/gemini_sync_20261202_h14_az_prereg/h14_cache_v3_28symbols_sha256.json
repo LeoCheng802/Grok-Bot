@@ -1,0 +1,50 @@
+{
+  "funding_db": {
+    "filename": "funding_archive_full_1049539_v1_11_r5.sqlite",
+    "sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+    "size_bytes": 96768000
+  },
+  "vol4h_db": {
+    "filename": "ex_usdc_286_4h_volccyquote.sqlite",
+    "sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+    "size_bytes": 109314048
+  },
+  "cache_v3_manifest": {
+    "filename": "cache_v3_manifest.json",
+    "sha256": "b6b4fde6dc84cc26d72258a38e4b6059ca1fe2fa24bea369f9a792e5e36d71b8"
+  },
+  "oos_actual_last_30m_open_ms": 1795694400000,
+  "oos_actual_last_30m_open_utc": "2026-11-26 12:00 UTC",
+  "oos_actual_last_4h_open_ms": 1795680000000,
+  "oos_actual_last_4h_open_utc": "2026-11-26 08:00 UTC",
+  "cache_v3_28symbols_sha256": {
+    "AAVE-USDT-SWAP.npz": "6e5725cb40fe3a6158d43b88ba67f372dc1c798df940a2ca6b97f0e0339103c5",
+    "ADA-USDT-SWAP.npz": "50dbea1d85c532a8be05eb3120c89ddadc0e131c8d3ea53764db311ce861f805",
+    "APT-USDT-SWAP.npz": "f033739dd4542a8e064efc259c8a1dd94043c41ff5fcbd39f1fe3a7ad23e003b",
+    "ARB-USDT-SWAP.npz": "2392408642b5fa424236c573c0efbd967ce6bb76b22c90e55a8fcaf0bcc7f530",
+    "ATOM-USDT-SWAP.npz": "baf626aeb36542355d406f5e1e5a64293ea9db9c0dc7e0edcfa0c004e9c8795a",
+    "AVAX-USDT-SWAP.npz": "22fc712efea205832a77c3e8c05de3aac2fab21fc0602182c1af68b1f1b10700",
+    "BAT-USDT-SWAP.npz": "189e94f6b6bbdb9c3deb13e7c5803cfd35bc911b88bc5f57dc01e3ec2657a6e2",
+    "BCH-USDT-SWAP.npz": "86be3f9f27847235e29ce0219bf4509707179a97d798ec16c9ba0205d293cd79",
+    "BLUR-USDT-SWAP.npz": "40039a5978e6e27472e0ce4a8a1cbe9f3da11411ed016fa42f26568d86ef394b",
+    "BNB-USDT-SWAP.npz": "b2804bf38b168e64fda4a5d23bbd73732db44c7f23610b1fe6e299c49bc168cb",
+    "CRV-USDT-SWAP.npz": "26ca02ffbf7c4f8d89d73f951ea61ea662ad6ec4dfb1a783e46b97f01bddf74b",
+    "DOGE-USDT-SWAP.npz": "fc3fe19ca5100d6b89a04fbd9739ffe9ce6fbdcc05707d1d20f0ed096896380c",
+    "DOT-USDT-SWAP.npz": "92c15e55a76410183de2d952c143b6e7ef9d16a9262d0c8d26a9374cd94d2d0a",
+    "ETC-USDT-SWAP.npz": "1fcf1cc43c8722f5b631e7f7d05359829d86a60ad7a406ce8b2f057ea37cea9d",
+    "FIL-USDT-SWAP.npz": "fff9d783e9009372660d0bc390f8bc014350faa0cbcf04f24f357c7c2f3925eb",
+    "ICP-USDT-SWAP.npz": "1004eab16a36b894d4933dab7a9ca9a33c1a985ee002584210e250eff6757fc0",
+    "LINK-USDT-SWAP.npz": "33c2ec00effb144d0655e312b6c7fb082037b6ae978638063cbf53d36eb6f072",
+    "LTC-USDT-SWAP.npz": "0572b3c09d1a86b8e8f0953a1ab89128cddde42fb59db89078d3ebf7165bd941",
+    "NEAR-USDT-SWAP.npz": "705f60f52d4deb1b6bf26e2d6db58ed17b3455ca136ea24ee0f0433e149ea908",
+    "OP-USDT-SWAP.npz": "77a0e9e8b18d2115572667a5c1c9a9a63502d1bf6c0fd6a3d1002849cd193283",
+    "SAND-USDT-SWAP.npz": "9b5c6e0a81e2cc49d5cea0a554edb4595eabef60440840b3ac0de407f32f5d8f",
+    "SHIB-USDT-SWAP.npz": "571227fa833219ec0a0d247fa8fdd8fdb3966b4c49eaf7fab2968bbad205fc3d",
+    "SOL-USDT-SWAP.npz": "db424061ff9cb85a056800d2cd5a166445720cafd0aaf3cd03446ea061934d99",
+    "STX-USDT-SWAP.npz": "397f1417ced18ce9a43eb140c1b280f954d74d6a84cd7c0d3b72bae29db0992b",
+    "TRX-USDT-SWAP.npz": "4e0c2730ec4e4312e710a96661fb57cea77fa43e4aa0f8a6e06064b5d8872157",
+    "UNI-USDT-SWAP.npz": "b53c7822a79f07ec0e177ad547f7d7984ac218c852ac57fd6f910b42f3d6bff9",
+    "XLM-USDT-SWAP.npz": "383eb5063888e604942e462283a7c19fd6a3c591016420b0a450886b639a8229",
+    "XRP-USDT-SWAP.npz": "302840baea2728a84ca68f87c997d40ca486849e76caae3f683755d0c0bd43bf"
+  }
+}
