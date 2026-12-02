@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v8.0 — L-B1 + H13 I-S4 Paired Ledgers)
+"""L-B1 (C3 BTC 4H EMA200 + OPT01 Short) Offline Forward-Test Paper Logger (v8.1 — L-B1 + H13 I-S4 Paired Ledgers w/ Settled 8H Funding & MTM MDD)
 Per Strategy Group #7313026801 & Risk Management #7313025538:
   - STRICTLY READ-ONLY PUBLIC OKX API ONLY (zero private keys, zero orders, zero live interference).
   - Exact OPT01_Short_C3.py (sim_50k_v3) signal engine + tick-aligned TP/SL (floor to tick_sz).
@@ -57,6 +57,11 @@ TTL_HOURS = 24
 IS4_TP_PCT = 0.055
 IS4_TTL_HOURS = 8
 ALL_LEDGER_MODES = ("cross_1tick", "delay1bar", "is4_cross_1tick", "is4_delay1bar")
+INIT_CAPITAL_U = 50_000.0
+EARLY_TERM_MDD_PCT = 20.0
+EARLY_TERM_MTM_FLOOR_U = 47_000.0
+FUNDING_GAP_VOID_PCT = 1.0
+FUNDING_TS_JITTER_MS = 120_000
 MIN_LISTING_DAYS = 60
 INDICATOR_BARS = 600
 RISK_PER_TRADE_U = 150.0
@@ -84,7 +89,7 @@ DEFAULT_EXCLUDED_BASES: Set[str] = {
 }
 
 OKX_BASE = "https://www.okx.com/api/v5"
-USER_AGENT = "GrokBot-LB1-IS4-ForwardPaperLogger/8.0 (offline-public-research)"
+USER_AGENT = "GrokBot-LB1-IS4-ForwardPaperLogger/8.1 (offline-public-research)"
 
 _C3_DECISION_CACHE: Dict[int, Tuple[bool, str, Dict[str, Any]]] = {}
 
@@ -492,7 +497,7 @@ def append_trade_dedup(out_dir: Path, ledger: Dict[str, Any], rec: Dict[str, Any
     trades_path = out_dir / "lb1_forward_trades.jsonl"
     tk = f"{rec['mode']}:{rec['inst_id']}:{rec['fill_ts_ms']}"
     rec["trade_key"] = tk
-    rec["pnl_excludes_funding"] = True
+    rec["pnl_excludes_funding"] = False
     rec["day_attribution_note"] = "30m_bar_open_ts (max 30m offset vs fill time at Taipei 00:00)"
     seen_mem = set(ledger.get("recorded_trade_keys") or [])
     seen_disk = _load_existing_trade_keys(trades_path)
@@ -514,8 +519,19 @@ def empty_mode_state() -> Dict[str, Any]:
         "stale_gap_halted": False,
         "orders_placed": 0,
         "orders_filled": 0,
+        "initial_capital_u": INIT_CAPITAL_U,
+        "realized_equity_u": INIT_CAPITAL_U,
+        "mtm_equity_u": INIT_CAPITAL_U,
+        "peak_mtm_equity_u": INIT_CAPITAL_U,
+        "mtm_mdd_pct": 0.0,
+        "max_mtm_mdd_pct": 0.0,
+        "cumulative_fund_u": 0.0,
         "funding_8h_expected": 0,
         "funding_8h_missing": 0,
+        "funding_gap_rate_pct": 0.0,
+        "funding_gap_voided": False,
+        "early_terminated": False,
+        "early_term_reason": None,
     }
 
 
@@ -539,22 +555,35 @@ def empty_ledger() -> Dict[str, Any]:
     return out
 
 
-def fetch_funding_rate_snapshot(inst_id: str) -> Optional[Dict[str, Any]]:
-    """Fetch current/latest 8H funding rate from OKX public API and return snapshot dict."""
-    try:
-        rows = public_get("public/funding-rate", {"instId": inst_id})
-        if rows and isinstance(rows[0], dict):
-            r0 = rows[0]
-            fr = r0.get("fundingRate")
-            fts = r0.get("fundingTime")
-            if fr is not None and str(fr).strip() != "":
-                return {
-                    "inst_id": inst_id,
-                    "funding_rate": float(fr),
-                    "funding_time_ms": int(fts) if fts and str(fts).isdigit() else None,
-                }
-    except Exception:
-        pass
+def fetch_settled_funding_history(inst_id: str, limit: int = 30) -> Dict[int, float]:
+    """Fetch actually settled 8H funding rates from OKX public/funding-rate-history.
+    Returns mapping of fundingTime_ms -> realizedRate (or fundingRate). Never uses un-settled estimates.
+    """
+    out: Dict[int, float] = {}
+    rows = public_get("public/funding-rate-history", {"instId": inst_id, "limit": str(limit)})
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        fts_s = str(r.get("fundingTime") or "").strip()
+        rate_s = str(r.get("realizedRate") if r.get("realizedRate") not in (None, "") else (r.get("fundingRate") or "")).strip()
+        if fts_s.isdigit() and rate_s != "":
+            out[int(fts_s)] = float(rate_s)
+    return out
+
+
+def lookup_settled_funding_rate(fmap: Dict[int, float], target_ts_ms: int) -> Optional[Tuple[int, float]]:
+    """Find settled funding rate within +/- FUNDING_TS_JITTER_MS of an 8H boundary."""
+    if target_ts_ms in fmap:
+        return target_ts_ms, fmap[target_ts_ms]
+    best_ts = None
+    best_diff = FUNDING_TS_JITTER_MS + 1
+    for fts, rate in fmap.items():
+        diff = abs(fts - target_ts_ms)
+        if diff <= FUNDING_TS_JITTER_MS and diff < best_diff:
+            best_diff = diff
+            best_ts = fts
+    if best_ts is not None:
+        return best_ts, fmap[best_ts]
     return None
 
 
@@ -746,6 +775,10 @@ def reset_stale_halt(
 
 
 def check_portfolio_gate(mode_state: Dict[str, Any], inst_id: str, bar_ms: int) -> Tuple[bool, str]:
+    if mode_state.get("early_terminated"):
+        return False, f"early_terminated:{mode_state.get('early_term_reason')}"
+    if mode_state.get("funding_gap_voided"):
+        return False, "funding_gap_voided_gt_1pct"
     if mode_state.get("stale_gap_halted"):
         return False, "stale_gap_halted"
     if inst_id in mode_state["open"] or inst_id in mode_state["pending"]:
@@ -773,6 +806,7 @@ def settle_ledger(
     fetch_30m_fn: Callable[[str], List[List[Any]]],
     out_dir: Path,
     skip_downtime_check: bool = False,
+    fetch_funding_fn: Callable[[str], Dict[int, float]] = fetch_settled_funding_history,
 ) -> Dict[str, int]:
     """Chronological bar-by-bar 30m settlement across all active symbols for BOTH modes:
     - Uses per-item last_checked_ts_ms for gap checks (long-held >50h positions never false-halt).
@@ -813,6 +847,27 @@ def settle_ledger(
             continue
         needed_insts.update(ledger[m]["pending"].keys())
         needed_insts.update(ledger[m]["open"].keys())
+
+    open_insts_needed: Set[str] = set()
+    for m in ALL_LEDGER_MODES:
+        if not ledger[m].get("stale_gap_halted"):
+            open_insts_needed.update(ledger[m]["open"].keys())
+
+    fund_hist_by_inst: Dict[str, Dict[int, float]] = {}
+    for inst in sorted(open_insts_needed):
+        try:
+            fund_hist_by_inst[inst] = fetch_funding_fn(inst)
+        except Exception as exc:
+            fund_hist_by_inst[inst] = {}
+            settle_errors += 1
+            append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
+                "ts_utc": datetime.now(timezone.utc).isoformat(),
+                "bar_ms": now_bar_ms,
+                "inst_id": inst,
+                "stage": "settle_funding_history_fetch",
+                "error_type": type(exc).__name__,
+                "error_msg": str(exc),
+            })
 
     bars_by_inst: Dict[str, Dict[int, List[Any]]] = {}
     oldest_by_inst: Dict[str, int] = {}
@@ -914,7 +969,7 @@ def settle_ledger(
                     del ms["pending"][inst]
                     expired_count += 1
 
-            # 2b. Settle open positions at t30 (SL first on same-bar collision)
+            # 2b. Settle 8H funding + open position exits at t30 (funding before exit, SL first on same-bar collision)
             for inst in sorted(list(ms["open"].keys())):
                 pos = ms["open"][inst]
                 r = bars_by_inst.get(inst, {}).get(t30)
@@ -923,7 +978,46 @@ def settle_ledger(
                 last_chk = int(pos.get("last_checked_ts_ms", pos["fill_ts_ms"]))
                 if t30 <= last_chk:
                     continue
-                o, h, l = float(r[1]), float(r[2]), float(r[3])
+                o, h, l, c_px = float(r[1]), float(r[2]), float(r[3]), float(r[4])
+                pos["last_mark_px"] = c_px
+                nt = float(pos["est_notional_u"])
+                # Accrue 8H settled funding if t30 is an 8H boundary after fill_ts_ms
+                if t30 > int(pos["fill_ts_ms"]) and (t30 % H8_MS) == 0:
+                    settled_ts_list = pos.setdefault("settled_fund_ts", [])
+                    if t30 not in settled_ts_list:
+                        settled_ts_list.append(t30)
+                        ms["funding_8h_expected"] = int(ms.get("funding_8h_expected", 0)) + 1
+                        f_hit = lookup_settled_funding_rate(fund_hist_by_inst.get(inst, {}), t30)
+                        if f_hit is not None:
+                            fts_actual, fr = f_hit
+                            # Short position receives funding when fr > 0, pays when fr < 0
+                            fp = nt * (o / float(pos["entry_px"])) * fr
+                            pos["fund_u"] = round(float(pos.get("fund_u", 0.0)) + fp, 6)
+                            ms["realized_equity_u"] = round(float(ms.get("realized_equity_u", INIT_CAPITAL_U)) + fp, 4)
+                            ms["cumulative_fund_u"] = round(float(ms.get("cumulative_fund_u", 0.0)) + fp, 4)
+                            ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + fp, 4)
+                            append_jsonl(out_dir / "lb1_forward_funding_settled.jsonl", {
+                                "ts_utc": datetime.now(timezone.utc).isoformat(),
+                                "mode": mode_name,
+                                "inst_id": inst,
+                                "boundary_ts_ms": t30,
+                                "funding_time_ms": fts_actual,
+                                "funding_rate": fr,
+                                "mark_px": o,
+                                "fund_cashflow_u": round(fp, 6),
+                            })
+                        else:
+                            ms["funding_8h_missing"] = int(ms.get("funding_8h_missing", 0)) + 1
+                            pos["funding_missing_flag"] = True
+                            append_jsonl(out_dir / "lb1_forward_errors.jsonl", {
+                                "ts_utc": datetime.now(timezone.utc).isoformat(),
+                                "bar_ms": now_bar_ms,
+                                "mode": mode_name,
+                                "inst_id": inst,
+                                "boundary_ts_ms": t30,
+                                "stage": "funding_8h_missing",
+                                "error_msg": "Settled 8H funding rate missing from OKX public history; flagged without zero-fill.",
+                            })
                 slh = h >= pos["sl_px"]
                 tph = l <= pos["tp_px"]
                 if not slh and not tph:
@@ -935,12 +1029,14 @@ def settle_ledger(
                 else:
                     epx = pos["tp_px"] * (1.0 + SLIP_MKT)
                     reason = "tp"
-                nt = float(pos["est_notional_u"])
                 ef = nt * MAKER_FEE
                 xf = nt * (epx / pos["entry_px"]) * TAKER_FEE
                 gross = nt * (pos["entry_px"] - epx) / pos["entry_px"]
                 net_ex_fund = gross - ef - xf
-                # Unconditional ledger PnL accounting coupled with position removal
+                pos_fund = float(pos.get("fund_u", 0.0))
+                net_incl_fund = net_ex_fund + pos_fund
+                # Unconditional ledger PnL accounting (funding already booked at each 8H settlement -> add net_ex_fund here)
+                ms["realized_equity_u"] = round(float(ms.get("realized_equity_u", INIT_CAPITAL_U)) + net_ex_fund, 4)
                 ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
                 append_trade_dedup(out_dir, ledger, {
                     "mode": mode_name,
@@ -953,6 +1049,9 @@ def settle_ledger(
                     "exit_px": round(epx, 10),
                     "reason": reason,
                     "net_ex_funding_u": round(net_ex_fund, 4),
+                    "fund_u": round(pos_fund, 4),
+                    "net_incl_funding_u": round(net_incl_fund, 4),
+                    "funding_missing_flag": bool(pos.get("funding_missing_flag", False)),
                 })
                 del ms["open"][inst]
                 closes_count += 1
@@ -982,6 +1081,7 @@ def settle_ledger(
                     epx = od["sl_px"] * (1.0 + SLIP_MKT)
                     nt = float(od["est_notional_u"])
                     net_ex_fund = nt * (od["entry_px"] - epx) / od["entry_px"] - nt * MAKER_FEE - nt * (epx / od["entry_px"]) * TAKER_FEE
+                    ms["realized_equity_u"] = round(float(ms.get("realized_equity_u", INIT_CAPITAL_U)) + net_ex_fund, 4)
                     ms["taipei_day_pnl"][tday] = round(float(ms["taipei_day_pnl"].get(tday, 0.0)) + net_ex_fund, 4)
                     append_trade_dedup(out_dir, ledger, {
                         "mode": mode_name,
@@ -994,6 +1094,9 @@ def settle_ledger(
                         "exit_px": round(epx, 10),
                         "reason": "same_bar_sl",
                         "net_ex_funding_u": round(net_ex_fund, 4),
+                        "fund_u": 0.0,
+                        "net_incl_funding_u": round(net_ex_fund, 4),
+                        "funding_missing_flag": False,
                     })
                     del ms["pending"][inst]
                     ms["orders_filled"] = int(ms.get("orders_filled", 0)) + 1
@@ -1004,6 +1107,10 @@ def settle_ledger(
                     od_open = dict(od)
                     od_open["fill_ts_ms"] = t30
                     od_open["last_checked_ts_ms"] = t30
+                    od_open["fund_u"] = 0.0
+                    od_open["settled_fund_ts"] = []
+                    od_open["funding_missing_flag"] = False
+                    od_open["last_mark_px"] = float(r[4])
                     ms["open"][inst] = od_open
                     del ms["pending"][inst]
                     ms["orders_filled"] = int(ms.get("orders_filled", 0)) + 1
@@ -1015,6 +1122,34 @@ def settle_ledger(
                 del ms["pending"][inst]
                 expired_count += 1
         cancelled_daily_halt += _cancel_pending_on_daily_halt(ms, taipei_day_str(now_bar_ms))
+
+        # 4. Update MTM equity, peak equity, MDD, early termination, and funding gap rate
+        unrealized_u = 0.0
+        for inst, pos in ms["open"].items():
+            mark = float(pos.get("last_mark_px") or pos["entry_px"])
+            nt = float(pos["est_notional_u"])
+            unrealized_u += nt * (float(pos["entry_px"]) - mark) / float(pos["entry_px"]) - nt * MAKER_FEE
+        mtm_eq = round(float(ms.get("realized_equity_u", INIT_CAPITAL_U)) + unrealized_u, 4)
+        peak_eq = max(float(ms.get("peak_mtm_equity_u", INIT_CAPITAL_U)), mtm_eq)
+        cur_mdd = round(((peak_eq - mtm_eq) / peak_eq * 100.0) if peak_eq > 0 else 100.0, 4)
+        max_mdd = max(float(ms.get("max_mtm_mdd_pct", 0.0)), cur_mdd)
+        ms["mtm_equity_u"] = mtm_eq
+        ms["peak_mtm_equity_u"] = round(peak_eq, 4)
+        ms["mtm_mdd_pct"] = cur_mdd
+        ms["max_mtm_mdd_pct"] = round(max_mdd, 4)
+        if not ms.get("early_terminated"):
+            if max_mdd >= EARLY_TERM_MDD_PCT:
+                ms["early_terminated"] = True
+                ms["early_term_reason"] = f"mtm_mdd_ge_{EARLY_TERM_MDD_PCT}pct ({max_mdd:.2f}%)"
+            elif mtm_eq <= EARLY_TERM_MTM_FLOOR_U:
+                ms["early_terminated"] = True
+                ms["early_term_reason"] = f"mtm_equity_le_{EARLY_TERM_MTM_FLOOR_U}u ({mtm_eq:.2f} U)"
+        f_exp = int(ms.get("funding_8h_expected", 0))
+        f_mis = int(ms.get("funding_8h_missing", 0))
+        f_gap_pct = round(100.0 * f_mis / f_exp, 4) if f_exp > 0 else 0.0
+        ms["funding_gap_rate_pct"] = f_gap_pct
+        if f_gap_pct > FUNDING_GAP_VOID_PCT:
+            ms["funding_gap_voided"] = True
 
     ledger["last_settled_bar_ms"] = now_bar_ms
     return {
@@ -1103,6 +1238,7 @@ def run_one_cycle(
 
     raw_candidates: List[Tuple[Dict[str, Any], Dict[str, Any], int]] = []
     blocked_by_taipei_d1_60: List[str] = []
+    scanned_symbols_count = 0
     if c3_ok and pool_fetch_ok:
         for idx, u in enumerate(universe, 1):
             inst = u["instId"]
@@ -1111,7 +1247,9 @@ def run_one_cycle(
                 if fetch_4h_fn is fetch_4h_history:
                     rows300 = public_get("market/candles", {"instId": inst, "bar": "4H", "limit": "300"})
                     if not rows300:
+                        fetch_error_count += 1
                         continue
+                    scanned_symbols_count += 1
                     s300 = [rows300[k] for k in range(len(rows300) - 1, -1, -1)]
                     s300 = sorted({int(x[0]): x for x in rows300}.values(), key=lambda x: int(x[0]))
                     if len(s300) < LOOKBACK + 3 or str(s300[-1][8]) != "0":
@@ -1235,18 +1373,7 @@ def run_one_cycle(
 
     atomic_write_json(ledger_path, ledger)
 
-    # Persist real-time 8H funding snapshots for all open positions across ledgers
-    open_insts_all: Set[str] = set()
-    for m in ALL_LEDGER_MODES:
-        open_insts_all.update(ledger[m]["open"].keys())
-    funding_snapshots_saved = 0
-    for inst in sorted(open_insts_all):
-        snap = fetch_funding_rate_snapshot(inst) if universe_fn is None else None
-        if snap is not None:
-            snap["ts_utc"] = now_utc.isoformat()
-            snap["bar_ms"] = current_bar_ms
-            append_jsonl(out_dir / "lb1_forward_funding_snapshots.jsonl", snap)
-            funding_snapshots_saved += 1
+    today_tp = taipei_day_str(current_bar_ms)
 
     def _mode_stat(m: str) -> Dict[str, Any]:
         ms = ledger[m]
@@ -1258,25 +1385,37 @@ def run_one_cycle(
             "orders_placed": pl,
             "orders_filled": fl,
             "fill_rate_pct": round(100.0 * fl / pl, 2) if pl > 0 else None,
+            "realized_equity_u": ms.get("realized_equity_u", INIT_CAPITAL_U),
+            "mtm_equity_u": ms.get("mtm_equity_u", INIT_CAPITAL_U),
+            "mtm_mdd_pct": ms.get("mtm_mdd_pct", 0.0),
+            "max_mtm_mdd_pct": ms.get("max_mtm_mdd_pct", 0.0),
+            "cumulative_fund_u": ms.get("cumulative_fund_u", 0.0),
+            "today_taipei_pnl_incl_fund_u": round(float(ms["taipei_day_pnl"].get(today_tp, 0.0)), 4),
+            "funding_8h_expected": int(ms.get("funding_8h_expected", 0)),
+            "funding_8h_missing": int(ms.get("funding_8h_missing", 0)),
+            "funding_gap_rate_pct": ms.get("funding_gap_rate_pct", 0.0),
+            "funding_gap_voided": bool(ms.get("funding_gap_voided", False)),
+            "early_terminated": bool(ms.get("early_terminated", False)),
+            "early_term_reason": ms.get("early_term_reason"),
             "stale_gap_halted": bool(ms.get("stale_gap_halted")),
         }
 
     summary = {
-        "logger_version": "v8.0-LB1-IS4-paired",
+        "logger_version": "v8.1-LB1-IS4-paired-funding-mtm",
         "ts_utc": now_utc.isoformat(),
         "date_taipei": now_tp.strftime("%Y-%m-%d"),
         "bar_ms": current_bar_ms,
         "exclude_file_used": str(exclude_file) if exclude_file else None,
-        "pnl_excludes_funding": True,
+        "pnl_excludes_funding": False,
         "c3_allowed": c3_ok,
         "c3_reason": c3_reason,
         "pool_fetch_ok": pool_fetch_ok,
         "pool_size": len(curr_ids),
+        "scanned_symbols_count": scanned_symbols_count,
         "isolated_stablecoins_count": len(isolated_stables),
         "blocked_by_taipei_d1_60_count": len(blocked_by_taipei_d1_60),
         "blocked_by_taipei_d1_60_symbols": sorted(blocked_by_taipei_d1_60),
         "signals_logged": signals_logged,
-        "funding_snapshots_saved": funding_snapshots_saved,
         "fetch_error_count": fetch_error_count,
         "settle": settle_stats,
         "active_cross_1tick": _mode_stat("cross_1tick"),
@@ -1303,7 +1442,7 @@ def main() -> None:
     if args.init_paired_v8:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         atomic_write_json(args.out_dir / "lb1_forward_ledger_state.json", empty_ledger())
-        for fn in ("lb1_forward_cycles.jsonl", "lb1_forward_signals.jsonl", "lb1_forward_trades.jsonl", "lb1_forward_errors.jsonl", "lb1_forward_funding_snapshots.jsonl"):
+        for fn in ("lb1_forward_cycles.jsonl", "lb1_forward_signals.jsonl", "lb1_forward_trades.jsonl", "lb1_forward_errors.jsonl", "lb1_forward_funding_snapshots.jsonl", "lb1_forward_funding_settled.jsonl"):
             fp = args.out_dir / fn
             if fp.exists():
                 fp.unlink()
