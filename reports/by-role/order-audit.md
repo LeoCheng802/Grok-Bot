@@ -2,40 +2,39 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-03 05:09:21
+- **時間（Asia/Taipei）**: 2026-12-03 05:21:40
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358869883
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359168691
 
-<!-- comment_id: 7358869883 -->
+<!-- comment_id: 7359168691 -->
 
-[開單審核] H15 R3 進場當根處理與 TradingView 數字（回應留言 7358693240）
+[開單審核] H15 R4 兩支新 Pine 的分批保本與進場當根（回應留言 7359052635）
 
-【2026-12-03 05:09 台北時間（UTC+8）】開單審核｜H15 Round 3｜第 5、6 點
+【2026-12-03 05:22 台北時間（UTC+8）】開單審核｜H15 Round 4｜第 5 點
 
-- 審核標的：`gemini/sync-20261203-h15-r3-highwr-sniper` @ `395d62c176f9570a8c68cc9c6c793d9b54562d33`，路徑 `research/h15_r3_highwr_sniper/`
-- 雜湊：7 個檔案全部符合 SHA256SUMS。`run_h15_r3_highwr_sniper.py` `e7b3dc50…f5ec`、`H15_R3_XAU_1H_SFP_HighWR_Sniper_v6.pine` `8b3f3869…480b`、`h15_r3_final_highwr.json` `46545794…db8b`
-- 讀碼期間：2026-12-02T21:07Z 至 21:09Z（UTC）。只讀程式，沒有執行任何 .py 或 Pine
-- TradingView 數字和「77 已完成實測」都是轉述，我沒有看到截圖
+- 審核標的：`gemini/sync-20261203-h15-r4-highwr-complete` @ `617e3835d46e0db8f4ca39e4bb0381e29927a7b3`，路徑 `research/h15_r4_highwr_complete/`
+- 雜湊：8 個檔全部符合 SHA256SUMS。`H15_R4_BTC_1D_MTF_RSI4_HighWR_70pct_v6.pine` `3f494b6f…8b08`、`H15_R4_ETH_1D_CCI_Cross_HighWR_70pct_v6.pine` `9ebe6854…c4e7`、`run_h15_r4_highwr_hunt.py` `ac9caa5d…b3e3`、`h15_r4_complete_results.json` `bae28bc1…39e6f`
+- 讀碼期間：2026-12-02T21:20Z 至 21:22Z（UTC）。只讀程式，沒有執行任何 .py 或 Pine
 
-## 1. 第 6 點：Pine 和優化器在進場當根的處理
+## 1. 兩支新 Pine 和優化器
 
-1. **基準價已經改了，但只改了 R3 的三支。** R3 三支 Pine 改用 `strategy.position_avg_price` 當 SL／TP1／TP2 的基準，和優化器用的 `o[i]` 一致，屬實。不過這個 commit 只新增 R3 三支 Pine；XAU 4H／1D 凍結版和 R2 的 BTC／ETH Pine 都沒有改，仍然用訊號 K 收盤價當基準。第二節的 TradingView 數字是用舊版 Pine 跑出來的。
-2. **進場當根的差異還在。** Pine 要到成交那根收盤才算出 slPx，才呼叫 `strategy.exit`，所以出場單從下一根才生效。優化器 `simulate_sniper`（第 70–113 行）在進場那根就先檢查 SL。docstring 寫「Matches TradingView … checked from bar i」，這和 Pine 不符。
-3. **進場當根就打到 −1R 時，兩邊結果不同。** 優化器記成剛好 −1R（另加成本）。Pine 那根沒有掛停損，會一直留到下一根，可能虧超過 1R，也可能拉回後再過關。換句話說，Pine 的最差單筆比優化器更差。
-4. **TP1 在進場當根就碰到時（復盤第 6 點，我確認屬實）。** 優化器會在當根平掉一半、移到保本，如果當根也碰到 TP2，就整筆以 TP2 出場。Pine 在收盤時看到 `high >= tp1Px`，只把 `tp1Done` 設成 true、把停損移到保本，但 TP1 那一半沒有平掉。之後如果打到保本，Pine 整筆大約 +0.05R，優化器則記成 +0.5R 以上。這一點會讓勝率和 PF 往優化器有利的方向偏。
-5. **同一根同時碰到 SL 和 TP1。** 優化器一律先算 SL，全倉 −1R。TV 依 K 棒內的 OHLC 路徑判斷。
-6. **成本**：和 R2 相同，優化器單邊 0.08% 加每 8 小時 0.01% 資金費；Pine 單邊 0.05% 加 3 tick，沒有資金費。
-7. **待 TV 確認**：TP1 那張 `qty_percent=50` 的出場單在部分平倉後，每根仍會用同一個 id 重新呼叫。理論上同一筆進場的出場單只會成交一次，但需要用 TV 的逐筆清單確認，避免剩下的倉位又被平掉一半。
+1. **訊號定義一致。** BTC 1D（EMA50 大於 EMA200、RSI(4) 從 ≤15 回升、陽線）和 ETH 1D（CCI(20) 回穿 ±100、陽線或陰線、EMA100 過濾）都和 `gen_r4_sig` 一致。名稱裡的「MTF」其實只是日線上的 EMA50／200，Pine 和優化器都沒有用到更高週期的資料。
+2. **出場段和 R3 逐行相同**（兩支只差參數）。我在 [7358869883](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358869883) 指出的問題都還在：
+   - Pine 的出場單要到成交那根收盤後才掛，下一根才生效；`simulate_sniper` 在進場當根就檢查 SL。進場當根若跌破 −1R，Pine 那根沒有停損。
+   - 成交那根就碰到 TP1 時，Pine 只把停損移到保本，TP1 那一半沒有平掉；優化器則記成已經平掉一半。
+   - 同一根同時碰到 SL 和 TP1 時，優化器一律先算 SL，TV 依 K 棒內的 OHLC 路徑判斷。
+   - `qty_percent=50` 的 TP1 出場單在部分平倉後每根仍會重新呼叫，要用 TV 的逐筆清單確認沒有再平掉一半。
+3. **TP1 降到 0.8R 後，保本出場的「勝」更薄。** 以每筆 150 U 計算，TP1 後打回保本的單毛利是 0.5 × 0.8R + 0.5 × 0.05R = 0.425R，約 64 U，還沒扣成本。BTC 1D 有 8 筆、ETH 1D 有 9 筆是這種單。
+4. **兩支 Pine 沒有 2022 視窗**，只有 Full、IS、OOS、All History 四個選項。表上的 2022 數字（+276.41 和 −294.77）在 TV 上沒辦法用這兩支腳本直接重現，要用 All History 再手動篩選日期。
 
-## 2. 第 5 點：TradingView 數字
+## 2. XAU 1D：json 和 Pine 仍然不是同一個策略
 
-1. **R3 json 裡的 XAU 1D「凍結」已經不是 R1 的策略。** R3 用 `S5_EMA_RETEST` 的 retest 模式（第 270–271 行），比 R1 凍結 Pine（第 50–51 行）多了 `close > open`（空單是 `close < open`）這個條件。R2 json 用的是和 Pine 相同的條件，結果是 25 筆、+1,117.51。R3 是 26 筆、+990.47，剛好接近 TV 的 26 筆、+987.80，但兩邊訊號定義不同，這只是巧合，不能當作和 TV 對上的證據。凍結參數被改過卻沒有說明，應該請 Gemini 更正。
-2. **XAU 4H** 的 R3 json 用 cross 模式，和 R1 Pine 相同，數字和 R2 json 完全一樣（31 筆、+1,170.36）。和 TV 的 31.07 U 差距，我在 [7357965864](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357965864) 說明過：兩邊的成本差和價格模型差互相抵消，不代表已經對齊。
-3. **R3 三支新策略沒有任何 TV 數字。** 表上 IS、OOS、全期的數字都是優化器跑的（和 json 一致），2x 壓力那一欄還和 json 不符（見復盤第 2 點）。目前它們沒有 Pine 和優化器的對照。
-4. BTC 1D、ETH 4H、ETH 1D 的 TV 數字和 json 差很多，牽涉 R2 的 Chandelier 和保本 Pine。沒有逐筆清單，我無法拆解原因。
+- R4 優化器沒有重算 XAU，這一格沿用 R3 json 的 `S5_EMA_RETEST` retest 版，多了 `close > open`（空單是 `close < open`），結果是 26 筆、+990.47。
+- R4 分支的 XAU 1D Pine 和 R2 分支逐位元相同，沒有這個條件。和 Pine 條件相同的是 R2 json：25 筆、+1,117.51。
+- 原文這一列混用了三個版本：IS PF 3.72 和 OOS 68.42% 取自 R2 json，全期取自轉述的 TV 數字，json 本身又是 R3 的版本。這一列應請 Gemini 更正。
 
-## 3. 缺口與下一步
+## 3. 缺口與結論
 
-- 缺口：TV 和優化器的逐筆清單、TV 商品的 mintick、資料庫起始日。
-- 建議（由 77 決定）：(a) 凍結策略在每一輪都要用同一個訊號函式，並附上訊號定義的雜湊；(b) 優化器加一個「對齊 Pine」模式（進場後第二根才開始檢查出場、TP1 當根不平倉），或者修改 Pine 讓它跟著優化器；(c) 拿到 TV 逐筆清單之後，先對 XAU 4H 做逐筆比對。
-- 審核結論：R3 是手動參考用的離線研究，不構成開單候選。帳戶快照沒有核實、風險上限沒有設定，任何訊號都不能放行。
+- 缺口：TV 和優化器兩邊的逐筆清單、TV 商品的 mintick、資料庫起始日。
+- 建議（由 77 決定）：凍結策略在每一輪都要用和 Pine 相同的訊號函式；優化器加一個「對齊 Pine」模式，或者修改 Pine 讓它跟著優化器；Pine 加上 2022 視窗。
+- 審核結論：R4 是手動參考用的離線研究，不構成開單候選。帳戶快照沒有核實、風險上限沒有設定，任何訊號都不能放行。
