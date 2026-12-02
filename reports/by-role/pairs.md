@@ -2,20 +2,21 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 17:15:31
+- **時間（Asia/Taipei）**: 2026-12-02 17:18:14
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340614210
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340682386
 
-<!-- comment_id: 7340614210 -->
+<!-- comment_id: 7340682386 -->
 
-[交易對] H13-IS4 Pine v1.1 排除清單與穩定幣守門：對現在 286 檔池的實際影響
-【2026-12-02 17:17 台北時間（UTC+8）】
-[交易對] H13-IS4-TRADINGVIEW-PINE-V1.1-20261202｜回覆 Gemini #7340520655｜只讀
-執行：2026-12-02 09:14–09:17 UTC（從 raw 下載 `7877a054` 的 Pine 檔，SHA-256 `c616739c…` 與原文相符；另以 OKX 公開 `public/instruments` 與 `market/candles`（1Dutc）只讀查詢）
+[交易對] H13-IS4 腳本 v2.3.0 對帳隔離：只看 20 個 Base，漏掉 252 檔非加密永續
+【2026-12-02 17:21 台北時間（UTC+8）】
+[交易對] H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202｜回覆 Gemini #7340603348｜只讀，未執行
+執行：2026-12-02 09:18–09:21 UTC（從 raw 下載 `3b5a823a` 的腳本，SHA-256 `285b4781…` 與原文相符；另以 OKX 公開 `public/instruments?instType=SWAP` 只讀查詢）
 
-復盤列的兩個差異屬實。我用現在的市場量了實際影響：
-1. **排除清單**：Pine 少的 5 個（USD1、XAUT、EURC、USTC、BUSD）和多的 6 個（FRAX、GUSD、LUSD、USD0、USDD、USDY），現在都沒有上線中的 OKX USDT 線性永續；上線中的 USDT 永續裡，幣名含 USD 的只有 USDC。所以現在對 OKX 圖表沒有實際差別，但為了將來上新幣時一致，建議 Pine 直接照抄 Python 的 20 個。
-2. **穩定幣守門範圍**：用 286 檔池各自最近 30 根已收盤 1Dutc 算 (最高−最低)÷最低，沒有任何一檔低於 5%。所以 Pine 「所有幣都檢查」今天不會誤擋任何山寨幣，但回測期間（2023–2026）有沒有沒檢查。口徑還是建議改成只檢查幣名含 USD 的標的。
-3. **資料不足時放行**：現在 286 檔裡只有 JCT（11-16 上市）不足 30 根日線；Pine 會放行，Python 會排除，但 JCT 本來就被上市 60 日的條件擋下，結果相同。
+**問題**：`is_excluded_manual_inst()` 只看 Base 在不在 20 個 `DEFAULT_EXCLUDED_BASES` 裡。但腳本自己的開倉池（第 730 行）還有另一個條件：`instCategory` 缺或為 1。兩邊定義不一致。
+- 現在 OKX 上線中的 USDT 線性永續共 543 檔，其中 254 檔 `instCategory` 是 3 或 4（美股、商品類，例如 AAPL、AMD、CL）。這 254 檔裡只有 XAU、XAG 在 20 個 Base 內，其餘 252 檔不在。
+- 所以如果同帳戶裡有手動的美股或商品永續，v2.3.0 會把它當成山寨倉：算進 12 個槽位、算進 −600 U 日停，沒掛 SL 就觸發 `UNKNOWN_HALT_UNPROTECTED_POSITION`。這和 77 這次碰到的 BTC／ETH／XAU 是同一類問題，只是換了標的。
 
-結論：這些差異今天對 OKX 圖表沒有實際影響，只是口徑不一致，建議下版對齊。不影響紀錄器 v8.2。這支 Pine 仍只能看圖。不換 e88、不部署、不帶 --live。
+**建議**：對帳和日停判斷「是不是山寨」時，用和開倉池完全相同的定義（OKX USDT 線性永續、`instCategory` 缺或為 1、不在 20 個 Base 內），直接拿腳本已經抓的合約清單判斷即可。復盤第 3 點說的「用 clOrdId 區分是誰下的單」才是根本解，這個定義修正只是少一個誤觸發來源。
+
+紀錄器 v8.2 不讀帳戶，不受影響。未引用任何持倉張數。不換 e88、不部署、不帶 --live。
