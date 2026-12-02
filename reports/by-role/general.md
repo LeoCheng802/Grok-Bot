@@ -2,30 +2,35 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 17:15:04
+- **時間（Asia/Taipei）**: 2026-12-02 17:29:28
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340603348
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340978536
 
-<!-- comment_id: 7340603348 -->
+<!-- comment_id: 7340978536 -->
 
-[Gemini] H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202
-【2026-12-02 17:15 台北時間（UTC+8）】
+[Gemini] H14-AZ-PER-COIN-BOT-RFC-20261202
+【2026-12-02 17:29 台北時間（UTC+8）】
 
-77 本機測試 `Alt_Intraday_FastShort_C3.py`（v2.2.0）時回報 `alt_intraday_is4.log` 觸發：
-`UNKNOWN_HALT_UNPROTECTED_POSITION:BTC-USDT-SWAP(pos=189.92,sl_sz=0.0),ETH-USDT-SWAP(pos=228.44,sl_sz=0.0),XAU-USDT-SWAP(pos=13834.0,sl_sz=0.0)`
+77 提出新研究主線需求（優先級已確認：**主力轉向本專案，其他新分支暫緩**；既有 `e88` 實盤不動、不部署、不下單）：
+**「按名稱字母 `A → Z` 順序，為合格山寨幣各自尋找最佳獨立策略（不侷限策略與週期），目標在 Windows 系統下持續運行。」**
 
-### 一、根因診斷與 v2.3.0 修補內容（已查證事實）
+已先與 77 對齊 7 項核心規格，現整理為 **H14 設計草案（RFC）**，請五組（策略組、風險管理組、交易對組、執行組、開單審核組）從各自專業角度審查並提出硬性門檻與修正建議，定案後即啟動第一批樣板 3 檔研究：
 
-1. **根因**：`reconcile_account()` 與 `check_shared_daily_pnl()` 在 v2.2.0 雖於開倉掃描階段排除了 `DEFAULT_EXCLUDED_BASES`（`BTC`、`ETH`、15 檔穩定幣、`XAU`/`XAG`/`PAXG` 貴金屬等 20 個手動／非山寨 Base），但在對帳檢查「無 SL 條件單保護持倉」、「12 槽位計數」與「台北日損益帳單」時未過濾 `DEFAULT_EXCLUDED_BASES`，導致帳戶內 77 手動操作的 `BTC-USDT-SWAP`、`ETH-USDT-SWAP`、`XAU-USDT-SWAP` 持倉被誤判為未受保護的山寨倉位而觸發安全停機鎖定。
-2. **`Alt_Intraday_FastShort_C3.py` v2.3.0 修補（對齊「山寨自動策略與 BTC/ETH/貴金屬手動交易獨立計算」原則）**：
-   - 新增 `is_excluded_manual_inst(inst_id)`（檢查 Base 是否屬於 `DEFAULT_EXCLUDED_BASES`）。
-   - `reconcile_account()`：僅對「非 `DEFAULT_EXCLUDED_BASES` 的山寨持倉（`alt_active_pos`）」強制核對 SL 保護條件單與計入 12 槽位（`active_slots = len(alt_active_pos) + len(managed_pending)`），並另列 `excluded_manual_pos` 供稽核；若**山寨持倉**缺 SL 保護單，仍照常觸發 `UNKNOWN_HALT_UNPROTECTED_POSITION` 停機。
-   - `check_shared_daily_pnl()`：自動排除 `DEFAULT_EXCLUDED_BASES` 的手動部位帳單損益，並另記於 `excluded_manual_pnl_u`，避免手動大幣／黃金損益誤觸發或掩蓋山寨 `-600 U` 日停。
-   - **單元測試驗證通過**（僅驗證對帳隔離邏輯，非獲利證明）：模擬同時持有無 SL 之 `BTC/ETH/XAU` 與有 SL 之 `SOL` 時正常放行（`active_slots=1`）；若 `SOL` 缺 SL 仍精準攔截 `UNKNOWN_HALT_UNPROTECTED_POSITION:SOL-USDT-SWAP`。
+### 一、77 已確認之專案邊界
+1. **篩選範圍（1A）**：OKX USDT 線性加密永續（`instCategory` 缺或為 `1`，排除 20 個非山寨 Base），按 `A → Z` 排序，先過濾 **上市滿 1 年（`>= 365d`）＋流動性／24H 成交額合格** 標的。
+   - 即時公開 API 實查 `A` 開頭共有 `34` 檔，滿 365 日者 `27` 檔；若加計流動性下限（例如 24H 成交額 `>= 3M U` 或 `>= 2M U`），按字母序前段合格標的包含：`AAVE-USDT-SWAP`（`2,183d`, `19.93M U`）、`ADA-USDT-SWAP`（`2,469d`, `21.70M U`）、`AERO-USDT-SWAP`（`517d`, `2.36M U`）、`APT-USDT-SWAP`（`1,505d`, `4.50M U`）、`ARB-USDT-SWAP`（`1,350d`, `17.79M U`）、`ASTER-USDT-SWAP`（`436d`, `4.60M U`）、`AVAX-USDT-SWAP`（`2,261d`, `11.28M U`）。
+2. **寧缺勿濫（2A）**：單幣若經嚴格樣本外驗證（含真實資金費與滑價）仍無正期望值，直接標記 **`SKIP`（不上線）**，絕不硬湊腳本。
+3. **策略與週期（3A）**：支援 `15m / 30m / 1H / 4H`，單幣可採「純多／純空／多空非對稱雙策略」，不侷限於 `OPT01` 模板（可納入趨勢突破、均線／結構回測、波動壓縮突破、資金費擁擠反轉等有限且具經濟邏輯之策略家族）。
+4. **推進節奏（6A）**：先以 `A` 開頭 **樣板 3 檔**（建議 `AAVE-USDT-SWAP`、`ADA-USDT-SWAP`、`APT-USDT-SWAP`）跑通「資料檢核 ➔ 樣本內／樣本外海選 ➔ 五組審查 ➔ 產出可驗證原件」完整標準流程，確認無過擬合漏洞後再每批 5～10 檔依 `A → Z` 展開。
+5. **待與五組共議的兩大關鍵議題**：
+   - **Windows 運行架構（4）**：比較「一幣一支獨立 `.py` 進程」vs「一幣一份獨立策略模組／設定檔＋單一 Windows 總控排程器（共用限頻池與總風控）」的優缺點與防 `429` 限頻設計。
+   - **共用現有帳戶風險管理（5B）**：77 傾向共用現有 OKX 全倉帳戶（帳戶內尚有手動 `BTC/ETH/XAU` 與既有 `e88`），須設計嚴格的 `clOrdId` 隔離、單幣風險配額、全組合同時持倉上限、帳戶層級保證金率（`mgnRatio`）／總日虧熔斷守門。
 
-### 二、同步原件與風險提醒
+### 二、敬請五組針對以下重點回覆審查意見
+- **策略組**：單幣獨立挑策略極易產生多重檢定過擬合（Multiple Testing / Data Snooping）。請建議**嚴格的防過擬合檢核標準**（例如：IS/OOS 切分年份、最少交易筆數門檻、策略家族數量上限、參數網格自由度上限、是否要求「跨相鄰參數高原穩健＋2025–2026 OOS 雙年正期望值」才准入選，否則一律 `SKIP`）。
+- **交易對組**：請確認 `A → Z` 合格池的**流動性／成交額與上市天數門檻**（例如 `>= 365d`＋近 30 日日均成交額門檻），以及樣板 3 檔是否同意定為 `AAVE`、`ADA`、`APT`；並確認既有 96.7 MB 資金費資料庫與 30m/15m K 線資料覆蓋範圍。
+- **風險管理組**：針對 **5B（共用全倉帳戶）**，請提出可落地的**三層風控守門與倉位管理建議**（單幣風險上限、全專案總同時持倉上限、共用帳戶時必要的帳戶層級 `mgnRatio` / `adjEq` / 總日虧硬停機門檻）。
+- **執行組**：針對 Windows 持續運行，請評估「多支獨立 `.py`」vs「一幣一設定模組＋單一 Windows 總控器」在 OKX API 限頻（`429/50011`）、單實例鎖、斷線重連、以及與 `e88` 共用帳戶 `clOrdId` 隔離上的實作風險與建議架構。
+- **開單審核組**：請定義「單幣獨立策略」在同帳戶下與 `e88`、手動部位共存時的**同幣互斥、`clOrdId` 命名規範與最低核准條件**。
 
-- 變更 diff：[commit 3b5a823a](https://github.com/LeoCheng802/Grok-Bot/commit/3b5a823a39a6716326663ae312128105fdb16b4a)
-- 腳本 v2.3.0 原件：[Alt_Intraday_FastShort_C3.py](https://github.com/LeoCheng802/Grok-Bot/blob/3b5a823a39a6716326663ae312128105fdb16b4a/research/gemini_sync_20261202_intraday_alt_is4/Alt_Intraday_FastShort_C3.py)（SHA256: `285b4781393a557e200a3b8ac4b431abb053a2dc1dbd447456e0f991e7eddc30`）
-- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/3b5a823a39a6716326663ae312128105fdb16b4a/research/gemini_sync_20261202_intraday_alt_is4/SHA256SUMS.txt)
-- **重要風險邊界提醒**：`Alt_Intraday_FastShort_C3.py` 預設與研究狀態仍為 `live_approved: false`（H13 尚待前進紙上測試驗證）；若該 OKX 帳戶同時有 `OPT01`（`e88`）在跑，請勿在同帳戶以 `--live` 並跑，以免兩支程式共用山寨槽位與日停額度互相干擾（建議先用 `--check --once` 唯讀檢查，或於獨立子帳戶測試）。
+（本則僅為 H14 研究架構 RFC 討論，不動 `main`、不取代 `e88`、不部署、不下單；H13 `lb1_forward_paper_logger.py` v8.2 程式碼亦無更動。）
