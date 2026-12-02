@@ -1,7 +1,7 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:48 UTC+8",
-  "pool_total_pass_ready": 28,
+  "updated_taipei": "2026-12-02 20:57 UTC+8",
+  "pool_total_pass_ready": 42,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
     {
@@ -56,7 +56,8 @@
         "pf": 2.137,
         "mdd_pct": 1.2
       },
-      "py_file": "H14_001_AAVE_OKX.py"
+      "py_file": "H14_001_AAVE_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "002",
@@ -110,7 +111,8 @@
         "pf": 1.763,
         "mdd_pct": 2.14
       },
-      "py_file": "H14_002_ADA_OKX.py"
+      "py_file": "H14_002_ADA_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "003",
@@ -164,7 +166,8 @@
         "pf": 2.141,
         "mdd_pct": 1.07
       },
-      "py_file": "H14_003_APT_OKX.py"
+      "py_file": "H14_003_APT_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "004",
@@ -218,7 +221,8 @@
         "pf": 2.693,
         "mdd_pct": 0.57
       },
-      "py_file": "H14_004_ARB_OKX.py"
+      "py_file": "H14_004_ARB_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "005",
@@ -272,7 +276,8 @@
         "pf": 1.608,
         "mdd_pct": 2.24
       },
-      "py_file": "H14_005_ATOM_OKX.py"
+      "py_file": "H14_005_ATOM_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "008",
@@ -326,7 +331,8 @@
         "pf": 2.448,
         "mdd_pct": 0.89
       },
-      "py_file": "H14_008_BCH_OKX.py"
+      "py_file": "H14_008_BCH_OKX.py",
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "009",
@@ -380,7 +386,8 @@
         "net_pnl": 3331.11,
         "pf": 3.15,
         "mdd_pct": 0.77
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "010",
@@ -434,7 +441,8 @@
         "net_pnl": 2276.47,
         "pf": 2.481,
         "mdd_pct": 1.29
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "011",
@@ -488,7 +496,8 @@
         "net_pnl": 1138.66,
         "pf": 1.361,
         "mdd_pct": 2.18
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "012",
@@ -542,7 +551,8 @@
         "net_pnl": 1516.4,
         "pf": 1.946,
         "mdd_pct": 0.76
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "013",
@@ -596,7 +606,8 @@
         "net_pnl": 1647.3,
         "pf": 1.695,
         "mdd_pct": 1.1
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "014",
@@ -650,7 +661,118 @@
         "net_pnl": 761.28,
         "pf": 1.621,
         "mdd_pct": 0.9
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "015",
+      "base": "ETHFI",
+      "inst_id": "ETHFI-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_015_ETHFI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_015_ETHFI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 14,
+        "net_pnl": 508.43,
+        "pf": 1.646,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.44
+      },
+      "OOS": {
+        "trades": 46,
+        "net_pnl": 1853.89,
+        "pf": 1.734,
+        "wr_pct": 47.8,
+        "mdd_pct": 1.78
+      },
+      "Y2025": {
+        "trades": 26,
+        "net_pnl": 1008.84,
+        "pf": 1.651
+      },
+      "Y2026": {
+        "trades": 20,
+        "net_pnl": 845.04,
+        "pf": 1.865
+      },
+      "FULL": {
+        "trades": 60,
+        "net_pnl": 2362.31,
+        "pf": 1.713,
+        "wr_pct": 48.3,
+        "mdd_pct": 1.77,
+        "funding_pnl": -34.26,
+        "avg_hold_h": 118.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 46,
+        "net_pnl": 1642.86,
+        "pf": 1.643,
+        "mdd_pct": 1.85
+      },
+      "is_note": "短IS(2023/2024上市)"
+    },
+    {
+      "coin_code": "017",
+      "base": "HBAR",
+      "inst_id": "HBAR-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_017_HBAR_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_017_HBAR_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 8,
+        "net_pnl": 115.39,
+        "pf": 1.347,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.37
+      },
+      "OOS": {
+        "trades": 25,
+        "net_pnl": 1143.32,
+        "pf": 2.074,
+        "wr_pct": 44.0,
+        "mdd_pct": 0.66
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 792.36,
+        "pf": 1.882
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 350.96,
+        "pf": 3.113
+      },
+      "FULL": {
+        "trades": 33,
+        "net_pnl": 1258.72,
+        "pf": 1.901,
+        "wr_pct": 45.5,
+        "mdd_pct": 0.66,
+        "funding_pnl": 12.06,
+        "avg_hold_h": 307.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 25,
+        "net_pnl": 1044.09,
+        "pf": 1.965,
+        "mdd_pct": 0.68
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "018",
@@ -704,7 +826,63 @@
         "net_pnl": 1851.79,
         "pf": 2.368,
         "mdd_pct": 1.21
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "019",
+      "base": "INJ",
+      "inst_id": "INJ-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_019_INJ_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_019_INJ_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 625.08,
+        "pf": 1.531,
+        "wr_pct": 38.5,
+        "mdd_pct": 0.88
+      },
+      "OOS": {
+        "trades": 24,
+        "net_pnl": 967.6,
+        "pf": 1.429,
+        "wr_pct": 37.5,
+        "mdd_pct": 1.05
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 519.1,
+        "pf": 1.317
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 448.5,
+        "pf": 1.723
+      },
+      "FULL": {
+        "trades": 37,
+        "net_pnl": 1592.68,
+        "pf": 1.464,
+        "wr_pct": 37.8,
+        "mdd_pct": 1.36,
+        "funding_pnl": 13.66,
+        "avg_hold_h": 176.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 24,
+        "net_pnl": 833.87,
+        "pf": 1.369,
+        "mdd_pct": 1.07
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "022",
@@ -758,7 +936,8 @@
         "net_pnl": 2097.56,
         "pf": 1.92,
         "mdd_pct": 1.91
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "024",
@@ -812,7 +991,8 @@
         "net_pnl": 4545.63,
         "pf": 2.397,
         "mdd_pct": 1.2
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "025",
@@ -866,7 +1046,173 @@
         "net_pnl": 1598.5,
         "pf": 2.047,
         "mdd_pct": 1.55
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "026",
+      "base": "ORDI",
+      "inst_id": "ORDI-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_026_ORDI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_026_ORDI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 20,
+        "net_pnl": 276.81,
+        "pf": 1.154,
+        "wr_pct": 30.0,
+        "mdd_pct": 1.71
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 5700.11,
+        "pf": 5.359,
+        "wr_pct": 36.8,
+        "mdd_pct": 1.26
+      },
+      "Y2025": {
+        "trades": 8,
+        "net_pnl": 45.71,
+        "pf": 1.086
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 5654.4,
+        "pf": 8.275
+      },
+      "FULL": {
+        "trades": 39,
+        "net_pnl": 5976.92,
+        "pf": 2.923,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.8,
+        "funding_pnl": -70.68,
+        "avg_hold_h": 56.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 5416.68,
+        "pf": 5.102,
+        "mdd_pct": 1.3
+      },
+      "is_note": "短IS(2023/2024上市)"
+    },
+    {
+      "coin_code": "028",
+      "base": "PYTH",
+      "inst_id": "PYTH-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_028_PYTH_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_028_PYTH_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 9,
+        "net_pnl": 642.54,
+        "pf": 3.236,
+        "wr_pct": 55.6,
+        "mdd_pct": 0.5
+      },
+      "OOS": {
+        "trades": 23,
+        "net_pnl": 1607.85,
+        "pf": 2.641,
+        "wr_pct": 60.9,
+        "mdd_pct": 0.73
+      },
+      "Y2025": {
+        "trades": 15,
+        "net_pnl": 1234.55,
+        "pf": 2.805
+      },
+      "Y2026": {
+        "trades": 8,
+        "net_pnl": 373.3,
+        "pf": 2.262
+      },
+      "FULL": {
+        "trades": 32,
+        "net_pnl": 2250.4,
+        "pf": 2.776,
+        "wr_pct": 59.4,
+        "mdd_pct": 0.72,
+        "funding_pnl": 25.3,
+        "avg_hold_h": 258.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 23,
+        "net_pnl": 1534.01,
+        "pf": 2.558,
+        "mdd_pct": 0.73
+      },
+      "is_note": "短IS(2023/2024上市)"
+    },
+    {
+      "coin_code": "029",
+      "base": "RAY",
+      "inst_id": "RAY-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_029_RAY_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_029_RAY_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 16,
+        "net_pnl": 1629.84,
+        "pf": 2.469,
+        "wr_pct": 18.8,
+        "mdd_pct": 1.43
+      },
+      "OOS": {
+        "trades": 36,
+        "net_pnl": 2832.79,
+        "pf": 2.494,
+        "wr_pct": 44.4,
+        "mdd_pct": 0.87
+      },
+      "Y2025": {
+        "trades": 17,
+        "net_pnl": 724.55,
+        "pf": 1.843
+      },
+      "Y2026": {
+        "trades": 19,
+        "net_pnl": 2108.24,
+        "pf": 3.033
+      },
+      "FULL": {
+        "trades": 52,
+        "net_pnl": 4462.63,
+        "pf": 2.485,
+        "wr_pct": 36.5,
+        "mdd_pct": 1.43,
+        "funding_pnl": -76.81,
+        "avg_hold_h": 190.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 36,
+        "net_pnl": 2653.46,
+        "pf": 2.382,
+        "mdd_pct": 0.9
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "030",
@@ -920,7 +1266,8 @@
         "net_pnl": 694.96,
         "pf": 1.717,
         "mdd_pct": 0.99
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "032",
@@ -974,7 +1321,63 @@
         "net_pnl": 3039.56,
         "pf": 1.774,
         "mdd_pct": 1.48
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "033",
+      "base": "STRK",
+      "inst_id": "STRK-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_033_STRK_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_033_STRK_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 14,
+        "net_pnl": 261.21,
+        "pf": 1.175,
+        "wr_pct": 28.6,
+        "mdd_pct": 1.76
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 2473.97,
+        "pf": 3.086,
+        "wr_pct": 52.9,
+        "mdd_pct": 1.44
+      },
+      "Y2025": {
+        "trades": 14,
+        "net_pnl": 1941.06,
+        "pf": 2.855
+      },
+      "Y2026": {
+        "trades": 3,
+        "net_pnl": 532.91,
+        "pf": 4.815
+      },
+      "FULL": {
+        "trades": 31,
+        "net_pnl": 2735.18,
+        "pf": 2.021,
+        "wr_pct": 41.9,
+        "mdd_pct": 1.76,
+        "funding_pnl": 31.74,
+        "avg_hold_h": 401.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 2381.86,
+        "pf": 3.006,
+        "mdd_pct": 1.44
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "034",
@@ -1028,7 +1431,118 @@
         "net_pnl": 3405.69,
         "pf": 3.843,
         "mdd_pct": 0.6
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "035",
+      "base": "SUI",
+      "inst_id": "SUI-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "Donchian(72) + EMA55 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_035_SUI_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_035_SUI_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 22,
+        "net_pnl": 480.93,
+        "pf": 1.309,
+        "wr_pct": 36.4,
+        "mdd_pct": 1.4
+      },
+      "OOS": {
+        "trades": 19,
+        "net_pnl": 1615.5,
+        "pf": 2.474,
+        "wr_pct": 36.8,
+        "mdd_pct": 0.89
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 922.99,
+        "pf": 2.689
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 692.51,
+        "pf": 2.261
+      },
+      "FULL": {
+        "trades": 41,
+        "net_pnl": 2096.42,
+        "pf": 1.79,
+        "wr_pct": 36.6,
+        "mdd_pct": 1.4,
+        "funding_pnl": -127.38,
+        "avg_hold_h": 117.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 19,
+        "net_pnl": 1478.11,
+        "pf": 2.326,
+        "mdd_pct": 0.9
+      },
+      "is_note": "短IS(2023/2024上市)"
+    },
+    {
+      "coin_code": "036",
+      "base": "TIA",
+      "inst_id": "TIA-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_036_TIA_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_036_TIA_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 13,
+        "net_pnl": 390.79,
+        "pf": 1.592,
+        "wr_pct": 53.8,
+        "mdd_pct": 0.61
+      },
+      "OOS": {
+        "trades": 22,
+        "net_pnl": 1085.98,
+        "pf": 1.995,
+        "wr_pct": 59.1,
+        "mdd_pct": 0.75
+      },
+      "Y2025": {
+        "trades": 15,
+        "net_pnl": 458.92,
+        "pf": 1.581
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 627.05,
+        "pf": 3.086
+      },
+      "FULL": {
+        "trades": 35,
+        "net_pnl": 1476.76,
+        "pf": 1.843,
+        "wr_pct": 57.1,
+        "mdd_pct": 0.74,
+        "funding_pnl": -33.89,
+        "avg_hold_h": 267.4
+      },
+      "STRESS_2X_OOS": {
+        "trades": 22,
+        "net_pnl": 1014.36,
+        "pf": 1.925,
+        "mdd_pct": 0.79
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "037",
@@ -1082,7 +1596,8 @@
         "net_pnl": 1066.98,
         "pf": 2.096,
         "mdd_pct": 0.9
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
     },
     {
       "coin_code": "038",
@@ -1136,7 +1651,118 @@
         "net_pnl": 2605.04,
         "pf": 1.789,
         "mdd_pct": 2.01
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    },
+    {
+      "coin_code": "039",
+      "base": "WIF",
+      "inst_id": "WIF-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "Donchian(48) + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_039_WIF_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_039_WIF_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 10,
+        "net_pnl": 416.89,
+        "pf": 1.728,
+        "wr_pct": 40.0,
+        "mdd_pct": 0.6
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 1584.7,
+        "pf": 2.329,
+        "wr_pct": 47.1,
+        "mdd_pct": 1.45
+      },
+      "Y2025": {
+        "trades": 10,
+        "net_pnl": 187.73,
+        "pf": 1.211
+      },
+      "Y2026": {
+        "trades": 7,
+        "net_pnl": 1396.97,
+        "pf": 5.632
+      },
+      "FULL": {
+        "trades": 27,
+        "net_pnl": 2001.59,
+        "pf": 2.134,
+        "wr_pct": 44.4,
+        "mdd_pct": 1.44,
+        "funding_pnl": -34.49,
+        "avg_hold_h": 89.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 1476.14,
+        "pf": 2.234,
+        "mdd_pct": 1.46
+      },
+      "is_note": "短IS(2023/2024上市)"
+    },
+    {
+      "coin_code": "040",
+      "base": "WLD",
+      "inst_id": "WLD-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_040_WLD_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_040_WLD_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 16,
+        "net_pnl": 406.72,
+        "pf": 1.447,
+        "wr_pct": 43.8,
+        "mdd_pct": 0.65
+      },
+      "OOS": {
+        "trades": 30,
+        "net_pnl": 1897.48,
+        "pf": 2.575,
+        "wr_pct": 46.7,
+        "mdd_pct": 0.84
+      },
+      "Y2025": {
+        "trades": 18,
+        "net_pnl": 963.0,
+        "pf": 2.138
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 934.49,
+        "pf": 3.607
+      },
+      "FULL": {
+        "trades": 46,
+        "net_pnl": 2304.21,
+        "pf": 2.09,
+        "wr_pct": 45.7,
+        "mdd_pct": 0.89,
+        "funding_pnl": -20.1,
+        "avg_hold_h": 259.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 30,
+        "net_pnl": 1793.03,
+        "pf": 2.461,
+        "mdd_pct": 0.85
+      },
+      "is_note": "短IS(2023/2024上市)"
     },
     {
       "coin_code": "041",
@@ -1190,7 +1816,100 @@
         "net_pnl": 1826.25,
         "pf": 1.807,
         "mdd_pct": 1.42
-      }
+      },
+      "is_note": "完整IS(2023-2024)"
+    }
+  ],
+  "skipped_coins": [
+    {
+      "coin_code": "006",
+      "base": "AVAX",
+      "inst_id": "AVAX-USDT-SWAP",
+      "status": "SKIP_FRAGILE_2026",
+      "tested": 252,
+      "is_pass": 148,
+      "robust": 0,
+      "reason": "2026 年嚴重依賴單筆 +1,565 U 硬撐（扣最大單筆後 2026 實虧 -1,184.8 U），TradingView 1H 實測翻虧 -351 U，抗脆弱檢驗不合格直接剔除。"
+    },
+    {
+      "coin_code": "007",
+      "base": "BAT",
+      "inst_id": "BAT-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 40,
+      "robust": 0,
+      "reason": "252 組參數中 40 組過 IS，但 0 組同時通過 OOS PF>=1.10 與 2025/2026 雙年正報酬（IS 前三名在 OOS 或 2025 均轉虧）。"
+    },
+    {
+      "coin_code": "016",
+      "base": "FIL",
+      "inst_id": "FIL-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 35,
+      "robust": 0,
+      "reason": "252 組參數中 35 組過 IS，0 組通過跨期 OOS 穩健與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "020",
+      "base": "JTO",
+      "inst_id": "JTO-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 42,
+      "robust": 0,
+      "reason": "短 IS 補跑（42 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "021",
+      "base": "JUP",
+      "inst_id": "JUP-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 39,
+      "robust": 0,
+      "reason": "短 IS 補跑（39 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "023",
+      "base": "LTC",
+      "inst_id": "LTC-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 8,
+      "robust": 0,
+      "reason": "全場趨勢度偏低，僅 8 組過 IS、0 組通過跨期 OOS 與抗脆弱門檻。"
+    },
+    {
+      "coin_code": "027",
+      "base": "PEPE",
+      "inst_id": "PEPE-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 0,
+      "robust": 0,
+      "reason": "短 IS 補跑 0 組通過 IS 門檻（極低單價 meme 震盪結構下 252 組標準趨勢參數皆無穩定優勢）。"
+    },
+    {
+      "coin_code": "031",
+      "base": "SHIB",
+      "inst_id": "SHIB-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 0,
+      "robust": 0,
+      "reason": "252 組參數 0 組通過 IS 門檻（高噪訊震盪盤無穩定趨勢優勢）。"
+    },
+    {
+      "coin_code": "042",
+      "base": "XRP",
+      "inst_id": "XRP-USDT-SWAP",
+      "status": "SKIP_NO_EDGE",
+      "tested": 252,
+      "is_pass": 50,
+      "robust": 0,
+      "reason": "252 組參數中 50 組過 IS，0 組同時通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
     }
   ]
 }
