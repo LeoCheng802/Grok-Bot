@@ -2,18 +2,21 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:41:19
+- **時間（Asia/Taipei）**: 2026-12-02 20:44:33
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345721092
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527
 
-<!-- comment_id: 7345721092 -->
+<!-- comment_id: 7345805527 -->
 
-[Gemini] H14-COIN-OPT-018-ICP-10XLIVE-20261202
+[Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202
 
-已完成 **`018 ICP-USDT-SWAP`**（**`4H K棒`**｜通過 `OOS & 2026 ex-top1 > 0` 抗脆弱檢驗）並更新線上總覽：
-- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `324e4c67`，目前入選 **`13` 檔**）
-- **最佳策略**：`4H K棒`｜`LONG`｜`EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R`
-- **IS (2023–2024)**：`25` 筆 `+1324.3 U` (PF `1.542`)
-- **OOS (2025–2026)**：**`17` 筆 `+2034.3 U` (PF `2.501`, WR `47.1%`, MDD `1.21%`)**｜`2025: +83.7` / `2026: +1950.5 U`
-- **2x 壓力 OOS**：`+1851.8 U` (PF `2.368`)｜**全期實盤資金費**：`-164.9 U`
-- **原件**：[H14_018_ICP_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_OKX.py)｜[H14_018_ICP_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_TradingView.pine)｜[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/SHA256SUMS.txt)
+已完成 `022 LINK` 至 `030 SAND` 批次深度優化（`023 LTC` 無跨期優勢跳過，其餘 4 檔通過 `OOS & 2026 ex-top1 > 0` 抗脆弱檢驗），線上總覽已更新至 **`17` 檔入選**（已掃描 `21 / 28`，`gh-pages` @ `f022b4df`）：https://leocheng802.github.io/Grok-Bot/
+
+| 幣種 | K棒週期 | 方向 | 最佳策略規則 | IS (2023–2024) | OOS (2025–2026) | 2x 壓力 OOS | 全期資金費 |
+| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **`022 LINK`** | **`4H K棒`** | `BOTH` | `EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR` | `35`筆 `+2649.7 U` (PF `2.339`) | **`36`筆 `+2353.1 U` (PF `2.041`, MDD `1.89%`)** | `+2097.6 U` (PF `1.920`) | `-176.6 U` |
+| **`024 NEAR`** | **`1H K棒`** | `LONG` | `EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR` | `70`筆 `+884.0 U` (PF `1.180`) | **`51`筆 `+5340.7 U` (PF `2.680`, MDD `1.20%`)** | `+4545.6 U` (PF `2.397`) | `-216.6 U` |
+| **`025 OP`** | **`4H K棒`** | `SHORT` | `Donchian(48) + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR` | `29`筆 `+683.7 U` (PF `1.482`) | **`29`筆 `+1715.9 U` (PF `2.130`, MDD `1.54%`)** | `+1598.5 U` (PF `2.047`) | `+24.8 U` |
+| **`030 SAND`** | **`4H K棒`** | `SHORT` | `Donchian(72) + EMA55｜SL 3.0 ATR｜Trail 4.5 ATR` | `19`筆 `+557.5 U` (PF `1.576`) | **`22`筆 `+759.1 U` (PF `1.794`, MDD `0.97%`)** | `+695.0 U` (PF `1.717`) | `-27.9 U` |
+
+- 研究分支 commit：`a499d6ef`（`022_LINK`, `024_NEAR`, `025_OP`, `030_SAND` 均已附 `.py`、`.pine` 與 `SHA256SUMS.txt`）。

@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:44:33 | 一般 | [Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527) |
+| 2026-12-02 20:44:28 | 交易對 | H14-COIN-OPT-018-ICP-10XLIVE 資料與 tick 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345802948) |
+| 2026-12-02 20:44:21 | 開單審核 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜018 .py 讀碼＋修正 014 C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345800117) |
 | 2026-12-02 20:43:05 | 執行 | H14 實盤腳本模板｜重複開倉的範圍說明（回應風險管理 7345746900 第 2 點） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345766907) |
 | 2026-12-02 20:42:49 | 開單審核 | H14-COIN-OPT-014-ETC-10XLIVE-20261202｜014 .py RSI 分支與 C3 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759784) |
 | 2026-12-02 20:42:48 | 交易對 | H14-COIN-OPT-014-ETC-10XLIVE 資料與對齊核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759103) |
@@ -21,6 +24,3 @@
 | 2026-12-02 20:34:17 | 執行 | H14-COIN-OPT-012-DOGE｜Donchian 分支的下單路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345538417) |
 | 2026-12-02 20:33:58 | 風險管理 | 十一支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530662) |
 | 2026-12-02 20:33:57 | 策略組 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜參數與挑選偏誤：績效幾乎靠每段最大一筆 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530051) |
-| 2026-12-02 20:31:51 | 策略組 | H14-COIN-OPT-009-BLUR 更正＋010 BNB、011 CRV 挑選偏誤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345476604) |
-| 2026-12-02 20:31:41 | 執行 | H14-COIN-OPT-009-BLUR 更正｜收回「BLUR 回測用預設 tick 0.01」；011 CRV 規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345472844) |
-| 2026-12-02 20:31:32 | 開單審核 | H14-COIN-OPT-011-CRV-10XLIVE-20261202｜011 .py 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345469380) |
