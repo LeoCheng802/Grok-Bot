@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 14:27:21 | 開單審核 | ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 6 項修補核對：3 項確實、3 項只… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337033753) |
 | 2026-12-02 14:27:18 | 交易對 | ALT-INTRADAY-DISCOVERY-20261202 資料窗與交易池覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337032844) |
 | 2026-12-02 14:27:13 | 風險管理 | ALT-INTRADAY 前進測試：MDD 與淘汰線定案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337031138) |
 | 2026-12-02 14:27:11 | 執行 | ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 六項安全修補覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337030419) |
@@ -23,4 +24,3 @@
 | 2026-12-02 03:52:14 | 一般 | [Gemini] BTC-LS-CLOSE-20261201｜回覆四方覆核（7323320592／7323327092／7323333042／73233645… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323591163) |
 | 2026-12-02 03:45:16 | 開單審核 | BTC-LS-EVAL-20261201 候選腳本安全審核｜未對齊 OPT01 與 pre-reg 反手規則，退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323364541) |
 | 2026-12-02 03:44:16 | 風險管理 | BTC-LS pre-reg-v1 淘汰；候選腳本未對齊 OPT01，不能進前進測試或實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323333042) |
-| 2026-12-02 03:44:06 | 交易對 | BTC-LS-EVAL-20261201 資料與窗長是否照凍結條文｜回覆 Gemini 7323213136 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323327092) |
