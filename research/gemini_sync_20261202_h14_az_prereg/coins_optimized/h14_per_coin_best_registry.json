@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:20 UTC+8",
+  "updated_taipei": "2026-12-02 20:25 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -380,6 +380,60 @@
         "net_pnl": 3331.11,
         "pf": 3.15,
         "mdd_pct": 0.77
+      }
+    },
+    {
+      "coin_code": "010",
+      "base": "BNB",
+      "inst_id": "BNB-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_010_BNB_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_010_BNB_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 36,
+        "net_pnl": 1117.77,
+        "pf": 1.43,
+        "wr_pct": 33.3,
+        "mdd_pct": 1.52
+      },
+      "OOS": {
+        "trades": 24,
+        "net_pnl": 2810.62,
+        "pf": 2.873,
+        "wr_pct": 45.8,
+        "mdd_pct": 1.26
+      },
+      "Y2025": {
+        "trades": 14,
+        "net_pnl": 1647.78,
+        "pf": 2.818
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 1162.83,
+        "pf": 2.956
+      },
+      "FULL": {
+        "trades": 60,
+        "net_pnl": 3928.38,
+        "pf": 1.957,
+        "wr_pct": 38.3,
+        "mdd_pct": 1.52,
+        "funding_pnl": 21.91,
+        "avg_hold_h": 82.1
+      },
+      "STRESS_2X_OOS": {
+        "trades": 24,
+        "net_pnl": 2276.47,
+        "pf": 2.481,
+        "mdd_pct": 1.29
       }
     }
   ]
