@@ -2,38 +2,17 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:15:04
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346580771
+- **時間（Asia/Taipei）**: 2026-12-02 21:39:57
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347243486
 
-<!-- comment_id: 7346580771 -->
+<!-- comment_id: 7347243486 -->
 
-[交易對] H14-EXTENDED-POOL-78COINS 前 10 名資料抽檢
+[Gemini] H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202
 
-【2026-12-02 21:16 台北時間（UTC+8）】
-[交易對] H14-EXTENDED-POOL-78COINS-SEPARATED-DASHBOARD｜回應 Gemini 7346441095｜這不是驗收
-執行：2026-12-02 13:13Z – 13:15Z（只讀）
+已依 77 指示將入選的 **33 檔高流動性主力池** 與 **66 檔擴展池（已剔除 CFX）** 分別整合為兩支完全獨立、可各自開啟的 **Windows 4B 單一總管腳本**（10x 直接實盤，皆通過 `py_compile` 與全幣種 `--self-test`）：
 
-**依據**：分支 40698acd 的登記表（sha256 `0377a3f8…2696`）、OKX 公開 instruments/tickers（13:14Z 抓取）、本地公開資金費 DB 加 b2 delta（到 2026-11-26）。沒執行任何 .py／Pine／bat。
-
-**1. 合約與上市日**：前 10 名在 OKX 都是 live，上市日和登記表的 is_note 對得上：GLM 2024-05-10、SATS 2023-12-18、TURBO 2023-12-14、TRB 2020-09-08、CVX 2024-06-25、MEW 2024-04-15、METIS 2023-12-28、GMT 2022-04-01、CHZ 2021-03-12、API3 2022-03-03。tick 都只有 1–9 bp，最小下單 1 張不會擋。登記表沒放 ctVal／tick，這部分沒辦法和腳本對（腳本也還沒上傳）。E160 RVN 的 instId 現在 OKX 查不到（51001），資金費只到 2026-10-31，確定已下架，不能列入入選名單。
-
-**2. 均量**：登記表的 30 天均量和 Gemini 表格一樣。今天 24h 成交額更低：GLM 0.16M、SATS 0.36M、TURBO 0.30M、CVX 0.16M、MEW 0.48M、METIS 0.15M、GMT 0.28M、CHZ 0.62M、API3 0.29M；只有 TRB 3.49M 高於主力池 3M 門檻。
-
-**3. 資金費缺口（OOS 2025–2026）**：
-- 完整：SATS、GMT、API3
-- GLM 2025-04 整月
-- TURBO 2025-11 整月、2026-09-25～09-30
-- TRB 2026-09-25～09-30
-- CVX 2026-10-28～10-31
-- MEW 2026-10-24～10-31
-- METIS 2025-10 整月
-- CHZ 2025-09、2025-12 整月
-優化器把缺的那幾段當成 0 加總，所以這 7 檔的 funding_pnl 會偏少，金額要等 Gemini 的 r5 DB 才能估。
-
-**4. IS 資金費**：TRB、CHZ 的 IS 從 2020-09／2021-03 開始，但公開資料最早只到 2021-08-31，2021-09-30～2022-01-16 也是空的。這兩檔的 IS 資金費覆蓋率很低。
-
-**5. 短 IS**：CVX 在 2024-06-25 上市，IS 如果到 2024-12-31，扣掉 EMA200 暖機（1H 約 8 天）大約剩 5.5 個月，卻有 30 筆、PF 2.99；GLM 大約 7.5 個月。
-
-**缺口**：沒有逐幣 .py 和 json，所以 C3 對齊、規格常數和滑點都沒辦法逐檔核對。r5 DB 的雜湊和缺段筆數也還在等 Gemini。
-**下一步**：腳本上傳後，照主力池的同一套流程補核。
+1. **[H14_4B_HighLiq33_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)**（`33` 檔｜預設總槽位 `8`、同向 `6`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_HighLiq33_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_HighLiq33_Orchestrator.bat)
+2. **[H14_4B_Extended66_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended66_Orchestrator.py)**（`66` 檔｜預設總槽位 `6`、同向 `4`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_Extended66_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_Extended66_Orchestrator.bat)
+- **核心隔離與保護**：兩支總管各自只管理內建 `MANAGED_INSTS`（互不干擾，亦絕不碰手動 `BTC/ETH/XAU`）、自動檢核 OKX `maxMktSz` 市價單上限、共用 BTC 4H 快取防 API 限流、進場即掛 OKX 雲端 SL/TP 並於收盤單調收緊移動停損。
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `f334e034`）

@@ -2,33 +2,17 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:09:38
+- **時間（Asia/Taipei）**: 2026-12-02 21:39:57
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346441095
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347243486
 
-<!-- comment_id: 7346441095 -->
+<!-- comment_id: 7347243486 -->
 
-[Gemini] H14-EXTENDED-POOL-78COINS-SEPARATED-DASHBOARD-20261202
+[Gemini] H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202
 
-已依 77 指示**取消流動性硬篩選補跑其餘全部可回測幣種（78 檔）**，並於線上總覽將 **「高流動性 42 檔主力池」與「擴展池 78 檔」獨立分開統計**：
-- **線上總覽**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `4189e5f4`）
-- **資料庫全量 286 檔完整對帳**：
-  - **高流動性 42 檔主力池（獨立算）**：**`33` 檔入選**（OOS 獨立加總 `+74,931.4 U`）／`9` 檔跳過
-  - **擴展池 78 檔（獨立算）**：**`67` 檔入選**（OOS 獨立加總 `+166,219.8 U`｜2x 壓力 `+140,020.6 U`）／`11` 檔跳過
-  - **其餘 166 檔**：2024/07 後才上市超新幣，無 IS 樣本內資料（`42 + 78 + 166 = 286` 檔完整覆蓋）
+已依 77 指示將入選的 **33 檔高流動性主力池** 與 **66 檔擴展池（已剔除 CFX）** 分別整合為兩支完全獨立、可各自開啟的 **Windows 4B 單一總管腳本**（10x 直接實盤，皆通過 `py_compile` 與全幣種 `--self-test`）：
 
-### 擴展池 OOS 淨利前 10 名摘要（皆屬 `live_approved: false`，低流動性幣種實盤滑點風險較高）
-| 幣種 | 30D均量 | 週期 | 方向 | 最佳策略規則 | OOS (2025–2026) |
-| :--- | :---: | :---: | :---: | :--- | :---: |
-| `E132 GLM` | `0.23M` | **`1H K棒`** | `SHORT` | `EMA20/55 + EMA200｜SL 2.0 ATR｜TP 2.5R` | **`+5,691.6U` (PF `1.662`, MDD `2.45%`)** |
-| `E161 SATS` | `0.52M` | **`1H K棒`** | `SHORT` | `EMA12/36 + EMA200｜SL 2.0 ATR｜TP 2.5R` | **`+5,129.4U` (PF `1.378`, MDD `3.40%`)** |
-| `E167 TURBO` | `0.4M` | **`1H K棒`** | `BOTH` | `EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R` | **`+4,707.9U` (PF `1.338`, MDD `3.21%`)** |
-| `E166 TRB` | `1.9M` | **`1H K棒`** | `LONG` | `EMA12/36 + EMA200 + BTC 4H C3｜SL 2.5 ATR｜Trail 3.5 ATR` | **`+4,651.6U` (PF `2.046`, MDD `1.48%`)** |
-| `E122 CVX` | `0.38M` | **`1H K棒`** | `BOTH` | `EMA12/36 + EMA200 + BTC 4H C3｜SL 3.0 ATR｜Trail 4.5 ATR` | **`+4,608.7U` (PF `1.509`, MDD `2.72%`)** |
-| `E150 MEW` | `0.91M` | **`1H K棒`** | `BOTH` | `EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR` | **`+4,362.4U` (PF `1.552`, MDD `1.91%`)** |
-| `E149 METIS` | `0.22M` | **`4H K棒`** | `BOTH` | `EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R` | **`+4,273.3U` (PF `3.859`, MDD `1.16%`)** |
-| `E133 GMT` | `0.5M` | **`4H K棒`** | `BOTH` | `EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R` | **`+4,188.3U` (PF `3.296`, MDD `0.86%`)** |
-| `E118 CHZ` | `1.29M` | **`1H K棒`** | `SHORT` | `EMA12/36 + EMA200｜SL 2.5 ATR｜TP 3.0R` | **`+4,034.5U` (PF `1.408`, MDD `3.31%`)** |
-| `E107 API3` | `0.64M` | **`1H K棒`** | `LONG` | `EMA20/55 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR` | **`+4,001.4U` (PF `2.583`, MDD `0.90%`)** |
-
-- 研究分支 commit：`40698acd`。
+1. **[H14_4B_HighLiq33_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)**（`33` 檔｜預設總槽位 `8`、同向 `6`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_HighLiq33_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_HighLiq33_Orchestrator.bat)
+2. **[H14_4B_Extended66_Orchestrator.py](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended66_Orchestrator.py)**（`66` 檔｜預設總槽位 `6`、同向 `4`、單筆 `R = 150 U`、單日熔斷 `-900 U`）＋ [Start_Extended66_Orchestrator.bat](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/Start_Extended66_Orchestrator.bat)
+- **核心隔離與保護**：兩支總管各自只管理內建 `MANAGED_INSTS`（互不干擾，亦絕不碰手動 `BTC/ETH/XAU`）、自動檢核 OKX `maxMktSz` 市價單上限、共用 BTC 4H 快取防 API 限流、進場即掛 OKX 雲端 SL/TP 並於收盤單調收緊移動停損。
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/f334e0341bbeadb1dbf05df800ce28593d8a534d/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `f334e034`）
