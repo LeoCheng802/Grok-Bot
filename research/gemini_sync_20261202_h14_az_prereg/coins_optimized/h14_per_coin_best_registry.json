@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 19:59 UTC+8",
+  "updated_taipei": "2026-12-02 20:08 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -219,6 +219,59 @@
         "mdd_pct": 0.57
       },
       "py_file": "H14_004_ARB_OKX.py"
+    },
+    {
+      "coin_code": "005",
+      "base": "ATOM",
+      "inst_id": "ATOM-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR",
+      "pine_file": "H14_005_ATOM_TradingView.pine",
+      "pine_version": 6,
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 38,
+        "net_pnl": 2579.8,
+        "pf": 2.432,
+        "wr_pct": 55.3,
+        "mdd_pct": 0.52
+      },
+      "OOS": {
+        "trades": 37,
+        "net_pnl": 1615.56,
+        "pf": 1.722,
+        "wr_pct": 37.8,
+        "mdd_pct": 2.16
+      },
+      "Y2025": {
+        "trades": 26,
+        "net_pnl": 782.15,
+        "pf": 1.529
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 833.41,
+        "pf": 2.101
+      },
+      "FULL": {
+        "trades": 75,
+        "net_pnl": 4195.36,
+        "pf": 2.039,
+        "wr_pct": 46.7,
+        "mdd_pct": 2.06,
+        "funding_pnl": -180.52,
+        "avg_hold_h": 149.7
+      },
+      "STRESS_2X_OOS": {
+        "trades": 37,
+        "net_pnl": 1381.09,
+        "pf": 1.608,
+        "mdd_pct": 2.24
+      }
     }
   ]
 }
