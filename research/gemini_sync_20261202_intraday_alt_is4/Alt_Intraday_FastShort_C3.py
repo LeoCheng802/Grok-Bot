@@ -46,7 +46,7 @@ try:
 except ImportError:
     requests = None
 
-SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.1.0"
+SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.2.0"
 RELEASE_STATUS = "第 13 假說 I-S4 候選架構（live_approved: false；尚待前進紙上測試驗證；嚴禁與 OPT01 併用同帳戶）"
 
 # =====================================================================
@@ -102,7 +102,7 @@ CONFIG_FILE = SCRIPT_DIR / "config.json"
 STATE_FILE = SCRIPT_DIR / "alt_intraday_is4_state.json"
 LOG_FILE = SCRIPT_DIR / "alt_intraday_is4.log"
 LOCK_FILE = SCRIPT_DIR / "OKX_Account_Shared_Trading.lock"
-USER_AGENT = "Alt-Intraday-IS4/2.1.0"
+USER_AGENT = "Alt-Intraday-IS4/2.2.0"
 
 
 def now_ms() -> int:
@@ -452,6 +452,57 @@ def fetch_closed_4h(client: OkxClient, inst_id: str, limit: int = 200) -> List[T
     return [rows[t] for t in sorted(rows.keys())][-limit:]
 
 
+STABLE_GUARD_RANGE = 0.05
+STABLE_GUARD_DAYS = 30
+MIN_LISTING_DAYS = 60
+H8_MS = 28_800_000
+
+
+def fetch_taipei_d1_ts(client: OkxClient, inst_id: str, limit: int = 65) -> Set[int]:
+    """Fetch closed Taipei 1D bar timestamps (UTC+8 00:00 aligned) for taipei_d1_60 check."""
+    res = client.public_get("/api/v5/market/candles", {"instId": inst_id, "bar": "1D", "limit": str(limit)})
+    if res.get("code") != "0":
+        raise RuntimeError(f"取得 {inst_id} 1D 失敗: {res}")
+    return {int(r[0]) for r in (res.get("data") or []) if len(r) >= 9 and str(r[8]) == "1"}
+
+
+def check_taipei_d1_60(d1_ts: Set[int], signal_bar_ms: int) -> bool:
+    """True iff all 60 consecutive closed Taipei 1D bars prior to signal_bar_ms's Taipei day exist."""
+    dk = (int(signal_bar_ms) + H8_MS) // DAY_MS * DAY_MS - H8_MS
+    return all((dk - d * DAY_MS) in d1_ts for d in range(1, MIN_LISTING_DAYS + 1))
+
+
+def stablecoin_guard(client: OkxClient, instruments: List[Dict[str, Any]], excluded_bases: Set[str]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """OPT01-identical stablecoin_guard: for non-excluded symbols with 'USD' in base, require 30 closed 1Dutc bars with 30d range >= 5%."""
+    kept: List[Dict[str, Any]] = []
+    isolated: List[Dict[str, Any]] = []
+    for u in instruments:
+        inst_id = str(u.get("instId", ""))
+        base = inst_id.split("-")[0].upper() if "-" in inst_id else ""
+        if base in excluded_bases:
+            continue
+        if "USD" in base:
+            try:
+                res = client.public_get("/api/v5/market/candles", {"instId": inst_id, "bar": "1Dutc", "limit": str(STABLE_GUARD_DAYS + 2)})
+                rows = res.get("data") or []
+                closed = [r for r in rows if len(r) >= 9 and str(r[8]) == "1"][:STABLE_GUARD_DAYS]
+                if len(closed) < STABLE_GUARD_DAYS:
+                    isolated.append({"instId": inst_id, "base": base, "reason": "insufficient_1dutc_bars"})
+                    continue
+                highs = [float(r[2]) for r in closed]
+                lows = [float(r[3]) for r in closed]
+                min_l = min(lows)
+                rng = (max(highs) - min_l) / min_l if min_l > 0 else 0.0
+                if rng < STABLE_GUARD_RANGE:
+                    isolated.append({"instId": inst_id, "base": base, "reason": f"30d_range_{rng:.4f}_lt_0.05"})
+                    continue
+            except Exception as exc:
+                isolated.append({"instId": inst_id, "base": base, "reason": f"guard_err:{type(exc).__name__}"})
+                continue
+        kept.append(u)
+    return kept, isolated
+
+
 def check_shared_daily_pnl(client: OkxClient, ts_now: int) -> Tuple[bool, float, Dict[str, Any]]:
     d_start = taipei_day_start_ms(ts_now)
     day_pnl = 0.0
@@ -524,7 +575,7 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
                 continue
             a_side = str(a.get("side") or "").lower()
             a_pos_side = str(a.get("posSide") or "net").lower()
-            if a_side and a_side != expect_close_side:
+            if a_side != expect_close_side:
                 continue
             if p_side in ("long", "short") and a_pos_side not in ("", "net", p_side):
                 continue
@@ -648,7 +699,7 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
     if inst_res.get("code") != "0":
         out["status"] = "HALT_UNIVERSE_FETCH_FAILED"
         return out
-    universe = [
+    raw_universe = [
         u for u in (inst_res.get("data") or [])
         if u.get("state") == "live"
         and u.get("settleCcy") == "USDT"
@@ -656,11 +707,14 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
         and ("instCategory" not in u or str(u.get("instCategory")) == "1")
         and u.get("instId", "").split("-")[0].upper() not in DEFAULT_EXCLUDED_BASES
     ]
+    universe, isolated_stables = stablecoin_guard(client, raw_universe, DEFAULT_EXCLUDED_BASES)
 
     avail_slots = GLOBAL_MAX_SLOTS - active_slots
     candidates = []
     scan_stats: Dict[str, Any] = {
         "universe_count": len(universe),
+        "isolated_stablecoins_count": len(isolated_stables),
+        "blocked_by_taipei_d1_60_count": 0,
         "active_slots": active_slots,
         "occupied_count": len(occupied),
         "scanned_ok": 0,
@@ -677,6 +731,10 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
             scan_stats["scanned_ok"] += 1
             sig = evaluate_is4_short_signal(c4)
             if sig:
+                d1_ts = fetch_taipei_d1_ts(client, inst)
+                if not check_taipei_d1_60(d1_ts, sig["signal_bt"]):
+                    scan_stats["blocked_by_taipei_d1_60_count"] += 1
+                    continue
                 plan = compute_is4_short_plan(sig["raw_entry_px"], u)
                 if plan:
                     candidates.append({"inst_id": inst, "spec": u, "sig": sig, "plan": plan, "sort_key": sig["sort_key"]})

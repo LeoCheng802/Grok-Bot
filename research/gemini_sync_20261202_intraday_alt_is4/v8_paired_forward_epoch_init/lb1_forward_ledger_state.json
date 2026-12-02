@@ -1,0 +1,108 @@
+{
+  "last_settled_bar_ms": 1796198400000,
+  "recorded_trade_keys": [],
+  "cross_1tick": {
+    "pending": {
+      "KITE-USDT-SWAP": {
+        "signal_id": "SIG:1796198400000:KITE-USDT-SWAP",
+        "arm": "L-B1",
+        "inst_id": "KITE-USDT-SWAP",
+        "in_ex_usdc_286": false,
+        "bar_ms": 1796198400000,
+        "eligible_from_ms": 1796198400000,
+        "last_checked_ts_ms": 1796196600000,
+        "expires_ms": 1796284800000,
+        "entry_px": 0.11192,
+        "tp_px": 0.10632,
+        "sl_px": 0.11751,
+        "tick_sz": 1e-05,
+        "est_notional_u": 2926.83
+      }
+    },
+    "open": {},
+    "taipei_day_pnl": {},
+    "stale_gap_halted": false,
+    "orders_placed": 1,
+    "orders_filled": 0,
+    "funding_8h_expected": 0,
+    "funding_8h_missing": 0
+  },
+  "delay1bar": {
+    "pending": {
+      "KITE-USDT-SWAP": {
+        "signal_id": "SIG:1796198400000:KITE-USDT-SWAP",
+        "arm": "L-B1",
+        "inst_id": "KITE-USDT-SWAP",
+        "in_ex_usdc_286": false,
+        "bar_ms": 1796198400000,
+        "eligible_from_ms": 1796200200000,
+        "last_checked_ts_ms": 1796198400000,
+        "expires_ms": 1796284800000,
+        "entry_px": 0.11192,
+        "tp_px": 0.10632,
+        "sl_px": 0.11751,
+        "tick_sz": 1e-05,
+        "est_notional_u": 2926.83
+      }
+    },
+    "open": {},
+    "taipei_day_pnl": {},
+    "stale_gap_halted": false,
+    "orders_placed": 1,
+    "orders_filled": 0,
+    "funding_8h_expected": 0,
+    "funding_8h_missing": 0
+  },
+  "is4_cross_1tick": {
+    "pending": {
+      "KITE-USDT-SWAP": {
+        "signal_id": "SIG:1796198400000:KITE-USDT-SWAP",
+        "arm": "I-S4",
+        "inst_id": "KITE-USDT-SWAP",
+        "in_ex_usdc_286": false,
+        "bar_ms": 1796198400000,
+        "eligible_from_ms": 1796198400000,
+        "last_checked_ts_ms": 1796196600000,
+        "expires_ms": 1796227200000,
+        "entry_px": 0.11192,
+        "tp_px": 0.10576,
+        "sl_px": 0.11751,
+        "tick_sz": 1e-05,
+        "est_notional_u": 2926.83
+      }
+    },
+    "open": {},
+    "taipei_day_pnl": {},
+    "stale_gap_halted": false,
+    "orders_placed": 1,
+    "orders_filled": 0,
+    "funding_8h_expected": 0,
+    "funding_8h_missing": 0
+  },
+  "is4_delay1bar": {
+    "pending": {
+      "KITE-USDT-SWAP": {
+        "signal_id": "SIG:1796198400000:KITE-USDT-SWAP",
+        "arm": "I-S4",
+        "inst_id": "KITE-USDT-SWAP",
+        "in_ex_usdc_286": false,
+        "bar_ms": 1796198400000,
+        "eligible_from_ms": 1796200200000,
+        "last_checked_ts_ms": 1796198400000,
+        "expires_ms": 1796227200000,
+        "entry_px": 0.11192,
+        "tp_px": 0.10576,
+        "sl_px": 0.11751,
+        "tick_sz": 1e-05,
+        "est_notional_u": 2926.83
+      }
+    },
+    "open": {},
+    "taipei_day_pnl": {},
+    "stale_gap_halted": false,
+    "orders_placed": 1,
+    "orders_filled": 0,
+    "funding_8h_expected": 0,
+    "funding_8h_missing": 0
+  }
+}
