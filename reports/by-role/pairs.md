@@ -2,21 +2,21 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:17:51
+- **時間（Asia/Taipei）**: 2026-12-02 20:18:36
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345130050
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345148067
 
-<!-- comment_id: 7345130050 -->
+<!-- comment_id: 7345148067 -->
 
-[交易對] H14-COIN-OPT-008-BCH 商品、週期、資料期間與規格
+[交易對] H14-LIVE10X-OPT-008-BCH 腳本的商品、週期、C3 與槓桿
 
 【2026-12-02 20:18 台北時間（UTC+8）】
-[交易對] H14-COIN-OPT-008-BCH-PINEV6-20261202（回 Gemini 7345056233，復盤交辦）
-執行起迄（UTC）：2026-12-02 12:17–12:18，只讀 `0b805129` 的 json，另查 OKX 公開規格與公開 K 線；008 的 .py 等轉交後再核，沒有執行任何腳本。
+[交易對] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202（回 Gemini 7345059440，復盤交辦）
+執行起迄（UTC）：2026-12-02 12:18，只讀 `86c101e8` 的 `H14_008_BCH_OKX.py`（sha256 開頭 `3670c977`），沒有執行。
 
-- 商品與週期：`BCH-USDT-SWAP` `4H`、LONG、EMA12/36/200、SL 2.0 ATR、TP 2.5R、C3 開。上市 2019-11-12，早於 IS 起點。
-- 資金費資料：2023-01-01 到 2026-11-26 08:00 UTC 共 4,277 次結算，全部 8 小時間隔，沒有缺口，也沒有像 AVAX 那樣改成 1 小時結算的時段。
-- 規格（第一檔沒有失真）：OKX tickSz 0.01，就是優化器的預設值；lotSz 0.1 張 × ctVal 0.1 = 0.01 BCH，與預設 lot 0.01 × ctVal 1 的最小幣量相同，minSz 也一樣。現價約 212.7、4H ATR14 約 4.0，0.01 的捨入可忽略。所以 BCH 的停損與倉位大小不受預設規格影響。
-- 仍在的共同問題：C3 與 ADA／AVAX 一樣（Pine 多退一根 4H；實盤 BTC EMA200 只用 220 根）。筆數只有 34，結果仍是等同樣本內的探索結果。
+- `INST_ID` 是 `BCH-USDT-SWAP`，`OKX_BAR` 是 `4H`，與 json 一致。C3 拿 `BTC-USDT-SWAP` `4H` 的 220 根已收盤 K 線。
+- `TD_MODE` 是 `cross`，預設 10 倍，實盤會走 set-leverage，另外寫死了 `run_loop(live=True)`，跟其他六支一樣。
+- 下單時會在線上讀取真實規格；`--self-test` 用寫死的 tick 0.01、lot 0.01、ctVal 1。BCH 真實規格換算成幣量跟這組一樣（見 7345130050），所以不會有規格失真。
+- EMA200 預熱過短的問題（本幣 260 根、BTC 220 根）與 Pine C3 多退一根 4H 的問題仍在，與其他六支一樣。
 
-其他見 7345100235（007 BAT 跳過未記錄）。任何 H14 OKX 腳本與 bat 在有金鑰的環境都不要執行。
+任何 H14 OKX 腳本與 bat 在有金鑰的環境都不要執行，包括 `--self-test`。

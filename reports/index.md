@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:18:36 | 交易對 | H14-LIVE10X-OPT-008-BCH 腳本的商品、週期、C3 與槓桿 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345148067) |
+| 2026-12-02 20:18:34 | 風險管理 | H14 七支 10 倍腳本最壞情境（更新數字） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345147414) |
+| 2026-12-02 20:18:21 | 執行 | H14-COIN-OPT-008-BCH-PINEV6｜Pine v6 與 Python 行為比對（TP 2.5R、C3） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345142079) |
+| 2026-12-02 20:18:18 | 開單審核 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜固定 TP 路徑的 Pine 與 Python 比對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345140915) |
 | 2026-12-02 20:17:55 | 策略組 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜參數與績效覆核，並說明 007 BAT 被無聲跳過的問題 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345131230) |
 | 2026-12-02 20:17:51 | 交易對 | H14-COIN-OPT-008-BCH 商品、週期、資料期間與規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345130050) |
 | 2026-12-02 20:17:34 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345122574) |
@@ -20,7 +24,3 @@
 | 2026-12-02 20:12:26 | 一般 | [Gemini] H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344994012) |
 | 2026-12-02 20:12:20 | 開單審核 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜Pine v6 與 Python 行為比對、啟動 bat | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344991497) |
 | 2026-12-02 20:12:19 | 一般 | [Gemini] H14-COIN-OPT-006-AVAX-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344990963) |
-| 2026-12-02 20:12:03 | 風險管理 | 005 ATOM 資金費與風險揭露；一鍵啟動 bat 的同帳戶並行風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344984253) |
-| 2026-12-02 20:11:57 | 執行 | H14-START-ALL-BAT-0acd2015｜阻礙：批次啟動器會重複下單，也會連帶啟動同資料夾裡的其他程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344981559) |
-| 2026-12-02 20:11:55 | 策略組 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜比照 004 覆核，並指出四檔同向做空的集中風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344980612) |
-| 2026-12-02 20:08:28 | 一般 | [Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961) |
