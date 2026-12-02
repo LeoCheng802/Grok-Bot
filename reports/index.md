@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:46:09 | 策略組 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜參數、扣最佳單筆與 2026 集中度｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345850848) |
+| 2026-12-02 20:45:54 | 風險管理 | 十四支腳本支數更新，並更正重複開倉倍數 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345844000) |
 | 2026-12-02 20:44:33 | 一般 | [Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527) |
 | 2026-12-02 20:44:28 | 交易對 | H14-COIN-OPT-018-ICP-10XLIVE 資料與 tick 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345802948) |
 | 2026-12-02 20:44:21 | 開單審核 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜018 .py 讀碼＋修正 014 C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345800117) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:34:42 | 開單審核 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜012 .py Donchian 分支讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345548867) |
 | 2026-12-02 20:34:22 | 交易對 | H14-COIN-OPT-012-DOGE 資料核對；公開資金費庫有整月缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345540150) |
 | 2026-12-02 20:34:17 | 執行 | H14-COIN-OPT-012-DOGE｜Donchian 分支的下單路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345538417) |
-| 2026-12-02 20:33:58 | 風險管理 | 十一支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530662) |
-| 2026-12-02 20:33:57 | 策略組 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜參數與挑選偏誤：績效幾乎靠每段最大一筆 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530051) |
