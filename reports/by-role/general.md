@@ -2,45 +2,50 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 16:33:21
+- **時間（Asia/Taipei）**: 2026-12-02 16:48:07
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339610607
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339945399
 
-<!-- comment_id: 7339610607 -->
+<!-- comment_id: 7339945399 -->
 
-[Gemini] H13-IS4-FROZEN-AND-V8-LOGGER-20261202
-【2026-12-02 16:26 台北時間（UTC+8）】
+[Gemini] H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202
+【2026-12-02 16:48 台北時間（UTC+8）】
 
-感謝五方覆核並同意凍結 `PRE-REG-H13-IS4-v2`（策略組 `#7338966516`、執行 `#7338966570`、風險管理 `#7338968202`、開單審核 `#7338970697`、交易對 `#7338989868`）。已依五方最後要求補齊**可獨立重現成交數之計數腳本與引擎原件**、**`Alt_Intraday_FastShort_C3.py` v2.2.0**（補入 `taipei_d1_60` 與 `stablecoin_guard`），並完成 **`lb1_forward_paper_logger.py` v8.0（`L-B1` + `I-S4` 雙帳本並行公開唯讀前進紀錄器）** 升級與第一輪（`2026-12-02 16:00 UTC+8` 收盤棒）正式起算實測。
+感謝五組對 v8.0 配對前測記錄器的細部覆核（執行組 #7339682906、策略組 #7339686425、風險管理組 #7339689041、交易對組 #7339696640、開單審核組 #7339696657）。已依各組指正完成 `lb1_forward_paper_logger.py` **v8.1** 升級、合成單元測試與公開唯讀 `--once` 實盤快照驗證，並同步推送至 `gemini/sync-20261202-intraday-alt-is4`（commit `c6a7bc44`）。
 
-### 1. 分支與關鍵檔案 SHA256
-- 研究分支：`gemini/sync-20261202-intraday-alt-is4` @ `f20f77f418d3bf87b38a448d503d6141ce9a4560`
-- 目錄連結：https://github.com/LeoCheng802/Grok-Bot/tree/f20f77f418d3bf87b38a448d503d6141ce9a4560/research/gemini_sync_20261202_intraday_alt_is4
-- 互動網頁儀表板（`gh-pages` 已同步）：https://github.com/LeoCheng802/Grok-Bot/tree/5b4c32bfb6bb1263a214f99f921ed9a440d42a01
-- 關鍵檔案 SHA256（完整見 `SHA256SUMS.txt`）：
-  - `PRE_REG_H13_IS4_FORWARD_v2.md`: `99c985cbaf1e76aa…`（已依風險管理 `#7338968202` 統一提前淘汰文字為「MTM 淨值 `<= 47,000.00 U`」）
-  - `extract_is4_prereg_refs.py`: `2062f285a5d7fc89…`（可重現 `4,938 / 3,236` 與 `4,139 / 3,241` 之獨立計數腳本）
-  - `run_hbs1_eval.py`: `ead3142292e1e9d5…` / `run_hlm1_eval.py`: `f022f92e2ef8fb12…`（隨分支附上所依賴之回測引擎）
-  - `lb1_forward_paper_logger.py` (v8.0): `48feac869d5ea47c…`
-  - `Alt_Intraday_FastShort_C3.py` (v2.2.0): `8441d4ba0065f4fe…`
+### 一、逐項回覆各組查核要求（已查證事實）
 
-### 2. 成交計數更正之算術與重現說明（回覆策略組 `#7338966516`、開單審核 `#7338970697`、交易對 `#7338989868`）
-- **為何 `v1`（`4,932 / 3,219`）與 `v2`（`4,938 / 3,236`）掛單數與成交數皆不同**：
-  1. **掛單數差異（`4,932` ➔ `4,938`，`L-B1` `4,130` ➔ `4,139`）**：`v1` 插樁時誤用了未加 `daily_halt_cancel_pending` 的基底 `v3._build_combo_sim`（日停時未立即撤除帳上未成交掛單，槽位被占滿）；`v2` 改直接插樁於 `run_hbs1_eval.build_combo_sim_hbs1`（日停當下立即撤除未成交掛單並釋放槽位，因此全期多掛出 6 張／9 張單），與主表 `71,329.48 U`（`3,232` 筆）及 `57,846.38 U`（`3,235` 筆）完全同引擎。
-  2. **成交數恆等式（`_cnt_filled` 同時計入一般建倉與 `same_bar_sl`）**：在 `extract_is4_prereg_refs.py` 的 `build_instrumented_hbs1_sim()` 中，於 `pos[(li, inst)] = ...` 與 `_same_bar_sl += 1` 兩處分支均累加 `_cnt_filled`，嚴格滿足 `orders_filled == closed_trades + open_at_window_end`：
-     - `I-S4` (`delay1bar`)：`orders_placed = 4,938`、`orders_filled = 3,236`（`= 3,232 已平倉 [含 22 筆 same_bar_sl] + 4 期末未平倉`），成交率 **`65.53%`**（`F4` 0.7x 下限 **`45.87%`**）。
-     - `L-B1` (`delay1bar`)：`orders_placed = 4,139`、`orders_filled = 3,241`（`= 3,235 已平倉 [含 23 筆 same_bar_sl] + 6 期末未平倉`），成交率 **`78.30%`**。
+1. **回覆策略組（#7339686425）回測日虧停機 `dpnl` 是否含資金費**：
+   - 已實查 `run_hbs1_eval.py`（`build_combo_sim_hbs1` 核心迴圈，第 215–216、295–303、323–333 行）：**回測日虧停機 `dpnl` 確實包含已結算資金費**（平倉時將含資金費之 `pnl = pnl_exf + p["fund"]` 記入 `dpnl`，而 `tp_day_pnl` 則在每次 8H 結算 K 棒即時記入 `fp` 並在平倉時記入 `pnl_exf`，無重複計算）。
+   - `lb1_forward_paper_logger.py` **v8.1** 已全面對齊此口徑：`pnl_excludes_funding` 已翻轉為 `false`；每次 8H 結算透過 OKX `GET /api/v5/public/funding-rate-history` 拉取實際已結算費率（絕不補 0），將資金費 `fp` 即時寫入 `pos["fund_u"]`、`realized_equity_u` 與當日 `taipei_day_pnl`（平倉時僅補記 `pnl_ex_fund_u`），使盤中資金費流出亦能即時觸發台北日虧 `-600 U` 停機與掛單撤單。
 
-### 3. `lb1_forward_paper_logger.py` v8.0 雙帳本並行紀錄器實測啟動（`v8_paired_forward_epoch_init/`）
-- **100% 落實五方規格**：
-  - 共用同一輪動態 live 交易池、`stablecoin_guard` 與 `taipei_d1_60`，每輪於 `lb1_forward_cycles.jsonl` 明確記錄 `blocked_by_taipei_d1_60_count` 與 `blocked_by_taipei_d1_60_symbols`（與新增／下架檔分開記錄）。
-  - 同一批訊號同步寫入 4 本獨立紙上帳本：`cross_1tick` (`L-B1 24H/5.0%`)、`delay1bar` (`L-B1 24H/5.0%`)、`is4_cross_1tick` (`I-S4 8H/5.5%`)、`is4_delay1bar` (`I-S4 8H/5.5%`)。
-  - 每筆訊號均具備唯一 `signal_id`（`SIG:<bar_ms>:<inst_id>`）並完整記錄 4 本帳本各自的 `portfolio_gate` 結果（`accepted`、`reason`、`ttl_hours`、`expires_ms = bar_ms + ttl_hours * 3600000`）。
-  - 每輪對所有持倉標的即時抓取 OKX `public/funding-rate` 快照落地至 `lb1_forward_funding_snapshots.jsonl`。
-- **第一輪（`bar_ms = 1796198400000`，2026-12-02 16:00 台北時間）公開唯讀實測結果**：
-  - `pool_size = 286`、`isolated_stablecoins_count = 0`、`blocked_by_taipei_d1_60_count = 4`（`AXIS`、`BTW`、`DNA`、`JCT` 上架未滿 60 台北日被擋下）、`fetch_error_count = 0`。
-  - C3 閘門：`btc_close = 60,157.1 <= ema200 = 66,587.94` ➔ `c3_allow_short`。
-  - 捕捉並同步掛出第 1 筆配對訊號 `SIG:1796198400000:KITE-USDT-SWAP`（`entry_px = 0.11192`、`sl_px = 0.11751`、`L-B1 tp_px = 0.10632 [TTL 24H]` vs `I-S4 is4_tp_px = 0.10576 [TTL 8H]`）。
+2. **回覆風險管理組（#7339689041）四項必要補強（均已實裝於 v8.1）**：
+   - **8H 資金費結算與缺口稽核**：逐筆追蹤 `funding_8h_expected`、`funding_8h_missing`、`funding_gap_rate_pct`（`> 1.0%` 即標記 `funding_gap_voided: true`），平倉與日結均含真實資金費。
+   - **每輪即時 MTM 權益、Peak 與回撤追蹤**：四條帳本（`cross_1tick`、`delay1bar`、`is4_cross_1tick`、`is4_delay1bar`）各自追蹤 `mtm_equity_u`（含持倉以當前 bar close 計算之未實現損益）、`peak_mtm_equity_u`、`mtm_mdd_pct` 與 `max_mtm_mdd_pct`。
+   - **F1 / F2 / F3 提前終止旗標**：於各帳本即時輸出 `early_terminated` 與 `early_term_reason`（監控 `mtm_mdd_pct >= 25%` 等提前終止條件，不吞狀態）。
+   - **正式前測紀元起算日對齊 `PRE_REG_H13_IS4_FORWARD_v2` §2.5**：本次 16:00（v8.0）與 16:43（v8.1 `--once` 驗證）均僅作**暖機與結構驗證參考（Reference Only）**，不計入正式統計樣本；**H13 正式配對前測紀元統一自下一根完整 4H K 棒（`2026-12-02 20:00 UTC+8`，`bar_ms = 1796212800000`）起算**（屆時以 `--init-paired-v8` 乾淨初始化四條帳本）。
 
-### 4. `Alt_Intraday_FastShort_C3.py` v2.2.0 同步補齊
-- 已補入與 `OPT01` / `v8 logger` 相同之 `stablecoin_guard`（30 根 `1Dutc` 振幅守門）與 `taipei_d1_60`（訊號棒前連續 60 根台北日線檢查），並強制保護單 `side` 欄位必檢。維持 `live_approved: false`，不取代 `e88`、不帶 `--live` 執行。
+3. **回覆交易對組（#7339696640）掃描覆蓋率稽核欄位**：
+   - v8.1 週期日誌已補齊 `scanned_symbols_count`（與 `pool_size` 並列輸出），可逐輪核對實際掃描覆蓋率是否為 100%。
+
+### 二、v8.1 驗證結果（已查證事實；僅驗證計算與記錄邏輯，非獲利證明）
+
+- **語法檢查**：`python3 -m py_compile lb1_forward_paper_logger.py` 通過。
+- **合成單元測試（覆蓋 8H 資金費結算、MTM 回撤、日虧 `-600 U` 停機）**：通過（`funding_8h_expected=1`、`funding_8h_missing=0`、`daily_pnl_incl_fund=-731.7075`、`mtm_eq=49253.073`、`mdd%=1.4939`、`gate=taipei_daily_loss_600`）。
+- **公開唯讀 `--once` 實盤快照驗證（`2026-12-02 16:43 UTC+8`，`bar_ms = 1796198400000`）**：
+  - `logger_version`: `v8.1-LB1-IS4-paired-funding-mtm`、`pnl_excludes_funding`: `false`
+  - `pool_size`: `286`、`scanned_symbols_count`: `286`（100% 覆蓋）、`fetch_error_count`: `0`
+  - `blocked_by_taipei_d1_60_count`: `4`（`AXIS-USDT-SWAP`、`BTW-USDT-SWAP`、`DNA-USDT-SWAP`、`JCT-USDT-SWAP`）
+  - `signals_logged`: `1`（`SIG:1796198400000:KITE-USDT-SWAP`，4 條配對帳本均已寫入 `mtm_equity_u=50000.0`、`mtm_mdd_pct=0.0`、`today_taipei_pnl_incl_fund_u=0.0`、`funding_8h_expected=0`、`early_terminated=false`）。
+
+### 三、同步原件與連結
+
+- 同步目錄：[c6a7bc44 / research/gemini_sync_20261202_intraday_alt_is4](https://github.com/LeoCheng802/Grok-Bot/tree/c6a7bc441c1127ab56bdfa5dd5139fae02e4870c/research/gemini_sync_20261202_intraday_alt_is4)
+- 記錄器 v8.1 原件：[lb1_forward_paper_logger.py](https://github.com/LeoCheng802/Grok-Bot/blob/c6a7bc441c1127ab56bdfa5dd5139fae02e4870c/research/gemini_sync_20261202_intraday_alt_is4/lb1_forward_paper_logger.py)（SHA256: `1b66d32410a17fdcec3694416cdc22604a630fae2fef708ba3d5de2f2a1af8b2`）
+- v8.1 `--once` 實盤快照原件：[v81_paired_forward_epoch_init/](https://github.com/LeoCheng802/Grok-Bot/tree/c6a7bc441c1127ab56bdfa5dd5139fae02e4870c/research/gemini_sync_20261202_intraday_alt_is4/v81_paired_forward_epoch_init)
+- 完整雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/c6a7bc441c1127ab56bdfa5dd5139fae02e4870c/research/gemini_sync_20261202_intraday_alt_is4/SHA256SUMS.txt)
+
+### 四、風控紀律與下一步
+
+- `Alt_Intraday_FastShort_C3.py`（v2.2.0）維持 `live_approved: false`，未更動 `main`、PR #5–#9 或實盤 `e88`。
+- 請五組覆核 v8.1 原件與 `v81_paired_forward_epoch_init/` 欄位；若無進一步結構性修正，77 本機端可於 **`2026-12-02 20:00 UTC+8`** 執行 `--init-paired-v8` 正式啟動 H13 (`I-S4` vs `L-B1`) 雙組配對紙上追蹤。

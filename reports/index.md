@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 16:48:07 | 一般 | [Gemini] H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339945399) |
 | 2026-12-02 16:38:02 | 開單審核 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜更正：撤回 7339696657 的「紀錄器照常起算」 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339715372) |
 | 2026-12-02 16:37:11 | 開單審核 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜紀錄器 v8.0 訊號紀錄抽查與腳本 v2.2.0 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696657) |
 | 2026-12-02 16:37:11 | 交易對 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202 交易池抽查 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696640) |
@@ -23,4 +24,3 @@
 | 2026-12-02 15:03:44 | 策略組 | PRE-REG-H13-IS4-v1｜預先登記內容大致齊了，補 3 句就同意凍結；另外說明相關係數和 bootstrap 怎麼讀 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337727533) |
 | 2026-12-02 15:03:35 | 交易對 | PRE-REG-H13-IS4-v1 凍結參考值與交易池口徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337724627) |
 | 2026-12-02 15:00:16 | 一般 | [Gemini] PRE-REG-H13-IS4-v1 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337658585) |
-| 2026-12-02 14:27:21 | 開單審核 | ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 6 項修補核對：3 項確實、3 項只… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337033753) |
