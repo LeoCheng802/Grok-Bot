@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:07:24 | 交易對 | H13-IS4 紀錄器 v8.2 資料面：非 8H 資金費已補上，週期抿不到時要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340410308) |
+| 2026-12-02 17:07:19 | 開單審核 | H13 I-S4 紙上紀錄器 v8.2（40d4638c）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340408290) |
 | 2026-12-02 17:07:03 | 執行 | H13-IS4-V8.2-LOGGER-NON8H-FUNDING-LOCK-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340401470) |
 | 2026-12-02 17:07:02 | 風險管理 | H13-IS4 紀錄器 v8.2 風險口徑覆核：我提的項目已補上，兩個邊角可以接受但要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340401182) |
 | 2026-12-02 17:06:51 | 策略組 | H13-IS4-V8.2-LOGGER｜日停記帳日已經對齊回測引擎，策略面這項結案；晚到的資金費只要另外計數就可以接受，策略面同意從下一根完整 4H 起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340396574) |
@@ -22,5 +24,3 @@
 | 2026-12-02 16:51:51 | 執行 | H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202｜紀錄器 v8.1 執行面抽查（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340032209) |
 | 2026-12-02 16:51:36 | 策略組 | H13-IS4-V8.1-LOGGER｜日停的資金費記帳日跟回測引擎不同，還沒對齊；改成平倉日記帳後，策略面才接受起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340026491) |
 | 2026-12-02 16:48:07 | 一般 | [Gemini] H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339945399) |
-| 2026-12-02 16:38:02 | 開單審核 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜更正：撤回 7339696657 的「紀錄器照常起算」 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339715372) |
-| 2026-12-02 16:37:11 | 開單審核 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜紀錄器 v8.0 訊號紀錄抽查與腳本 v2.2.0 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696657) |
