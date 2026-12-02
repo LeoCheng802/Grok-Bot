@@ -887,6 +887,70 @@ def run_patrol(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
     return out
 
 
+def format_cycle_summary_zh(res: Dict[str, Any]) -> str:
+    """將整串英文 JSON 執行結果轉為簡潔易讀的繁體中文摘要。"""
+    mode_zh = "實盤交易" if res.get("mode") == "LIVE" else "唯讀檢查"
+    pos_zh = "雙向持倉" if res.get("pos_mode") == "long_short_mode" else ("單向持倉" if res.get("pos_mode") == "net_mode" else "未登入")
+    dp = (res.get("daily_pnl") or {}).get("daily_pnl_u", "N/A")
+    lim = (res.get("daily_pnl") or {}).get("limit_u", -DAILY_LOSS_LIMIT_U)
+
+    c3 = res.get("c3_regime") or {}
+    btc_c = c3.get("btc_close", "-")
+    btc_e = c3.get("btc_ema200", "-")
+    leg = c3.get("active_leg")
+    leg_zh = "L-B1 空單腿（BTC <= EMA200）" if leg == "short" else ("H-LC1 多單腿（BTC > EMA200）" if leg == "long" else f"未就緒 ({c3.get('reason', '-')})")
+
+    ss = res.get("scan_stats") or {}
+    u_cnt = ss.get("universe_count", 0)
+    s_ok = ss.get("scanned_ok", 0)
+    occ = ss.get("occupied_count", 0)
+    slots = ss.get("active_slots", 0)
+    errs = ss.get("fetch_errors", 0)
+
+    tmo = res.get("timeouts") or {}
+    c72 = tmo.get("hlc1_72h_closed", 0)
+    c24 = tmo.get("lb1_24h_cancelled", 0)
+
+    cand = res.get("candidates_found", 0)
+    sel = res.get("selected_count", 0)
+    st = str(res.get("status") or "")
+    st_map = {
+        "LIVE_EXECUTED_SHORT": "實盤空單腿掃描完成",
+        "LIVE_EXECUTED_LONG": "實盤多單腿掃描完成",
+        "DRY_RUN_ACTIVE_LEG_SHORT": "唯讀空單腿掃描完成",
+        "DRY_RUN_ACTIVE_LEG_LONG": "唯讀多單腿掃描完成",
+        "SHARED_SLOTS_FULL_12": "共用 12 槽位已滿（暫停新開倉）",
+        "HALT_SHARED_DAILY_LOSS_600U": "觸發日虧損 -600 U 熔斷（已撤未成交單並停開新倉）",
+        "HALT_C3_BTC_WARMUP_SHORT": "BTC 4H 歷史 K 線不足 1,600 根（暫停）",
+    }
+    st_zh = st_map.get(st, st)
+
+    lines = [
+        f"【掃描摘要】模式：{mode_zh}（{pos_zh}）｜狀態：{st_zh}",
+        f"  ├─ 帳戶風控：今日已實現損益 {dp} U（熔斷線 {lim} U）｜共用槽位 {slots}/{GLOBAL_MAX_SLOTS}（已占用標的 {occ} 檔）｜72H平倉 {c72} 筆｜24H撤單 {c24} 筆",
+        f"  ├─ C3 閘門 ：BTC 4H 收盤 {btc_c} / EMA200 {btc_e} ➔ 啟動【{leg_zh}】",
+        f"  └─ 市場掃描：共 {u_cnt} 檔加密合約｜成功掃描 {s_ok} 檔（扣除已占用 {occ} 檔，錯誤 {errs} 檔）｜新訊號 {cand} 檔｜本輪選入 {sel} 檔",
+    ]
+    previews = res.get("selected_preview") or []
+    execs = {x.get("inst_id"): x for x in (res.get("executed") or []) if isinstance(x, dict)}
+    for item in previews:
+        inst = item.get("inst_id", "")
+        side_zh = "空單" if item.get("side") == "short" else "多單"
+        p = item.get("plan") or {}
+        ep = p.get("entry_px_str", "市價")
+        sl = p.get("sl_px_str", "-")
+        tp = p.get("tp_px_str", "無(72H平倉)")
+        sz = p.get("sz_str", "-")
+        nom = p.get("notional_u", "-")
+        ex = execs.get(inst)
+        if ex:
+            ex_str = "下單成功" if ex.get("ok") else f"下單失敗 ({ex.get('sMsg') or ex.get('reason') or ex.get('sCode')})"
+            lines.append(f"      • {inst} [{item.get('leg')} {side_zh}] 進場 {ep}｜停損 {sl}｜止盈 {tp}｜張數 {sz}（約 {nom} U）➔ {ex_str}")
+        else:
+            lines.append(f"      • {inst} [{item.get('leg')} {side_zh}] 進場 {ep}｜停損 {sl}｜止盈 {tp}｜張數 {sz}（約 {nom} U）")
+    return "\n".join(lines)
+
+
 def format_countdown(ms_left: int) -> str:
     sec = max(0, int(ms_left // 1000))
     h, rem = divmod(sec, 3600)
@@ -913,7 +977,9 @@ def run_daemon_loop(client: OkxClient, dry_run: bool, poll_sec: int = 60, patrol
                     if startup_scan_pending:
                         log("開始執行啟動後第一輪 4H 掃描...")
                     res = run_cycle(client, dry_run=dry_run)
-                    log(json.dumps(res, ensure_ascii=False, default=str))
+                    log(json.dumps(res, ensure_ascii=False, default=str), console=False)
+                    for line in format_cycle_summary_zh(res).splitlines():
+                        log(line)
                     st = str(res.get("status") or "")
                     if st.startswith(("LIVE_EXECUTED_", "DRY_RUN_ACTIVE_LEG_", "SHARED_SLOTS_FULL_", "HALT_SHARED_DAILY_LOSS_")):
                         startup_scan_pending = False
@@ -933,7 +999,8 @@ def run_daemon_loop(client: OkxClient, dry_run: bool, poll_sec: int = 60, patrol
                     dp = (p_res.get("daily_pnl") or {}).get("daily_pnl_u", "N/A")
                     slots = f"{p_res.get('active_slots', '-')}/{p_res.get('max_slots', GLOBAL_MAX_SLOTS)}"
                     tmo = p_res.get("timeouts") or {}
-                    log(f"巡檢｜{p_res.get('status')}｜槽位 {slots}｜日損益 {dp} U｜72H平倉 {tmo.get('hlc1_72h_closed', 0)}｜24H撤單 {tmo.get('lb1_24h_cancelled', 0)}｜距下次 4H 掃描 {next_cd}")
+                    p_st_zh = "正常" if p_res.get("status") == "PATROL_OK" else p_res.get("status")
+                    log(f"【定時巡檢】狀態：{p_st_zh}｜共用槽位 {slots}｜今日損益 {dp} U｜72H到時平倉 {tmo.get('hlc1_72h_closed', 0)} 筆｜24H逾時撤單 {tmo.get('lb1_24h_cancelled', 0)} 筆｜距下次 4H 掃描 {next_cd}")
                 except Exception as e:
                     log(f"巡檢異常（將於下次輪詢重試）：{e}")
             time.sleep(max(5, int(poll_sec)))
@@ -966,7 +1033,9 @@ def main(argv=None) -> int:
             return run_daemon_loop(client, dry_run=not is_live, poll_sec=args.poll_sec, patrol_sec=args.patrol_sec)
         log(f"Combo L-B1+H-LC1 啟動｜{'實盤交易（單次）' if is_live else '唯讀檢查（單次）'}")
         res = run_cycle(client, dry_run=not is_live)
-        log(json.dumps(res, ensure_ascii=False, default=str))
+        log(json.dumps(res, ensure_ascii=False, default=str), console=False)
+        for line in format_cycle_summary_zh(res).splitlines():
+            log(line)
     return 0
 
 
