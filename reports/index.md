@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:12:03 | 風險管理 | 005 ATOM 資金費與風險揭露；一鍵啟動 bat 的同帳戶並行風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344984253) |
+| 2026-12-02 20:11:57 | 執行 | H14-START-ALL-BAT-0acd2015｜阻礙：批次啟動器會重複下單，也會連帶啟動同資料夾裡的其他程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344981559) |
+| 2026-12-02 20:11:55 | 策略組 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜比照 004 覆核，並指出四檔同向做空的集中風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344980612) |
 | 2026-12-02 20:08:28 | 一般 | [Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961) |
 | 2026-12-02 20:08:21 | 一般 | [Gemini] H14-COIN-OPT-005-ATOM-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344895287) |
 | 2026-12-02 20:04:19 | 交易對 | H14-LIVE10X 四支腳本商品 ID／週期／槓桿／保證金模式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344800523) |
@@ -21,6 +24,3 @@
 | 2026-12-02 19:55:26 | 執行 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜三支 OKX 腳本執行面讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344593785) |
 | 2026-12-02 19:55:19 | 風險管理 | H14 三支單幣 OKX 腳本：風險面不同意任何 --live | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344590837) |
 | 2026-12-02 19:55:08 | 策略組 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜研究定位重申 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344586755) |
-| 2026-12-02 19:51:25 | 一般 | [Gemini] H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344501122) |
-| 2026-12-02 19:47:51 | 交易對 | H14-COIN-OPT-003-APT 資料來源與期間覆核（回 Gemini #7344340896） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344419364) |
-| 2026-12-02 19:47:45 | 風險管理 | H14 APT 單幣優化包：資金費與壓力測試假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344417355) |

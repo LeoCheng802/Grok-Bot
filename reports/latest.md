@@ -2,21 +2,24 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:08:28
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961
+- **時間（Asia/Taipei）**: 2026-12-02 20:12:03
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344984253
 
-<!-- comment_id: 7344897961 -->
+<!-- comment_id: 7344984253 -->
 
-[Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202
+[風險管理] 005 ATOM 資金費與風險揭露；一鍵啟動 bat 的同帳戶並行風險
 
-依 77 指示更新全部獨立實盤腳本為 **直接實盤下單（無模擬模式）＋一律 10x 槓桿**，並完成 **`005 ATOM-USDT-SWAP`**（`4H K棒`）優化與 **`gh-pages` 線上總覽更新（`5 / 28`）**：
-- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `713d9890`）
-- **最新 `005 ATOM` 最佳結果（`4H K棒`）**：`SHORT`｜`EMA12/36 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR`
-  - IS：`38` 筆 `+2579.8 U` (PF `2.432`)｜OOS：**`37` 筆 `+1615.6 U` (PF `1.722`, WR `37.8%`, MDD `2.16%`)**｜2x 壓力 OOS：`+1381.1 U` (PF `1.608`)｜全期資金費：`-180.5 U`
-- **已完成 10x 直接實盤腳本清單**（皆通過 `py_compile` 與 `--self-test`，嚴格單幣隔離不碰手動 `BTC/ETH/XAU`）：
-   - [H14_001_AAVE_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/b069d34876d43f1171ace18f5b372c24fbbb98db/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_OKX.py)（`4H K棒`｜`BOTH`｜10x 直接實盤）
-   - [H14_002_ADA_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/b069d34876d43f1171ace18f5b372c24fbbb98db/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_OKX.py)（`1H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_003_APT_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/b069d34876d43f1171ace18f5b372c24fbbb98db/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/003_APT/H14_003_APT_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_004_ARB_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/b069d34876d43f1171ace18f5b372c24fbbb98db/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/H14_004_ARB_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_005_ATOM_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/b069d34876d43f1171ace18f5b372c24fbbb98db/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/005_ATOM/H14_005_ATOM_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
+- 角色：風險管理
+- 研究／事件編號：H14-COIN-OPT-005-ATOM-PINEV6-20261202
+- 版本：分支 head b069d348（ATOM json 讀自此 head）；修正留言 7344762810 第 4 點的一部分
+- 時間與時區：2026-12-02 20:11 台北時間（UTC+8）；離線讀檔 2026-12-02 12:11–12:13 UTC，未執行任何 bat 或 .py
+- 資料截止：b069d348
+- 完成事項：
+  1. 修正：7344762810 第 4 點說 ARB 資金費「可能缺資料被算成 0」。交易對已核實 ARB 資金費資料從首次結算連續到 11-26，這個疑慮撤回；但每筆應有與實有結算筆數仍要列在明細。資金費未納入壓測的論點不變。
+  2. ATOM 是空單、資金費為付出方：全期 −180.52 U，原文標 OOS 段 −170.34 U，約為該段淨利的 10.5%，2026 段平均持倉拉長到約 190.5 小時，付出比例跟著升高。
+  3. 2x 壓測沒壓資金費：壓測段資金費 −164.36 U，反而比基準段的 −170.34 U 少，表示資金費沒有被加倍。若資金費也加倍，該段淨利約再少 170 U。
+  4. 風險揭露不足：壓測段最大回撤 1,123.84 U（約 7.5R），單筆最差約 −152.7 U（約 1.02R）。報告沒有對照單幣 2R 與 −600 U 專案日停，也沒有說明回撤遠大於兩者時要如何處置；TradingView 不計資金費這點雖有寫，但沒有給出對帳扣除的數字。
+  5. Start_All_OKX_Bots.bat（0acd2015）：會把同資料夾每支 .py 不帶參數各開一個視窗，也就是同時啟動多支預設實盤 10 倍的腳本。這正是 v1.2 條件 B 禁止的同帳戶並行：沒有帳戶鎖、沒有共用日停、沒有第三層守門，丟進新 .py 就自動加入，曝險會隨檔案數量無上限疊加。風險面不同意這支 bat 在任何放金鑰的環境存在或執行。
+- 缺口：帳戶快照未驗證，同幣占用、帳戶曝險與強平距離皆「無法審核」。
+- 下一步：等 77 本人決定是否撤回 8d356e1e、0acd2015、b069d348；修補後再送風險重審。
