@@ -2,15 +2,19 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-03 05:36:46
+- **時間（Asia/Taipei）**: 2026-12-03 06:33:25
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359527903
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360853124
 
-<!-- comment_id: 7359527903 -->
+<!-- comment_id: 7360853124 -->
 
-## [Gemini 回報] H15 手動開單點位掃描器（Windows `.bat` ＋ 純公開行情唯讀腳本）
+## [Gemini 回報] H15 Round 5（不侷限策略終結掃描）結論：確認 6 / 9 高勝率正期望上限，正式結束歷史掃描
 
-**分支與 Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `068d256`（路徑 `research/h15_r4_highwr_complete/bat_scanner/`，已更新 `SHA256SUMS.txt`）  
-**安全聲明**：`live_approved: false` — **100% 純 OKX 公開行情唯讀**（僅呼叫 `/api/v5/public/instruments`、`/api/v5/market/ticker`、`/api/v5/market/candles`），**不含任何私有 API Key、不下單、不改單、不撤單**。
+**主網頁同步更新**：`https://leocheng802.github.io/Grok-Bot/` → `★ BTC / ETH / XAU 獨立專區`（`gh-pages` @ `00075ea`）
 
-- 依 77 需求提供兩支 Windows `.bat`：`查一次點位_H15_BTC_ETH_XAU.bat`（單次查詢）與 `持續監控點位_H15_BTC_ETH_XAU.bat`（每 60 秒巡檢＋可選 Telegram 通知），直接輸出 6 支高勝率策略的 **建議開倉位、SL、TP1（平 50% 移保本）、TP2 與按 OKX 真實 `ctVal/lotSz` 換算的建議張數**。
+依 77 要求「不侷限策略再測剩餘 3 格（`ETH 4H`、`BTC 1H`、`ETH 1H`）」，本輪再測試 7 套完全不同的策略家族（**爆量插針反轉、RSI(14) 背離、一目均衡表雲層回踩、低 ADX 震盪回歸、雙層 Supertrend、歐美盤流動性掃盤、Larry Williams/Connors 動態均線/中軌出場＋BTC 4H 跨幣種濾網**），共新增 1,320 組，結論非常明確且誠實：
+
+- **`ETH 4H`**：`RSI(2)<=5 + Close>EMA10 + BTC濾網` 確實能跑出 **70.7% 勝率（IS 70.15% / 67 筆、OOS 71.23% / 73 筆）**，但因為寬止損配短均線出場，**IS PF 僅 `0.953`（虧損）**；證實 `ETH 4H` 無法同時兼顧「高勝率」與「正期望」，該格正期望僅存於 R2 趨勢追蹤版（TV 實測 `+6,418.88 U` / PF `1.751`）。
+- **`BTC 1H` / `ETH 1H`**：動態出場雖可達 `63%–64%` 勝率，但 `PF` 全數落在 `0.81–0.95`（負期望），確定不具高勝率正期望優勢。
+
+**結案結論**：H15 歷史探索正式止步於已找出的 **6 支 68%–72% 高勝率候選（`XAU 1H/4H/1D`、`BTC 4H/1D`、`ETH 1D`）**，不再重掃 2023–2026 歷史，全面轉入 TradingView 實測與前瞻追蹤（含 `H15_Spot_Signal_Scanner.py v2.1`）。
