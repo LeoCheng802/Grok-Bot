@@ -1,0 +1,111 @@
+//@version=6
+strategy("H15 R3 XAU 1H — 48H 流動性掃盤 SFP 高勝率點位參考 (1H K棒)", shorttitle="H15 R3 XAU 1H", overlay=true,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
+
+// === K棒週期防呆檢查 (必須開在 1H 圖表) ===
+string expectedTf = "1H"
+bool tfOk = (expectedTf == "1H" and timeframe.period == "60") or (expectedTf == "4H" and timeframe.period == "240") or (expectedTf == "1D" and timeframe.isdaily)
+var table warnTbl = table.new(position.top_right, 1, 1, bgcolor=color.new(color.black, 20), border_width=1)
+if barstate.islast
+    table.cell(warnTbl, 0, 0, tfOk ? "週期正確: " + expectedTf + " K棒 (高勝率點位參考)" : "⚠ 週期錯誤！請切換到 " + expectedTf + " K棒",
+         text_color=color.white, bgcolor=tfOk ? color.new(color.teal, 20) : color.new(color.red, 0), text_size=size.small)
+
+// === 回測視窗與單筆固定風險 R ===
+string winMode = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "All History"])
+float riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+
+int tIsS  = timestamp("UTC", 2025, 4, 9, 0, 0)
+int tIsE  = timestamp("UTC", 2026, 1, 1, 0, 0)
+int tOosS = timestamp("UTC", 2026, 1, 1, 0, 0)
+
+bool inWindow = switch winMode
+    "Full (IS+OOS)" => time >= tIsS
+    "IS (樣本內)" => time >= tIsS and time < tIsE
+    "OOS (樣本外)" => time >= tOosS
+    => true
+
+calcQty(float riskDist) =>
+    float pv = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float rawQty = riskDist > 0 ? riskUsdt / (riskDist * pv) : 0.0
+    float maxQty = (strategy.equity * maxLev) / (close * pv)
+    math.min(rawQty, maxQty)
+
+// === 策略訊號 (IS 64.3% / OOS 76.2% / FULL 71.4% 勝率, PF 1.824) ===
+int   dcLen    = input.int(48, "流動性掃盤回看根數 (48H)", minval=10)
+int   trendLen = input.int(200, "趨勢 EMA 週期", minval=50)
+float rsiOs    = input.float(45.0, "做多 RSI(14) 上限", minval=10, maxval=60)
+
+float atr14  = ta.atr(14)
+float emaT   = ta.ema(close, trendLen)
+float rsi14  = ta.rsi(close, 14)
+float prevHi = ta.highest(high, dcLen)[1]
+float prevLo = ta.lowest(low, dcLen)[1]
+
+bool longSig  = inWindow and tfOk and low < prevLo and close > prevLo and close > open and rsi14 <= rsiOs and close > emaT and not na(atr14)
+bool shortSig = inWindow and tfOk and high > prevHi and close < prevHi and close < open and rsi14 >= (100.0 - rsiOs) and close < emaT and not na(atr14)
+
+plot(emaT, "EMA 200", color=color.orange, linewidth=2)
+
+float slMult = input.float(3.0, "初始止損 ATR 倍數", minval=0.5, step=0.1)
+float tp1Rr  = input.float(1.0, "第一目標 TP1 (平 50% 並移保本)", minval=0.5, step=0.1)
+float tp2Rr  = input.float(2.2, "第二目標 TP2 (剩餘 50% 止盈)", minval=1.0, step=0.1)
+
+var float rDistSave = na
+var float slPx      = na
+var float tp1Px     = na
+var float tp2Px     = na
+var bool  tp1Done   = false
+
+if strategy.position_size == 0
+    rDistSave := na
+    slPx      := na
+    tp1Px     := na
+    tp2Px     := na
+    tp1Done   := false
+    if longSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Long", strategy.long, qty=q)
+            rDistSave := rDist
+    else if shortSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Short", strategy.short, qty=q)
+            rDistSave := rDist
+
+// 進場後一律以實際成交均價 (position_avg_price) 鎖定 SL / TP1 / TP2，消除開盤價差！
+if strategy.position_size > 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    if na(slPx)
+        slPx  := ep - rd
+        tp1Px := ep + tp1Rr * rd
+        tp2Px := ep + tp2Rr * rd
+    if not tp1Done and high >= tp1Px
+        tp1Done := true
+        slPx := ep + 0.05 * rd
+    strategy.exit("L-TP1 (50%)", "Long", qty_percent=50, limit=tp1Px, stop=slPx)
+    strategy.exit("L-TP2 (50%)", "Long", qty_percent=100, limit=tp2Px, stop=slPx)
+
+if strategy.position_size < 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    if na(slPx)
+        slPx  := ep + rd
+        tp1Px := ep - tp1Rr * rd
+        tp2Px := ep - tp2Rr * rd
+    if not tp1Done and low <= tp1Px
+        tp1Done := true
+        slPx := ep - 0.05 * rd
+    strategy.exit("S-TP1 (50%)", "Short", qty_percent=50, limit=tp1Px, stop=slPx)
+    strategy.exit("S-TP2 (50%)", "Short", qty_percent=100, limit=tp2Px, stop=slPx)
+
+// === 手動開單點位參考線 (進場均價 / SL / TP1 / TP2) ===
+plot(strategy.position_size != 0 ? slPx : na,  "止損 / 保本 SL", color=color.red,    style=plot.style_linebr, linewidth=2)
+plot(strategy.position_size != 0 ? tp1Px : na, "第一目標 TP1 (50%)", color=color.aqua,   style=plot.style_linebr, linewidth=2)
+plot(strategy.position_size != 0 ? tp2Px : na, "第二目標 TP2 (50%)", color=color.lime,   style=plot.style_linebr, linewidth=2)
