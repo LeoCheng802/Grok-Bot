@@ -61,7 +61,8 @@
         "SL": 75,
         "TP": 0
       }
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 1004
   },
   "BTC-USDT-SWAP|4H": {
     "status": "PASS_R3_HIGHWR_SNIPER",
@@ -409,7 +410,8 @@
           "eq": 52324.11
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 888
   },
   "BTC-USDT-SWAP|1Dutc": {
     "status": "PASS_R4_HIGHWR_SNIPER",
@@ -568,7 +570,8 @@
           "eq": 50550.65
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 1212
   },
   "ETH-USDT-SWAP|1H": {
     "status": "NO_HIGHWR_PASS",
@@ -631,7 +634,8 @@
         "SL": 71,
         "TP": 0
       }
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 1004
   },
   "ETH-USDT-SWAP|4H": {
     "status": "NO_HIGHWR_PASS",
@@ -694,7 +698,8 @@
         "SL": 54,
         "TP": 0
       }
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 1224
   },
   "ETH-USDT-SWAP|1Dutc": {
     "status": "PASS_R4_HIGHWR_SNIPER",
@@ -864,7 +869,8 @@
           "eq": 50776.77
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 1172
   },
   "XAU-USDT-SWAP|1H": {
     "status": "PASS_R3_HIGHWR_SNIPER",
@@ -1068,7 +1074,8 @@
           "eq": 51396.84
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 732
   },
   "XAU-USDT-SWAP|4H": {
     "status": "FROZEN_R1_TV_VERIFIED",
@@ -1256,13 +1263,14 @@
           "eq": 51170.36
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 553
   },
   "XAU-USDT-SWAP|1Dutc": {
     "status": "FROZEN_R1_TV_VERIFIED",
     "tested": 1,
     "best": {
-      "arch": "S5_EMA_RETEST",
+      "arch": "R1_FROZEN_XAU_1D_EXACT",
       "params": {
         "fast": 10,
         "slow": 30,
@@ -1275,44 +1283,44 @@
       "tp2_rr": 0.0,
       "IS": {
         "trades": 6,
-        "net_pnl": 437.19,
-        "pf": 3.773,
+        "net_pnl": 428.83,
+        "pf": 3.72,
         "wr_pct": 83.33,
         "wilson_lo": 43.65,
         "mdd_pct": 0.31,
         "mdd_u": 157.64,
-        "exp_r": 0.486
+        "exp_r": 0.476
       },
       "OOS": {
-        "trades": 20,
-        "net_pnl": 553.28,
-        "pf": 1.463,
-        "wr_pct": 65.0,
-        "wilson_lo": 43.29,
-        "mdd_pct": 1.32,
-        "mdd_u": 662.8,
-        "exp_r": 0.184
+        "trades": 19,
+        "net_pnl": 688.68,
+        "pf": 1.679,
+        "wr_pct": 68.42,
+        "wilson_lo": 46.01,
+        "mdd_pct": 0.64,
+        "mdd_u": 326.3,
+        "exp_r": 0.242
       },
       "HOLDOUT_2022": null,
       "FULL": {
-        "trades": 26,
-        "net_pnl": 990.47,
-        "pf": 1.733,
-        "wr_pct": 69.23,
-        "wilson_lo": 50.01,
-        "mdd_pct": 1.31,
-        "mdd_u": 662.8,
-        "exp_r": 0.254
+        "trades": 25,
+        "net_pnl": 1117.51,
+        "pf": 1.954,
+        "wr_pct": 72.0,
+        "wilson_lo": 52.42,
+        "mdd_pct": 0.64,
+        "mdd_u": 326.3,
+        "exp_r": 0.298
       },
       "STRESS_2X_OOS": {
-        "trades": 20,
-        "net_pnl": 206.56,
-        "pf": 1.154,
-        "wr_pct": 65.0,
-        "wilson_lo": 43.29,
-        "mdd_pct": 1.44,
-        "mdd_u": 725.61,
-        "exp_r": 0.069
+        "trades": 19,
+        "net_pnl": 327.37,
+        "pf": 1.29,
+        "wr_pct": 68.42,
+        "wilson_lo": 46.01,
+        "mdd_pct": 0.72,
+        "mdd_u": 364.8,
+        "exp_r": 0.115
       },
       "equity_curve": [
         {
@@ -1341,89 +1349,269 @@
         },
         {
           "d": "2025-12-12",
-          "eq": 50437.19
+          "eq": 50428.83
         },
         {
           "d": "2026-01-12",
-          "eq": 50566.67
+          "eq": 50558.31
+        },
+        {
+          "d": "2026-01-20",
+          "eq": 50691.89
         },
         {
           "d": "2026-02-28",
-          "eq": 50700.05
+          "eq": 50825.27
         },
         {
           "d": "2026-03-18",
-          "eq": 50538.58
+          "eq": 50663.8
         },
         {
-          "d": "2026-04-15",
-          "eq": 50375.85
+          "d": "2026-04-07",
+          "eq": 50503.97
         },
         {
-          "d": "2026-04-28",
-          "eq": 50209.64
-        },
-        {
-          "d": "2026-05-12",
-          "eq": 50037.25
-        },
-        {
-          "d": "2026-05-18",
-          "eq": 50175.33
-        },
-        {
-          "d": "2026-05-28",
-          "eq": 50315.36
+          "d": "2026-05-27",
+          "eq": 50608.36
         },
         {
           "d": "2026-06-05",
-          "eq": 50453.13
+          "eq": 50746.13
         },
         {
           "d": "2026-06-10",
-          "eq": 50591.0
+          "eq": 50884.0
         },
         {
           "d": "2026-06-23",
-          "eq": 50729.37
+          "eq": 51022.37
         },
         {
           "d": "2026-08-05",
-          "eq": 50528.21
+          "eq": 50821.21
         },
         {
           "d": "2026-08-11",
-          "eq": 50663.17
+          "eq": 50956.17
         },
         {
           "d": "2026-08-20",
-          "eq": 50798.27
+          "eq": 51091.27
+        },
+        {
+          "d": "2026-08-30",
+          "eq": 50930.27
         },
         {
           "d": "2026-09-11",
-          "eq": 50632.97
+          "eq": 50764.97
         },
         {
           "d": "2026-09-28",
-          "eq": 50762.23
+          "eq": 50889.27
         },
         {
           "d": "2026-10-23",
-          "eq": 50877.63
+          "eq": 51004.67
         },
         {
           "d": "2026-10-30",
-          "eq": 51015.21
+          "eq": 51142.26
         },
         {
           "d": "2026-11-04",
-          "eq": 50850.17
+          "eq": 50977.21
         },
         {
           "d": "2026-11-12",
-          "eq": 50990.47
+          "eq": 51117.51
+        }
+      ],
+      "exit_counts": {
+        "TP2": 0,
+        "BE": 0,
+        "SL": 7,
+        "TP": 18
+      },
+      "trades_list": [
+        {
+          "entry_utc": "2025-07-19 00:00",
+          "exit_utc": "2025-07-22 00:00",
+          "dir": "LONG",
+          "net_u": 130.12,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2025-08-05 00:00",
+          "exit_utc": "2025-08-29 00:00",
+          "dir": "LONG",
+          "net_u": 83.06,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2025-09-20 00:00",
+          "exit_utc": "2025-09-22 00:00",
+          "dir": "LONG",
+          "net_u": 131.14,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2025-10-21 00:00",
+          "exit_utc": "2025-10-21 00:00",
+          "dir": "LONG",
+          "net_u": -157.64,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2025-11-11 00:00",
+          "exit_utc": "2025-12-01 00:00",
+          "dir": "LONG",
+          "net_u": 116.36,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2025-12-03 00:00",
+          "exit_utc": "2025-12-12 00:00",
+          "dir": "LONG",
+          "net_u": 125.8,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-01-06 00:00",
+          "exit_utc": "2026-01-12 00:00",
+          "dir": "LONG",
+          "net_u": 129.48,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-01-17 00:00",
+          "exit_utc": "2026-01-20 00:00",
+          "dir": "LONG",
+          "net_u": 133.58,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-02-04 00:00",
+          "exit_utc": "2026-02-28 00:00",
+          "dir": "LONG",
+          "net_u": 133.38,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-03-11 00:00",
+          "exit_utc": "2026-03-18 00:00",
+          "dir": "LONG",
+          "net_u": -161.47,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-03-31 00:00",
+          "exit_utc": "2026-04-07 00:00",
+          "dir": "SHORT",
+          "net_u": -159.82,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-04-13 00:00",
+          "exit_utc": "2026-05-27 00:00",
+          "dir": "SHORT",
+          "net_u": 104.38,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-06-02 00:00",
+          "exit_utc": "2026-06-05 00:00",
+          "dir": "SHORT",
+          "net_u": 137.78,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-06-06 00:00",
+          "exit_utc": "2026-06-10 00:00",
+          "dir": "SHORT",
+          "net_u": 137.87,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-06-18 00:00",
+          "exit_utc": "2026-06-23 00:00",
+          "dir": "SHORT",
+          "net_u": 138.37,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-06-24 00:00",
+          "exit_utc": "2026-08-05 00:00",
+          "dir": "SHORT",
+          "net_u": -201.16,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-08-06 00:00",
+          "exit_utc": "2026-08-11 00:00",
+          "dir": "LONG",
+          "net_u": 134.96,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-08-15 00:00",
+          "exit_utc": "2026-08-20 00:00",
+          "dir": "LONG",
+          "net_u": 135.1,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-08-28 00:00",
+          "exit_utc": "2026-08-30 00:00",
+          "dir": "LONG",
+          "net_u": -161.0,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-09-04 00:00",
+          "exit_utc": "2026-09-11 00:00",
+          "dir": "LONG",
+          "net_u": -165.3,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-09-12 00:00",
+          "exit_utc": "2026-09-28 00:00",
+          "dir": "SHORT",
+          "net_u": 124.3,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-10-03 00:00",
+          "exit_utc": "2026-10-23 00:00",
+          "dir": "SHORT",
+          "net_u": 115.4,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-10-29 00:00",
+          "exit_utc": "2026-10-30 00:00",
+          "dir": "SHORT",
+          "net_u": 137.58,
+          "reason": "TP"
+        },
+        {
+          "entry_utc": "2026-10-31 00:00",
+          "exit_utc": "2026-11-04 00:00",
+          "dir": "SHORT",
+          "net_u": -165.04,
+          "reason": "SL"
+        },
+        {
+          "entry_utc": "2026-11-11 00:00",
+          "exit_utc": "2026-11-12 00:00",
+          "dir": "SHORT",
+          "net_u": 140.3,
+          "reason": "TP"
         }
       ]
-    }
+    },
+    "total_tested_all_rounds_r1_to_r4": 553
   }
 }

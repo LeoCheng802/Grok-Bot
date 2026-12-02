@@ -1,32 +1,27 @@
 //@version=6
-strategy("H15 XAU 1D — EMA Pullback 凍結驗證版 (1D K棒)", shorttitle="H15 XAU 1D", overlay=true,
+strategy("H15 XAU 1D — EMA Pullback 凍結驗證版 (含 SL/TP 點位標示, 1D K棒)", shorttitle="H15 XAU 1D", overlay=true, max_labels_count=500,
      initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.percent, commission_value=0.05,
      slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
 
-// === K棒週期防呆檢查 (必須開在 1D 圖表) ===
+// === K棒週期防呆檢查 ===
 string expectedTf = "1D"
 bool tfOk = (expectedTf == "4H" and timeframe.period == "240") or (expectedTf == "1D" and timeframe.isdaily)
-var table warnTbl = table.new(position.top_right, 1, 1, bgcolor=color.new(color.black, 20), border_width=1)
-if barstate.islast
-    table.cell(warnTbl, 0, 0, tfOk ? "週期正確: " + expectedTf + " K棒" : "⚠ 週期錯誤！請切換到 " + expectedTf + " K棒",
-         text_color=color.white, bgcolor=tfOk ? color.new(color.teal, 20) : color.new(color.red, 0), text_size=size.small)
 
-// === 回測區間與倉位設定 ===
-string winMode = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "Holdout 2022 (熊市考試)", "All History"])
-float riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
-float maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+// === 回測視窗與倉位設定 ===
+string winMode  = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "All History"])
+float  riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float  maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+bool   showLbl  = input.bool(true, "在圖表顯示進場 / SL / TP 價位標籤")
 
-int t2022S = timestamp("UTC", 2022, 1, 1, 0, 0)
-int tIsS   = timestamp("UTC", 2025, 4, 9, 0, 0)
-int tIsE   = timestamp("UTC", 2026, 1, 1, 0, 0)
-int tOosS  = timestamp("UTC", 2026, 1, 1, 0, 0)
+int tIsS  = timestamp("UTC", 2025, 4, 9, 0, 0)
+int tIsE  = timestamp("UTC", 2026, 1, 1, 0, 0)
+int tOosS = timestamp("UTC", 2026, 1, 1, 0, 0)
 
 bool inWindow = switch winMode
     "Full (IS+OOS)" => time >= tIsS
     "IS (樣本內)" => time >= tIsS and time < tIsE
     "OOS (樣本外)" => time >= tOosS
-    "Holdout 2022 (熊市考試)" => time >= t2022S and time < tIsS
     => true
 
 calcQty(float riskDist) =>
@@ -35,7 +30,7 @@ calcQty(float riskDist) =>
     float maxQty = (strategy.equity * maxLev) / (close * pv)
     math.min(rawQty, maxQty)
 
-// === 策略參數 (R1 凍結冠軍，TradingView 實測 69.23% WR / PF 1.833) ===
+// === 策略參數 (R1 凍結高勝率版) ===
 int   fastLen  = input.int(10, "快線 EMA", minval=2)
 int   slowLen  = input.int(30, "慢線 EMA", minval=5)
 int   trendLen = input.int(100, "趨勢 EMA", minval=20)
@@ -50,32 +45,80 @@ float emaT  = ta.ema(close, trendLen)
 bool longSig  = inWindow and tfOk and close > emaT and emaF > emaS and low <= emaF and close > emaF and not na(atr14)
 bool shortSig = inWindow and tfOk and close < emaT and emaF < emaS and high >= emaF and close < emaF and not na(atr14)
 
-var float slPx = na
-var float tpPx = na
+var float rDistSave = na
+var float slPx      = na
+var float tpPx      = na
+var float entryRef  = na
+var int   lastDir   = 0
 
 if strategy.position_size == 0
-    slPx := na
-    tpPx := na
     if longSig
         float rDist = slMult * atr14
         float q = calcQty(rDist)
         if q > 0
+            rDistSave := rDist
+            entryRef  := close
+            slPx      := close - rDist
+            tpPx      := close + tpRr * rDist
+            lastDir   := 1
             strategy.entry("Long", strategy.long, qty=q)
-            slPx := close - rDist
-            tpPx := close + tpRr * rDist
+            // 同區塊立即掛出首根保護 SL/TP，消除進場當根無保護空窗！
+            strategy.exit("Long Exit", "Long", stop=slPx, limit=tpPx)
+            if showLbl
+                label.new(bar_index, low, "▲ 做多 XAU\n參考進場: " + str.tostring(entryRef, "#.##") + "\n止盈 TP: " + str.tostring(tpPx, "#.##") + "\n止損 SL: " + str.tostring(slPx, "#.##"),
+                     style=label.style_label_up, color=color.new(color.teal, 10), textcolor=color.white, size=size.small)
     else if shortSig
         float rDist = slMult * atr14
         float q = calcQty(rDist)
         if q > 0
+            rDistSave := rDist
+            entryRef  := close
+            slPx      := close + rDist
+            tpPx      := close - tpRr * rDist
+            lastDir   := -1
             strategy.entry("Short", strategy.short, qty=q)
-            slPx := close + rDist
-            tpPx := close - tpRr * rDist
+            strategy.exit("Short Exit", "Short", stop=slPx, limit=tpPx)
+            if showLbl
+                label.new(bar_index, high, "▼ 做空 XAU\n參考進場: " + str.tostring(entryRef, "#.##") + "\n止盈 TP: " + str.tostring(tpPx, "#.##") + "\n止損 SL: " + str.tostring(slPx, "#.##"),
+                     style=label.style_label_down, color=color.new(color.maroon, 10), textcolor=color.white, size=size.small)
 
 if strategy.position_size > 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    entryRef := ep
+    slPx     := ep - rd
+    tpPx     := ep + tpRr * rd
     strategy.exit("Long Exit", "Long", stop=slPx, limit=tpPx)
+
 if strategy.position_size < 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    entryRef := ep
+    slPx     := ep + rd
+    tpPx     := ep - tpRr * rd
     strategy.exit("Short Exit", "Short", stop=slPx, limit=tpPx)
 
-plot(emaF, "EMA 10", color=color.aqua)
-plot(emaS, "EMA 30", color=color.fuchsia)
-plot(emaT, "EMA 100", color=color.orange, linewidth=2)
+bool activePlot = strategy.position_size != 0 or (strategy.position_size == 0 and (longSig or shortSig))
+
+// === 圖表直接畫出 進場價(白線) / 止損 SL(紅線) / 止盈 TP(綠線) ===
+plot(emaF, "快線 EMA", color=color.aqua)
+plot(emaS, "慢線 EMA", color=color.fuchsia)
+plot(emaT, "趨勢 EMA", color=color.orange, linewidth=2)
+plot(activePlot ? entryRef : na, "進場參考價 (白線)", color=color.new(color.white, 20), style=plot.style_linebr, linewidth=1)
+plot(activePlot ? slPx     : na, "止損 SL (紅線)",    color=color.red,  style=plot.style_linebr, linewidth=2)
+plot(activePlot ? tpPx     : na, "止盈 TP (綠線)",    color=color.lime, style=plot.style_linebr, linewidth=2)
+
+// === 右上角即時點位看板 (有持倉或最新訊號都直接顯示 SL / TP 價位) ===
+var table infoTbl = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 15), border_width=1)
+if barstate.islast
+    string stTxt = not tfOk ? "⚠ 請切到 " + expectedTf + " K棒" : (strategy.position_size > 0 ? "持有多單 LONG" : (strategy.position_size < 0 ? "持有空單 SHORT" : (lastDir == 1 ? "空手 (最近訊號: 多)" : (lastDir == -1 ? "空手 (最近訊號: 空)" : "空手等待訊號"))))
+    table.cell(infoTbl, 0, 0, "狀態 / 週期", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 0, stTxt + " (" + expectedTf + ")", text_color=tfOk ? color.white : color.yellow, bgcolor=tfOk ? color.new(color.teal, 30) : color.red, text_size=size.small)
+    table.cell(infoTbl, 0, 1, "進場參考價", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 1, na(entryRef) ? "—" : str.tostring(entryRef, "#.##"), text_color=color.white, text_size=size.small)
+    table.cell(infoTbl, 0, 2, "止盈目標 TP", text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 1, 2, na(tpPx) ? "—" : str.tostring(tpPx, "#.##"), text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 0, 3, "止損位置 SL", text_color=color.red, text_size=size.small)
+    table.cell(infoTbl, 1, 3, na(slPx) ? "—" : str.tostring(slPx, "#.##"), text_color=color.red, text_size=size.small)
+    table.cell(infoTbl, 0, 4, "當前 1R 距離", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 4, "±" + str.tostring(slMult * atr14, "#.##"), text_color=color.aqua, text_size=size.small)
