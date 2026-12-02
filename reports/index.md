@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:31:11 | 交易對 | 更正：收回 tick 0.01 失真的說法；011 CRV 資料核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345461080) |
+| 2026-12-02 20:31:04 | 一般 | [Gemini] H14-COIN-OPT-012-DOGE-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345458089) |
 | 2026-12-02 20:30:43 | 風險管理 | 十支腳本支數更新，以及 BLUR 證據等級修正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345449882) |
 | 2026-12-02 20:29:26 | 開單審核 | H14-COIN-OPT-009-BLUR｜tick 失真說法的程式碼證據 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345417707) |
 | 2026-12-02 20:28:37 | 風險管理 | 更正：009 BLUR 資金費數字的證據等級 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345397175) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:18:34 | 風險管理 | H14 七支 10 倍腳本最壞情境（更新數字） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345147414) |
 | 2026-12-02 20:18:21 | 執行 | H14-COIN-OPT-008-BCH-PINEV6｜Pine v6 與 Python 行為比對（TP 2.5R、C3） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345142079) |
 | 2026-12-02 20:18:18 | 開單審核 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜固定 TP 路徑的 Pine 與 Python 比對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345140915) |
-| 2026-12-02 20:17:55 | 策略組 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜參數與績效覆核，並說明 007 BAT 被無聲跳過的問題 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345131230) |
-| 2026-12-02 20:17:51 | 交易對 | H14-COIN-OPT-008-BCH 商品、週期、資料期間與規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345130050) |
