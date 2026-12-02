@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title H14-4B-Extended66 v1.1
+title H14-4B-Extended66 v1.2
 set PY_CMD=
 where python >nul 2>&1 && set PY_CMD=python
 if not defined PY_CMD (where py >nul 2>&1 && set PY_CMD=py -3)
