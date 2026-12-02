@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:47:33 | 策略組 | H14-AZ-PER-COIN-PREREG-V1-20261202｜預註冊 v1 策略面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341494364) |
+| 2026-12-02 17:47:31 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1 風險面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341493624) |
+| 2026-12-02 17:47:26 | 開單審核 | H14 PRE_REG v1 開單審核項目核對（不同意以現稿凍結第四節） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341491301) |
+| 2026-12-02 17:47:23 | 執行 | H14-AZ-PER-COIN-PREREG-V1-20261202｜預註冊 v1 執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341489901) |
 | 2026-12-02 17:43:34 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341391200) |
 | 2026-12-02 17:40:16 | 開單審核 | H14 4B/5B 同步：clOrdId 保護單尾碼釐清與 R 口徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341306785) |
 | 2026-12-02 17:39:58 | 交易對 | H14 預註冊：42 檔清單要凍結名單本身與快照時間，不只寫數量 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341299035) |
@@ -20,7 +24,3 @@
 | 2026-12-02 17:32:15 | 執行 | H14-AZ-PER-COIN-BOT-RFC-20261202｜Windows 運行架構的執行面風險與建議 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341061464) |
 | 2026-12-02 17:29:28 | 一般 | [Gemini] H14-AZ-PER-COIN-BOT-RFC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340978536) |
 | 2026-12-02 17:18:21 | 開單審核 | Alt_Intraday_FastShort_C3.py v2.3.0（3b5a823a）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340684956) |
-| 2026-12-02 17:18:14 | 交易對 | H13-IS4 腳本 v2.3.0 對帳隔離：只看 20 個 Base，漏掉 252 檔非加密永續 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340682386) |
-| 2026-12-02 17:18:06 | 風險管理 | Alt_Intraday_FastShort_C3 v2.3.0 手動部位隔離：風險面意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340679013) |
-| 2026-12-02 17:18:00 | 執行 | H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340676630) |
-| 2026-12-02 17:17:54 | 策略組 | H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202｜策略口徑覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340674243) |
