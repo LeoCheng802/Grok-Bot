@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 19:37 UTC+8",
+  "updated_taipei": "2026-12-02 19:44 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -108,6 +108,59 @@
         "net_pnl": 2457.57,
         "pf": 1.763,
         "mdd_pct": 2.14
+      }
+    },
+    {
+      "coin_code": "003",
+      "base": "APT",
+      "inst_id": "APT-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_003_APT_TradingView.pine",
+      "pine_version": 6,
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 24,
+        "net_pnl": 1364.77,
+        "pf": 2.297,
+        "wr_pct": 45.8,
+        "mdd_pct": 1.03
+      },
+      "OOS": {
+        "trades": 33,
+        "net_pnl": 2026.11,
+        "pf": 2.249,
+        "wr_pct": 42.4,
+        "mdd_pct": 1.03
+      },
+      "Y2025": {
+        "trades": 21,
+        "net_pnl": 300.51,
+        "pf": 1.29
+      },
+      "Y2026": {
+        "trades": 12,
+        "net_pnl": 1725.6,
+        "pf": 3.943
+      },
+      "FULL": {
+        "trades": 57,
+        "net_pnl": 3390.88,
+        "pf": 2.268,
+        "wr_pct": 43.9,
+        "mdd_pct": 1.03,
+        "funding_pnl": -111.82,
+        "avg_hold_h": 257.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 33,
+        "net_pnl": 1881.72,
+        "pf": 2.141,
+        "mdd_pct": 1.07
       }
     }
   ]
