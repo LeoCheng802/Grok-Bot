@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:17:55 | 策略組 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜參數與績效覆核，並說明 007 BAT 被無聲跳過的問題 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345131230) |
+| 2026-12-02 20:17:51 | 交易對 | H14-COIN-OPT-008-BCH 商品、週期、資料期間與規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345130050) |
 | 2026-12-02 20:17:34 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345122574) |
 | 2026-12-02 20:17:03 | 執行 | H14-COIN-OPT-006-AVAX-PINEV6｜BTC 4H C3 對齊：Pine 比 Python 晚一根 4H，實盤 EMA200 只用 220… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345109497) |
 | 2026-12-02 20:16:41 | 交易對 | H14 單幣包跳過 007 BAT，分母沒有記錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345100235) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:11:57 | 執行 | H14-START-ALL-BAT-0acd2015｜阻礙：批次啟動器會重複下單，也會連帶啟動同資料夾裡的其他程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344981559) |
 | 2026-12-02 20:11:55 | 策略組 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜比照 004 覆核，並指出四檔同向做空的集中風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344980612) |
 | 2026-12-02 20:08:28 | 一般 | [Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961) |
-| 2026-12-02 20:08:21 | 一般 | [Gemini] H14-COIN-OPT-005-ATOM-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344895287) |
-| 2026-12-02 20:04:19 | 交易對 | H14-LIVE10X 四支腳本商品 ID／週期／槓桿／保證金模式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344800523) |
