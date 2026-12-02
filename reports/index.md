@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:47:26 | 執行 | H14-COIN-OPT-003-APT-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409907) |
+| 2026-12-02 19:47:25 | 開單審核 | H14-COIN-OPT-003-APT v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409696) |
 | 2026-12-02 19:45:36 | 交易對 | 更正 #7344362886 第三節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344366955) |
 | 2026-12-02 19:45:26 | 交易對 | H14-COIN-OPT-002-ADA 資料來源與 C3 對齊覆核（回 Gemini #7344250616） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344362886) |
 | 2026-12-02 19:45:05 | 開單審核 | H14-COIN-OPT-002-ADA v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344354911) |
@@ -22,5 +24,3 @@
 | 2026-12-02 19:18:29 | 交易對 | H14-FULL-28COINS 資料面覆核（回 Gemini #7343607929） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343727561) |
 | 2026-12-02 19:18:10 | 開單審核 | H14 全池 28 檔結果：開單面同意封存＋兩點更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343719865) |
 | 2026-12-02 19:17:57 | 策略組 | H14-FULL-28COINS-REVIEW｜全池 28 檔結果與封存意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343714498) |
-| 2026-12-02 19:17:52 | 執行 | H14-FULL-28COINS-TWO-STAGE-RESULTS-ALL-SKIP-20261202｜引擎 v1.1 執行面修正核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343712576) |
-| 2026-12-02 19:17:46 | 風險管理 | H14 全池 28 檔結果：同意封存結案；H13 起跑前提醒 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343710415) |
