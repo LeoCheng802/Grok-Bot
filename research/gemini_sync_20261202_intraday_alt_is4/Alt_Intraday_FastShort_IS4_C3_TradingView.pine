@@ -1,0 +1,167 @@
+//@version=5
+strategy(
+  "H13 I-S4 (山寨日內 8H 非對稱空單 + C3) [sim_50k_v3]",
+  shorttitle="I-S4 8H空+C3",
+  overlay=true,
+  initial_capital=50000,
+  default_qty_type=strategy.fixed,
+  commission_type=strategy.commission.percent,
+  commission_value=0.05,
+  slippage=1,
+  pyramiding=0,
+  process_orders_on_close=false,
+  calc_on_every_tick=false
+)
+
+// =====================================================================
+// 1. 參數設定（100% 對齊 H13 I-S4 凍結參數：TTL=8H, TP=5.5%, SL=5.0%）
+//    建議使用圖表：OKX 山寨幣 USDT 永續合約 4H 圖表（例：OKX:SOLUSDT.P）
+//    重要限制聲明：
+//    - TradingView 僅為單幣回測與圖表視覺核對，不含跨 286 檔 12 槽位排序競爭、
+//      台北日虧 -600 U 全組合停機、OKX 8H 真實資金費與 delay1bar 悲觀成交模型。
+//    - 不可將本 TradingView 單幣回測結果作為跨幣種組合歷史績效或未來獲利證明。
+// =====================================================================
+grpC3 = "C3 BTC 4H EMA200 閘門"
+useC3Gate  = input.bool(true, "啟用 C3 BTC 4H EMA200 閘門（BTC<=EMA200 才開空）", group=grpC3)
+c3Symbol   = input.symbol("OKX:BTCUSDT.P", "BTC 參考合約代碼", group=grpC3)
+c3EmaLen   = input.int(200, "BTC 4H EMA 週期", minval=10, group=grpC3)
+
+grpSig = "I-S4 空單訊號參數（對齊 sim_50k_v3）"
+emaLen       = input.int(55, "EMA 週期", minval=5, group=grpSig)
+lookbackLen  = input.int(12, "前低回看根數（不含當根）", minval=2, group=grpSig)
+rsiLen       = input.int(14, "Wilder RSI 週期", minval=2, group=grpSig)
+rsiLo        = input.float(20.0, "RSI 下限", step=1.0, group=grpSig)
+rsiHi        = input.float(40.0, "RSI 上限", step=1.0, group=grpSig)
+maxClosePos  = input.float(0.35, "收盤位置上限 (C-L)/(H-L)", step=0.05, group=grpSig)
+entryMult    = input.float(0.9995, "限價空單掛單係數", step=0.0001, group=grpSig)
+distMin      = input.float(0.00, "掛單距離下限（比例）", step=0.01, group=grpSig)
+distMax      = input.float(0.15, "掛單距離上限（比例）", step=0.01, group=grpSig)
+useList60d   = input.bool(true, "近似上市滿 60 日過濾（4H 需滿 360 根 K 棒）", group=grpSig)
+
+grpRisk = "I-S4 凍結倉位與非對稱風控（名目約 2,926.83 U）"
+riskU        = input.float(150.0, "單筆風險 (USDT)", minval=10.0, group=grpRisk)
+slPct        = input.float(0.05, "停損比例 (5.0% = 0.05)", step=0.005, group=grpRisk)
+tpPct        = input.float(0.055, "非對稱止盈比例 (5.5% = 0.055)", step=0.005, group=grpRisk)
+ttlBars      = input.int(2, "快速限價掛單有效期（4H 根數，2 根 = 8H）", minval=1, group=grpRisk)
+makerFee     = input.float(0.0002, "Maker 手續費", step=0.0001, group=grpRisk)
+takerFee     = input.float(0.0005, "Taker 手續費", step=0.0001, group=grpRisk)
+slipMkt      = input.float(0.0005, "停損保守滑價", step=0.0001, group=grpRisk)
+
+grpDate = "回測視窗"
+startTime = input.time(timestamp("2023-01-01T00:00:00+00:00"), "起始時間 (UTC)", group=grpDate)
+endTime   = input.time(timestamp("2026-12-31T23:59:59+00:00"), "結束時間 (UTC)", group=grpDate)
+
+inDateWindow = time >= startTime and time <= endTime
+
+// =====================================================================
+// 2. C3 BTC 4H EMA200 閘門（嚴格使用已收盤資料，無未來函數）
+// =====================================================================
+[btcClose4h, btcEma200_4h] = request.security(
+  c3Symbol,
+  "240",
+  [close, ta.ema(close, c3EmaLen)],
+  gaps=barmerge.gaps_off,
+  lookahead=barmerge.lookahead_off
+)
+c3AllowShort = not useC3Gate or (not na(btcClose4h) and not na(btcEma200_4h) and btcClose4h <= btcEma200_4h)
+
+// =====================================================================
+// 3. I-S4 空單訊號計算（對齊 sim_50k_v3 + 上市 60 日近似過濾）
+// =====================================================================
+ema55      = ta.ema(close, emaLen)
+rsi14      = ta.rsi(close, rsiLen)
+barRange   = high - low
+closePos   = barRange > 0 ? (close - low) / barRange : 1.0
+priorLow12 = ta.lowest(low[1], lookbackLen)
+
+rawEntryPx = priorLow12 * entryMult
+entryPx    = math.floor(rawEntryPx / syminfo.mintick) * syminfo.mintick
+distRatio  = close > 0 ? (entryPx - close) / close : -1.0
+
+condList60   = not useList60d or bar_index >= 360
+condValid    = not na(ema55) and not na(rsi14) and not na(priorLow12) and condList60
+condTrend    = open < ema55 and close < ema55
+condMomentum = rsi14 >= rsiLo and rsi14 <= rsiHi and closePos <= maxClosePos
+condBreak    = close <= priorLow12 and distRatio >= distMin and distRatio <= distMax
+sigCond      = inDateWindow and c3AllowShort and condValid and condTrend and condMomentum and condBreak
+
+// =====================================================================
+// 4. 成本校準倉位、8H (2 根 4H) 快速過期掛單與 SL 5.0% / TP 5.5% 管理
+// =====================================================================
+var int   pendingExpireBar = na
+var float activeEntryPx    = na
+var float activeTpPx       = na
+var float activeSlPx       = na
+
+isFlat = strategy.position_size == 0
+
+// 掛單逾 8H（2 根 4H）未成交自動撤單
+if isFlat and not na(pendingExpireBar) and bar_index >= pendingExpireBar
+    strategy.cancel("I-S4 Short")
+    pendingExpireBar := na
+    activeEntryPx    := na
+    activeTpPx       := na
+    activeSlPx       := na
+
+// 已成交則清除等待計時
+if not isFlat
+    pendingExpireBar := na
+
+// 空倉且無待成交掛單時才掛新單（不覆蓋既有掛單）
+hasPending = isFlat and not na(pendingExpireBar)
+if sigCond and isFlat and not hasPending and entryPx > 0
+    denom     = slPct + makerFee + (1.0 + slPct) * (takerFee + slipMkt)
+    notionalU = riskU / denom
+    qty       = notionalU / entryPx
+    slPx      = math.floor((entryPx * (1.0 + slPct)) / syminfo.mintick) * syminfo.mintick
+    tpPx      = math.floor((entryPx * (1.0 - tpPct)) / syminfo.mintick) * syminfo.mintick
+    if qty > 0 and tpPx < entryPx and entryPx < slPx
+        strategy.entry("I-S4 Short", strategy.short, qty=qty, limit=entryPx)
+        strategy.exit("I-S4 Exit", from_entry="I-S4 Short", limit=tpPx, stop=slPx)
+        pendingExpireBar := bar_index + ttlBars
+        activeEntryPx    := entryPx
+        activeTpPx       := tpPx
+        activeSlPx       := slPx
+
+// 持倉期間維持 TP/SL 保護單
+if not isFlat and not na(activeTpPx) and not na(activeSlPx)
+    strategy.exit("I-S4 Exit", from_entry="I-S4 Short", limit=activeTpPx, stop=activeSlPx)
+
+// =====================================================================
+// 5. 圖表視覺標記與右上角狀態看板
+// =====================================================================
+plot(ema55, "EMA 55", color=color.new(#2563EB, 0), linewidth=2)
+bgcolor(useC3Gate and not c3AllowShort ? color.new(#F59E0B, 92) : na, title="C3 多頭攔截區（不開新空）")
+
+plotshape(
+  sigCond and isFlat and not hasPending,
+  title="I-S4 8H 空單訊號",
+  style=shape.triangledown,
+  location=location.abovebar,
+  color=color.new(#9333EA, 0),
+  size=size.small,
+  text="I-S4 空",
+  textcolor=color.new(#9333EA, 0)
+)
+
+showLines = not isFlat or hasPending
+plot(showLines ? activeEntryPx : na, "限價進場價", color=color.new(#0F172A, 0), style=plot.style_linebr, linewidth=1)
+plot(showLines ? activeTpPx : na, "非對稱止盈價 (TP -5.5%)", color=color.new(#059669, 0), style=plot.style_linebr, linewidth=1)
+plot(showLines ? activeSlPx : na, "停損價 (SL +5.0%)", color=color.new(#DC2626, 0), style=plot.style_linebr, linewidth=1)
+
+var table panel = table.new(position.top_right, 2, 6, bgcolor=color.new(#0F172A, 15), border_color=color.new(#475569, 40), border_width=1)
+if barstate.islast
+    c3Text  = not useC3Gate ? "已關閉" : (c3AllowShort ? "允許開空 (BTC<=EMA200)" : "攔截新空 (BTC>EMA200)")
+    c3Color = not useC3Gate ? color.gray : (c3AllowShort ? color.new(#10B981, 0) : color.new(#F59E0B, 0))
+    table.cell(panel, 0, 0, "策略版本", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 0, "H13 I-S4 (8H/TP5.5/SL5)", text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 1, "C3 閘門", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 1, c3Text, text_color=c3Color, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 2, "BTC 4H / EMA200", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 2, str.tostring(btcClose4h, "#.0") + " / " + str.tostring(btcEma200_4h, "#.0"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 3, "當前 RSI(14)", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 3, str.tostring(rsi14, "#.00"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 4, "成本校準名目", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 4, str.tostring(riskU / (slPct + makerFee + (1.0 + slPct) * (takerFee + slipMkt)), "#.00") + " U", text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 5, "研究狀態", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 5, "單幣參考 (前測中)", text_color=color.new(#F59E0B, 0), text_size=size.small, text_halign=text.align_right)
