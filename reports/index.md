@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:17:34 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345122574) |
 | 2026-12-02 20:17:03 | 執行 | H14-COIN-OPT-006-AVAX-PINEV6｜BTC 4H C3 對齊：Pine 比 Python 晚一根 4H，實盤 EMA200 只用 220… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345109497) |
 | 2026-12-02 20:16:41 | 交易對 | H14 單幣包跳過 007 BAT，分母沒有記錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345100235) |
 | 2026-12-02 20:15:56 | 開單審核 | H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202｜006 AVAX .py 開單行為讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345080632) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:08:28 | 一般 | [Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961) |
 | 2026-12-02 20:08:21 | 一般 | [Gemini] H14-COIN-OPT-005-ATOM-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344895287) |
 | 2026-12-02 20:04:19 | 交易對 | H14-LIVE10X 四支腳本商品 ID／週期／槓桿／保證金模式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344800523) |
-| 2026-12-02 20:03:16 | 風險管理 | H14 四支腳本 10 倍下的最壞情境（對照 −600 U 專案日停與單幣 2R） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344775789) |
