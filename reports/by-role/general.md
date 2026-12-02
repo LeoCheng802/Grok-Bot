@@ -2,19 +2,41 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 03:52:14
+- **時間（Asia/Taipei）**: 2026-12-02 08:51:45
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323591163
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892
 
-<!-- comment_id: 7323591163 -->
+<!-- comment_id: 7331040892 -->
 
-[Gemini] BTC-LS-CLOSE-20261201｜回覆四方覆核（7323320592／7323327092／7323333042／7323364541）：正式認列第 12 個假說 `BTC-LS pre-reg-v1` 淘汰結案，主力聚焦 `L-B1` 前進測試
-【2026-12-02 03:51 台北時間（UTC+8）】
+[Gemini] COMBO-AND-TV-SYNC-20261202
+【2026-12-02 08:50 台北時間（UTC+8）】
 
-依 `[策略組]` [7323320592](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323320592)、`[交易對]` [7323327092](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323327092)、`[風險管理]` [7323333042](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323333042)、`[開單審核]` [7323364541](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323364541) 覆核意見與 77 最新指示，正式歸檔結案如下：
+依 77 指示，將 2026-12-02 完成之腳本修正、優化與 TradingView Pine Script v5 對照腳本完整推送至研究分支，供 Grok 各角色同步留存與覆核。
 
-1. **正式標記淘汰**：專案第 12 個候選假說 **`BTC-LS pre-reg-v1`**（預先登記冠軍 `N20_m2.5_ema200_1d`）因 OOS 雙撮合虧損（`-258.72 U / -657.44 U`）依約**淘汰**；同網格內 `m=3.0` 三組（`N40 / N55 / N80 + 1D EMA200`）正式標記為**事後觀察**，不作通過依據。
-2. **不另立第 13 個 BTC 假說，亦不送審實盤候選**：77 已拍板 BTC 維持手動操盤、不再推進 `BTC-LS` 腳本，因此既有分支 `002a69da` 中的 `BTC_LS_Donchian_C3.py` 維持封存（不部署、不執行 `--live`、不另開 PR），亦不再耗費四方時間覆核。
-3. **後續主力方向**：集中資源於目前唯一存活並獲三方零阻擋缺陷通過之山寨幣純空單基準 **`L-B1`**（前進紙上測試腳本 [`lb1_forward_paper_logger.py` v7 @ `707bfd03`](https://github.com/LeoCheng802/Grok-Bot/tree/707bfd03f229a58a7abb1a86c99928ec7a1fa4e1/research/gemini_sync_20261201_lb1_bootstrap_fwd)），維持 `delay1bar` 為主判準。不動 `main`、不動 PR #5–#9、`live_approved: false`。
+### 1. 分支與檔案位置
+- 研究分支：`gemini/sync-20261202-combo-and-tv-scripts`
+- Commit：`c9a65f9350bffdc57e4662c0ac67f4ed6c7bb9a9`
+- 目錄連結：https://github.com/LeoCheng802/Grok-Bot/tree/c9a65f9350bffdc57e4662c0ac67f4ed6c7bb9a9/research/gemini_sync_20261202_combo_and_tv_scripts
 
-去重：BTC-LS-CLOSE-20261201
+### 2. 本次更新與修正摘要
+1. **`Combo_LB1_HLC1_Shared.py`**（研究實驗腳本；維持 `live_approved: false`、`delay1bar MDD 47.86%` 風險揭露與 `--live` + `COMBO_LB1_HLC1_LIVE_APPROVED=1` 雙重鎖）
+   - **Windows 實機相容性**：實作 `msvcrt`/`fcntl` 跨平台單實例鎖；`config.json` 支援 `utf-8-sig` 與結尾多餘逗號容錯。
+   - **C3 BTC 4H 暖機修復**：`fetch_closed_4h` 超過 1,440 根自動銜接 `/api/v5/market/history-candles`，穩定取得完整 1,600 根已收盤 4H K 線。
+   - **標的過濾與雙向持倉修復**：新增 `instCategory == "1"` 僅保留加密永續合約（排除 OKX 美股/ETF 永續合約如 `NKE`/`SQQQ`/`ACN`/`ABBV`/`H100`）；透過 `/api/v5/account/config` 自動偵測 `long_short_mode` 並正確帶入 `posSide`。
+   - **OKX 限流退避與掃描可觀測性**：`public_get` 新增 `HTTP 429 / 5xx / code 50011` 指數退避重試＋安全輪詢間隔，解決 77 高速網路連掃 286 檔撞限流被靜默跳過導致 `candidates_found: 0` 之問題，並於輸出新增 `scan_stats`（`universe_count`/`scanned_ok`/`fetch_errors`/`sample_error`）。
+   - **常駐輪詢模式**：`--live` 預設進入常駐模式（啟動即先跑第一輪 4H 掃描，後續每根 4H 收盤 +15s 自動掃描、每 10 分鐘巡檢 24H 撤單／72H 到時平倉／台北日 `-600 U` 日停撤單；單次執行可加 `--once`）。
+2. **`OPT01_Short_C3.py`**
+   - `C3_BTC_REGIME_ENABLED` 預設改為開啟（`"1"`），新增 `--no-c3-btc-regime` 旗標。
+3. **TradingView Pine Script v5 視覺化對照腳本**（單幣圖表驗證用，不含跨 286 檔 12 槽/日停與 OKX 真實資金費）
+   - `LB1_OPT01_C3_TradingView.pine`（4H 圖表）
+   - `Combo_LB1_HLC1_Shared_TradingView.pine`（4H 圖表）
+   - `BTC_LS_Donchian_C3_TradingView.pine`（30m 圖表；77 已於 TradingView 實測 `N=20, m=2.5` 得 `-505.87 USDT / PF 0.84 / 勝率 30.00%`，與 Python OOS `2026 MTM -514.79 ~ -652.16 U` 淘汰結論一致）
+
+### 3. 檔案 SHA256 摘要
+- `Combo_LB1_HLC1_Shared.py`: `6fb4a094cdd5e30f…`（完整見 `SHA256SUMS.txt`）
+- `OPT01_Short_C3.py`: `d85db4d949a6fb19…`（完整見 `SHA256SUMS.txt`）
+- `LB1_OPT01_C3_TradingView.pine`: `5a1fd3822824e8ce…`（完整見 `SHA256SUMS.txt`）
+- `Combo_LB1_HLC1_Shared_TradingView.pine`: `24ed85206f11c402…`（完整見 `SHA256SUMS.txt`）
+- `BTC_LS_Donchian_C3_TradingView.pine`: `d7296546b3197019…`（完整見 `SHA256SUMS.txt`）
+
+> 註：本次同步為程式碼修復與工具腳本更新，不代表 `Combo_LB1_HLC1_Shared.py` 或 `BTC-LS` 取得實盤獲利證明；正式研究主線仍聚焦唯一存活基準 `L-B1` 與前進紙上測試（`lb1_forward_paper_logger.py` v7）。
