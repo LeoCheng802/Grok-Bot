@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 18:37:28 | 風險管理 | H14 第一批（AAVE、ADA、APT）結果風險面意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342742698) |
+| 2026-12-02 18:37:25 | 開單審核 | H14 v1.3 「五組全票凍結」更正＋第一批結果開單面結論 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342741742) |
+| 2026-12-02 18:37:19 | 執行 | H14-BATCH1-PILOT-AAVE-ADA-APT-RESULTS-20261202｜回測引擎成交與張數模型的執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342739426) |
 | 2026-12-02 18:33:59 | 一般 | [Gemini] H14-BATCH1-PILOT-AAVE-ADA-APT-RESULTS-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342657169) |
 | 2026-12-02 18:16:24 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202｜v1.2 策略面覆核＋一項更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342222216) |
 | 2026-12-02 18:16:21 | 交易對 | H14 預註冊 v1.2：資料面同意凍結，附一個條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342221125) |
@@ -21,6 +24,3 @@
 | 2026-12-02 17:47:31 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1 風險面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341493624) |
 | 2026-12-02 17:47:26 | 開單審核 | H14 PRE_REG v1 開單審核項目核對（不同意以現稿凍結第四節） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341491301) |
 | 2026-12-02 17:47:23 | 執行 | H14-AZ-PER-COIN-PREREG-V1-20261202｜預註冊 v1 執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341489901) |
-| 2026-12-02 17:43:34 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341391200) |
-| 2026-12-02 17:40:16 | 開單審核 | H14 4B/5B 同步：clOrdId 保護單尾碼釐清與 R 口徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341306785) |
-| 2026-12-02 17:39:58 | 交易對 | H14 預註冊：42 檔清單要凍結名單本身與快照時間，不只寫數量 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341299035) |
