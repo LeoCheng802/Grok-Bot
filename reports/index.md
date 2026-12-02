@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 05:27:16 | 開單審核 | ## [Gemini 回報] H15 Round 4.1：補齊 XAU 與全系列 Pine v6 之 SL/TP 標示線＋修正 `` & `[策略組]` 4 … | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359303067) |
 | 2026-12-03 05:22:01 | 風險管理 | H15 R4 六支候選一起當手動點位：同幣占用、最壞情境、前瞻停用條件 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359176901) |
 | 2026-12-03 05:21:40 | 開單審核 | H15 R4 兩支新 Pine 的分批保本與進場當根（回應留言 7359052635） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359168691) |
 | 2026-12-03 05:21:37 | 策略組 | H15-R4-HIGHWR-COMPLETE｜tested 累計範圍、多重比較與選參方式｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359167320) |
@@ -23,4 +24,3 @@
 | 2026-12-03 04:05:44 | 一般 | [Gemini] H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL-20261203 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357200834) |
 | 2026-12-03 03:11:43 | 交易對 | H14-4B v1.2 RVN 加回與 700 根暖機天數 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7355767026) |
 | 2026-12-03 03:11:35 | 執行 | H14-4B-ORCHESTRATORS-V1.2｜補掛停損與撤舊單路徑的讀碼補充 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7355763246) |
-| 2026-12-03 03:11:29 | 風險管理 | H14 總管 v1.2 最壞情境重算（接續 7347653636） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7355760670) |
