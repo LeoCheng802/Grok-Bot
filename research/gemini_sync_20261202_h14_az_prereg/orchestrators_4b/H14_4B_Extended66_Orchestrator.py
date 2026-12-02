@@ -2,18 +2,20 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 擴展池 66 檔 (不含 CFX｜10x 直接實盤)
+H14 4B Windows 單一總管腳本 — 擴展池 66 檔 (已剔除 CFX｜含 RVN｜10x 直接實盤) (v1.1 Hotfix)
 --------------------------------------------------------------------------------
 管理幣種數   : 66 檔（10x 槓桿｜直接實盤下單）
-產生時間     : 2026-12-02 21:39 UTC+8
+產生時間     : 2026-12-02 21:54 UTC+8
+v1.1 修正項目:
+  - 自動偵測 OKX 帳戶持倉模式 (long_short_mode 雙向持倉 / net_mode 單向持倉)，徹底修復 51000 posSide error
+  - 重啟時自動讀取 OKX 雲端現有止損價，移動停損永遠只往獲利方向收緊、絕不外推
+  - 平倉自動清除舊 active_sl 殘值；進場附帶冪等單號 clOrdId 防逾時重複開倉
+  - BTC 4H EMA200 預熱增至 500 根收盤棒；單幣例外隔離不中斷全輪巡檢
 三層組合風控 :
   1) 單筆風險 R = 150.0 U（--risk 可調）｜單幣名目上限 150,000 U｜自動檢核 OKX maxMktSz
   2) 同時持倉上限 = 6 檔（--max-slots 可調）｜同方向上限 = 4 檔（--max-dir-slots 可調）
   3) 進場即掛 OKX 雲端 SL/TP＋收盤單調移動止損＋單日已實現虧損熔斷 -900.0 U（--daily-halt 可調）
 嚴格隔離     : 僅管理本總管內建的 66 檔 USDT 永續合約，絕不碰手動 BTC/ETH/XAU 或另一支總管的倉位！
-執行方式     :
-  - 直接點兩下 Start_Extended66_Orchestrator.bat 或執行: python H14_4B_Extended66_Orchestrator.py
-  - 離線自檢全部 66 檔設定與運算: python H14_4B_Extended66_Orchestrator.py --self-test
 ================================================================================
 """
 import argparse
@@ -31,6 +33,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-Extended66"
+VERSION         = "v1.1"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 6
@@ -43,7 +46,6 @@ OKX_BASE_URL    = "https://www.okx.com"
 TAIPEI_TZ       = timezone(timedelta(hours=8))
 STATE_FILE      = Path(__file__).with_suffix(".state.json")
 
-# ── 內建 66 檔最佳策略參數表 (自動由 H14 資料庫匯出) ──────────────────
 STRATEGIES: List[Dict[str, Any]] = json.loads(r"""[
   {
     "coin_code": "E101",
@@ -1150,7 +1152,6 @@ STRATEGIES: List[Dict[str, Any]] = json.loads(r"""[
     "tp_rr": 2.5
   }
 ]""")
-
 MANAGED_INSTS = {s["inst_id"] for s in STRATEGIES}
 
 
@@ -1159,7 +1160,7 @@ def now_taipei() -> datetime:
 
 
 def log(msg: str) -> None:
-    print(f"[{now_taipei().strftime('%Y-%m-%d %H:%M:%S UTC+8')}] [{ORCH_NAME}] {msg}", flush=True)
+    print(f"[{now_taipei().strftime('%Y-%m-%d %H:%M:%S UTC+8')}] [{ORCH_NAME} {VERSION}] {msg}", flush=True)
 
 
 def load_credentials() -> Tuple[str, str, str, str, str]:
@@ -1215,6 +1216,7 @@ class OkxClient:
         self.api_key = api_key
         self.secret_key = secret_key
         self.passphrase = passphrase
+        self.hedge_mode: bool = True  # Auto-detected at startup via /api/v5/account/config
 
     def _sign(self, ts: str, method: str, path: str, body: str) -> str:
         msg = f"{ts}{method}{path}{body}"
@@ -1227,7 +1229,7 @@ class OkxClient:
         body_str = json.dumps(body, separators=(",", ":")) if body else ""
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.1)",
         }
         if private:
             if not (self.api_key and self.secret_key and self.passphrase):
@@ -1249,6 +1251,13 @@ class OkxClient:
         if str(payload.get("code", "")) != "0":
             raise RuntimeError(f"OKX API 錯誤: code={payload.get('code')} msg={payload.get('msg')} data={payload.get('data')}")
         return payload
+
+    def detect_pos_mode(self) -> str:
+        res = self.request("GET", "/api/v5/account/config", private=True)
+        cfg = (res.get("data") or [{}])[0]
+        mode = str(cfg.get("posMode") or "long_short_mode")
+        self.hedge_mode = (mode == "long_short_mode")
+        return mode
 
     def get_all_swap_instruments(self) -> Dict[str, Dict[str, Any]]:
         res = self.request("GET", "/api/v5/public/instruments", {"instType": "SWAP"})
@@ -1277,17 +1286,24 @@ class OkxClient:
         return [out[k] for k in sorted(out.keys())][-need:]
 
     def get_managed_positions(self) -> Dict[str, Dict[str, Any]]:
-        """只回傳本總管 MANAGED_INSTS 內的持倉，嚴格忽略手動 BTC/ETH/XAU 與其他總管倉位。"""
+        """只回傳本總管 MANAGED_INSTS 內的持倉，支援 long_short_mode 與 net_mode，絕不碰手動 BTC/ETH/XAU。"""
         res = self.request("GET", "/api/v5/account/positions", {"instType": "SWAP"}, private=True)
         out: Dict[str, Dict[str, Any]] = {}
         for p in res.get("data", []):
             iid = p.get("instId")
-            if iid in MANAGED_INSTS and abs(float(p.get("pos") or 0)) > 0:
+            qty = float(p.get("pos") or 0)
+            if iid in MANAGED_INSTS and abs(qty) > 0:
+                ps = str(p.get("posSide") or "").lower()
+                if ps == "long":
+                    p["_dir"] = "LONG"
+                elif ps == "short":
+                    p["_dir"] = "SHORT"
+                else:
+                    p["_dir"] = "LONG" if qty > 0 else "SHORT"
                 out[iid] = p
         return out
 
     def get_today_realized_pnl_managed(self) -> float:
-        """計算台北時間今日（00:00 UTC+8 起）本總管轄下幣種的已實現損益。"""
         day_start = now_taipei().replace(hour=0, minute=0, second=0, microsecond=0)
         start_ms = int(day_start.timestamp() * 1000)
         try:
@@ -1296,8 +1312,7 @@ class OkxClient:
             for p in res.get("data", []):
                 if p.get("instId") not in MANAGED_INSTS:
                     continue
-                u_ts = int(p.get("uTime") or 0)
-                if u_ts >= start_ms:
+                if int(p.get("uTime") or 0) >= start_ms:
                     total += float(p.get("realizedPnl") or 0.0)
             return total
         except Exception:
@@ -1306,38 +1321,61 @@ class OkxClient:
     def set_leverage(self, inst_id: str, lever: int) -> None:
         self.request("POST", "/api/v5/account/set-leverage", body={"instId": inst_id, "lever": str(lever), "mgnMode": TD_MODE}, private=True)
 
-    def place_market_order_with_sl_tp(self, inst_id: str, side: str, sz_str: str, sl_px_str: str, tp_px_str: str = "") -> Dict[str, Any]:
+    def place_market_order_with_sl_tp(self, inst_id: str, dir_str: str, sz_str: str, sl_px_str: str, tp_px_str: str = "", cl_ord_id: str = "") -> Dict[str, Any]:
+        okx_side = "buy" if dir_str == "LONG" else "sell"
         algo = {"slTriggerPx": sl_px_str, "slOrdPx": "-1", "slTriggerPxType": "last"}
         if tp_px_str:
             algo["tpTriggerPx"] = tp_px_str
             algo["tpOrdPx"] = "-1"
             algo["tpTriggerPxType"] = "last"
-        body = {
-            "instId": inst_id, "tdMode": TD_MODE, "side": side, "ordType": "market",
+        body: Dict[str, Any] = {
+            "instId": inst_id, "tdMode": TD_MODE, "side": okx_side, "ordType": "market",
             "sz": sz_str, "attachAlgoOrds": [algo],
         }
+        if self.hedge_mode:
+            body["posSide"] = "long" if dir_str == "LONG" else "short"
+        if cl_ord_id:
+            body["clOrdId"] = cl_ord_id[:32]
         return self.request("POST", "/api/v5/trade/order", body=body, private=True)
 
-    def amend_or_replace_sl(self, inst_id: str, pos_side_str: str, sz_str: str, new_sl_str: str) -> None:
+    def get_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Tuple[Optional[str], Optional[float]]:
+        """查詢 OKX 雲端現有止損條件單的 (algoId, slTriggerPx)，確保重啟絕不把止損往外推寬。"""
         res = self.request("GET", "/api/v5/trade/orders-algo-pending", {"instType": "SWAP", "instId": inst_id, "ordType": "conditional"}, private=True)
-        algos = res.get("data", [])
-        if algos:
+        want_ps = "long" if pos_side_str == "LONG" else "short"
+        for a in res.get("data", []):
+            a_ps = str(a.get("posSide") or "").lower()
+            if self.hedge_mode and a_ps and a_ps != want_ps:
+                continue
+            sl_raw = a.get("slTriggerPx")
+            if sl_raw:
+                try:
+                    return str(a.get("algoId")), float(sl_raw)
+                except Exception:
+                    return str(a.get("algoId")), None
+        return None, None
+
+    def amend_or_replace_sl(self, inst_id: str, pos_side_str: str, sz_str: str, new_sl_str: str, existing_algo_id: Optional[str] = None) -> None:
+        if existing_algo_id:
             try:
                 self.request("POST", "/api/v5/trade/amend-algos", body={
-                    "instId": inst_id, "algoId": algos[0].get("algoId"),
+                    "instId": inst_id, "algoId": existing_algo_id,
                     "newSlTriggerPx": new_sl_str, "newSlOrdPx": "-1",
                 }, private=True)
                 return
             except Exception as exc:
                 log(f"{inst_id} 改單 SL 失敗，改以重掛條件單: {exc}")
         close_side = "sell" if pos_side_str == "LONG" else "buy"
-        self.request("POST", "/api/v5/trade/order-algo", body={
+        body: Dict[str, Any] = {
             "instId": inst_id, "tdMode": TD_MODE, "side": close_side, "ordType": "conditional",
-            "sz": sz_str, "reduceOnly": True, "slTriggerPx": new_sl_str, "slOrdPx": "-1", "slTriggerPxType": "last",
-        }, private=True)
+            "sz": sz_str, "slTriggerPx": new_sl_str, "slOrdPx": "-1", "slTriggerPxType": "last",
+        }
+        if self.hedge_mode:
+            body["posSide"] = "long" if pos_side_str == "LONG" else "short"
+        else:
+            body["reduceOnly"] = True
+        self.request("POST", "/api/v5/trade/order-algo", body=body, private=True)
 
 
-# ── 指標運算 (與回測引擎 / Pine v6 100% 同口徑) ───────────────────────────────
 def calc_ema(vals: List[float], period: int) -> List[Optional[float]]:
     out: List[Optional[float]] = [None] * len(vals)
     if len(vals) < period:
@@ -1485,7 +1523,6 @@ def compute_order_plan(strat: Dict[str, Any], side: str, ref_px: float, atr_val:
         return None
     return {
         "side": side,
-        "okx_side": "buy" if side == "LONG" else "sell",
         "cts": cts,
         "cts_str": fmt_step(cts, lot_sz),
         "sl_px": sl_px,
@@ -1510,45 +1547,51 @@ def save_state(st: Dict[str, Any]) -> None:
 
 
 def run_self_test() -> None:
-    fake = [(i * 3600000, 100.0 + i * 0.1, 101.0 + i * 0.1, 99.0 + i * 0.1, 100.5 + i * 0.1) for i in range(240)]
+    fake = [(i * 3600000, 100.0 + i * 0.1, 101.0 + i * 0.1, 99.0 + i * 0.1, 100.5 + i * 0.1) for i in range(260)]
     spec = {"tickSz": "0.01", "lotSz": "0.01", "minSz": "0.01", "maxMktSz": "10000", "ctVal": "1", "ctMult": "1"}
     for s in STRATEGIES:
         sig, px, atr = evaluate_signal(s, fake, True)
         side = "SHORT" if s["direction"] == "SHORT" else "LONG"
         plan = compute_order_plan(s, side, px, atr, RISK_U_DEF, spec)
         assert atr > 0 and plan is not None and plan["cts"] >= 0.01, f"Self-test failed for {s['inst_id']}"
-    print(f"SELF-TEST PASS: {ORCH_NAME} | verified {len(STRATEGIES)} coins | 10x LIVE | max_slots={MAX_SLOTS_DEF} | max_dir={MAX_DIR_DEF}")
+    print(f"SELF-TEST PASS: {ORCH_NAME} {VERSION} | verified {len(STRATEGIES)} coins | hedge_mode_auto | clOrdId | 500bar_BTC_EMA200")
 
 
 def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, daily_halt_u: float, poll_sec: int, once: bool) -> None:
     api_key, secret_key, passphrase, tg_token, tg_chat_id = load_credentials()
     client = OkxClient(api_key, secret_key, passphrase)
+    pos_mode = client.detect_pos_mode()
     specs = client.get_all_swap_instruments()
-    log(f"啟動成功 | 管理 {len(STRATEGIES)} 檔 | 槓桿={lever}x | R={risk_u}U | 總槽位上限={max_slots} | 同向槽位上限={max_dir_slots} | 單日熔斷=-{daily_halt_u}U")
-    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] 10x 實盤總管已啟動（{len(STRATEGIES)} 檔｜R={risk_u}U｜槽位 {max_slots}/{max_dir_slots}）")
+    log(f"啟動成功 | 帳戶模式={pos_mode} | 管理 {len(STRATEGIES)} 檔 | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U")
+    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 實盤總管已啟動（{pos_mode}｜{len(STRATEGIES)} 檔｜槽位 {max_slots}/{max_dir_slots}）")
 
     state = load_state()
     lever_done = set(state.get("lever_set", []))
 
     while True:
         try:
-            # 1) 本輪抓一次 BTC 4H 狀態（共用快取，省 API 額度）
-            btc_c = client.get_closed_candles("BTC-USDT-SWAP", "4H", need=220)
+            # 1) 抓取 500 根 BTC 4H 收盤棒（讓 EMA200 完整預熱與 TV 一致）
+            btc_c = client.get_closed_candles("BTC-USDT-SWAP", "4H", need=500)
             btc_closes = [x[4] for x in btc_c]
             btc_ema200 = calc_ema(btc_closes, 200)[-1]
             btc_bull_4h = bool(btc_ema200 is not None and btc_closes[-1] > btc_ema200)
 
-            # 2) 查詢本總管轄下目前持倉與今日實現損益
+            # 2) 查詢本總管轄下持倉與今日損益
             pos_map = client.get_managed_positions()
             day_pnl = client.get_today_realized_pnl_managed()
             halted = day_pnl <= -abs(daily_halt_u)
-            long_cnt = sum(1 for p in pos_map.values() if float(p["pos"]) > 0)
-            short_cnt = sum(1 for p in pos_map.values() if float(p["pos"]) < 0)
+            long_cnt  = sum(1 for p in pos_map.values() if p["_dir"] == "LONG")
+            short_cnt = sum(1 for p in pos_map.values() if p["_dir"] == "SHORT")
+
+            # 平倉幣種自動清空舊 active_sl 殘值（防止反向開單繼承舊止損）
+            for old_iid in list(state["active_sl"].keys()):
+                if old_iid not in pos_map:
+                    state["active_sl"].pop(old_iid, None)
 
             if halted:
                 log(f"[每日熔斷中] 今日已實現損益 {day_pnl:+.2f} U <= -{daily_halt_u} U，暫停開新倉（既有持倉持續維護移動停損）")
 
-            # 3) 逐檔檢查新收盤 K 棒
+            # 3) 逐檔巡檢（單幣 try/except 隔離）
             for s in STRATEGIES:
                 iid = s["inst_id"]
                 spec = specs.get(iid)
@@ -1556,76 +1599,78 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                     continue
                 bar = s["okx_bar"]
                 try:
-                    candles = client.get_closed_candles(iid, bar, need=220)
-                except Exception as exc:
-                    log(f"{iid} 抓取K棒失敗: {exc}")
-                    time.sleep(0.2)
-                    continue
+                    candles = client.get_closed_candles(iid, bar, need=260)
+                    if not candles:
+                        continue
+                    last_ts, _, last_h, last_l, last_c = candles[-1]
+                    if last_ts == state["last_bar_ts"].get(iid, 0):
+                        time.sleep(0.10)
+                        continue
 
-                if not candles:
-                    continue
-                last_ts, _, last_h, last_l, last_c = candles[-1]
-                prev_ts = state["last_bar_ts"].get(iid, 0)
-                if last_ts == prev_ts:
-                    time.sleep(0.12)
-                    continue
+                    sig, ref_px, atr_val = evaluate_signal(s, candles, btc_bull_4h)
+                    pos = pos_map.get(iid)
+                    tick_sz = float(spec["tickSz"])
 
-                # 新收盤棒出現！
-                sig, ref_px, atr_val = evaluate_signal(s, candles, btc_bull_4h)
-                pos = pos_map.get(iid)
-                tick_sz = float(spec["tickSz"])
-
-                if pos is not None:
-                    # 維護移動停損
-                    trail_atr = float(s["trail_atr"])
-                    if trail_atr > 0 and atr_val > 0:
-                        pos_qty = float(pos["pos"])
-                        pos_side = "LONG" if pos_qty > 0 else "SHORT"
-                        cur_sl = state["active_sl"].get(iid)
-                        if pos_side == "LONG":
-                            cand = round_tick(last_h - trail_atr * atr_val, tick_sz, "floor")
-                            if cur_sl is None or cand > cur_sl:
-                                sl_str = fmt_step(cand, tick_sz)
-                                client.amend_or_replace_sl(iid, pos_side, str(abs(pos_qty)), sl_str)
-                                state["active_sl"][iid] = cand
-                                log(f"[TRAIL] {iid} ({bar}) 多單移動止損上移 -> {sl_str}")
+                    if pos is not None:
+                        trail_atr = float(s["trail_atr"])
+                        if trail_atr > 0 and atr_val > 0:
+                            pos_side = pos["_dir"]
+                            pos_qty = abs(float(pos["pos"]))
+                            algo_id, live_sl = client.get_pending_sl_for_side(iid, pos_side)
+                            cur_sl = state["active_sl"].get(iid)
+                            if live_sl is not None:
+                                if cur_sl is None:
+                                    cur_sl = live_sl
+                                else:
+                                    cur_sl = max(cur_sl, live_sl) if pos_side == "LONG" else min(cur_sl, live_sl)
+                            if cur_sl is not None:
+                                if pos_side == "LONG":
+                                    cand = round_tick(last_h - trail_atr * atr_val, tick_sz, "floor")
+                                    if cand > cur_sl:
+                                        sl_str = fmt_step(cand, tick_sz)
+                                        client.amend_or_replace_sl(iid, pos_side, str(pos_qty), sl_str, algo_id)
+                                        state["active_sl"][iid] = cand
+                                        log(f"[TRAIL] {iid} ({bar}) 多單移動止損上移 {cur_sl} -> {sl_str}")
+                                else:
+                                    cand = round_tick(last_l + trail_atr * atr_val, tick_sz, "ceil")
+                                    if cand < cur_sl:
+                                        sl_str = fmt_step(cand, tick_sz)
+                                        client.amend_or_replace_sl(iid, pos_side, str(pos_qty), sl_str, algo_id)
+                                        state["active_sl"][iid] = cand
+                                        log(f"[TRAIL] {iid} ({bar}) 空單移動止損下移 {cur_sl} -> {sl_str}")
+                    elif sig in ("LONG", "SHORT") and not halted:
+                        total_open = long_cnt + short_cnt
+                        dir_open = long_cnt if sig == "LONG" else short_cnt
+                        if total_open >= max_slots:
+                            log(f"[槽位已滿] {iid} ({bar}) {sig} 跳過 ({total_open}/{max_slots})")
+                        elif dir_open >= max_dir_slots:
+                            log(f"[同向已滿] {iid} ({bar}) {sig} 跳過 ({dir_open}/{max_dir_slots})")
                         else:
-                            cand = round_tick(last_l + trail_atr * atr_val, tick_sz, "ceil")
-                            if cur_sl is None or cand < cur_sl:
-                                sl_str = fmt_step(cand, tick_sz)
-                                client.amend_or_replace_sl(iid, pos_side, str(abs(pos_qty)), sl_str)
-                                state["active_sl"][iid] = cand
-                                log(f"[TRAIL] {iid} ({bar}) 空單移動止損下移 -> {sl_str}")
-                elif sig in ("LONG", "SHORT") and not halted:
-                    total_open = long_cnt + short_cnt
-                    dir_open = long_cnt if sig == "LONG" else short_cnt
-                    if total_open >= max_slots:
-                        log(f"[槽位已滿] {iid} ({bar}) 出現 {sig} 訊號但已達總上限 {total_open}/{max_slots}，跳過")
-                    elif dir_open >= max_dir_slots:
-                        log(f"[同向已滿] {iid} ({bar}) 出現 {sig} 訊號但同向已達 {dir_open}/{max_dir_slots}，跳過")
-                    else:
-                        if iid not in lever_done:
-                            try:
-                                client.set_leverage(iid, lever)
-                                lever_done.add(iid)
-                                state["lever_set"] = sorted(lever_done)
-                            except Exception as exc:
-                                log(f"{iid} 設定 {lever}x 槓桿警告: {exc}")
-                        plan = compute_order_plan(s, sig, ref_px, atr_val, risk_u, spec)
-                        if plan:
-                            res = client.place_market_order_with_sl_tp(iid, plan["okx_side"], plan["cts_str"], plan["sl_str"], plan["tp_str"])
-                            state["active_sl"][iid] = plan["sl_px"]
-                            if sig == "LONG":
-                                long_cnt += 1
-                            else:
-                                short_cnt += 1
-                            msg = f"[LIVE 進場] {s['coin_code']} {iid} ({bar}) {sig} {plan['cts_str']}張 (名目 {plan['notional_u']:.0f}U) | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'}"
-                            log(msg + f" | ord={res.get('data')}")
-                            send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
+                            if iid not in lever_done:
+                                try:
+                                    client.set_leverage(iid, lever)
+                                    lever_done.add(iid)
+                                    state["lever_set"] = sorted(lever_done)
+                                except Exception as exc:
+                                    log(f"{iid} 設定 {lever}x 槓桿警告: {exc}")
+                            plan = compute_order_plan(s, sig, ref_px, atr_val, risk_u, spec)
+                            if plan:
+                                cl_id = f"H14{s['coin_code']}{last_ts // 1000}"
+                                res = client.place_market_order_with_sl_tp(iid, sig, plan["cts_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                state["active_sl"][iid] = plan["sl_px"]
+                                if sig == "LONG":
+                                    long_cnt += 1
+                                else:
+                                    short_cnt += 1
+                                msg = f"[LIVE 進場] {s['coin_code']} {iid} ({bar}) {sig} {plan['cts_str']}張 (名目 {plan['notional_u']:.0f}U) | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'} | clOrdId={cl_id}"
+                                log(msg + f" | ord={res.get('data')}")
+                                send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
 
-                state["last_bar_ts"][iid] = last_ts
-                save_state(state)
-                time.sleep(0.15)
+                    state["last_bar_ts"][iid] = last_ts
+                    save_state(state)
+                except Exception as coin_exc:
+                    log(f"[單幣例外] {iid} ({bar}): {coin_exc}")
+                time.sleep(0.14)
 
             log(f"巡檢完成 | 持倉={long_cnt}多/{short_cnt}空 (上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
             if once:
@@ -1638,7 +1683,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=f"{ORCH_NAME} 10x 實盤多幣總管腳本")
+    ap = argparse.ArgumentParser(description=f"{ORCH_NAME} {VERSION} 10x 實盤多幣總管腳本")
     ap.add_argument("--risk", type=float, default=RISK_U_DEF, help=f"單筆風險 R (預設 {RISK_U_DEF} U)")
     ap.add_argument("--lever", type=int, default=LEVERAGE_DEF, help="槓桿倍數 (預設 10x)")
     ap.add_argument("--max-slots", type=int, default=MAX_SLOTS_DEF, help=f"總同時持倉上限 (預設 {MAX_SLOTS_DEF})")
