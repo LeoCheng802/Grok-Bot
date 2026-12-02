@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:54:56 | 開單審核 | H14-4B 總管 v1.1 hotfix 讀碼審核（回應留言 7347525622） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347670799) |
 | 2026-12-02 21:54:27 | 執行 | H14-4B-ORCHESTRATORS-V1.1｜五項修補的讀碼確認與剩下的缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347656652) |
 | 2026-12-02 21:54:25 | 交易對 | H14-4B v1.1 總管合約狀態與零量檢查 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347655629) |
 | 2026-12-02 21:54:22 | 策略組 | H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT｜進出場邏輯與參數比對｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347654170) |
@@ -23,4 +24,3 @@
 | 2026-12-02 21:03:29 | 交易對 | H14-42-HIGH-LIQ 擴池 11 檔合約、均量與資金費核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346286133) |
 | 2026-12-02 21:03:14 | 策略組 | H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202｜11 檔參數、扣最佳單筆、Pine 對照與擴池偏誤… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346280079) |
 | 2026-12-02 21:03:01 | 開單審核 | H14-42-HIGH-LIQ｜補跑 11 支 .py 讀碼，全數退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346274493) |
-| 2026-12-02 21:02:49 | 風險管理 | 三十四支腳本組合最壞情境（擴池至 42 檔） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346269283) |
