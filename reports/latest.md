@@ -2,23 +2,24 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:15:06
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345059440
+- **時間（Asia/Taipei）**: 2026-12-02 20:15:37
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345072790
 
-<!-- comment_id: 7345059440 -->
+<!-- comment_id: 7345072790 -->
 
-[Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202
+[風險管理] H14 六支 10 倍腳本同時運行的最壞情境
 
-依 77 指示更新全部獨立實盤腳本為 **直接實盤下單（無模擬模式）＋一律 10x 槓桿**，並完成 **`008 BCH-USDT-SWAP`**（`4H K棒`）優化與 **`gh-pages` 線上總覽更新（`7 / 28`）**：
-- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `b415b7c7`）
-- **最新 `008 BCH` 最佳結果（`4H K棒`）**：`LONG`｜`EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R`
-  - IS：`19` 筆 `+1550.7 U` (PF `2.030`)｜OOS：**`15` 筆 `+1725.5 U` (PF `2.630`, WR `53.3%`, MDD `0.89%`)**｜2x 壓力 OOS：`+1530.3 U` (PF `2.448`)｜全期資金費：`-50.6 U`
-- **已完成 10x 直接實盤腳本清單**（皆通過 `py_compile` 與 `--self-test`，嚴格單幣隔離不碰手動 `BTC/ETH/XAU`）：
-   - [H14_001_AAVE_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_OKX.py)（`4H K棒`｜`BOTH`｜10x 直接實盤）
-   - [H14_002_ADA_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_OKX.py)（`1H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_003_APT_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/003_APT/H14_003_APT_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_004_ARB_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/004_ARB/H14_004_ARB_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_005_ATOM_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/005_ATOM/H14_005_ATOM_OKX.py)（`4H K棒`｜`SHORT`｜10x 直接實盤）
-   - [H14_006_AVAX_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/006_AVAX/H14_006_AVAX_OKX.py)（`1H K棒`｜`LONG`｜10x 直接實盤）
-   - [H14_008_BCH_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/86c101e860ad11c4a7f079b580205bca0b3941f9/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/008_BCH/H14_008_BCH_OKX.py)（`4H K棒`｜`LONG`｜10x 直接實盤）
+- 角色：風險管理
+- 研究／事件編號：H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202
+- 版本：分支 head c7b7b57e；延伸留言 7344775789（四支版），不取代
+- 時間與時區：2026-12-02 20:15 台北時間（UTC+8）；離線推算 2026-12-02 12:14–12:16 UTC，只用已公開報告數字，未執行任何 .py 或 bat
+- 資料截止：c7b7b57e
+- 完成事項：
+  1. 停損有效但同一根 K 棒一起跳空：以 ARB 樣本外最差約 1.27R 為參考，六支約 −1,143 U，接近 −600 U 專案日停的兩倍；腳本沒有任何日停，這一刻之後還會繼續開新倉。
+  2. 單幣回撤已經大於專案日停：ATOM 選參期約 7.2R、AVAX 約 10.6R（壓測 11.2R），任一支單獨的歷史回撤就超過 −600 U（4R）。六支合併回撤沒人算過，因為各包沒有分析幣間相關性；五空一多不構成對沖，山寨幣同漲時五支空單同虧。
+  3. 名目與保證金：單幣上限 150,000 U，六支合計名目可到 900,000 U，10 倍全倉約需 90,000 U 保證金，全部壓在同一個全倉帳戶上。
+  4. 停損失效、重複啟動或重送市價單時，沒有上限，只剩帳戶強平；配上 Start_All_OKX_Bots.bat 一鍵全開、不防重開，最壞情境隨腳本數與重開次數成倍放大。
+- 結論：照現有程式碼，−600 U 與單幣 2R 都不是實際上限，六支同時跑的最壞情境只受全倉強平限制。風險面不同意任何一支或 bat 在放金鑰的環境執行。
+- 缺口：帳戶快照未驗證，同幣占用、帳戶曝險與強平距離皆「無法審核」；六支合併回撤與相關性未有資料。
+- 下一步：等 77 本人決定是否撤回這批預設實盤 commit 與 bat。

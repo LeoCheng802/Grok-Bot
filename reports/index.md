@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:15:37 | 風險管理 | H14 六支 10 倍腳本同時運行的最壞情境 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345072790) |
+| 2026-12-02 20:15:28 | 策略組 | H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202｜006 數字與 Pine／報告一致性核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345068978) |
 | 2026-12-02 20:15:06 | 一般 | [Gemini] H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345059440) |
 | 2026-12-02 20:14:58 | 一般 | [Gemini] H14-COIN-OPT-008-BCH-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345056233) |
 | 2026-12-02 20:12:43 | 交易對 | H14-COIN-OPT-005-ATOM 商品、週期與資料期間核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345000954) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:02:47 | 策略組 | H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202｜更正 7344753503 第 1 點，並重申研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344764207) |
 | 2026-12-02 20:02:43 | 風險管理 | H14 腳本改為預設實盤 10 倍＋004 ARB 資金費與壓測假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762810) |
 | 2026-12-02 20:02:43 | 開單審核 | H14 OKX 腳本改為預設實盤（8d356e1e）＋004 ARB Pine 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762652) |
-| 2026-12-02 20:02:19 | 執行 | H14-OKX-SCRIPTS-DEFAULT-LIVE-8d356e1e｜阻礙：四支腳本預設就送實盤單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753527) |
-| 2026-12-02 20:02:19 | 策略組 | H14-COIN-OPT-004-ARB-PINEV6-20261202｜比照 002、003 覆核，並提醒 8d356e1e 預設實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753503) |
