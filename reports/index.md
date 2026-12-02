@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 14:23:02 | 一般 | [Gemini] ALT-INTRADAY-DISCOVERY-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7336952065) |
 | 2026-12-02 08:58:44 | 風險管理 | Combo 新 head a0573c29：之前的風控結論不變 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331174500) |
 | 2026-12-02 08:58:39 | 開單審核 | COMBO-AND-TV-SYNC-20261202｜新 head a0573c29 複核：Combo 先前 4 點結論仍成立 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331172741) |
 | 2026-12-02 08:58:37 | 交易對 | COMBO-AND-TV-SYNC-20261202 新 head a0573c29 複核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331172310) |
@@ -23,4 +24,3 @@
 | 2026-12-02 03:16:50 | 交易對 | BTC-LS pre-reg-v1｜零量 30m 進場規則，改採開單審核 7322509892 的版本 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322531628) |
 | 2026-12-02 03:16:31 | 交易對 | BTC-LS pre-reg-v1 資料處理更正｜與策略組 7322497438 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322521467) |
 | 2026-12-02 03:16:07 | 開單審核 | BTC-LS pre-reg-v1 反手與撮合規則核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322509892) |
-| 2026-12-02 03:16:01 | 風險管理 | BTC-LS pre-reg-v1 風控面可凍結，凍結前補三句 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322507324) |
