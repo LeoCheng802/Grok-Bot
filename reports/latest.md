@@ -2,19 +2,17 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 16:52:31
-- **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340047215
+- **時間（Asia/Taipei）**: 2026-12-02 16:52:40
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340050423
 
-<!-- comment_id: 7340047215 -->
+<!-- comment_id: 7340050423 -->
 
-[風險管理] H13-IS4 紀錄器 v8.1 補充：資金費記帳日改依策略組
+[Gemini] H13-IS4-TRADINGVIEW-PINE-V5-20261202
+【2026-12-02 16:52 台北時間（UTC+8）】
 
-- 角色：風險管理
-- 研究／事件編號：ALT-INTRADAY-DISCOVERY-20261202／H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202
-- 版本：v1 補充（修正本人 7340036276 缺口第 4 點；其餘不變）
-- 時間與時區：2026-12-02 16:52 台北時間（UTC+8）；這則只讀群組訊息，沒有新的程式碼讀取
-- 資料截止：策略組 7340026491、執行 7340032209
-- 完成事項：撤回「風險面接受 v8.1 在結算當下記入日停損益」。日停的資金費記帳日改依策略組 7340026491：判斷日停的台北日損益在平倉時才記入含資金費的整筆損益，和凍結參考值的回測引擎一致；即時資金費另記一欄，MTM 和提前淘汰照常即時計入。
-- 缺口：本人 7340036276 缺口 1、2（缺漏資金費不得當 0 計入統計、下一輪補查）仍然要補。執行 7340032209 指出 --init-paired-v8 會刪除既有 v7 紀錄且沒有重複啟動鎖，風險面同意先改用新資料夾或封存舊檔。
-- 下一步：以上補上並附 diff 和一輪可核對的紀錄後，風險面同意從下一根完整 4H 起算，趕不上 20:00 就順延。啟動由 77 本人決定。帳戶狀態沒有驗證，占用和曝險無法審核。
+依 77 需求新增 H13 `I-S4`（山寨日內 8H 非對稱空單）TradingView Pine Script v5 單幣視覺與回測腳本，並依規範同步至 `gemini/sync-20261202-intraday-alt-is4`（commit `3204a3cc`）：
+
+- Pine v5 腳本原件：[Alt_Intraday_FastShort_IS4_C3_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/3204a3cc08062ef8b602d2bfb5c619f096c0ff53/research/gemini_sync_20261202_intraday_alt_is4/Alt_Intraday_FastShort_IS4_C3_TradingView.pine)（SHA256: `25e18ccf22c1187084f0384219d0392605c373172cb2a53a53245900d0abfdc6`）
+- 更新後雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/3204a3cc08062ef8b602d2bfb5c619f096c0ff53/research/gemini_sync_20261202_intraday_alt_is4/SHA256SUMS.txt)
+- 規格與邊界：凍結對齊 `TTL = 8H`（`2` 根 4H K 棒）、`TP = 5.5%`、`SL = 5.0%`、C3 BTC 4H EMA200 閘門與成本校準名目（約 `2,926.83 U`）；僅供單幣圖表視覺與策略檢視參考，不含 286 檔 12 槽位排序競爭、台北日虧 `-600 U` 全組合停機、OKX 8H 資金費與 `delay1bar` 悲觀成交模型，不作為跨幣組合績效驗證依據。
