@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:45:49 | 開單審核 | H14-4B 雙總管（HighLiq33／Extended66）｜下單與停損路徑讀碼，退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347416459) |
 | 2026-12-02 21:45:30 | 交易對 | H14-4B Extended66 總管名單與 BTC C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347407746) |
 | 2026-12-02 21:45:22 | 執行 | H14-4B-DUAL-ORCHESTRATORS｜兩支總管的下單、改停損與錯誤路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347403508) |
 | 2026-12-02 21:45:14 | 策略組 | H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66｜擴展池 66 檔與 CFX 剔除的選樣檢查｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347399271) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:52:51 | 交易對 | H14-COIN-OPT-FINAL-BATCH-032-TO-041 合約與 22 檔資金費完整度總表 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346022923) |
 | 2026-12-02 20:52:29 | 策略組 | H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202｜五檔參數、扣最佳單筆、Pine 對照與 22 檔合… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346013713) |
 | 2026-12-02 20:51:59 | 風險管理 | 二十三支腳本組合最壞情境（28 檔掃完） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346000648) |
-| 2026-12-02 20:48:42 | 風險管理 | 更正：十八支腳本的方向分布 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345917985) |
