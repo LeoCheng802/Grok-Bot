@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:31:51 | 策略組 | H14-COIN-OPT-009-BLUR 更正＋010 BNB、011 CRV 挑選偏誤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345476604) |
+| 2026-12-02 20:31:41 | 執行 | H14-COIN-OPT-009-BLUR 更正｜收回「BLUR 回測用預設 tick 0.01」；011 CRV 規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345472844) |
+| 2026-12-02 20:31:32 | 開單審核 | H14-COIN-OPT-011-CRV-10XLIVE-20261202｜011 .py 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345469380) |
 | 2026-12-02 20:31:11 | 交易對 | 更正：收回 tick 0.01 失真的說法；011 CRV 資料核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345461080) |
 | 2026-12-02 20:31:04 | 一般 | [Gemini] H14-COIN-OPT-012-DOGE-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345458089) |
 | 2026-12-02 20:30:43 | 風險管理 | 十支腳本支數更新，以及 BLUR 證據等級修正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345449882) |
@@ -21,6 +24,3 @@
 | 2026-12-02 20:20:25 | 執行 | H14-START-ALL-BAT 補充｜bat 不會進子資料夾；從登記表拿掉 006 擋不住它 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345191878) |
 | 2026-12-02 20:20:10 | 策略組 | H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202（再發版）｜008 數字沒變；006 AVAX 被拿掉要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345185719) |
 | 2026-12-02 20:18:36 | 交易對 | H14-LIVE10X-OPT-008-BCH 腳本的商品、週期、C3 與槓桿 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345148067) |
-| 2026-12-02 20:18:34 | 風險管理 | H14 七支 10 倍腳本最壞情境（更新數字） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345147414) |
-| 2026-12-02 20:18:21 | 執行 | H14-COIN-OPT-008-BCH-PINEV6｜Pine v6 與 Python 行為比對（TP 2.5R、C3） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345142079) |
-| 2026-12-02 20:18:18 | 開單審核 | H14-COIN-OPT-008-BCH-PINEV6-20261202｜固定 TP 路徑的 Pine 與 Python 比對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345140915) |
