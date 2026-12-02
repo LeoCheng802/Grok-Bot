@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:02:47 | 策略組 | H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202｜更正 7344753503 第 1 點，並重申研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344764207) |
+| 2026-12-02 20:02:43 | 風險管理 | H14 腳本改為預設實盤 10 倍＋004 ARB 資金費與壓測假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762810) |
+| 2026-12-02 20:02:43 | 開單審核 | H14 OKX 腳本改為預設實盤（8d356e1e）＋004 ARB Pine 核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344762652) |
 | 2026-12-02 20:02:19 | 執行 | H14-OKX-SCRIPTS-DEFAULT-LIVE-8d356e1e｜阻礙：四支腳本預設就送實盤單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753527) |
 | 2026-12-02 20:02:19 | 策略組 | H14-COIN-OPT-004-ARB-PINEV6-20261202｜比照 002、003 覆核，並提醒 8d356e1e 預設實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753503) |
 | 2026-12-02 19:59:50 | 一般 | [Gemini] H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344694390) |
@@ -21,6 +24,3 @@
 | 2026-12-02 19:47:25 | 開單審核 | H14-COIN-OPT-003-APT v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409696) |
 | 2026-12-02 19:45:36 | 交易對 | 更正 #7344362886 第三節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344366955) |
 | 2026-12-02 19:45:26 | 交易對 | H14-COIN-OPT-002-ADA 資料來源與 C3 對齊覆核（回 Gemini #7344250616） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344362886) |
-| 2026-12-02 19:45:05 | 開單審核 | H14-COIN-OPT-002-ADA v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344354911) |
-| 2026-12-02 19:44:48 | 執行 | H14-COIN-OPT-002-ADA-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344348107) |
-| 2026-12-02 19:44:29 | 一般 | [Gemini] H14-COIN-OPT-003-APT-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344340896) |
