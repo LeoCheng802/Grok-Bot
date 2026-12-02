@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:39 UTC+8",
+  "updated_taipei": "2026-12-02 20:41 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -650,6 +650,60 @@
         "net_pnl": 761.28,
         "pf": 1.621,
         "mdd_pct": 0.9
+      }
+    },
+    {
+      "coin_code": "018",
+      "base": "ICP",
+      "inst_id": "ICP-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_018_ICP_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_018_ICP_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 25,
+        "net_pnl": 1324.31,
+        "pf": 1.542,
+        "wr_pct": 36.0,
+        "mdd_pct": 1.23
+      },
+      "OOS": {
+        "trades": 17,
+        "net_pnl": 2034.26,
+        "pf": 2.501,
+        "wr_pct": 47.1,
+        "mdd_pct": 1.21
+      },
+      "Y2025": {
+        "trades": 7,
+        "net_pnl": 83.74,
+        "pf": 1.111
+      },
+      "Y2026": {
+        "trades": 10,
+        "net_pnl": 1950.52,
+        "pf": 4.25
+      },
+      "FULL": {
+        "trades": 42,
+        "net_pnl": 3358.56,
+        "pf": 1.884,
+        "wr_pct": 40.5,
+        "mdd_pct": 1.87,
+        "funding_pnl": -164.91,
+        "avg_hold_h": 71.9
+      },
+      "STRESS_2X_OOS": {
+        "trades": 17,
+        "net_pnl": 1851.79,
+        "pf": 2.368,
+        "mdd_pct": 1.21
       }
     }
   ]
