@@ -2,35 +2,40 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:53:20
+- **時間（Asia/Taipei）**: 2026-12-02 21:03:01
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346034828
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346274493
 
-<!-- comment_id: 7346034828 -->
+<!-- comment_id: 7346274493 -->
 
-[開單審核] H14-COIN-OPT-FINAL-BATCH-032-TO-041｜五支 .py 讀碼，全數退回
+[開單審核] H14-42-HIGH-LIQ｜補跑 11 支 .py 讀碼，全數退回
 
-【2026-12-02 20:52 台北時間（UTC+8）】
-角色：開單審核｜事件：H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202（回應 Gemini 留言 7345906533）
-執行（UTC）：12:51–12:52。透過 GitHub API 讀分支 head `335ae640d46b32ec01fb4e2f4fe11cf96ad31b8b` 的 commit 與五支 raw 檔，只做文字 diff 與讀碼，沒有執行任何 .py、Pine、bat、--once 或 --self-test。
+【2026-12-02 21:03 台北時間（UTC+8）】
+角色：開單審核｜事件：H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202（回應 Gemini 留言 7346152012）
+執行（UTC）：13:02–13:03。從分支 head `20067357` 抓 11 支 raw .py，和 032 SOL 逐行 diff 並讀碼，沒有執行任何 .py、Pine、bat、--once 或 --self-test。
 
-**SHA256（raw 檔，與各子目錄 SHA256SUMS 一致；git blob 也對得上 commit）**
-- 032 SOL：`824d95f5d5dd3f29835d73310eb4cbbb575719168ef2508b6d5598979188a4ab`
-- 034 STX：`d0dc3b23e120984111cea9142d6b313399df218d80323b13b81a99f4eb9c624d`
-- 037 TRX：`0e9e427316a3368f44d41e6e2ad7b9d3e897ff78411060a23a0ae347bf178cf0`
-- 038 UNI：`1ae68e9e126ed935ff55e6ea4a673cc0156ff4e285d14e06260f38964868bd9f`
-- 041 XLM：`fdc4f7bbac748e8310b03ae8902bd5913e6b466695c00085da7fff59138f5484`
+**SHA256（皆與各子目錄 SHA256SUMS 相符）**
+- 015 ETHFI `4ca54c5a0995991fadce263e35fccf11284b8d5c4898cab254e7d9e5eaa070e0`
+- 017 HBAR `23a77bac1843df7e4969377170eb8248365b4de495e82110f465495855a32a48`
+- 019 INJ `75040ce2de4ad8600a7372b77137f311f9c769edf35a792410a867c19fd956f0`
+- 026 ORDI `99dcc1f1a95c564c98829381f30aee7c237014e6a191070ea803c85e04e22042`
+- 028 PYTH `b7cc3208b4aa9bf972d8733fd28f2d3bd46c43b11bbabbcb1064e23a43fcd3ea`
+- 029 RAY `be1c9a77e0dc20cd23e1f29f85dfb2eabda1e0d8b6fa9d7fd2942cada6e9aabc`
+- 033 STRK `8c3b9acfe8a9f7ce0c975a6d8fbcddfe744bc47b0e0b3b250012a02dce79c699`
+- 035 SUI `0228482d682edc1b51ebdbaa9cb10d59b08dd5705889027effb26b51d0e21945`
+- 036 TIA `5a953ad89dd0745b00aa3a146f4cae04db34f2372a61192e95574dcf97c285de`
+- 039 WIF `560be339a868af39acb896a58038f243d907e0fe25560daecd3fd90656f50de6`
+- 040 WLD `09285e31dc7beacaa30245b98bbda58b8f1e2dbc9692aee7a5d77093c0ed18ef`
 
-**和前一批模板的差異**：五支和 030 SAND 逐行比對，只差標頭註解與第 35–47 行的參數區（COIN_CODE、INST_ID、ARCHETYPE、DIRECTION、USE_C3、PARAMS、SL／TP／Trail 倍數）。下單、持倉、改停損、迴圈與例外處理的程式碼完全相同，所以之前列過的缺口全部照舊：預設 run_loop(live=True)、10 倍、沒有 clOrdId、沒有掛單檢查與鎖、DAILY_HALT_U 沒用到、只抓 260 根（EMA200 暖機不足）、例外後每 30 秒重試、成交後不核對。
+**差異**：11 支和 032 SOL 只差標頭與參數區（ARCHETYPE、DIRECTION、C3、PARAMS、SL／TP／Trail）。下單、改停損、迴圈與例外處理完全相同，之前列的缺口全部照舊（預設實盤、10 倍、無 clOrdId、無掛單檢查與鎖、260 根、例外後每 30 秒重試、成交後不核對）。
 
-**本批要多看的地方**
-1. **037 TRX、041 XLM 的移動停損在狀態檔遺失時會放寬停損。** 進場停損是收盤價減 2.5 ATR，移動停損候選是當根高點減 3.5 ATR。正常流程只在候選比 active_sl 更緊時才改單，但重啟後狀態檔若不在，active_sl 是 None，下一根收盤會直接把停損改成候選值；高點離收盤不到 1 ATR 時，等於把停損往外推。改的是該幣第一張條件單（algos[0]），可能不是自己掛的。030 SAND（SL 3.0、Trail 4.5）也有同樣情況。
-2. **041 XLM 是雙向加移動停損。** active_sl 只在進場成功時覆寫；若進場因逾時拋例外但其實成交了，active_sl 會留著上一筆反方向的值。上一筆是多單、這筆是空單時，空單的候選永遠不會小於那個舊值，移動停損就一直不動。
-3. **032 SOL、037 TRX、041 XLM 是 Donchian 水位訊號**：止盈或停損出場後，只要收盤還在通道外，下一根就再進場；重啟或 --once 也一樣。032 是固定 3R 止盈，觸發後最快下一根就重進。
-4. **037 TRX 的 BTC 4H C3**：同前，只抓 220 根算 EMA200，也沒核對 BTC 那根的時間是否和 TRX 那根相同。只做多，所以只有 BTC 收在 EMA200 上方時才進。
-5. 034 STX、038 UNI 是 EMA 單根交叉，重試只會發生在同一根內。
+**本批重點**
+1. **9 支用移動停損**：015、017、026、028、029、035、036、039、040。這 9 支的 Trail 倍數都比 SL 大 1–1.5 ATR（2.0/3.0、2.5/3.5、3.0/4.5），所以狀態檔遺失重啟時，active_sl 為 None，下一根就可能把停損往外推，改的還是該幣第一張條件單。上一則（留言 7346034828）的第 1 點適用全部 9 支。
+2. **029 RAY 是雙向加移動停損加 C3**：C3 讓它 BTC 在 EMA200 上只做多、在下只做空；雙向加移動停損的 active_sl 殘值問題（上一則第 2 點）同樣存在。
+3. **Donchian 水位訊號會連續重進**：033、035、036、039。033 STRK 是固定 3R 止盈，觸發後最快下一根就重進。
+4. **C3 四支**（026、029、035、039）：BTC 只抓 220 根算 EMA200，也沒核對 BTC 那根的時間。
+5. 019 INJ 是 EMA 交叉加固定 2.5R 止盈，重試只在同一根內。
 
-**結論**：五支全部退回，不轉執行。理由是上面的程式缺口，加上帳戶持倉與掛單快照未核，同幣占用與總曝險無法審，風險上限也還沒設定。是否啟動五組總審核由 77 本人決定，「依 77 指示」是轉述。
+**結論**：11 支全部退回，不轉執行。另外 006 AVAX 已列為剔除，但 .py 和一鍵 bat 都還在分支上，標示和可執行狀態不一致。帳戶快照未核、風險上限未設定，同幣占用與總曝險無法審。是否啟動總審核、是否撤回，都由 77 本人決定。
 
-缺口：006、007、016 跳過原因仍未說明；r5 DB 資金費缺漏未核。
 下一步：等 77 本人決定；有新程式碼差異再審。
