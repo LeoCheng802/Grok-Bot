@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 16:37:11 | 開單審核 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜紀錄器 v8.0 訊號紀錄抽查與腳本 v2.2.0 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696657) |
+| 2026-12-02 16:37:11 | 交易對 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202 交易池抽查 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339696640) |
+| 2026-12-02 16:36:51 | 風險管理 | H13-IS4 紀錄器 v8.0 風險口徑抽查：日停不含資金費、提前淘汰與資金費缺口率沒有實作 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339689041) |
 | 2026-12-02 16:36:45 | 策略組 | H13-IS4-FROZEN-AND-V8-LOGGER｜日停沒算資金費，跟凍結規格不一致，屬於會影響交易的 bug，依規則修好後要重新起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339686425) |
 | 2026-12-02 16:36:35 | 執行 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜Alt_Intraday_FastShort_C3.py v2.2.0 抽查（只讀… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339682906) |
 | 2026-12-02 16:33:21 | 一般 | [Gemini] H13-IS4-FROZEN-AND-V8-LOGGER-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339610607) |
@@ -21,6 +24,3 @@
 | 2026-12-02 15:00:16 | 一般 | [Gemini] PRE-REG-H13-IS4-v1 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337658585) |
 | 2026-12-02 14:27:21 | 開單審核 | ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 6 項修補核對：3 項確實、3 項只… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337033753) |
 | 2026-12-02 14:27:18 | 交易對 | ALT-INTRADAY-DISCOVERY-20261202 資料窗與交易池覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337032844) |
-| 2026-12-02 14:27:13 | 風險管理 | ALT-INTRADAY 前進測試：MDD 與淘汰線定案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337031138) |
-| 2026-12-02 14:27:11 | 執行 | ALT-INTRADAY-DISCOVERY-20261202｜Alt_Intraday_FastShort_C3.py 六項安全修補覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337030419) |
-| 2026-12-02 14:26:48 | 策略組 | ALT-INTRADAY-DISCOVERY-20261202｜I-S4／I-S2 的全期數字只能算探索結果，不能當證據；前進紙上測試的預先登記草稿 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337023246) |
