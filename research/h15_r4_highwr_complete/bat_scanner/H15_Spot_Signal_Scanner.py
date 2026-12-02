@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-H15 BTC / ETH / XAU 即時點位播報器 v2（不中斷、不清屏、不重複播報、訊息極簡）
+H15 BTC / ETH / XAU 即時點位播報器 v2.1（不中斷、重開顯示快照但 TG 不重複推播、極簡單行）
 輸出欄位：幣種、週期、時間、勝率、現價、方向、Entry、TP/SL
-純 OKX 公開行情唯讀（零私鑰、絕不自動下單）
+純 OKX 公開行情唯讀（零私鑰、絕不自動下單）｜700 根 K 棒完整 EMA200 暖機
 """
 import argparse
 import ctypes
@@ -14,8 +14,8 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 TW_TZ = timezone(timedelta(hours=8))
-UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "h15_seen_signals.json")
+UA = "H15-Spot-Scanner/2.1"
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "h15_tg_sent_signals.json")
 
 TG_BOT_TOKEN = os.environ.get("H15_TG_TOKEN", "").strip()
 TG_CHAT_ID   = os.environ.get("H15_TG_CHAT_ID", "").strip()
@@ -23,7 +23,7 @@ TG_CHAT_ID   = os.environ.get("H15_TG_CHAT_ID", "").strip()
 STRATEGIES = [
     {"id": "XAU_1H", "coin": "XAU", "inst": "XAU-USDT-SWAP", "bar": "1H",    "tf": "1H", "wr": "71.4%", "sl_atr": 3.0, "tp1_rr": 1.0, "tp2_rr": 2.2, "arch": "XAU_1H_SFP"},
     {"id": "XAU_4H", "coin": "XAU", "inst": "XAU-USDT-SWAP", "bar": "4H",    "tf": "4H", "wr": "71.0%", "sl_atr": 3.0, "tp1_rr": 1.0, "tp2_rr": 0.0, "arch": "XAU_4H_CROSS"},
-    {"id": "XAU_1D", "coin": "XAU", "inst": "XAU-USDT-SWAP", "bar": "1Dutc", "tf": "1D", "wr": "69.2%", "sl_atr": 2.0, "tp1_rr": 1.0, "tp2_rr": 0.0, "arch": "XAU_1D_PB"},
+    {"id": "XAU_1D", "coin": "XAU", "inst": "XAU-USDT-SWAP", "bar": "1Dutc", "tf": "1D", "wr": "72.0%", "sl_atr": 2.0, "tp1_rr": 1.0, "tp2_rr": 0.0, "arch": "XAU_1D_PB"},
     {"id": "BTC_4H", "coin": "BTC", "inst": "BTC-USDT-SWAP", "bar": "4H",    "tf": "4H", "wr": "68.1%", "sl_atr": 3.0, "tp1_rr": 1.0, "tp2_rr": 2.2, "arch": "BTC_4H_MACD"},
     {"id": "BTC_1D", "coin": "BTC", "inst": "BTC-USDT-SWAP", "bar": "1Dutc", "tf": "1D", "wr": "70.0%", "sl_atr": 3.5, "tp1_rr": 0.8, "tp2_rr": 1.8, "arch": "BTC_1D_RSI4"},
     {"id": "ETH_1D", "coin": "ETH", "inst": "ETH-USDT-SWAP", "bar": "1Dutc", "tf": "1D", "wr": "69.6%", "sl_atr": 3.0, "tp1_rr": 0.8, "tp2_rr": 2.0, "arch": "ETH_1D_CCI"},
@@ -45,7 +45,7 @@ def disable_windows_quickedit():
         pass
 
 
-def load_seen():
+def load_tg_sent():
     if os.path.exists(STATE_FILE):
         try:
             with open(STATE_FILE, "r", encoding="utf-8") as f:
@@ -55,10 +55,10 @@ def load_seen():
     return set()
 
 
-def save_seen(seen_set):
+def save_tg_sent(sent_set):
     try:
         with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(sorted(list(seen_set))[-500:], f, ensure_ascii=False)
+            json.dump(sorted(list(sent_set))[-500:], f, ensure_ascii=False)
     except Exception:
         pass
 
@@ -71,14 +71,15 @@ def http_get_json(url, timeout=12):
 
 def send_telegram(text):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
-        return
+        return False
     try:
         url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
         payload = json.dumps({"chat_id": TG_CHAT_ID, "text": text}).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json", "User-Agent": UA}, method="POST")
         urllib.request.urlopen(req, timeout=8).read()
+        return True
     except Exception:
-        pass
+        return False
 
 
 def fetch_live_price(inst_id):
@@ -87,10 +88,10 @@ def fetch_live_price(inst_id):
     return float(arr[0]["last"]) if arr else None
 
 
-def fetch_closed_candles(inst_id, bar, need=320):
+def fetch_closed_candles(inst_id, bar, need=700):
     rows = {}
     after = ""
-    for step in range(5):
+    for step in range(9):
         if step == 0:
             url = f"https://www.okx.com/api/v5/market/candles?instId={inst_id}&bar={bar}&limit=100"
         else:
@@ -178,7 +179,6 @@ def r_px(px, tick):
 
 
 def check_signal(cfg, candles, live_px):
-    """Returns concise alert dict if latest closed bar (or most recent bar on boot) has signal."""
     ts = [x[0] for x in candles]
     o  = [x[1] for x in candles]
     h  = [x[2] for x in candles]
@@ -259,9 +259,7 @@ def check_signal(cfg, candles, live_px):
         sig_key = f"{cfg['id']}_{ts[idx]}_{d}"
         return (sig_key, line)
 
-    # 1. Latest closed candle signal
     latest = make_msg(n - 1)
-    # 2. Most recent historical signal (for initial boot snapshot)
     recent = None
     for j in range(n - 1, -1, -1):
         if sigs[j] != 0:
@@ -277,9 +275,11 @@ def main():
     parser.add_argument("--once", action="store_true", help="僅執行一次測試後退出")
     args = parser.parse_args()
 
-    seen = load_seen()
+    tg_sent = load_tg_sent()      # 永久紀錄：Telegram 絕不重複推播
+    printed_session = set()       # 本次視窗紀錄：開窗先印一次現況，之後不重複刷屏
+
     now_s = datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M:%S")
-    print(f"[{now_s}] H15 即時點位偵測已啟動 (每 {args.interval} 秒背景偵測｜不中斷｜不重複播報)")
+    print(f"[{now_s}] H15 即時點位偵測 v2.1 已啟動 (700根暖機｜每 {args.interval} 秒偵測｜重開顯示快照，TG絕不重推)")
     print("-" * 105)
 
     first_boot = True
@@ -292,25 +292,26 @@ def main():
                 if inst not in live_prices:
                     live_prices[inst] = fetch_live_price(inst)
                 if (inst, bar) not in candle_cache:
-                    candle_cache[(inst, bar)] = fetch_closed_candles(inst, bar, need=300)
+                    candle_cache[(inst, bar)] = fetch_closed_candles(inst, bar, need=700)
                 latest, recent = check_signal(cfg, candle_cache[(inst, bar)], live_prices[inst])
 
-                # 首次啟動時：若當根沒有新訊號，印出每支策略最近一次訊號快照（標記 seen 避免後續重複印）
+                # 每次啟動視窗時：畫面上必先顯示各策略最近一次點位快照（僅顯示於畫面，不重發 TG）
                 if first_boot and latest is None and recent is not None:
                     r_key, r_line = recent
-                    if r_key not in seen:
+                    if r_key not in printed_session:
                         print(r_line)
-                        seen.add(r_key)
-                        save_seen(seen)
+                        printed_session.add(r_key)
 
-                # 即時新收線訊號：只有從未播報過的 sig_key 才會印出與推播（絕對不重複播報！）
+                # 當根最新收線訊號：畫面在本視窗只印一次；Telegram 永久只推播一次
                 if latest is not None:
                     l_key, l_line = latest
-                    if l_key not in seen:
+                    if l_key not in printed_session:
                         print(l_line)
+                        printed_session.add(l_key)
+                    if l_key not in tg_sent:
                         send_telegram(l_line)
-                        seen.add(l_key)
-                        save_seen(seen)
+                        tg_sent.add(l_key)
+                        save_tg_sent(tg_sent)
                         if os.name == "nt":
                             try:
                                 import winsound
@@ -318,7 +319,6 @@ def main():
                             except Exception:
                                 pass
             except Exception:
-                # 網路瞬斷自動忽略不中斷，下一輪自動重試
                 pass
 
         first_boot = False
