@@ -46,7 +46,7 @@ try:
 except ImportError:
     requests = None
 
-SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.0.0"
+SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.1.0"
 RELEASE_STATUS = "第 13 假說 I-S4 候選架構（live_approved: false；尚待前進紙上測試驗證；嚴禁與 OPT01 併用同帳戶）"
 
 # =====================================================================
@@ -102,7 +102,7 @@ CONFIG_FILE = SCRIPT_DIR / "config.json"
 STATE_FILE = SCRIPT_DIR / "alt_intraday_is4_state.json"
 LOG_FILE = SCRIPT_DIR / "alt_intraday_is4.log"
 LOCK_FILE = SCRIPT_DIR / "OKX_Account_Shared_Trading.lock"
-USER_AGENT = "Alt-Intraday-IS4/2.0.0"
+USER_AGENT = "Alt-Intraday-IS4/2.1.0"
 
 
 def now_ms() -> int:
@@ -510,12 +510,30 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
         if a.get("instId"):
             occupied_insts.add(a["instId"])
 
-    # 核對每筆既有持倉皆有至少一張停損保護條件單（slTriggerPx 非空）
-    sl_protected_insts: Set[str] = {
-        a["instId"] for a in algo_orders
-        if a.get("instId") and str(a.get("slTriggerPx") or "").strip() not in ("", "0")
-    }
-    unprotected = [p["instId"] for p in active_pos if p["instId"] not in sl_protected_insts]
+    # 核對每筆既有持倉皆有方向／posSide 相符且累計保護張數 >= 持倉張數之停損條件單（slTriggerPx 非空）
+    unprotected: List[str] = []
+    for p in active_pos:
+        inst = p.get("instId", "")
+        pos_val = float(p.get("pos") or 0.0)
+        pos_abs = abs(pos_val)
+        p_side = str(p.get("posSide") or "net").lower()
+        expect_close_side = "buy" if (p_side == "short" or (p_side == "net" and pos_val < 0)) else "sell"
+        covered_sz = 0.0
+        for a in algo_orders:
+            if a.get("instId") != inst or str(a.get("slTriggerPx") or "").strip() in ("", "0"):
+                continue
+            a_side = str(a.get("side") or "").lower()
+            a_pos_side = str(a.get("posSide") or "net").lower()
+            if a_side and a_side != expect_close_side:
+                continue
+            if p_side in ("long", "short") and a_pos_side not in ("", "net", p_side):
+                continue
+            if str(a.get("closeFraction") or "") == "1":
+                covered_sz = pos_abs
+                break
+            covered_sz += abs(float(a.get("sz") or 0.0))
+        if covered_sz + 1e-9 < pos_abs:
+            unprotected.append(f"{inst}(pos={pos_abs},sl_sz={covered_sz})")
     if unprotected:
         return {"ok": False, "halt_reason": f"UNKNOWN_HALT_UNPROTECTED_POSITION:{','.join(sorted(set(unprotected)))}"}
 
@@ -531,16 +549,19 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
     }
 
 
-def cancel_expired_pending(client: OkxClient, rec: Dict[str, Any], ts_now: int, dry_run: bool) -> int:
-    """撤銷逾 8H（IS4_TTL_HOURS）仍未成交的 I-S4 限價空單。"""
+def cancel_expired_pending(client: OkxClient, rec: Dict[str, Any], ts_now: int, dry_run: bool) -> Tuple[int, Optional[str]]:
+    """撤銷逾 8H（IS4_TTL_HOURS）仍未成交的 I-S4 限價空單並嚴格檢查交易所回應。"""
     cancelled = 0
     for o in rec["managed_pending"]:
         c_ts = int(o.get("cTime") or 0)
         if c_ts > 0 and (ts_now - c_ts) >= int(IS4_TTL_HOURS * H1_MS):
-            cancelled += 1
             if not dry_run:
-                client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
-    return cancelled
+                c_res = client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
+                d0 = (c_res.get("data") or [{}])[0]
+                if c_res.get("code") != "0" or str(d0.get("sCode", "0")) not in ("0", "51400"):
+                    return cancelled, f"UNKNOWN_HALT_CANCEL_FAILED:{o['instId']}:{d0.get('sCode') or c_res.get('code')}"
+            cancelled += 1
+    return cancelled, None
 
 
 def is_latch_halt_status(status: str) -> bool:
@@ -572,7 +593,11 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
             out["status"] = "HALT_POS_MODE_UNKNOWN"
             return out
         out["pos_mode"] = pos_mode
-        out["ttl_8h_cancelled"] = cancel_expired_pending(client, rec, ts_now, dry_run=dry_run)
+        c_cnt, c_err = cancel_expired_pending(client, rec, ts_now, dry_run=dry_run)
+        out["ttl_8h_cancelled"] = c_cnt
+        if c_err:
+            out["status"] = c_err
+            return out
         pnl_ok, _, pnl_det = check_shared_daily_pnl(client, ts_now)
         out["daily_pnl"] = pnl_det
         if pnl_det.get("halt_reason"):
@@ -581,9 +606,13 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
         if not pnl_ok:
             cancelled = 0
             for o in rec["managed_pending"]:
-                cancelled += 1
                 if not dry_run:
-                    client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
+                    c_res = client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
+                    d0 = (c_res.get("data") or [{}])[0]
+                    if c_res.get("code") != "0" or str(d0.get("sCode", "0")) not in ("0", "51400"):
+                        out["status"] = f"UNKNOWN_HALT_DAILY_CANCEL_FAILED:{o['instId']}:{d0.get('sCode') or c_res.get('code')}"
+                        return out
+                cancelled += 1
             out["daily_halt_cancelled_pending"] = cancelled
             out["status"] = "HALT_SHARED_DAILY_LOSS_600U"
             save_state(state, read_only=dry_run)
@@ -727,7 +756,11 @@ def run_patrol(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
         return out
     out["active_slots"] = rec["active_slots"]
     out["max_slots"] = GLOBAL_MAX_SLOTS
-    out["ttl_8h_cancelled"] = cancel_expired_pending(client, rec, ts_now, dry_run=dry_run)
+    c_cnt, c_err = cancel_expired_pending(client, rec, ts_now, dry_run=dry_run)
+    out["ttl_8h_cancelled"] = c_cnt
+    if c_err:
+        out["status"] = c_err
+        return out
     pnl_ok, _, pnl_det = check_shared_daily_pnl(client, ts_now)
     out["daily_pnl"] = pnl_det
     if pnl_det.get("halt_reason"):
@@ -736,9 +769,13 @@ def run_patrol(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
     if not pnl_ok:
         cancelled = 0
         for o in rec["managed_pending"]:
-            cancelled += 1
             if not dry_run:
-                client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
+                c_res = client.private_req("POST", "/api/v5/trade/cancel-order", body_obj={"instId": o["instId"], "ordId": o["ordId"]})
+                d0 = (c_res.get("data") or [{}])[0]
+                if c_res.get("code") != "0" or str(d0.get("sCode", "0")) not in ("0", "51400"):
+                    out["status"] = f"UNKNOWN_HALT_DAILY_CANCEL_FAILED:{o['instId']}:{d0.get('sCode') or c_res.get('code')}"
+                    return out
+            cancelled += 1
         out["daily_halt_cancelled_pending"] = cancelled
         out["status"] = "HALT_SHARED_DAILY_LOSS_600U"
     else:

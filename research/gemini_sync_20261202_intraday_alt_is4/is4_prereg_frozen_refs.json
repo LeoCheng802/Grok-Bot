@@ -10,9 +10,9 @@
         "mtm_mdd_pct": 20.22,
         "year_2026_mtm_u": 5199.62,
         "trades": 3235,
-        "orders_placed": 4130,
-        "orders_filled": 3231,
-        "limit_fill_rate_pct": 78.23,
+        "orders_placed": 4139,
+        "orders_filled": 3241,
+        "limit_fill_rate_pct": 78.3,
         "exit_reasons_counts": {
           "sl": 1522,
           "tp": 1690,
@@ -37,7 +37,8 @@
           "real_fund_u": -1816.31,
           "top_symbol": "GMX-USDT-SWAP",
           "top_symbol_share_pct": 17.26
-        }
+        },
+        "open_at_window_end": 6
       },
       "I_S4": {
         "final_eq_u": 71329.48,
@@ -48,9 +49,9 @@
         "mtm_mdd_pct": 16.59,
         "year_2026_mtm_u": 8124.41,
         "trades": 3232,
-        "orders_placed": 4932,
-        "orders_filled": 3219,
-        "limit_fill_rate_pct": 65.27,
+        "orders_placed": 4938,
+        "orders_filled": 3236,
+        "limit_fill_rate_pct": 65.53,
         "exit_reasons_counts": {
           "sl": 1559,
           "tp": 1651,
@@ -75,7 +76,8 @@
           "real_fund_u": -1604.55,
           "top_symbol": "GMX-USDT-SWAP",
           "top_symbol_share_pct": 10.02
-        }
+        },
+        "open_at_window_end": 4
       },
       "paired_IS4_minus_LB1": {
         "taipei_daily_corr": 0.9118,
@@ -98,9 +100,9 @@
         "mtm_mdd_pct": 15.56,
         "year_2026_mtm_u": 10942.22,
         "trades": 3318,
-        "orders_placed": 4176,
-        "orders_filled": 3320,
-        "limit_fill_rate_pct": 79.5,
+        "orders_placed": 4186,
+        "orders_filled": 3324,
+        "limit_fill_rate_pct": 79.41,
         "exit_reasons_counts": {
           "sl": 1519,
           "tp": 1781,
@@ -125,7 +127,8 @@
           "real_fund_u": -1843.22,
           "top_symbol": "GMX-USDT-SWAP",
           "top_symbol_share_pct": 6.89
-        }
+        },
+        "open_at_window_end": 6
       },
       "I_S4": {
         "final_eq_u": 82652.19,
@@ -137,8 +140,8 @@
         "year_2026_mtm_u": 10781.23,
         "trades": 3296,
         "orders_placed": 4862,
-        "orders_filled": 3289,
-        "limit_fill_rate_pct": 67.65,
+        "orders_filled": 3300,
+        "limit_fill_rate_pct": 67.87,
         "exit_reasons_counts": {
           "sl": 1561,
           "tp": 1719,
@@ -163,7 +166,8 @@
           "real_fund_u": -1600.25,
           "top_symbol": "GMX-USDT-SWAP",
           "top_symbol_share_pct": 7.04
-        }
+        },
+        "open_at_window_end": 4
       },
       "paired_IS4_minus_LB1": {
         "taipei_daily_corr": 0.9161,
