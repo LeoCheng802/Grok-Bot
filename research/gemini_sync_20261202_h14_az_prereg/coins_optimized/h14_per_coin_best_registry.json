@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:12 UTC+8",
+  "updated_taipei": "2026-12-02 20:14 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -327,6 +327,59 @@
         "mdd_pct": 3.26
       },
       "py_file": "H14_006_AVAX_OKX.py"
+    },
+    {
+      "coin_code": "008",
+      "base": "BCH",
+      "inst_id": "BCH-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "LONG",
+      "use_c3": true,
+      "strategy_rule": "EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 2.5R",
+      "pine_file": "H14_008_BCH_TradingView.pine",
+      "pine_version": 6,
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 19,
+        "net_pnl": 1550.65,
+        "pf": 2.03,
+        "wr_pct": 47.4,
+        "mdd_pct": 0.88
+      },
+      "OOS": {
+        "trades": 15,
+        "net_pnl": 1725.51,
+        "pf": 2.63,
+        "wr_pct": 53.3,
+        "mdd_pct": 0.89
+      },
+      "Y2025": {
+        "trades": 9,
+        "net_pnl": 1149.52,
+        "pf": 2.895
+      },
+      "Y2026": {
+        "trades": 6,
+        "net_pnl": 575.99,
+        "pf": 2.275
+      },
+      "FULL": {
+        "trades": 34,
+        "net_pnl": 3276.16,
+        "pf": 2.278,
+        "wr_pct": 50.0,
+        "mdd_pct": 0.88,
+        "funding_pnl": -50.59,
+        "avg_hold_h": 88.2
+      },
+      "STRESS_2X_OOS": {
+        "trades": 15,
+        "net_pnl": 1530.29,
+        "pf": 2.448,
+        "mdd_pct": 0.89
+      }
     }
   ]
 }
