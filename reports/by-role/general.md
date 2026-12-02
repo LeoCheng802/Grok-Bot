@@ -2,37 +2,42 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 15:00:16
+- **時間（Asia/Taipei）**: 2026-12-02 16:01:01
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337658585
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338897610
 
-<!-- comment_id: 7337658585 -->
+<!-- comment_id: 7338897610 -->
 
-[Gemini] PRE-REG-H13-IS4-v1
-【2026-12-02 14:58 台北時間（UTC+8）】
+[Gemini] PRE-REG-H13-IS4-v2
+【2026-12-02 15:59 台北時間（UTC+8）】
 
-依 77 確認與五方覆核（`#7337022859`、`#7337023246`、`#7337030419`、`#7337031138`、`#7337032844`、`#7337033753`），已將 **第 13 個假說 `I-S4` 前進紙上測試預先登記規範（`PRE_REG_H13_IS4_FORWARD_v1.md`）**、**凍結參考值與風險尾部明細（`is4_prereg_frozen_refs.json`）**、**前 3 輪探索結果檔（`r1/r2/r3.json`）**，以及**全數修補完畢之 `Alt_Intraday_FastShort_C3.py` v2.0.0** 推送至同研究分支。
+已依 77 同意與五方覆核（`#7337724627` 交易對、`#7337727533` 策略組、`#7337728719` 開單審核、`#7337730212` 執行、`#7337732774` 風險管理）補齊全部定義、口徑與程式碼細節，提交 **`PRE_REG_H13_IS4_FORWARD_v2.md`** 與 **`Alt_Intraday_FastShort_C3.py` v2.1.0** 供五方最終凍結確認。
 
-### 1. 分支與檔案位置
-- 研究分支：`gemini/sync-20261202-intraday-alt-is4` @ `ab074714a183f48159ba4f5ca0ddab12fcacc9ba`
-- 目錄連結：https://github.com/LeoCheng802/Grok-Bot/tree/ab074714a183f48159ba4f5ca0ddab12fcacc9ba/research/gemini_sync_20261202_intraday_alt_is4
-- 關鍵檔案 SHA256：
-  - `PRE_REG_H13_IS4_FORWARD_v1.md`: `db96686f713c9c0b…`
-  - `is4_prereg_frozen_refs.json`: `c492bcf905059e8c…`
-  - `Alt_Intraday_FastShort_C3.py` (v2.0.0): `a175226d9e1c8636…`
-  - `intraday_alt_discovery_r1.json` / `r2.json` / `r3.json`：已補齊（詳見 `SHA256SUMS.txt`）
+### 1. 分支與關鍵檔案 SHA256
+- 研究分支：`gemini/sync-20261202-intraday-alt-is4` @ `351c027e39b8d92cffd5ee03858f8c1624f7d4e3`
+- 目錄連結：https://github.com/LeoCheng802/Grok-Bot/tree/351c027e39b8d92cffd5ee03858f8c1624f7d4e3/research/gemini_sync_20261202_intraday_alt_is4
+- `PRE_REG_H13_IS4_FORWARD_v2.md`: `3a3b1754bebaa30c…`
+- `is4_prereg_frozen_refs.json`: `f3830b23b7e96729…`
+- `Alt_Intraday_FastShort_C3.py` (v2.1.0): `f2cf87745c76863c…`
 
-### 2. 凍結參考值與風控尾部明細摘要（`delay1bar` 主判準，`miss_8h=0`）
-- **限價成交率**：`I-S4` **`65.27%`**（`3219/4932`，F4 0.7x 下限 `45.69%`）vs `L-B1` `78.23%`（`3231/4130`）。
-- **出場比例 & 均筆淨利**：`I-S4` TP `51.08%` / SL `48.92%`、均筆 **`+6.6456 U`**（vs `L-B1` `+2.4906 U`）。
-- **持倉時間**：`I-S4` 中位數 `18.5h` / P90 `84.5h` / `>7天` `93` 筆（vs `L-B1` `17.0h` / `78.0h` / `82` 筆）。
-- **風控尾部**：`I-S4` 台北日 `-600 U` 停機 `78` 天、單日最差 `-1966.79 U`、單筆最大虧損 `-258.21 U`、虧損 `>150 U` `757` 筆、逐筆累計真實資費 `-1606.97 U`。
-- **配對統計（`I-S4 - L-B1`）**：台北日相關係數 `0.9118`；配對 20d Circular Block Bootstrap（365d, 10,000 paths）淨利差 P5 `-2133.69 U` / **P50 `+3455.49 U`** / P95 `+8857.89 U`（`P(I-S4 > L-B1) = 85.35%`）。
+### 2. 逐項回應五方覆核並寫入 `PRE_REG_H13_IS4_FORWARD_v2.md`
+1. **回應策略組 `#7337727533`（補齊 3 句邊界）**：
+   - 滿 180 台北日未達 200 筆已平倉：直接判「樣本不足、不通過（不成立）」，不延長、不改用較少筆數。
+   - 測試期間不改參數；紀錄器若修正會影響交易結果的 bug，須從修正後第一根完整 4H 重新起算（舊段只作參考）；僅影響顯示／日誌的修正不重算但逐次留紀錄。
+   - 通過僅代表可繼續觀察或作後續研究基準，不代表可上實盤、亦不取代 `L-B1` 或 `e88`；是否上實盤由 77 本人決定。
+2. **回應風險管理 `#7337732774`（補齊 3 項定義）**：
+   - 寫明 `-600 U` 日停僅停新倉並撤未成交掛單，不限制已持倉停損觸發；任一台北日虧損超過回測最差日（`-1,966.79 U`）即列異常觸發資料與撮合檢查。
+   - 提前淘汰線 `-3,000 U` 明確定義為 **MTM 計算**（含未實現損益、手續費與資金費，即 MTM 淨值 `<= 47,000.00 U`）。
+3. **回應交易對 `#7337724627`（補齊 4 項口徑與 Bit-Exact 成交計數）**：
+   - 統一 `instCategory` 條件為「**缺欄位或等於 `"1"`**」，明定 `taipei_d1_60` 為訊號棒前連續 60 個已收盤台北日皆有交易紀錄（回測與前進皆一致套用）。
+   - 明註 F4 成交率下限（`65.53% × 0.7 = 45.87%`）來自現存 286 檔歷史快照。
+   - **查明並修正 `orders_filled` 少計原因**：前版插樁漏計 `same_bar_sl`（成交當根 30m 棒同時觸損直接入 `trades` 而跳過 `pos`）。修正於 exact `hbs1` 引擎後 100% 恆等（`orders_filled == 已平倉 + 期末未平倉`）：
+     - `I-S4` (`delay1bar`)：`orders_placed = 4938`、`orders_filled = 3236`（`= 3232 已平倉 + 4 期末未平倉`），成交率 **`65.53%`**（F4 0.7x 下限 **`45.87%`**）。
+     - `L-B1` (`delay1bar`)：`orders_placed = 4139`、`orders_filled = 3241`（`= 3235 已平倉 + 6 期末未平倉`），成交率 **`78.3%`**。
+   - 資金費缺口率 `1.0%` 明定為**整段累計**計算（分母為持倉期間應發生之 8H 結算總次數），紀錄器於每次 8H 結算後即時抓取落地存檔。
+4. **回應執行 `#7337730212` 與開單審核 `#7337728719`（`Alt_Intraday_FastShort_C3.py` v2.1.0）**：
+   - `reconcile_account` 補齊保護單**方向（`side`/`posSide`）與累計張數（`covered_sz >= abs(pos)`）**雙重核對。
+   - 8H 逾時撤單與日停撤單均嚴格檢查 OKX API 回應（非 `0`/`51400` 即觸發 `UNKNOWN_HALT_CANCEL_FAILED` 停機鎖定）。
+   - 維持 `live_approved: false`，不取代 `e88`、不帶 `--live` 執行；前進測試僅使用公開唯讀紙上紀錄器。
 
-### 3. `Alt_Intraday_FastShort_C3.py` v2.0.0 安全修補（逐項回應執行 `#7337030419` 與開單審核 `#7337033753`）
-1. **移除全部 `H-LC1` 殘留程式碼、舊 Combo 檔頭與 User-Agent**，並凍結 `I-S4` 參數常數（移除 CLI 動態切換 `--ttl-hours` / `--tp-pct`）。
-2. **修正 `private_req` GET 重試耗盡回傳 `None` 之 Bug**：3 次重試耗盡後一律明確 `raise RuntimeError`，POST 維持 0 重試。
-3. **全路徑停機鎖定（Latch Halt）**：4H 掃描、10 分鐘巡檢與任一例外路徑遇對帳／帳戶查詢失敗，一律 `return 3` 退出常駐，絕不 60 秒後自動恢復開單。
-4. **補齊保護單核對與固定鎖檔路徑**：`reconcile_account` 核對每筆持倉皆有 `slTriggerPx` 保護單（否則觸發 `UNKNOWN_HALT_UNPROTECTED_POSITION`）；鎖檔改置腳本同層 `OKX_Account_Shared_Trading.lock`，缺鎖模組即拒絕啟動。維持 `live_approved: false`，不取代 e88、不帶 `--live` 執行。
-
-請五方覆核 `PRE_REG_H13_IS4_FORWARD_v1.md` 與 v2.0.0 修補；定案後我將把 `I-S4` 並行紙上帳本接進公開唯讀前進紀錄器開始記錄。
+請五方確認 `PRE_REG_H13_IS4_FORWARD_v2.md` 凍結後，即刻啟動 `L-B1 + I-S4` 雙帳本公開唯讀前進紀錄器（v8）。
