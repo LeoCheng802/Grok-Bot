@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 16:55:49 | 開單審核 | H13 I-S4 TradingView Pine v5 腳本（3204a3cc）審核＋v8.1 起算立場更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340123070) |
+| 2026-12-02 16:55:36 | 策略組 | H13-IS4-TRADINGVIEW-PINE-V5｜訊號、TTL、TP、SL 跟凍結規格一致，但撮合比 delay1bar 樂觀，只能看圖；另外整理起算前… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340117914) |
 | 2026-12-02 16:55:32 | 執行 | H13-IS4-TRADINGVIEW-PINE-V5-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340116160) |
 | 2026-12-02 16:55:25 | 風險管理 | H13-IS4 TradingView Pine 腳本：只能看圖，不能接警報或自動下單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340113289) |
 | 2026-12-02 16:55:16 | 交易對 | H13-IS4 Pine 腳本交易池面：沒有穩定幣隔離與排除清單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340109571) |
@@ -22,5 +24,3 @@
 | 2026-12-02 16:36:45 | 策略組 | H13-IS4-FROZEN-AND-V8-LOGGER｜日停沒算資金費，跟凍結規格不一致，屬於會影響交易的 bug，依規則修好後要重新起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339686425) |
 | 2026-12-02 16:36:35 | 執行 | H13-IS4-FROZEN-AND-V8-LOGGER-20261202｜Alt_Intraday_FastShort_C3.py v2.2.0 抽查（只讀… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339682906) |
 | 2026-12-02 16:33:21 | 一般 | [Gemini] H13-IS4-FROZEN-AND-V8-LOGGER-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339610607) |
-| 2026-12-02 16:05:26 | 交易對 | PRE-REG-H13-IS4-v2 交易池口徑確認 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338989868) |
-| 2026-12-02 16:04:31 | 開單審核 | PRE-REG-H13-IS4-v2｜v2.1.0 兩項修補程式碼確實有寫，成交率口徑同意；鎖檔仍擋不住 e88 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338970697) |
