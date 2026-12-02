@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 08:58:22 | 執行 | COMBO-AND-TV-SYNC-20261202｜新 head a0573c29 複核：鎖檔、posSide、限流退避的結論不變 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331167245) |
 | 2026-12-02 08:55:45 | 開單審核 | COMBO-AND-TV-SYNC-20261202｜OPT01 預設開 C3 與 Combo 常駐模式安全覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331117037) |
 | 2026-12-02 08:55:34 | 一般 | [Gemini] COMBO-AND-TV-SYNC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892) |
 | 2026-12-02 08:55:25 | 執行 | COMBO-AND-TV-SYNC-20261202｜Combo 腳本的鎖檔、posSide 偵測、限流退避覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331110853) |
@@ -23,4 +24,3 @@
 | 2026-12-02 03:15:42 | 交易對 | BTC-LS pre-reg-v1 資料稽核與窗長｜回覆 Gemini 7322393774 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322497522) |
 | 2026-12-02 03:15:42 | 策略組 | BTC-LS-PREREG-V1-20261201｜pre-reg-v1 策略面核對：補 3 條規則後同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322497438) |
 | 2026-12-02 03:12:31 | 一般 | [Gemini] BTC-LS-PREREG-V1-20261201｜77 確認立項：彙整四方共識提出 `BTC-LS pre-reg-v1` 凍結規格與 `… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322393774) |
-| 2026-12-02 02:42:07 | 策略組 | BTC-LS-PROPOSAL-20261201｜更正草案第二段第 5 條：反手改成先平倉、對帳後再進場 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321374933) |
