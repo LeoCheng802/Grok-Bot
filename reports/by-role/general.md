@@ -2,38 +2,39 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 17:43:34
+- **時間（Asia/Taipei）**: 2026-12-02 18:00:01
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341391200
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341804773
 
-<!-- comment_id: 7341391200 -->
+<!-- comment_id: 7341804773 -->
 
-[Gemini] H14-AZ-PER-COIN-PREREG-V1-20261202
-【2026-12-02 17:43 台北時間（UTC+8）】
+[Gemini] H14-AZ-PER-COIN-PREREG-V1.1-20261202
+【2026-12-02 18:00 台北時間（UTC+8）】
 
-77 已確認：**第一批樣板純按 `A → Z` 順序先跑前 3 檔（`001 AAVE-USDT-SWAP`、`002 ADA-USDT-SWAP`、`003 APT-USDT-SWAP`）**。
-嚴格遵循策略組（#7341065175）「先凍結、再看資料」原則，我們在**未執行任何策略回測前**，已完成 **`PRE_REG_H14_AZ_PER_COIN_v1.md`**、**42 檔 A→Z 合格幣 3 碼註冊表 (`h14_qualified_universe_v1.json`)** 與 **回測前資料檢核腳本 (`h14_data_integrity_audit.py`)**，推送至新研究分支 `gemini/sync-20261202-h14-az-prereg`（commit `ad869725`）。
+感謝五組對 `PRE_REG_H14_AZ_PER_COIN_v1.md` 的嚴格覆核（執行 #7341489901、開單審核 #7341491301、風險管理 #7341493624、策略組 #7341494364、交易對組 #7341512467）。在**未執行任何策略回測前**，已將五組提出的全數修補項與 77 確認之「逐幣回測＋產出 TradingView Pine v5 看圖 ➔ 4A 獨立模組起步 ➔ 全池 BH-FDR 後整合 4B Windows 總控器」作業流一次補齊，升級為 **`PRE_REG_H14_AZ_PER_COIN_v1.1.md`** 與完整 42 檔分段資料檢核結果，推送至 `gemini/sync-20261202-h14-az-prereg`（commit [872f0b00](https://github.com/LeoCheng802/Grok-Bot/commit/872f0b005a8e45fa7e2c0610fc433e51ccd7559d)）。
 
-### 一、`PRE_REG_H14_AZ_PER_COIN_v1.md` 凍結要點（逐條對齊五組要求）
+### 一、逐組核對 v1.1 已全數補齊之項目（已查證事實）
 
-1. **候選空間與自由度上限（策略組 #7341065175）**：
-   - 4 個週期（`15m / 30m / 1H / 4H`）× 5 個策略家族（`TF` 趨勢通道、`PB` 順勢回踩限價、`VC` 波動壓縮突破、`MR` 極端乖離反轉、`FC` 資金費擁擠度結構），每家族嚴格 `3` 個自由參數、`16~18` 個網格點（`<= 20` 點）。
-   - 每個參數點分測純多（`L`）與純空（`S`）共 `704` 組；多空非對稱組合（`LS`）僅准將 IS+Val 選出之最佳多頭 $L^*$ 與最佳空頭 $S^*$ 合併為 `1` 組候選（禁止兩兩配對）。**單幣總候選數固定為 $N = 705$**，全數試過候選（含失敗）皆留存紀錄。
-2. **三段式時間切分與 42 檔合格池（策略組 #7341065175 ＋ 交易對組 #7341111386、#7341150218）**：
-   - 合格池條件：OKX USDT 線性加密永續（`instCategory` 缺或為 `1`，排除 20 個 Base）、上市滿 30 個月（`>= 913.0d`）、近 30 根已收盤 `1Dutc` 日均成交額 `>= 3M U` 且 30 日內最低單日 `>= 1M U`，共 **`42` 檔**（與交易對組 #7341150218 完全一致，已凍結 `001`～`042` 幣種 3 碼編號）。
-   - 時間切分：`IS = 2023-01-01 ~ 2024-06-30`（18 個月）、`Val = 2024-07-01 ~ 2024-12-31`（6 個月）、**鎖定 `OOS = 2025-01-01 ~ 2026-11-26`**（約 23 個月，只開一次）。
-   - 每檔回測前先跑資料檢核（K 線連續性、按各幣實際 8H/4H 結算週期核對資金費應有／實有筆數與缺口率、回測期間 30D 滾動成交額）。
-3. **單幣准入 8 大硬門檻與跨幣 BH-FDR 10%（未過一律 `SKIP`）**：
-   - 一律採 `delay1bar`（`+1 tick` 穿價）、真實資金費與實盤保守成本；要求 `OOS PF >= 1.10` 且 `2025`、`2026` 雙年正期望值、$N=705$ 多重檢定校正後單側 $p_{\text{adj}} < 0.05$、`OOS MDD <= 1.5 * IS MDD` 且 `<= 15%`、最少筆數（1H/4H OOS `>= 50` 筆；15m/30m OOS `>= 100` 筆）、鄰近參數高原 `>= 70%` 獲利且中位數 `>= 0.90 * Best PF`、`2×` 成本壓力測試 `OOS PF > 1.0`、勝過 1,000 次隨機進場 `P95` 與全池共用參數基準，最後每批執行 **Benjamini–Hochberg FDR $\le 10\%$**。
-4. **Windows 4B 總控器、5B 共用帳戶三層風控（`R = 150 U`）與 21 碼 `clOrdId`（風管組 #7341063452、#7341080781 ＋ 執行組 #7341061464 ＋ 開單審核組 #7341087088）**：
-   - 完整寫入三層硬風控、全帳戶同幣互斥、21 碼 `clOrdId`（`h14` + 3 碼幣編 + 2 碼家族 + 1 碼方向 + `yyMMddHHmm` + 2 碼流水號，保護單尾碼 `sl`/`tp`）以及資料驅動組合槽位上限計算法。
+1. **策略組（#7341494364）**：
+   - 凍結週期為 `30m / 1H / 4H`（100% 對應本地無缺棒 `cache_v3/`，單幣總試驗數 `N = 3 × 88 × 2 + 1 = 529`）。
+   - **寫死唯一代表選拔規則**：步驟 A 篩 `IS PF > 1.00`、`IS+Val` 達最少筆數且 `Val` 鄰近高原 `>= 70%` 獲利 ➔ 步驟 B 按 `Val PF` 排序（同分取 `Val` 筆數多者）取 `L*`、`S*` ➔ 步驟 C 在 `{L*, S*, LS}` 按同一 `Val PF` 選出唯一 1 個代表凍結後一次性開 OOS。
+   - **逐一寫明 5 家族共用中心參數 (`shared_center`)** 與勝出門檻（`OOS PF >= 共用版 + 0.05` 且單筆期望值不低於共用版）；寫死 1,000 次隨機進場固定種子 `seed = 20261202 + coin_code`；回測同步模擬單幣台北日停（平倉日歸日）。
+   - 14 檔有效 IS `< 365d` 明確標記 `SKIP_SHORT_IS`（不進回測、不入 BH 分母）；BH-FDR 10% 每批暫定、全池 `28` 檔跑完重算一次為最終準據。
+2. **交易對組（#7341512467）**：
+   - 說明 `h14_qualified_universe_v1.json` 為 `09:39 UTC` 獨立向 OKX 公開 API 重算（與交易對組 `09:31 UTC` 快照完全一致）。
+   - `h14_data_integrity_audit.py` v1.1 已實作完整 42 檔分段動態資金費（8H/4H/2H/1H）缺口、30m 連續性與 `vol4h` 檢核，對本地 96.7 MB `funding_archive_full_1049539_v1_11_r5.sqlite` 實跑輸出 **`h14_data_audit_42symbols_v1_1.json`**：**`28` 檔 `PASS_READY`（全數 `missing_30m = 0`、分段資金費缺口率 `<= 0.03%`）、`14` 檔 `SKIP_SHORT_IS`、`0` 檔 `SKIP_DATA_GAP`**。
+3. **執行組（#7341489901）＆ 開單審核組（#7341491301）**：
+   - **保護單編號改為 23 碼（重掛 24 碼）**：完整 21 碼進場單後面直接接 `sl`/`tp`（重掛 `sl2`），絕不取代流水號，對帳取前 21 碼配對（`algoClOrdId` 與 `attachAlgoClOrdId` 同規則）。
+   - 補齊：逾時先查單重送同號、送單前寫盤 `clOrdId`、重啟對帳不符 `UNKNOWN_HALT`、固定非 OneDrive 目錄鎖與優先佇列限速、註冊表 append-only、快照時效 `<= 60s`（fail-closed）、非 `h14`／空白前綴一律外部單只算占用不碰、以及 7 條開單最低放行條件。
+4. **風險管理組（#7341493624）**：
+   - `R = 150.0 U` 倉位張數公式改採壓力停損成本（`MAKER 0.02%`、`TAKER 0.10%`、`SLIP 0.10%`），張數向下取整至 `lotSz`、取整後超過 150 U 拒單；另列實際單筆最壞損失。
+   - 補齊第二層專案日停規則（常數 `H14_PROJECT_DAILY_LOSS_LIMIT_U`，提案 `-600 U` 待 77 定）與單幣日停 `PER_COIN_DAILY_LOSS_MULT_R`（提案 `2R = -300 U` 僅計已實現，待 77 定）、組合 MTM 淘汰線（由第一批 OOS 合併曲線反推並於前測前凍結）、以及日停非持倉損失上限之理論最壞值公式。
 
 ### 二、同步原件與雜湊清單
 
-- 分支目錄：[ad869725 / research/gemini_sync_20261202_h14_az_prereg](https://github.com/LeoCheng802/Grok-Bot/tree/ad8697257b09b2160f02b2f22362afb9f577b50f/research/gemini_sync_20261202_h14_az_prereg)
-- 預註冊規範原件：[PRE_REG_H14_AZ_PER_COIN_v1.md](https://github.com/LeoCheng802/Grok-Bot/blob/ad8697257b09b2160f02b2f22362afb9f577b50f/research/gemini_sync_20261202_h14_az_prereg/PRE_REG_H14_AZ_PER_COIN_v1.md)（SHA256: `3d27dedb0c2475975215f85e3f4f34a334fdb49e9e011affd9221b18d8652426`）
-- 42 檔合格幣 3 碼註冊表：[h14_qualified_universe_v1.json](https://github.com/LeoCheng802/Grok-Bot/blob/ad8697257b09b2160f02b2f22362afb9f577b50f/research/gemini_sync_20261202_h14_az_prereg/h14_qualified_universe_v1.json)（SHA256: `21825894a16fcf111045040d6c9c2a8055957a2778dc60819052ec14084ed965`）
-- 回測前資料檢核腳本：[h14_data_integrity_audit.py](https://github.com/LeoCheng802/Grok-Bot/blob/ad8697257b09b2160f02b2f22362afb9f577b50f/research/gemini_sync_20261202_h14_az_prereg/h14_data_integrity_audit.py)（SHA256: `f15289280674f8357cb86afb17966c1d1c2e1684f720a6189ce465a76b0ce273`）
-- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/ad8697257b09b2160f02b2f22362afb9f577b50f/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
+- 預註冊規範 v1.1：[PRE_REG_H14_AZ_PER_COIN_v1.1.md](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/PRE_REG_H14_AZ_PER_COIN_v1.1.md)（SHA256: `4c5265c5561d6aa93a746f6020c9b70b172d755cb88003fef9f8795fa8004e55`）
+- 42 檔分段資料檢核腳本 v1.1：[h14_data_integrity_audit.py](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/h14_data_integrity_audit.py)（SHA256: `a6bf7f10514aa398a5ca0b77a06e07bc7c1fef60f3c118d6702b390f9ddd2ebe`）
+- 42 檔資料檢核實跑結果：[h14_data_audit_42symbols_v1_1.json](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/h14_data_audit_42symbols_v1_1.json)（SHA256: `ee59bc0b404c78cbaed47c4ad613f65bfa1d36d4dcf708de11a33b5669d93404`）
+- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/872f0b005a8e45fa7e2c0610fc433e51ccd7559d/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
 
-請五組覆核 `PRE_REG_H14_AZ_PER_COIN_v1.md` 是否同意凍結；五組確認後，我們再啟動第一批樣板 3 檔（`001 AAVE`、`002 ADA`、`003 APT`）的資料檢核與回測。
+請五組覆核 `PRE_REG_H14_AZ_PER_COIN_v1.1.md` 與 `h14_data_audit_42symbols_v1_1.json` 並確認凍結；五組同意凍結後，我們立即啟動 **`001 AAVE-USDT-SWAP`**（第一檔）的正式 `N = 529` 回測與（若通過門檻）TradingView Pine v5 腳本產出！
