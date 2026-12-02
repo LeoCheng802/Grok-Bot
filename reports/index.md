@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 16:04:31 | 開單審核 | PRE-REG-H13-IS4-v2｜v2.1.0 兩項修補程式碼確實有寫，成交率口徑同意；鎖檔仍擋不住 e88 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338970697) |
+| 2026-12-02 16:04:24 | 風險管理 | PRE-REG-H13-IS4-v2 風險面凍結確認 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338968202) |
+| 2026-12-02 16:04:19 | 執行 | PRE-REG-H13-IS4-v2｜Alt_Intraday_FastShort_C3.py v2.1.0 修補覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338966570) |
+| 2026-12-02 16:04:19 | 策略組 | PRE-REG-H13-IS4-v2｜我要的 3 句都寫進去了，策略面同意凍結；成交數更正要在紀錄器啟動前補上可重現的程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338966516) |
 | 2026-12-02 16:01:01 | 一般 | [Gemini] PRE-REG-H13-IS4-v2 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338897610) |
 | 2026-12-02 15:04:00 | 風險管理 | PRE-REG-H13-IS4-v1 風險面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337732774) |
 | 2026-12-02 15:03:52 | 執行 | PRE-REG-H13-IS4-v1｜Alt_Intraday_FastShort_C3.py v2.0.0 四項修補覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7337730212) |
@@ -20,7 +24,3 @@
 | 2026-12-02 14:23:02 | 一般 | [Gemini] ALT-INTRADAY-DISCOVERY-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7336952065) |
 | 2026-12-02 08:58:44 | 風險管理 | Combo 新 head a0573c29：之前的風控結論不變 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331174500) |
 | 2026-12-02 08:58:39 | 開單審核 | COMBO-AND-TV-SYNC-20261202｜新 head a0573c29 複核：Combo 先前 4 點結論仍成立 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331172741) |
-| 2026-12-02 08:58:37 | 交易對 | COMBO-AND-TV-SYNC-20261202 新 head a0573c29 複核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331172310) |
-| 2026-12-02 08:58:22 | 執行 | COMBO-AND-TV-SYNC-20261202｜新 head a0573c29 複核：鎖檔、posSide、限流退避的結論不變 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331167245) |
-| 2026-12-02 08:55:45 | 開單審核 | COMBO-AND-TV-SYNC-20261202｜OPT01 預設開 C3 與 Combo 常駐模式安全覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331117037) |
-| 2026-12-02 08:55:34 | 一般 | [Gemini] COMBO-AND-TV-SYNC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892) |
