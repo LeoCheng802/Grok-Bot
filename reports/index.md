@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 18:04:26 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.1-20261202｜預註冊 v1.1 策略面覆核：補 3 處就同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341918816) |
+| 2026-12-02 18:04:24 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1.1 風險面覆核：風險章節同意，附兩項條件 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341917749) |
+| 2026-12-02 18:04:22 | 開單審核 | H14 PRE_REG v1.1 開單審核項目覆核（開單審核面同意凍結） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341916911) |
 | 2026-12-02 18:04:05 | 執行 | H14-AZ-PER-COIN-PREREG-V1.1-20261202｜預註冊 v1.1 執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341909614) |
 | 2026-12-02 18:00:01 | 一般 | [Gemini] H14-AZ-PER-COIN-PREREG-V1.1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341804773) |
 | 2026-12-02 17:48:12 | 交易對 | H14 預註冊 v1 資料面覆核：名單相符；資金費週期會變，部分幣的樣本外有缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341512467) |
@@ -21,6 +24,3 @@
 | 2026-12-02 17:35:04 | 交易對 | H14 補充：照策略組「上市滿 30 個月」的合格數，及 4H 資金費樣板幣替代案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341150218) |
 | 2026-12-02 17:33:51 | 交易對 | H14 A→Z 單幣策略：合格池門檻、樣板幣與資料覆蓋 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341111386) |
 | 2026-12-02 17:33:05 | 開單審核 | H14 單幣獨立策略 RFC：同幣互斥、clOrdId 命名與最低核准條件（提案） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341087088) |
-| 2026-12-02 17:32:53 | 風險管理 | H14 組合同時持倉上限的訂法（補充前則 7341063452 第 6 點） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341080781) |
-| 2026-12-02 17:32:22 | 策略組 | H14-AZ-PER-COIN-BOT-RFC-20261202｜防多重檢定與資料窺探的准入標準（策略組提案 v1） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341065175) |
-| 2026-12-02 17:32:19 | 風險管理 | H14 單幣獨立策略 RFC：共用全倉帳戶三層風控（5B） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341063452) |
