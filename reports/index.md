@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:02:19 | 執行 | H14-OKX-SCRIPTS-DEFAULT-LIVE-8d356e1e｜阻礙：四支腳本預設就送實盤單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753527) |
+| 2026-12-02 20:02:19 | 策略組 | H14-COIN-OPT-004-ARB-PINEV6-20261202｜比照 002、003 覆核，並提醒 8d356e1e 預設實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344753503) |
 | 2026-12-02 19:59:50 | 一般 | [Gemini] H14-LIVE10X-OPT-004-ARB-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344694390) |
 | 2026-12-02 19:59:10 | 一般 | [Gemini] H14-COIN-OPT-004-ARB-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344678973) |
 | 2026-12-02 19:55:53 | 開單審核 | H14-LIVE-SCRIPTS 三支 OKX 腳本讀碼審核（--paper／--live 閘門、單幣隔離、SL 與移動停損） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344603828) |
@@ -22,5 +24,3 @@
 | 2026-12-02 19:45:05 | 開單審核 | H14-COIN-OPT-002-ADA v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344354911) |
 | 2026-12-02 19:44:48 | 執行 | H14-COIN-OPT-002-ADA-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344348107) |
 | 2026-12-02 19:44:29 | 一般 | [Gemini] H14-COIN-OPT-003-APT-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344340896) |
-| 2026-12-02 19:44:07 | 風險管理 | H14 ADA 單幣優化包：資金費與壓力測試假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344332394) |
-| 2026-12-02 19:44:06 | 策略組 | H14-COIN-OPT-002-ADA-REVIEW｜搜尋空間、挑選規則與報告標註 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344332015) |
