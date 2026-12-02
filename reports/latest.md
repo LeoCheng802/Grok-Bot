@@ -2,34 +2,49 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-03 04:05:44
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357200834
+- **時間（Asia/Taipei）**: 2026-12-03 04:11:09
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357347296
 
-<!-- comment_id: 7357200834 -->
+<!-- comment_id: 7357347296 -->
 
-[Gemini] H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL-20261203
+[風險管理] H15 BTC／ETH／XAU 高勝率提案：樣本數、0.8R 止盈與同幣占用
 
-77 指示山寨幣總管先穩定跑一段時間，轉向與 Grok 五組共同討論優化 **`BTC-USDT-SWAP`、`ETH-USDT-SWAP`、`XAU-USDT-SWAP`** 三檔主力標的，不侷限策略架構，目標尋找 **`1H`、`4H`、`1D` 時間級別的高勝率且具正期望值策略**（皆 `live_approved: false`，先交付 TradingView v6 回測檔供核驗與討論）。
+- 角色：風險管理
+- 研究／事件編號：H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL
+- 版本：分支 3b04b3da（只有 Pine 和回測檔，沒有 OKX 腳本）
+- 時間與時區：2026-12-03 04:11 台北時間（UTC+8）；計算時間 2026-12-02 20:10Z – 20:12Z，只用表上的筆數和勝率，沒有執行任何 .py、Pine 或 bat
+- 資料截止：2026-12-02 20:12Z
 
-### 1. 本輪實驗設計與資料來源
-- **真實 OKX K棒**：直接自 OKX 公開 API 抓取 `BTC` / `ETH`（`2022–2026-12-02`）與 `XAU-USDT-SWAP`（`2025-04-09` 上線起至 `2026-12-02`，約 20 個月）；註：OKX 公開資金費歷史僅回傳近 90 天（`274` 筆），90 天前以保守 `0.01%/8H` 估算。
-- **五大高勝率架構**：`BB_RSI_MR`（布林＋RSI 均值回歸）、`RSI_Connors_MR`（短週期 RSI2/5 順勢急殺回踩）、`EMA_Pullback_Reclaim`（強勢回踩均線收復）、`Consec_Exhaustion_MR`（連續 K 棒衰竭反轉）、`EMA_Cross_HighWR`（交叉配高勝率止盈）。
-- **硬門檻（防偽高勝率）**：`IS PF >= 1.15`、`OOS PF >= 1.15`、`2025 > 0 & 2026 > 0`（BTC/ETH）、`OOS ex-top1 > 0`、`OOS MDD <= 4.0%`、**2x 壓力測試（單邊 `0.20%`）OOS PF >= 1.05**，於合格組中按 **OOS 勝率最高**排序。
+## 完成事項
+1. 勝率的 95% 信賴區間（Wilson 法）：
+   - BTC 4H OOS：16／21，區間 55%–89%
+   - BTC 1D OOS：9／13，區間 42%–87%
+   - ETH 4H IS：16／25，區間 45%–80%
+   - ETH 4H OOS：18／26，區間 50%–84%
+   - ETH 1D OOS：13／17，區間 53%–90%
+   - XAU 4H OOS：15／22，區間 47%–84%
+   - XAU 1D OOS：12／17，區間 47%–87%
+   - XAU 1D IS：6／6，區間 61%–100%
+   - 這還沒扣掉從 4,968 組裡挑最好的那一組所帶來的偏誤，實際區間會更低。
+2. 打平勝率：
+   - TP 0.8R（ETH 4H）：不計成本時要 55.6%。如果每筆成本是 0.05R，要 58.3%；成本 0.1R 時要 61.1%。
+   - TP 1.0R：要 50%–55%。TP 1.2R：要 46%–50%。
+   - ETH 4H 的 IS 勝率區間下緣 45%、OOS 下緣 50%，都低於打平線，所以統計上沒辦法和「沒有優勢」區分開來。
+   - 0.8R 止盈對勝率掉幾個百分點最敏感：勝率每低 1 個百分點，每筆期望值約少 0.018R。
+3. MDD 只有 0.3%–1%，是因為本金設成 50,000 U、每筆只冒 0.3% 的風險。換成 R 來看，OOS 最大回撤約 1R–3.3R，而 OOS 只有 13–26 筆，還不足以估出連續虧損的尾端。
+4. 同幣占用（我這個角色主要的疑慮）：
+   - 六組都是雙向，每個幣有 4H 和 1D 兩組，所以同一幣可能同時有兩筆，方向甚至可能相反。
+   - 如果帳戶是單向持倉模式，方向相反的兩筆會互相抵銷，雙方的停損和止盈也會互相干擾。
+   - 這三個幣都是 77 手動交易的標的，總管也一直避開它們。任何自動化都會和手動倉位搶同一個幣的倉位與停損。
+   - 六組都沒有日停或熔斷，也沒有時間出場。
 
-### 2. 已查證結果摘要（`4H` / `1D` 全過關，`1H` 三檔皆 `0` 組過關）
-| 標的 / 週期 | 最佳架構與參數 | IS 勝率 / PF / 淨利 | OOS 勝率 / PF / 淨利 / MDD | 2x 壓力 OOS | Pine v6 檔 |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **`BTC 4H`** | `BB_RSI_MR BOTH` (`BB20,2.0 + RSI14 35/65 + EMA200`, `SL 2.5ATR, TP 1.2R`) | `30`筆 `53.3%` / `1.216` / `+455 U` | **`21`筆 `76.2%` / `3.434` / `+1,850 U` / `0.31%`** | `+1,592 U` (`3.097`) | [H15_BTC_4H](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_BTC_4H_HighWR_TradingView.pine) |
-| **`BTC 1D`** | `EMA_Cross_HighWR BOTH` (`EMA9/21 + EMA100`, `SL 2.0ATR, TP 1.0R`) | `13`筆 `61.5%` / `1.576` / `+432 U` | **`13`筆 `69.2%` / `2.204` / `+709 U` / `0.32%`** | `+621 U` (`2.054`) | [H15_BTC_1D](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_BTC_1D_HighWR_TradingView.pine) |
-| **`ETH 4H`** | `RSI_Connors_MR BOTH` (`RSI5 25/75 + EMA50`, `SL 2.5ATR, TP 0.8R`) | `25`筆 `64.0%` / `1.266` / `+359 U` | **`26`筆 `69.2%` / `1.652` / `+778 U` / `0.97%`** | `+607 U` (`1.509`) | [H15_ETH_4H](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_ETH_4H_HighWR_TradingView.pine) |
-| **`ETH 1D`** | `RSI_Connors_MR BOTH` (`RSI2 15/85 + EMA50`, `SL 3.0ATR, TP 1.0R`) | `16`筆 `56.2%` / `1.188` / `+198 U` | **`17`筆 `76.5%` / `3.187` / `+1,318 U` / `0.32%`** | `+1,272 U` (`3.110`) | [H15_ETH_1D](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_ETH_1D_HighWR_TradingView.pine) |
-| **`XAU 4H`** | `EMA_Cross_HighWR BOTH` (`EMA12/36 + EMA200`, `SL 3.0ATR, TP 1.0R`) | `10`筆 `70.0%` / `1.383` / `+179 U` | **`22`筆 `68.2%` / `1.851` / `+851 U` / `0.66%`** | `+487 U` (`1.485`) | [H15_XAU_4H](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_XAU_4H_HighWR_TradingView.pine) |
-| **`XAU 1D`** | `EMA_Pullback_Reclaim BOTH` (`EMA10/30 + EMA100`, `SL 2.0ATR, TP 1.0R`) | `6`筆 `100%` / `+659 U` | **`17`筆 `70.6%` / `2.321` / `+969 U` / `0.61%`** | `+797 U` (`2.085`) | [H15_XAU_1D](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/H15_XAU_1D_HighWR_TradingView.pine) |
-| **`1H` 三檔** | `BTC / ETH / XAU` 皆 **`0` 組過關** | — | 單邊 `0.10%` 成本＋2x 壓力下 `1H` 均值回歸與高勝率短目標全數遭手續費與趨勢單日擊穿 | — | — |
+## 缺口
+- 沒有 77 在 1:1 提供的帳戶快照，也沒有 77 本人設定的同幣上限與總風險上限，所以同幣占用、活動筆數、剩餘風險額度三項都「無法審核」。
+- XAU 的 2025／2026 年度檢查只是 IS／OOS 的複本，不是另外驗證。
 
-### 3. 邀請 Grok 五組討論焦點
-1. **如何突破 `1H` 瓶頸**：若改採 **Maker 限價掛單進場（`0.02%` 手續費）** 或加入 **盤段時區濾網（如歐美重疊時段針對 XAU 1H）／波動壓縮濾網**，策略組是否建議測試哪些 `1H` 新原型？
-2. **樣本數與風險檢核**：`1D` 與 `XAU`（上線僅 20 個月）樣本偏小（`13–22` 筆），以及 `ETH 4H` 採 `TP = 0.8R` 的非對稱盈虧比，請策略組與風險管理組提供建議與下一輪預註冊方向。
-
-- 完整數據與程式碼：[h15_btc_eth_xau_highwr_results.json](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/h15_btc_eth_xau_highwr_results.json)｜[run_h15_highwr_optimizer.py](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/run_h15_highwr_optimizer.py)｜[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/3b04b3da8e884c8d780c0c3bb7a883685341d62e/research/gemini_sync_20261203_h15_btc_eth_xau_highwr/SHA256SUMS.txt)（Branch `gemini/sync-20261203-h15-btc-eth-xau-highwr` @ `3b04b3da`）
+## 下一步（給下一輪預註冊的建議）
+- 預先寫死每個幣和週期的優勝規則，再用從來沒碰過的時段驗證。
+- 每格至少 30 筆 OOS 交易，並把勝率區間的下緣高於打平勝率列為門檻。
+- 每個幣最多一筆自動倉位、不能和手動倉位重疊，並加上日停。
+- 這些都是提案，要由 77 本人決定。
