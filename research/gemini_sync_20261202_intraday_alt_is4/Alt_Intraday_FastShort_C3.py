@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-山寨幣日內快速時效空單候選腳本（Alt_Intraday_FastShort_C3.py v2.0.0）
+山寨幣日內快速時效空單候選腳本（Alt_Intraday_FastShort_C3.py v2.3.0）
 ========================================================================
 研究狀態與風險邊界（請於任何操作前詳閱）：
   - 本腳本對應第 13 個候選假說「I-S4：日內 8H 快速掛單時效＋非對稱 5.5% 止盈空單」（C3 BTC 4H EMA200 閘門）。
@@ -46,7 +46,7 @@ try:
 except ImportError:
     requests = None
 
-SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.2.0"
+SCRIPT_VERSION = "ALT-INTRADAY-IS4-2.3.0"
 RELEASE_STATUS = "第 13 假說 I-S4 候選架構（live_approved: false；尚待前進紙上測試驗證；嚴禁與 OPT01 併用同帳戶）"
 
 # =====================================================================
@@ -503,9 +503,17 @@ def stablecoin_guard(client: OkxClient, instruments: List[Dict[str, Any]], exclu
     return kept, isolated
 
 
+def is_excluded_manual_inst(inst_id: str) -> bool:
+    """檢查是否為 20 個預設排除 Base（BTC、ETH、穩定幣、XAU/XAG/PAXG 貴金屬等手動獨立部位，不屬山寨策略池）。"""
+    base = str(inst_id or "").split("-")[0].upper() if "-" in str(inst_id or "") else str(inst_id or "").upper()
+    return base in DEFAULT_EXCLUDED_BASES
+
+
 def check_shared_daily_pnl(client: OkxClient, ts_now: int) -> Tuple[bool, float, Dict[str, Any]]:
+    """計算當日（台北時間）山寨策略已實現損益（自動排除 BTC/ETH/貴金屬/穩定幣等 DEFAULT_EXCLUDED_BASES 手動部位帳單）。"""
     d_start = taipei_day_start_ms(ts_now)
     day_pnl = 0.0
+    excluded_manual_pnl = 0.0
     after = ""
     for _ in range(25):
         params = {"instType": "SWAP", "begin": str(d_start), "limit": "100"}
@@ -524,19 +532,29 @@ def check_shared_daily_pnl(client: OkxClient, ts_now: int) -> Tuple[bool, float,
             ts = int(b.get("ts", 0))
             if ts < d_start:
                 continue
-            if b_type == "8":
-                day_pnl += float(b.get("balChg") or 0.0)
-            else:
-                day_pnl += float(b.get("pnl") or 0.0) + float(b.get("fee") or 0.0)
+            chg = float(b.get("balChg") or 0.0) if b_type == "8" else (float(b.get("pnl") or 0.0) + float(b.get("fee") or 0.0))
+            b_inst = str(b.get("instId") or "")
+            if b_inst and is_excluded_manual_inst(b_inst):
+                excluded_manual_pnl += chg
+                continue
+            day_pnl += chg
         if int(data[-1].get("ts", 0)) < d_start:
             break
         after = data[-1]["billId"]
         time.sleep(0.05)
-    return (day_pnl > -DAILY_LOSS_LIMIT_U), round(day_pnl, 2), {"daily_pnl_u": round(day_pnl, 2), "limit_u": -DAILY_LOSS_LIMIT_U}
+    return (
+        (day_pnl > -DAILY_LOSS_LIMIT_U),
+        round(day_pnl, 2),
+        {
+            "daily_pnl_u": round(day_pnl, 2),
+            "excluded_manual_pnl_u": round(excluded_manual_pnl, 2),
+            "limit_u": -DAILY_LOSS_LIMIT_U,
+        },
+    )
 
 
 def reconcile_account(client: OkxClient) -> Dict[str, Any]:
-    """嚴格對帳：涵蓋持倉、一般掛單與四類條件單；並核對每個持倉皆存在停損保護條件單。"""
+    """嚴格對帳：涵蓋持倉、一般掛單與四類條件單；自動跳過 DEFAULT_EXCLUDED_BASES（BTC/ETH/XAU 等手動部位）之保護單檢查與山寨槽位計數。"""
     pos_res = client.private_req("GET", "/api/v5/account/positions", {"instType": "SWAP"})
     ord_res = client.private_req("GET", "/api/v5/trade/orders-pending", {"instType": "SWAP"})
     if any(r.get("code") != "0" for r in (pos_res, ord_res)):
@@ -550,6 +568,8 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
         algo_orders.extend(a_res.get("data") or [])
 
     active_pos = [p for p in (pos_res.get("data") or []) if abs(float(p.get("pos") or 0.0)) > 0]
+    alt_active_pos = [p for p in active_pos if not is_excluded_manual_inst(p.get("instId", ""))]
+    excluded_manual_pos = [p.get("instId", "") for p in active_pos if is_excluded_manual_inst(p.get("instId", ""))]
     pending_orders = ord_res.get("data") or []
 
     occupied_insts: Set[str] = set()
@@ -561,9 +581,9 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
         if a.get("instId"):
             occupied_insts.add(a["instId"])
 
-    # 核對每筆既有持倉皆有方向／posSide 相符且累計保護張數 >= 持倉張數之停損條件單（slTriggerPx 非空）
+    # 僅核對「山寨策略池內（非 DEFAULT_EXCLUDED_BASES）」之既有持倉皆有方向／posSide 相符且累計保護張數 >= 持倉張數之停損條件單
     unprotected: List[str] = []
-    for p in active_pos:
+    for p in alt_active_pos:
         inst = p.get("instId", "")
         pos_val = float(p.get("pos") or 0.0)
         pos_abs = abs(pos_val)
@@ -589,10 +609,12 @@ def reconcile_account(client: OkxClient) -> Dict[str, Any]:
         return {"ok": False, "halt_reason": f"UNKNOWN_HALT_UNPROTECTED_POSITION:{','.join(sorted(set(unprotected)))}"}
 
     managed_pending = [o for o in pending_orders if str(o.get("clOrdId", "")).startswith(IS4_CLORD_PREFIX)]
-    active_slots = len(active_pos) + len(managed_pending)
+    active_slots = len(alt_active_pos) + len(managed_pending)
     return {
         "ok": True,
         "active_pos": active_pos,
+        "alt_active_pos": alt_active_pos,
+        "excluded_manual_pos": sorted(set(excluded_manual_pos)),
         "managed_pending": managed_pending,
         "algo_orders": algo_orders,
         "occupied_insts": occupied_insts,
@@ -636,6 +658,7 @@ def run_cycle(client: OkxClient, dry_run: bool) -> Dict[str, Any]:
     has_auth = bool(client.api_key and client.secret_key and client.passphrase)
     if has_auth:
         rec = reconcile_account(client)
+        out["excluded_manual_pos"] = rec.get("excluded_manual_pos", [])
         if not rec["ok"]:
             out["status"] = rec["halt_reason"]
             return out
