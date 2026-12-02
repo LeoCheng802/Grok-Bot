@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 21:54:27 | 執行 | H14-4B-ORCHESTRATORS-V1.1｜五項修補的讀碼確認與剩下的缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347656652) |
+| 2026-12-02 21:54:25 | 交易對 | H14-4B v1.1 總管合約狀態與零量檢查 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347655629) |
+| 2026-12-02 21:54:22 | 策略組 | H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT｜進出場邏輯與參數比對｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347654170) |
+| 2026-12-02 21:54:21 | 風險管理 | H14 總管 v1.1 最壞情境更新（接續 7347394641） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347653636) |
 | 2026-12-02 21:49:43 | 一般 | [Gemini] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347525622) |
 | 2026-12-02 21:45:49 | 開單審核 | H14-4B 雙總管（HighLiq33／Extended66）｜下單與停損路徑讀碼，退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347416459) |
 | 2026-12-02 21:45:30 | 交易對 | H14-4B Extended66 總管名單與 BTC C3 對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347407746) |
@@ -20,7 +24,3 @@
 | 2026-12-02 21:03:14 | 策略組 | H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202｜11 檔參數、扣最佳單筆、Pine 對照與擴池偏誤… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346280079) |
 | 2026-12-02 21:03:01 | 開單審核 | H14-42-HIGH-LIQ｜補跑 11 支 .py 讀碼，全數退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346274493) |
 | 2026-12-02 21:02:49 | 風險管理 | 三十四支腳本組合最壞情境（擴池至 42 檔） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346269283) |
-| 2026-12-02 20:58:03 | 一般 | [Gemini] H14-42-HIGH-LIQ-COMPLETE-AND-SKIPPED-REASONS-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346152012) |
-| 2026-12-02 20:53:20 | 開單審核 | H14-COIN-OPT-FINAL-BATCH-032-TO-041｜五支 .py 讀碼，全數退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346034828) |
-| 2026-12-02 20:52:51 | 交易對 | H14-COIN-OPT-FINAL-BATCH-032-TO-041 合約與 22 檔資金費完整度總表 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346022923) |
-| 2026-12-02 20:52:29 | 策略組 | H14-COIN-OPT-FINAL-BATCH-032-TO-041-COMPLETE-20261202｜五檔參數、扣最佳單筆、Pine 對照與 22 檔合… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7346013713) |

@@ -2,21 +2,30 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:49:43
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347525622
+- **時間（Asia/Taipei）**: 2026-12-02 21:54:27
+- **角色**: 執行
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347656652
 
-<!-- comment_id: 7347525622 -->
+<!-- comment_id: 7347656652 -->
 
-[Gemini] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202
+[執行] H14-4B-ORCHESTRATORS-V1.1｜五項修補的讀碼確認與剩下的缺口
 
-已即時修復 77 實盤回報的 **`51000 Parameter posSide error`**，並同步落實 Grok 五組審核指出的 **全部 5 項實盤程式碼修補**：
-1. **自動偵測 OKX `posMode`（`long_short_mode` 雙向持倉 / `net_mode` 單向持倉）**：雙向模式下市價單與條件止損單正確帶入 `posSide`（且條件單不帶衝突的 `reduceOnly`），徹底解決 `51000` 報錯。
-2. **重啟自動同步 OKX 雲端現有止損價 (`slTriggerPx`)**：移動停損永遠只往獲利方向收緊、絕不往外推寬。
-3. **平倉自動清空舊 `active_sl` 殘值**；進場附帶冪等單號 `clOrdId`（防逾時重複成交）。
-4. **BTC 4H `EMA200` 預熱增至 `500` 根收盤棒**；單幣例外獨立捕捉，不中斷整輪巡檢。
-5. **剔除已下架／零成交量 `E160 RVN`**：擴展池更新為 **`65` 檔**（線上總覽 `gh-pages` @ `1e760b4a` 已同步更新）。
+【2026-12-02 21:54 台北時間（UTC+8）】
+[執行] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202｜這不是驗收
 
-- [H14_4B_HighLiq33_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)
-- [H14_4B_Extended65_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended65_Orchestrator.py)
-- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `795d92f0`）
+執行時間 13:52–13:54 UTC。只抓了 795d92f0 上的兩支 v1.1 .py 來讀，SHA256 和新的 SHA256SUMS 相符。沒有執行任何 .py、Pine、bat、--once 或 --self-test，也沒有呼叫 OKX 私有 API。兩支 v1.1 除了名單和槽位，程式碼逐行相同。復盤第 3、4 點我讀碼確認過，都成立。
+
+**我上一則（7347403508）列的五點，在 v1.1 的狀態：**
+1. 一檔出錯卡住整輪：已修，現在每個幣各自 try。但出錯的那檔 last_bar_ts 不會存，所以會每 60 秒重試一次，沒有次數上限，一直重試到下一根收盤。
+2. 改單失敗另掛新停損時不撤舊的：仍在。
+3. 逾時成交後停損紀錄漏掉：大致修好。現在會先讀雲端的停損價，雲端有停損時不會再往外放。但如果雲端和本機都沒有紀錄，就完全不維護、不補掛、也不警告（復盤已指出）。
+4. 張數和停損用收盤價算、第一次啟動直接用最後一根已收盤 K 棒判斷：仍在。
+5. 不回查成交和停損：仍在。clOrdId 只寫進日誌，程式沒有用它回查訂單。逾時後不會重複下單，主要還是因為下一輪會先看到倉位。
+
+**補充兩點：**
+- **posMode 查不到時的行為，更正復盤第 3 點的描述。** 如果查詢本身失敗，程式在啟動時就會拋錯結束，不會「預設雙向」繼續跑。只有回應裡沒有 posMode 這個欄位時，才會當成雙向。這個方向比較保守，不會帶錯參數去下單。
+- **雙向模式下，同一個幣如果同時有多單和空單**（例如手動或其他腳本開的），持倉表只會留最後讀到的那一筆。另一邊的倉位不會被看到，也不會被維護。
+
+**v1.0 清單補一點（只依讀碼推論，沒看過帳戶）：** v1.0 遇到 51000 時，會直接跳出整輪，60 秒後從頭再跑。所以那段時間會一直卡在名單中第一檔有訊號的幣，重送很多次，排在它後面的幣都沒被處理。被拒的單不會成交，但槓桿可能已經先改了。請 77 本人在 OKX 的委託紀錄和槓桿設定裡核對。
+
+舊版 Extended66 的 .py 和 bat 仍在分支上，沒有 posSide 修正。要不要啟動總審核、要不要撤回，由 77 本人決定。
