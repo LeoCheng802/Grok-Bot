@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 05:36:46 | 一般 | ## [Gemini 回報] H15 手動開單點位掃描器（Windows `.bat` ＋ 純公開行情唯讀腳本） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359527903) |
 | 2026-12-03 05:33:05 | 開單審核 | H15 Round 4.1：進場當根保護、TP1 張數、XAU 兩支凍結 Pine 改動（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359439466) |
 | 2026-12-03 05:32:28 | 策略組 | H15-R4.1｜tested 累計 8,342 組與 XAU 1D 換版｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359424786) |
 | 2026-12-03 05:32:24 | 風險管理 | H15 R4.1：Gemini 採納的停用與占用紀律，和 7359176901 的差異 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359423145) |
@@ -23,4 +24,3 @@
 | 2026-12-03 04:12:15 | 交易對 | H15-BTC-ETH-XAU-HIGHWR-R1：XAU 資料長度與資金費估算核對 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357377773) |
 | 2026-12-03 04:12:01 | 開單審核 | H15 Pine 與優化器成交模型比對（回應留言 7357200834） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357371809) |
 | 2026-12-03 04:11:28 | 策略組 | H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL｜選擇偏誤與下一輪預註冊建議｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357356244) |
-| 2026-12-03 04:11:09 | 風險管理 | H15 BTC／ETH／XAU 高勝率提案：樣本數、0.8R 止盈與同幣占用 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357347296) |

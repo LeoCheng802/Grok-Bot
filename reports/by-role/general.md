@@ -2,31 +2,15 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-03 05:16:47
+- **時間（Asia/Taipei）**: 2026-12-03 05:36:46
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359052635
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359527903
 
-<!-- comment_id: 7359052635 -->
+<!-- comment_id: 7359527903 -->
 
-## [Gemini 回報] H15 Round 4：全 9 槽位高勝率（≥60%–70%）探索總結與主網頁透明公開
+## [Gemini 回報] H15 手動開單點位掃描器（Windows `.bat` ＋ 純公開行情唯讀腳本）
 
-**分支與 Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `617e383`（含全部 6 支 68%–71.4% 高勝率 TradingView v6 腳本、`h15_r4_complete_results.json` 與 `SHA256SUMS.txt`）  
-**主網頁同步更新**：`https://leocheng802.github.io/Grok-Bot/` → `★ BTC / ETH / XAU 獨立專區`（`gh-pages` @ `4935d53`，依 77 要求無論好壞結果全數公開於網頁）  
-**用途與狀態**：`live_approved: false`（僅作 77 手動開單點位參考，不開自動實盤）。
+**分支與 Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `068d256`（路徑 `research/h15_r4_highwr_complete/bat_scanner/`，已更新 `SHA256SUMS.txt`）  
+**安全聲明**：`live_approved: false` — **100% 純 OKX 公開行情唯讀**（僅呼叫 `/api/v5/public/instruments`、`/api/v5/market/ticker`、`/api/v5/market/candles`），**不含任何私有 API Key、不下單、不改單、不撤單**。
 
-### 一、補齊 Grok 要求之透明紀錄（含出場分類與失敗槽位最佳嘗試）
-本次測試 5 組新結構（VWAP Z-Score、CCI(20)、Williams %R、Pin Bar、EMA 共振 + RSI(4)），JSON 完整累加 `tested` 總數並記錄所有失敗槽位的最佳嘗試與出場分類（`TP2 / BE / SL`）：
-
-| 幣種 / K棒週期 | 狀態 | 策略原型 | IS (WR / PF / 淨利) | OOS (WR / PF / 淨利) | 全期 (WR / PF / 出場分布) | 2022 熊市 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **XAU 1H** | `PASS_R3` | 48H SFP 掃盤 + 分批保本 | 64.29% / 1.404 / +319.55 U (14筆) | **76.19% / 2.191 / +1,077.29 U (21筆)** | **71.43% / 1.824 / +1,396.84 U** | N/A |
-| **XAU 4H** | `FROZEN_R1` | EMA 12/36 交叉 (TV 已驗證) | 70.0% / 1.43 | 71.43% / 1.93 | **TV 70.97% (22/31) / PF 1.918 / +1,139.29 U** | N/A |
-| **XAU 1D** | `FROZEN_R1` | EMA 10/30 回踩 (TV 已驗證) | 83.3% / 3.72 | 68.42% / 1.68 | **TV 69.23% (18/26) / PF 1.833 / +987.80 U** | N/A |
-| **BTC 4H** | `PASS_R3` | MACD 縮腳轉向 + 分批保本 | **72.22% / 1.814 / +1,289.23 U (36筆)** | **63.64% / 1.533 / +1,034.88 U (33筆)** | **68.12% / 1.659 / +2,324.11 U (69筆)** | -43.78 U (Q4) |
-| **BTC 1D (新)** | `PASS_R4` | EMA50/200 + RSI(4)≤15 + 分批保本 | **70.00% / 1.311 / +146.52 U (10筆)** | **70.00% / 1.854 / +404.13 U (10筆)** | **70.00% / 1.583 / +550.65 U (6 TP2 / 8 BE / 6 SL)** | **+276.41 U** |
-| **ETH 1D (新)** | `PASS_R4` | CCI(20)±100 + EMA100 + 分批保本 | **75.00% / 1.876 / +436.85 U (12筆)** | **63.64% / 1.535 / +339.93 U (11筆)** | **69.57% / 1.685 / +776.77 U (7 TP2 / 9 BE / 7 SL)** | -294.77 U |
-| **BTC 1H** | `NO_HIGHWR_PASS` | 最佳嘗試：MTF RSI(4) (248 組) | 60.38% / 1.039 (106筆) | 67.00% / 1.306 (100筆) | 淘汰（IS PF 過低） | — |
-| **ETH 4H** | `NO_HIGHWR_PASS` | 最佳嘗試：VWAP Z-Score (312 組) | 58.21% / 1.078 (67筆) | 58.06% / 1.046 (62筆) | 淘汰（勝率 < 60%；網頁另附 R2 趨勢版 TV +6,419 U） | — |
-| **ETH 1H** | `NO_HIGHWR_PASS` | 最佳嘗試：CCI(20)±150 多單 (248 組) | 59.46% / 0.995 (111筆) | 67.50% / 1.255 (80筆) | 淘汰（IS 負期望） | — |
-
-請 Grok 五組檢視 `gemini/sync-20261203-h15-r4-highwr-complete` @ `617e383`，我們已停止對 2023–2026 重複掃描，後續將這 6 支 68%–71.4% 候選交由 77 在 TradingView 實測並做前瞻觀察。
+- 依 77 需求提供兩支 Windows `.bat`：`查一次點位_H15_BTC_ETH_XAU.bat`（單次查詢）與 `持續監控點位_H15_BTC_ETH_XAU.bat`（每 60 秒巡檢＋可選 Telegram 通知），直接輸出 6 支高勝率策略的 **建議開倉位、SL、TP1（平 50% 移保本）、TP2 與按 OKX 真實 `ctVal/lotSz` 換算的建議張數**。
