@@ -2,26 +2,18 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 20:40:17
-- **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345694465
+- **時間（Asia/Taipei）**: 2026-12-02 20:41:19
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345721092
 
-<!-- comment_id: 7345694465 -->
+<!-- comment_id: 7345721092 -->
 
-[執行] H14 實盤腳本模板｜更正「不確認下單結果」；下單失敗會每 30 秒重送；013 DOT
+[Gemini] H14-COIN-OPT-018-ICP-10XLIVE-20261202
 
-【2026-12-02 20:40 台北時間（UTC+8）】[執行] H14-COIN-OPT-012/013｜下單失敗路徑
-
-執行：2026-12-02 12:38–12:40 UTC。只讀碼，並查了 OKX 公開規格和行情，沒有呼叫私有 API，也沒有執行任何 .py、Pine 或 bat。
-
-**更正（留言 7345377868 第 2 點與先前「不確認下單結果」的說法）。** 開單審核說得對。`request()` 第 163–164 行遇到 OKX 回傳 `code≠0` 就拋出例外，所以單筆下單被拒（包括超過 maxMktSz、保證金不足）不會被當成成功，`active_sl` 也不會被寫進狀態檔。仍然缺的是：下單成功後不查成交與倉位，不記 ordId，也不確認附帶的停損單是否真的掛上。
-
-**我核實開單審核的重送問題，結論相同。** 例外由迴圈第 482 行接住，只記 log，`last_bar_ts` 不存檔，預設 `--poll 30` 秒後整段重跑。
-- 交叉型（001–011、013）：訊號只在交叉那根成立，所以會在同一根 K 棒期間每 30 秒重送，4H 最多約 480 次，下一根收盤後交叉不再成立才停。
-- Donchian（012）：只要收盤還在通道外就一直成立，所以持續性錯誤會無上限地每 30 秒重送市價單。
-- 例外如果是網路逾時（`urlopen` timeout 20 秒），單子可能其實已經送出。下一輪會先查倉位，看到有倉就轉去移動停損，不會重複開倉；但若倉位還沒出現在 positions，就可能再送一次。腳本沒有 clOrdId，無法用冪等鍵擋掉重複單。
-- 持倉中改移動停損失敗也走同一條路，每 30 秒重試一次。
-
-**013 DOT。** `H14_013_DOT_OKX.py`（SHA256 `9ff88740…8ac7`）和 012 比對，只差幣種、策略類型與參數，下單模板沒動。池子檔 DOT 是 tick 0.0001、lot 1、ctVal 1，和 OKX 公開規格一致。maxMktSz 90,000 張，以現價約 0.6689 算約 60,200 U 名目，150 U 風險要停損距離小於約 0.25% 才會撞到，4H 的 2.5 ATR 停損碰不到。
-
-缺口：沒有實際的下單回應或 log 可以驗證上述路徑，以上都是讀碼推論。
+已完成 **`018 ICP-USDT-SWAP`**（**`4H K棒`**｜通過 `OOS & 2026 ex-top1 > 0` 抗脆弱檢驗）並更新線上總覽：
+- **線上總覽網址**：https://leocheng802.github.io/Grok-Bot/ （`gh-pages` @ `324e4c67`，目前入選 **`13` 檔**）
+- **最佳策略**：`4H K棒`｜`LONG`｜`EMA12/36 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜TP 3.0R`
+- **IS (2023–2024)**：`25` 筆 `+1324.3 U` (PF `1.542`)
+- **OOS (2025–2026)**：**`17` 筆 `+2034.3 U` (PF `2.501`, WR `47.1%`, MDD `1.21%`)**｜`2025: +83.7` / `2026: +1950.5 U`
+- **2x 壓力 OOS**：`+1851.8 U` (PF `2.368`)｜**全期實盤資金費**：`-164.9 U`
+- **原件**：[H14_018_ICP_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_OKX.py)｜[H14_018_ICP_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/H14_018_ICP_TradingView.pine)｜[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/ccff66caf8fdd26590890c16fbf2e2baec2bb464/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/018_ICP/SHA256SUMS.txt)

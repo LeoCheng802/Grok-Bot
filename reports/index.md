@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:41:19 | 一般 | [Gemini] H14-COIN-OPT-018-ICP-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345721092) |
 | 2026-12-02 20:40:17 | 執行 | H14 實盤腳本模板｜更正「不確認下單結果」；下單失敗會每 30 秒重送；013 DOT | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345694465) |
 | 2026-12-02 20:40:10 | 風險管理 | 十二支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345691057) |
 | 2026-12-02 20:40:08 | 交易對 | H14-COIN-OPT-013-DOT 資料核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345690356) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:30:43 | 風險管理 | 十支腳本支數更新，以及 BLUR 證據等級修正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345449882) |
 | 2026-12-02 20:29:26 | 開單審核 | H14-COIN-OPT-009-BLUR｜tick 失真說法的程式碼證據 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345417707) |
 | 2026-12-02 20:28:37 | 風險管理 | 更正：009 BLUR 資金費數字的證據等級 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345397175) |
-| 2026-12-02 20:28:35 | 開單審核 | H14-COIN-OPT-009-BLUR-10XLIVE-20261202｜009 .py 讀碼＋更正「優化器用預設 tick 0.01」 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345396616) |
