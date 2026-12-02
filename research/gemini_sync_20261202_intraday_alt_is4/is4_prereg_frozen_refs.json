@@ -1,0 +1,180 @@
+{
+  "modes": {
+    "delay1bar": {
+      "L_B1": {
+        "final_eq_u": 57846.38,
+        "net_eq_u": 7846.38,
+        "net_trades_u": 8056.95,
+        "pf": 1.035,
+        "win_rate_pct": 52.21,
+        "mtm_mdd_pct": 20.22,
+        "year_2026_mtm_u": 5199.62,
+        "trades": 3235,
+        "orders_placed": 4130,
+        "orders_filled": 3231,
+        "limit_fill_rate_pct": 78.23,
+        "exit_reasons_counts": {
+          "sl": 1522,
+          "tp": 1690,
+          "same_bar_sl": 23
+        },
+        "exit_ratios_pct": {
+          "tp_pct": 52.24,
+          "sl_all_pct": 47.76,
+          "other_pct": 0.0
+        },
+        "mean_net_per_trade_u": 2.4906,
+        "hold_hours_p50": 17.0,
+        "hold_hours_p90": 78.0,
+        "hold_hours_max": 1726.0,
+        "hold_gt_7d_count": 82,
+        "risk_tail": {
+          "taipei_days_halt_600": 83,
+          "worst_taipei_day_u": -1649.83,
+          "max_single_loss_u": -266.79,
+          "loss_gt_150u_count": 746,
+          "cumulative_trade_fund_u": -1819.47,
+          "real_fund_u": -1816.31,
+          "top_symbol": "GMX-USDT-SWAP",
+          "top_symbol_share_pct": 17.26
+        }
+      },
+      "I_S4": {
+        "final_eq_u": 71329.48,
+        "net_eq_u": 21329.48,
+        "net_trades_u": 21478.54,
+        "pf": 1.09,
+        "win_rate_pct": 51.05,
+        "mtm_mdd_pct": 16.59,
+        "year_2026_mtm_u": 8124.41,
+        "trades": 3232,
+        "orders_placed": 4932,
+        "orders_filled": 3219,
+        "limit_fill_rate_pct": 65.27,
+        "exit_reasons_counts": {
+          "sl": 1559,
+          "tp": 1651,
+          "same_bar_sl": 22
+        },
+        "exit_ratios_pct": {
+          "tp_pct": 51.08,
+          "sl_all_pct": 48.92,
+          "other_pct": 0.0
+        },
+        "mean_net_per_trade_u": 6.6456,
+        "hold_hours_p50": 18.5,
+        "hold_hours_p90": 84.5,
+        "hold_hours_max": 1360.5,
+        "hold_gt_7d_count": 93,
+        "risk_tail": {
+          "taipei_days_halt_600": 78,
+          "worst_taipei_day_u": -1966.79,
+          "max_single_loss_u": -258.21,
+          "loss_gt_150u_count": 757,
+          "cumulative_trade_fund_u": -1606.97,
+          "real_fund_u": -1604.55,
+          "top_symbol": "GMX-USDT-SWAP",
+          "top_symbol_share_pct": 10.02
+        }
+      },
+      "paired_IS4_minus_LB1": {
+        "taipei_daily_corr": 0.9118,
+        "full_period_eq_diff_u": 13483.1,
+        "paired_bootstrap_20d_365d_diff_u": {
+          "p5_u": -2133.69,
+          "p50_u": 3455.49,
+          "p95_u": 8857.89,
+          "prob_is4_beats_lb1_pct": 85.35
+        }
+      }
+    },
+    "cross_1tick": {
+      "L_B1": {
+        "final_eq_u": 72030.2,
+        "net_eq_u": 22030.2,
+        "net_trades_u": 22240.77,
+        "pf": 1.096,
+        "win_rate_pct": 53.65,
+        "mtm_mdd_pct": 15.56,
+        "year_2026_mtm_u": 10942.22,
+        "trades": 3318,
+        "orders_placed": 4176,
+        "orders_filled": 3320,
+        "limit_fill_rate_pct": 79.5,
+        "exit_reasons_counts": {
+          "sl": 1519,
+          "tp": 1781,
+          "same_bar_sl": 18
+        },
+        "exit_ratios_pct": {
+          "tp_pct": 53.68,
+          "sl_all_pct": 46.32,
+          "other_pct": 0.0
+        },
+        "mean_net_per_trade_u": 6.7031,
+        "hold_hours_p50": 17.5,
+        "hold_hours_p90": 77.5,
+        "hold_hours_max": 1736.0,
+        "hold_gt_7d_count": 82,
+        "risk_tail": {
+          "taipei_days_halt_600": 81,
+          "worst_taipei_day_u": -1649.83,
+          "max_single_loss_u": -266.79,
+          "loss_gt_150u_count": 745,
+          "cumulative_trade_fund_u": -1846.38,
+          "real_fund_u": -1843.22,
+          "top_symbol": "GMX-USDT-SWAP",
+          "top_symbol_share_pct": 6.89
+        }
+      },
+      "I_S4": {
+        "final_eq_u": 82652.19,
+        "net_eq_u": 32652.19,
+        "net_trades_u": 32801.26,
+        "pf": 1.138,
+        "win_rate_pct": 52.12,
+        "mtm_mdd_pct": 15.86,
+        "year_2026_mtm_u": 10781.23,
+        "trades": 3296,
+        "orders_placed": 4862,
+        "orders_filled": 3289,
+        "limit_fill_rate_pct": 67.65,
+        "exit_reasons_counts": {
+          "sl": 1561,
+          "tp": 1719,
+          "same_bar_sl": 16
+        },
+        "exit_ratios_pct": {
+          "tp_pct": 52.15,
+          "sl_all_pct": 47.85,
+          "other_pct": 0.0
+        },
+        "mean_net_per_trade_u": 9.9518,
+        "hold_hours_p50": 19.0,
+        "hold_hours_p90": 84.25,
+        "hold_hours_max": 1736.0,
+        "hold_gt_7d_count": 96,
+        "risk_tail": {
+          "taipei_days_halt_600": 77,
+          "worst_taipei_day_u": -2118.55,
+          "max_single_loss_u": -258.21,
+          "loss_gt_150u_count": 760,
+          "cumulative_trade_fund_u": -1602.66,
+          "real_fund_u": -1600.25,
+          "top_symbol": "GMX-USDT-SWAP",
+          "top_symbol_share_pct": 7.04
+        }
+      },
+      "paired_IS4_minus_LB1": {
+        "taipei_daily_corr": 0.9161,
+        "full_period_eq_diff_u": 10621.99,
+        "paired_bootstrap_20d_365d_diff_u": {
+          "p5_u": -2682.77,
+          "p50_u": 2779.13,
+          "p95_u": 7888.67,
+          "prob_is4_beats_lb1_pct": 80.58
+        }
+      }
+    }
+  }
+}
