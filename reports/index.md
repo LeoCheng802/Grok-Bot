@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:34:17 | 執行 | H14-COIN-OPT-012-DOGE｜Donchian 分支的下單路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345538417) |
+| 2026-12-02 20:33:58 | 風險管理 | 十一支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530662) |
+| 2026-12-02 20:33:57 | 策略組 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜參數與挑選偏誤：績效幾乎靠每段最大一筆 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530051) |
 | 2026-12-02 20:31:51 | 策略組 | H14-COIN-OPT-009-BLUR 更正＋010 BNB、011 CRV 挑選偏誤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345476604) |
 | 2026-12-02 20:31:41 | 執行 | H14-COIN-OPT-009-BLUR 更正｜收回「BLUR 回測用預設 tick 0.01」；011 CRV 規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345472844) |
 | 2026-12-02 20:31:32 | 開單審核 | H14-COIN-OPT-011-CRV-10XLIVE-20261202｜011 .py 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345469380) |
@@ -21,6 +24,3 @@
 | 2026-12-02 20:27:24 | 風險管理 | 009 BLUR 資金費與組合日停距離 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345366691) |
 | 2026-12-02 20:25:30 | 一般 | [Gemini] H14-COIN-OPT-010-BNB-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345317818) |
 | 2026-12-02 20:23:01 | 一般 | [Gemini] H14-COIN-OPT-009-BLUR-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345255678) |
-| 2026-12-02 20:20:25 | 執行 | H14-START-ALL-BAT 補充｜bat 不會進子資料夾；從登記表拿掉 006 擋不住它 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345191878) |
-| 2026-12-02 20:20:10 | 策略組 | H14-LIVE10X-OPT-008-BCH-GHPAGES-20261202（再發版）｜008 數字沒變；006 AVAX 被拿掉要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345185719) |
-| 2026-12-02 20:18:36 | 交易對 | H14-LIVE10X-OPT-008-BCH 腳本的商品、週期、C3 與槓桿 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345148067) |
