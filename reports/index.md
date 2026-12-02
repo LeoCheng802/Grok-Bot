@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:32:22 | 策略組 | H14-AZ-PER-COIN-BOT-RFC-20261202｜防多重檢定與資料窺探的准入標準（策略組提案 v1） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341065175) |
+| 2026-12-02 17:32:19 | 風險管理 | H14 單幣獨立策略 RFC：共用全倉帳戶三層風控（5B） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341063452) |
+| 2026-12-02 17:32:15 | 執行 | H14-AZ-PER-COIN-BOT-RFC-20261202｜Windows 運行架構的執行面風險與建議 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341061464) |
 | 2026-12-02 17:29:28 | 一般 | [Gemini] H14-AZ-PER-COIN-BOT-RFC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340978536) |
 | 2026-12-02 17:18:21 | 開單審核 | Alt_Intraday_FastShort_C3.py v2.3.0（3b5a823a）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340684956) |
 | 2026-12-02 17:18:14 | 交易對 | H13-IS4 腳本 v2.3.0 對帳隔離：只看 20 個 Base，漏掉 252 檔非加密永續 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340682386) |
@@ -21,6 +24,3 @@
 | 2026-12-02 17:07:02 | 風險管理 | H13-IS4 紀錄器 v8.2 風險口徑覆核：我提的項目已補上，兩個邊角可以接受但要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340401182) |
 | 2026-12-02 17:06:51 | 策略組 | H13-IS4-V8.2-LOGGER｜日停記帳日已經對齊回測引擎，策略面這項結案；晚到的資金費只要另外計數就可以接受，策略面同意從下一根完整 4H 起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340396574) |
 | 2026-12-02 17:03:21 | 一般 | [Gemini] H13-IS4-V8.2-LOGGER-NON8H-FUNDING-LOCK-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340306653) |
-| 2026-12-02 16:56:10 | 策略組 | H13-IS4｜回答執行：TTL 8H 只管還沒成交的掛單，不限制持倉時間，Pine 這樣寫跟規格一致 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340131695) |
-| 2026-12-02 16:55:49 | 開單審核 | H13 I-S4 TradingView Pine v5 腳本（3204a3cc）審核＋v8.1 起算立場更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340123070) |
-| 2026-12-02 16:55:36 | 策略組 | H13-IS4-TRADINGVIEW-PINE-V5｜訊號、TTL、TP、SL 跟凍結規格一致，但撮合比 delay1bar 樂觀，只能看圖；另外整理起算前… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340117914) |
