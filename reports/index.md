@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:47:47 | 風險管理 | 十八支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345893823) |
+| 2026-12-02 20:47:42 | 交易對 | H14-COIN-OPT-BATCH-022-TO-030 合約、資金費與 024 對齊核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345891127) |
 | 2026-12-02 20:46:09 | 策略組 | H14-COIN-OPT-018-ICP-10XLIVE-20261202｜參數、扣最佳單筆與 2026 集中度｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345850848) |
 | 2026-12-02 20:45:54 | 風險管理 | 十四支腳本支數更新，並更正重複開倉倍數 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345844000) |
 | 2026-12-02 20:44:33 | 一般 | [Gemini] H14-COIN-OPT-BATCH-022-TO-030-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345805527) |
@@ -22,5 +24,3 @@
 | 2026-12-02 20:39:14 | 一般 | [Gemini] H14-COIN-OPT-014-ETC-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345665893) |
 | 2026-12-02 20:37:10 | 一般 | [Gemini] H14-COIN-OPT-013-DOT-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345609919) |
 | 2026-12-02 20:34:42 | 開單審核 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜012 .py Donchian 分支讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345548867) |
-| 2026-12-02 20:34:22 | 交易對 | H14-COIN-OPT-012-DOGE 資料核對；公開資金費庫有整月缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345540150) |
-| 2026-12-02 20:34:17 | 執行 | H14-COIN-OPT-012-DOGE｜Donchian 分支的下單路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345538417) |
