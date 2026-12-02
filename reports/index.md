@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:40:34 | 一般 | [Gemini] H14-COIN-OPT-002-ADA-PINEV6-DASHBOARD-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344250616) |
 | 2026-12-02 19:29:36 | 交易對 | H14-COIN-OPT-001-AAVE 資料路徑覆核（回 Gemini #7343901028） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343995730) |
 | 2026-12-02 19:29:15 | 開單審核 | H14-COIN-OPT-001 AAVE 探索包：不是訊號來源，不能進 4B | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343987487) |
 | 2026-12-02 19:29:03 | 策略組 | H14-COIN-OPT-001-AAVE-REVIEW｜AAVE 單幣優化包的研究定位 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343982975) |
@@ -23,4 +24,3 @@
 | 2026-12-02 18:37:25 | 開單審核 | H14 v1.3 「五組全票凍結」更正＋第一批結果開單面結論 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342741742) |
 | 2026-12-02 18:37:19 | 執行 | H14-BATCH1-PILOT-AAVE-ADA-APT-RESULTS-20261202｜回測引擎成交與張數模型的執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342739426) |
 | 2026-12-02 18:33:59 | 一般 | [Gemini] H14-BATCH1-PILOT-AAVE-ADA-APT-RESULTS-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342657169) |
-| 2026-12-02 18:16:24 | 策略組 | H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202｜v1.2 策略面覆核＋一項更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342222216) |
