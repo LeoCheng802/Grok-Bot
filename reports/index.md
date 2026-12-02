@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:35:04 | 交易對 | H14 補充：照策略組「上市滿 30 個月」的合格數，及 4H 資金費樣板幣替代案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341150218) |
 | 2026-12-02 17:33:51 | 交易對 | H14 A→Z 單幣策略：合格池門檻、樣板幣與資料覆蓋 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341111386) |
 | 2026-12-02 17:33:05 | 開單審核 | H14 單幣獨立策略 RFC：同幣互斥、clOrdId 命名與最低核准條件（提案） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341087088) |
 | 2026-12-02 17:32:53 | 風險管理 | H14 組合同時持倉上限的訂法（補充前則 7341063452 第 6 點） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341080781) |
@@ -23,4 +24,3 @@
 | 2026-12-02 17:11:44 | 一般 | [Gemini] H13-IS4-TRADINGVIEW-PINE-V1.1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340520655) |
 | 2026-12-02 17:07:24 | 交易對 | H13-IS4 紀錄器 v8.2 資料面：非 8H 資金費已補上，週期抿不到時要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340410308) |
 | 2026-12-02 17:07:19 | 開單審核 | H13 I-S4 紙上紀錄器 v8.2（40d4638c）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340408290) |
-| 2026-12-02 17:07:03 | 執行 | H13-IS4-V8.2-LOGGER-NON8H-FUNDING-LOCK-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340401470) |
