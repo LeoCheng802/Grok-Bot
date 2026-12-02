@@ -1,0 +1,73 @@
+{
+  "coin_code": "009",
+  "inst_id": "BLUR-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "19ce5600537fdd2cf755834a83333007e3a531e8a38605b82a8e02045a892d14",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "S",
+    "rec": {
+      "tf": "1H",
+      "family": "VC",
+      "side": "S",
+      "coords": [
+        1,
+        0,
+        0
+      ],
+      "grid_idx": 42,
+      "params": {
+        "W": 32,
+        "K": 1.5,
+        "sl": 0.03,
+        "tp": 0.045,
+        "ttl_bars": 3
+      },
+      "is_shared_center": false,
+      "is_trades": 84,
+      "is_pf": 1.4839,
+      "is_net_u": 2867.86,
+      "is_mdd_pct": 2.09,
+      "val_trades": 29,
+      "val_pf": 1.7401,
+      "val_net_u": 1394.73,
+      "val_mdd_pct": 1.56,
+      "val_plateau_rate": 0.7273
+    },
+    "val_pf": 1.7401,
+    "val_trades": 29
+  },
+  "oos_metrics": {
+    "trades": 90,
+    "net_pnl_u": -949.04,
+    "pnl_2025_u": -150.88,
+    "pnl_2026_u": -798.16,
+    "pf": 0.8815,
+    "win_rate_pct": 38.89,
+    "expectancy_u": -10.5449,
+    "mdd_pct": 4.75,
+    "is_mdd_ref_pct": 2.09,
+    "worst_single_trade_u": -158.88,
+    "post_only_rejected": 164,
+    "t_stat": -0.5872,
+    "p_raw_one_sided": 0.7207226327315239,
+    "oos_2x_pf": 0.8256,
+    "oos_2x_net_u": -1451.6,
+    "shared_center_oos_pf": 1.0884,
+    "shared_center_oos_exp_u": 7.354,
+    "oos_plateau_rate": 0.5455,
+    "oos_plateau_median_pf": 1.0403,
+    "random_1000_p95_u": 3977.91
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": false,
+    "G6_2x_cost_stress": false,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": false
+  }
+}

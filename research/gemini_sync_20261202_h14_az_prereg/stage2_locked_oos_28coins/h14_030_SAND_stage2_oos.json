@@ -1,0 +1,73 @@
+{
+  "coin_code": "030",
+  "inst_id": "SAND-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "95610e1b157b2abd77494d07b2366aa050b5ae7b43a77c0e9cecf656e73b0d27",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "L",
+    "rec": {
+      "tf": "1H",
+      "family": "PB",
+      "side": "L",
+      "coords": [
+        0,
+        0,
+        0
+      ],
+      "grid_idx": 18,
+      "params": {
+        "L": 8,
+        "sl": 0.035,
+        "tp": 0.035,
+        "rr": 1.0,
+        "ttl_bars": 6
+      },
+      "is_shared_center": false,
+      "is_trades": 108,
+      "is_pf": 1.142,
+      "is_net_u": 1003.13,
+      "is_mdd_pct": 2.33,
+      "val_trades": 34,
+      "val_pf": 1.486,
+      "val_net_u": 930.36,
+      "val_mdd_pct": 0.89,
+      "val_plateau_rate": 0.8571
+    },
+    "val_pf": 1.486,
+    "val_trades": 34
+  },
+  "oos_metrics": {
+    "trades": 150,
+    "net_pnl_u": -2221.37,
+    "pnl_2025_u": -713.91,
+    "pnl_2026_u": -1507.47,
+    "pf": 0.8094,
+    "win_rate_pct": 46.67,
+    "expectancy_u": -14.8092,
+    "mdd_pct": 6.02,
+    "is_mdd_ref_pct": 2.33,
+    "worst_single_trade_u": -148.5,
+    "post_only_rejected": 69,
+    "t_stat": -1.29,
+    "p_raw_one_sided": 0.9004683253041421,
+    "oos_2x_pf": 0.7552,
+    "oos_2x_net_u": -2945.42,
+    "shared_center_oos_pf": 0.649,
+    "shared_center_oos_exp_u": -31.6679,
+    "oos_plateau_rate": 0.0,
+    "oos_plateau_median_pf": 0.7401,
+    "random_1000_p95_u": 1880.02
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": false,
+    "G6_2x_cost_stress": false,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": true
+  }
+}

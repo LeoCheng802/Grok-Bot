@@ -1,0 +1,105 @@
+{
+  "coin_code": "013",
+  "inst_id": "DOT-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "298ce8754f5f4d88859706ce33bcd80e54c07277736324338190ff5da9c1f8f2",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "LS",
+    "rec_L": {
+      "tf": "1H",
+      "family": "TF",
+      "side": "L",
+      "coords": [
+        0,
+        1,
+        0
+      ],
+      "grid_idx": 2,
+      "params": {
+        "N": 20,
+        "sl": 0.045,
+        "tp": 0.054,
+        "rr": 1.2,
+        "ttl_bars": 4
+      },
+      "is_shared_center": false,
+      "is_trades": 77,
+      "is_pf": 1.0553,
+      "is_net_u": 320.05,
+      "is_mdd_pct": 2.62,
+      "val_trades": 30,
+      "val_pf": 1.4685,
+      "val_net_u": 903.77,
+      "val_mdd_pct": 1.11,
+      "val_plateau_rate": 1.0
+    },
+    "rec_S": {
+      "tf": "1H",
+      "family": "PB",
+      "side": "S",
+      "coords": [
+        1,
+        0,
+        0
+      ],
+      "grid_idx": 24,
+      "params": {
+        "L": 12,
+        "sl": 0.035,
+        "tp": 0.035,
+        "rr": 1.0,
+        "ttl_bars": 6
+      },
+      "is_shared_center": false,
+      "is_trades": 90,
+      "is_pf": 1.2411,
+      "is_net_u": 1347.36,
+      "is_mdd_pct": 1.39,
+      "val_trades": 39,
+      "val_pf": 1.629,
+      "val_net_u": 1285.83,
+      "val_mdd_pct": 0.97,
+      "val_plateau_rate": 0.8182
+    },
+    "is_pf": 1.145,
+    "is_mdd_pct": 2.08,
+    "is_trades": 144,
+    "val_pf": 1.9007,
+    "val_trades": 61,
+    "val_net_u": 2790.78
+  },
+  "oos_metrics": {
+    "trades": 254,
+    "net_pnl_u": 1744.62,
+    "pnl_2025_u": 677.72,
+    "pnl_2026_u": 1066.9,
+    "pf": 1.0982,
+    "win_rate_pct": 52.36,
+    "expectancy_u": 6.8686,
+    "mdd_pct": 3.16,
+    "is_mdd_ref_pct": 2.08,
+    "worst_single_trade_u": -163.23,
+    "post_only_rejected": 116,
+    "t_stat": 0.7434,
+    "p_raw_one_sided": 0.22895704390356664,
+    "oos_2x_pf": 1.0431,
+    "oos_2x_net_u": 781.68,
+    "shared_center_oos_pf": 1.0872,
+    "shared_center_oos_exp_u": 6.4177,
+    "oos_plateau_rate": 0.7273,
+    "oos_plateau_median_pf": 1.0425,
+    "random_1000_p95_u": 3258.26
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": true,
+    "G6_2x_cost_stress": true,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": false
+  }
+}

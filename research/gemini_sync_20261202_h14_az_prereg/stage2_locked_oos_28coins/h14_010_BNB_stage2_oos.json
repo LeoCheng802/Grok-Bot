@@ -1,0 +1,73 @@
+{
+  "coin_code": "010",
+  "inst_id": "BNB-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "cc75d643834a2da90c942c05322557f13e0e535dd2d506e5672e230cfcfc38a8",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "L",
+    "rec": {
+      "tf": "1H",
+      "family": "TF",
+      "side": "L",
+      "coords": [
+        0,
+        0,
+        1
+      ],
+      "grid_idx": 1,
+      "params": {
+        "N": 20,
+        "sl": 0.03,
+        "tp": 0.054,
+        "rr": 1.8,
+        "ttl_bars": 4
+      },
+      "is_shared_center": false,
+      "is_trades": 71,
+      "is_pf": 1.1559,
+      "is_net_u": 937.2,
+      "is_mdd_pct": 3.02,
+      "val_trades": 29,
+      "val_pf": 0.796,
+      "val_net_u": -570.38,
+      "val_mdd_pct": 2.17,
+      "val_plateau_rate": 0.7143
+    },
+    "val_pf": 0.796,
+    "val_trades": 29
+  },
+  "oos_metrics": {
+    "trades": 87,
+    "net_pnl_u": -245.03,
+    "pnl_2025_u": 341.56,
+    "pnl_2026_u": -586.6,
+    "pf": 0.9695,
+    "win_rate_pct": 36.78,
+    "expectancy_u": -2.8165,
+    "mdd_pct": 5.02,
+    "is_mdd_ref_pct": 3.02,
+    "worst_single_trade_u": -153.65,
+    "post_only_rejected": 35,
+    "t_stat": -0.1392,
+    "p_raw_one_sided": 0.5551778243051663,
+    "oos_2x_pf": 0.9121,
+    "oos_2x_net_u": -731.85,
+    "shared_center_oos_pf": 1.0881,
+    "shared_center_oos_exp_u": 6.5619,
+    "oos_plateau_rate": 0.8571,
+    "oos_plateau_median_pf": 1.0881,
+    "random_1000_p95_u": 2649.22
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": true,
+    "G6_2x_cost_stress": false,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "coin_code": "037",
+  "inst_id": "TRX-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": false,
+  "winner_hash": null,
+  "verdict": "SKIP_NO_VAL_SURVIVOR",
+  "oos_metrics": null,
+  "gates": null
+}

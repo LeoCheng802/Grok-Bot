@@ -1,0 +1,73 @@
+{
+  "coin_code": "041",
+  "inst_id": "XLM-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "bbcdf8cc9b3f19b0a3bc4d9bc78eac418b2cbdf64e021d146745fe3b641d30d1",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "S",
+    "rec": {
+      "tf": "1H",
+      "family": "PB",
+      "side": "S",
+      "coords": [
+        0,
+        0,
+        0
+      ],
+      "grid_idx": 18,
+      "params": {
+        "L": 8,
+        "sl": 0.035,
+        "tp": 0.035,
+        "rr": 1.0,
+        "ttl_bars": 6
+      },
+      "is_shared_center": false,
+      "is_trades": 75,
+      "is_pf": 1.3019,
+      "is_net_u": 1372.48,
+      "is_mdd_pct": 2.5,
+      "val_trades": 38,
+      "val_pf": 1.2936,
+      "val_net_u": 683.32,
+      "val_mdd_pct": 1.44,
+      "val_plateau_rate": 0.7143
+    },
+    "val_pf": 1.2936,
+    "val_trades": 38
+  },
+  "oos_metrics": {
+    "trades": 167,
+    "net_pnl_u": 155.26,
+    "pnl_2025_u": -325.09,
+    "pnl_2026_u": 480.35,
+    "pf": 1.0133,
+    "win_rate_pct": 52.1,
+    "expectancy_u": 0.9297,
+    "mdd_pct": 3.8,
+    "is_mdd_ref_pct": 2.5,
+    "worst_single_trade_u": -151.2,
+    "post_only_rejected": 84,
+    "t_stat": 0.0851,
+    "p_raw_one_sided": 0.4661463766674173,
+    "oos_2x_pf": 0.9461,
+    "oos_2x_net_u": -650.06,
+    "shared_center_oos_pf": 1.3437,
+    "shared_center_oos_exp_u": 21.9927,
+    "oos_plateau_rate": 0.8571,
+    "oos_plateau_median_pf": 1.298,
+    "random_1000_p95_u": 3432.35
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": true,
+    "G6_2x_cost_stress": false,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": false
+  }
+}

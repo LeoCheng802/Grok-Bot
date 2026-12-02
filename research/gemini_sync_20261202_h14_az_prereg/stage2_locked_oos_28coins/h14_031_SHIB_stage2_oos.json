@@ -1,0 +1,73 @@
+{
+  "coin_code": "031",
+  "inst_id": "SHIB-USDT-SWAP",
+  "N_candidates": 529,
+  "oos_opened": true,
+  "winner_hash": "3d9d57224151b24f09e4c4298435bff4c405730b86be2248b71df02e3cd4c2c4",
+  "verdict": "SKIP_FAILED_OOS_GATES",
+  "winner_selection": {
+    "kind": "S",
+    "rec": {
+      "tf": "1H",
+      "family": "VC",
+      "side": "S",
+      "coords": [
+        2,
+        0,
+        0
+      ],
+      "grid_idx": 48,
+      "params": {
+        "W": 48,
+        "K": 1.5,
+        "sl": 0.03,
+        "tp": 0.045,
+        "ttl_bars": 3
+      },
+      "is_shared_center": false,
+      "is_trades": 74,
+      "is_pf": 1.2819,
+      "is_net_u": 1583.78,
+      "is_mdd_pct": 2.16,
+      "val_trades": 30,
+      "val_pf": 1.8375,
+      "val_net_u": 1579.39,
+      "val_mdd_pct": 1.43,
+      "val_plateau_rate": 0.8571
+    },
+    "val_pf": 1.8375,
+    "val_trades": 30
+  },
+  "oos_metrics": {
+    "trades": 110,
+    "net_pnl_u": 1502.14,
+    "pnl_2025_u": 1707.27,
+    "pnl_2026_u": -205.12,
+    "pf": 1.1728,
+    "win_rate_pct": 45.45,
+    "expectancy_u": 13.6558,
+    "mdd_pct": 4.14,
+    "is_mdd_ref_pct": 2.16,
+    "worst_single_trade_u": -147.98,
+    "post_only_rejected": 134,
+    "t_stat": 0.8209,
+    "p_raw_one_sided": 0.20675795154144544,
+    "oos_2x_pf": 1.0986,
+    "oos_2x_net_u": 891.33,
+    "shared_center_oos_pf": 1.2162,
+    "shared_center_oos_exp_u": 17.1074,
+    "oos_plateau_rate": 0.4286,
+    "oos_plateau_median_pf": 0.9572,
+    "random_1000_p95_u": 3873.3
+  },
+  "gates": {
+    "G1_oos_pf_and_both_years": false,
+    "G2_oos_p_raw_lt_005": false,
+    "G3_oos_mdd_ok": false,
+    "G4_oos_min_trades": true,
+    "G5_oos_plateau": false,
+    "G6_2x_cost_stress": true,
+    "G7a_beat_random_p95": false,
+    "G7b_beat_shared_center": false
+  }
+}
