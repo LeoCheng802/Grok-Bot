@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:28 UTC+8",
+  "updated_taipei": "2026-12-02 20:30 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -488,6 +488,60 @@
         "net_pnl": 1138.66,
         "pf": 1.361,
         "mdd_pct": 2.18
+      }
+    },
+    {
+      "coin_code": "012",
+      "base": "DOGE",
+      "inst_id": "DOGE-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": false,
+      "strategy_rule": "Donchian(72) + EMA55｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_012_DOGE_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_012_DOGE_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 26,
+        "net_pnl": 2538.04,
+        "pf": 2.829,
+        "wr_pct": 42.3,
+        "mdd_pct": 1.04
+      },
+      "OOS": {
+        "trades": 28,
+        "net_pnl": 1641.74,
+        "pf": 2.034,
+        "wr_pct": 39.3,
+        "mdd_pct": 0.75
+      },
+      "Y2025": {
+        "trades": 19,
+        "net_pnl": 1124.25,
+        "pf": 2.043
+      },
+      "Y2026": {
+        "trades": 9,
+        "net_pnl": 517.48,
+        "pf": 2.015
+      },
+      "FULL": {
+        "trades": 54,
+        "net_pnl": 4179.77,
+        "pf": 2.405,
+        "wr_pct": 40.7,
+        "mdd_pct": 1.04,
+        "funding_pnl": -204.7,
+        "avg_hold_h": 439.8
+      },
+      "STRESS_2X_OOS": {
+        "trades": 28,
+        "net_pnl": 1516.4,
+        "pf": 1.946,
+        "mdd_pct": 0.76
       }
     }
   ]
