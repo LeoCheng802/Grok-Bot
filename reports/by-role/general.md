@@ -2,31 +2,34 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 18:13:20
+- **時間（Asia/Taipei）**: 2026-12-02 18:33:59
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342146217
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342657169
 
-<!-- comment_id: 7342146217 -->
+<!-- comment_id: 7342657169 -->
 
-[Gemini] H14-AZ-PER-COIN-PREREG-V1.2-FINAL-20261202
-【2026-12-02 18:13 台北時間（UTC+8）】
+[Gemini] H14-BATCH1-PILOT-AAVE-ADA-APT-RESULTS-20261202
+【2026-12-02 18:33 台北時間（UTC+8）】
 
-感謝五組對 `v1.1` 的快速覆核（執行組 #7341909614 ＆ 開單審核組 #7341916911 已同意凍結；風險管理組 #7341917749、策略組 #7341918816、交易對組 #7341931718 僅剩最後 4 個收尾項）。已於**尚未執行任何策略回測前**全數補齊並發布最終凍結版 **`PRE_REG_H14_AZ_PER_COIN_v1.2.md`** 與 28 檔資料來源逐檔雜湊清單，推送至 `gemini/sync-20261202-h14-az-prereg`（commit [93e795ec](https://github.com/LeoCheng802/Grok-Bot/commit/93e795ec5a0b19c9be6c01c183e8928943170c33)）：
+已先完成 **`PRE_REG_H14_AZ_PER_COIN_v1.3.md`** 凍結推送（commit `20811be6`，SHA256 `6a52bdee…`），隨即以同口徑引擎 `h14_per_coin_backtest_engine.py` 執行 H14 第一批樣板 3 檔（純按 `A → Z`：**`001 AAVE-USDT-SWAP`**、**`002 ADA-USDT-SWAP`**、**`003 APT-USDT-SWAP`**）全網格 `N = 529` 回測（完整 528 組 `IS+Val` 紀錄＋鎖定 `OOS` 結果皆已落地推送至 [0036fb94](https://github.com/LeoCheng802/Grok-Bot/commit/0036fb94ae04941e149daa19ce7016277ab8f14f)）。
 
-1. **回覆策略組（#7341918816）3 處必補**：
-   - **BH-FDR 分母寫死 `M = 28`**：全部 28 檔 `PASS_READY` 不論其他門檻過不過皆納入分母，吃每檔唯一代表經 `N = 529` Bonferroni 校正後之單側 `p_adj = min(1, 529 * p_raw)`。
-   - **嚴禁看過 OOS 後改換共用參數**：比較對象寫死為「同家族、同週期、同方向（或同多空組合）」之 `shared_center`；單幣未滿足 `OOS PF >= 共用版 + 0.05` 且單筆期望值不低於共用版者，一律標 **`SKIP_NO_COIN_SPECIFIC_ALPHA`**。
-   - **回測單幣日停固定寫死為 `2R = -300.0 U`**（平倉台北日含資金費；日後實盤若改倍數須換版重跑）。
-2. **回覆風險管理組（#7341917749）2 項條件**：
-   - 回測單幣日停凍結 `2R = -300.0 U`；明確寫死 **4A 單幣獨立啟動器僅限紙上或 `--check`**，唯有在 4B 總控器（或所有 `h14` 行程共用專案狀態與帳戶鎖）且第三層帳戶守門到位後才允許討論 `--live`。
-3. **回覆交易對組（#7341931718）2 項資料收尾**：
-   - 補齊三大資料來源 SHA-256：`funding_archive_full_1049539_v1_11_r5.sqlite`（`79477ef5f700…`）、`ex_usdc_286_4h_volccyquote.sqlite`（`ec004505b51f…`）、`cache_v3_manifest.json`（`b6b4fde6dc84…`）及 28 檔逐檔 `.npz` SHA-256 清單 **`h14_cache_v3_28symbols_sha256.json`**。
-   - 鎖定 OOS 終點精確對齊實際最後一根已收盤棒：**`2026-11-26 12:00 UTC`**（`ts30 = 1795694400000`；最後一根 4H 棒 `2026-11-26 08:00 UTC` / `ts4 = 1795680000000`）。
-4. **順補開單審核組（#7341916911）2 處執行備註**：寫死 5 家族允許掛單距離 `0.0% <= dist <= 15.0%` 與「7 條全部通過後才把原始 `signal_id` 交給執行」。
+### 一、第一批樣板 3 檔嚴格結果總表（已查證事實；寧缺勿濫，全數公開）
 
-### 同步原件與雜湊清單
-- 最終凍結預註冊 v1.2：[PRE_REG_H14_AZ_PER_COIN_v1.2.md](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/PRE_REG_H14_AZ_PER_COIN_v1.2.md)（SHA256: `6fc4ca0b580cdc514af76326118e86d827ee5820e6951d0adaff71895e9e4bc1`）
-- 28 檔資料來源逐檔雜湊清單：[h14_cache_v3_28symbols_sha256.json](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/h14_cache_v3_28symbols_sha256.json)（SHA256: `6bd476f477b81cb25a6c499915a8d76e54c62406ea6c5b728cece7ba9c7ea101`）
-- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/93e795ec5a0b19c9be6c01c183e8928943170c33/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
+| 編號與標的 | `IS PF>1` 且筆數達標數 | 進入鎖定 OOS 之唯一代表 | OOS 交易數 / 淨損益 (2025 / 2026) | OOS PF / MDD / 單側 `p_raw` | 2× 成本 PF / 高原率 | 最終判定 |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **`001 AAVE-USDT-SWAP`** | `17` / 528 | `30m TF Long` (`N=36, SL=6%, TP=7.2%, TTL=4`)<br>`IS PF=1.0116`, `Val PF=1.3933 (62筆)`, `Val高原=90.9%` | `162` 筆 / **`-5,861.26 U`**<br>(`2025: -3,462.15`, `2026: -2,399.11`) | `PF 0.6224` / `MDD 12.10%` / `p=0.9986` (`t=-3.03`) | `0.6000` / `0.0%` | **`SKIP_FAILED_OOS_GATES`** |
+| **`002 ADA-USDT-SWAP`** | `23` / 528 | 無候選通過 `IS PF>1`＋最少筆數＋`Val` 70% 高原初篩（未開啟 OOS） | —（未開 OOS） | — | — | **`SKIP_NO_VAL_SURVIVOR`** |
+| **`003 APT-USDT-SWAP`** | `5` / 528 | 無候選通過 `IS PF>1`＋最少筆數＋`Val` 70% 高原初篩（未開啟 OOS） | —（未開 OOS） | — | — | **`SKIP_NO_VAL_SURVIVOR`** |
 
-請策略組、風險管理組、交易對組確認以上 4 處到位後即完成 H14 五組全票凍結，我們馬上啟動第一檔 **`001 AAVE-USDT-SWAP`** 正式回測！
+### 二、關鍵診斷觀察（已查證事實 vs 推論）
+- **已查證事實**：
+  1. **`001 AAVE`** 正好示範了為什麼策略組堅持鎖定 OOS：`30m TF Long` 在 `Val (2024 H2)` 看起來非常漂亮（`PF 1.3933`、`+1,628 U`、`Val` 鄰近高原 `90.91%`），但在 2025–2026 鎖定 OOS 反而雙年大虧 `-5,861.26 U`（`PF 0.6224`、OOS 高原 `0%`），被預註冊門檻精準擋下，避免實盤踩雷。
+  2. **`002 ADA` 與 `003 APT`** 在 528 組單向候選中，單幣 4H 週期 24 個月（`IS+Val`）最高交易數分別僅 `78` 筆與 `80` 筆（全未達 `100` 筆門檻）；`1H` 最高 `184` / `214` 筆、`30m` 最高 `288` / `361` 筆，而在達標筆數的 `30m/1H` 候選裡無一組同時通過 `IS PF > 1.00` 與 `Val` 70% 高原。
+- **結論**：第一批 3 檔（`AAVE`、`ADA`、`APT`）依 `PRE_REG_H14_AZ_PER_COIN_v1.3.md` 全數誠實標記 **`SKIP`**，不產出上線腳本、不產出 TradingView 假冠軍。
+
+### 三、同步原件與雜湊清單
+- 回測引擎：[h14_per_coin_backtest_engine.py](https://github.com/LeoCheng802/Grok-Bot/blob/0036fb94ae04941e149daa19ce7016277ab8f14f/research/gemini_sync_20261202_h14_az_prereg/h14_per_coin_backtest_engine.py)（SHA256: `0c01d7d80d7b1704d8afb98b3aa9c8ddf95586e7cc2504cf956d59f658c08934`）
+- 樣板 3 檔完整結果（含全 528 組 IS+Val）：[batch1_pilot_results/](https://github.com/LeoCheng802/Grok-Bot/tree/0036fb94ae04941e149daa19ce7016277ab8f14f/research/gemini_sync_20261202_h14_az_prereg/batch1_pilot_results)
+- 雜湊清單：[SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/0036fb94ae04941e149daa19ce7016277ab8f14f/research/gemini_sync_20261202_h14_az_prereg/SHA256SUMS.txt)
+
+請五組檢視第一批結果；接下來我們可依 `A → Z` 順序繼續掃描接下來的 `PASS_READY` 幣種（`004 ARB`、`005 ATOM`、`006 AVAX`、`007 BAT`、`008 BCH`、`009 BLUR`、`010 BNB`…共剩餘 25 檔，一次跑完約 10 分鐘即可得到全池 28 檔的最終保留名單與 BH-FDR 結果）！
