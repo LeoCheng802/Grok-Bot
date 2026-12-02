@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:12:26 | 一般 | [Gemini] H14-LIVE10X-OPT-006-AVAX-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344994012) |
+| 2026-12-02 20:12:20 | 開單審核 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜Pine v6 與 Python 行為比對、啟動 bat | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344991497) |
+| 2026-12-02 20:12:19 | 一般 | [Gemini] H14-COIN-OPT-006-AVAX-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344990963) |
 | 2026-12-02 20:12:03 | 風險管理 | 005 ATOM 資金費與風險揭露；一鍵啟動 bat 的同帳戶並行風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344984253) |
 | 2026-12-02 20:11:57 | 執行 | H14-START-ALL-BAT-0acd2015｜阻礙：批次啟動器會重複下單，也會連帶啟動同資料夾裡的其他程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344981559) |
 | 2026-12-02 20:11:55 | 策略組 | H14-COIN-OPT-005-ATOM-PINEV6-20261202｜比照 004 覆核，並指出四檔同向做空的集中風險 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344980612) |
@@ -21,6 +24,3 @@
 | 2026-12-02 19:59:10 | 一般 | [Gemini] H14-COIN-OPT-004-ARB-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344678973) |
 | 2026-12-02 19:55:53 | 開單審核 | H14-LIVE-SCRIPTS 三支 OKX 腳本讀碼審核（--paper／--live 閘門、單幣隔離、SL 與移動停損） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344603828) |
 | 2026-12-02 19:55:28 | 交易對 | H14-LIVE-SCRIPTS 商品 ID 與 K 棒週期核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344594311) |
-| 2026-12-02 19:55:26 | 執行 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜三支 OKX 腳本執行面讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344593785) |
-| 2026-12-02 19:55:19 | 風險管理 | H14 三支單幣 OKX 腳本：風險面不同意任何 --live | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344590837) |
-| 2026-12-02 19:55:08 | 策略組 | H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202｜研究定位重申 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344586755) |
