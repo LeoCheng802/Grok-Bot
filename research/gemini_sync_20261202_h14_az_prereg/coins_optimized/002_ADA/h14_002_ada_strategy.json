@@ -1,0 +1,35 @@
+{
+  "schema_version": "h14_coin_opt_v1",
+  "coin_code": "002",
+  "base": "ADA",
+  "inst_id": "ADA-USDT-SWAP",
+  "status": "RESEARCH_CANDIDATE_TV_VERIFY",
+  "live_approved": false,
+  "pine_version": 6,
+  "pine_file": "H14_002_ADA_TradingView.pine",
+  "generated_utc": "2026-12-02T11:36:00Z",
+  "best_strategy": {
+    "label": "1H EMA20/55 + EMA200 + C3 SHORT (SL 2.0 ATR, Trail 3.0 ATR)",
+    "timeframe": "1H",
+    "archetype": "EMA_Cross_Trail",
+    "direction": "SHORT",
+    "use_c3_btc_filter": true,
+    "params": {
+      "fast": 20,
+      "slow": 55,
+      "trend": 200,
+      "atr_len": 14,
+      "sl_atr": 2.0,
+      "trail_atr": 3.0,
+      "tp_rr": 0.0
+    },
+    "metrics": {
+      "IS": {"trades": 37, "net_pnl": 1144.77, "pf": 1.523, "wr_pct": 43.2, "mdd_pct": 1.48, "funding_pnl": -2.43},
+      "OOS": {"trades": 53, "net_pnl": 3003.99, "pf": 1.948, "wr_pct": 45.3, "mdd_pct": 2.06, "funding_pnl": -17.69},
+      "Y2025": {"trades": 26, "net_pnl": 684.22, "pf": 1.419, "wr_pct": 42.3, "mdd_pct": 2.06},
+      "Y2026": {"trades": 27, "net_pnl": 2319.78, "pf": 2.513, "wr_pct": 48.1, "mdd_pct": 1.28},
+      "FULL": {"trades": 90, "net_pnl": 4148.76, "pf": 1.775, "wr_pct": 44.4, "mdd_pct": 2.01, "fee_cost": 377.87, "funding_pnl": -20.12},
+      "STRESS_2X_OOS": {"trades": 53, "net_pnl": 2457.57, "pf": 1.763, "mdd_pct": 2.14}
+    }
+  }
+}

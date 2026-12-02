@@ -1,0 +1,114 @@
+{
+  "schema_version": "h14_per_coin_best_registry_v1",
+  "updated_taipei": "2026-12-02 19:37 UTC+8",
+  "pool_total_pass_ready": 28,
+  "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
+  "coins": [
+    {
+      "coin_code": "001",
+      "base": "AAVE",
+      "inst_id": "AAVE-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": false,
+      "strategy_rule": "EMA12/36 交叉 + EMA200 順勢｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_001_AAVE_TradingView.pine",
+      "pine_version": 6,
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 54,
+        "net_pnl": 1611.39,
+        "pf": 1.288,
+        "wr_pct": 31.5,
+        "mdd_pct": 2.15
+      },
+      "OOS": {
+        "trades": 41,
+        "net_pnl": 4273.51,
+        "pf": 2.239,
+        "wr_pct": 43.9,
+        "mdd_pct": 1.16
+      },
+      "Y2025": {
+        "trades": 24,
+        "net_pnl": 2778.72,
+        "pf": 2.426
+      },
+      "Y2026": {
+        "trades": 17,
+        "net_pnl": 1494.79,
+        "pf": 1.995
+      },
+      "FULL": {
+        "trades": 95,
+        "net_pnl": 5884.9,
+        "pf": 1.65,
+        "wr_pct": 36.8,
+        "mdd_pct": 2.15,
+        "funding_pnl": -84.01,
+        "avg_hold_h": 139.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 41,
+        "net_pnl": 3925.64,
+        "pf": 2.137,
+        "mdd_pct": 1.2
+      }
+    },
+    {
+      "coin_code": "002",
+      "base": "ADA",
+      "inst_id": "ADA-USDT-SWAP",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": true,
+      "strategy_rule": "EMA20/55 下穿 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR",
+      "pine_file": "H14_002_ADA_TradingView.pine",
+      "pine_version": 6,
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 37,
+        "net_pnl": 1144.77,
+        "pf": 1.523,
+        "wr_pct": 43.2,
+        "mdd_pct": 1.48
+      },
+      "OOS": {
+        "trades": 53,
+        "net_pnl": 3003.99,
+        "pf": 1.948,
+        "wr_pct": 45.3,
+        "mdd_pct": 2.06
+      },
+      "Y2025": {
+        "trades": 26,
+        "net_pnl": 684.22,
+        "pf": 1.419
+      },
+      "Y2026": {
+        "trades": 27,
+        "net_pnl": 2319.78,
+        "pf": 2.513
+      },
+      "FULL": {
+        "trades": 90,
+        "net_pnl": 4148.76,
+        "pf": 1.775,
+        "wr_pct": 44.4,
+        "mdd_pct": 2.01,
+        "funding_pnl": -20.12,
+        "avg_hold_h": 51.6
+      },
+      "STRESS_2X_OOS": {
+        "trades": 53,
+        "net_pnl": 2457.57,
+        "pf": 1.763,
+        "mdd_pct": 2.14
+      }
+    }
+  ]
+}
