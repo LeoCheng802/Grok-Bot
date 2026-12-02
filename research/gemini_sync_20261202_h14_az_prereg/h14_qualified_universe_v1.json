@@ -1,0 +1,426 @@
+{
+  "snapshot_ts_ms": 1796204366747,
+  "count": 42,
+  "symbols": [
+    {
+      "coin_code": "001",
+      "base": "AAVE",
+      "inst_id": "AAVE-USDT-SWAP",
+      "list_time_ms": 1607580000000,
+      "age_days": 2183.2,
+      "avg_30d_vol_u": 31624558.87,
+      "min_30d_vol_u": 12086855.72,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "002",
+      "base": "ADA",
+      "inst_id": "ADA-USDT-SWAP",
+      "list_time_ms": 1582888608000,
+      "age_days": 2468.9,
+      "avg_30d_vol_u": 31644153.29,
+      "min_30d_vol_u": 12383503.57,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "003",
+      "base": "APT",
+      "inst_id": "APT-USDT-SWAP",
+      "list_time_ms": 1666142328522,
+      "age_days": 1505.3,
+      "avg_30d_vol_u": 6854979.36,
+      "min_30d_vol_u": 3365102.85,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "004",
+      "base": "ARB",
+      "inst_id": "ARB-USDT-SWAP",
+      "list_time_ms": 1679580094937,
+      "age_days": 1349.8,
+      "avg_30d_vol_u": 26079172.96,
+      "min_30d_vol_u": 8996081.6,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "005",
+      "base": "ATOM",
+      "inst_id": "ATOM-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 3972594.81,
+      "min_30d_vol_u": 1686556.96,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "006",
+      "base": "AVAX",
+      "inst_id": "AVAX-USDT-SWAP",
+      "list_time_ms": 1600840800000,
+      "age_days": 2261.2,
+      "avg_30d_vol_u": 23631214.1,
+      "min_30d_vol_u": 8254569.26,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "007",
+      "base": "BAT",
+      "inst_id": "BAT-USDT-SWAP",
+      "list_time_ms": 1598609571000,
+      "age_days": 2287.0,
+      "avg_30d_vol_u": 3387223.73,
+      "min_30d_vol_u": 1049804.04,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "008",
+      "base": "BCH",
+      "inst_id": "BCH-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 34574898.55,
+      "min_30d_vol_u": 17654601.91,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "009",
+      "base": "BLUR",
+      "inst_id": "BLUR-USDT-SWAP",
+      "list_time_ms": 1676429700181,
+      "age_days": 1386.3,
+      "avg_30d_vol_u": 5681714.19,
+      "min_30d_vol_u": 1028255.04,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "010",
+      "base": "BNB",
+      "inst_id": "BNB-USDT-SWAP",
+      "list_time_ms": 1671778428049,
+      "age_days": 1440.1,
+      "avg_30d_vol_u": 42632094.09,
+      "min_30d_vol_u": 10997320.16,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "011",
+      "base": "CRV",
+      "inst_id": "CRV-USDT-SWAP",
+      "list_time_ms": 1599214371000,
+      "age_days": 2280.0,
+      "avg_30d_vol_u": 7305226.32,
+      "min_30d_vol_u": 3553832.15,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "012",
+      "base": "DOGE",
+      "inst_id": "DOGE-USDT-SWAP",
+      "list_time_ms": 1587463971000,
+      "age_days": 2416.0,
+      "avg_30d_vol_u": 184837520.22,
+      "min_30d_vol_u": 64296918.48,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "013",
+      "base": "DOT",
+      "inst_id": "DOT-USDT-SWAP",
+      "list_time_ms": 1598350371000,
+      "age_days": 2290.0,
+      "avg_30d_vol_u": 10584597.09,
+      "min_30d_vol_u": 5315895.84,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "014",
+      "base": "ETC",
+      "inst_id": "ETC-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 5614097.63,
+      "min_30d_vol_u": 2261919.73,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "015",
+      "base": "ETHFI",
+      "inst_id": "ETHFI-USDT-SWAP",
+      "list_time_ms": 1710764700945,
+      "age_days": 988.9,
+      "avg_30d_vol_u": 5640557.83,
+      "min_30d_vol_u": 2423376.23,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "016",
+      "base": "FIL",
+      "inst_id": "FIL-USDT-SWAP",
+      "list_time_ms": 1565431971000,
+      "age_days": 2671.0,
+      "avg_30d_vol_u": 34615159.88,
+      "min_30d_vol_u": 18804165.02,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "017",
+      "base": "HBAR",
+      "inst_id": "HBAR-USDT-SWAP",
+      "list_time_ms": 1692165300823,
+      "age_days": 1204.2,
+      "avg_30d_vol_u": 5572582.37,
+      "min_30d_vol_u": 2563405.47,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "018",
+      "base": "ICP",
+      "inst_id": "ICP-USDT-SWAP",
+      "list_time_ms": 1620982800000,
+      "age_days": 2028.0,
+      "avg_30d_vol_u": 7882373.23,
+      "min_30d_vol_u": 2228884.26,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "019",
+      "base": "INJ",
+      "inst_id": "INJ-USDT-SWAP",
+      "list_time_ms": 1701345300667,
+      "age_days": 1097.9,
+      "avg_30d_vol_u": 22680558.76,
+      "min_30d_vol_u": 7592815.95,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "020",
+      "base": "JTO",
+      "inst_id": "JTO-USDT-SWAP",
+      "list_time_ms": 1704696900623,
+      "age_days": 1059.1,
+      "avg_30d_vol_u": 3400141.88,
+      "min_30d_vol_u": 1549531.25,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "021",
+      "base": "JUP",
+      "inst_id": "JUP-USDT-SWAP",
+      "list_time_ms": 1706717100211,
+      "age_days": 1035.7,
+      "avg_30d_vol_u": 6056759.8,
+      "min_30d_vol_u": 1065086.23,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "022",
+      "base": "LINK",
+      "inst_id": "LINK-USDT-SWAP",
+      "list_time_ms": 1582888608000,
+      "age_days": 2468.9,
+      "avg_30d_vol_u": 34353598.17,
+      "min_30d_vol_u": 18185282.53,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "023",
+      "base": "LTC",
+      "inst_id": "LTC-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 24382848.99,
+      "min_30d_vol_u": 10301019.57,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "024",
+      "base": "NEAR",
+      "inst_id": "NEAR-USDT-SWAP",
+      "list_time_ms": 1608544800000,
+      "age_days": 2172.0,
+      "avg_30d_vol_u": 109127413.67,
+      "min_30d_vol_u": 41056887.82,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "025",
+      "base": "OP",
+      "inst_id": "OP-USDT-SWAP",
+      "list_time_ms": 1654055717137,
+      "age_days": 1645.2,
+      "avg_30d_vol_u": 10045208.91,
+      "min_30d_vol_u": 4475250.74,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "026",
+      "base": "ORDI",
+      "inst_id": "ORDI-USDT-SWAP",
+      "list_time_ms": 1684662900862,
+      "age_days": 1291.0,
+      "avg_30d_vol_u": 3122285.87,
+      "min_30d_vol_u": 1178528.92,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "027",
+      "base": "PEPE",
+      "inst_id": "PEPE-USDT-SWAP",
+      "list_time_ms": 1683086101049,
+      "age_days": 1309.2,
+      "avg_30d_vol_u": 200021624.14,
+      "min_30d_vol_u": 89459187.61,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "028",
+      "base": "PYTH",
+      "inst_id": "PYTH-USDT-SWAP",
+      "list_time_ms": 1700492100712,
+      "age_days": 1107.8,
+      "avg_30d_vol_u": 3090521.06,
+      "min_30d_vol_u": 1252500.87,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "029",
+      "base": "RAY",
+      "inst_id": "RAY-USDT-SWAP",
+      "list_time_ms": 1710239100609,
+      "age_days": 995.0,
+      "avg_30d_vol_u": 3434633.96,
+      "min_30d_vol_u": 1466938.99,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "030",
+      "base": "SAND",
+      "inst_id": "SAND-USDT-SWAP",
+      "list_time_ms": 1617354000000,
+      "age_days": 2070.0,
+      "avg_30d_vol_u": 4105497.91,
+      "min_30d_vol_u": 1632126.82,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "031",
+      "base": "SHIB",
+      "inst_id": "SHIB-USDT-SWAP",
+      "list_time_ms": 1620550800000,
+      "age_days": 2033.0,
+      "avg_30d_vol_u": 8287063.59,
+      "min_30d_vol_u": 3933565.51,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "032",
+      "base": "SOL",
+      "inst_id": "SOL-USDT-SWAP",
+      "list_time_ms": 1611298800000,
+      "age_days": 2140.1,
+      "avg_30d_vol_u": 809063604.95,
+      "min_30d_vol_u": 244739310.54,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "033",
+      "base": "STRK",
+      "inst_id": "STRK-USDT-SWAP",
+      "list_time_ms": 1708433700141,
+      "age_days": 1015.9,
+      "avg_30d_vol_u": 17005863.82,
+      "min_30d_vol_u": 6140037.69,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "034",
+      "base": "STX",
+      "inst_id": "STX-USDT-SWAP",
+      "list_time_ms": 1676969758164,
+      "age_days": 1380.0,
+      "avg_30d_vol_u": 4111556.2,
+      "min_30d_vol_u": 1337160.17,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "035",
+      "base": "SUI",
+      "inst_id": "SUI-USDT-SWAP",
+      "list_time_ms": 1683258900891,
+      "age_days": 1307.2,
+      "avg_30d_vol_u": 52481261.23,
+      "min_30d_vol_u": 21102858.51,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "036",
+      "base": "TIA",
+      "inst_id": "TIA-USDT-SWAP",
+      "list_time_ms": 1698776700675,
+      "age_days": 1127.6,
+      "avg_30d_vol_u": 8191080.43,
+      "min_30d_vol_u": 3211143.28,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "037",
+      "base": "TRX",
+      "inst_id": "TRX-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 11303074.58,
+      "min_30d_vol_u": 5251943.39,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "038",
+      "base": "UNI",
+      "inst_id": "UNI-USDT-SWAP",
+      "list_time_ms": 1600317000000,
+      "age_days": 2267.2,
+      "avg_30d_vol_u": 81291945.91,
+      "min_30d_vol_u": 32739033.29,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "039",
+      "base": "WIF",
+      "inst_id": "WIF-USDT-SWAP",
+      "list_time_ms": 1713173100603,
+      "age_days": 961.0,
+      "avg_30d_vol_u": 4605306.57,
+      "min_30d_vol_u": 1494712.54,
+      "funding_interval_hours": 4.0
+    },
+    {
+      "coin_code": "040",
+      "base": "WLD",
+      "inst_id": "WLD-USDT-SWAP",
+      "list_time_ms": 1690199721595,
+      "age_days": 1226.9,
+      "avg_30d_vol_u": 66173779.27,
+      "min_30d_vol_u": 25287583.01,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "041",
+      "base": "XLM",
+      "inst_id": "XLM-USDT-SWAP",
+      "list_time_ms": 1587463971000,
+      "age_days": 2416.0,
+      "avg_30d_vol_u": 10354398.27,
+      "min_30d_vol_u": 3664115.17,
+      "funding_interval_hours": 8.0
+    },
+    {
+      "coin_code": "042",
+      "base": "XRP",
+      "inst_id": "XRP-USDT-SWAP",
+      "list_time_ms": 1573557408000,
+      "age_days": 2576.9,
+      "avg_30d_vol_u": 262119016.44,
+      "min_30d_vol_u": 108567575.83,
+      "funding_interval_hours": 8.0
+    }
+  ]
+}
