@@ -1,0 +1,206 @@
+//@version=5
+strategy(
+  "BTC-LS Direction B (4H Donchian + 30m Chandelier ATR + 1D EMA200)",
+  shorttitle="BTC-LS Dir-B",
+  overlay=true,
+  initial_capital=50000,
+  default_qty_type=strategy.fixed,
+  commission_type=strategy.commission.percent,
+  commission_value=0.05,
+  slippage=1,
+  pyramiding=0,
+  process_orders_on_close=false,
+  calc_on_every_tick=false
+)
+
+// =====================================================================
+// 1. 參數設定（對齊 BTC_LS_Donchian_C3.py / pre-reg-v1 24 組網格口徑）
+//    請務必套用在 OKX:BTCUSDT.P 的【30 分鐘 (30m)】圖表！
+//    研究狀態：pre-reg-v1 預先登記冠軍 (N=20, m=2.5, 1D EMA200)
+//              於 OOS 2024-01~2026-11 虧損 (-258.72 U / -657.44 U) 已淘汰；
+//              可在下方切換 N=40/55/80 與 m=3.0 觀察事後樣本外表現。
+// =====================================================================
+grpSig = "4H Donchian 突破與 1D EMA200 濾網"
+donN         = input.int(20, "4H Donchian 回看根數 N (20/40/55/80)", minval=5, group=grpSig)
+use1dEma200  = input.bool(true, "啟用 1D EMA200 多空體制濾網", group=grpSig)
+ema200Len    = input.int(200, "日線 EMA 週期", minval=20, group=grpSig)
+enableLong   = input.bool(true, "啟用多單", group=grpSig)
+enableShort  = input.bool(true, "啟用空單", group=grpSig)
+
+grpRisk = "30m ATR 吊燈追蹤停損與成本校準倉位"
+atrLen          = input.int(14, "30m ATR 週期", minval=2, group=grpRisk)
+atrMult         = input.float(2.5, "吊燈停損倍數 m (2.5 / 3.0 / 4.0)", step=0.1, group=grpRisk)
+minSlDistPct    = input.float(0.008, "最小初始停損距離 (0.8% = 0.008)", step=0.001, group=grpRisk)
+riskU           = input.float(150.0, "單筆風險 (USDT)", minval=10.0, group=grpRisk)
+maxNotionalMult = input.float(1.0, "最大名目倉位上限（淨值倍數）", step=0.1, group=grpRisk)
+takerFee        = input.float(0.0005, "Taker 手續費", step=0.0001, group=grpRisk)
+slipMkt         = input.float(0.0005, "市價滑價假設", step=0.0001, group=grpRisk)
+
+grpDate = "回測視窗（預設 2024-01-01 起為 OOS 樣本外）"
+startTime = input.time(timestamp("2024-01-01T00:00:00+00:00"), "起始時間 (UTC)", group=grpDate)
+endTime   = input.time(timestamp("2026-12-31T23:59:59+00:00"), "結束時間 (UTC)", group=grpDate)
+
+inDateWindow = time >= startTime and time <= endTime
+
+// =====================================================================
+// 2. 無未來函數多週期資料（4H Donchian 突破 + 1D EMA200 濾網）
+// =====================================================================
+[c4hPrev, donHi4h, donLo4h] = request.security(
+  syminfo.tickerid,
+  "240",
+  [close[1], ta.highest(high[2], donN), ta.lowest(low[2], donN)],
+  gaps=barmerge.gaps_off,
+  lookahead=barmerge.lookahead_on
+)
+
+[c1dPrev, ema200_1d] = request.security(
+  syminfo.tickerid,
+  "D",
+  [close[1], ta.ema(close, ema200Len)[1]],
+  gaps=barmerge.gaps_off,
+  lookahead=barmerge.lookahead_on
+)
+
+isNew4hBar = ta.change(time("240")) != 0
+c1dReady   = not na(c1dPrev) and not na(ema200_1d)
+allowLong  = enableLong and (not use1dEma200 or (c1dReady and c1dPrev > ema200_1d))
+allowShort = enableShort and (not use1dEma200 or (c1dReady and c1dPrev <= ema200_1d))
+
+donReady = not na(c4hPrev) and not na(donHi4h) and not na(donLo4h)
+longSig  = inDateWindow and isNew4hBar and donReady and allowLong and c4hPrev > donHi4h
+shortSig = inDateWindow and isNew4hBar and donReady and allowShort and c4hPrev < donLo4h
+
+// =====================================================================
+// 3. 30m ATR(14) 吊燈追蹤停損、成本校準倉位與反手管理
+// =====================================================================
+atr14 = ta.atr(atrLen)
+
+var float highestSinceEntry = na
+var float lowestSinceEntry  = na
+var float activeSlPx        = na
+
+isFlat  = strategy.position_size == 0
+isLong  = strategy.position_size > 0
+isShort = strategy.position_size < 0
+
+// 剛成交多單：初始化高點與初始停損
+if isLong and strategy.position_size[1] <= 0
+    highestSinceEntry := high
+    initDistL          = math.max(atrMult * atr14, strategy.position_avg_price * minSlDistPct)
+    activeSlPx        := math.floor((strategy.position_avg_price - initDistL) / syminfo.mintick) * syminfo.mintick
+
+// 剛成交空單：初始化低點與初始停損
+if isShort and strategy.position_size[1] >= 0
+    lowestSinceEntry := low
+    initDistS         = math.max(atrMult * atr14, strategy.position_avg_price * minSlDistPct)
+    activeSlPx       := math.ceil((strategy.position_avg_price + initDistS) / syminfo.mintick) * syminfo.mintick
+
+// 持倉期間 30m 吊燈追蹤停損（只朝有利方向移動）
+if isLong and not na(atr14)
+    highestSinceEntry := math.max(nz(highestSinceEntry, high), high)
+    candSlL            = math.floor((highestSinceEntry - atrMult * atr14) / syminfo.mintick) * syminfo.mintick
+    activeSlPx        := na(activeSlPx) ? candSlL : math.max(activeSlPx, candSlL)
+
+if isShort and not na(atr14)
+    lowestSinceEntry := math.min(nz(lowestSinceEntry, low), low)
+    candSlS           = math.ceil((lowestSinceEntry + atrMult * atr14) / syminfo.mintick) * syminfo.mintick
+    activeSlPx       := na(activeSlPx) ? candSlS : math.min(activeSlPx, candSlS)
+
+// 空倉時重置狀態
+if isFlat
+    highestSinceEntry := na
+    lowestSinceEntry  := na
+    activeSlPx        := na
+
+// 反向訊號先平舊倉（兩段式反手簡化版：平倉後下一根由新訊號承接）
+if isLong and shortSig
+    strategy.close("BTC-LS Long", comment="反向突破平多")
+
+if isShort and longSig
+    strategy.close("BTC-LS Short", comment="反向突破平空")
+
+// 空倉開新倉（成本校準倉位，單筆最大虧損對齊 150 U，名目不超過 1x 淨值）
+if isFlat and longSig and not na(atr14) and close > 0
+    slDistL   = math.max(atrMult * atr14, close * minSlDistPct)
+    slPctL    = slDistL / close
+    denomL    = slPctL + (takerFee + slipMkt) + (1.0 - slPctL) * (takerFee + slipMkt)
+    rawNomL   = denomL > 0 ? riskU / denomL : 0.0
+    capNomL   = math.max(strategy.equity * maxNotionalMult, 0.0)
+    notionalL = math.min(rawNomL, capNomL)
+    qtyL      = notionalL / close
+    initSlL   = math.floor((close - slDistL) / syminfo.mintick) * syminfo.mintick
+    if qtyL > 0 and initSlL > 0 and initSlL < close
+        strategy.entry("BTC-LS Long", strategy.long, qty=qtyL)
+        strategy.exit("BTC-LS Long SL", from_entry="BTC-LS Long", stop=initSlL)
+        highestSinceEntry := high
+        activeSlPx        := initSlL
+
+if isFlat and shortSig and not na(atr14) and close > 0
+    slDistS   = math.max(atrMult * atr14, close * minSlDistPct)
+    slPctS    = slDistS / close
+    denomS    = slPctS + (takerFee + slipMkt) + (1.0 + slPctS) * (takerFee + slipMkt)
+    rawNomS   = denomS > 0 ? riskU / denomS : 0.0
+    capNomS   = math.max(strategy.equity * maxNotionalMult, 0.0)
+    notionalS = math.min(rawNomS, capNomS)
+    qtyS      = notionalS / close
+    initSlS   = math.ceil((close + slDistS) / syminfo.mintick) * syminfo.mintick
+    if qtyS > 0 and initSlS > close
+        strategy.entry("BTC-LS Short", strategy.short, qty=qtyS)
+        strategy.exit("BTC-LS Short SL", from_entry="BTC-LS Short", stop=initSlS)
+        lowestSinceEntry := low
+        activeSlPx       := initSlS
+
+// 持倉期間持續更新吊燈追蹤停損單
+if isLong and not na(activeSlPx)
+    strategy.exit("BTC-LS Long SL", from_entry="BTC-LS Long", stop=activeSlPx)
+
+if isShort and not na(activeSlPx)
+    strategy.exit("BTC-LS Short SL", from_entry="BTC-LS Short", stop=activeSlPx)
+
+// =====================================================================
+// 4. 圖表視覺標記與右上角狀態看板
+// =====================================================================
+plot(donHi4h, "4H Donchian 上軌", color=color.new(#059669, 25), linewidth=1)
+plot(donLo4h, "4H Donchian 下軌", color=color.new(#DC2626, 25), linewidth=1)
+plot(use1dEma200 ? ema200_1d : na, "1D EMA 200", color=color.new(#2563EB, 0), linewidth=2)
+plot(not isFlat ? activeSlPx : na, "30m ATR 吊燈追蹤停損", color=color.new(#F59E0B, 0), style=plot.style_linebr, linewidth=2)
+
+bgCol = not use1dEma200 or not c1dReady ? na : (c1dPrev > ema200_1d ? color.new(#10B981, 94) : color.new(#EF4444, 94))
+bgcolor(bgCol, title="1D EMA200 多空體制背景")
+
+plotshape(
+  isFlat and longSig,
+  title="BTC-LS 多單突破",
+  style=shape.triangleup,
+  location=location.belowbar,
+  color=color.new(#059669, 0),
+  size=size.small,
+  text="多",
+  textcolor=color.new(#059669, 0)
+)
+
+plotshape(
+  isFlat and shortSig,
+  title="BTC-LS 空單突破",
+  style=shape.triangledown,
+  location=location.abovebar,
+  color=color.new(#DC2626, 0),
+  size=size.small,
+  text="空",
+  textcolor=color.new(#DC2626, 0)
+)
+
+var table panel = table.new(position.top_right, 2, 5, bgcolor=color.new(#0F172A, 15), border_color=color.new(#475569, 40), border_width=1)
+if barstate.islast
+    regText  = not use1dEma200 ? "已關閉（雙向）" : (c1dPrev > ema200_1d ? "多頭區 (1D > EMA200)" : "空頭區 (1D <= EMA200)")
+    regColor = not use1dEma200 ? color.gray : (c1dPrev > ema200_1d ? color.new(#10B981, 0) : color.new(#F87171, 0))
+    table.cell(panel, 0, 0, "策略版本", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 0, "BTC-LS N" + str.tostring(donN) + " / m" + str.tostring(atrMult, "#.0"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 1, "1D EMA200 體制", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 1, regText, text_color=regColor, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 2, "1D 收盤 / EMA200", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 2, str.tostring(c1dPrev, "#.0") + " / " + str.tostring(ema200_1d, "#.0"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 3, "30m ATR(14)", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 3, str.tostring(atr14, "#.1") == "" ? "" : str.tostring(atr14, "#.0"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 4, "追蹤停損價", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 4, isFlat ? "無持倉" : str.tostring(activeSlPx, "#.0"), text_color=color.new(#F59E0B, 0), text_size=size.small, text_halign=text.align_right)

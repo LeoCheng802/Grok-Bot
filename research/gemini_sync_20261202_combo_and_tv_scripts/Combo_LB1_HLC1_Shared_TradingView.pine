@@ -1,0 +1,238 @@
+//@version=5
+strategy(
+  "Combo L-B1 + H-LC1 Shared [C3 BTC 4H EMA200]",
+  shorttitle="Combo LB1+HLC1",
+  overlay=true,
+  initial_capital=50000,
+  default_qty_type=strategy.fixed,
+  commission_type=strategy.commission.percent,
+  commission_value=0.05,
+  slippage=1,
+  pyramiding=0,
+  process_orders_on_close=false,
+  calc_on_every_tick=false
+)
+
+// =====================================================================
+// 1. 參數設定（對齊 Combo_LB1_HLC1_Shared.py 雙腿規格）
+//    建議使用圖表：OKX 山寨幣 USDT 永續合約 4H 圖表（例：OKX:SOLUSDT.P）
+//    重要限制：TradingView 單幣回測無法模擬跨 286 檔 12 槽共用上限、
+//              H-LC1 24H 成交額 Top-30 篩選、台北日 -600 U 日停撤單，
+//              以及 OKX 真實資金費率；完整組合績效仍以 Python 引擎為準。
+// =====================================================================
+grpMode = "雙腿開關與 C3 BTC 4H EMA200 閘門"
+enableLB1  = input.bool(true, "啟用 L-B1 空單腿（BTC <= EMA200）", group=grpMode)
+enableHLC1 = input.bool(true, "啟用 H-LC1 多單腿（BTC > EMA200）", group=grpMode)
+useC3Gate  = input.bool(true, "啟用 C3 BTC 4H EMA200 閘門（關閉時兩腿皆可觸發）", group=grpMode)
+c3Symbol   = input.symbol("OKX:BTCUSDT.P", "BTC 參考合約代碼", group=grpMode)
+c3EmaLen   = input.int(200, "BTC 4H EMA 週期", minval=10, group=grpMode)
+
+grpLB1 = "腿 1：L-B1 空單參數（OPT01 sim_50k_v3）"
+lb1EmaLen      = input.int(55, "EMA 週期", minval=5, group=grpLB1)
+lb1Lookback    = input.int(12, "前低回看根數（不含當根）", minval=2, group=grpLB1)
+lb1RsiLen      = input.int(14, "Wilder RSI 週期", minval=2, group=grpLB1)
+lb1RsiLo       = input.float(20.0, "RSI 下限", step=1.0, group=grpLB1)
+lb1RsiHi       = input.float(40.0, "RSI 上限", step=1.0, group=grpLB1)
+lb1MaxClosePos = input.float(0.35, "收盤位置上限 (C-L)/(H-L)", step=0.05, group=grpLB1)
+lb1EntryMult   = input.float(0.9995, "限價空單掛單係數", step=0.0001, group=grpLB1)
+lb1DistMin     = input.float(0.00, "掛單距離下限（比例）", step=0.01, group=grpLB1)
+lb1DistMax     = input.float(0.15, "掛單距離上限（比例）", step=0.01, group=grpLB1)
+lb1SlPct       = input.float(0.05, "L-B1 停損比例 (5% = 0.05)", step=0.005, group=grpLB1)
+lb1TpPct       = input.float(0.05, "L-B1 止盈比例 (5% = 0.05)", step=0.005, group=grpLB1)
+lb1TtlBars     = input.int(6, "L-B1 限價掛單有效期（4H 根數，6 根 = 24H）", minval=1, group=grpLB1)
+
+grpHLC1 = "腿 2：H-LC1 多單參數（4H N=42 新鮮突破市價多單）"
+hlc1BreakN      = input.int(42, "Donchian 突破回看根數 N", minval=5, group=grpHLC1)
+hlc1SlPct       = input.float(0.05, "H-LC1 停損比例 (5% = 0.05)", step=0.005, group=grpHLC1)
+hlc1MaxHoldBars = input.int(18, "H-LC1 最長持倉（4H 根數，18 根 = 72H）", minval=1, group=grpHLC1)
+
+grpRisk = "共用單筆風險與成本校準"
+riskU    = input.float(150.0, "單筆風險 (USDT)", minval=10.0, group=grpRisk)
+makerFee = input.float(0.0002, "Maker 手續費", step=0.0001, group=grpRisk)
+takerFee = input.float(0.0005, "Taker 手續費", step=0.0001, group=grpRisk)
+slipMkt  = input.float(0.0005, "市價/停損保守滑價", step=0.0001, group=grpRisk)
+
+grpDate = "回測視窗"
+startTime = input.time(timestamp("2023-01-01T00:00:00+00:00"), "起始時間 (UTC)", group=grpDate)
+endTime   = input.time(timestamp("2026-12-31T23:59:59+00:00"), "結束時間 (UTC)", group=grpDate)
+
+inDateWindow = time >= startTime and time <= endTime
+
+// =====================================================================
+// 2. C3 BTC 4H EMA200 閘門（嚴格使用已收盤資料，無未來函數）
+// =====================================================================
+[btcClose4h, btcEma200_4h] = request.security(
+  c3Symbol,
+  "240",
+  [close, ta.ema(close, c3EmaLen)],
+  gaps=barmerge.gaps_off,
+  lookahead=barmerge.lookahead_off
+)
+c3Ready      = not na(btcClose4h) and not na(btcEma200_4h)
+c3AllowShort = not useC3Gate or (c3Ready and btcClose4h <= btcEma200_4h)
+c3AllowLong  = not useC3Gate or (c3Ready and btcClose4h > btcEma200_4h)
+
+// =====================================================================
+// 3. 腿 1（L-B1 空單）與 腿 2（H-LC1 多單）訊號計算
+// =====================================================================
+// --- L-B1 空單訊號 ---
+ema55      = ta.ema(close, lb1EmaLen)
+rsi14      = ta.rsi(close, lb1RsiLen)
+barRange   = high - low
+closePos   = barRange > 0 ? (close - low) / barRange : 1.0
+priorLow12 = ta.lowest(low[1], lb1Lookback)
+
+rawShortPx = priorLow12 * lb1EntryMult
+shortEntPx = math.floor(rawShortPx / syminfo.mintick) * syminfo.mintick
+distRatio  = close > 0 ? (shortEntPx - close) / close : -1.0
+
+lb1Valid    = not na(ema55) and not na(rsi14) and not na(priorLow12)
+lb1Trend    = open < ema55 and close < ema55
+lb1Momentum = rsi14 >= lb1RsiLo and rsi14 <= lb1RsiHi and closePos <= lb1MaxClosePos
+lb1Break    = close <= priorLow12 and distRatio >= lb1DistMin and distRatio <= lb1DistMax
+lb1Sig      = enableLB1 and inDateWindow and c3AllowShort and lb1Valid and lb1Trend and lb1Momentum and lb1Break
+
+// --- H-LC1 多單訊號（嚴格新鮮突破 2a：當根收盤突破前 N 根高點，且前一根尚未突破） ---
+donHi42   = ta.highest(high[1], hlc1BreakN)
+hlc1Valid = not na(donHi42) and not na(donHi42[1])
+hlc1Fresh = close > donHi42 and close[1] <= donHi42[1]
+hlc1Sig   = enableHLC1 and inDateWindow and c3AllowLong and hlc1Valid and hlc1Fresh
+
+// =====================================================================
+// 4. 共用單幣互斥、成本校準倉位、24H TTL 撤單與 72H 到時平倉
+// =====================================================================
+var int   lb1ExpireBar = na
+var int   hlc1EntryBar = na
+var float activeEntPx  = na
+var float activeTpPx   = na
+var float activeSlPx   = na
+
+isFlat  = strategy.position_size == 0
+isShort = strategy.position_size < 0
+isLong  = strategy.position_size > 0
+
+// 偵測 H-LC1 多單剛成交，記錄進場 K 棒並以實際成交均價重算 5% 停損
+if isLong and strategy.position_size[1] <= 0
+    hlc1EntryBar := bar_index
+    avgLongPx     = strategy.position_avg_price
+    activeEntPx  := avgLongPx
+    activeTpPx   := na
+    activeSlPx   := math.floor((avgLongPx * (1.0 - hlc1SlPct)) / syminfo.mintick) * syminfo.mintick
+
+// 偵測 L-B1 空單剛成交，清除待成交計時
+if isShort
+    lb1ExpireBar := na
+
+// 空倉時重置 H-LC1 持倉計時
+if isFlat
+    hlc1EntryBar := na
+
+// L-B1 限價空單逾 24H（6 根 4H）未成交自動撤單
+if isFlat and not na(lb1ExpireBar) and bar_index >= lb1ExpireBar
+    strategy.cancel("L-B1 Short")
+    lb1ExpireBar := na
+    activeEntPx  := na
+    activeTpPx   := na
+    activeSlPx   := na
+
+// H-LC1 多單持倉滿 72H（18 根 4H）強制市價平倉
+if isLong and not na(hlc1EntryBar) and (bar_index - hlc1EntryBar) >= hlc1MaxHoldBars
+    strategy.close("H-LC1 Long", comment="H-LC1 72H平倉")
+
+// 共用互斥：同幣僅允許無持倉且無待成交掛單時開新單
+hasPendingShort = isFlat and not na(lb1ExpireBar)
+canOpenNew      = isFlat and not hasPendingShort
+
+// 成本校準分母
+denomLB1  = lb1SlPct + makerFee + (1.0 + lb1SlPct) * (takerFee + slipMkt)
+denomHLC1 = hlc1SlPct + (takerFee + slipMkt) + (1.0 - hlc1SlPct) * (takerFee + slipMkt)
+
+// 下單：L-B1 限價空單
+lb1Trigger = lb1Sig and canOpenNew and shortEntPx > 0
+if lb1Trigger
+    notionalS = riskU / denomLB1
+    qtyS      = notionalS / shortEntPx
+    slPxS     = math.floor((shortEntPx * (1.0 + lb1SlPct)) / syminfo.mintick) * syminfo.mintick
+    tpPxS     = math.floor((shortEntPx * (1.0 - lb1TpPct)) / syminfo.mintick) * syminfo.mintick
+    if qtyS > 0 and tpPxS < shortEntPx and shortEntPx < slPxS
+        strategy.entry("L-B1 Short", strategy.short, qty=qtyS, limit=shortEntPx)
+        strategy.exit("L-B1 Exit", from_entry="L-B1 Short", limit=tpPxS, stop=slPxS)
+        lb1ExpireBar := bar_index + lb1TtlBars
+        activeEntPx  := shortEntPx
+        activeTpPx   := tpPxS
+        activeSlPx   := slPxS
+
+// 下單：H-LC1 市價多單（若同根未被 L-B1 占用）
+hlc1Trigger = hlc1Sig and canOpenNew and not lb1Trigger and close > 0
+if hlc1Trigger
+    notionalL = riskU / denomHLC1
+    qtyL      = notionalL / close
+    slPxL     = math.floor((close * (1.0 - hlc1SlPct)) / syminfo.mintick) * syminfo.mintick
+    if qtyL > 0 and slPxL > 0 and slPxL < close
+        strategy.entry("H-LC1 Long", strategy.long, qty=qtyL)
+        strategy.exit("H-LC1 SL", from_entry="H-LC1 Long", stop=slPxL)
+        activeEntPx := close
+        activeTpPx  := na
+        activeSlPx  := slPxL
+
+// 持倉期間維持保護單
+if isShort and not na(activeTpPx) and not na(activeSlPx)
+    strategy.exit("L-B1 Exit", from_entry="L-B1 Short", limit=activeTpPx, stop=activeSlPx)
+
+if isLong and not na(activeSlPx)
+    strategy.exit("H-LC1 SL", from_entry="H-LC1 Long", stop=activeSlPx)
+
+// =====================================================================
+// 5. 圖表視覺標記與右上角狀態看板
+// =====================================================================
+plot(ema55, "L-B1 EMA 55", color=color.new(#2563EB, 0), linewidth=2)
+plot(donHi42, "H-LC1 Donchian High 42", color=color.new(#0D9488, 25), linewidth=1)
+
+bgCol = not useC3Gate or not c3Ready ? na : (c3AllowLong ? color.new(#10B981, 94) : color.new(#EF4444, 94))
+bgcolor(bgCol, title="C3 市場體制背景（綠=H-LC1多 / 紅=L-B1空）")
+
+plotshape(
+  lb1Trigger,
+  title="L-B1 空單訊號",
+  style=shape.triangledown,
+  location=location.abovebar,
+  color=color.new(#DC2626, 0),
+  size=size.small,
+  text="L-B1 空",
+  textcolor=color.new(#DC2626, 0)
+)
+
+plotshape(
+  hlc1Trigger,
+  title="H-LC1 多單訊號",
+  style=shape.triangleup,
+  location=location.belowbar,
+  color=color.new(#059669, 0),
+  size=size.small,
+  text="H-LC1 多",
+  textcolor=color.new(#059669, 0)
+)
+
+showLines = not isFlat or hasPendingShort
+plot(showLines ? activeEntPx : na, "進場價", color=color.new(#0F172A, 0), style=plot.style_linebr, linewidth=1)
+plot(showLines ? activeTpPx : na, "L-B1 止盈價 (TP -5%)", color=color.new(#059669, 0), style=plot.style_linebr, linewidth=1)
+plot(showLines ? activeSlPx : na, "停損價 (SL 5%)", color=color.new(#DC2626, 0), style=plot.style_linebr, linewidth=1)
+
+var table panel = table.new(position.top_right, 2, 6, bgcolor=color.new(#0F172A, 15), border_color=color.new(#475569, 40), border_width=1)
+if barstate.islast
+    c3Text  = not useC3Gate ? "已關閉（雙腿皆開）" : (c3AllowLong ? "H-LC1 多單腿 (BTC>EMA200)" : "L-B1 空單腿 (BTC<=EMA200)")
+    c3Color = not useC3Gate ? color.gray : (c3AllowLong ? color.new(#10B981, 0) : color.new(#F87171, 0))
+    nomS    = riskU / denomLB1
+    nomL    = riskU / denomHLC1
+    table.cell(panel, 0, 0, "策略版本", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 0, "Combo L-B1 + H-LC1", text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 1, "C3 啟動腿", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 1, c3Text, text_color=c3Color, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 2, "BTC 4H / EMA200", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 2, str.tostring(btcClose4h, "#.0") + " / " + str.tostring(btcEma200_4h, "#.0"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 3, "RSI(14) / Don42", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 3, str.tostring(rsi14, "#.00") + " / " + str.tostring(donHi42, "#.0000"), text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 4, "L-B1 名目 (空)", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 4, str.tostring(nomS, "#.00") + " U", text_color=color.white, text_size=size.small, text_halign=text.align_right)
+    table.cell(panel, 0, 5, "H-LC1 名目 (多)", text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(panel, 1, 5, str.tostring(nomL, "#.00") + " U", text_color=color.white, text_size=size.small, text_halign=text.align_right)
