@@ -1,0 +1,1 @@
+{"ts_utc": "2026-12-02T09:00:10.977724+00:00", "mode": "is4_delay1bar", "inst_id": "KITE-USDT-SWAP", "boundary_ts_ms": 1796184000000, "funding_time_ms": 1796184000000, "funding_rate": 5e-05, "interval_hours": 4.0, "is_non_8h": true, "delayed_retry_resolved": false, "mark_px": 0.11237, "fund_cashflow_u": 0.142995}
