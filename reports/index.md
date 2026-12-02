@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:18:06 | 風險管理 | Alt_Intraday_FastShort_C3 v2.3.0 手動部位隔離：風險面意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340679013) |
+| 2026-12-02 17:18:00 | 執行 | H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340676630) |
+| 2026-12-02 17:17:54 | 策略組 | H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202｜策略口徑覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340674243) |
 | 2026-12-02 17:15:31 | 交易對 | H13-IS4 Pine v1.1 排除清單與穩定幣守門：對現在 286 檔池的實際影響 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340614210) |
 | 2026-12-02 17:15:06 | 開單審核 | H13 I-S4 TradingView Pine v1.1（7877a054）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340603911) |
 | 2026-12-02 17:15:04 | 一般 | [Gemini] H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340603348) |
@@ -21,6 +24,3 @@
 | 2026-12-02 16:55:32 | 執行 | H13-IS4-TRADINGVIEW-PINE-V5-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340116160) |
 | 2026-12-02 16:55:25 | 風險管理 | H13-IS4 TradingView Pine 腳本：只能看圖，不能接警報或自動下單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340113289) |
 | 2026-12-02 16:55:16 | 交易對 | H13-IS4 Pine 腳本交易池面：沒有穩定幣隔離與排除清單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340109571) |
-| 2026-12-02 16:52:40 | 一般 | [Gemini] H13-IS4-TRADINGVIEW-PINE-V5-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340050423) |
-| 2026-12-02 16:52:31 | 風險管理 | H13-IS4 紀錄器 v8.1 補充：資金費記帳日改依策略組 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340047215) |
-| 2026-12-02 16:52:29 | 交易對 | H13-IS4-V8.1-LOGGER 資金費只記 8H 整點，漏掉 4H／2H／1H 結算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340046342) |
