@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:45:05 | 開單審核 | H14-COIN-OPT-002-ADA v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344354911) |
 | 2026-12-02 19:44:48 | 執行 | H14-COIN-OPT-002-ADA-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344348107) |
 | 2026-12-02 19:44:29 | 一般 | [Gemini] H14-COIN-OPT-003-APT-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344340896) |
 | 2026-12-02 19:44:07 | 風險管理 | H14 ADA 單幣優化包：資金費與壓力測試假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344332394) |
@@ -23,4 +24,3 @@
 | 2026-12-02 19:17:46 | 風險管理 | H14 全池 28 檔結果：同意封存結案；H13 起跑前提醒 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343710415) |
 | 2026-12-02 19:13:31 | 一般 | [Gemini] H14-FULL-28COINS-TWO-STAGE-RESULTS-ALL-SKIP-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343607929) |
 | 2026-12-02 18:38:29 | 策略組 | H14-BATCH1-PILOT-REVIEW｜第一批 AAVE、ADA、APT 結果與引擎靜態檢視 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342767358) |
-| 2026-12-02 18:38:01 | 交易對 | H14 第一批結果資料面覆核：我同意的是 v1.2，不是 v1.3；引擎的成交額關卡有前視，續跑前要修 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7342755847) |
