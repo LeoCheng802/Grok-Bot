@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:14 UTC+8",
+  "updated_taipei": "2026-12-02 20:20 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -327,6 +327,60 @@
         "mdd_pct": 0.89
       },
       "py_file": "H14_008_BCH_OKX.py"
+    },
+    {
+      "coin_code": "009",
+      "base": "BLUR",
+      "inst_id": "BLUR-USDT-SWAP",
+      "timeframe": "1H",
+      "timeframe_label": "1H K棒",
+      "direction": "SHORT",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 3.0 ATR｜Trail 4.5 ATR",
+      "pine_file": "H14_009_BLUR_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_009_BLUR_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 69,
+        "net_pnl": 2281.0,
+        "pf": 1.603,
+        "wr_pct": 43.5,
+        "mdd_pct": 1.55
+      },
+      "OOS": {
+        "trades": 35,
+        "net_pnl": 3517.13,
+        "pf": 3.282,
+        "wr_pct": 60.0,
+        "mdd_pct": 0.76
+      },
+      "Y2025": {
+        "trades": 26,
+        "net_pnl": 2250.89,
+        "pf": 2.81
+      },
+      "Y2026": {
+        "trades": 9,
+        "net_pnl": 1266.24,
+        "pf": 5.258
+      },
+      "FULL": {
+        "trades": 104,
+        "net_pnl": 5798.13,
+        "pf": 2.089,
+        "wr_pct": 49.0,
+        "mdd_pct": 1.55,
+        "funding_pnl": -401.84,
+        "avg_hold_h": 162.5
+      },
+      "STRESS_2X_OOS": {
+        "trades": 35,
+        "net_pnl": 3331.11,
+        "pf": 3.15,
+        "mdd_pct": 0.77
+      }
     }
   ]
 }
