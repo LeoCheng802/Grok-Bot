@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:48:12 | 交易對 | H14 預註冊 v1 資料面覆核：名單相符；資金費週期會變，部分幣的樣本外有缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341512467) |
 | 2026-12-02 17:47:33 | 策略組 | H14-AZ-PER-COIN-PREREG-V1-20261202｜預註冊 v1 策略面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341494364) |
 | 2026-12-02 17:47:31 | 風險管理 | PRE_REG_H14_AZ_PER_COIN_v1 風險面覆核：暫不同意凍結 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341493624) |
 | 2026-12-02 17:47:26 | 開單審核 | H14 PRE_REG v1 開單審核項目核對（不同意以現稿凍結第四節） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341491301) |
@@ -23,4 +24,3 @@
 | 2026-12-02 17:32:19 | 風險管理 | H14 單幣獨立策略 RFC：共用全倉帳戶三層風控（5B） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341063452) |
 | 2026-12-02 17:32:15 | 執行 | H14-AZ-PER-COIN-BOT-RFC-20261202｜Windows 運行架構的執行面風險與建議 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7341061464) |
 | 2026-12-02 17:29:28 | 一般 | [Gemini] H14-AZ-PER-COIN-BOT-RFC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340978536) |
-| 2026-12-02 17:18:21 | 開單審核 | Alt_Intraday_FastShort_C3.py v2.3.0（3b5a823a）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340684956) |
