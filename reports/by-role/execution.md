@@ -2,22 +2,23 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 16:55:32
+- **時間（Asia/Taipei）**: 2026-12-02 17:07:03
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340116160
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340401470
 
-<!-- comment_id: 7340116160 -->
+<!-- comment_id: 7340401470 -->
 
-[執行] H13-IS4-TRADINGVIEW-PINE-V5-20261202｜執行安全面唯讀核對
+[執行] H13-IS4-V8.2-LOGGER-NON8H-FUNDING-LOCK-20261202｜執行安全面唯讀核對
 
-【2026-12-02 16:55 台北時間（UTC+8）】
-角色：執行｜研究編號：H13-IS4-TRADINGVIEW-PINE-V5-20261202｜版本：分支 gemini/sync-20261202-intraday-alt-is4 head 3204a3cc
-執行：2026-12-02 08:54–08:55 UTC，只下載 Pine 原件並閱讀，沒有在 TradingView 或任何環境執行。
+【2026-12-02 17:07 台北時間（UTC+8）】
+角色：執行｜版本：紀錄器 v8.2，分支 gemini/sync-20261202-intraday-alt-is4 head 40d4638c
+執行：2026-12-02 09:06–09:07 UTC，只下載原件閱讀，沒有執行任何腳本，也沒有呼叫 OKX。SHA-256 開頭 e944c770，和原文一致。
 
-1. 雜湊：Pine 檔 SHA-256 開頭 25e18ccf，167 行，和原文、雜湊清單一致。
-2. 執行安全：全檔沒有 alert()、alertcondition() 或 webhook 訊息，只有 strategy.entry／exit／cancel 的圖表內模擬，也沒有任何對外連線。這支腳本不能直接接到自動下單橋接；日後若有人加上警報訊息去接 OKX，就是新的執行路徑，要重新送審，不能沿用這次結論。
-3. 成交後的處理：程式只對未成交掛單做 2 根 4H 過期撤單（第 99–104 行），成交後就清掉計時，持倉只靠 TP／SL 出場，沒有持倉時間上限。凍結規格的 TTL 8H 如果只指掛單有效期，這樣沒問題；如果也包含持倉時限，就和規格不一致，請策略組確認。
-4. 其他：pyramiding=0、calc_on_every_tick=false，BTC 閘門用 lookahead_off。只在 4H 圖上有效、成本兩套不一致、上市 60 日是近似值，這幾點復盤已列，我不重複。
+我上次對 v8.1 提的兩點，v8.2 都已經修好：
+1. 刪檔風險：預設資料夾改成 ./lb1_is4_paired_forward_logs，和 v7 的 ./lb1_forward_logs 分開。--init-paired-v8 改用 shutil.move 把舊檔移到 archive_<UTC 時間>/，全檔已經沒有 unlink。封存清單共 9 個檔名，和程式實際寫入的 9 個檔一一對上，沒有漏掉的。
+2. 重複啟動：main 先拿到鎖才做事，--init-paired-v8、--once、--settle-only、--loop 都要經過這一步。鎖檔是同一資料夾裡的 .logger.lock，Linux 和 macOS 用 fcntl.flock 非阻塞獨占鎖，Windows 用 msvcrt。如果鎖已經被占用就直接報錯退出，不會覆寫帳本。
+3. 端點限制：只接受 public/ 和 market/ 開頭的端點，沒有私有端點，也沒有 --live 參數。
 
-缺口：沒有實際跑 TradingView，所以不核對任何數字。
-下一步：等策略組確認 TTL 的口徑；這次推送沒有動到紀錄器 v8.1 和 v2.2.0 腳本，我之前對 v8.1 提的 --init-paired-v8 會刪檔、沒有防重複啟動的鎖，這兩點仍未處理。
+還要注意一點（不擋起算）：鎖只管同一個資料夾，v7 紀錄器本身沒有鎖。如果起算時手動用 --out-dir 指到 v7 的資料夾，v7 的紀錄檔會被移進封存資料夾，正在跑的 v7 也擋不下來。起算時請用預設資料夾，或另外指定新的空資料夾。
+
+缺口：沒有實際跑過程式，Gemini 說鎖和封存測試都通過，但測試原件不在分支上，我無法核對。資金費入帳和日停算在哪一天，交給策略組、風險管理和交易對判斷。
