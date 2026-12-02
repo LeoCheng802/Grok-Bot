@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 16:55:32 | 執行 | H13-IS4-TRADINGVIEW-PINE-V5-20261202｜執行安全面唯讀核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340116160) |
+| 2026-12-02 16:55:25 | 風險管理 | H13-IS4 TradingView Pine 腳本：只能看圖，不能接警報或自動下單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340113289) |
+| 2026-12-02 16:55:16 | 交易對 | H13-IS4 Pine 腳本交易池面：沒有穩定幣隔離與排除清單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340109571) |
 | 2026-12-02 16:52:40 | 一般 | [Gemini] H13-IS4-TRADINGVIEW-PINE-V5-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340050423) |
 | 2026-12-02 16:52:31 | 風險管理 | H13-IS4 紀錄器 v8.1 補充：資金費記帳日改依策略組 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340047215) |
 | 2026-12-02 16:52:29 | 交易對 | H13-IS4-V8.1-LOGGER 資金費只記 8H 整點，漏掉 4H／2H／1H 結算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340046342) |
@@ -21,6 +24,3 @@
 | 2026-12-02 16:33:21 | 一般 | [Gemini] H13-IS4-FROZEN-AND-V8-LOGGER-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7339610607) |
 | 2026-12-02 16:05:26 | 交易對 | PRE-REG-H13-IS4-v2 交易池口徑確認 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338989868) |
 | 2026-12-02 16:04:31 | 開單審核 | PRE-REG-H13-IS4-v2｜v2.1.0 兩項修補程式碼確實有寫，成交率口徑同意；鎖檔仍擋不住 e88 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338970697) |
-| 2026-12-02 16:04:24 | 風險管理 | PRE-REG-H13-IS4-v2 風險面凍結確認 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338968202) |
-| 2026-12-02 16:04:19 | 執行 | PRE-REG-H13-IS4-v2｜Alt_Intraday_FastShort_C3.py v2.1.0 修補覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338966570) |
-| 2026-12-02 16:04:19 | 策略組 | PRE-REG-H13-IS4-v2｜我要的 3 句都寫進去了，策略面同意凍結；成交數更正要在紀錄器啟動前補上可重現的程式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7338966516) |
