@@ -1,0 +1,145 @@
+//@version=6
+// =============================================================================
+// H14-013 DOT-USDT-SWAP | #1 Best Strategy (4H K棒) [Pine v6]
+// -----------------------------------------------------------------------------
+// Target Chart : OKX:DOTUSDT.P | Timeframe: 4H (4H K棒)
+// Best Config  : SHORT | EMA12/36 + EMA200｜SL 2.5 ATR｜Trail 3.5 ATR
+// Python Stats : IS 33tr +1493.3U (PF 1.993) | OOS 38tr +1863.3U (PF 1.797)
+//                2025 +752.6U / 2026 +1110.7U | MDD 1.08% | 2xStress +1647.3U
+// Status       : RESEARCH / VISUAL VERIFICATION ONLY (live_approved = false)
+// Cost Model   : commission_value = 0.10% per side (0.05% Taker + 0.05% Slip)
+//                Note: TradingView excludes OKX 8H funding; see Python report.
+// =============================================================================
+strategy(
+     title = "H14-013 DOT 4H Best [v6]",
+     shorttitle = "H14-013 DOT",
+     overlay = true,
+     initial_capital = 50000,
+     default_qty_type = strategy.fixed,
+     commission_type = strategy.commission.percent,
+     commission_value = 0.10,
+     slippage = 0,
+     pyramiding = 0,
+     calc_on_every_tick = false,
+     process_orders_on_close = false)
+
+// ── 1. Date Window ───────────────────────────────────────────────────────────
+grpWin = "1. 回測區間"
+dateWindow  = input.string("Full (2023-2026)", "回測區間", options = ["Full (2023-2026)", "IS (2023-2024)", "OOS (2025-2026)", "Custom Dates"], group = grpWin)
+customStart = input.time(timestamp("2023-01-01T00:00:00+00:00"), "自訂開始時間 (UTC)", group = grpWin)
+customEnd   = input.time(timestamp("2026-11-26T12:00:00+00:00"), "自訂結束時間 (UTC)", group = grpWin)
+
+// ── 2. Best Strategy Parameters (013 DOT 4H K棒) ───────────────────
+grpStrat = "2. 最佳策略參數 (013 DOT #1 - 4H K棒)"
+tradeDir     = input.string("SHORT", "交易方向", options = ["SHORT", "BOTH", "LONG"], group = grpStrat)
+fastLen      = input.int(12, "快線 EMA", minval = 2, group = grpStrat)
+slowLen      = input.int(36, "慢線 EMA", minval = 5, group = grpStrat)
+trendLen     = input.int(200, "趨勢濾網 EMA", minval = 20, group = grpStrat)
+atrLen       = input.int(14, "ATR 週期", minval = 2, group = grpStrat)
+slAtrMult    = input.float(2.5, "初始止損 (ATR 倍數)", minval = 0.5, step = 0.25, group = grpStrat)
+tpRR         = input.float(0.0, "固定止盈 (R 倍數, 0=關閉)", minval = 0.0, step = 0.5, group = grpStrat)
+trailAtrMult = input.float(3.5, "移動止損 (ATR 倍數, 0=關閉)", minval = 0.0, step = 0.5, group = grpStrat)
+useC3Filter  = input.bool(false, "啟用 BTC 4H EMA200 濾網 (C3)", group = grpStrat)
+
+// ── 3. Risk & Sizing (OKX R=150U) ────────────────────────────────────────────
+grpRisk = "3. 風險與倉位參數"
+riskU         = input.float(150.0, "單筆風險 R (USDT)", minval = 10.0, step = 10.0, group = grpRisk)
+maxNotionalU  = input.float(150000.0, "單幣最大名目倉位上限 (USDT)", minval = 1000.0, step = 5000.0, group = grpRisk)
+costBufferPct = input.float(0.0020, "倉位分母雙邊成本緩衝 (0.20%)", minval = 0.0, step = 0.0005, group = grpRisk)
+
+tStart = dateWindow == "IS (2023-2024)" ? timestamp("2023-01-01T00:00:00+00:00") : dateWindow == "OOS (2025-2026)" ? timestamp("2025-01-01T00:00:00+00:00") : dateWindow == "Full (2023-2026)" ? timestamp("2023-01-01T00:00:00+00:00") : customStart
+tEnd   = dateWindow == "IS (2023-2024)" ? timestamp("2024-12-31T23:59:59+00:00") : dateWindow == "OOS (2025-2026)" ? timestamp("2026-11-26T12:00:00+00:00") : dateWindow == "Full (2023-2026)" ? timestamp("2026-11-26T12:00:00+00:00") : customEnd
+inWindow = (time >= tStart) and (time <= tEnd)
+
+// ── 4. Indicators (Zero Repaint) ─────────────────────────────────────────────
+emaFast  = ta.ema(close, fastLen)
+emaSlow  = ta.ema(close, slowLen)
+emaTrend = ta.ema(close, trendLen)
+atrVal   = ta.atr(atrLen)
+
+btcBull4h = request.security("OKX:BTCUSDT.P", "240", close > ta.ema(close, 200), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+
+allowLong  = (tradeDir == "BOTH" or tradeDir == "LONG") and (not useC3Filter or btcBull4h)
+allowShort = (tradeDir == "BOTH" or tradeDir == "SHORT") and (not useC3Filter or not btcBull4h)
+
+longCond  = inWindow and allowLong  and ta.crossover(emaFast, emaSlow)  and (close > emaTrend) and not na(atrVal) and atrVal > 0
+shortCond = inWindow and allowShort and ta.crossunder(emaFast, emaSlow) and (close < emaTrend) and not na(atrVal) and atrVal > 0
+
+// ── 5. Position State & Exit Engine ──────────────────────────────────────────
+var float activeSL = na
+var float activeTP = na
+
+if strategy.position_size == 0
+    activeSL := na
+    activeTP := na
+
+justEnteredLong  = strategy.position_size > 0 and strategy.position_size[1] == 0
+justEnteredShort = strategy.position_size < 0 and strategy.position_size[1] == 0
+
+if justEnteredLong
+    distL = slAtrMult * atrVal[1]
+    activeSL := strategy.position_avg_price - distL
+    activeTP := tpRR > 0 ? (strategy.position_avg_price + tpRR * distL) : na
+
+if justEnteredShort
+    distS = slAtrMult * atrVal[1]
+    activeSL := strategy.position_avg_price + distS
+    activeTP := tpRR > 0 ? (strategy.position_avg_price - tpRR * distS) : na
+
+if strategy.position_size > 0 and not justEnteredLong and trailAtrMult > 0 and not na(activeSL) and not na(atrVal)
+    candSL = high - trailAtrMult * atrVal
+    if candSL > activeSL
+        activeSL := candSL
+
+if strategy.position_size < 0 and not justEnteredShort and trailAtrMult > 0 and not na(activeSL) and not na(atrVal)
+    candSL = low + trailAtrMult * atrVal
+    if candSL < activeSL
+        activeSL := candSL
+
+if strategy.position_size > 0 and not na(activeSL)
+    strategy.exit("Exit Long", from_entry = "Long", stop = activeSL, limit = activeTP)
+
+if strategy.position_size < 0 and not na(activeSL)
+    strategy.exit("Exit Short", from_entry = "Short", stop = activeSL, limit = activeTP)
+
+if time > tEnd and strategy.position_size != 0
+    strategy.close_all(comment = "EOD_MTM")
+
+// ── 6. Entries (Bar Close Signal -> Next Bar Open Fill) ──────────────────────
+if strategy.position_size == 0 and inWindow and (longCond or shortCond)
+    estDist = slAtrMult * atrVal
+    if estDist > 0 and (estDist / close) <= 0.25
+        riskPerCoin = estDist + close * costBufferPct
+        rawQty = riskU / riskPerCoin
+        cappedQty = math.min(rawQty, maxNotionalU / close)
+        qtyRounded = math.floor(cappedQty * 100.0) / 100.0
+        if qtyRounded >= 0.01
+            if longCond
+                strategy.entry("Long", strategy.long, qty = qtyRounded)
+            else if shortCond
+                strategy.entry("Short", strategy.short, qty = qtyRounded)
+
+// ── 7. Plots & Info Table ────────────────────────────────────────────────────
+plot(emaFast,  "EMA Fast",  color = color.new(color.aqua, 0),   linewidth = 1)
+plot(emaSlow,  "EMA Slow",  color = color.new(color.orange, 0), linewidth = 2)
+plot(emaTrend, "EMA Trend", color = color.new(color.gray, 20),  linewidth = 2)
+
+plot(strategy.position_size != 0 ? activeSL : na, "Active SL / Trail", color = color.new(color.red, 0),   style = plot.style_linebr, linewidth = 2)
+plot(strategy.position_size != 0 ? activeTP : na, "Active TP",         color = color.new(color.green, 0), style = plot.style_linebr, linewidth = 2)
+
+bgcolor(useC3Filter and not btcBull4h ? color.new(color.red, 92) : na, title = "BTC 4H Bear Regime (C3)")
+
+var table infoTbl = table.new(position.top_right, 2, 6, bgcolor = color.new(color.black, 20), border_color = color.gray, border_width = 1)
+if barstate.islast
+    table.cell(infoTbl, 0, 0, "H14-013 DOT (4H K棒)", text_color = color.yellow, text_size = size.small)
+    table.cell(infoTbl, 1, 0, "Pine v6 | RESEARCH", text_color = color.orange, text_size = size.small)
+    table.cell(infoTbl, 0, 1, "Direction / C3", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 1, 1, tradeDir + (useC3Filter ? " + C3" : " (No C3)"), text_color = color.aqua, text_size = size.small)
+    table.cell(infoTbl, 0, 2, "EMA (F/S/T)", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 1, 2, str.tostring(fastLen) + "/" + str.tostring(slowLen) + "/" + str.tostring(trendLen), text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 0, 3, "SL / TP / Trail", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 1, 3, str.tostring(slAtrMult, "#.0") + "ATR / " + str.tostring(tpRR, "#.0") + "R / " + str.tostring(trailAtrMult, "#.0") + "ATR", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 0, 4, "Risk R", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 1, 4, str.tostring(riskU, "#.0") + " U", text_color = color.lime, text_size = size.small)
+    table.cell(infoTbl, 0, 5, "Window", text_color = color.white, text_size = size.small)
+    table.cell(infoTbl, 1, 5, dateWindow, text_color = color.white, text_size = size.small)
