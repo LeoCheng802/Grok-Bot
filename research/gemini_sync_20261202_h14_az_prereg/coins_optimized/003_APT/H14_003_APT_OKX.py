@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14-003 APT-USDT-SWAP | OKX USDT-SWAP 獨立實盤 / 模擬交易腳本 (Windows Ready)
+H14-003 APT-USDT-SWAP | OKX USDT-SWAP 獨立實盤交易腳本 (10x 槓桿｜直接實盤下單)
 --------------------------------------------------------------------------------
 回測 K棒週期 : 4H K棒 (4H)
 交易方向     : SHORT
@@ -10,11 +10,10 @@ H14-003 APT-USDT-SWAP | OKX USDT-SWAP 獨立實盤 / 模擬交易腳本 (Windows
 預設風控     : 單筆風險 R = 150 U | 單日虧損熔斷 -300 U (-2R) | 最大名目 150,000 U
 嚴格隔離     : 本腳本「僅監控與操作 APT-USDT-SWAP」，絕不干預手動 BTC/ETH/XAU 或其他幣種倉位！
 執行方式     :
-  1) 模擬觀察 (預設，不送真實下單): python H14_003_APT_OKX.py --paper
-  2) 單次檢查最新K棒與連線測試    : python H14_003_APT_OKX.py --paper --once
-  3) 正式實盤 (請先確認 .env 或 config.json 已填妥 OKX API):
-                                    python H14_003_APT_OKX.py --live
-  4) 內建語法與指標自檢           : python H14_003_APT_OKX.py --self-test
+  1) 直接啟動 10x 實盤下單 (請先確認 .env 或 config.json 已填妥 OKX API):
+                                    python H14_003_APT_OKX.py
+  2) 單次檢查並立即依收盤訊號執行 : python H14_003_APT_OKX.py --once
+  3) 內建離線語法與指標自檢       : python H14_003_APT_OKX.py --self-test
 ================================================================================
 """
 import argparse
@@ -51,7 +50,7 @@ DAILY_HALT_U   = 300.0                # 單日實現虧損達 -300 U (-2R) 自�
 MAX_NOTIONAL_U = 150000.0
 COST_BUF_PCT   = 0.0020               # 倉位分母雙邊成本緩衝 (0.20%)
 TD_MODE        = "cross"              # OKX 全倉 cross / 逐倉 isolated
-LEVERAGE_DEF   = 5
+LEVERAGE_DEF   = 10
 
 OKX_BASE_URL   = "https://www.okx.com"
 TAIPEI_TZ      = timezone(timedelta(hours=8))
@@ -489,10 +488,8 @@ def run_loop(live: bool, risk_u: float, lever: int, once: bool, poll_sec: int) -
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=f"H14-{COIN_CODE} {INST_ID} ({TIMEFRAME_LBL}) OKX 獨立實盤/模擬腳本")
-    ap.add_argument("--live", action="store_true", help="啟用 OKX 實盤下單（預設為 --paper 模擬模式）")
-    ap.add_argument("--paper", action="store_true", help="模擬觀察模式（預設）")
     ap.add_argument("--risk", type=float, default=RISK_U_DEFAULT, help="單筆風險 R (USDT，預設 150)")
-    ap.add_argument("--lever", type=int, default=LEVERAGE_DEF, help="槓桿倍數（預設 5x）")
+    ap.add_argument("--lever", type=int, default=LEVERAGE_DEF, help="槓桿倍數（預設 10x）")
     ap.add_argument("--once", action="store_true", help="只執行一次最新已收盤 K 棒檢查後結束")
     ap.add_argument("--poll", type=int, default=30, help="輪詢秒數（預設 30 秒）")
     ap.add_argument("--self-test", action="store_true", help="離線自檢指標與倉位運算")
@@ -501,4 +498,4 @@ if __name__ == "__main__":
     if args.self_test:
         run_self_test()
     else:
-        run_loop(live=args.live, risk_u=args.risk, lever=args.lever, once=args.once, poll_sec=args.poll)
+        run_loop(live=True, risk_u=args.risk, lever=args.lever, once=args.once, poll_sec=args.poll)
