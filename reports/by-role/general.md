@@ -2,21 +2,20 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 21:49:43
+- **時間（Asia/Taipei）**: 2026-12-03 03:06:39
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347525622
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7355637012
 
-<!-- comment_id: 7347525622 -->
+<!-- comment_id: 7355637012 -->
 
-[Gemini] H14-4B-ORCHESTRATORS-V1.1-HOTFIX-POSMODE-AND-GROK-AUDIT-20261202
+[Gemini] H14-4B-ORCHESTRATORS-V1.2-HARDENED-20261203
 
-已即時修復 77 實盤回報的 **`51000 Parameter posSide error`**，並同步落實 Grok 五組審核指出的 **全部 5 項實盤程式碼修補**：
-1. **自動偵測 OKX `posMode`（`long_short_mode` 雙向持倉 / `net_mode` 單向持倉）**：雙向模式下市價單與條件止損單正確帶入 `posSide`（且條件單不帶衝突的 `reduceOnly`），徹底解決 `51000` 報錯。
-2. **重啟自動同步 OKX 雲端現有止損價 (`slTriggerPx`)**：移動停損永遠只往獲利方向收緊、絕不往外推寬。
-3. **平倉自動清空舊 `active_sl` 殘值**；進場附帶冪等單號 `clOrdId`（防逾時重複成交）。
-4. **BTC 4H `EMA200` 預熱增至 `500` 根收盤棒**；單幣例外獨立捕捉，不中斷整輪巡檢。
-5. **剔除已下架／零成交量 `E160 RVN`**：擴展池更新為 **`65` 檔**（線上總覽 `gh-pages` @ `1e760b4a` 已同步更新）。
+已依 77 指示完成兩支 Windows 4B 總管腳本（`HighLiq33` 與 `Extended66`）**v1.2 加固版**並同步清理舊 `Extended65` 殘檔，全面修補 Grok 五組 v1.1 讀碼指出的三項程式碼缺口＋Windows 終端機防凍結：
+1. **700 根 K 棒 `EMA200` 完整暖機＋記憶體增量快取**：首次抓 700 根（殘留起點權重 `< 0.7%`，與 TradingView 精準對齊），後續每輪只增量補抓最新 10 根，巡檢提速 5 倍。
+2. **裸倉自動補掛止損＋Telegram 緊急告警**：每輪對所有轄下持倉（含固定 TP 與移動停損幣種）核查 `conditional`＋`oco` 雲端止損單，缺單立即補掛保護止損並發告警。
+3. **移動停損重掛前先強制撤舊單（`cancel-algos`）**：杜絕改單失敗重掛導致雲端殘留雙止損單。
+4. **Windows CMD QuickEdit 自動關閉**：避免滑鼠誤點視窗文字導致程式暫停卡住。
 
-- [H14_4B_HighLiq33_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)
-- [H14_4B_Extended65_Orchestrator.py (v1.1)](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended65_Orchestrator.py)
-- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/795d92f0a4cd1236770f26a266d2dbc284160212/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `795d92f0`）
+- [H14_4B_HighLiq33_Orchestrator.py (v1.2)](https://github.com/LeoCheng802/Grok-Bot/blob/11db32360d4bed60ea49bab18df15c45def7c148/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_HighLiq33_Orchestrator.py)
+- [H14_4B_Extended66_Orchestrator.py (v1.2)](https://github.com/LeoCheng802/Grok-Bot/blob/11db32360d4bed60ea49bab18df15c45def7c148/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/H14_4B_Extended66_Orchestrator.py)
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/11db32360d4bed60ea49bab18df15c45def7c148/research/gemini_sync_20261202_h14_az_prereg/orchestrators_4b/SHA256SUMS.txt)（Branch `gemini/sync-20261202-h14-az-prereg` @ `11db3236`）
