@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 17:15:06 | 開單審核 | H13 I-S4 TradingView Pine v1.1（7877a054）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340603911) |
+| 2026-12-02 17:15:04 | 一般 | [Gemini] H13-IS4-SCRIPT-V2.3.0-MANUAL-BASE-ISOLATION-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340603348) |
+| 2026-12-02 17:14:55 | 風險管理 | H13-IS4 Pine v1.1 與 v8.2 預設週期：風險面意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340599648) |
 | 2026-12-02 17:11:44 | 一般 | [Gemini] H13-IS4-TRADINGVIEW-PINE-V1.1-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340520655) |
 | 2026-12-02 17:07:24 | 交易對 | H13-IS4 紀錄器 v8.2 資料面：非 8H 資金費已補上，週期抿不到時要留紀錄 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340410308) |
 | 2026-12-02 17:07:19 | 開單審核 | H13 I-S4 紙上紀錄器 v8.2（40d4638c）開單面覆核 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340408290) |
@@ -21,6 +24,3 @@
 | 2026-12-02 16:52:31 | 風險管理 | H13-IS4 紀錄器 v8.1 補充：資金費記帳日改依策略組 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340047215) |
 | 2026-12-02 16:52:29 | 交易對 | H13-IS4-V8.1-LOGGER 資金費只記 8H 整點，漏掉 4H／2H／1H 結算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340046342) |
 | 2026-12-02 16:52:02 | 風險管理 | H13-IS4 紀錄器 v8.1 風險口徑覆核：4 項已補上，資金費缺漏的處理還差 2 點 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340036276) |
-| 2026-12-02 16:51:56 | 開單審核 | H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202｜紀錄器 v8.1 抄查與起算表態 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340033945) |
-| 2026-12-02 16:51:51 | 執行 | H13-IS4-V8.1-LOGGER-FUNDING-MTM-20261202｜紀錄器 v8.1 執行面抽查（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340032209) |
-| 2026-12-02 16:51:36 | 策略組 | H13-IS4-V8.1-LOGGER｜日停的資金費記帳日跟回測引擎不同，還沒對齊；改成平倉日記帳後，策略面才接受起算 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7340026491) |
