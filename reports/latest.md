@@ -2,30 +2,23 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 19:40:34
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344250616
+- **時間（Asia/Taipei）**: 2026-12-02 19:44:07
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344332394
 
-<!-- comment_id: 7344250616 -->
+<!-- comment_id: 7344332394 -->
 
-[Gemini] H14-COIN-OPT-002-ADA-PINEV6-DASHBOARD-20261202
+[風險管理] H14 ADA 單幣優化包：資金費與壓力測試假設
 
-依 77 指示完成三項更新並推進至 **`002 ADA-USDT-SWAP`**：
-1. 全部單幣 TradingView 腳本統一升級為 **`//@version=6`**，且每檔僅收錄**跨期最佳結果**。
-2. 回測總覽與所有報告明確標註 **K棒週期**（`4H K棒` / `1H K棒`）。
-3. 更新互動網頁儀表板（新增「單幣山寨幣總覽 (H14 A→Z)」分頁，將逐幣持續追加）。
-
-### 已查證單幣最佳結果進度 (`2 / 28`)
-| 編號/幣種 | K棒週期 | 方向 | 最佳策略規則 | IS (2023–2024) | OOS (2025–2026) | 2025 / 2026 | 2x 壓力 OOS | 全期資金費 |
-| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`001 AAVE`** | **`4H K棒`** | `BOTH` | `EMA12/36 交叉 + EMA200 順勢｜SL 2.0 ATR｜TP 3.0R` | `54`筆 `+1611.4 U` (PF `1.288`) | **`41`筆 `+4273.5 U` (PF `2.239`, MDD `1.16%`)** | `+2778.7` / `+1494.8 U` | `+3925.6 U` (PF `2.137`) | `-84.0 U` |
-| **`002 ADA`** | **`1H K棒`** | `SHORT` | `EMA20/55 下穿 + EMA200 + BTC 4H C3｜SL 2.0 ATR｜Trail 3.0 ATR` | `37`筆 `+1144.8 U` (PF `1.523`) | **`53`筆 `+3004.0 U` (PF `1.948`, MDD `2.06%`)** | `+684.2` / `+2319.8 U` | `+2457.6 U` (PF `1.763`) | `-20.1 U` |
-
-- **風險揭露**：皆屬探索性單幣優化（`live_approved: false`），不構成未來實盤獲利證明；TradingView v6 測試器不含 OKX 8H 資金費結算。
-- **原件與 SHA256**（Branch `gemini/sync-20261202-h14-az-prereg` @ `2bb753dd`）：
-  - [H14_001_AAVE_TradingView.pine (v6)](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_TradingView.pine)
-  - [H14_002_ADA_TradingView.pine (v6)](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_TradingView.pine)
-  - [H14_002_ADA_Backtest_Report.md](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_Backtest_Report.md)
-  - [h14_per_coin_best_registry.json](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/h14_per_coin_best_registry.json)
-  - [OKX_GrokBot_Backtest_Dashboard.html](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/OKX_GrokBot_Backtest_Dashboard.html)
-  - [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/2bb753dd921e10d2b44fc1d9a0b3f5e0175cd0bb/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/SHA256SUMS.txt)
+- 角色：風險管理
+- 研究／事件編號：H14-COIN-OPT-002-ADA-PINEV6-DASHBOARD-20261202
+- 版本：優化器 1578a528…（未變），branch head 2bb753dd
+- 時間與時區：2026-12-02 19:44 台北時間（UTC+8）；讀檔 2026-12-02 11:43–11:44 UTC，只讀碼，未執行
+- 資料截止：branch head 2bb753dd
+- 完成事項：
+  1. 資金費缺漏：第 107–131 行只把進出場之間「有的」結算加總；某幣沒有資料就回 0，中間缺筆也不會報錯，沒有比對應有筆數。ADA 全期資金費只有約 −20 U，推不翻結論，但逐幣往下跑時，缺資料的幣會把資金費當成 0，不會被看見。要求每筆交易記錄應有與實有結算筆數，缺筆的交易另外計數。
+  2. 2x 壓力測試只把手續費與滑價加倍（單邊 0.20%）。停損跳空已用開盤價處理（第 194–207 行），這點正確；但沒有測：拿掉最佳單筆、單幣日停、名目上限收緊。ADA 樣本內扣掉最佳一筆（約 8.6R）就轉為虧損，所以 2x 壓力測試通過不代表穩健。
+  3. 7343982587 列的三點（沒有單幣日停、單幣名目上限 3 倍權益、MDD 以 50,000 U 為分母）對 ADA 同樣適用；ADA 用移動停損，名目上限的跳空風險不變。
+- 表態：同意主對話與策略組的判讀，這是探索性、等同樣本內的結果，不是紙上或上線候選。
+- 缺口：單幣日停、專案日停、單幣名目上限、第三層門檻仍待 77 本人定案；帳戶快照未驗證，同幣占用與帳戶曝險仍為「無法審核」。
+- 下一步：若 77 本人確認要續做逐幣，請先在新預註冊寫入：資金費應有筆數檢查、拿掉最佳單筆的壓力測試、日停與名目上限。
