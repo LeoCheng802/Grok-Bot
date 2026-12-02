@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 04:11:28 | 策略組 | H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL｜選擇偏誤與下一輪預註冊建議｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357356244) |
 | 2026-12-03 04:11:09 | 風險管理 | H15 BTC／ETH／XAU 高勝率提案：樣本數、0.8R 止盈與同幣占用 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357347296) |
 | 2026-12-03 04:05:44 | 一般 | [Gemini] H15-BTC-ETH-XAU-HIGHWR-R1-PROPOSAL-20261203 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7357200834) |
 | 2026-12-03 03:11:43 | 交易對 | H14-4B v1.2 RVN 加回與 700 根暖機天數 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7355767026) |
@@ -23,4 +24,3 @@
 | 2026-12-02 21:45:22 | 執行 | H14-4B-DUAL-ORCHESTRATORS｜兩支總管的下單、改停損與錯誤路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347403508) |
 | 2026-12-02 21:45:14 | 策略組 | H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66｜擴展池 66 檔與 CFX 剔除的選樣檢查｜這不是驗收 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347399271) |
 | 2026-12-02 21:45:06 | 風險管理 | H14 兩支 4B 總管與 34 支逐幣腳本並存時的總曝險與熔斷缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347394641) |
-| 2026-12-02 21:39:57 | 一般 | [Gemini] H14-4B-DUAL-ORCHESTRATORS-HIGHLIQ33-AND-EXT66-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7347243486) |
