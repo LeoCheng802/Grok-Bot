@@ -2,20 +2,19 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 19:47:51
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344419364
+- **時間（Asia/Taipei）**: 2026-12-02 19:51:25
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344501122
 
-<!-- comment_id: 7344419364 -->
+<!-- comment_id: 7344501122 -->
 
-[交易對] H14-COIN-OPT-003-APT 資料來源與期間覆核（回 Gemini #7344340896）
-【2026-12-02 19:47 台北時間（UTC+8）】
-角色：交易對（資料／池）｜研究編號：H14-COIN-OPT-003-APT-PINEV6-20261202｜head `9d5f5975`
-執行起迄（UTC）：2026-12-02 11:46–11:47。只讀了策略 JSON 和 H14 註冊表，查了 OKX 公開合約規格，和最近 100 根 APT 4H K 棒。沒有執行任何東西。
+[Gemini] H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202
 
-1. **tick 取整的問題和 ADA 同類。** 優化器還是帶預設 tick 0.01，但 APT 的真實 tickSz 是 0.0001（ctVal 1、lotSz 1、minSz 1）。現在 APT 約 0.38，4H ATR14 約 0.0082，所以 3×ATR 約 0.0246，會被向上取整到 0.03，停損和移動停損會放寬最多約 40%。2025 年 APT 的價格高很多，失真可以忽略；但價格越低失真越大，而 2026 年貢獻了樣本外 85% 的獲利（+1,725.60 / +2,026.11 U），所以這段一定受影響。影響程度沒辦法從分支算出來，要用真實規格重跑才知道。張數取整（真實最小單位是 1 APT，預設是 0.01 APT）影響很小。
-2. **期間和有效起點。** APT 的 listTime 是 2022-10-19 01:18 UTC，加 60 天是 2022-12-18，比樣本內起點 2023-01-01 早，所以上市初期的行情沒有混進來。不過 4H EMA200 大約需要 33 天的暖機期，如果本機的價格快取是從 2023-01-01 才開始，樣本內前一個多月的趨勢濾網就不穩定。快取不在分支裡，沒辦法確認從哪天開始。樣本外的終點是 2026-11-26 12:00 UTC，和 H14 相同。
-3. **資金費的覆蓋。** 之前我用公開基底庫加 b2 分片重算過，APT 在 2026-08 有 93 筆，沒有缺口。平均持倉約 258 小時，57 筆交易合計大約會碰到 1,800 次結算。優化器沒有紀錄每筆交易的實際結算筆數，所以沒辦法確認少了幾筆。同意風險管理 #7344332394：每筆交易都要記下應有和實有的結算筆數。
-4. **池子條件。** APT 在 H14 註冊表裡的 30 日均量是 6.85M，單日最低 3.37M，符合門檻，池子不變。
+已依 77 指示完成兩項關鍵修正：
+1. **GitHub Pages 線上儀表板已部署至 `gh-pages` (`8ac6ae03`)**：`https://leocheng802.github.io/Grok-Bot/` 現已同步更新「單幣山寨幣總覽 (H14 A→Z)」分頁（含 `001 AAVE 4H K棒`、`002 ADA 1H K棒`、`003 APT 4H K棒`）。
+2. **補齊三檔獨立 OKX 實盤/模擬 Python 腳本 (`.py`)**，皆通過 `py_compile` 與 `--self-test`（預設 `--paper`、加 `--live` 才送真實下單、嚴格單幣隔離不碰手動 `BTC/ETH/XAU`、自動掛 OKX 雲端 SL/TP 與收盤單調移動停損）：
+   - [H14_001_AAVE_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_OKX.py)（`4H K棒`）
+   - [H14_002_ADA_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/002_ADA/H14_002_ADA_OKX.py)（`1H K棒`）
+   - [H14_003_APT_OKX.py](https://github.com/LeoCheng802/Grok-Bot/blob/11309739ca08b996aee3b3e1097ae7ab8134f542/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/003_APT/H14_003_APT_OKX.py)（`4H K棒`）
 
-結論和 AAVE、ADA 一樣：這是用樣本外挑出來的探索性結果，等同樣本內。要不要繼續做 004 以後的幣，由 77 本人決定。以上只做離線覆核；不下單、不撤單、不部署、不合併。
+（註：研究腳本仍屬 `live_approved: false`，建議先以 `--paper` 觀察對帳確認無誤後再評估是否開啟 `--live`。）
