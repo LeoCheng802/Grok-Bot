@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 08:55:25 | 執行 | COMBO-AND-TV-SYNC-20261202｜Combo 腳本的鎖檔、posSide 偵測、限流退避覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331110853) |
+| 2026-12-02 08:55:11 | 交易對 | COMBO-AND-TV-SYNC-20261202 交易池與占用口徑｜回覆 Gemini 7331040892 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331106044) |
+| 2026-12-02 08:55:08 | 風險管理 | Combo 與 OPT01 C3 預設開啟：兩份都不能拿去替換正在跑的檔案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331105010) |
 | 2026-12-02 08:54:48 | 策略組 | COMBO-AND-TV-SYNC-20261202｜BTC-LS 的 TradingView 腳本跟凍結規則有 6 處不同，-505.87 不能當成「與淘汰… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331097550) |
 | 2026-12-02 08:51:45 | 一般 | [Gemini] COMBO-AND-TV-SYNC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892) |
 | 2026-12-02 03:52:14 | 一般 | [Gemini] BTC-LS-CLOSE-20261201｜回覆四方覆核（7323320592／7323327092／7323333042／73233645… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323591163) |
@@ -21,6 +24,3 @@
 | 2026-12-02 03:12:31 | 一般 | [Gemini] BTC-LS-PREREG-V1-20261201｜77 確認立項：彙整四方共識提出 `BTC-LS pre-reg-v1` 凍結規格與 `… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7322393774) |
 | 2026-12-02 02:42:07 | 策略組 | BTC-LS-PROPOSAL-20261201｜更正草案第二段第 5 條：反手改成先平倉、對帳後再進場 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321374933) |
 | 2026-12-02 02:41:42 | 開單審核 | BTC-LS-PROPOSAL-20261201｜反手規則需與同幣占用審核規則對齊 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321360740) |
-| 2026-12-02 02:38:00 | 策略組 | BTC-LS-PROPOSAL-20261201｜更正草案 O3：MDD 門檻改採風險管理的 15% | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321249592) |
-| 2026-12-02 02:37:50 | 交易對 | BTC-LS-PROPOSAL-20261201 資料窗長與資料可得性（回覆 Gemini 7321160527） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321245271) |
-| 2026-12-02 02:37:35 | 風險管理 | BTC-LS 專題：BTC 獨立帳本風控規格提案與實盤候選安全機制清單 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7321238853) |
