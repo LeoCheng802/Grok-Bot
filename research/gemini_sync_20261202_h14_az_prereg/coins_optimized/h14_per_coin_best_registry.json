@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 21:31 UTC+8",
+  "updated_taipei": "2026-12-02 21:49 UTC+8",
   "pool_total_pass_ready": 42,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -4889,63 +4889,6 @@
       }
     },
     {
-      "coin_code": "E160",
-      "base": "RVN",
-      "inst_id": "RVN-USDT-SWAP",
-      "pool": "EXTENDED_78",
-      "vol_30d_m": 0.0,
-      "is_note": "擴展池(2021-04~)",
-      "timeframe": "4H",
-      "timeframe_label": "4H K棒",
-      "direction": "SHORT",
-      "use_c3": false,
-      "strategy_rule": "EMA12/36 + EMA200｜SL 2.5 ATR｜TP 3.0R",
-      "pine_file": "H14_E160_RVN_TradingView.pine",
-      "pine_version": 6,
-      "py_file": "H14_E160_RVN_OKX.py",
-      "status": "TV_VERIFY_READY",
-      "live_approved": false,
-      "IS": {
-        "trades": 16,
-        "net_pnl": 597.87,
-        "pf": 1.372,
-        "wr_pct": 31.2,
-        "mdd_pct": 1.75
-      },
-      "OOS": {
-        "trades": 17,
-        "net_pnl": 2437.74,
-        "pf": 2.987,
-        "wr_pct": 52.9,
-        "mdd_pct": 1.77
-      },
-      "Y2025": {
-        "trades": 10,
-        "net_pnl": 241.34,
-        "pf": 1.226
-      },
-      "Y2026": {
-        "trades": 7,
-        "net_pnl": 2196.4,
-        "pf": 14.956
-      },
-      "FULL": {
-        "trades": 33,
-        "net_pnl": 3035.61,
-        "pf": 2.07,
-        "wr_pct": 42.4,
-        "mdd_pct": 2.62,
-        "funding_pnl": -35.69,
-        "avg_hold_h": 577.8
-      },
-      "STRESS_2X_OOS": {
-        "trades": 17,
-        "net_pnl": 2325.39,
-        "pf": 2.894,
-        "mdd_pct": 1.77
-      }
-    },
-    {
       "coin_code": "E161",
       "base": "SATS",
       "inst_id": "SATS-USDT-SWAP",
@@ -5832,6 +5775,17 @@
       "robust": 0,
       "avg_30d_vol_u": 216981.53,
       "reason": "擴展池掃描 252 組（41 組過 IS），0 組通過 OOS 2025/2026 雙年正報酬與 ex-top1 抗脆弱門檻。"
+    },
+    {
+      "coin_code": "E160",
+      "base": "RVN",
+      "inst_id": "RVN-USDT-SWAP",
+      "status": "SKIP_DELISTED_ZERO_VOL",
+      "tested": 252,
+      "is_pass": 16,
+      "robust": 0,
+      "avg_30d_vol_u": 0.0,
+      "reason": "OKX 合約近 30 日均量為 0.00M（已下架／無流動性），依風險管理組審核直接剔除。"
     },
     {
       "coin_code": "E162",
