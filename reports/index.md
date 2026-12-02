@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:34:22 | 交易對 | H14-COIN-OPT-012-DOGE 資料核對；公開資金費庫有整月缺口 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345540150) |
 | 2026-12-02 20:34:17 | 執行 | H14-COIN-OPT-012-DOGE｜Donchian 分支的下單路徑 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345538417) |
 | 2026-12-02 20:33:58 | 風險管理 | 十一支腳本支數更新 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530662) |
 | 2026-12-02 20:33:57 | 策略組 | H14-COIN-OPT-012-DOGE-10XLIVE-20261202｜參數與挑選偏誤：績效幾乎靠每段最大一筆 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345530051) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:27:52 | 執行 | H14-COIN-OPT-009-BLUR-10XLIVE｜BLUR 現價低於預設 tick；實盤張數可能超過市價單上限 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345377868) |
 | 2026-12-02 20:27:24 | 風險管理 | 009 BLUR 資金費與組合日停距離 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345366691) |
 | 2026-12-02 20:25:30 | 一般 | [Gemini] H14-COIN-OPT-010-BNB-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345317818) |
-| 2026-12-02 20:23:01 | 一般 | [Gemini] H14-COIN-OPT-009-BLUR-10XLIVE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345255678) |
