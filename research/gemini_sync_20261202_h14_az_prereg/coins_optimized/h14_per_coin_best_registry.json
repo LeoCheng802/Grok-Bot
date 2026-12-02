@@ -1,6 +1,6 @@
 {
   "schema_version": "h14_per_coin_best_registry_v1",
-  "updated_taipei": "2026-12-02 20:25 UTC+8",
+  "updated_taipei": "2026-12-02 20:28 UTC+8",
   "pool_total_pass_ready": 28,
   "risk_model_note": "INIT_CAP=50,000 U | R=150 U | 單邊基準 0.10% (Taker 0.05%+Slip 0.05%) | 2x 壓力單邊 0.20% | 96.7 MB 實盤資金費庫 | Pine v6",
   "coins": [
@@ -434,6 +434,60 @@
         "net_pnl": 2276.47,
         "pf": 2.481,
         "mdd_pct": 1.29
+      }
+    },
+    {
+      "coin_code": "011",
+      "base": "CRV",
+      "inst_id": "CRV-USDT-SWAP",
+      "timeframe": "4H",
+      "timeframe_label": "4H K棒",
+      "direction": "BOTH",
+      "use_c3": false,
+      "strategy_rule": "EMA20/55 + EMA200｜SL 2.0 ATR｜TP 3.0R",
+      "pine_file": "H14_011_CRV_TradingView.pine",
+      "pine_version": 6,
+      "py_file": "H14_011_CRV_OKX.py",
+      "status": "TV_VERIFY_READY",
+      "live_approved": false,
+      "IS": {
+        "trades": 28,
+        "net_pnl": 1031.54,
+        "pf": 1.358,
+        "wr_pct": 32.1,
+        "mdd_pct": 1.88
+      },
+      "OOS": {
+        "trades": 31,
+        "net_pnl": 1282.64,
+        "pf": 1.407,
+        "wr_pct": 32.3,
+        "mdd_pct": 2.14
+      },
+      "Y2025": {
+        "trades": 20,
+        "net_pnl": 548.73,
+        "pf": 1.26
+      },
+      "Y2026": {
+        "trades": 11,
+        "net_pnl": 733.91,
+        "pf": 1.705
+      },
+      "FULL": {
+        "trades": 59,
+        "net_pnl": 2314.19,
+        "pf": 1.383,
+        "wr_pct": 32.2,
+        "mdd_pct": 3.17,
+        "funding_pnl": -24.41,
+        "avg_hold_h": 228.0
+      },
+      "STRESS_2X_OOS": {
+        "trades": 31,
+        "net_pnl": 1138.66,
+        "pf": 1.361,
+        "mdd_pct": 2.18
       }
     }
   ]
