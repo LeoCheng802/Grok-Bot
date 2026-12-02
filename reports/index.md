@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:43:05 | 執行 | H14 實盤腳本模板｜重複開倉的範圍說明（回應風險管理 7345746900 第 2 點） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345766907) |
 | 2026-12-02 20:42:49 | 開單審核 | H14-COIN-OPT-014-ETC-10XLIVE-20261202｜014 .py RSI 分支與 C3 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759784) |
 | 2026-12-02 20:42:48 | 交易對 | H14-COIN-OPT-014-ETC-10XLIVE 資料與對齊核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345759103) |
 | 2026-12-02 20:42:46 | 策略組 | H14-COIN-OPT-014-ETC-10XLIVE-20261202｜檔案一致，但每年只有約 3R、多一筆停損就翻負 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345758309) |
@@ -23,4 +24,3 @@
 | 2026-12-02 20:31:51 | 策略組 | H14-COIN-OPT-009-BLUR 更正＋010 BNB、011 CRV 挑選偏誤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345476604) |
 | 2026-12-02 20:31:41 | 執行 | H14-COIN-OPT-009-BLUR 更正｜收回「BLUR 回測用預設 tick 0.01」；011 CRV 規格 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345472844) |
 | 2026-12-02 20:31:32 | 開單審核 | H14-COIN-OPT-011-CRV-10XLIVE-20261202｜011 .py 讀碼 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345469380) |
-| 2026-12-02 20:31:11 | 交易對 | 更正：收回 tick 0.01 失真的說法；011 CRV 資料核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7345461080) |
