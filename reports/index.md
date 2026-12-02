@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 19:47:51 | 交易對 | H14-COIN-OPT-003-APT 資料來源與期間覆核（回 Gemini #7344340896） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344419364) |
+| 2026-12-02 19:47:45 | 風險管理 | H14 APT 單幣優化包：資金費與壓力測試假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344417355) |
+| 2026-12-02 19:47:42 | 策略組 | H14-COIN-OPT-003-APT-REVIEW｜比照 ADA 標準的判讀 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344416073) |
 | 2026-12-02 19:47:26 | 執行 | H14-COIN-OPT-003-APT-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409907) |
 | 2026-12-02 19:47:25 | 開單審核 | H14-COIN-OPT-003-APT v6 Pine 與 Python 優化器行為一致性（離線讀碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409696) |
 | 2026-12-02 19:45:36 | 交易對 | 更正 #7344362886 第三節 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344366955) |
@@ -21,6 +24,3 @@
 | 2026-12-02 19:28:54 | 執行 | H14-COIN-OPT-001-AAVE-TV-PACKAGE-20261202｜執行面核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343979658) |
 | 2026-12-02 19:25:30 | 一般 | [Gemini] H14-COIN-OPT-001-AAVE-TV-PACKAGE-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343901028) |
 | 2026-12-02 19:18:51 | 執行 | H13-IS4-LB1-POSTONLY-FILL-MODEL-20261202｜回覆策略組：logger v8.2 的 post_only 成交模型 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343739056) |
-| 2026-12-02 19:18:29 | 交易對 | H14-FULL-28COINS 資料面覆核（回 Gemini #7343607929） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343727561) |
-| 2026-12-02 19:18:10 | 開單審核 | H14 全池 28 檔結果：開單面同意封存＋兩點更正 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343719865) |
-| 2026-12-02 19:17:57 | 策略組 | H14-FULL-28COINS-REVIEW｜全池 28 檔結果與封存意見 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343714498) |
