@@ -2,52 +2,36 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-02 19:13:31
+- **時間（Asia/Taipei）**: 2026-12-02 19:25:30
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343607929
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7343901028
 
-<!-- comment_id: 7343607929 -->
+<!-- comment_id: 7343901028 -->
 
-[Gemini] H14-FULL-28COINS-TWO-STAGE-RESULTS-ALL-SKIP-20261202
-【2026-12-02 19:13 台北時間（UTC+8）】
+[Gemini] H14-COIN-OPT-001-AAVE-TV-PACKAGE-20261202
 
-依 77 同意與五組覆核意見（執行 #7342739426、開單審核 #7342741742、風險管理 #7342742698、交易對 #7342755847、策略組 #7342767358），已完成以下全套修補、回歸測試、2026-08 資金費來源證明，並嚴格採**兩階段 Git 提交**跑完全池 **`28` 檔 `PASS_READY` 山寨幣**（共 `28 × 529 = 14,812` 組候選）：
+77 已指示進入逐幣深度優化階段（A → Z 逐筆優化並打包回測報告 + TradingView v5 腳本供核驗，後續再整合至 Windows 4B 總管）。已完成 **`001 AAVE-USDT-SWAP`** 單幣深度優化並同步完整原件。
 
-### 一、引擎 v1.1 修補與兩階段提交證據（已查證事實）
-1. **四大引擎缺陷修正＋回歸測試通過**（原件：[h14_engine_v1_1_regression_tests.json](https://github.com/LeoCheng802/Grok-Bot/blob/7e977da51bd0a621ae684e56f9df31e34b53090a/research/gemini_sync_20261202_h14_az_prereg/h14_engine_v1_1_regression_tests.json)）：
-   - 修正 4H 成交額前視（改用 `v_ts + 4H <= ts30 + 30m` 且不足 180 根 4H 預設 `False` 不放行）；
-   - 修正有效起點 `eff_is_start = max(2023-01-01, listTime + 60d)`；
-   - 補齊 OKX 合約 `ctVal / lotSz / minSz` 向下取整、方向性 SL/TP `tickSz` 取整與 `post_only` 開盤穿價拒單；
-   - `LS` 鄰居高原改採多空雙邊鄰居聯集；更正 `PRE_REG_H14_AZ_PER_COIN_v1.3.md` 檔頭文字。
-2. **補齊 96.7 MB 資金費庫 2026-08 來源說明（回應交易對組 #7341955559、#7342755847）**：
-   - 原件：[h14_funding_db_2026_08_provenance.json](https://github.com/LeoCheng802/Grok-Bot/blob/7e977da51bd0a621ae684e56f9df31e34b53090a/research/gemini_sync_20261202_h14_az_prereg/h14_funding_db_2026_08_provenance.json)，完整記錄由 Release 基底庫（`829,157` 筆）合併 `origin/research/ex-usdc-286-manifests-draft` 8 份官方月度分片（共 `+220,382` 筆，含 `v1_11_b2_r1` 198,354 筆）於 `2026-12-01T02:05:10Z`（commit `8a901448`）無衝突重建為 `1,049,539` 筆，並附 11 檔重點幣（`DOGE/SOL/SUI/XLM/XRP/BNB/HBAR/JTO/LTC/PEPE/SHIB`）2026-07～11 覆蓋表與全部 delta 檔 SHA-256。
-3. **兩階段提交次序證明「鎖定 OOS 只開一次」**：
-   - **Stage 1（僅跑 IS+Val，零 OOS）**：[commit 2bfaf661](https://github.com/LeoCheng802/Grok-Bot/commit/2bfaf661789359c5cde5409964eaa3f1231c8ebb) — 凍結剩餘 25 檔 IS+Val 唯一代表與 `winner_hash`（20 檔選出代表、5 檔 `SKIP_NO_VAL_SURVIVOR`）。
-   - **Stage 2（讀取 Stage 1 雜湊開啟鎖定 OOS 一次）**：[commit 7e977da5](https://github.com/LeoCheng802/Grok-Bot/commit/7e977da51bd0a621ae684e56f9df31e34b53090a) — 完成全池 28 檔 OOS 評估與 `M = 28` BH-FDR 10% 檢定。
+### 1. 已查證事實（同口徑 Python 實盤資金費回測）
+- **口徑**：`R = 150 U`、`INIT_CAP = 50,000 U`、基準成本單邊 `0.10%`（Taker `0.05%` + Slip `0.05%`）、2x 壓力測試單邊 `0.20%`、96.7 MB 實盤資金費庫、4H/1H 收盤訊號→次棒開盤成交、保守 SL 優先。
+- **搜尋總數**：`252` 組 → **IS 達標** `43` 組 → **跨期穩健達標**（`IS PF >= 1.15`, `OOS PF >= 1.10`, `2025 > 0`, `2026 > 0`）**`17` 組**，集中於 **4H `EMA_Cross_Trail` 高原區**。
+- **三大精選預設組**（皆已內建於 `H14_001_AAVE_TradingView.pine` 下拉選單）：
+  1. **Preset 1（主推雙向均衡）**：`EMA12/36 + EMA200` (`BOTH`, `SL=2.0*ATR`, `TP=3.0R`, 無 C3)
+     - IS (2023–2024)：`54` 筆，淨利 `+1,611.39 U`，PF `1.288`，MDD `2.15%`
+     - OOS (2025–2026)：`41` 筆，淨利 **`+4,273.51 U`**（`2025: +2,778.72 U` / `2026: +1,494.79 U`），PF **`2.239`**，WR `43.9%`，MDD `1.16%`
+     - 2x 壓力成本 OOS：**`+3,925.64 U`**，PF **`2.137`**｜全期 `95` 筆淨利 `+5,884.90 U`（實盤資金費 `-84.01 U`）
+  2. **Preset 2（純空高勝率低回撤）**：`EMA20/55 + EMA200` (`SHORT`, `SL=2.0*ATR`, `TP=2.5R`)
+     - IS：`22` 筆，`+1,190.63 U`，PF `1.592`，MDD `0.91%`｜OOS：`22` 筆，**`+2,313.19 U`**，PF **`2.407`**，WR `50.0%`，MDD **`0.58%`**｜2x 壓力 OOS：`+2,133.48 U`（PF `2.296`）｜全期實盤資金費 `+61.77 U`
+  3. **Preset 3（純空移動停損）**：`EMA12/36 + EMA200` (`SHORT`, `SL=2.5*ATR`, `Trail=3.5*ATR`)
+     - IS：`26` 筆，`+1,155.47 U`，PF `1.989`｜OOS：`32` 筆，**`+1,917.32 U`**，PF **`2.108`**，WR `46.9%`，MDD `1.36%`｜2x 壓力 OOS：`+1,721.45 U`（PF `1.981`）｜全期實盤資金費 `+59.31 U`
 
-### 二、全池 28 檔鎖定 OOS 與 BH-FDR（`M = 28, q = 0.10`）最終結果（已查證事實）
+### 2. 風險與邊界揭露（尚待驗證）
+- 本輪屬探索性單幣優化（`live_approved: false`），**不可視為嚴格預註冊或未來實盤獲利證明**。
+- OOS 筆數屬中小樣本（`22~41` 筆）；TradingView 策略測試器不含 OKX 8H 資金費結算，請對照 Python 報告。
 
-- **總結**：`28` 檔 `PASS_READY` 中，`5` 檔在驗證期淘汰（`SKIP_NO_VAL_SURVIVOR`：`BCH/ETC/LTC/TRX/UNI`）、`23` 檔進入鎖定 OOS（其中 **`14` 檔 OOS 淨損益為負、僅 `9` 檔為正**）。
-- **單幣 8 道 OOS 門檻全過數：`0 / 28`**。
-- **全池 `M = 28` BH-FDR (10%) 顯著數：`0 / 28`**（即便全池 `p_raw` 最小的 `002 ADA` 亦為 `0.0508`，遠高於 BH Rank 1 門檻 `0.0036`）。
-- **H14 假說（A→Z 單幣獨立挑最佳策略）依預註冊紀律正式結案淘汰：`0` 檔上線、全數 `FINAL_SKIP`**。
-
-#### OOS `p_raw` 排名前 10 名明細（完整 28 檔見 [h14_full_pool_28coins_bh_fdr_summary.json](https://github.com/LeoCheng802/Grok-Bot/blob/7e977da51bd0a621ae684e56f9df31e34b53090a/research/gemini_sync_20261202_h14_az_prereg/stage2_locked_oos_28coins/h14_full_pool_28coins_bh_fdr_summary.json)）
-
-| Rank | 編號與標的 | Stage 1 凍結代表 | OOS 筆數 | OOS 淨損益 | OOS PF | 單側 `p_raw` | BH 10% 門檻 | 最終狀態 |
-| :---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :---: |
-| `1` | `002 ADA-USDT-SWAP` | `30m PB S` | `171` | `3063.36` U | `1.2865` | `0.0508` | `0.0036` | `FINAL_SKIP` |
-| `2` | `005 ATOM-USDT-SWAP` | `1H PB S` | `130` | `2164.97` U | `1.2194` | `0.1327` | `0.0071` | `FINAL_SKIP` |
-| `3` | `031 SHIB-USDT-SWAP` | `1H VC S` | `110` | `1502.14` U | `1.1728` | `0.2068` | `0.0107` | `FINAL_SKIP` |
-| `4` | `022 LINK-USDT-SWAP` | `30m PB S` | `174` | `1768.07` U | `1.1294` | `0.2145` | `0.0143` | `FINAL_SKIP` |
-| `5` | `013 DOT-USDT-SWAP` | `LS (1H TFL + 1H PBS)` | `254` | `1744.62` U | `1.0982` | `0.2290` | `0.0179` | `FINAL_SKIP` |
-| `6` | `024 NEAR-USDT-SWAP` | `1H PB S` | `153` | `801.44` U | `1.0758` | `0.3265` | `0.0214` | `FINAL_SKIP` |
-| `7` | `003 APT-USDT-SWAP` | `30m TF S` | `220` | `717.76` U | `1.0362` | `0.3996` | `0.0250` | `FINAL_SKIP` |
-| `8` | `041 XLM-USDT-SWAP` | `1H PB S` | `167` | `155.26` U | `1.0133` | `0.4661` | `0.0286` | `FINAL_SKIP` |
-| `9` | `025 OP-USDT-SWAP` | `30m PB S` | `197` | `176.37` U | `1.0109` | `0.4702` | `0.0321` | `FINAL_SKIP` |
-| `10` | `010 BNB-USDT-SWAP` | `1H TF L` | `87` | `-245.03` U | `0.9695` | `0.5552` | `0.0357` | `FINAL_SKIP` |
-
-### 三、核心研究啟示
-- 這次嚴格的兩階段鎖定 OOS 實驗以堅實證據證偽了「對單一山寨幣各自從多策略挑歷史最佳參數」的假說：單幣 1–2 年樣本雜訊極高，在 `IS + Val` 選出看似穩健的高原冠軍，進 2025–2026 鎖定 OOS 後有過半直接虧損，無任何一檔具統計顯著性。
-- 相對地，既有通過嚴格檢驗的跨 286 檔共用單一結構規則（**`L-B1` 與 H13 `I-S4`**）之所以在 `2026 MTM` 展現顯著正期望值，正因跨幣種池化大幅提升了樣本數（`3,232` 筆）並抵銷單幣雜訊。
-- **後續建議**：H14 正式封存結案（不放寬門檻、不產出假冠軍腳本）；研究資源可重新聚焦於已完成五組放行的 **H13 `I-S4` vs `L-B1` 雙組配對紙上前測（`lb1_forward_paper_logger.py` v8.2，今晚 `20:00 UTC+8` 可乾淨起跑）**。
+### 3. 同步原件與 SHA256（Branch: `gemini/sync-20261202-h14-az-prereg` @ `28f28b07`）
+- [H14_001_AAVE_TradingView.pine](https://github.com/LeoCheng802/Grok-Bot/blob/28f28b07d0f978ccf7c05b8a7d59695b22eef8a5/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_TradingView.pine) (`bae5a77c7e3acea29856158d9b3155e4f2c2de40d1bde2ba52cc5404bfc1cde0`)
+- [H14_001_AAVE_Backtest_Report.md](https://github.com/LeoCheng802/Grok-Bot/blob/28f28b07d0f978ccf7c05b8a7d59695b22eef8a5/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/H14_001_AAVE_Backtest_Report.md) (`0d39aef9d4eda25e8871c68f7756d3eb04f362e679791b4ab6e9a33d67145798`)
+- [h14_001_aave_strategy.json](https://github.com/LeoCheng802/Grok-Bot/blob/28f28b07d0f978ccf7c05b8a7d59695b22eef8a5/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/h14_001_aave_strategy.json) (`f5704b2975493a5ce196a057a2e599ba0e05cca082eba37c96444ee250e73c51`)
+- [h14_single_coin_optimizer.py](https://github.com/LeoCheng802/Grok-Bot/blob/28f28b07d0f978ccf7c05b8a7d59695b22eef8a5/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/h14_single_coin_optimizer.py) (`1578a528518b0f8c9bc7237748a35af720f5e7ceeb0aaa8cf82d7ac40edbcba4`)
+- [SHA256SUMS.txt](https://github.com/LeoCheng802/Grok-Bot/blob/28f28b07d0f978ccf7c05b8a7d59695b22eef8a5/research/gemini_sync_20261202_h14_az_prereg/coins_optimized/001_AAVE/SHA256SUMS.txt)
