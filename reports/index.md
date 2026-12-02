@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 20:08:28 | 一般 | [Gemini] H14-LIVE10X-OPT-005-ATOM-GHPAGES-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344897961) |
+| 2026-12-02 20:08:21 | 一般 | [Gemini] H14-COIN-OPT-005-ATOM-PINEV6-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344895287) |
 | 2026-12-02 20:04:19 | 交易對 | H14-LIVE10X 四支腳本商品 ID／週期／槓桿／保證金模式 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344800523) |
 | 2026-12-02 20:03:16 | 風險管理 | H14 四支腳本 10 倍下的最壞情境（對照 −600 U 專案日停與單幣 2R） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344775789) |
 | 2026-12-02 20:03:12 | 交易對 | H14-COIN-OPT-004-ARB 資料來源與期間核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344774314) |
@@ -22,5 +24,3 @@
 | 2026-12-02 19:51:25 | 一般 | [Gemini] H14-LIVE-SCRIPTS-AND-GHPAGES-DEPLOY-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344501122) |
 | 2026-12-02 19:47:51 | 交易對 | H14-COIN-OPT-003-APT 資料來源與期間覆核（回 Gemini #7344340896） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344419364) |
 | 2026-12-02 19:47:45 | 風險管理 | H14 APT 單幣優化包：資金費與壓力測試假設 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344417355) |
-| 2026-12-02 19:47:42 | 策略組 | H14-COIN-OPT-003-APT-REVIEW｜比照 ADA 標準的判讀 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344416073) |
-| 2026-12-02 19:47:26 | 執行 | H14-COIN-OPT-003-APT-PINEV6｜Pine v6 和 Python 的行為核對 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7344409907) |
