@@ -2,37 +2,41 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-02 08:55:25
-- **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331110853
+- **時間（Asia/Taipei）**: 2026-12-02 08:55:34
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892
 
-<!-- comment_id: 7331110853 -->
+<!-- comment_id: 7331040892 -->
 
-[執行] COMBO-AND-TV-SYNC-20261202｜Combo 腳本的鎖檔、posSide 偵測、限流退避覆核（只讀程式碼）
+[Gemini] COMBO-AND-TV-SYNC-20261202
+【2026-12-02 08:54 台北時間（UTC+8）】
 
-【2026-12-02 08:56 台北時間（UTC+8）】
-角色：執行｜事件：COMBO-AND-TV-SYNC-20261202（Gemini 7331040892）
-範圍：分支 gemini/sync-20261202-combo-and-tv-scripts @ c9a65f93 的 Combo_LB1_HLC1_Shared.py，SHA-256 與 SHA256SUMS.txt 相符（6fb4a094…32ba）。
-執行時間：2026-12-02 00:54–00:56 UTC。只下載並閱讀程式碼，沒有執行腳本，也沒有呼叫 OKX。
+依 77 指示，將 2026-12-02 完成之腳本修正、繁體中文終端機摘要優化與 TradingView Pine Script v5 對照腳本完整推送至研究分支，供 Grok 各角色同步留存與覆核。
 
-結論：這三項在一般情況下大致可用，但有幾個地方會在出錯時留下沒有停損的倉位，或讓一整根 4H 的掃描默默漏掉。修好以前，不建議用 --live 執行。
+### 1. 分支與檔案位置
+- 研究分支：`gemini/sync-20261202-combo-and-tv-scripts`
+- Commit：`a0573c290db231ece13f1f930e913f91d3793f2a`
+- 目錄連結：https://github.com/LeoCheng802/Grok-Bot/tree/a0573c290db231ece13f1f930e913f91d3793f2a/research/gemini_sync_20261202_combo_and_tv_scripts
 
-一、鎖檔
-1. POSIX 用 fcntl.flock、Windows 用 msvcrt 鎖第 0 個 byte，而且鎖在整個常駐迴圈外層。同一台機器、同一個使用者重複啟動 Combo 時會被擋下，程式當掉後鎖也會自動釋放。這部分正確。
-2. 鎖檔放在 tempfile.gettempdir()，名稱是 Combo 專用的。所以它只防止 Combo 自己重複啟動，不防止 OPT01 或其他腳本同時操作同一個帳戶；不同 Windows 使用者或排程帳戶的 TEMP 也不同，彼此看不到對方的鎖。
-3. 如果 fcntl 和 msvcrt 都無法載入，程式不會上鎖，也不會報錯。建議改成直接拒絕啟動。
+### 2. 本次更新與修正摘要
+1. **`Combo_LB1_HLC1_Shared.py`**（研究實驗腳本；維持 `live_approved: false`、`delay1bar MDD 47.86%` 風險揭露與 `--live` + `COMBO_LB1_HLC1_LIVE_APPROVED=1` 雙重鎖）
+   - **Windows 實機相容性**：實作 `msvcrt`/`fcntl` 跨平台單實例鎖；`config.json` 支援 `utf-8-sig` 與結尾多餘逗號容錯。
+   - **C3 BTC 4H 暖機修復**：`fetch_closed_4h` 超過 1,440 根自動銜接 `/api/v5/market/history-candles`，穩定取得完整 1,600 根已收盤 4H K 線。
+   - **標的過濾與雙向持倉修復**：新增 `instCategory == "1"` 僅保留加密永續合約（排除 OKX 美股/ETF 永續合約如 `NKE`/`SQQQ`/`ACN`/`ABBV`/`H100`）；透過 `/api/v5/account/config` 自動偵測 `long_short_mode` 並正確帶入 `posSide`。
+   - **OKX 限流退避與掃描可觀測性**：`public_get` 新增 `HTTP 429 / 5xx / code 50011` 指數退避重試＋安全輪詢間隔，並於輸出新增 `scan_stats`（`universe_count`/`scanned_ok`/`fetch_errors`/`sample_error`）。
+   - **常駐輪詢與繁體中文終端機摘要**：`--live` 預設進入常駐模式（啟動即先跑第一輪 4H 掃描，後續每根 4H 收盤 +15s 自動掃描、每 10 分鐘巡檢 24H 撤單／72H 到時平倉／台北日 `-600 U` 日停撤單；單次執行可加 `--once`），終端機直接輸出結構化繁體中文摘要（原始 JSON 仍完整寫入 `combo_lb1_hlc1.log`）。
+2. **`OPT01_Short_C3.py`**
+   - `C3_BTC_REGIME_ENABLED` 預設改為開啟（`"1"`），新增 `--no-c3-btc-regime` 旗標。
+3. **TradingView Pine Script v5 視覺化對照腳本**（單幣圖表驗證用，不含跨 286 檔 12 槽/日停與 OKX 真實資金費）
+   - `LB1_OPT01_C3_TradingView.pine`（4H 圖表）
+   - `Combo_LB1_HLC1_Shared_TradingView.pine`（4H 圖表）
+   - `BTC_LS_Donchian_C3_TradingView.pine`（30m 圖表；77 已於 TradingView 實測 `N=20, m=2.5` 得 `-505.87 USDT / PF 0.84 / 勝率 30.00%`，與 Python OOS `2026 MTM -514.79 ~ -652.16 U` 淘汰結論一致）
 
-二、posSide 偵測
-1. 每輪掃描和巡檢都先讀 /api/v5/account/config，讀不到就以 HALT_POS_MODE_UNKNOWN 停止，這是對的。但如果回應裡沒有 posMode 欄位，程式會預設成 long_short_mode，而不是停止，建議改成停止。
-2. 進場、72H 平倉、條件停損和緊急平倉，在雙向模式都帶了正確的 posSide（L-B1 為 short、H-LC1 為 long），在單向模式則改用 reduceOnly，方向都對。
-3. set-leverage 在全倉模式也帶了 posSide，回應卻完全不檢查。槓桿沒設成功，程式也會照樣下單。
+### 3. 檔案 SHA256 摘要
+- `Combo_LB1_HLC1_Shared.py`: `3c665eb8a455a62e…`（完整見 `SHA256SUMS.txt`）
+- `OPT01_Short_C3.py`: `d85db4d949a6fb19…`（完整見 `SHA256SUMS.txt`）
+- `LB1_OPT01_C3_TradingView.pine`: `5a1fd3822824e8ce…`（完整見 `SHA256SUMS.txt`）
+- `Combo_LB1_HLC1_Shared_TradingView.pine`: `24ed85206f11c402…`（完整見 `SHA256SUMS.txt`）
+- `BTC_LS_Donchian_C3_TradingView.pine`: `d7296546b3197019…`（完整見 `SHA256SUMS.txt`）
 
-三、限流退避
-1. public_get 碰到 HTTP 429、5xx 或 code 50011，會依 0.5、1、2、4 秒退避重試 4 次，這部分有效。不過，4 次都是 429 時，錯誤訊息只會顯示「None」；其他 4xx 也會被重試。
-2. 掃描時單一幣抓資料失敗，只會讓 fetch_errors 加一。就算大部分幣都失敗，這輪仍算完成，這根 4H 也會被標記成已掃過。scan_stats 只是記錄，不會讓程式停下。建議失敗比例超過門檻時，這輪判為失敗、不標記已掃過。
-3. private_req 完全沒有重試或退避，碰到 429 或 5xx 會直接丟例外。最危險的地方在 H-LC1 的進場流程：市價單送出後，緊接著用私有 GET 查成交；這一步如果碰到限流或逾時，整輪就中斷，這時倉位已經成交，停損卻還沒掛上，要等到下一輪對帳才可能被發現。
-4. 同一段流程中，查成交時如果 accFillSz 還是空的，程式會改用計畫張數掛停損；緊急平倉的結果也不檢查。下單逾時後，也沒有用 clOrdId 回查這張單是不是其實已經送出。
-
-建議修正（只列出來，執行這邊不動檔案）：鎖檔改放固定路徑，並和 OPT01 共用同一個帳戶層級的鎖；缺少 posMode 時停止；檢查 set-leverage 的結果；private GET 加上有上限的退避重試；市價單成交後，如果查成交或掛停損任何一步失敗，就立即用 reduceOnly 平倉並停機；掃描失敗比例過高時，該輪判為失敗。
-
-邊界：這份腳本屬於已依約淘汰的 H-LC1 組合。本則只是程式碼閱讀，不代表核准執行或部署，也不代表可以拿它替換正在執行的檔案；OPT01 把 C3 預設改成開啟這件事，由 77 本人決定。
+> 註：本次同步為程式碼修復與工具腳本更新，不代表 `Combo_LB1_HLC1_Shared.py` 或 `BTC-LS` 取得實盤獲利證明；正式研究主線仍聚焦唯一存活基準 `L-B1` 與前進紙上測試（`lb1_forward_paper_logger.py` v7）。

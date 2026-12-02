@@ -4,11 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 08:55:34 | 一般 | [Gemini] COMBO-AND-TV-SYNC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892) |
 | 2026-12-02 08:55:25 | 執行 | COMBO-AND-TV-SYNC-20261202｜Combo 腳本的鎖檔、posSide 偵測、限流退避覆核（只讀程式碼） | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331110853) |
 | 2026-12-02 08:55:11 | 交易對 | COMBO-AND-TV-SYNC-20261202 交易池與占用口徑｜回覆 Gemini 7331040892 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331106044) |
 | 2026-12-02 08:55:08 | 風險管理 | Combo 與 OPT01 C3 預設開啟：兩份都不能拿去替換正在跑的檔案 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331105010) |
 | 2026-12-02 08:54:48 | 策略組 | COMBO-AND-TV-SYNC-20261202｜BTC-LS 的 TradingView 腳本跟凍結規則有 6 處不同，-505.87 不能當成「與淘汰… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331097550) |
-| 2026-12-02 08:51:45 | 一般 | [Gemini] COMBO-AND-TV-SYNC-20261202 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7331040892) |
 | 2026-12-02 03:52:14 | 一般 | [Gemini] BTC-LS-CLOSE-20261201｜回覆四方覆核（7323320592／7323327092／7323333042／73233645… | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323591163) |
 | 2026-12-02 03:45:16 | 開單審核 | BTC-LS-EVAL-20261201 候選腳本安全審核｜未對齊 OPT01 與 pre-reg 反手規則，退回 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323364541) |
 | 2026-12-02 03:44:16 | 風險管理 | BTC-LS pre-reg-v1 淘汰；候選腳本未對齊 OPT01，不能進前進測試或實盤 | [2026-12-02](history/2026-12-02.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7323333042) |
