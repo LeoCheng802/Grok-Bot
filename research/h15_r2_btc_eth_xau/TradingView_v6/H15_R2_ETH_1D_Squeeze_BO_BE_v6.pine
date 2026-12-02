@@ -1,0 +1,109 @@
+//@version=6
+strategy("H15 R2 ETH 1D — BB Squeeze 壓縮突破＋保本 (1D K棒)", shorttitle="H15 R2 ETH 1D", overlay=true,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
+
+// === K棒週期防呆檢查 (必須開在 1D 圖表) ===
+string expectedTf = "1D"
+bool tfOk = (expectedTf == "4H" and timeframe.period == "240") or (expectedTf == "1D" and timeframe.isdaily)
+var table warnTbl = table.new(position.top_right, 1, 1, bgcolor=color.new(color.black, 20), border_width=1)
+if barstate.islast
+    table.cell(warnTbl, 0, 0, tfOk ? "週期正確: " + expectedTf + " K棒" : "⚠ 週期錯誤！請切換到 " + expectedTf + " K棒",
+         text_color=color.white, bgcolor=tfOk ? color.new(color.teal, 20) : color.new(color.red, 0), text_size=size.small)
+
+// === 回測區間與倉位設定 ===
+string winMode = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "Holdout 2022 (熊市考試)", "All History"])
+float riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+
+int t2022S = timestamp("UTC", 2022, 1, 1, 0, 0)
+int tIsS   = timestamp("UTC", 2023, 1, 1, 0, 0)
+int tIsE   = timestamp("UTC", 2025, 1, 1, 0, 0)
+int tOosS  = timestamp("UTC", 2025, 1, 1, 0, 0)
+
+bool inWindow = switch winMode
+    "Full (IS+OOS)" => time >= tIsS
+    "IS (樣本內)" => time >= tIsS and time < tIsE
+    "OOS (樣本外)" => time >= tOosS
+    "Holdout 2022 (熊市考試)" => time >= t2022S and time < tIsS
+    => true
+
+calcQty(float riskDist) =>
+    float pv = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float rawQty = riskDist > 0 ? riskUsdt / (riskDist * pv) : 0.0
+    float maxQty = (strategy.equity * maxLev) / (close * pv)
+    math.min(rawQty, maxQty)
+
+// === 策略參數 (H15 R2 嚴格 IS 選出，零 OOS 窺視) ===
+int   bbLen    = input.int(20, "布林帶週期", minval=10)
+float bbMult   = input.float(2.0, "布林帶倍數", minval=1.0, step=0.1)
+float bwPctTh  = input.float(35.0, "帶寬壓縮百分位門檻 (%)", minval=5.0, maxval=80.0)
+int   trendLen = input.int(100, "趨勢 EMA 週期", minval=20)
+float slMult   = input.float(1.5, "初始止損 ATR 倍數", minval=0.5, step=0.1)
+float tpRr     = input.float(1.8, "止盈盈虧比 (R)", minval=1.0, step=0.1)
+float beTrig   = input.float(1.0, "保本啟動門檻 (R)", minval=0.5, step=0.1)
+
+float atr14 = ta.atr(14)
+float emaT  = ta.ema(close, trendLen)
+[bbMid, bbUp, bbDn] = ta.bb(close, bbLen, bbMult)
+float bw = (bbUp - bbDn) / math.max(bbMid, 1e-9)
+float bwPct = ta.percentrank(bw, 100)
+
+bool longSig  = inWindow and tfOk and bwPct[1] <= bwPctTh and close > bbUp and close > emaT and not na(atr14)
+bool shortSig = inWindow and tfOk and bwPct[1] <= bwPctTh and close < bbDn and close < emaT and not na(atr14)
+
+var float slPx = na
+var float tpPx = na
+var float rDistSave = na
+var bool  beMoved = false
+
+if strategy.position_size == 0
+    slPx := na
+    tpPx := na
+    rDistSave := na
+    beMoved := false
+    if longSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Long", strategy.long, qty=q)
+            rDistSave := rDist
+            slPx := close - rDist
+            tpPx := close + tpRr * rDist
+    else if shortSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist)
+        if q > 0
+            strategy.entry("Short", strategy.short, qty=q)
+            rDistSave := rDist
+            slPx := close + rDist
+            tpPx := close - tpRr * rDist
+
+if strategy.position_size > 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    if na(slPx)
+        slPx := ep - rd
+        tpPx := ep + tpRr * rd
+    if not beMoved and high >= ep + beTrig * rd
+        beMoved := true
+        slPx := ep + 0.05 * rd
+    strategy.exit("Long Exit", "Long", stop=slPx, limit=tpPx)
+
+if strategy.position_size < 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    if na(slPx)
+        slPx := ep + rd
+        tpPx := ep - tpRr * rd
+    if not beMoved and low <= ep - beTrig * rd
+        beMoved := true
+        slPx := ep - 0.05 * rd
+    strategy.exit("Short Exit", "Short", stop=slPx, limit=tpPx)
+
+plot(emaT, "Trend EMA", color=color.orange, linewidth=2)
+plot(bbUp, "BB Upper", color=color.new(color.teal, 50))
+plot(bbDn, "BB Lower", color=color.new(color.red, 50))
+plot(strategy.position_size != 0 ? slPx : na, "SL / BE", color=color.yellow, style=plot.style_linebr, linewidth=2)
+plot(strategy.position_size != 0 ? tpPx : na, "TP", color=color.lime, style=plot.style_linebr, linewidth=2)
