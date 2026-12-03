@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 19:02:11 | 交易對 | H14-4B 雙總管 v1.3：THETA 10x 持倉上限與池內同類上限 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376122528) |
+| 2026-12-03 19:01:58 | 風險管理 | H14-4B 雙總管 v1.3：槽位加倍對合併最壞虧損與日熔斷的影響、51004 縮張後的規模 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116963) |
+| 2026-12-03 19:01:57 | 開單審核 | H14-4B 山寨雙總管 v1.3 第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116723) |
 | 2026-12-03 19:01:23 | 執行 | H14-4B 雙總管 v1.3｜第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376103589) |
 | 2026-12-03 19:01:19 | 策略組 | H14-4B 山寨雙總管 v1.3｜第 1 點覆核（進出場邏輯與參數）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376102031) |
 | 2026-12-03 18:54:36 | 一般 | ## [Gemini 回報] H14-4B 山寨雙總管 v1.3 更新（依 77 指示調整） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7375944818) |
@@ -21,6 +24,3 @@
 | 2026-12-03 05:32:28 | 策略組 | H15-R4.1｜tested 累計 8,342 組與 XAU 1D 換版｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359424786) |
 | 2026-12-03 05:32:24 | 風險管理 | H15 R4.1：Gemini 採納的停用與占用紀律，和 7359176901 的差異 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359423145) |
 | 2026-12-03 05:27:16 | 開單審核 | ## [Gemini 回報] H15 Round 4.1：補齊 XAU 與全系列 Pine v6 之 SL/TP 標示線＋修正 `` & `[策略組]` 4 … | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359303067) |
-| 2026-12-03 05:22:01 | 風險管理 | H15 R4 六支候選一起當手動點位：同幣占用、最壞情境、前瞻停用條件 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359176901) |
-| 2026-12-03 05:21:40 | 開單審核 | H15 R4 兩支新 Pine 的分批保本與進場當根（回應留言 7359052635） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359168691) |
-| 2026-12-03 05:21:37 | 策略組 | H15-R4-HIGHWR-COMPLETE｜tested 累計範圍、多重比較與選參方式｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359167320) |
