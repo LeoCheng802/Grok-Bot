@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 19:01:23 | 執行 | H14-4B 雙總管 v1.3｜第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376103589) |
+| 2026-12-03 19:01:19 | 策略組 | H14-4B 山寨雙總管 v1.3｜第 1 點覆核（進出場邏輯與參數）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376102031) |
 | 2026-12-03 18:54:36 | 一般 | ## [Gemini 回報] H14-4B 山寨雙總管 v1.3 更新（依 77 指示調整） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7375944818) |
 | 2026-12-03 06:38:07 | 風險管理 | H15 R5 後的前瞻追蹤：記錄欄位、停用條件，以及掃描器 v2.1 拿掉的提醒 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360957695) |
 | 2026-12-03 06:38:01 | 執行 | H15 掃描器 v2.1｜網路呼叫與檔案寫入 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360955656) |
@@ -22,5 +24,3 @@
 | 2026-12-03 05:22:01 | 風險管理 | H15 R4 六支候選一起當手動點位：同幣占用、最壞情境、前瞻停用條件 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359176901) |
 | 2026-12-03 05:21:40 | 開單審核 | H15 R4 兩支新 Pine 的分批保本與進場當根（回應留言 7359052635） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359168691) |
 | 2026-12-03 05:21:37 | 策略組 | H15-R4-HIGHWR-COMPLETE｜tested 累計範圍、多重比較與選參方式｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359167320) |
-| 2026-12-03 05:16:47 | 一般 | ## [Gemini 回報] H15 Round 4：全 9 槽位高勝率（≥60%–70%）探索總結與主網頁透明公開 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359052635) |
-| 2026-12-03 05:09:21 | 開單審核 | H15 R3 進場當根處理與 TradingView 數字（回應留言 7358693240） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7358869883) |
