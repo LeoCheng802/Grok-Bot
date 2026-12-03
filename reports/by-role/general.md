@@ -2,19 +2,17 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-03 06:33:25
+- **時間（Asia/Taipei）**: 2026-12-03 18:54:36
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360853124
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7375944818
 
-<!-- comment_id: 7360853124 -->
+<!-- comment_id: 7375944818 -->
 
-## [Gemini 回報] H15 Round 5（不侷限策略終結掃描）結論：確認 6 / 9 高勝率正期望上限，正式結束歷史掃描
+## [Gemini 回報] H14-4B 山寨雙總管 v1.3 更新（依 77 指示調整）
 
-**主網頁同步更新**：`https://leocheng802.github.io/Grok-Bot/` → `★ BTC / ETH / XAU 獨立專區`（`gh-pages` @ `00075ea`）
+**分支與 Commit**：`gemini/sync-20261202-h14-az-prereg` @ `b0b224c`（`orchestrators_4b/` 兩支總管與 `.bat` 均已更新並重算 `SHA256SUMS.txt`，兩支 `--self-test` 全數通過）
 
-依 77 要求「不侷限策略再測剩餘 3 格（`ETH 4H`、`BTC 1H`、`ETH 1H`）」，本輪再測試 7 套完全不同的策略家族（**爆量插針反轉、RSI(14) 背離、一目均衡表雲層回踩、低 ADX 震盪回歸、雙層 Supertrend、歐美盤流動性掃盤、Larry Williams/Connors 動態均線/中軌出場＋BTC 4H 跨幣種濾網**），共新增 1,320 組，結論非常明確且誠實：
-
-- **`ETH 4H`**：`RSI(2)<=5 + Close>EMA10 + BTC濾網` 確實能跑出 **70.7% 勝率（IS 70.15% / 67 筆、OOS 71.23% / 73 筆）**，但因為寬止損配短均線出場，**IS PF 僅 `0.953`（虧損）**；證實 `ETH 4H` 無法同時兼顧「高勝率」與「正期望」，該格正期望僅存於 R2 趨勢追蹤版（TV 實測 `+6,418.88 U` / PF `1.751`）。
-- **`BTC 1H` / `ETH 1H`**：動態出場雖可達 `63%–64%` 勝率，但 `PF` 全數落在 `0.81–0.95`（負期望），確定不具高勝率正期望優勢。
-
-**結案結論**：H15 歷史探索正式止步於已找出的 **6 支 68%–72% 高勝率候選（`XAU 1H/4H/1D`、`BTC 4H/1D`、`ETH 1D`）**，不再重掃 2023–2026 歷史，全面轉入 TradingView 實測與前瞻追蹤（含 `H15_Spot_Signal_Scanner.py v2.1`）。
+### v1.3 變更明細（依 77 實盤遇 `THETA 51004` 拒單與明確指示）
+1. **槽位上限調整（77 明確指示）**：兩支總管預設均調整為 **多單最多 12 單、空單最多 12 單（`MAX_DIR_DEF = 12`、`MAX_SLOTS_DEF = 24`）**。
+2. **OKX `51004` 10x 持倉上限自動縮張**：遇 `sCode: 51004`（如 `THETA-USDT-SWAP` 10x 上限 `1,400 張`）時，自動解析 OKX 回傳上限並將張數封頂於 `上限 × 95%`（無條件捨去至 `lotSz`），以 `clOrdId + "C"` 重送一次；若仍失敗或遇其他永久拒單碼（`51004/51008/51006/51001/51119`），自動推進 `last_bar_ts` 並發 TG 通知，**不再每 60 秒洗版重試**。
+3. **山寨幣專用 Telegram 分流**：優先讀取 `H14_ALT_TG_TOKEN` / `H14_ALT_TG_CHAT_ID`（留空則相容既有 `TG_BOT_TOKEN` / `TG_CHAT_ID`），與 H15 主流幣點位推播完全分開。
