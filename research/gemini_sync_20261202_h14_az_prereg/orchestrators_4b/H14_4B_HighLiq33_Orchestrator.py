@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.2 Production Hardened)
+H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.3 Production Hardened — 12多/12空 + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 33 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -20,6 +20,7 @@ import hashlib
 import hmac
 import json
 import math
+import re
 import os
 import time
 import urllib.parse
@@ -29,11 +30,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-HighLiq33"
-VERSION         = "v1.2"
+VERSION         = "v1.3"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
-MAX_SLOTS_DEF   = 12
-MAX_DIR_DEF     = 6
+MAX_SLOTS_DEF   = 24
+MAX_DIR_DEF     = 12
 DAILY_HALT_DEF  = 900.0
 WARMUP_BARS     = 700
 MAX_NOTIONAL_U  = 150000.0
@@ -644,6 +645,7 @@ def load_credentials() -> Tuple[str, str, str, str, str]:
                 ("OKX_API_KEY", "OKX_API_KEY"), ("API_KEY", "OKX_API_KEY"), ("api_key", "OKX_API_KEY"),
                 ("OKX_SECRET_KEY", "OKX_SECRET_KEY"), ("SECRET_KEY", "OKX_SECRET_KEY"), ("secret_key", "OKX_SECRET_KEY"),
                 ("OKX_PASSPHRASE", "OKX_PASSPHRASE"), ("PASSPHRASE", "OKX_PASSPHRASE"), ("passphrase", "OKX_PASSPHRASE"),
+                ("H14_ALT_TG_TOKEN", "H14_ALT_TG_TOKEN"), ("H14_ALT_TG_CHAT_ID", "H14_ALT_TG_CHAT_ID"),
                 ("TG_BOT_TOKEN", "TG_BOT_TOKEN"), ("TELEGRAM_BOT_TOKEN", "TG_BOT_TOKEN"),
                 ("TG_CHAT_ID", "TG_CHAT_ID"), ("TELEGRAM_CHAT_ID", "TG_CHAT_ID"),
             ]:
@@ -655,8 +657,8 @@ def load_credentials() -> Tuple[str, str, str, str, str]:
         env_map.get("OKX_API_KEY") or env_map.get("API_KEY") or "",
         env_map.get("OKX_SECRET_KEY") or env_map.get("SECRET_KEY") or "",
         env_map.get("OKX_PASSPHRASE") or env_map.get("PASSPHRASE") or "",
-        env_map.get("TG_BOT_TOKEN") or env_map.get("TELEGRAM_BOT_TOKEN") or "",
-        env_map.get("TG_CHAT_ID") or env_map.get("TELEGRAM_CHAT_ID") or "",
+        env_map.get("H14_ALT_TG_TOKEN") or env_map.get("TG_BOT_TOKEN") or env_map.get("TELEGRAM_BOT_TOKEN") or "",
+        env_map.get("H14_ALT_TG_CHAT_ID") or env_map.get("TG_CHAT_ID") or env_map.get("TELEGRAM_CHAT_ID") or "",
     )
 
 
@@ -1161,23 +1163,53 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                             plan = compute_order_plan(s, sig, ref_px, atr_val, risk_u, spec)
                             if plan:
                                 cl_id = f"H14{s['coin_code']}{last_ts // 1000}"
-                                res = client.place_market_order_with_sl_tp(iid, sig, plan["cts_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                used_cts_str = plan["cts_str"]
+                                used_notional = plan["notional_u"]
+                                cap_note = ""
+                                try:
+                                    res = client.place_market_order_with_sl_tp(iid, sig, used_cts_str, plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                except Exception as ord_exc:
+                                    err_txt = str(ord_exc)
+                                    m51004 = re.search(r"can't be more than\s+([\d,\.]+)\(contracts\)", err_txt)
+                                    if "51004" in err_txt and m51004:
+                                        max_tier_ct = float(m51004.group(1).replace(",", ""))
+                                        lot_sz = float(spec["lotSz"])
+                                        min_sz = float(spec["minSz"])
+                                        ct_val = float(spec["ctVal"])
+                                        capped_ct = math.floor((max_tier_ct * 0.95) / lot_sz) * lot_sz
+                                        if capped_ct >= min_sz:
+                                            used_cts_str = fmt_step(capped_ct, lot_sz)
+                                            used_notional = capped_ct * ct_val * ref_px
+                                            cl_id = f"{cl_id}C"
+                                            cap_note = f" [51004縮張:{plan['cts_str']}->{used_cts_str}]"
+                                            log(f"[51004 自動縮張] {iid} 原 {plan['cts_str']}張 > 10x上限 {max_tier_ct:g}張，改下 {used_cts_str}張")
+                                            res = client.place_market_order_with_sl_tp(iid, sig, used_cts_str, plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                        else:
+                                            raise
+                                    else:
+                                        raise
                                 state["active_sl"][iid] = plan["sl_px"]
                                 if sig == "LONG":
                                     long_cnt += 1
                                 else:
                                     short_cnt += 1
-                                msg = f"[LIVE 進場] {s['coin_code']} {iid} ({bar}) {sig} {plan['cts_str']}張 (名目 {plan['notional_u']:.0f}U) | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'} | clOrdId={cl_id}"
+                                msg = f"[LIVE 進場] {s['coin_code']} {iid} ({bar}) {sig} {used_cts_str}張 (名目 {used_notional:.0f}U){cap_note} | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'} | clOrdId={cl_id}"
                                 log(msg + f" | ord={res.get('data')}")
                                 send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
 
                     state["last_bar_ts"][iid] = last_ts
                     save_state(state)
                 except Exception as coin_exc:
-                    log(f"[單幣例外] {iid} ({bar}): {coin_exc}")
+                    err_s = str(coin_exc)
+                    log(f"[單幣例外] {iid} ({bar}): {err_s}")
+                    if any(code in err_s for code in ("51004", "51008", "51006", "51001", "51119")):
+                        if "last_ts" in locals() and last_ts:
+                            state["last_bar_ts"][iid] = last_ts
+                            save_state(state)
+                        send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] [下單拒單略過本根K棒] {iid} ({bar}): {err_s[:180]}")
                 time.sleep(0.08)
 
-            log(f"巡檢完成 | 持倉={long_cnt}多/{short_cnt}空 (上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
+            log(f"巡檢完成 | 持倉={long_cnt}多/{short_cnt}空 (單向各上限 {max_dir_slots} / 總上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
             if once:
                 break
         except Exception as exc:
