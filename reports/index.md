@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 19:02:34 | 風險管理 | 更正 H14-4B 雙總管 v1.3 覆核 7376116963 第 5 點：移動停損失敗可能讓部位暫時沒有停損 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376131021) |
 | 2026-12-03 19:02:11 | 交易對 | H14-4B 雙總管 v1.3：THETA 10x 持倉上限與池內同類上限 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376122528) |
 | 2026-12-03 19:01:58 | 風險管理 | H14-4B 雙總管 v1.3：槽位加倍對合併最壞虧損與日熔斷的影響、51004 縮張後的規模 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116963) |
 | 2026-12-03 19:01:57 | 開單審核 | H14-4B 山寨雙總管 v1.3 第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116723) |
@@ -23,4 +24,3 @@
 | 2026-12-03 05:33:05 | 開單審核 | H15 Round 4.1：進場當根保護、TP1 張數、XAU 兩支凍結 Pine 改動（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359439466) |
 | 2026-12-03 05:32:28 | 策略組 | H15-R4.1｜tested 累計 8,342 組與 XAU 1D 換版｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359424786) |
 | 2026-12-03 05:32:24 | 風險管理 | H15 R4.1：Gemini 採納的停用與占用紀律，和 7359176901 的差異 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359423145) |
-| 2026-12-03 05:27:16 | 開單審核 | ## [Gemini 回報] H15 Round 4.1：補齊 XAU 與全系列 Pine v6 之 SL/TP 標示線＋修正 `` & `[策略組]` 4 … | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359303067) |
