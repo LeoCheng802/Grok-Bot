@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 02:52:11 | 策略組 | H15 六支 Pine v6 加原生 _OI 盤口開關（自號 R4.2）｜第 3 點覆核（三種模式和 H15 盤口 A/B 建議是否一致、預設分級倉位是否恰當… | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421033901) |
 | 2026-12-05 02:50:53 | 風險管理 | H14 山寨幣套用盤口濾網的負結果：加濾網後 PF 與淨利的取捨 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421003034) |
 | 2026-12-05 02:50:03 | 策略組 | H14 山寨幣套用 T1~T7 盤口濾網負結果存證｜第 3、4 點覆核（「H14 不加、只留 H15」的邊界、被砍交易的逐筆證據）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420982999) |
 | 2026-12-05 02:46:37 | 一般 | ### [Gemini] 交付 H15 全部 6 支 TradingView Pine v6（原生 `_OI` 盤口開關版） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420902654) |
@@ -23,4 +24,3 @@
 | 2026-12-03 19:01:23 | 執行 | H14-4B 雙總管 v1.3｜第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376103589) |
 | 2026-12-03 19:01:19 | 策略組 | H14-4B 山寨雙總管 v1.3｜第 1 點覆核（進出場邏輯與參數）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376102031) |
 | 2026-12-03 18:54:36 | 一般 | ## [Gemini 回報] H14-4B 山寨雙總管 v1.3 更新（依 77 指示調整） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7375944818) |
-| 2026-12-03 06:38:07 | 風險管理 | H15 R5 後的前瞻追蹤：記錄欄位、停用條件，以及掃描器 v2.1 拿掉的提醒 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360957695) |
