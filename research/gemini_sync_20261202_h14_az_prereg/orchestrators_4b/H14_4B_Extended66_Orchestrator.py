@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 擴展池 66 檔 (含 RVN｜10x 直接實盤) (v1.3 Production Hardened — 12多/12空 + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 擴展池 65 檔 (已移除下架 RVN｜10x 直接實盤) (v1.3.1 Hotfix — 12多/12空 + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
-管理幣種數   : 66 檔（10x 槓桿｜直接實盤下單）
+管理幣種數   : 65 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
 v1.2 升級項目:
   1) 700 根 K 棒 EMA200 完整暖機＋記憶體增量快取（與 TradingView 100% 對齊且巡檢提速 5 倍）
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-Extended66"
-VERSION         = "v1.3"
+VERSION         = "v1.3.1"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 24
@@ -899,23 +899,6 @@ STRATEGIES: List[Dict[str, Any]] = json.loads(r"""[
     "tp_rr": 0.0
   },
   {
-    "coin_code": "E160",
-    "base": "RVN",
-    "inst_id": "RVN-USDT-SWAP",
-    "okx_bar": "4H",
-    "arch": "EMA_Cross_Trail",
-    "direction": "SHORT",
-    "use_c3": false,
-    "params": {
-      "fast": 12,
-      "slow": 36,
-      "trend": 200
-    },
-    "sl_atr": 2.5,
-    "trail_atr": 0.0,
-    "tp_rr": 3.0
-  },
-  {
     "coin_code": "E161",
     "base": "SATS",
     "inst_id": "SATS-USDT-SWAP",
@@ -1603,7 +1586,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
     client = OkxClient(api_key, secret_key, passphrase)
     pos_mode = client.detect_pos_mode()
     specs = client.get_all_swap_instruments()
-    log(f"啟動成功 | 帳戶模式={pos_mode} | 管理 {len(STRATEGIES)} 檔 | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U | 700根暖機快取")
+    log(f"啟動成功 | 帳戶模式={pos_mode} | 名單 {len(STRATEGIES)} 檔 (OKX有效 {len(specs)} 檔) | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U | 700根暖機快取")
     send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 實盤總管已啟動（{pos_mode}｜{len(STRATEGIES)} 檔｜700根暖機＋裸倉護盾）")
 
     state = load_state()
@@ -1638,6 +1621,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                 if not spec:
                     continue
                 bar = s["okx_bar"]
+                last_ts = None
                 try:
                     candles = client.get_closed_candles_cached(iid, bar, need=WARMUP_BARS)
                     if not candles:
@@ -1659,13 +1643,22 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                                 heal_sl = round_tick(base_px - dist_h, tick_sz, "floor") if pos_side == "LONG" else round_tick(base_px + dist_h, tick_sz, "ceil")
                                 if heal_sl > 0:
                                     sl_str = fmt_step(heal_sl, tick_sz)
-                                    client.place_standalone_sl(iid, pos_side, str(pos_qty), sl_str)
-                                    state["active_sl"][iid] = heal_sl
-                                    save_state(state)
-                                    msg = f"[AUTO-HEAL 裸倉補掛止損] {iid} ({pos_side}) 雲端缺少止損，已自動補掛 SL={sl_str}"
-                                    log(msg)
-                                    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
-                                    live_sl = heal_sl
+                                    try:
+                                        client.place_standalone_sl(iid, pos_side, str(pos_qty), sl_str)
+                                        state["active_sl"][iid] = heal_sl
+                                        save_state(state)
+                                        msg = f"[AUTO-HEAL 裸倉補掛止損] {iid} ({pos_side}) 雲端缺少止損，已自動補掛 SL={sl_str}"
+                                        log(msg)
+                                        send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
+                                        live_sl = heal_sl
+                                    except Exception as heal_exc:
+                                        h_key = f"{iid}|{last_ts}"
+                                        h_msg = f"[AUTO-HEAL 補掛止損失敗] {iid} ({pos_side}) 目標 SL={sl_str}: {str(heal_exc)[:180]}"
+                                        log(h_msg)
+                                        if state.setdefault("heal_err_notified", {}).get(iid) != h_key:
+                                            state["heal_err_notified"][iid] = h_key
+                                            save_state(state)
+                                            send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + h_msg)
 
                     # 若尚未收新棒，跳過訊號與移動停損更新
                     if last_ts == state["last_bar_ts"].get(iid, 0):
@@ -1723,7 +1716,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                                     res = client.place_market_order_with_sl_tp(iid, sig, used_cts_str, plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
                                 except Exception as ord_exc:
                                     err_txt = str(ord_exc)
-                                    m51004 = re.search(r"can't be more than\s+([\d,\.]+)\(contracts\)", err_txt)
+                                    m51004 = re.search(r"(?:can['’]t\s+be\s+more\s+than|不能[超超]過|不能超过)\s*([\d,\.]+)\s*(?:\(\s*(?:contracts|张|張)\s*\)|张|張)?", err_txt, re.IGNORECASE)
                                     if "51004" in err_txt and m51004:
                                         max_tier_ct = float(m51004.group(1).replace(",", ""))
                                         lot_sz = float(spec["lotSz"])
