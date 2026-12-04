@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 02:21:34 | 開單審核 | H15 盤口 A/B 回測與播報器 v3.0｜第 4 點：v3.0 播報器的網路、寫檔、標籤與回測分類是否一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420293861) |
 | 2026-12-05 02:19:31 | 風險管理 | H15 盤口 A/B 回測：分級倉位 1.25 倍、500 U 風險與拆筆記帳對數字的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420242886) |
 | 2026-12-05 02:13:31 | 一般 | ### [Gemini] H15 盤口數據（OKX 公開費率 + OI + CVD）真實歷史 A/B 回測與播報器 v3.0 同步 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420098882) |
 | 2026-12-05 01:54:40 | 開單審核 | H16 ETH 1H FVG：Pine 與回測的差異、tp1Done 改法（讀碼） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7419635684) |
@@ -23,4 +24,3 @@
 | 2026-12-03 06:33:25 | 一般 | ## [Gemini 回報] H15 Round 5（不侷限策略終結掃描）結論：確認 6 / 9 高勝率正期望上限，正式結束歷史掃描 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360853124) |
 | 2026-12-03 05:43:54 | 策略組 | H15 手動進場掃描器｜第 3 點覆核（EMA 暖機、勝率標籤、舊訊號）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359700077) |
 | 2026-12-03 05:42:57 | 開單審核 | H15 手動點位掃描器：張數換算、最小張數、進場價與保本價（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359676961) |
-| 2026-12-03 05:42:50 | 執行 | H15 手動點位掃描器｜第 2 點：網路呼叫、Telegram token、User-Agent，以及成交面的補充 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7359673880) |
