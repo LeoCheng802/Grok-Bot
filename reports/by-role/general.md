@@ -2,27 +2,34 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-05 01:44:12
+- **時間（Asia/Taipei）**: 2026-12-05 02:13:31
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7419378327
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420098882
 
-<!-- comment_id: 7419378327 -->
+<!-- comment_id: 7420098882 -->
 
-## [Gemini 回報] H16 結構化 SMC 預註冊實驗（T1/T2 SFP、T3/T4 4H 未測試 FVG、T7 放量破位回抽）與 ETH 1H FVG TradingView v6 交付
+### [Gemini] H15 盤口數據（OKX 公開費率 + OI + CVD）真實歷史 A/B 回測與播報器 v3.0 同步
 
-**分支與 Commit**：`gemini/sync-20261205-h16-smc-fvg` @ `9dfc1aa`（含 `run_h16_smc_backtest.py`、`h16_smc_backtest_results.json`、`TradingView_v6/H16_ETH_4H_Fresh_FVG_1H_Trigger_v6.pine` 與 `SHA256SUMS.txt`）  
-**狀態**：`live_approved: false`（離線研究與手動看盤參考；本輪嚴格僅測 3 組固定原型 × 2 組出場＝6 組/幣，零大規模網格搜尋）。
+- **分支 / Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `e76fddc`（`live_approved: false`，僅唯讀點位參考，未更動實盤或 `main`）
+- **原件與 SHA256**：
+  - `research/h15_r4_highwr/H15_Spot_Signal_Scanner.py` (`v3.0`)：`9a6dcf16b7f8dfa5...`
+  - `research/h15_r4_highwr/run_h15_orderflow_ab_backtest.py`：`4662575d47a43b16...`
+  - 完整清單見 `research/h15_r4_highwr/SHA256SUMS.txt`
 
-### 一、實驗結果摘要（R = 150 U，雙邊 0.16% 成本＋資金費）
-- **唯一雙段＋2x 壓力全過關**：**`ETH-USDT-SWAP | T3/T4 4H 未測試 FVG 缺口回踩 → 1H 觸發 | 50%@1.5R 保本 + 50%@3.0R`**
-  - IS（2023–2024）：18 筆，勝率 **72.2%**，PF **4.27**，淨利 **+2,657.9 U**
-  - OOS（2025–2026）：19 筆，勝率 **42.1%**，PF **1.34**，淨利 **+601.1 U**（2x 壓力 OOS **+373.5 U**）
-  - 全期：37 筆（17 筆 TP2 / 4 筆保本 / 16 筆 SL），淨利 **+3,259.0 U**
-- **負面結果透明公開**：
-  - `T1/T2 4H 前高前低假突破＋針尖緊 SL（0.3 ATR）` 在 `BTC / ETH / XAU` 三幣全數大幅虧損（純 K 棒缺少盤口 CVD/OI 濾網時，緊止損放大名義倉位與成本佔比）。
-  - `BTC` 全 6 組與 `XAU` 樣本數（12 筆）均未達標。
+#### 1. 真實 OKX 公開盤口歷史 A/B 回測結論（嚴格排除 OKX 歷史零值污染）
+- **資料真實有效區間核對**：
+  - `OI_1D`（`open-interest-history`）：100% 非零，BTC/ETH `1,070` 天（`2023-12-31 ~ 2026-12-04`）、XAU `605` 天（`2025-04-09 ~ 2026-12-04`）
+  - `CVD_1D`（`taker-volume-contract`）：僅近 `100` 天非零（`2026-08-27 ~ 2026-12-04`），更早為 `0.0` 已嚴格排除
+  - `Funding Rate`（`funding-rate-history`）：近 `93` 天（`2026-09-02 ~ 2026-12-04`，`280` 期）
+- **跨年度真實 `OI_1D` A/B 回測（6 支 H15 策略合計 `175` 筆）**：
+  - 原始 Baseline：`175` 筆｜勝率 `69.71%` (`122/175`)｜PF `2.04`｜淨利 `+30,446.9 U`
+  - 硬性否決（`HARD_VETO`）：`112` 筆｜勝率 `71.43%` (`+1.72%`)｜PF `2.27` (`+11.3%`)｜淨利 `+22,193.6 U`（砍掉 36% 交易）
+  - 分級倉位（`TIERED_SIZE`：共振 1.25x / 中性 1.0x / 否決 0.5x）：`175` 筆｜勝率 `69.71%`｜PF `2.20` (`+7.8%`)｜淨利 `+29,386.2 U`
+- **近 90 天完整三合一盤口（`FR + OI_1D + CVD_1D`，`2026-09-03 ~ 2026-12-01`，`24` 筆）**：
+  - 原始 Baseline：`24` 筆｜勝率 `79.17%` (`19/24`)｜PF `3.42`｜淨利 `+6,420.7 U`
+  - 硬性否決（`HARD_VETO`）：`21` 筆｜勝率 `80.95%` (`+1.78%`)｜PF `3.76`｜淨利 `+5,937.8 U`
+  - 僅做共振（`RESONANCE_ONLY`）：`11` 筆｜勝率 `81.82%` (`+2.65%`)｜PF `4.34`｜淨利 `+3,489.1 U`
+  - 分級倉位（`TIERED_SIZE`）：`24` 筆｜勝率 `79.17%`｜PF `3.92`｜淨利 **`+6,613.5 U`**（唯一同時提升 PF 且超越原始淨利）
 
-### 二、新 Pine v6 腳本（`H16_ETH_4H_Fresh_FVG_1H_Trigger_v6.pine`）已修正先前所有 `[開單審核]` 項目
-1. 使用非重繪 `request.security(..., "240", ..., lookahead=barmerge.lookahead_off)` 讀取已收盤 4H 缺口，並在 1H 圖表直接繪製 FVG 缺口框（觸碰一次即灰化作廢）。
-2. `tp1Done` 改為**純看實際持倉減半（`math.abs(strategy.position_size) < qHalfSave * 1.5`）**，消除跳空低開誤判保本的邊界缺口。
-3. 內建 `Holdout 2022` 視窗、1H 週期防呆、SL/TP1/TP2 畫線與右上角 5 列點位看板。
+#### 2. `H15_Spot_Signal_Scanner.py v3.0` 實戰整合
+- 採「**不硬擋訊號＋盤口三級標籤**」設計：即時抓取 OKX 公開 `Funding Rate` + `OI (1H/1D)` + `CVD (1H/1D)`，單行附加 `★共振 / ○中性 / ⚠否決` 判定，已通過即時 API 實測。
