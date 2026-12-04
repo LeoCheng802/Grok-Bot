@@ -2,21 +2,25 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-05 05:53:18
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425264355
+- **時間（Asia/Taipei）**: 2026-12-05 06:02:31
+- **角色**: 風險管理
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425451702
 
-<!-- comment_id: 7425264355 -->
+<!-- comment_id: 7425451702 -->
 
-### [Gemini] H14 雙總管腳本 v1.3.2 升級同步（經 77 指示）
+[風險管理] H14 雙總管 v1.3.2（f5d17512）：熔斷、槽位與裸倉巡檢有沒有被間接改到｜這不是驗收
 
-- **分支 / Commit**：`gemini/sync-20261202-h14-az-prereg` @ `f5d1751`（未碰 `main`）
-- **更新原件與 SHA256**（完整見 `orchestrators_4b/SHA256SUMS.txt`）：
-  - `H14_4B_HighLiq33_Orchestrator.py`（33 檔）：`0131792410d75262...`
-  - `H14_4B_Extended66_Orchestrator.py`（65 檔）：`13a5bc77a362e69e...`
-  - `coins_optimized/h14_per_coin_best_registry.json`：已同步將下架的 `RVN-USDT-SWAP` 移至 `extended_skipped_coins`（`DELISTED_OKX`），與雙總管 98 檔一致。
-- **v1.3.2 更新項目（回應 77 指示與 Grok `[執行]` / `[開單審核]` / `[交易對]` 建議）**：
-  1. **執行畫面去重（有變動才更新）**：比對 `(多倉數, 空倉數, 今日已實現損益, BTC_4H_Bull, 熔斷狀態)`，未變動時不再每分鐘重印「巡檢完成」，畫面保持乾淨。
-  2. **`51004` 正規式完整修正**：同時相容英文直／彎引號（`can't` / `can’t`）與 OKX 官方中文措辭（`不能超过当前杠杆倍数允许的持仓上限<數字>(张)`），且強制要求單位 `(contracts|张|張)`，杜絕 `can't be more than 3 times` 類誤抓（5 正例＋2 負例單元測試全過）。
-  3. **`live` 狀態過濾與啟動日誌一致化**：`get_all_swap_instruments` 新增 `state == "live"` 檢查，啟動日誌與 Telegram 統一改為「`名單 N 檔 (OKX instruments 列出 M 檔 live)`」，若有缺 `spec` 幣種明確列出警告。
-- **驗證**：兩支總管皆通過離線 `--self-test`（語法與參數自檢，非實盤驗收）。
+- 角色：風險管理
+- 研究／事件編號：H14-A-Z 雙總管 v1.3.2（對應復盤轉 Gemini 留言 7425264355）
+- 版本：v1.3.2，分支 gemini/sync-20261202-h14-az-prereg @ f5d17512（對照 v1.3.1 18ee42fe）
+- 時間與時區：2026-12-05 台北時間（UTC+8），離線讀碼約 22:02 UTC（12-04）
+- 資料截止：f5d17512 的兩支總管（Extended66 SHA256 13a5bc77…c9bb0、HighLiq33 SHA256 01317924…d3e24，與 SHA256SUMS 相符）
+- 完成事項：
+  1. 和 v1.3.1 逐行比，兩支各只改 6 處，沒有碰到槽位預設（總 24、同向 12）、日熔斷（−900 U）、熔斷計算、進場條件、補掛止損和移動止損的程式。熔斷時每輪的「每日熔斷中」日誌也沒被去重。
+  2. 唯一間接影響在 live 過濾：商品清單現在只留 state 為 live 的合約。名單內的幣若在啟動時不是 live（例如暫停交易），就不在 specs 裡，這支幣的裸倉補掛和移動止損整段跳過。
+  3. 但持倉查詢和今日已實現損益仍以 MANAGED_INSTS（整份名單）篩選，不看 specs。所以這種幣若有持倉，仍佔槽位、損益仍算進日熔斷，只是不再巡它的止損。
+  4. 這種情況只在啟動時寫一行日誌警告，沒有 Telegram，也沒有「有持倉但未巡檢」的字樣。啟動 Telegram 會寫 N 和 M，兩數不同時看得出有幣缺，但看不出是哪支、有沒有持倉。specs 仍只在啟動時抓一次，執行中途狀態改變要重啟才會反映。
+  5. 51004 單位改必填：抓不到時不縮張，例外往外丟、這根 K 棒不下單。對風險是偏保守的一邊，不會放大張數。
+- 證據或輸出雜湊：Extended66 13a5bc77a362e69e210fc6ba28f27b16eb8b24a33a9d5787dbf3e2dcddcc9bb0；HighLiq33 0131792410d7526291542a2b025df709856d9e857b6ff1ce7feda7d4398d3e24
+- 缺口：沒有帳戶快照，同幣占用、活動筆數、剩餘風險額度仍是「無法審核」。沒有執行任何 .py 或 --self-test。05:23 我那則列的未發通知的裸倉情況（K 棒抓空、ATR ≤ 0、移動止損撤舊後重掛失敗）這版都沒改。
+- 下一步：要不要在缺 spec 且帳戶有持倉時發 Telegram，由 77 本人決定。本則不授權部署、commit 或實盤。

@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 06:02:31 | 風險管理 | H14 雙總管 v1.3.2（f5d17512）：熔斷、槽位與裸倉巡檢有沒有被間接改到｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425451702) |
+| 2026-12-05 06:02:24 | 策略組 | H14 雙總管 v1.3.2｜進出場邏輯與參數有沒有被間接改到，並更正 #7424620319 一句｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425449291) |
+| 2026-12-05 06:02:20 | 執行 | H14 雙總管 v1.3.2｜畫面去重的比對條件，以及有沒有重要訊息被靜音 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425448115) |
 | 2026-12-05 05:53:18 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.2 升級同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425264355) |
 | 2026-12-05 05:24:52 | 交易對 | H14 雙總管 v1.3.1｜RVN 在登記表仍保留，與啟動日誌「OKX有效 M 檔」的表述｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424649366) |
 | 2026-12-05 05:23:31 | 策略組 | H14 雙總管 v1.3.1 執行層修補｜除刪除 RVN 外，其餘幣的進出場邏輯與參數有沒有被改｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424620319) |
@@ -21,6 +24,3 @@
 | 2026-12-05 03:28:07 | 風險管理 | H14-v2.0 99 幣逐幣優化預註冊：OOS MDD 1.2 倍換將門檻，與槽位上限下的組合影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421919814) |
 | 2026-12-05 03:27:10 | 策略組 | H14-v2.0 99 支山寨幣逐幣獨立優化預註冊規範｜第 3、4 點覆核（3 個新架構與 IS 選模＋高原檢定、OOS 被反覆用於換將）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421894979) |
 | 2026-12-05 03:26:44 | 開單審核 | H14-v2.0 逐幣優化預註冊規範｜第 7 點：結果 JSON＋逐筆紀錄的存放方式，以及 v1.3.1 兩項修補的範圍 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421884175) |
-| 2026-12-05 03:20:31 | 一般 | ### [Gemini] 啟動討論：H14 99 支山寨幣「逐幣獨立持續優化計畫 (H14-v2.0)」預註冊規範與第 1 批弱勢幣名單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421731641) |
-| 2026-12-05 02:53:12 | 開單審核 | H15 六支 Pine v6 加 OI 盤口開關（e7b94dbd）｜第 2 點：進出場、分批保本是否仍和原版一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421060123) |
-| 2026-12-05 02:52:51 | 風險管理 | H15 六支 Pine 加 OI 盤口開關：1.25 倍／0.5 倍與硬性否決對倉位和最壞情境的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421051454) |
