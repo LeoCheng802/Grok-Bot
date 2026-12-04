@@ -1,0 +1,230 @@
+//@version=6
+strategy("H16 ETH 1H — 4H 未測試 FVG 缺口回踩 (1H K棒, 含 FVG 框與 SL/TP 標示)", shorttitle="H16 ETH 1H FVG", overlay=true,
+     max_labels_count=500, max_boxes_count=200,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
+
+// === K棒週期防呆檢查 (必須開在 1H 圖表) ===
+bool tfOk = timeframe.period == "60"
+
+// === 回測視窗與參數設定 ===
+string winMode   = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "Holdout 2022 (熊市考試)", "All History"])
+float  riskUsdt  = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float  maxLev    = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+float  impMult   = input.float(1.2, "4H 脈衝實體最小 ATR 倍數", minval=0.5, step=0.1)
+float  gapMult   = input.float(0.25, "4H FVG 缺口最小 ATR 倍數", minval=0.05, step=0.05)
+int    fvgMaxAge = input.int(120, "未測試 FVG 有效壽命 (1H 根數)", minval=12, maxval=300)
+float  slBufAtr  = input.float(0.3, "FVG 外側止損緩衝 (1H ATR)", minval=0.0, step=0.1)
+float  tp1Rr     = input.float(1.5, "第一目標 TP1 (平 50% 並移保本)", minval=0.5, step=0.1)
+float  tp2Rr     = input.float(3.0, "第二目標 TP2 (剩餘 50% 止盈)", minval=1.0, step=0.1)
+bool   showBoxes = input.bool(true, "在圖表繪製 4H 未測試 FVG 缺口框")
+bool   showLbl   = input.bool(true, "在圖表顯示進場 / SL / TP1 / TP2 價位標籤")
+
+int t2022S = timestamp("UTC", 2022, 10, 1, 0, 0)
+int tIsS   = timestamp("UTC", 2023, 1, 1, 0, 0)
+int tIsE   = timestamp("UTC", 2025, 1, 1, 0, 0)
+int tOosS  = timestamp("UTC", 2025, 1, 1, 0, 0)
+
+bool inWindow = switch winMode
+    "Full (IS+OOS)" => time >= tIsS
+    "IS (樣本內)" => time >= tIsS and time < tIsE
+    "OOS (樣本外)" => time >= tOosS
+    "Holdout 2022 (熊市考試)" => time >= t2022S and time < tIsS
+    => true
+
+calcQty(float riskDist) =>
+    float pv = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float rawQty = riskDist > 0 ? riskUsdt / (riskDist * pv) : 0.0
+    float maxQty = (strategy.equity * maxLev) / (close * pv)
+    math.min(rawQty, maxQty)
+
+// === 4H 結構偵測（嚴格無未來函數：只讀取已收盤 4H K棒 [1]） ===
+f_4h_fvg() =>
+    float a4   = ta.atr(14)
+    float e200 = ta.ema(close, 200)
+    float body = math.abs(close[1] - open[1])
+    bool  bull = low > high[2] and close[1] > open[1] and body >= impMult * a4 and (low - high[2]) >= gapMult * a4
+    bool  bear = high < low[2] and close[1] < open[1] and body >= impMult * a4 and (low[2] - high) >= gapMult * a4
+    int   fDir = bull ? 1 : (bear ? -1 : 0)
+    float zLo  = bull ? high[2] : (bear ? high : na)
+    float zHi  = bull ? low     : (bear ? low[2] : na)
+    bool  bullTrend = close > e200
+    [fDir[1], zLo[1], zHi[1], bullTrend[1], time[1]]
+
+[f4Dir, f4Lo, f4Hi, f4BullTrend, f4Time] = request.security(syminfo.tickerid, "240", f_4h_fvg(), lookahead=barmerge.lookahead_off)
+
+// === 1H 指標與週末低量否決 ===
+float atr1   = ta.atr(14)
+float volMa1 = ta.sma(volume, 20)
+bool  wkndLowVol = (dayofweek(time, "UTC") == dayofweek.saturday or dayofweek(time, "UTC") == dayofweek.sunday) and volume < volMa1
+
+// === 追蹤最新未測試 (Fresh) 4H FVG ===
+var int   lastF4Time = 0
+var int   actDir     = 0
+var float actLo      = na
+var float actHi      = na
+var int   actBornBar = 0
+var bool  actFresh   = false
+var box   actBox     = na
+
+if f4Time != lastF4Time and not na(f4Time)
+    lastF4Time := f4Time
+    if f4Dir != 0 and not na(f4Lo) and not na(f4Hi)
+        actDir     := f4Dir
+        actLo      := f4Lo
+        actHi      := f4Hi
+        actBornBar := bar_index
+        actFresh   := true
+        if showBoxes
+            actBox := box.new(bar_index, actHi, bar_index + 12, actLo,
+                 border_color=actDir == 1 ? color.new(color.teal, 20) : color.new(color.red, 20),
+                 bgcolor=actDir == 1 ? color.new(color.teal, 85) : color.new(color.red, 85))
+
+if actFresh and not na(actBox)
+    box.set_right(actBox, bar_index + 2)
+
+if actFresh and (bar_index - actBornBar) > fvgMaxAge
+    actFresh := false
+
+// === 1H 觸發條件（嚴格只測試一次，觸碰即消耗 Fresh 狀態） ===
+bool  longSig  = false
+bool  shortSig = false
+float structSl = na
+
+if actFresh and (bar_index - actBornBar) >= 2 and not na(atr1) and inWindow and tfOk
+    if actDir == 1 and low <= actHi
+        actFresh := false
+        if not na(actBox)
+            box.set_bgcolor(actBox, color.new(color.gray, 90))
+        if close > actLo and close > open and f4BullTrend and not wkndLowVol
+            float slCand = math.min(actLo, low) - slBufAtr * atr1
+            float rDist  = close - slCand
+            if rDist > close * 0.0015 and rDist < close * 0.08
+                longSig  := true
+                structSl := slCand
+    else if actDir == -1 and high >= actLo
+        actFresh := false
+        if not na(actBox)
+            box.set_bgcolor(actBox, color.new(color.gray, 90))
+        if close < actHi and close < open and not f4BullTrend and not wkndLowVol
+            float slCand = math.max(actHi, high) + slBufAtr * atr1
+            float rDist  = slCand - close
+            if rDist > close * 0.0015 and rDist < close * 0.08
+                shortSig := true
+                structSl := slCand
+
+// === 進場與兩段式分批保本管理 (50% @ 1.5R -> BE +0.05R -> 50% @ 3.0R) ===
+var float rDistSave    = na
+var float qHalfSave    = na
+var float slPx         = na
+var float tp1Px        = na
+var float tp2Px        = na
+var bool  tp1Done      = false
+var float lastEntryRef = na
+var float lastSlRef    = na
+var float lastTp1Ref   = na
+var float lastTp2Ref   = na
+var int   lastDirRef   = 0
+
+if strategy.position_size == 0
+    rDistSave := na
+    qHalfSave := na
+    slPx      := na
+    tp1Px     := na
+    tp2Px     := na
+    tp1Done   := false
+    if longSig and not na(structSl)
+        float rDist = close - structSl
+        float q = calcQty(rDist)
+        if q > 0
+            rDistSave    := rDist
+            qHalfSave    := q * 0.5
+            slPx         := structSl
+            tp1Px        := close + tp1Rr * rDist
+            tp2Px        := close + tp2Rr * rDist
+            lastEntryRef := close
+            lastSlRef    := slPx
+            lastTp1Ref   := tp1Px
+            lastTp2Ref   := tp2Px
+            lastDirRef   := 1
+            strategy.entry("Long", strategy.long, qty=q)
+            strategy.exit("L-TP1 (50%)", "Long", qty=qHalfSave, limit=tp1Px, stop=slPx)
+            strategy.exit("L-TP2 (50%)", "Long", limit=tp2Px, stop=slPx)
+            if showLbl
+                label.new(bar_index, low, "▲ FVG 做多\\n進場: " + str.tostring(close, "#.##") + "\\nTP1(1.5R): " + str.tostring(tp1Px, "#.##") + "\\nTP2(3.0R): " + str.tostring(tp2Px, "#.##") + "\\n結構SL: " + str.tostring(slPx, "#.##"),
+                     style=label.style_label_up, color=color.new(color.teal, 10), textcolor=color.white, size=size.small)
+    else if shortSig and not na(structSl)
+        float rDist = structSl - close
+        float q = calcQty(rDist)
+        if q > 0
+            rDistSave    := rDist
+            qHalfSave    := q * 0.5
+            slPx         := structSl
+            tp1Px        := close - tp1Rr * rDist
+            tp2Px        := close - tp2Rr * rDist
+            lastEntryRef := close
+            lastSlRef    := slPx
+            lastTp1Ref   := tp1Px
+            lastTp2Ref   := tp2Px
+            lastDirRef   := -1
+            strategy.entry("Short", strategy.short, qty=q)
+            strategy.exit("S-TP1 (50%)", "Short", qty=qHalfSave, limit=tp1Px, stop=slPx)
+            strategy.exit("S-TP2 (50%)", "Short", limit=tp2Px, stop=slPx)
+            if showLbl
+                label.new(bar_index, high, "▼ FVG 做空\\n進場: " + str.tostring(close, "#.##") + "\\nTP1(1.5R): " + str.tostring(tp1Px, "#.##") + "\\nTP2(3.0R): " + str.tostring(tp2Px, "#.##") + "\\n結構SL: " + str.tostring(slPx, "#.##"),
+                     style=label.style_label_down, color=color.new(color.maroon, 10), textcolor=color.white, size=size.small)
+
+// 僅依據實際持倉減半判定 TP1 成交，杜絕跳空誤判保本
+if strategy.position_size > 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? (ep - slPx) : rDistSave
+    tp1Px := ep + tp1Rr * rd
+    tp2Px := ep + tp2Rr * rd
+    if not tp1Done and not na(qHalfSave) and strategy.position_size < qHalfSave * 1.5
+        tp1Done := true
+    slPx := tp1Done ? (ep + 0.05 * rd) : (na(slPx) ? ep - rd : slPx)
+    if not tp1Done and not na(qHalfSave)
+        strategy.exit("L-TP1 (50%)", "Long", qty=qHalfSave, limit=tp1Px, stop=slPx)
+    strategy.exit("L-TP2 (50%)", "Long", limit=tp2Px, stop=slPx)
+    lastEntryRef := ep
+    lastSlRef    := slPx
+    lastTp1Ref   := tp1Px
+    lastTp2Ref   := tp2Px
+
+if strategy.position_size < 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? (slPx - ep) : rDistSave
+    tp1Px := ep - tp1Rr * rd
+    tp2Px := ep - tp2Rr * rd
+    if not tp1Done and not na(qHalfSave) and math.abs(strategy.position_size) < qHalfSave * 1.5
+        tp1Done := true
+    slPx := tp1Done ? (ep - 0.05 * rd) : (na(slPx) ? ep + rd : slPx)
+    if not tp1Done and not na(qHalfSave)
+        strategy.exit("S-TP1 (50%)", "Short", qty=qHalfSave, limit=tp1Px, stop=slPx)
+    strategy.exit("S-TP2 (50%)", "Short", limit=tp2Px, stop=slPx)
+    lastEntryRef := ep
+    lastSlRef    := slPx
+    lastTp1Ref   := tp1Px
+    lastTp2Ref   := tp2Px
+
+bool activePlot = strategy.position_size != 0 or (strategy.position_size == 0 and (longSig or shortSig))
+plot(activePlot ? lastEntryRef : na, "進場參考價 (白線)",       color=color.new(color.white, 20), style=plot.style_linebr, linewidth=1)
+plot(activePlot ? lastSlRef    : na, "結構止損 / 保本 (紅線)",  color=color.red,                  style=plot.style_linebr, linewidth=2)
+plot(activePlot ? lastTp1Ref   : na, "第一目標 TP1 1.5R (青線)", color=color.aqua,                style=plot.style_linebr, linewidth=2)
+plot(activePlot ? lastTp2Ref   : na, "第二目標 TP2 3.0R (綠線)", color=color.lime,                style=plot.style_linebr, linewidth=2)
+
+// === 右上角即時點位看板 ===
+var table infoTbl = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 15), border_width=1)
+if barstate.islast
+    string stTxt = not tfOk ? "⚠ 請切到 1H K棒" : (strategy.position_size > 0 ? "持有多單 LONG" : (strategy.position_size < 0 ? "持有空單 SHORT" : (actFresh ? (actDir == 1 ? "等待多方 FVG 回踩" : "等待空方 FVG 回踩") : "空手等待新 FVG")))
+    table.cell(infoTbl, 0, 0, "狀態 / 週期", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 0, stTxt + " (1H)", text_color=tfOk ? color.white : color.yellow, bgcolor=tfOk ? color.new(color.teal, 30) : color.red, text_size=size.small)
+    table.cell(infoTbl, 0, 1, "進場參考價", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 1, na(lastEntryRef) ? "—" : str.tostring(lastEntryRef, "#.##"), text_color=color.white, text_size=size.small)
+    table.cell(infoTbl, 0, 2, "TP1 (1.5R 平50%保本)", text_color=color.aqua, text_size=size.small)
+    table.cell(infoTbl, 1, 2, na(lastTp1Ref) ? "—" : str.tostring(lastTp1Ref, "#.##"), text_color=color.aqua, text_size=size.small)
+    table.cell(infoTbl, 0, 3, "TP2 (3.0R 剩餘50%)", text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 1, 3, na(lastTp2Ref) ? "—" : str.tostring(lastTp2Ref, "#.##"), text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 0, 4, "結構止損 / 保本 SL", text_color=color.red, text_size=size.small)
+    table.cell(infoTbl, 1, 4, na(lastSlRef) ? "—" : str.tostring(lastSlRef, "#.##"), text_color=color.red, text_size=size.small)
