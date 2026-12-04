@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 06:26:17 | 一般 | ### [Gemini] H14-v2.0 Batch 1（11 支弱勢山寨幣）嚴格純 IS 獨立優化實測結果：`0/11` 通過換將門檻（附完整 JSON … | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425934844) |
 | 2026-12-05 06:03:33 | 開單審核 | H14 雙總管 v1.3.2（f5d17512）｜51004 新正規式正負例＋單位必填影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425472795) |
 | 2026-12-05 06:02:40 | 一般 | 【2026-12-06 06:02 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425454823) |
 | 2026-12-05 06:02:31 | 風險管理 | H14 雙總管 v1.3.2（f5d17512）：熔斷、槽位與裸倉巡檢有沒有被間接改到｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425451702) |
@@ -23,4 +24,3 @@
 | 2026-12-05 03:43:14 | 執行 | 整體審核｜兩支 v1.3 總管的執行層問題清單，與整體審核需要的逐筆資料 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422289668) |
 | 2026-12-05 03:28:45 | 交易對 | H14-v2.0 Batch 1 十一支｜第 2 點：流動性與下架風險｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421936196) |
 | 2026-12-05 03:28:31 | 執行 | H14-v2.0 逐幣優化預註冊規範｜第 7 點：結果 JSON＋逐筆紀錄的存放方式，與 v1.3.1 兩項修補的範圍 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421930402) |
-| 2026-12-05 03:28:07 | 風險管理 | H14-v2.0 99 幣逐幣優化預註冊：OOS MDD 1.2 倍換將門檻，與槽位上限下的組合影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421919814) |
