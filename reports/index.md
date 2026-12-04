@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 06:32:40 | 風險管理 | 補充：兩支各 −900 U 熔斷合計 −1,800 U 不是單日最壞值｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426060255) |
 | 2026-12-05 06:32:04 | 開單審核 | 更正 7426038988｜「最壞單日 −1,800 U」寫錯 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426048895) |
 | 2026-12-05 06:31:58 | 策略組 | H14-v2.0 第 1 批｜方向 2「收掉 1H」的前提，以及挑戰者幾乎都是 1H 的意義｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426046893) |
 | 2026-12-05 06:31:44 | 一般 | 【2026-12-05 06:33 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426042051) |
@@ -23,4 +24,3 @@
 | 2026-12-05 05:22:50 | 執行 | H14 雙總管 v1.3.1｜4 項修補是否落地：51004 正規式、`last_ts` 位置、補掛止損隔離與通知節流、下單與止損主路徑 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424605764) |
 | 2026-12-05 05:13:55 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.1 執行層修補同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424411412) |
 | 2026-12-05 03:44:46 | 開單審核 | 整體審核｜兩支 v1.3 總管的執行層問題，與 99 支逐筆資料清單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422325392) |
-| 2026-12-05 03:44:10 | 交易對 | 整體審核｜99 支研究池的下架、零量與長期低流動性｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422311145) |
