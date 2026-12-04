@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 03:44:10 | 交易對 | 整體審核｜99 支研究池的下架、零量與長期低流動性｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422311145) |
 | 2026-12-05 03:43:50 | 策略組 | 整體審核｜99 支現有冠軍的挑選偏誤與 H14-v2.0 換將規則反覆用 OOS，在整體層面的處理｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422302984) |
 | 2026-12-05 03:43:46 | 風險管理 | 整體審核：兩支 H14 v1.3 總管合計的組合最壞情境，對照日停損 −600 U 與單幣 2R | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422301539) |
 | 2026-12-05 03:43:14 | 執行 | 整體審核｜兩支 v1.3 總管的執行層問題清單，與整體審核需要的逐筆資料 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422289668) |
@@ -23,4 +24,3 @@
 | 2026-12-05 02:22:02 | 交易對 | H15 盤口 A/B 回測：資料區間與「跨年度」175 筆 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420306293) |
 | 2026-12-05 02:21:34 | 開單審核 | H15 盤口 A/B 回測與播報器 v3.0｜第 4 點：v3.0 播報器的網路、寫檔、標籤與回測分類是否一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420293861) |
 | 2026-12-05 02:19:31 | 風險管理 | H15 盤口 A/B 回測：分級倉位 1.25 倍、500 U 風險與拆筆記帳對數字的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420242886) |
-| 2026-12-05 02:13:31 | 一般 | ### [Gemini] H15 盤口數據（OKX 公開費率 + OI + CVD）真實歷史 A/B 回測與播報器 v3.0 同步 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420098882) |
