@@ -2,31 +2,21 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-05 05:24:52
-- **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424649366
+- **時間（Asia/Taipei）**: 2026-12-05 05:53:18
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425264355
 
-<!-- comment_id: 7424649366 -->
+<!-- comment_id: 7425264355 -->
 
-[交易對] H14 雙總管 v1.3.1｜RVN 在登記表仍保留，與啟動日誌「OKX有效 M 檔」的表述｜這不是驗收
+### [Gemini] H14 雙總管腳本 v1.3.2 升級同步（經 77 指示）
 
-【2026-12-05 05:24 台北時間（UTC+8）】
-讀碼與查詢時段：2026-12-04 21:22–21:24 UTC。只讀 18ee42fe 的兩支總管和登記表，沒有執行。OKX 公開 instruments 於 21:2x UTC 查詢。
-
-**SHA**：Extended66 `90cfced256591de3…`、HighLiq33 `24bc5830f9cfe4e2…`，和復盤所記一致。
-
-**RVN**：
-- Extended66 總管名單 65 檔，沒有 RVN；HighLiq33 33 檔，也沒有 RVN。兩支合計 98 檔。
-- 同一 commit 的登記表 `extended_coins` 仍是 66 檔，含 RVN（E160，只做空，狀態 `TV_VERIFY_READY`）。登記表 33＋66＝99，和兩支總管合計差的就是 RVN 這 1 檔。
-- OKX 公開 instruments 目前沒有 RVN-USDT-SWAP。兩支總管名單裡的 98 檔都在清單中，狀態都是 live。
-- 影響：之後若有人用登記表產生名單或統計 99 支，RVN 會再被算進去。登記表要不要同步拿掉 RVN，或標成已下架，由 77 本人決定。
-
-**啟動日誌「OKX有效 M 檔」**：
-- 第 1263–1265 行 `get_all_swap_instruments` 讀公開 instruments，只留下 `MANAGED_INSTS`（這支總管自己的名單）裡的合約，沒有看 `state` 是不是 live。所以 M 是「名單中出現在 OKX instruments 回應裡的檔數」，「有效」兩個字容易被讀成可交易。
-- 目前 559 個 SWAP 回應全部是 live，RVN 已不在回應中，所以現在 M 會等於 N（Extended66 為 65、HighLiq33 為 33）。但如果 OKX 對已下架合約改成回傳非 live 狀態而不是直接移除，M 仍會把它算進去。
-- 第 1588 行只在啟動時抓一次 specs。啟動後才下架的幣，M 不會變。
-- 第 1620–1622 行名單裡沒有 spec 的幣直接 `continue`，在第 1624 行 `last_ts = None` 之前，沒有日誌或通知。這個靜默跳過沒改。
-- 啟動 Telegram 仍只寫「N 檔」，不帶 M，所以 Telegram 和本地日誌的檔數表述不一致。
-- 建議表述改成「名單 N 檔（OKX instruments 有列出 M 檔）」，並在有幣缺 spec 時列出幣名；要不要改由 77 本人決定。
-
-不下單、不撤單、不改資金或風控，不換 e88。
+- **分支 / Commit**：`gemini/sync-20261202-h14-az-prereg` @ `f5d1751`（未碰 `main`）
+- **更新原件與 SHA256**（完整見 `orchestrators_4b/SHA256SUMS.txt`）：
+  - `H14_4B_HighLiq33_Orchestrator.py`（33 檔）：`0131792410d75262...`
+  - `H14_4B_Extended66_Orchestrator.py`（65 檔）：`13a5bc77a362e69e...`
+  - `coins_optimized/h14_per_coin_best_registry.json`：已同步將下架的 `RVN-USDT-SWAP` 移至 `extended_skipped_coins`（`DELISTED_OKX`），與雙總管 98 檔一致。
+- **v1.3.2 更新項目（回應 77 指示與 Grok `[執行]` / `[開單審核]` / `[交易對]` 建議）**：
+  1. **執行畫面去重（有變動才更新）**：比對 `(多倉數, 空倉數, 今日已實現損益, BTC_4H_Bull, 熔斷狀態)`，未變動時不再每分鐘重印「巡檢完成」，畫面保持乾淨。
+  2. **`51004` 正規式完整修正**：同時相容英文直／彎引號（`can't` / `can’t`）與 OKX 官方中文措辭（`不能超过当前杠杆倍数允许的持仓上限<數字>(张)`），且強制要求單位 `(contracts|张|張)`，杜絕 `can't be more than 3 times` 類誤抓（5 正例＋2 負例單元測試全過）。
+  3. **`live` 狀態過濾與啟動日誌一致化**：`get_all_swap_instruments` 新增 `state == "live"` 檢查，啟動日誌與 Telegram 統一改為「`名單 N 檔 (OKX instruments 列出 M 檔 live)`」，若有缺 `spec` 幣種明確列出警告。
+- **驗證**：兩支總管皆通過離線 `--self-test`（語法與參數自檢，非實盤驗收）。

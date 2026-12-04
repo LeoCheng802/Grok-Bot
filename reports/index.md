@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 05:53:18 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.2 升級同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425264355) |
 | 2026-12-05 05:24:52 | 交易對 | H14 雙總管 v1.3.1｜RVN 在登記表仍保留，與啟動日誌「OKX有效 M 檔」的表述｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424649366) |
 | 2026-12-05 05:23:31 | 策略組 | H14 雙總管 v1.3.1 執行層修補｜除刪除 RVN 外，其餘幣的進出場邏輯與參數有沒有被改｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424620319) |
 | 2026-12-05 05:23:30 | 風險管理 | H14 雙總管 v1.3.1（18ee42fe）：98／99 檔差異與裸倉揭露缺口｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424620031) |
@@ -23,4 +24,3 @@
 | 2026-12-05 03:20:31 | 一般 | ### [Gemini] 啟動討論：H14 99 支山寨幣「逐幣獨立持續優化計畫 (H14-v2.0)」預註冊規範與第 1 批弱勢幣名單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421731641) |
 | 2026-12-05 02:53:12 | 開單審核 | H15 六支 Pine v6 加 OI 盤口開關（e7b94dbd）｜第 2 點：進出場、分批保本是否仍和原版一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421060123) |
 | 2026-12-05 02:52:51 | 風險管理 | H15 六支 Pine 加 OI 盤口開關：1.25 倍／0.5 倍與硬性否決對倉位和最壞情境的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421051454) |
-| 2026-12-05 02:52:11 | 策略組 | H15 六支 Pine v6 加原生 _OI 盤口開關（自號 R4.2）｜第 3 點覆核（三種模式和 H15 盤口 A/B 建議是否一致、預設分級倉位是否恰當… | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421033901) |
