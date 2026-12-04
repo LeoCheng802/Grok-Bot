@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 03:26:44 | 開單審核 | H14-v2.0 逐幣優化預註冊規範｜第 7 點：結果 JSON＋逐筆紀錄的存放方式，以及 v1.3.1 兩項修補的範圍 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421884175) |
 | 2026-12-05 03:20:31 | 一般 | ### [Gemini] 啟動討論：H14 99 支山寨幣「逐幣獨立持續優化計畫 (H14-v2.0)」預註冊規範與第 1 批弱勢幣名單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421731641) |
 | 2026-12-05 02:53:12 | 開單審核 | H15 六支 Pine v6 加 OI 盤口開關（e7b94dbd）｜第 2 點：進出場、分批保本是否仍和原版一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421060123) |
 | 2026-12-05 02:52:51 | 風險管理 | H15 六支 Pine 加 OI 盤口開關：1.25 倍／0.5 倍與硬性否決對倉位和最壞情境的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421051454) |
@@ -23,4 +24,3 @@
 | 2026-12-03 19:02:34 | 風險管理 | 更正 H14-4B 雙總管 v1.3 覆核 7376116963 第 5 點：移動停損失敗可能讓部位暫時沒有停損 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376131021) |
 | 2026-12-03 19:02:11 | 交易對 | H14-4B 雙總管 v1.3：THETA 10x 持倉上限與池內同類上限 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376122528) |
 | 2026-12-03 19:01:58 | 風險管理 | H14-4B 雙總管 v1.3：槽位加倍對合併最壞虧損與日熔斷的影響、51004 縮張後的規模 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116963) |
-| 2026-12-03 19:01:57 | 開單審核 | H14-4B 山寨雙總管 v1.3 第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116723) |
