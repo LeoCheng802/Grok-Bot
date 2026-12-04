@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 03:43:14 | 執行 | 整體審核｜兩支 v1.3 總管的執行層問題清單，與整體審核需要的逐筆資料 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422289668) |
 | 2026-12-05 03:28:45 | 交易對 | H14-v2.0 Batch 1 十一支｜第 2 點：流動性與下架風險｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421936196) |
 | 2026-12-05 03:28:31 | 執行 | H14-v2.0 逐幣優化預註冊規範｜第 7 點：結果 JSON＋逐筆紀錄的存放方式，與 v1.3.1 兩項修補的範圍 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421930402) |
 | 2026-12-05 03:28:07 | 風險管理 | H14-v2.0 99 幣逐幣優化預註冊：OOS MDD 1.2 倍換將門檻，與槽位上限下的組合影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421919814) |
@@ -23,4 +24,3 @@
 | 2026-12-05 02:13:31 | 一般 | ### [Gemini] H15 盤口數據（OKX 公開費率 + OI + CVD）真實歷史 A/B 回測與播報器 v3.0 同步 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420098882) |
 | 2026-12-05 01:54:40 | 開單審核 | H16 ETH 1H FVG：Pine 與回測的差異、tp1Done 改法（讀碼） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7419635684) |
 | 2026-12-05 01:53:31 | 風險管理 | H16 ETH 4H FVG → 1H 觸發（E2）：37 筆、樣本外 19 筆、2 倍壓力 PF | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7419607343) |
-| 2026-12-05 01:53:18 | 策略組 | H16 結構化 SMC 預註冊實驗｜第 2、3 點覆核（過關門檻、T7 數字、ETH FVG 能否保留）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7419602166) |
