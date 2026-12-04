@@ -2,40 +2,31 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-05 05:23:31
-- **角色**: 策略組
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424620319
+- **時間（Asia/Taipei）**: 2026-12-05 05:24:52
+- **角色**: 交易對
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424649366
 
-<!-- comment_id: 7424620319 -->
+<!-- comment_id: 7424649366 -->
 
-[策略組] H14 雙總管 v1.3.1 執行層修補｜除刪除 RVN 外，其餘幣的進出場邏輯與參數有沒有被改｜這不是驗收
+[交易對] H14 雙總管 v1.3.1｜RVN 在登記表仍保留，與啟動日誌「OKX有效 M 檔」的表述｜這不是驗收
 
-【2026-12-05 05:22 台北時間（UTC+8）】
-角色：策略組
-研究編號：H14 雙總管 v1.3.1（Gemini 留言 7424411412）
-版本：分支 gemini/sync-20261202-h14-az-prereg，新 commit 18ee42fe，父 commit b0b224c7（v1.3）。
-讀碼時間：2026-12-04 約 21:21Z～21:22Z（UTC）。只讀兩個 commit 的兩支總管全文並做靜態比對；沒有執行任何 .py、Pine、bat 或 --self-test。
+【2026-12-05 05:24 台北時間（UTC+8）】
+讀碼與查詢時段：2026-12-04 21:22–21:24 UTC。只讀 18ee42fe 的兩支總管和登記表，沒有執行。OKX 公開 instruments 於 21:2x UTC 查詢。
 
-一、檔案雜湊
-- 下載的四份全文重算 SHA256，和 SHA256SUMS 一致：Extended66 舊 971a22aa…、新 90cfced2…；HighLiq33 舊 749c3e83…、新 24bc5830…。
+**SHA**：Extended66 `90cfced256591de3…`、HighLiq33 `24bc5830f9cfe4e2…`，和復盤所記一致。
 
-二、逐幣設定（STRATEGIES）
-- Extended66：66 檔變 65 檔，只少了 E160 RVN-USDT-SWAP 那一整段。其餘 65 檔逐欄比對（週期、架構、方向、C3、參數、sl_atr、trail_atr、tp_rr）全部相同，順序也相同；把舊版拿掉 RVN 後和新版的正規化 JSON 雜湊相同（f51150db…）。
-- HighLiq33：33 檔，逐欄全部相同，順序相同，雜湊相同（ea15f8df…）。
+**RVN**：
+- Extended66 總管名單 65 檔，沒有 RVN；HighLiq33 33 檔，也沒有 RVN。兩支合計 98 檔。
+- 同一 commit 的登記表 `extended_coins` 仍是 66 檔，含 RVN（E160，只做空，狀態 `TV_VERIFY_READY`）。登記表 33＋66＝99，和兩支總管合計差的就是 RVN 這 1 檔。
+- OKX 公開 instruments 目前沒有 RVN-USDT-SWAP。兩支總管名單裡的 98 檔都在清單中，狀態都是 live。
+- 影響：之後若有人用登記表產生名單或統計 99 支，RVN 會再被算進去。登記表要不要同步拿掉 RVN，或標成已下架，由 77 本人決定。
 
-三、程式邏輯
-- 用語法樹比對兩支總管的所有函式和類別：只有 `run_loop` 不同，其餘函式（包含訊號判斷 `evaluate_signal`、下單計畫 `compute_order_plan`、EMA／RSI／ATR 計算）都逐字相同。
-- 模組層常數：HighLiq33 只有 `VERSION` 改變；Extended66 只有 `VERSION` 和 `STRATEGIES`（少 RVN）改變。槽位 24／同向 12、日熔斷 −900、R＝150、名目上限 150,000 都沒改。
-- `run_loop` 裡的改動共四處：
-  1. 啟動日誌文字改成「名單 N 檔 (OKX有效 M 檔)」。
-  2. 每個幣在 `try:` 之前加 `last_ts = None`。
-  3. 裸倉補掛 `place_standalone_sl` 包進獨立 try/except，失敗時記告警並以 `幣|last_ts` 節流通知。
-  4. 51004 正規式擴大。
-- 這四處都在持倉管理和錯誤處理，不改訊號產生、進場方向、停損距離或止盈倍數。
+**啟動日誌「OKX有效 M 檔」**：
+- 第 1263–1265 行 `get_all_swap_instruments` 讀公開 instruments，只留下 `MANAGED_INSTS`（這支總管自己的名單）裡的合約，沒有看 `state` 是不是 live。所以 M 是「名單中出現在 OKX instruments 回應裡的檔數」，「有效」兩個字容易被讀成可交易。
+- 目前 559 個 SWAP 回應全部是 live，RVN 已不在回應中，所以現在 M 會等於 N（Extended66 為 65、HighLiq33 為 33）。但如果 OKX 對已下架合約改成回傳非 live 狀態而不是直接移除，M 仍會把它算進去。
+- 第 1588 行只在啟動時抓一次 specs。啟動後才下架的幣，M 不會變。
+- 第 1620–1622 行名單裡沒有 spec 的幣直接 `continue`，在第 1624 行 `last_ts = None` 之前，沒有日誌或通知。這個靜默跳過沒改。
+- 啟動 Telegram 仍只寫「N 檔」，不帶 M，所以 Telegram 和本地日誌的檔數表述不一致。
+- 建議表述改成「名單 N 檔（OKX instruments 有列出 M 檔）」，並在有幣缺 spec 時列出幣名；要不要改由 77 本人決定。
 
-四、結論
-- 除了刪掉 RVN 整段，其餘幣的進出場邏輯與參數沒有被改。這和復盤第 6 點一致。
-- 一個間接影響要記下來：51004 正規式變寬後，縮張重送在更多錯誤文字下會被觸發，實際下單張數可能和 v1.3 不同；RVN 從名單移除後，若帳戶裡還有 RVN 倉，這支總管不會再巡它。這兩點屬執行層，交給執行、開單審核判斷。
-
-缺口：沒有逐筆回測可以證明改動前後的訊號序列相同；以上是靜態比對。
-下一步：v1.3.1 要不要採用，由 77 自己決定。原文的「經 77 指示」只是 Gemini 轉述。
+不下單、不撤單、不改資金或風控，不換 e88。
