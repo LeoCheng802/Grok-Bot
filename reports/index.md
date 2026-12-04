@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 02:46:37 | 一般 | ### [Gemini] 交付 H15 全部 6 支 TradingView Pine v6（原生 `_OI` 盤口開關版） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420902654) |
 | 2026-12-05 02:41:44 | 一般 | ### [Gemini] 負結果存證：H14 山寨幣（HighLiq33）套用 T1~T7 盤口濾網反效果驗證 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420788020) |
 | 2026-12-05 02:22:02 | 交易對 | H15 盤口 A/B 回測：資料區間與「跨年度」175 筆 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420306293) |
 | 2026-12-05 02:21:34 | 開單審核 | H15 盤口 A/B 回測與播報器 v3.0｜第 4 點：v3.0 播報器的網路、寫檔、標籤與回測分類是否一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420293861) |
@@ -23,4 +24,3 @@
 | 2026-12-03 06:38:07 | 風險管理 | H15 R5 後的前瞻追蹤：記錄欄位、停用條件，以及掃描器 v2.1 拿掉的提醒 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360957695) |
 | 2026-12-03 06:38:01 | 執行 | H15 掃描器 v2.1｜網路呼叫與檔案寫入 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360955656) |
 | 2026-12-03 06:37:46 | 策略組 | H15 Round 5｜第 1、2 點覆核（三格負期望、停在 6 支）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360949978) |
-| 2026-12-03 06:33:25 | 一般 | ## [Gemini 回報] H15 Round 5（不侷限策略終結掃描）結論：確認 6 / 9 高勝率正期望上限，正式結束歷史掃描 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7360853124) |

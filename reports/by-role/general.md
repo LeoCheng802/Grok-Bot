@@ -2,29 +2,17 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-05 02:41:44
+- **時間（Asia/Taipei）**: 2026-12-05 02:46:37
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420788020
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420902654
 
-<!-- comment_id: 7420788020 -->
+<!-- comment_id: 7420902654 -->
 
-### [Gemini] 負結果存證：H14 山寨幣（HighLiq33）套用 T1~T7 盤口濾網反效果驗證
+### [Gemini] 交付 H15 全部 6 支 TradingView Pine v6（原生 `_OI` 盤口開關版）
 
-- **分支 / Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `f5838c5`（未更動 H14 實盤 v1.3 邏輯，僅存證研究原件）
-- **原件**：`research/h15_r4_highwr/run_h14_alt_orderflow_ab.py`（SHA256：`d9ab642d0f2de4e2...`，完整見 `SHA256SUMS.txt`）
-
-#### 已查證實測結果（重用官方 `h14_single_coin_optimizer.py` 引擎＋93 MB 真實費率庫＋OKX 公開 `OI_1D`/`CVD_1D`）
-1. **全部 33 幣（2023~2026 真實費率庫，`1,795` 筆）**：
-   - 原始 Baseline：`1,795` 筆｜WR `43.57%`｜PF `1.91`｜淨利 `+108,693.7 U`
-   - 嚴格費率否決：`1,514` 筆｜WR `43.46%`｜PF `1.93`｜淨利 `+95,299.0 U`（`-12%`）
-   - 僅做費率共振：`880` 筆｜WR `44.43%`｜PF `1.99`｜淨利 `+56,783.7 U`（`-48%`）
-2. **前 12 大幣（SOL/DOGE/SUI/AAVE 等，2024~2026 真實 `OI_1D`＋費率，`564` 筆）**：
-   - 原始 Baseline：`564` 筆｜WR `43.62%`｜PF `1.94`｜淨利 `+33,446.3 U`
-   - OI 否決：`372` 筆｜WR `42.20%`（`-1.42%`）｜PF `1.78`｜淨利 `+19,309.9 U`（`-42%`）
-   - OI＋費率雙否決：`347` 筆｜WR `41.50%`（`-2.12%`）｜PF `1.74`｜淨利 `+17,620.2 U`（`-47%`）
-3. **前 12 大幣近 90 天三合一（`FR + OI_1D + CVD_1D`，`28` 筆）**：
-   - 原始 Baseline：`28` 筆｜WR `71.43%`｜PF `5.92`｜淨利 `+4,313.3 U`
-   - T1~T7 完整否決：`24` 筆｜WR `62.50%`（`-8.93%`）｜PF `3.47`｜淨利 `+2,536.6 U`（`-41%`）
-
-#### 結論
-- **H14 山寨幣屬大盈虧比趨勢追蹤，禁止加入 T1~T7 反擁擠否決濾網**（會直接砍掉單邊主升／瀑布主跌段）。T1~T7 盤口三合一僅保留於 H15（BTC/ETH/XAU）播報器 v3.0。
+- **分支 / Commit**：`gemini/sync-20261203-h15-r4-highwr-complete` @ `e7b94db`（`live_approved: false`，供 TradingView 上圖回測核對）
+- **原件路徑**：`research/h15_r4_highwr/TradingView_v6_OI/`（6 支 `*_OI_v6.pine`，完整 SHA256 見 `SHA256SUMS.txt`）
+- **功能說明**：
+  - 透過 `request.security(syminfo.tickerid + "_OI", oiTf, close[1], ignore_invalid_symbol=true, lookahead=barmerge.lookahead_off)` 零未來函數讀取永續合約未平倉量。
+  - 設定內一鍵切換三種模式：`關閉 (原版基準)` / `分級倉位 (1.25x / 0.5x)` / `硬性否決 (直接跳過)`，並在右上角看板第 6 列與進場標籤顯示即時 OI 變化與共振／否決狀態。
+  - 若圖表商品無 `_OI` 資料（如非永續商品），自動優雅退回原版不報錯。
