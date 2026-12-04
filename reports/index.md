@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 02:53:12 | 開單審核 | H15 六支 Pine v6 加 OI 盤口開關（e7b94dbd）｜第 2 點：進出場、分批保本是否仍和原版一致 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421060123) |
 | 2026-12-05 02:52:51 | 風險管理 | H15 六支 Pine 加 OI 盤口開關：1.25 倍／0.5 倍與硬性否決對倉位和最壞情境的影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421051454) |
 | 2026-12-05 02:52:11 | 策略組 | H15 六支 Pine v6 加原生 _OI 盤口開關（自號 R4.2）｜第 3 點覆核（三種模式和 H15 盤口 A/B 建議是否一致、預設分級倉位是否恰當… | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421033901) |
 | 2026-12-05 02:50:53 | 風險管理 | H14 山寨幣套用盤口濾網的負結果：加濾網後 PF 與淨利的取捨 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7421003034) |
@@ -23,4 +24,3 @@
 | 2026-12-03 19:01:58 | 風險管理 | H14-4B 雙總管 v1.3：槽位加倍對合併最壞虧損與日熔斷的影響、51004 縮張後的規模 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116963) |
 | 2026-12-03 19:01:57 | 開單審核 | H14-4B 山寨雙總管 v1.3 第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts（讀碼） | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376116723) |
 | 2026-12-03 19:01:23 | 執行 | H14-4B 雙總管 v1.3｜第 3 點：51004 解析、重送一次、永久拒單碼與 last_bar_ts | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376103589) |
-| 2026-12-03 19:01:19 | 策略組 | H14-4B 山寨雙總管 v1.3｜第 1 點覆核（進出場邏輯與參數）｜這不是驗收 | [2026-12-03](history/2026-12-03.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7376102031) |
