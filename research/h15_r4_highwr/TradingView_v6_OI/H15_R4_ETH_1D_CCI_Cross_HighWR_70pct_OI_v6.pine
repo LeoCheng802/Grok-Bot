@@ -1,0 +1,202 @@
+//@version=6
+strategy("H15 R4 ETH 1D — CCI(20 + OI 盤口開關) 極端回穿 + 分批保本 (含 SL/TP 標示, 1D K棒, 69.6% 勝率) + OI盤口版", shorttitle="H15 R4 ETH 1D", overlay=true, max_labels_count=500,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     slippage=3, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false)
+
+// === K棒週期防呆檢查 ===
+string expectedTf = "1D"
+bool tfOk = (expectedTf == "1H" and timeframe.period == "60") or (expectedTf == "4H" and timeframe.period == "240") or (expectedTf == "1D" and timeframe.isdaily)
+
+// === 回測視窗與單筆固定風險 R ===
+string winMode  = input.string("Full (IS+OOS)", "回測視窗", options=["Full (IS+OOS)", "IS (樣本內)", "OOS (樣本外)", "Holdout 2022 (熊市考試)", "All History"])
+float  riskUsdt = input.float(150.0, "單筆風險 R (USDT)", minval=10.0, step=10.0)
+float  maxLev   = input.float(10.0, "最大名義槓桿上限", minval=1.0, maxval=20.0)
+bool   showLbl  = input.bool(true, "在圖表顯示進場 / SL / TP1 / TP2 價位標籤")
+
+int t2022S = timestamp("UTC", 2022, 1, 1, 0, 0)
+int tIsS   = timestamp("UTC", 2023, 1, 1, 0, 0)
+int tIsE   = timestamp("UTC", 2025, 1, 1, 0, 0)
+int tOosS  = timestamp("UTC", 2025, 1, 1, 0, 0)
+
+bool inWindow = switch winMode
+    "Full (IS+OOS)" => time >= tIsS
+    "IS (樣本內)" => time >= tIsS and time < tIsE
+    "OOS (樣本外)" => time >= tOosS
+    "Holdout 2022 (熊市考試)" => time >= t2022S and time < tIsS
+    => true
+
+calcQty(float riskDist) =>
+    float pv = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float rawQty = riskDist > 0 ? riskUsdt / (riskDist * pv) : 0.0
+    float maxQty = (strategy.equity * maxLev) / (close * pv)
+    math.min(rawQty, maxQty)
+
+// === T1~T7 盤口 OI 原生過濾設定 (TradingView 內建永續合約 _OI) ===
+string oiMode     = input.string("分級倉位 (1.25x / 0.5x)", "盤口 OI 過濾模式", options=["關閉 (原版基準)", "分級倉位 (1.25x / 0.5x)", "硬性否決 (直接跳過)"], group="T1~T7 盤口 OI")
+string oiSymIn    = input.string("", "OI 商品代碼 (留空自動抓當前合約 _OI)", group="T1~T7 盤口 OI")
+string oiTf       = input.string("D", "OI 比較週期 (預設 1D)", options=["60", "240", "D"], group="T1~T7 盤口 OI")
+float  oiResMult  = input.float(1.25, "OI 共振加權倍數", minval=1.0, maxval=2.0, step=0.05, group="T1~T7 盤口 OI")
+float  oiVetoMult = input.float(0.50, "OI 否決減倉倍數", minval=0.1, maxval=1.0, step=0.05, group="T1~T7 盤口 OI")
+
+string oiSym    = oiSymIn != "" ? oiSymIn : (syminfo.tickerid + "_OI")
+float  oiPrev1  = request.security(oiSym, oiTf, close[1], ignore_invalid_symbol=true, lookahead=barmerge.lookahead_off)
+float  oiPrev2  = request.security(oiSym, oiTf, close[2], ignore_invalid_symbol=true, lookahead=barmerge.lookahead_off)
+bool   oiValid  = not na(oiPrev1) and not na(oiPrev2) and oiPrev2 > 0
+float  oiChgPct = oiValid ? (oiPrev1 - oiPrev2) / oiPrev2 * 100.0 : na
+bool   oiUp     = oiValid and oiPrev1 > oiPrev2
+bool   oiDn     = oiValid and oiPrev1 < oiPrev2
+
+// T1~T7 規則：多單看 OI↑ 共振 / OI↓ 否決；空單看 OI↓ 共振 / OI↑ 擁擠否決
+float oiMultL = (oiMode == "分級倉位 (1.25x / 0.5x)" and oiValid) ? (oiUp ? oiResMult : (oiDn ? oiVetoMult : 1.0)) : 1.0
+float oiMultS = (oiMode == "分級倉位 (1.25x / 0.5x)" and oiValid) ? (oiDn ? oiResMult : (oiUp ? oiVetoMult : 1.0)) : 1.0
+bool  oiAllowL = not (oiMode == "硬性否決 (直接跳過)" and oiDn)
+bool  oiAllowS = not (oiMode == "硬性否決 (直接跳過)" and oiUp)
+string oiTagL  = not oiValid ? "" : (oiUp ? "\n盤口: ★OI共振 (" + str.tostring(oiChgPct, "+0.00;-0.00") + "%)" : "\n盤口: ⚠OI否決 (" + str.tostring(oiChgPct, "+0.00;-0.00") + "%)")
+string oiTagS  = not oiValid ? "" : (oiDn ? "\n盤口: ★OI共振 (" + str.tostring(oiChgPct, "+0.00;-0.00") + "%)" : "\n盤口: ⚠OI否決 (" + str.tostring(oiChgPct, "+0.00;-0.00") + "%)")
+
+
+int   cciLen   = input.int(20, "CCI 週期", minval=5)
+float cciTh    = input.float(100.0, "CCI 門檻 (±)", minval=50, maxval=200)
+int   trendLen = input.int(100, "趨勢 EMA 週期", minval=20)
+
+float atr14 = ta.atr(14)
+float emaT  = ta.ema(close, trendLen)
+float cciV  = ta.cci(hlc3, cciLen)
+
+bool longSig  = inWindow and tfOk and cciV[1] <= -cciTh and cciV > -cciTh and close > open and close > emaT and not na(atr14) and oiAllowL
+bool shortSig = inWindow and tfOk and cciV[1] >= cciTh and cciV < cciTh and close < open and close < emaT and not na(atr14) and oiAllowS
+
+plot(emaT, "EMA 100", color=color.orange, linewidth=2)
+
+float slMult = input.float(3.0, "初始止損 ATR 倍數", minval=0.5, step=0.1)
+float tp1Rr  = input.float(0.8, "第一目標 TP1 (平 50% 並移保本)", minval=0.5, step=0.1)
+float tp2Rr  = input.float(2.0, "第二目標 TP2 (剩餘 50% 止盈)", minval=1.0, step=0.1)
+
+var float rDistSave    = na
+var float qHalfSave    = na
+var float slPx         = na
+var float tp1Px        = na
+var float tp2Px        = na
+var bool  tp1Done      = false
+var float lastEntryRef = na
+var float lastSlRef    = na
+var float lastTp1Ref   = na
+var float lastTp2Ref   = na
+var int   lastDirRef   = 0
+
+if strategy.position_size == 0
+    rDistSave := na
+    qHalfSave := na
+    slPx      := na
+    tp1Px     := na
+    tp2Px     := na
+    tp1Done   := false
+    if longSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist) * oiMultL
+        if q > 0
+            rDistSave    := rDist
+            qHalfSave    := q * 0.5
+            slPx         := close - rDist
+            tp1Px        := close + tp1Rr * rDist
+            tp2Px        := close + tp2Rr * rDist
+            lastEntryRef := close
+            lastSlRef    := slPx
+            lastTp1Ref   := tp1Px
+            lastTp2Ref   := tp2Px
+            lastDirRef   := 1
+            strategy.entry("Long", strategy.long, qty=q)
+            // 同區塊立即掛出首根 SL / TP1 / TP2，消除進場當根無保護空窗！
+            strategy.exit("L-TP1 (50%)", "Long", qty=qHalfSave, limit=tp1Px, stop=slPx)
+            strategy.exit("L-TP2 (50%)", "Long", limit=tp2Px, stop=slPx)
+            if showLbl
+                label.new(bar_index, low, "▲ 做多訊號\n進場: " + str.tostring(close, "#.##") + "\nTP1(50%保本): " + str.tostring(tp1Px, "#.##") + "\nTP2(50%): " + str.tostring(tp2Px, "#.##") + "\n止損 SL: " + str.tostring(slPx, "#.##") + oiTagL,
+                     style=label.style_label_up, color=color.new(color.teal, 10), textcolor=color.white, size=size.small)
+    else if shortSig
+        float rDist = slMult * atr14
+        float q = calcQty(rDist) * oiMultS
+        if q > 0
+            rDistSave    := rDist
+            qHalfSave    := q * 0.5
+            slPx         := close + rDist
+            tp1Px        := close - tp1Rr * rDist
+            tp2Px        := close - tp2Rr * rDist
+            lastEntryRef := close
+            lastSlRef    := slPx
+            lastTp1Ref   := tp1Px
+            lastTp2Ref   := tp2Px
+            lastDirRef   := -1
+            strategy.entry("Short", strategy.short, qty=q)
+            strategy.exit("S-TP1 (50%)", "Short", qty=qHalfSave, limit=tp1Px, stop=slPx)
+            strategy.exit("S-TP2 (50%)", "Short", limit=tp2Px, stop=slPx)
+            if showLbl
+                label.new(bar_index, high, "▼ 做空訊號\n進場: " + str.tostring(close, "#.##") + "\nTP1(50%保本): " + str.tostring(tp1Px, "#.##") + "\nTP2(50%): " + str.tostring(tp2Px, "#.##") + "\n止損 SL: " + str.tostring(slPx, "#.##") + oiTagS,
+                     style=label.style_label_down, color=color.new(color.maroon, 10), textcolor=color.white, size=size.small)
+
+// 進場後以實際成交均價 (position_avg_price) 鎖定 SL / TP1 / TP2 並管理保本位移
+if strategy.position_size > 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    tp1Px := ep + tp1Rr * rd
+    tp2Px := ep + tp2Rr * rd
+    if not tp1Done
+        slPx := ep - rd
+        if high >= tp1Px or strategy.position_size < (na(qHalfSave) ? 0.0 : qHalfSave * 1.5)
+            tp1Done := true
+            slPx    := ep + 0.05 * rd
+    else
+        slPx := ep + 0.05 * rd
+    if not tp1Done and not na(qHalfSave)
+        strategy.exit("L-TP1 (50%)", "Long", qty=qHalfSave, limit=tp1Px, stop=slPx)
+    strategy.exit("L-TP2 (50%)", "Long", limit=tp2Px, stop=slPx)
+    lastEntryRef := ep
+    lastSlRef    := slPx
+    lastTp1Ref   := tp1Px
+    lastTp2Ref   := tp2Px
+
+if strategy.position_size < 0
+    float ep = strategy.position_avg_price
+    float rd = na(rDistSave) ? slMult * atr14 : rDistSave
+    tp1Px := ep - tp1Rr * rd
+    tp2Px := ep - tp2Rr * rd
+    if not tp1Done
+        slPx := ep + rd
+        if low <= tp1Px or math.abs(strategy.position_size) < (na(qHalfSave) ? 0.0 : qHalfSave * 1.5)
+            tp1Done := true
+            slPx    := ep - 0.05 * rd
+    else
+        slPx := ep - 0.05 * rd
+    if not tp1Done and not na(qHalfSave)
+        strategy.exit("S-TP1 (50%)", "Short", qty=qHalfSave, limit=tp1Px, stop=slPx)
+    strategy.exit("S-TP2 (50%)", "Short", limit=tp2Px, stop=slPx)
+    lastEntryRef := ep
+    lastSlRef    := slPx
+    lastTp1Ref   := tp1Px
+    lastTp2Ref   := tp2Px
+
+bool activePlot = strategy.position_size != 0 or (strategy.position_size == 0 and (longSig or shortSig))
+
+// === 手動開單點位參考線 (進場均價 / 止損 SL / TP1 / TP2) ===
+plot(activePlot ? lastEntryRef : na, "進場參考價 (白線)",       color=color.new(color.white, 20), style=plot.style_linebr, linewidth=1)
+plot(activePlot ? lastSlRef    : na, "止損 / 保本 SL (紅線)",   color=color.red,                  style=plot.style_linebr, linewidth=2)
+plot(activePlot ? lastTp1Ref   : na, "第一目標 TP1 (青線 50%)", color=color.aqua,                 style=plot.style_linebr, linewidth=2)
+plot(activePlot ? lastTp2Ref   : na, "第二目標 TP2 (綠線 50%)", color=color.lime,                 style=plot.style_linebr, linewidth=2)
+
+// === 右上角即時點位看板 (隨時查看當前或最近一筆 SL / TP1 / TP2 價位) ===
+var table infoTbl = table.new(position.top_right, 2, 6, bgcolor=color.new(color.black, 15), border_width=1)
+if barstate.islast
+    string stTxt = not tfOk ? "⚠ 請切到 " + expectedTf + " K棒" : (strategy.position_size > 0 ? "持有多單 LONG" : (strategy.position_size < 0 ? "持有空單 SHORT" : (lastDirRef == 1 ? "空手 (最近: 多)" : (lastDirRef == -1 ? "空手 (最近: 空)" : "空手等待訊號"))))
+    table.cell(infoTbl, 0, 0, "狀態 / 週期", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 0, stTxt + " (" + expectedTf + ")", text_color=tfOk ? color.white : color.yellow, bgcolor=tfOk ? color.new(color.teal, 30) : color.red, text_size=size.small)
+    table.cell(infoTbl, 0, 1, "進場參考價", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 1, na(lastEntryRef) ? "—" : str.tostring(lastEntryRef, "#.##"), text_color=color.white, text_size=size.small)
+    table.cell(infoTbl, 0, 2, "TP1 (平50%移保本)", text_color=color.aqua, text_size=size.small)
+    table.cell(infoTbl, 1, 2, na(lastTp1Ref) ? "—" : str.tostring(lastTp1Ref, "#.##"), text_color=color.aqua, text_size=size.small)
+    table.cell(infoTbl, 0, 3, "TP2 (剩餘50%止盈)", text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 1, 3, na(lastTp2Ref) ? "—" : str.tostring(lastTp2Ref, "#.##"), text_color=color.lime, text_size=size.small)
+    table.cell(infoTbl, 0, 4, "止損 / 保本 SL", text_color=color.red, text_size=size.small)
+    table.cell(infoTbl, 1, 4, na(lastSlRef) ? "—" : str.tostring(lastSlRef, "#.##"), text_color=color.red, text_size=size.small)
+    string oiRowTxt = not oiValid ? "無 _OI 資料 (自動原版)" : (str.tostring(oiChgPct, "+0.00;-0.00") + "% | " + (oiUp ? "多★共振 / 空⚠否決" : "空★共振 / 多⚠否決"))
+    table.cell(infoTbl, 0, 5, "盤口 OI (" + oiTf + ")", text_color=color.gray, text_size=size.small)
+    table.cell(infoTbl, 1, 5, oiRowTxt, text_color=not oiValid ? color.silver : (oiUp ? color.lime : color.orange), text_size=size.small)
