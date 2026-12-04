@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.3.1 Hotfix — 12多/12空 + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.3.2 Clean Console + Full 51004/LiveCheck — 12多/12空 + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 33 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-HighLiq33"
-VERSION         = "v1.3.1"
+VERSION         = "v1.3.2"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 24
@@ -726,7 +726,7 @@ class OkxClient:
 
     def get_all_swap_instruments(self) -> Dict[str, Dict[str, Any]]:
         res = self.request("GET", "/api/v5/public/instruments", {"instType": "SWAP"})
-        return {d["instId"]: d for d in res.get("data", []) if d.get("instId") in MANAGED_INSTS}
+        return {d["instId"]: d for d in res.get("data", []) if d.get("instId") in MANAGED_INSTS and str(d.get("state") or "live").lower() == "live"}
 
     def get_closed_candles_cached(self, inst_id: str, bar: str, need: int = WARMUP_BARS) -> List[Tuple[int, float, float, float, float]]:
         """首次抓取 need=700 根收盤棒做 EMA200 完整暖機，後續每輪只增量抓最新 10 根，又準又快。"""
@@ -1050,11 +1050,15 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
     client = OkxClient(api_key, secret_key, passphrase)
     pos_mode = client.detect_pos_mode()
     specs = client.get_all_swap_instruments()
-    log(f"啟動成功 | 帳戶模式={pos_mode} | 名單 {len(STRATEGIES)} 檔 (OKX有效 {len(specs)} 檔) | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U | 700根暖機快取")
-    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 實盤總管已啟動（{pos_mode}｜{len(STRATEGIES)} 檔｜700根暖機＋裸倉護盾）")
+    missing_specs = sorted(MANAGED_INSTS - set(specs.keys()))
+    log(f"啟動成功 | 帳戶模式={pos_mode} | 名單 {len(STRATEGIES)} 檔 (OKX instruments 列出 {len(specs)} 檔 live) | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U | 700根暖機快取 | 畫面有變動才更新")
+    if missing_specs:
+        log(f"[警告] 以下名單幣種目前不在 OKX live instruments 清單（將跳過）: {', '.join(missing_specs)}")
+    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 實盤總管已啟動（{pos_mode}｜名單 {len(STRATEGIES)} 檔 / OKX live {len(specs)} 檔｜700根暖機＋裸倉護盾）")
 
     state = load_state()
     lever_done = set(state.get("lever_set", []))
+    last_summary_sig: Optional[Tuple[int, int, float, bool, bool]] = None
 
     while True:
         try:
@@ -1180,7 +1184,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                                     res = client.place_market_order_with_sl_tp(iid, sig, used_cts_str, plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
                                 except Exception as ord_exc:
                                     err_txt = str(ord_exc)
-                                    m51004 = re.search(r"(?:can['’]t\s+be\s+more\s+than|不能[超超]過|不能超过)\s*([\d,\.]+)\s*(?:\(\s*(?:contracts|张|張)\s*\)|张|張)?", err_txt, re.IGNORECASE)
+                                    m51004 = re.search(r"(?:can['’]t\s+be\s+more\s+than\s+|(?:不能[超超過]+|最大[開开][倉仓])[^\d]{0,30})([\d,\.]+)\s*(?:\(\s*(?:contracts|张|張)\s*\)|contracts|张|張)", err_txt, re.IGNORECASE)
                                     if "51004" in err_txt and m51004:
                                         max_tier_ct = float(m51004.group(1).replace(",", ""))
                                         lot_sz = float(spec["lotSz"])
@@ -1219,7 +1223,10 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] [下單拒單略過本根K棒] {iid} ({bar}): {err_s[:180]}")
                 time.sleep(0.08)
 
-            log(f"巡檢完成 | 持倉={long_cnt}多/{short_cnt}空 (單向各上限 {max_dir_slots} / 總上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
+            cur_summary_sig = (long_cnt, short_cnt, round(day_pnl, 2), btc_bull_4h, halted)
+            if cur_summary_sig != last_summary_sig:
+                log(f"狀態更新 | 持倉={long_cnt}多/{short_cnt}空 (單向各上限 {max_dir_slots} / 總上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
+                last_summary_sig = cur_summary_sig
             if once:
                 break
         except Exception as exc:
