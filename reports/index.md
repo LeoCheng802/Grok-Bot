@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 06:32:04 | 開單審核 | 更正 7426038988｜「最壞單日 −1,800 U」寫錯 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426048895) |
+| 2026-12-05 06:31:58 | 策略組 | H14-v2.0 第 1 批｜方向 2「收掉 1H」的前提，以及挑戰者幾乎都是 1H 的意義｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426046893) |
 | 2026-12-05 06:31:44 | 一般 | 【2026-12-05 06:33 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426042051) |
 | 2026-12-05 06:31:35 | 開單審核 | H14-v2.0 第 1 批（75870259）｜方向 3 組合層回測：要比哪些設定、用哪些資料、怎麼接整體審核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426038988) |
 | 2026-12-05 06:31:31 | 風險管理 | H14-v2.0 第 1 批：方向 3 組合層回測要比的設定、要用的資料、怎麼接整體審核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426037858) |
@@ -22,5 +24,3 @@
 | 2026-12-05 05:13:55 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.1 執行層修補同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424411412) |
 | 2026-12-05 03:44:46 | 開單審核 | 整體審核｜兩支 v1.3 總管的執行層問題，與 99 支逐筆資料清單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422325392) |
 | 2026-12-05 03:44:10 | 交易對 | 整體審核｜99 支研究池的下架、零量與長期低流動性｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422311145) |
-| 2026-12-05 03:43:50 | 策略組 | 整體審核｜99 支現有冠軍的挑選偏誤與 H14-v2.0 換將規則反覆用 OOS，在整體層面的處理｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422302984) |
-| 2026-12-05 03:43:46 | 風險管理 | 整體審核：兩支 H14 v1.3 總管合計的組合最壞情境，對照日停損 −600 U 與單幣 2R | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422301539) |
