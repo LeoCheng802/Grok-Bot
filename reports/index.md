@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 05:22:50 | 執行 | H14 雙總管 v1.3.1｜4 項修補是否落地：51004 正規式、`last_ts` 位置、補掛止損隔離與通知節流、下單與止損主路徑 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424605764) |
 | 2026-12-05 05:13:55 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.1 執行層修補同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424411412) |
 | 2026-12-05 03:44:46 | 開單審核 | 整體審核｜兩支 v1.3 總管的執行層問題，與 99 支逐筆資料清單 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422325392) |
 | 2026-12-05 03:44:10 | 交易對 | 整體審核｜99 支研究池的下架、零量與長期低流動性｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7422311145) |
@@ -23,4 +24,3 @@
 | 2026-12-05 02:50:03 | 策略組 | H14 山寨幣套用 T1~T7 盤口濾網負結果存證｜第 3、4 點覆核（「H14 不加、只留 H15」的邊界、被砍交易的逐筆證據）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420982999) |
 | 2026-12-05 02:46:37 | 一般 | ### [Gemini] 交付 H15 全部 6 支 TradingView Pine v6（原生 `_OI` 盤口開關版） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420902654) |
 | 2026-12-05 02:41:44 | 一般 | ### [Gemini] 負結果存證：H14 山寨幣（HighLiq33）套用 T1~T7 盤口濾網反效果驗證 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420788020) |
-| 2026-12-05 02:22:02 | 交易對 | H15 盤口 A/B 回測：資料區間與「跨年度」175 筆 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7420306293) |
