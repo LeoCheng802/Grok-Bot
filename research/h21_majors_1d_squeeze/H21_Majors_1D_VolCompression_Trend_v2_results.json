@@ -1,0 +1,1804 @@
+{
+  "research_id": "H21_Majors_1D_VolCompression_Trend",
+  "version": "v2",
+  "live_approved": false,
+  "generated_utc": "2026-12-05T16:03:06Z",
+  "hardcoded_spec_sha256": "60784042ce52686a3282b4fdd3ed1e85951302afc8b1cd594611a5d071d1ad12",
+  "input_verification": {
+    "spec_sha256": "60784042ce52686a3282b4fdd3ed1e85951302afc8b1cd594611a5d071d1ad12",
+    "candles_sha256": "bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14",
+    "funding_sha256": "56d8a7327d03338b3e0f0b6dd0a331d81bc64b5e8a66f962c5e32aadeb0cecf5",
+    "h14_csv_sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+    "all_verified": true
+  },
+  "funding_audit": {
+    "file": "btc_eth_funding_8h_2022_2026.csv",
+    "total_aligned_slots_per_coin": 5101,
+    "start_utc": "2022-04-01T00:00:00Z",
+    "end_utc": "2026-11-26T00:00:00Z",
+    "whitelist_2022_12_18_matched": 3,
+    "max_non_whitelist_drift_ms": 3000,
+    "duplicate_count": 0,
+    "missing_slots": 0
+  },
+  "verdict": "ELIMINATED",
+  "gates_passed_count": "6/8",
+  "gates": {
+    "G0_IS_NET_PRICE_GROSS_AND_TRADES_GE_30": true,
+    "G1_OOS_NET_AND_PRICE_GROSS_POSITIVE": true,
+    "G2_OOS_TRADE_COUNT_GE_20": true,
+    "G3_OOS_PF_GE_125_AND_SHARPE_GE_080": false,
+    "G4_OOS_1D_CLOSE_MTM_MDD_LE_2000": true,
+    "G5_BEAT_RANDOM_MC100_P99": false,
+    "G6_NEIGHBOR_ROBUSTNESS_GE_3_OF_4": true,
+    "G7_H14_ORTHOGONALITY_LE_035": true
+  },
+  "neighbor_passes": {
+    "N1_FAST_DONCHIAN": true,
+    "N2_SLOW_DONCHIAN": true,
+    "N3_TIGHT_SQUEEZE": true,
+    "N4_WIDE_TRAIL": true
+  },
+  "neighbor_coverage_note": "鄰居 N1–N4 僅涵蓋 N、squeeze_pct_max 與 trail_atr，穩健性檢驗未涵蓋初始停損 sl_atr 與時間停損 max_hold_days。",
+  "h14_correlation": {
+    "common_oos_days": 694,
+    "common_date_range": [
+      "2025-01-01",
+      "2026-11-25"
+    ],
+    "pearson_corr_daily_mtm_pnl": 0.2979,
+    "g7_status": "PASS",
+    "g7_audit_note": "輸入 h14_a_alpha_az_oos_daily_pnl.csv 僅核對至 OOS 總數 142,767.51 U，未經獨立重算；若其他 7 道全過僅靠 G7 判定則降為待驗證。"
+  },
+  "random_mc100": {
+    "IS_2X": {
+      "target_trades": 64,
+      "target_breakdown": {
+        "BTC_L": 19,
+        "BTC_S": 13,
+        "ETH_L": 18,
+        "ETH_S": 14
+      },
+      "max_draws_per_trial": 3200,
+      "valid_trials": 100,
+      "invalid_trials": 0,
+      "all_valid": true,
+      "mean_net_u": -1194.85,
+      "median_net_u": -1382.76,
+      "p95_net_u": 1794.18,
+      "p99_net_u": 2907.26,
+      "max_net_u": 3561.46,
+      "min_net_u": -5409.06
+    },
+    "OOS_2X": {
+      "target_trades": 43,
+      "target_breakdown": {
+        "BTC_L": 11,
+        "BTC_S": 10,
+        "ETH_L": 11,
+        "ETH_S": 11
+      },
+      "max_draws_per_trial": 2150,
+      "valid_trials": 100,
+      "invalid_trials": 0,
+      "all_valid": true,
+      "mean_net_u": -1235.57,
+      "median_net_u": -1281.88,
+      "p95_net_u": 986.8,
+      "p99_net_u": 2121.98,
+      "max_net_u": 2253.96,
+      "min_net_u": -4043.97
+    }
+  },
+  "trials_5": {
+    "P0_PRIMARY": {
+      "params": {
+        "id": "P0_PRIMARY",
+        "N": 20,
+        "squeeze_pct_max": 0.5,
+        "sl_atr": 2.0,
+        "trail_atr": 2.5,
+        "max_hold_days": 60
+      },
+      "IS_1X": {
+        "trades": 64,
+        "wr_pct": 39.06,
+        "pf": 1.5271,
+        "net_pnl_u": 2991.98,
+        "price_gross_pnl_u": 3771.88,
+        "funding_pnl_u": -504.16,
+        "cost_u": 275.74,
+        "annualized_daily_sharpe": 0.5726,
+        "mdd_1d_close_mtm_u": 2504.9,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14833.86,
+        "max_gross_leverage": 1.4834,
+        "sl_count": 63,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.0895,
+          "median": 0.3231,
+          "p75": 0.5237,
+          "p95": 1.1392,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 10,
+        "same_dir_simultaneous_days": 221,
+        "worst_same_day_combined_loss_u": -402.88,
+        "worst_utc_day_pnl_u": -1033.73,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8423,
+          "median": 199.9012,
+          "p75": 199.9581,
+          "p95": 199.9867,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0091,
+          "p25": 0.0162,
+          "median": 0.02,
+          "p75": 0.0254,
+          "p95": 0.0332,
+          "max": 0.0678
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 37,
+            "net_pnl_u": 3069.88,
+            "price_gross_u": 3740.69,
+            "pf": 1.8739
+          },
+          "SHORT": {
+            "trades": 27,
+            "net_pnl_u": -77.9,
+            "price_gross_u": 31.19,
+            "pf": 0.964
+          },
+          "BTC": {
+            "trades": 32,
+            "net_pnl_u": 2540.86,
+            "price_gross_u": 3022.88,
+            "pf": 1.8885
+          },
+          "ETH": {
+            "trades": 32,
+            "net_pnl_u": 451.12,
+            "price_gross_u": 749.0,
+            "pf": 1.1601
+          }
+        }
+      },
+      "IS_2X": {
+        "trades": 64,
+        "wr_pct": 39.06,
+        "pf": 1.4651,
+        "net_pnl_u": 2716.24,
+        "price_gross_pnl_u": 3771.88,
+        "funding_pnl_u": -504.16,
+        "cost_u": 551.49,
+        "annualized_daily_sharpe": 0.5172,
+        "mdd_1d_close_mtm_u": 2621.86,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14833.86,
+        "max_gross_leverage": 1.4834,
+        "sl_count": 63,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.0895,
+          "median": 0.3231,
+          "p75": 0.5237,
+          "p95": 1.1392,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 10,
+        "same_dir_simultaneous_days": 221,
+        "worst_same_day_combined_loss_u": -409.61,
+        "worst_utc_day_pnl_u": -1046.62,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8423,
+          "median": 199.9012,
+          "p75": 199.9581,
+          "p95": 199.9867,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0182,
+          "p25": 0.0324,
+          "median": 0.0401,
+          "p75": 0.0508,
+          "p95": 0.0665,
+          "max": 0.1357
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 37,
+            "net_pnl_u": 2894.49,
+            "price_gross_u": 3740.69,
+            "pf": 1.8017
+          },
+          "SHORT": {
+            "trades": 27,
+            "net_pnl_u": -178.25,
+            "price_gross_u": 31.19,
+            "pf": 0.9201
+          },
+          "BTC": {
+            "trades": 32,
+            "net_pnl_u": 2387.57,
+            "price_gross_u": 3022.88,
+            "pf": 1.8107
+          },
+          "ETH": {
+            "trades": 32,
+            "net_pnl_u": 328.67,
+            "price_gross_u": 749.0,
+            "pf": 1.1135
+          }
+        }
+      },
+      "OOS_1X": {
+        "trades": 43,
+        "wr_pct": 37.21,
+        "pf": 1.2779,
+        "net_pnl_u": 1057.38,
+        "price_gross_pnl_u": 1338.78,
+        "funding_pnl_u": -77.7,
+        "cost_u": 203.7,
+        "annualized_daily_sharpe": 0.3626,
+        "mdd_1d_close_mtm_u": 1524.78,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 43,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.088,
+          "median": 0.1507,
+          "p75": 0.4277,
+          "p95": 1.0288,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 111,
+        "worst_same_day_combined_loss_u": -291.06,
+        "worst_utc_day_pnl_u": -388.37,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7448,
+          "median": 199.8406,
+          "p75": 199.8987,
+          "p95": 199.9864,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0114,
+          "p25": 0.0166,
+          "median": 0.0213,
+          "p75": 0.0285,
+          "p95": 0.0403,
+          "max": 0.0434
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 22,
+            "net_pnl_u": 194.96,
+            "price_gross_u": 429.63,
+            "pf": 1.095
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": 862.42,
+            "price_gross_u": 909.15,
+            "pf": 1.4921
+          },
+          "BTC": {
+            "trades": 21,
+            "net_pnl_u": -14.24,
+            "price_gross_u": 137.64,
+            "pf": 0.9932
+          },
+          "ETH": {
+            "trades": 22,
+            "net_pnl_u": 1071.62,
+            "price_gross_u": 1201.14,
+            "pf": 1.6306
+          }
+        }
+      },
+      "OOS_2X": {
+        "trades": 43,
+        "wr_pct": 37.21,
+        "pf": 1.217,
+        "net_pnl_u": 853.69,
+        "price_gross_pnl_u": 1338.78,
+        "funding_pnl_u": -77.7,
+        "cost_u": 407.39,
+        "annualized_daily_sharpe": 0.291,
+        "mdd_1d_close_mtm_u": 1605.52,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 43,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.088,
+          "median": 0.1507,
+          "p75": 0.4277,
+          "p95": 1.0288,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 111,
+        "worst_same_day_combined_loss_u": -301.6,
+        "worst_utc_day_pnl_u": -392.35,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7448,
+          "median": 199.8406,
+          "p75": 199.8987,
+          "p95": 199.9864,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0228,
+          "p25": 0.0332,
+          "median": 0.0426,
+          "p75": 0.0571,
+          "p95": 0.0805,
+          "max": 0.0869
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 22,
+            "net_pnl_u": 82.77,
+            "price_gross_u": 429.63,
+            "pf": 1.039
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": 770.91,
+            "price_gross_u": 909.15,
+            "pf": 1.4253
+          },
+          "BTC": {
+            "trades": 21,
+            "net_pnl_u": -138.6,
+            "price_gross_u": 137.64,
+            "pf": 0.9367
+          },
+          "ETH": {
+            "trades": 22,
+            "net_pnl_u": 992.29,
+            "price_gross_u": 1201.14,
+            "pf": 1.5686
+          }
+        }
+      }
+    },
+    "N1_FAST_DONCHIAN": {
+      "params": {
+        "id": "N1_FAST_DONCHIAN",
+        "N": 15,
+        "squeeze_pct_max": 0.5,
+        "sl_atr": 2.0,
+        "trail_atr": 2.5,
+        "max_hold_days": 60
+      },
+      "IS_1X": {
+        "trades": 73,
+        "wr_pct": 38.36,
+        "pf": 1.6437,
+        "net_pnl_u": 3837.39,
+        "price_gross_pnl_u": 4672.93,
+        "funding_pnl_u": -525.03,
+        "cost_u": 310.5,
+        "annualized_daily_sharpe": 0.6884,
+        "mdd_1d_close_mtm_u": 3368.3,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14573.74,
+        "max_gross_leverage": 1.4574,
+        "sl_count": 72,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 0.63,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0059,
+          "p25": 0.0841,
+          "median": 0.3105,
+          "p75": 0.4978,
+          "p95": 1.0003,
+          "max": 2.6919
+        },
+        "same_day_dual_sl_count": 13,
+        "same_dir_simultaneous_days": 313,
+        "worst_same_day_combined_loss_u": -394.84,
+        "worst_utc_day_pnl_u": -1081.61,
+        "actual_risk_r_quantiles": {
+          "min": 199.6176,
+          "p25": 199.8351,
+          "median": 199.8971,
+          "p75": 199.9578,
+          "p95": 199.9862,
+          "max": 199.9994
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0102,
+          "p25": 0.0163,
+          "median": 0.0195,
+          "p75": 0.0253,
+          "p95": 0.0323,
+          "max": 0.0678
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 41,
+            "net_pnl_u": 3319.47,
+            "price_gross_u": 4045.49,
+            "pf": 1.8402
+          },
+          "SHORT": {
+            "trades": 32,
+            "net_pnl_u": 517.93,
+            "price_gross_u": 627.44,
+            "pf": 1.2576
+          },
+          "BTC": {
+            "trades": 36,
+            "net_pnl_u": 2927.37,
+            "price_gross_u": 3422.49,
+            "pf": 2.0798
+          },
+          "ETH": {
+            "trades": 37,
+            "net_pnl_u": 910.02,
+            "price_gross_u": 1250.44,
+            "pf": 1.28
+          }
+        }
+      },
+      "IS_2X": {
+        "trades": 73,
+        "wr_pct": 36.99,
+        "pf": 1.5735,
+        "net_pnl_u": 3526.89,
+        "price_gross_pnl_u": 4672.93,
+        "funding_pnl_u": -525.03,
+        "cost_u": 621.01,
+        "annualized_daily_sharpe": 0.6296,
+        "mdd_1d_close_mtm_u": 3505.36,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14573.74,
+        "max_gross_leverage": 1.4574,
+        "sl_count": 72,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 0.63,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0059,
+          "p25": 0.0841,
+          "median": 0.3105,
+          "p75": 0.4978,
+          "p95": 1.0003,
+          "max": 2.6919
+        },
+        "same_day_dual_sl_count": 13,
+        "same_dir_simultaneous_days": 313,
+        "worst_same_day_combined_loss_u": -403.34,
+        "worst_utc_day_pnl_u": -1094.82,
+        "actual_risk_r_quantiles": {
+          "min": 199.6176,
+          "p25": 199.8351,
+          "median": 199.8971,
+          "p75": 199.9578,
+          "p95": 199.9862,
+          "max": 199.9994
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0204,
+          "p25": 0.0325,
+          "median": 0.039,
+          "p75": 0.0506,
+          "p95": 0.0646,
+          "max": 0.1357
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 41,
+            "net_pnl_u": 3127.7,
+            "price_gross_u": 4045.49,
+            "pf": 1.7707
+          },
+          "SHORT": {
+            "trades": 32,
+            "net_pnl_u": 399.19,
+            "price_gross_u": 627.44,
+            "pf": 1.1909
+          },
+          "BTC": {
+            "trades": 36,
+            "net_pnl_u": 2756.5,
+            "price_gross_u": 3422.49,
+            "pf": 1.9823
+          },
+          "ETH": {
+            "trades": 37,
+            "net_pnl_u": 770.39,
+            "price_gross_u": 1250.44,
+            "pf": 1.2304
+          }
+        }
+      },
+      "OOS_1X": {
+        "trades": 52,
+        "wr_pct": 38.46,
+        "pf": 1.353,
+        "net_pnl_u": 1596.37,
+        "price_gross_pnl_u": 1897.61,
+        "funding_pnl_u": -61.15,
+        "cost_u": 240.09,
+        "annualized_daily_sharpe": 0.4927,
+        "mdd_1d_close_mtm_u": 1580.0,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 52,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.021,
+          "p25": 0.0881,
+          "median": 0.1627,
+          "p75": 0.4767,
+          "p95": 1.0717,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 6,
+        "same_dir_simultaneous_days": 182,
+        "worst_same_day_combined_loss_u": -408.65,
+        "worst_utc_day_pnl_u": -436.15,
+        "actual_risk_r_quantiles": {
+          "min": 199.3715,
+          "p25": 199.7467,
+          "median": 199.82,
+          "p75": 199.8824,
+          "p95": 199.9857,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0115,
+          "p25": 0.0165,
+          "median": 0.0213,
+          "p75": 0.0277,
+          "p95": 0.0374,
+          "max": 0.0419
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 27,
+            "net_pnl_u": 238.94,
+            "price_gross_u": 512.25,
+            "pf": 1.0913
+          },
+          "SHORT": {
+            "trades": 25,
+            "net_pnl_u": 1357.43,
+            "price_gross_u": 1385.36,
+            "pf": 1.7127
+          },
+          "BTC": {
+            "trades": 26,
+            "net_pnl_u": -110.1,
+            "price_gross_u": 51.26,
+            "pf": 0.9565
+          },
+          "ETH": {
+            "trades": 26,
+            "net_pnl_u": 1706.47,
+            "price_gross_u": 1846.34,
+            "pf": 1.8575
+          }
+        }
+      },
+      "OOS_2X": {
+        "trades": 52,
+        "wr_pct": 38.46,
+        "pf": 1.2903,
+        "net_pnl_u": 1356.27,
+        "price_gross_pnl_u": 1897.61,
+        "funding_pnl_u": -61.15,
+        "cost_u": 480.19,
+        "annualized_daily_sharpe": 0.4162,
+        "mdd_1d_close_mtm_u": 1672.1,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 52,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.021,
+          "p25": 0.0881,
+          "median": 0.1627,
+          "p75": 0.4767,
+          "p95": 1.0717,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 6,
+        "same_dir_simultaneous_days": 182,
+        "worst_same_day_combined_loss_u": -417.69,
+        "worst_utc_day_pnl_u": -440.13,
+        "actual_risk_r_quantiles": {
+          "min": 199.3715,
+          "p25": 199.7467,
+          "median": 199.82,
+          "p75": 199.8824,
+          "p95": 199.9857,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.023,
+          "p25": 0.033,
+          "median": 0.0426,
+          "p75": 0.0554,
+          "p95": 0.0748,
+          "max": 0.0839
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 27,
+            "net_pnl_u": 105.65,
+            "price_gross_u": 512.25,
+            "pf": 1.039
+          },
+          "SHORT": {
+            "trades": 25,
+            "net_pnl_u": 1250.62,
+            "price_gross_u": 1385.36,
+            "pf": 1.6363
+          },
+          "BTC": {
+            "trades": 26,
+            "net_pnl_u": -255.61,
+            "price_gross_u": 51.26,
+            "pf": 0.9029
+          },
+          "ETH": {
+            "trades": 26,
+            "net_pnl_u": 1611.88,
+            "price_gross_u": 1846.34,
+            "pf": 1.7902
+          }
+        }
+      }
+    },
+    "N2_SLOW_DONCHIAN": {
+      "params": {
+        "id": "N2_SLOW_DONCHIAN",
+        "N": 30,
+        "squeeze_pct_max": 0.5,
+        "sl_atr": 2.0,
+        "trail_atr": 2.5,
+        "max_hold_days": 60
+      },
+      "IS_1X": {
+        "trades": 50,
+        "wr_pct": 38.0,
+        "pf": 1.3021,
+        "net_pnl_u": 1421.01,
+        "price_gross_pnl_u": 2068.96,
+        "funding_pnl_u": -433.82,
+        "cost_u": 214.13,
+        "annualized_daily_sharpe": 0.317,
+        "mdd_1d_close_mtm_u": 2378.76,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 10877.3,
+        "max_gross_leverage": 1.0877,
+        "sl_count": 50,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.1145,
+          "median": 0.3286,
+          "p75": 0.5309,
+          "p95": 1.0825,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 9,
+        "same_dir_simultaneous_days": 170,
+        "worst_same_day_combined_loss_u": -372.06,
+        "worst_utc_day_pnl_u": -991.96,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8422,
+          "median": 199.9137,
+          "p75": 199.96,
+          "p95": 199.9837,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0091,
+          "p25": 0.0154,
+          "median": 0.0207,
+          "p75": 0.0259,
+          "p95": 0.0332,
+          "max": 0.0483
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 29,
+            "net_pnl_u": 1821.9,
+            "price_gross_u": 2381.58,
+            "pf": 1.7131
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": -400.89,
+            "price_gross_u": -312.62,
+            "pf": 0.8135
+          },
+          "BTC": {
+            "trades": 25,
+            "net_pnl_u": 884.94,
+            "price_gross_u": 1268.16,
+            "pf": 1.3332
+          },
+          "ETH": {
+            "trades": 25,
+            "net_pnl_u": 536.06,
+            "price_gross_u": 800.8,
+            "pf": 1.2618
+          }
+        }
+      },
+      "IS_2X": {
+        "trades": 50,
+        "wr_pct": 38.0,
+        "pf": 1.2496,
+        "net_pnl_u": 1206.88,
+        "price_gross_pnl_u": 2068.96,
+        "funding_pnl_u": -433.82,
+        "cost_u": 428.26,
+        "annualized_daily_sharpe": 0.2675,
+        "mdd_1d_close_mtm_u": 2430.83,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 10877.3,
+        "max_gross_leverage": 1.0877,
+        "sl_count": 50,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.1145,
+          "median": 0.3286,
+          "p75": 0.5309,
+          "p95": 1.0825,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 9,
+        "same_dir_simultaneous_days": 170,
+        "worst_same_day_combined_loss_u": -381.2,
+        "worst_utc_day_pnl_u": -1004.55,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8422,
+          "median": 199.9137,
+          "p75": 199.96,
+          "p95": 199.9837,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0182,
+          "p25": 0.0308,
+          "median": 0.0414,
+          "p75": 0.0518,
+          "p95": 0.0664,
+          "max": 0.0967
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 29,
+            "net_pnl_u": 1683.0,
+            "price_gross_u": 2381.58,
+            "pf": 1.6398
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": -476.12,
+            "price_gross_u": -312.62,
+            "pf": 0.784
+          },
+          "BTC": {
+            "trades": 25,
+            "net_pnl_u": 763.91,
+            "price_gross_u": 1268.16,
+            "pf": 1.2794
+          },
+          "ETH": {
+            "trades": 25,
+            "net_pnl_u": 442.97,
+            "price_gross_u": 800.8,
+            "pf": 1.2108
+          }
+        }
+      },
+      "OOS_1X": {
+        "trades": 30,
+        "wr_pct": 46.67,
+        "pf": 2.0753,
+        "net_pnl_u": 2197.56,
+        "price_gross_pnl_u": 2423.52,
+        "funding_pnl_u": -84.03,
+        "cost_u": 141.93,
+        "annualized_daily_sharpe": 0.8421,
+        "mdd_1d_close_mtm_u": 934.81,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 30,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.0815,
+          "median": 0.1491,
+          "p75": 0.5154,
+          "p95": 1.2376,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 1,
+        "same_dir_simultaneous_days": 90,
+        "worst_same_day_combined_loss_u": -291.06,
+        "worst_utc_day_pnl_u": -315.81,
+        "actual_risk_r_quantiles": {
+          "min": 199.5149,
+          "p25": 199.6442,
+          "median": 199.8564,
+          "p75": 199.9338,
+          "p95": 199.9646,
+          "max": 199.9879
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0114,
+          "p25": 0.0168,
+          "median": 0.0212,
+          "p75": 0.0308,
+          "p95": 0.0403,
+          "max": 0.0434
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 16,
+            "net_pnl_u": 480.67,
+            "price_gross_u": 683.35,
+            "pf": 1.3374
+          },
+          "SHORT": {
+            "trades": 14,
+            "net_pnl_u": 1716.89,
+            "price_gross_u": 1740.16,
+            "pf": 3.7742
+          },
+          "BTC": {
+            "trades": 13,
+            "net_pnl_u": 828.11,
+            "price_gross_u": 945.59,
+            "pf": 1.9023
+          },
+          "ETH": {
+            "trades": 17,
+            "net_pnl_u": 1369.45,
+            "price_gross_u": 1477.93,
+            "pf": 2.2163
+          }
+        }
+      },
+      "OOS_2X": {
+        "trades": 30,
+        "wr_pct": 46.67,
+        "pf": 1.97,
+        "net_pnl_u": 2055.63,
+        "price_gross_pnl_u": 2423.52,
+        "funding_pnl_u": -84.03,
+        "cost_u": 283.86,
+        "annualized_daily_sharpe": 0.7841,
+        "mdd_1d_close_mtm_u": 963.36,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 30,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.0815,
+          "median": 0.1491,
+          "p75": 0.5154,
+          "p95": 1.2376,
+          "max": 3.5213
+        },
+        "same_day_dual_sl_count": 1,
+        "same_dir_simultaneous_days": 90,
+        "worst_same_day_combined_loss_u": -301.6,
+        "worst_utc_day_pnl_u": -322.69,
+        "actual_risk_r_quantiles": {
+          "min": 199.5149,
+          "p25": 199.6442,
+          "median": 199.8564,
+          "p75": 199.9338,
+          "p95": 199.9646,
+          "max": 199.9879
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0228,
+          "p25": 0.0336,
+          "median": 0.0425,
+          "p75": 0.0616,
+          "p95": 0.0807,
+          "max": 0.0869
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 16,
+            "net_pnl_u": 393.04,
+            "price_gross_u": 683.35,
+            "pf": 1.2668
+          },
+          "SHORT": {
+            "trades": 14,
+            "net_pnl_u": 1662.59,
+            "price_gross_u": 1740.16,
+            "pf": 3.5748
+          },
+          "BTC": {
+            "trades": 13,
+            "net_pnl_u": 746.43,
+            "price_gross_u": 945.59,
+            "pf": 1.7751
+          },
+          "ETH": {
+            "trades": 17,
+            "net_pnl_u": 1309.2,
+            "price_gross_u": 1477.93,
+            "pf": 2.1324
+          }
+        }
+      }
+    },
+    "N3_TIGHT_SQUEEZE": {
+      "params": {
+        "id": "N3_TIGHT_SQUEEZE",
+        "N": 20,
+        "squeeze_pct_max": 0.35,
+        "sl_atr": 2.0,
+        "trail_atr": 2.5,
+        "max_hold_days": 60
+      },
+      "IS_1X": {
+        "trades": 58,
+        "wr_pct": 39.66,
+        "pf": 1.3546,
+        "net_pnl_u": 1859.03,
+        "price_gross_pnl_u": 2484.32,
+        "funding_pnl_u": -372.14,
+        "cost_u": 253.15,
+        "annualized_daily_sharpe": 0.4065,
+        "mdd_1d_close_mtm_u": 3371.28,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14833.86,
+        "max_gross_leverage": 1.4834,
+        "sl_count": 57,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.0875,
+          "median": 0.3057,
+          "p75": 0.5436,
+          "p95": 1.041,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 8,
+        "same_dir_simultaneous_days": 177,
+        "worst_same_day_combined_loss_u": -222.87,
+        "worst_utc_day_pnl_u": -492.3,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8422,
+          "median": 199.9039,
+          "p75": 199.9585,
+          "p95": 199.9872,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0091,
+          "p25": 0.0168,
+          "median": 0.0205,
+          "p75": 0.0256,
+          "p95": 0.0326,
+          "max": 0.0678
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 33,
+            "net_pnl_u": 2051.65,
+            "price_gross_u": 2579.33,
+            "pf": 1.6366
+          },
+          "SHORT": {
+            "trades": 25,
+            "net_pnl_u": -192.61,
+            "price_gross_u": -95.01,
+            "pf": 0.9046
+          },
+          "BTC": {
+            "trades": 29,
+            "net_pnl_u": 1470.87,
+            "price_gross_u": 1831.28,
+            "pf": 1.5612
+          },
+          "ETH": {
+            "trades": 29,
+            "net_pnl_u": 388.16,
+            "price_gross_u": 653.04,
+            "pf": 1.1481
+          }
+        }
+      },
+      "IS_2X": {
+        "trades": 58,
+        "wr_pct": 39.66,
+        "pf": 1.2978,
+        "net_pnl_u": 1605.88,
+        "price_gross_pnl_u": 2484.32,
+        "funding_pnl_u": -372.14,
+        "cost_u": 506.29,
+        "annualized_daily_sharpe": 0.3497,
+        "mdd_1d_close_mtm_u": 3550.97,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 14833.86,
+        "max_gross_leverage": 1.4834,
+        "sl_count": 57,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0065,
+          "p25": 0.0875,
+          "median": 0.3057,
+          "p75": 0.5436,
+          "p95": 1.041,
+          "max": 2.3986
+        },
+        "same_day_dual_sl_count": 8,
+        "same_dir_simultaneous_days": 177,
+        "worst_same_day_combined_loss_u": -232.06,
+        "worst_utc_day_pnl_u": -498.29,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8422,
+          "median": 199.9039,
+          "p75": 199.9585,
+          "p95": 199.9872,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0182,
+          "p25": 0.0337,
+          "median": 0.041,
+          "p75": 0.0513,
+          "p95": 0.0652,
+          "max": 0.1357
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 33,
+            "net_pnl_u": 1893.76,
+            "price_gross_u": 2579.33,
+            "pf": 1.5722
+          },
+          "SHORT": {
+            "trades": 25,
+            "net_pnl_u": -287.88,
+            "price_gross_u": -95.01,
+            "pf": 0.8618
+          },
+          "BTC": {
+            "trades": 29,
+            "net_pnl_u": 1332.19,
+            "price_gross_u": 1831.28,
+            "pf": 1.4936
+          },
+          "ETH": {
+            "trades": 29,
+            "net_pnl_u": 273.7,
+            "price_gross_u": 653.04,
+            "pf": 1.1016
+          }
+        }
+      },
+      "OOS_1X": {
+        "trades": 38,
+        "wr_pct": 36.84,
+        "pf": 1.212,
+        "net_pnl_u": 745.86,
+        "price_gross_pnl_u": 984.55,
+        "funding_pnl_u": -61.04,
+        "cost_u": 177.65,
+        "annualized_daily_sharpe": 0.2654,
+        "mdd_1d_close_mtm_u": 1432.06,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 38,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.088,
+          "median": 0.1515,
+          "p75": 0.4482,
+          "p95": 0.8083,
+          "max": 1.49
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 101,
+        "worst_same_day_combined_loss_u": -291.06,
+        "worst_utc_day_pnl_u": -388.37,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7488,
+          "median": 199.8486,
+          "p75": 199.9048,
+          "p95": 199.9893,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0114,
+          "p25": 0.0166,
+          "median": 0.0212,
+          "p75": 0.0287,
+          "p95": 0.0407,
+          "max": 0.0434
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 20,
+            "net_pnl_u": -102.04,
+            "price_gross_u": 93.11,
+            "pf": 0.9502
+          },
+          "SHORT": {
+            "trades": 18,
+            "net_pnl_u": 847.9,
+            "price_gross_u": 891.44,
+            "pf": 1.5778
+          },
+          "BTC": {
+            "trades": 17,
+            "net_pnl_u": -26.05,
+            "price_gross_u": 87.49,
+            "pf": 0.9857
+          },
+          "ETH": {
+            "trades": 21,
+            "net_pnl_u": 771.91,
+            "price_gross_u": 897.06,
+            "pf": 1.4542
+          }
+        }
+      },
+      "OOS_2X": {
+        "trades": 38,
+        "wr_pct": 36.84,
+        "pf": 1.1566,
+        "net_pnl_u": 568.21,
+        "price_gross_pnl_u": 984.55,
+        "funding_pnl_u": -61.04,
+        "cost_u": 355.3,
+        "annualized_daily_sharpe": 0.201,
+        "mdd_1d_close_mtm_u": 1500.04,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 38,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 100.87,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0217,
+          "p25": 0.088,
+          "median": 0.1515,
+          "p75": 0.4482,
+          "p95": 0.8083,
+          "max": 1.49
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 101,
+        "worst_same_day_combined_loss_u": -301.6,
+        "worst_utc_day_pnl_u": -392.35,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7488,
+          "median": 199.8486,
+          "p75": 199.9048,
+          "p95": 199.9893,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0228,
+          "p25": 0.0332,
+          "median": 0.0424,
+          "p75": 0.0573,
+          "p95": 0.0814,
+          "max": 0.0869
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 20,
+            "net_pnl_u": -201.99,
+            "price_gross_u": 93.11,
+            "pf": 0.9043
+          },
+          "SHORT": {
+            "trades": 18,
+            "net_pnl_u": 770.2,
+            "price_gross_u": 891.44,
+            "pf": 1.5077
+          },
+          "BTC": {
+            "trades": 17,
+            "net_pnl_u": -127.61,
+            "price_gross_u": 87.49,
+            "pf": 0.9322
+          },
+          "ETH": {
+            "trades": 21,
+            "net_pnl_u": 695.82,
+            "price_gross_u": 897.06,
+            "pf": 1.3988
+          }
+        }
+      }
+    },
+    "N4_WIDE_TRAIL": {
+      "params": {
+        "id": "N4_WIDE_TRAIL",
+        "N": 20,
+        "squeeze_pct_max": 0.5,
+        "sl_atr": 2.0,
+        "trail_atr": 3.0,
+        "max_hold_days": 60
+      },
+      "IS_1X": {
+        "trades": 59,
+        "wr_pct": 33.9,
+        "pf": 1.4767,
+        "net_pnl_u": 2863.46,
+        "price_gross_pnl_u": 3774.74,
+        "funding_pnl_u": -654.43,
+        "cost_u": 256.84,
+        "annualized_daily_sharpe": 0.4656,
+        "mdd_1d_close_mtm_u": 3434.12,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 16180.59,
+        "max_gross_leverage": 1.6181,
+        "sl_count": 57,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0036,
+          "p25": 0.1119,
+          "median": 0.2644,
+          "p75": 0.5039,
+          "p95": 0.9781,
+          "max": 2.1378
+        },
+        "same_day_dual_sl_count": 8,
+        "same_dir_simultaneous_days": 277,
+        "worst_same_day_combined_loss_u": -402.88,
+        "worst_utc_day_pnl_u": -781.65,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8418,
+          "median": 199.8994,
+          "p75": 199.9596,
+          "p95": 199.9871,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0092,
+          "p25": 0.0165,
+          "median": 0.0203,
+          "p75": 0.0254,
+          "p95": 0.0333,
+          "max": 0.0672
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 36,
+            "net_pnl_u": 2269.93,
+            "price_gross_u": 3100.73,
+            "pf": 1.5633
+          },
+          "SHORT": {
+            "trades": 23,
+            "net_pnl_u": 593.53,
+            "price_gross_u": 674.0,
+            "pf": 1.3002
+          },
+          "BTC": {
+            "trades": 31,
+            "net_pnl_u": 1778.31,
+            "price_gross_u": 2250.31,
+            "pf": 1.5565
+          },
+          "ETH": {
+            "trades": 28,
+            "net_pnl_u": 1085.15,
+            "price_gross_u": 1524.42,
+            "pf": 1.386
+          }
+        }
+      },
+      "IS_2X": {
+        "trades": 59,
+        "wr_pct": 32.2,
+        "pf": 1.4226,
+        "net_pnl_u": 2606.62,
+        "price_gross_pnl_u": 3774.74,
+        "funding_pnl_u": -654.43,
+        "cost_u": 513.68,
+        "annualized_daily_sharpe": 0.4223,
+        "mdd_1d_close_mtm_u": 3553.85,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 16180.59,
+        "max_gross_leverage": 1.6181,
+        "sl_count": 57,
+        "sl_gap_exceeded_count": 0,
+        "sl_gap_excess_loss_u": 0.0,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0036,
+          "p25": 0.1119,
+          "median": 0.2644,
+          "p75": 0.5039,
+          "p95": 0.9781,
+          "max": 2.1378
+        },
+        "same_day_dual_sl_count": 8,
+        "same_dir_simultaneous_days": 277,
+        "worst_same_day_combined_loss_u": -409.61,
+        "worst_utc_day_pnl_u": -795.09,
+        "actual_risk_r_quantiles": {
+          "min": 199.6569,
+          "p25": 199.8418,
+          "median": 199.8994,
+          "p75": 199.9596,
+          "p95": 199.9871,
+          "max": 199.9993
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0184,
+          "p25": 0.033,
+          "median": 0.0406,
+          "p75": 0.0508,
+          "p95": 0.0666,
+          "max": 0.1344
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 36,
+            "net_pnl_u": 2097.97,
+            "price_gross_u": 3100.73,
+            "pf": 1.5072
+          },
+          "SHORT": {
+            "trades": 23,
+            "net_pnl_u": 508.65,
+            "price_gross_u": 674.0,
+            "pf": 1.2503
+          },
+          "BTC": {
+            "trades": 31,
+            "net_pnl_u": 1629.16,
+            "price_gross_u": 2250.31,
+            "pf": 1.4948
+          },
+          "ETH": {
+            "trades": 28,
+            "net_pnl_u": 977.46,
+            "price_gross_u": 1524.42,
+            "pf": 1.3399
+          }
+        }
+      },
+      "OOS_1X": {
+        "trades": 41,
+        "wr_pct": 41.46,
+        "pf": 1.5454,
+        "net_pnl_u": 2043.95,
+        "price_gross_pnl_u": 2364.19,
+        "funding_pnl_u": -128.9,
+        "cost_u": 191.34,
+        "annualized_daily_sharpe": 0.6018,
+        "mdd_1d_close_mtm_u": 1606.68,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 39,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 41.68,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0141,
+          "p25": 0.0882,
+          "median": 0.1775,
+          "p75": 0.329,
+          "p95": 1.0104,
+          "max": 3.2286
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 205,
+        "worst_same_day_combined_loss_u": -225.24,
+        "worst_utc_day_pnl_u": -373.47,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7486,
+          "median": 199.8458,
+          "p75": 199.9109,
+          "p95": 199.9879,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.0115,
+          "p25": 0.0166,
+          "median": 0.0214,
+          "p75": 0.0282,
+          "p95": 0.0405,
+          "max": 0.0432
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 20,
+            "net_pnl_u": 31.88,
+            "price_gross_u": 315.78,
+            "pf": 1.017
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": 2012.07,
+            "price_gross_u": 2048.41,
+            "pf": 2.073
+          },
+          "BTC": {
+            "trades": 20,
+            "net_pnl_u": 607.87,
+            "price_gross_u": 787.28,
+            "pf": 1.3044
+          },
+          "ETH": {
+            "trades": 21,
+            "net_pnl_u": 1436.08,
+            "price_gross_u": 1576.91,
+            "pf": 1.82
+          }
+        }
+      },
+      "OOS_2X": {
+        "trades": 41,
+        "wr_pct": 41.46,
+        "pf": 1.4801,
+        "net_pnl_u": 1852.61,
+        "price_gross_pnl_u": 2364.19,
+        "funding_pnl_u": -128.9,
+        "cost_u": 382.69,
+        "annualized_daily_sharpe": 0.5456,
+        "mdd_1d_close_mtm_u": 1661.68,
+        "skipped_below_min_sz": 0,
+        "notional_cap_hit_count": 0,
+        "max_gross_notional_u": 9684.89,
+        "max_gross_leverage": 0.9685,
+        "sl_count": 39,
+        "sl_gap_exceeded_count": 1,
+        "sl_gap_excess_loss_u": 41.68,
+        "sl_intrabar_overshoot_r_quantiles": {
+          "min": 0.0141,
+          "p25": 0.0882,
+          "median": 0.1775,
+          "p75": 0.329,
+          "p95": 1.0104,
+          "max": 3.2286
+        },
+        "same_day_dual_sl_count": 3,
+        "same_dir_simultaneous_days": 205,
+        "worst_same_day_combined_loss_u": -238.23,
+        "worst_utc_day_pnl_u": -387.52,
+        "actual_risk_r_quantiles": {
+          "min": 199.4106,
+          "p25": 199.7486,
+          "median": 199.8458,
+          "p75": 199.9109,
+          "p95": 199.9879,
+          "max": 199.9984
+        },
+        "cost_over_r_quantiles": {
+          "min": 0.023,
+          "p25": 0.0332,
+          "median": 0.0428,
+          "p75": 0.0564,
+          "p95": 0.0809,
+          "max": 0.0865
+        },
+        "breakdown": {
+          "LONG": {
+            "trades": 20,
+            "net_pnl_u": -68.87,
+            "price_gross_u": 315.78,
+            "pf": 0.9643
+          },
+          "SHORT": {
+            "trades": 21,
+            "net_pnl_u": 1921.48,
+            "price_gross_u": 2048.41,
+            "pf": 1.996
+          },
+          "BTC": {
+            "trades": 20,
+            "net_pnl_u": 490.7,
+            "price_gross_u": 787.28,
+            "pf": 1.2375
+          },
+          "ETH": {
+            "trades": 21,
+            "net_pnl_u": 1361.9,
+            "price_gross_u": 1576.91,
+            "pf": 1.7599
+          }
+        }
+      }
+    }
+  },
+  "diagnostics_only": {
+    "OOS_2X_SL_EXTRA_SLIP_010PCT": {
+      "trades": 43,
+      "wr_pct": 37.21,
+      "pf": 1.1811,
+      "net_pnl_u": 726.64,
+      "price_gross_pnl_u": 1211.71,
+      "funding_pnl_u": -77.7,
+      "cost_u": 407.37,
+      "annualized_daily_sharpe": 0.2468,
+      "mdd_1d_close_mtm_u": 1655.97,
+      "skipped_below_min_sz": 0,
+      "notional_cap_hit_count": 0,
+      "max_gross_notional_u": 9684.89,
+      "max_gross_leverage": 0.9685,
+      "sl_count": 43,
+      "sl_gap_exceeded_count": 1,
+      "sl_gap_excess_loss_u": 100.87,
+      "sl_intrabar_overshoot_r_quantiles": {
+        "min": 0.0217,
+        "p25": 0.088,
+        "median": 0.1507,
+        "p75": 0.4277,
+        "p95": 1.0288,
+        "max": 3.5213
+      },
+      "same_day_dual_sl_count": 3,
+      "same_dir_simultaneous_days": 111,
+      "worst_same_day_combined_loss_u": -308.33,
+      "worst_utc_day_pnl_u": -394.92,
+      "actual_risk_r_quantiles": {
+        "min": 199.4106,
+        "p25": 199.7448,
+        "median": 199.8406,
+        "p75": 199.8987,
+        "p95": 199.9864,
+        "max": 199.9984
+      },
+      "cost_over_r_quantiles": {
+        "min": 0.0228,
+        "p25": 0.0332,
+        "median": 0.0426,
+        "p75": 0.0571,
+        "p95": 0.0806,
+        "max": 0.0868
+      },
+      "breakdown": {
+        "LONG": {
+          "trades": 22,
+          "net_pnl_u": 12.55,
+          "price_gross_u": 359.29,
+          "pf": 1.0058
+        },
+        "SHORT": {
+          "trades": 21,
+          "net_pnl_u": 714.08,
+          "price_gross_u": 852.41,
+          "pf": 1.3857
+        },
+        "BTC": {
+          "trades": 21,
+          "net_pnl_u": -216.61,
+          "price_gross_u": 59.62,
+          "pf": 0.9033
+        },
+        "ETH": {
+          "trades": 22,
+          "net_pnl_u": 943.24,
+          "price_gross_u": 1152.08,
+          "pf": 1.5319
+        }
+      }
+    },
+    "IS_2X_SL_EXTRA_SLIP_025R": {
+      "trades": 64,
+      "wr_pct": 26.56,
+      "pf": 0.9463,
+      "net_pnl_u": -431.03,
+      "price_gross_pnl_u": 623.74,
+      "funding_pnl_u": -504.16,
+      "cost_u": 550.61,
+      "annualized_daily_sharpe": -0.076,
+      "mdd_1d_close_mtm_u": 4080.06,
+      "skipped_below_min_sz": 0,
+      "notional_cap_hit_count": 0,
+      "max_gross_notional_u": 14833.86,
+      "max_gross_leverage": 1.4834,
+      "sl_count": 63,
+      "sl_gap_exceeded_count": 0,
+      "sl_gap_excess_loss_u": 0.0,
+      "sl_intrabar_overshoot_r_quantiles": {
+        "min": 0.0065,
+        "p25": 0.0895,
+        "median": 0.3231,
+        "p75": 0.5237,
+        "p95": 1.1392,
+        "max": 2.3986
+      },
+      "same_day_dual_sl_count": 10,
+      "same_dir_simultaneous_days": 221,
+      "worst_same_day_combined_loss_u": -509.38,
+      "worst_utc_day_pnl_u": -1146.39,
+      "actual_risk_r_quantiles": {
+        "min": 199.6569,
+        "p25": 199.8423,
+        "median": 199.9012,
+        "p75": 199.9581,
+        "p95": 199.9867,
+        "max": 199.9993
+      },
+      "cost_over_r_quantiles": {
+        "min": 0.0186,
+        "p25": 0.0325,
+        "median": 0.0397,
+        "p75": 0.0504,
+        "p95": 0.0661,
+        "max": 0.1353
+      },
+      "breakdown": {
+        "LONG": {
+          "trades": 37,
+          "net_pnl_u": 1048.55,
+          "price_gross_u": 1891.79,
+          "pf": 1.216
+        },
+        "SHORT": {
+          "trades": 27,
+          "net_pnl_u": -1479.58,
+          "price_gross_u": -1268.05,
+          "pf": 0.5337
+        },
+        "BTC": {
+          "trades": 32,
+          "net_pnl_u": 789.21,
+          "price_gross_u": 1424.04,
+          "pf": 1.1958
+        },
+        "ETH": {
+          "trades": 32,
+          "net_pnl_u": -1220.24,
+          "price_gross_u": -800.3,
+          "pf": 0.6946
+        }
+      }
+    },
+    "OOS_2X_SL_EXTRA_SLIP_025R": {
+      "trades": 43,
+      "wr_pct": 32.56,
+      "pf": 0.7592,
+      "net_pnl_u": -1294.13,
+      "price_gross_pnl_u": -809.12,
+      "funding_pnl_u": -77.7,
+      "cost_u": 407.31,
+      "annualized_daily_sharpe": -0.4128,
+      "mdd_1d_close_mtm_u": 2420.96,
+      "skipped_below_min_sz": 0,
+      "notional_cap_hit_count": 0,
+      "max_gross_notional_u": 9684.89,
+      "max_gross_leverage": 0.9685,
+      "sl_count": 43,
+      "sl_gap_exceeded_count": 1,
+      "sl_gap_excess_loss_u": 100.87,
+      "sl_intrabar_overshoot_r_quantiles": {
+        "min": 0.0217,
+        "p25": 0.088,
+        "median": 0.1507,
+        "p75": 0.4277,
+        "p95": 1.0288,
+        "max": 3.5213
+      },
+      "same_day_dual_sl_count": 3,
+      "same_dir_simultaneous_days": 111,
+      "worst_same_day_combined_loss_u": -401.73,
+      "worst_utc_day_pnl_u": -442.28,
+      "actual_risk_r_quantiles": {
+        "min": 199.4106,
+        "p25": 199.7448,
+        "median": 199.8406,
+        "p75": 199.8987,
+        "p95": 199.9864,
+        "max": 199.9984
+      },
+      "cost_over_r_quantiles": {
+        "min": 0.0232,
+        "p25": 0.0328,
+        "median": 0.043,
+        "p75": 0.0571,
+        "p95": 0.0808,
+        "max": 0.0865
+      },
+      "breakdown": {
+        "LONG": {
+          "trades": 22,
+          "net_pnl_u": -1014.25,
+          "price_gross_u": -669.15,
+          "pf": 0.6401
+        },
+        "SHORT": {
+          "trades": 21,
+          "net_pnl_u": -279.88,
+          "price_gross_u": -139.96,
+          "pf": 0.8905
+        },
+        "BTC": {
+          "trades": 21,
+          "net_pnl_u": -1187.16,
+          "price_gross_u": -911.0,
+          "pf": 0.5888
+        },
+        "ETH": {
+          "trades": 22,
+          "net_pnl_u": -106.97,
+          "price_gross_u": 101.88,
+          "pf": 0.957
+        }
+      }
+    }
+  },
+  "runtime_seconds": 1.23
+}
