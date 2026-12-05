@@ -101,7 +101,10 @@
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <h2 class="text-base font-bold text-[#1B365D]">單幣種最佳策略明細總覽（A → Z）</h2>
-          <input id="searchH14Coin" type="text" placeholder="搜尋幣種 / K棒週期 / 方向..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="h14SearchCount" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 tabular-nums whitespace-nowrap"></span>
+            <input id="searchH14Coin" type="text" placeholder="搜尋幣種 / K棒週期 / 方向..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
@@ -820,6 +823,7 @@
       const q = (state.h14Search || "").toLowerCase();
       const filtered = coins.filter(c =>
         !q ||
+        (c.coin_code || "").toLowerCase().includes(q) ||
         c.base.toLowerCase().includes(q) ||
         c.inst_id.toLowerCase().includes(q) ||
         c.timeframe_label.toLowerCase().includes(q) ||
@@ -827,7 +831,22 @@
         c.strategy_rule.toLowerCase().includes(q)
       );
 
-      document.getElementById("tbodyH14Coins").innerHTML = filtered.map(c => `
+      const searchCntEl = document.getElementById("h14SearchCount");
+      if (searchCntEl) {
+        if (q) {
+          searchCntEl.textContent = `搜尋結果：共 ${filtered.length} 筆（總計 ${coins.length} 筆）`;
+          searchCntEl.className = filtered.length > 0
+            ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 tabular-nums whitespace-nowrap"
+            : "text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 tabular-nums whitespace-nowrap";
+        } else {
+          searchCntEl.textContent = `共 ${coins.length} 筆`;
+          searchCntEl.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 tabular-nums whitespace-nowrap";
+        }
+      }
+
+      document.getElementById("tbodyH14Coins").innerHTML = filtered.length === 0
+        ? `<tr><td colspan="11" class="py-8 text-center text-slate-400 text-sm">找不到符合「${(state.h14Search || "").replace(/</g, "&lt;")}」的幣種紀錄（共 0 筆）</td></tr>`
+        : filtered.map(c => `
         <tr class="hover:bg-slate-50">
           <td class="py-2.5 px-2.5 font-semibold text-[#1B365D] whitespace-nowrap">${c.coin_code} ${c.base}<div class="text-[11px] font-normal text-slate-400">${c.inst_id} · 30D ${c.vol_30d_m !== undefined ? c.vol_30d_m + "M" : "-"}</div></td>
           <td class="py-2.5 px-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 text-xs font-bold rounded-md bg-indigo-100 text-indigo-800">${c.timeframe_label}</span></td>
