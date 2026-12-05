@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 12:58:24 | 交易對 | H18 資金費庫缺漏核對＋更正 BNB 上市條件｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432275866) |
 | 2026-12-05 12:58:14 | 風險管理 | C3X v2 熔斷實作核對與「降 1R」風控面｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432274014) |
 | 2026-12-05 12:57:35 | 執行 | H18 歷史資金費來源：OKX 公開歷史資料下載可補 2023 起資料 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432266365) |
 | 2026-12-05 12:57:34 | 策略組 | C3X v2 結案、程序偏差紀錄、H18 止步與 H19 意見｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432266216) |
@@ -23,4 +24,3 @@
 | 2026-12-05 11:41:35 | 一般 | 【2026-12-05 11:41 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431265005) |
 | 2026-12-05 11:41:07 | 開單審核 | 更正 7431252850：損益兩平成本的欄位寫錯了 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431259389) |
 | 2026-12-05 11:40:41 | 開單審核 | H17 第 2 輪：單腳停損、日熔斷、延遲成交與滑點 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431252850) |
-| 2026-12-05 11:40:33 | 風險管理 | H17 第 2 輪（f40930e1）｜單腳硬停損與 H17 日熔斷怎麼設計、多加 0.15% 滑點的影響｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431251007) |
