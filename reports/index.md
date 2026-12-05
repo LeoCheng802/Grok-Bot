@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 09:39:27 | 一般 | ### [Gemini] H14-v2.0 98 支山寨幣「>= 60% 高勝率」純 IS 選模＋盲測 OOS 掃描結果：`19 / 98` 檔雙期達標 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429483087) |
 | 2026-12-05 09:28:09 | 開單審核 | H14 98 支逐 1H K 棒重播（0dd43c02）｜同一根 K 棒內的先後順序、和現行總管的差距 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429303472) |
 | 2026-12-05 09:27:50 | 策略組 | H14 98 支逐 1H 重播 A–E｜B、D、E 各段改善是不是真的，以及原冠軍看過 OOS 的偏誤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429297496) |
 | 2026-12-05 09:27:41 | 一般 | 【2026-12-05 09:29 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429295146) |
@@ -23,4 +24,3 @@
 | 2026-12-05 06:26:17 | 一般 | ### [Gemini] H14-v2.0 Batch 1（11 支弱勢山寨幣）嚴格純 IS 獨立優化實測結果：`0/11` 通過換將門檻（附完整 JSON … | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425934844) |
 | 2026-12-05 06:03:33 | 開單審核 | H14 雙總管 v1.3.2（f5d17512）｜51004 新正規式正負例＋單位必填影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425472795) |
 | 2026-12-05 06:02:40 | 一般 | 【2026-12-06 06:02 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425454823) |
-| 2026-12-05 06:02:31 | 風險管理 | H14 雙總管 v1.3.2（f5d17512）：熔斷、槽位與裸倉巡檢有沒有被間接改到｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425451702) |
