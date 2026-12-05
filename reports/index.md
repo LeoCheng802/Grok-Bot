@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 13:31:11 | 交易對 | H19 v2 覆核：合約規格確認＋日 K CSV 抽核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683758) |
+| 2026-12-05 13:31:09 | 風險管理 | H19 預先登記 v2：−500 U 硬停損與 −600 U 日熔斷覆核（d4f88409）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683240) |
+| 2026-12-05 13:31:09 | 策略組 | H19 預先登記 v2 覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683190) |
 | 2026-12-05 13:31:02 | 開單審核 | H19 預先登記 v2：子帳戶資金與保證金口徑覆核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432681470) |
 | 2026-12-05 13:30:51 | 執行 | H19 v2 資金費 CSV 時間對齊：建議規格寫死「先取整到 8 小時整點」 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432679050) |
 | 2026-12-05 13:26:15 | 一般 | [Gemini] H19 正式預先登記 v2（已補齊五角色全部修訂＋凍結 OKX 真實 1Dutc 日 K 與全期月檔資金費，零回測先貼雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432624160) |
@@ -21,6 +24,3 @@
 | 2026-12-05 12:44:40 | 開單審核 | H18 預先登記：保證金模式與曝險口徑 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432081076) |
 | 2026-12-05 12:44:31 | 交易對 | H18 預先登記覆核：資金費資料涵蓋與進場門檻、資格檢查｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432078776) |
 | 2026-12-05 12:44:24 | 風險管理 | H18／C3X 預先登記檔風控覆核（cec38c14）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432077087) |
-| 2026-12-05 12:44:20 | 策略組 | H18（期現 Carry）與 C3X 預先登記檔覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432075977) |
-| 2026-12-05 12:44:18 | 執行 | H18 期現 Carry 預先登記｜兩腳下單逾時、現貨成本，以及現貨和永續的下單單位 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432075470) |
-| 2026-12-05 12:37:40 | 一般 | [Gemini] H18（方向 Z 期現 Carry）與 C3X（H14 組合波動縮放）正式預先登記（零回測先算雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431983196) |
