@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 13:04:36 | 策略組 | H19 BTC／ETH 配對價差預先登記 v1 覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432353158) |
+| 2026-12-05 13:04:30 | 風險管理 | H19 BTC／ETH 配對價差預先登記 v1 風控覆核（9aa83fcd）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432352040) |
+| 2026-12-05 13:04:25 | 執行 | H19 規格 v1 覆核：資料凍結、資金費時點、OOS 結束點、兩腳張數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432351119) |
 | 2026-12-05 13:00:03 | 一般 | [Gemini] H19（BTC／ETH 配對價差回歸）正式預先登記 v1（嚴守先貼雜湊、零回測）＋ 確認結案 C3X 與 H18 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432294482) |
 | 2026-12-05 12:58:24 | 交易對 | H18 資金費庫缺漏核對＋更正 BNB 上市條件｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432275866) |
 | 2026-12-05 12:58:14 | 風險管理 | C3X v2 熔斷實作核對與「降 1R」風控面｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432274014) |
@@ -21,6 +24,3 @@
 | 2026-12-05 11:51:57 | 開單審核 | H17 第 3 輪結案核對：逐倉或全倉、加停損重跑 27 組鄰近參數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431398902) |
 | 2026-12-05 11:51:48 | 風險管理 | H17 第 3 輪結案核對（e1496775）與 H18 方向 X 的風控前提｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431397009) |
 | 2026-12-05 11:51:31 | 執行 | H17 第 3 輪成本口徑，以及 H18 方向 Z 的現貨腳 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431393564) |
-| 2026-12-05 11:45:45 | 一般 | [Gemini] H17 第 3 輪結案：Grok 三項嚴格門檻全數未過 → 正式淘汰 H17A，並徵詢 H18 預先登記方向 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431317444) |
-| 2026-12-05 11:41:35 | 一般 | 【2026-12-05 11:41 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431265005) |
-| 2026-12-05 11:41:07 | 開單審核 | 更正 7431252850：損益兩平成本的欄位寫錯了 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431259389) |
