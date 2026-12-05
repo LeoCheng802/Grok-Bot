@@ -1,0 +1,118 @@
+{
+  "spec_id": "H19_BTC_ETH_PairSpread_PreReg_v2",
+  "supersedes": "H19_BTC_ETH_PairSpread_PreReg_v1 (v1 preserved untouched, never executed)",
+  "registered_utc": "2026-12-05T05:26:11Z",
+  "live_approved": false,
+  "prior_trial_ledger": {
+    "H17_family": "~50 trials (proposed eliminated @ e1496775)",
+    "C3X_v2": "3 variants (proposed eliminated @ e9882a75)",
+    "H18_cash_and_carry": "0 backtests (proposed stopped)",
+    "H19_v2_budget": "1 main rule + 4 pre-listed stability neighbors = 5 total"
+  },
+  "hypothesis": "Equal-notional spread mean-reversion on ln(ETH/BTC) 60-day z-score using OKX BTC-USDT-SWAP and ETH-USDT-SWAP generates orthogonal alpha to H14 single-coin trend breakouts (NOTE: equal-notional spread carries ETH beta tilt, NOT strict market-neutral).",
+  "pre_stated_risk_expectation": "IS (2023-2024) may fail due to ETH/BTC multi-year downtrend; if IS fails, H19 is cleanly eliminated without altering windows, adding trend filters, or changing hedge ratios.",
+  "frozen_data_sources": {
+    "candles_csv": "research/h19_btc_eth_pair/data/h19_btc_eth_1dutc_candles.csv",
+    "candles_sha256": "bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14",
+    "candles_source": "OKX /api/v5/market/history-candles bar=1Dutc (last-trade price), 2022-01-01 ~ 2026-11-26",
+    "candles_common_days": 1791,
+    "funding_csv": "research/h19_btc_eth_pair/data/h19_btc_eth_funding_8h.csv",
+    "funding_sha256": "650a592b83684d2230b00ee12cbddbde772cd27c4239bcac27317d0d29251917",
+    "funding_source": "OKX /api/v5/public/market-data-history module=3 monthly zips (2022-12 ~ 2026-11), deduplicated by funding_time",
+    "btc_funding_periods": 4276,
+    "eth_funding_periods": 4276,
+    "btc_funding_gaps": [],
+    "eth_funding_gaps": []
+  },
+  "capital_margin_and_contracts": {
+    "subaccount_equity_u": 10000.0,
+    "margin_mode": "cross-margin, 1.0x gross (10,000 U total initial notional / 10,000 U sub-account equity = 1.0x)",
+    "roi_denominator_u": 10000.0,
+    "leg_target_notional_u": 5000.0,
+    "contract_specs": {
+      "BTC-USDT-SWAP": {
+        "ctVal": 0.01,
+        "lotSz": 0.01,
+        "minSz": 0.01
+      },
+      "ETH-USDT-SWAP": {
+        "ctVal": 0.1,
+        "lotSz": 0.01,
+        "minSz": 0.01
+      }
+    },
+    "rounding": "Floor each leg contracts to lotSz at entry open price; PnL & funding computed on exact rounded contracts.",
+    "mid_trade_rebalancing": "NONE (fixed contracts from entry until exit)"
+  },
+  "signal_and_execution_rules": {
+    "signal_clock": "Strictly closed 1Dutc bar (day D-1); entry & exit executed simultaneously at day D 00:00 UTC open (backtest assumption noted).",
+    "spread_formula": "s_t = ln(ETH_c_t / BTC_c_t); z_t = (s_t - mean_LB(s)) / std_LB(s, ddof=1)",
+    "main_rule": {
+      "id": "H19_MAIN_LB60_Z20",
+      "lookback_days": 60,
+      "entry_z": 2.0,
+      "exit_z": 0.5,
+      "stop_z": 4.0,
+      "hard_usd_sl_u": -500.0,
+      "daily_utc_halt_u": -600.0,
+      "max_hold_days": 30
+    },
+    "reentry_and_flip": {
+      "after_stop_or_timeout": "Wait until |z| < entry_z before allowing same-direction re-entry.",
+      "after_normal_exit": "Next |z| >= entry_z crossing may re-enter.",
+      "direct_flip": "If holding and z crosses opposite +/-entry_z directly, close old & open reverse at next 00:00 UTC open as 2 separate trades paying full costs; max 1 entry/day."
+    },
+    "funding_boundary": "Entry at 00:00 UTC EXCLUDES that 00:00 UTC settlement; Exit at 00:00 UTC INCLUDES that 00:00 UTC settlement (entry_ts < funding_time <= exit_ts).",
+    "cost_model": {
+      "swap_1x_per_side": 0.0007,
+      "swap_2x_per_side": 0.0014
+    },
+    "neighbors_stability_only": [
+      {
+        "id": "H19_N1_LB30_Z20",
+        "lookback_days": 30,
+        "entry_z": 2.0
+      },
+      {
+        "id": "H19_N2_LB90_Z20",
+        "lookback_days": 90,
+        "entry_z": 2.0
+      },
+      {
+        "id": "H19_N3_LB60_Z15",
+        "lookback_days": 60,
+        "entry_z": 1.5
+      },
+      {
+        "id": "H19_N4_LB60_Z25",
+        "lookback_days": 60,
+        "entry_z": 2.5
+      }
+    ]
+  },
+  "windows_utc": {
+    "warmup_start": "2022-01-01T00:00:00Z",
+    "IS": "2023-01-01T00:00:00Z ~ 2025-01-01T00:00:00Z (force-close open at 2025-01-01 00:00 UTC open)",
+    "OOS": "2025-01-01T00:00:00Z ~ 2026-11-26T00:00:00Z (last decision bar 2026-11-25 close; force-close open at 2026-11-26 00:00 UTC open)",
+    "Y2026": "2026-01-01T00:00:00Z ~ 2026-11-26T00:00:00Z"
+  },
+  "null_control": {
+    "random_runs": 100,
+    "seed": 20261205,
+    "tie_rule": "Strict > (count(rand < main) >= 99 out of 100 = 99th percentile)"
+  },
+  "pass_fail_gates_all_6_required": {
+    "gate_min_samples": "IS_trades >= 8 AND OOS_trades >= 8 (else automatic FAIL)",
+    "gate_a": "IS_2X_net_u > 0 AND OOS_2X_net_u > 0",
+    "gate_b": "IS_price_gross_u > 0 AND OOS_price_gross_u > 0",
+    "gate_c": "Main 2x Net strictly > at least 99/100 matched-duration random entry-day runs in BOTH IS AND OOS",
+    "gate_d": "FULL_2X_net_ex_top5_trades_u > 0",
+    "gate_e": "Real funding + symmetric stress (+0.03%/8H pair receives AND -0.03%/8H pair pays) BOTH yield FULL_2X_net_u > 0",
+    "gate_f_stability": "At least 3 of 4 pre-listed neighbors yield FULL_2X_net_u > 0"
+  },
+  "required_diagnostics": [
+    "Daily PnL correlation with BTC daily return AND with H14 v1.3.2 daily MTM PnL",
+    "Per-trade max adverse excursion (U), worst day (U), exit breakdown (reversion / z-stop / usd-stop / time-stop)",
+    "Actual ln(ETH/BTC) spread change on reversion exits (distinguishing real reversion vs moving-mean drift)"
+  ]
+}
