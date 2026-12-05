@@ -1,0 +1,133 @@
+{
+  "spec_id": "H19_BTC_ETH_PairSpread_PreReg_v3",
+  "supersedes": "H19_BTC_ETH_PairSpread_PreReg_v2 (sha256: 65c8d9f22fa535f4058a0c2ba5b5e176e554ca72551555d5c8d87a83d813836b; v1 & v2 preserved untouched, neither executed)",
+  "registered_utc": "2026-12-05T07:39:54Z",
+  "live_approved": false,
+  "changes_from_v2": [
+    "1. [執行 #7432679050] Added funding_slot = floor(funding_time_ms / 28,800,000) * 28,800,000 alignment with strict [0, 60s] offset, zero-duplicate, and identical BTC/ETH slot-set assertions.",
+    "2. [開單審核 #7432681470] Explicitly locked: fixed 5,000 U/leg entry sizing (not equity-scaled), no mid-trade leverage cap (max leverage reported), and no strategy-level cumulative halt in backtest.",
+    "3. [策略組 #7432683190] All 4 neighbors inherit every main rule except lookback_days/entry_z (neighbors with <8 IS or OOS trades count as FAIL); restored full non-overlapping matched-duration random null algorithm; renamed gates section to pass_fail_gates_all_7_required; marked Y2026 report-only; pinned H14 MTM diagnostic reference to a246fdc2 A_ALPHA_AZ research engine.",
+    "4. [風險管理 #7432683240] Renamed -500 U to daily_close_usd_sl_u (checked at 1Dutc close, executed next 00:00 UTC open, overshoot reported); locked exit priority: daily_close_usd_sl > z_stop > time_stop > reversion_exit; removed redundant -600 U daily halt.",
+    "5. [交易對 #7432683758] Explicitly locked that final CSV row 2026-11-26 is used ONLY for 00:00 UTC open forced liquidation (never its close for signal or MTM)."
+  ],
+  "prior_trial_ledger": {
+    "H17_family": "~50 trials (proposed eliminated @ e1496775)",
+    "C3X_v2": "3 variants (proposed eliminated @ e9882a75)",
+    "H18_cash_and_carry": "0 backtests (proposed stopped)",
+    "H19_v3_budget": "1 main rule + 4 pre-listed stability neighbors = 5 total"
+  },
+  "hypothesis": "Equal-notional spread mean-reversion on ln(ETH/BTC) 60-day z-score using OKX BTC-USDT-SWAP and ETH-USDT-SWAP generates orthogonal alpha to H14 single-coin trend breakouts (NOTE: equal-notional spread carries ETH beta tilt, NOT strict market-neutral).",
+  "pre_stated_risk_expectation": "IS (2023-2024) may fail due to ETH/BTC multi-year downtrend; if IS fails, H19 is cleanly eliminated without altering windows, adding trend filters, or changing hedge ratios.",
+  "frozen_data_sources": {
+    "candles_csv": "research/h19_btc_eth_pair/data/h19_btc_eth_1dutc_candles.csv",
+    "candles_sha256": "bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14",
+    "candles_rule": "OKX 1Dutc last-trade price (2022-01-01 ~ 2026-11-26, 1791 days); final row 2026-11-26 used ONLY for 00:00 UTC open forced close (never its close for signal/MTM).",
+    "funding_csv": "research/h19_btc_eth_pair/data/h19_btc_eth_funding_8h.csv",
+    "funding_sha256": "650a592b83684d2230b00ee12cbddbde772cd27c4239bcac27317d0d29251917",
+    "funding_alignment": "funding_slot = floor(funding_time_ms / 28_800_000) * 28_800_000; assert 0 <= (funding_time_ms - funding_slot) <= 60_000, zero duplicates per coin, and identical 4,276 slot sets for BTC & ETH (abort on failure)."
+  },
+  "capital_margin_and_contracts": {
+    "subaccount_equity_u": 10000.0,
+    "margin_mode": "cross-margin, 1.0x initial gross (10,000 U total initial notional / 10,000 U sub-account equity)",
+    "roi_denominator_u": 10000.0,
+    "entry_sizing_rule": "Fixed 5,000 U per leg at entry open price (not scaled by equity after losses)",
+    "mid_trade_leverage_cap": "NONE in backtest (fixed contracts, no mid-trade rebalancing; max gross leverage during hold reported)",
+    "strategy_cumulative_halt": "NONE in backtest (reported only; live threshold decided by user 77)",
+    "contract_specs_current_okx": {
+      "BTC-USDT-SWAP": {
+        "ctVal": 0.01,
+        "lotSz": 0.01,
+        "minSz": 0.01
+      },
+      "ETH-USDT-SWAP": {
+        "ctVal": 0.1,
+        "lotSz": 0.01,
+        "minSz": 0.01
+      }
+    },
+    "rounding": "Floor each leg contracts to lotSz at entry open price; all PnL and funding computed on exact rounded contracts."
+  },
+  "signal_and_execution_rules": {
+    "signal_clock": "Strictly closed 1Dutc bar (day D-1); entry & exit executed simultaneously at day D 00:00 UTC open (backtest assumption noted).",
+    "spread_formula": "s_t = ln(ETH_c_t / BTC_c_t); z_t = (s_t - mean_LB(s)) / std_LB(s, ddof=1)",
+    "main_rule": {
+      "id": "H19_MAIN_LB60_Z20",
+      "lookback_days": 60,
+      "entry_z": 2.0,
+      "exit_z": 0.5,
+      "stop_z": 4.0,
+      "daily_close_usd_sl_u": -500.0,
+      "daily_close_usd_sl_note": "Checked on 1Dutc close unrealized+funding PnL, executed at next 00:00 UTC open (NOT intrabar hard cap; overshoot past -500 U explicitly reported).",
+      "daily_utc_halt": "REMOVED_PER_RISK_REVIEW (redundant with -500 U single-position SL)",
+      "max_hold_days": 30
+    },
+    "exit_priority_on_simultaneous_trigger": [
+      "daily_close_usd_sl",
+      "z_stop",
+      "time_stop",
+      "reversion_exit"
+    ],
+    "reentry_and_flip": {
+      "after_stop_or_timeout": "Wait until |z| < entry_z before allowing same-direction re-entry.",
+      "after_normal_exit": "Next |z| >= entry_z crossing may re-enter.",
+      "direct_flip": "If holding and z crosses opposite +/-entry_z directly, close old & open reverse at next 00:00 UTC open as 2 separate trades paying full costs; max 1 entry/day."
+    },
+    "funding_boundary": "entry_ts < funding_slot <= exit_ts (entry 00:00 UTC excluded, exit 00:00 UTC included).",
+    "cost_model": {
+      "swap_1x_per_side": 0.0007,
+      "swap_2x_per_side": 0.0014
+    },
+    "neighbors_stability_only": {
+      "inheritance": "Identical to H19_MAIN_LB60_Z20 on ALL rules (exit_z=0.5, stop_z=4.0, daily_close_usd_sl_u=-500, max_hold_days=30, reentry/flip, rounding, costs) EXCEPT lookback_days and entry_z.",
+      "min_sample_rule": "Any neighbor with < 8 trades in IS or < 8 trades in OOS counts as FAIL for Gate f.",
+      "configs": [
+        {
+          "id": "H19_N1_LB30_Z20",
+          "lookback_days": 30,
+          "entry_z": 2.0
+        },
+        {
+          "id": "H19_N2_LB90_Z20",
+          "lookback_days": 90,
+          "entry_z": 2.0
+        },
+        {
+          "id": "H19_N3_LB60_Z15",
+          "lookback_days": 60,
+          "entry_z": 1.5
+        },
+        {
+          "id": "H19_N4_LB60_Z25",
+          "lookback_days": 60,
+          "entry_z": 2.5
+        }
+      ]
+    }
+  },
+  "windows_utc": {
+    "warmup_start": "2022-01-01T00:00:00Z",
+    "IS": "2023-01-01T00:00:00Z ~ 2025-01-01T00:00:00Z (force-close open at 2025-01-01 00:00 UTC open)",
+    "OOS": "2025-01-01T00:00:00Z ~ 2026-11-26T00:00:00Z (last decision bar 2026-11-25 close; force-close open at 2026-11-26 00:00 UTC open)",
+    "Y2026": "2026-01-01T00:00:00Z ~ 2026-11-26T00:00:00Z (REPORT-ONLY, NOT A PASS/FAIL GATE)"
+  },
+  "null_control": {
+    "random_runs": 100,
+    "seed": 20261205,
+    "method": "Separately for IS and OOS: take exact list of (direction, holding_days) from H19_MAIN_LB60_Z20; randomly place non-overlapping entry days inside the window; exit strictly after holding_days (NO z-stop or USD-stop applied); compute exact rounded contracts, 2x cost, and real funding_slot boundary.",
+    "tie_rule": "Strict > (count(rand_net_2x < main_net_2x) >= 99 out of 100)"
+  },
+  "pass_fail_gates_all_7_required": {
+    "gate_1_min_samples": "IS_trades >= 8 AND OOS_trades >= 8 (else automatic FAIL)",
+    "gate_2_a_2x_net": "IS_2X_net_u > 0 AND OOS_2X_net_u > 0",
+    "gate_3_b_price_gross": "IS_price_gross_u > 0 AND OOS_price_gross_u > 0",
+    "gate_4_c_mc100_p99": "Main 2x Net strictly > at least 99/100 non-overlapping matched-duration random runs in BOTH IS AND OOS",
+    "gate_5_d_ex_top5": "FULL_2X_net_ex_top5_trades_u > 0",
+    "gate_6_e_funding_stress": "Real funding + symmetric overlay (+0.03%/8H pair receives AND -0.03%/8H pair pays on every held slot) BOTH yield FULL_2X_net_u > 0",
+    "gate_7_f_stability": "At least 3 of 4 pre-listed neighbors have >= 8 IS trades, >= 8 OOS trades, AND FULL_2X_net_u > 0"
+  },
+  "required_diagnostics_non_gating": {
+    "btc_and_h14_corr": "Daily PnL correlation with BTC 1Dutc return AND with H14 research backtest a246fdc2 A_ALPHA_AZ daily close-MTM (research engine, NOT live).",
+    "trade_and_exit_audit": "Per-trade max adverse close PnL (U), worst day (U), max gross leverage during hold, USD-SL overshoot stats, exit-reason breakdown, and actual ln(ETH/BTC) spread delta on reversion exits."
+  },
+  "enforcement": "Backtest script MUST hardcode this file's SHA256, abort on mismatch, and write spec_sha256 into output JSON with generated_utc strictly after the Issue #1 v3 pre-registration comment timestamp."
+}
