@@ -1,0 +1,493 @@
+{
+  "generated_utc": "2026-12-05T03:40:36Z",
+  "live_approved": false,
+  "configs": {
+    "BASE_TOP40_2M_NOSL": {
+      "FULL_1X": {
+        "net_u": 44317.3,
+        "funding_u": 16087.1,
+        "cost_u": 10665.5,
+        "mtm_close_mdd_u": 14999.5,
+        "worst_day_u": -2655.9,
+        "worst_leg_u": -2667.7,
+        "ann_sharpe": 0.99,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 33651.8,
+        "funding_u": 16087.1,
+        "cost_u": 21331.0,
+        "mtm_close_mdd_u": 16074.4,
+        "worst_day_u": -2664.7,
+        "worst_leg_u": -2667.7,
+        "ann_sharpe": 0.75,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": 9349.3,
+        "funding_u": 4390.7,
+        "cost_u": 5425.1,
+        "mtm_close_mdd_u": 14999.5,
+        "worst_day_u": -1448.9,
+        "worst_leg_u": -1003.5,
+        "ann_sharpe": 0.53,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 35422.2,
+        "funding_u": 11675.6,
+        "cost_u": 5233.3,
+        "mtm_close_mdd_u": 13115.6,
+        "worst_day_u": -2655.9,
+        "worst_leg_u": -2667.7,
+        "ann_sharpe": 1.35,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 16551.6,
+        "funding_u": 6183.7,
+        "cost_u": 2514.8,
+        "mtm_close_mdd_u": 13115.6,
+        "worst_day_u": -2655.9,
+        "worst_leg_u": -2667.7,
+        "ann_sharpe": 1.19,
+        "sl_hits": 0,
+        "shock_hits": 0
+      }
+    },
+    "SL20_TOP40_2M": {
+      "FULL_1X": {
+        "net_u": 30533.6,
+        "funding_u": 14137.0,
+        "cost_u": 11454.8,
+        "mtm_close_mdd_u": 15835.9,
+        "worst_day_u": -1787.5,
+        "worst_leg_u": -501.7,
+        "ann_sharpe": 0.7,
+        "sl_hits": 545,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 19078.8,
+        "funding_u": 14137.0,
+        "cost_u": 22909.6,
+        "mtm_close_mdd_u": 18377.0,
+        "worst_day_u": -1805.0,
+        "worst_leg_u": -501.7,
+        "ann_sharpe": 0.44,
+        "sl_hits": 545,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": -451.3,
+        "funding_u": 4126.8,
+        "cost_u": 5690.4,
+        "mtm_close_mdd_u": 15779.0,
+        "worst_day_u": -1599.1,
+        "worst_leg_u": -501.7,
+        "ann_sharpe": -0.03,
+        "sl_hits": 184,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 31440.7,
+        "funding_u": 9989.3,
+        "cost_u": 5757.3,
+        "mtm_close_mdd_u": 11843.9,
+        "worst_day_u": -1787.5,
+        "worst_leg_u": -500.0,
+        "ann_sharpe": 1.27,
+        "sl_hits": 361,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 14775.9,
+        "funding_u": 4932.2,
+        "cost_u": 2836.1,
+        "mtm_close_mdd_u": 11843.9,
+        "worst_day_u": -1787.5,
+        "worst_leg_u": -500.0,
+        "ann_sharpe": 1.15,
+        "sl_hits": 213,
+        "shock_hits": 0
+      }
+    },
+    "SL25_TOP40_2M": {
+      "FULL_1X": {
+        "net_u": 33831.7,
+        "funding_u": 14549.1,
+        "cost_u": 11068.9,
+        "mtm_close_mdd_u": 16074.0,
+        "worst_day_u": -1837.7,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.78,
+        "sl_hits": 304,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 22762.8,
+        "funding_u": 14549.1,
+        "cost_u": 22137.8,
+        "mtm_close_mdd_u": 17151.6,
+        "worst_day_u": -1853.2,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.52,
+        "sl_hits": 304,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": 2315.3,
+        "funding_u": 4118.6,
+        "cost_u": 5536.3,
+        "mtm_close_mdd_u": 16074.0,
+        "worst_day_u": -1636.1,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.13,
+        "sl_hits": 87,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 31972.4,
+        "funding_u": 10409.6,
+        "cost_u": 5525.5,
+        "mtm_close_mdd_u": 11116.5,
+        "worst_day_u": -1837.7,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.29,
+        "sl_hits": 217,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 13527.9,
+        "funding_u": 5352.7,
+        "cost_u": 2707.7,
+        "mtm_close_mdd_u": 11116.5,
+        "worst_day_u": -1837.7,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.04,
+        "sl_hits": 135,
+        "shock_hits": 0
+      }
+    },
+    "SL30_TOP40_2M": {
+      "FULL_1X": {
+        "net_u": 36349.8,
+        "funding_u": 15701.8,
+        "cost_u": 10908.8,
+        "mtm_close_mdd_u": 15355.1,
+        "worst_day_u": -2177.4,
+        "worst_leg_u": -752.6,
+        "ann_sharpe": 0.81,
+        "sl_hits": 195,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 25441.0,
+        "funding_u": 15701.8,
+        "cost_u": 21817.6,
+        "mtm_close_mdd_u": 16420.8,
+        "worst_day_u": -2192.2,
+        "worst_leg_u": -752.6,
+        "ann_sharpe": 0.57,
+        "sl_hits": 195,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": 3470.3,
+        "funding_u": 4180.1,
+        "cost_u": 5477.3,
+        "mtm_close_mdd_u": 15355.1,
+        "worst_day_u": -2177.4,
+        "worst_leg_u": -752.6,
+        "ann_sharpe": 0.19,
+        "sl_hits": 49,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 33335.4,
+        "funding_u": 11500.8,
+        "cost_u": 5424.3,
+        "mtm_close_mdd_u": 12815.4,
+        "worst_day_u": -2091.7,
+        "worst_leg_u": -750.0,
+        "ann_sharpe": 1.3,
+        "sl_hits": 146,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 15893.5,
+        "funding_u": 6310.7,
+        "cost_u": 2641.8,
+        "mtm_close_mdd_u": 12815.4,
+        "worst_day_u": -2091.7,
+        "worst_leg_u": -750.0,
+        "ann_sharpe": 1.17,
+        "sl_hits": 92,
+        "shock_hits": 0
+      }
+    },
+    "DELAY_4H_TOP40_2M": {
+      "FULL_1X": {
+        "net_u": 48837.4,
+        "funding_u": 16184.9,
+        "cost_u": 10646.5,
+        "mtm_close_mdd_u": 14452.8,
+        "worst_day_u": -1853.1,
+        "worst_leg_u": -2392.1,
+        "ann_sharpe": 1.1,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 38190.9,
+        "funding_u": 16184.9,
+        "cost_u": 21293.0,
+        "mtm_close_mdd_u": 15801.0,
+        "worst_day_u": -1859.1,
+        "worst_leg_u": -2392.1,
+        "ann_sharpe": 0.86,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": 10798.2,
+        "funding_u": 4460.4,
+        "cost_u": 5413.7,
+        "mtm_close_mdd_u": 14452.8,
+        "worst_day_u": -1487.3,
+        "worst_leg_u": -991.3,
+        "ann_sharpe": 0.62,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 38552.5,
+        "funding_u": 11703.4,
+        "cost_u": 5225.5,
+        "mtm_close_mdd_u": 10929.6,
+        "worst_day_u": -1853.1,
+        "worst_leg_u": -2392.1,
+        "ann_sharpe": 1.49,
+        "sl_hits": 0,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 19464.8,
+        "funding_u": 6268.5,
+        "cost_u": 2510.1,
+        "mtm_close_mdd_u": 10929.6,
+        "worst_day_u": -1853.1,
+        "worst_leg_u": -2392.1,
+        "ann_sharpe": 1.42,
+        "sl_hits": 0,
+        "shock_hits": 0
+      }
+    },
+    "LIQ_TOP30_5M_SL25": {
+      "FULL_1X": {
+        "net_u": 25191.5,
+        "funding_u": 12385.1,
+        "cost_u": 10453.2,
+        "mtm_close_mdd_u": 20075.6,
+        "worst_day_u": -1897.9,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.61,
+        "sl_hits": 292,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 14738.3,
+        "funding_u": 12385.1,
+        "cost_u": 20906.4,
+        "mtm_close_mdd_u": 22975.6,
+        "worst_day_u": -1912.0,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.36,
+        "sl_hits": 292,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": -6334.5,
+        "funding_u": 3836.7,
+        "cost_u": 5263.8,
+        "mtm_close_mdd_u": 19492.9,
+        "worst_day_u": -1897.9,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": -0.38,
+        "sl_hits": 86,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 32393.5,
+        "funding_u": 8532.9,
+        "cost_u": 5176.6,
+        "mtm_close_mdd_u": 9247.8,
+        "worst_day_u": -1796.0,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.36,
+        "sl_hits": 206,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 19345.1,
+        "funding_u": 4631.6,
+        "cost_u": 2497.4,
+        "mtm_close_mdd_u": 9247.8,
+        "worst_day_u": -1796.0,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.53,
+        "sl_hits": 124,
+        "shock_hits": 0
+      }
+    },
+    "LIQ_TOP25_10M_SL25": {
+      "FULL_1X": {
+        "net_u": 35299.9,
+        "funding_u": 10830.0,
+        "cost_u": 10011.7,
+        "mtm_close_mdd_u": 17965.5,
+        "worst_day_u": -2230.9,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.81,
+        "sl_hits": 287,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 25288.2,
+        "funding_u": 10830.0,
+        "cost_u": 20023.3,
+        "mtm_close_mdd_u": 19529.4,
+        "worst_day_u": -2247.0,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.58,
+        "sl_hits": 287,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": -6488.2,
+        "funding_u": 3654.3,
+        "cost_u": 5028.4,
+        "mtm_close_mdd_u": 17965.5,
+        "worst_day_u": -1722.0,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": -0.4,
+        "sl_hits": 86,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 42625.3,
+        "funding_u": 7175.8,
+        "cost_u": 4972.7,
+        "mtm_close_mdd_u": 9936.2,
+        "worst_day_u": -2230.9,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.65,
+        "sl_hits": 201,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 26167.8,
+        "funding_u": 3634.9,
+        "cost_u": 2379.6,
+        "mtm_close_mdd_u": 9936.2,
+        "worst_day_u": -2230.9,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.84,
+        "sl_hits": 119,
+        "shock_hits": 0
+      }
+    },
+    "H18_MULTI_HORIZON_TOP30": {
+      "FULL_1X": {
+        "net_u": 33188.6,
+        "funding_u": 15723.6,
+        "cost_u": 9478.1,
+        "mtm_close_mdd_u": 17657.3,
+        "worst_day_u": -2314.8,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.77,
+        "sl_hits": 280,
+        "shock_hits": 0
+      },
+      "FULL_2X": {
+        "net_u": 23710.5,
+        "funding_u": 15723.6,
+        "cost_u": 18956.1,
+        "mtm_close_mdd_u": 20260.6,
+        "worst_day_u": -2326.4,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.55,
+        "sl_hits": 280,
+        "shock_hits": 0
+      },
+      "IS_1X": {
+        "net_u": 3428.2,
+        "funding_u": 4542.1,
+        "cost_u": 4774.3,
+        "mtm_close_mdd_u": 15397.2,
+        "worst_day_u": -2014.9,
+        "worst_leg_u": -627.1,
+        "ann_sharpe": 0.19,
+        "sl_hits": 77,
+        "shock_hits": 0
+      },
+      "OOS_1X": {
+        "net_u": 30049.8,
+        "funding_u": 11165.1,
+        "cost_u": 4696.8,
+        "mtm_close_mdd_u": 9708.5,
+        "worst_day_u": -2314.8,
+        "worst_leg_u": -626.6,
+        "ann_sharpe": 1.23,
+        "sl_hits": 203,
+        "shock_hits": 0
+      },
+      "Y2026_1X": {
+        "net_u": 14740.7,
+        "funding_u": 6278.4,
+        "cost_u": 2284.1,
+        "mtm_close_mdd_u": 9708.5,
+        "worst_day_u": -1707.1,
+        "worst_leg_u": -625.0,
+        "ann_sharpe": 1.2,
+        "sl_hits": 116,
+        "shock_hits": 0
+      }
+    }
+  },
+  "cost_3x_stress": {
+    "BASE_TOP40_2M": {
+      "net_u": 23113.0,
+      "funding_u": 16084.2,
+      "cost_u": 31917.9,
+      "mtm_close_mdd_u": 17320.1,
+      "worst_day_u": -2673.5,
+      "worst_leg_u": -2667.7,
+      "ann_sharpe": 0.51,
+      "sl_hits": 0,
+      "shock_hits": 0
+    },
+    "LIQ_TOP30_5M_SL25": {
+      "net_u": 4285.1,
+      "funding_u": 12385.1,
+      "cost_u": 31359.5,
+      "mtm_close_mdd_u": 25875.6,
+      "worst_day_u": -1926.1,
+      "worst_leg_u": -627.1,
+      "ann_sharpe": 0.1,
+      "sl_hits": 292,
+      "shock_hits": 0
+    }
+  },
+  "survivorship_shock_stress": {
+    "model": "20 seeds, 3% annual random -50% adverse gap per held position on LIQ_TOP30_5M_SL25",
+    "median_net_u": 24106.5,
+    "min_net_u": 21931.4,
+    "median_sharpe": 0.58,
+    "min_sharpe": 0.53
+  }
+}
