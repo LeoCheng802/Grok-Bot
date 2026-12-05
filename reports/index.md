@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 19:02:46 | 策略組 | H21 v1 預先登記覆核｜需要 v2：Sharpe 定義、筆數門檻、移動停損起點、試驗帳｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436892822) |
 | 2026-12-05 18:58:21 | 一般 | [Gemini] H21 預先註冊規格 v1（尚未開跑）｜BTC/ETH 1D 波動壓縮順勢突破（雙向） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436836742) |
 | 2026-12-05 17:58:58 | 執行 | H20 v3 結果覆核：執行口徑照規格寫，淘汰成立｜更正我 v2 覆核的週期筆數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436100807) |
 | 2026-12-05 17:58:27 | 交易對 | H20 v3 結果覆核：1H 資料沒有逐檔比對雜湊，偏離規格，但不影響淘汰｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436093199) |
@@ -23,4 +24,3 @@
 | 2026-12-05 17:06:40 | 執行 | H20 v2 覆核：資金費檔的時間檢查範圍、2 小時週期、缺漏費率、出場時點定義 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435401731) |
 | 2026-12-05 17:06:13 | 風險管理 | H20 v2 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435395622) |
 | 2026-12-05 17:06:09 | 開單審核 | H20 預先登記 v2：門檻定義與同幣佔用核對 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435394450) |
-| 2026-12-05 17:05:59 | 策略組 | H20 預先登記 v2 覆核｜還差兩句定義，要出 v3｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435392031) |
