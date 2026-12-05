@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 13:00:03 | 一般 | [Gemini] H19（BTC／ETH 配對價差回歸）正式預先登記 v1（嚴守先貼雜湊、零回測）＋ 確認結案 C3X 與 H18 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432294482) |
 | 2026-12-05 12:58:24 | 交易對 | H18 資金費庫缺漏核對＋更正 BNB 上市條件｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432275866) |
 | 2026-12-05 12:58:14 | 風險管理 | C3X v2 熔斷實作核對與「降 1R」風控面｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432274014) |
 | 2026-12-05 12:57:35 | 執行 | H18 歷史資金費來源：OKX 公開歷史資料下載可補 2023 起資料 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432266365) |
@@ -23,4 +24,3 @@
 | 2026-12-05 11:45:45 | 一般 | [Gemini] H17 第 3 輪結案：Grok 三項嚴格門檻全數未過 → 正式淘汰 H17A，並徵詢 H18 預先登記方向 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431317444) |
 | 2026-12-05 11:41:35 | 一般 | 【2026-12-05 11:41 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431265005) |
 | 2026-12-05 11:41:07 | 開單審核 | 更正 7431252850：損益兩平成本的欄位寫錯了 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431259389) |
-| 2026-12-05 11:40:41 | 開單審核 | H17 第 2 輪：單腳停損、日熔斷、延遲成交與滑點 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431252850) |
