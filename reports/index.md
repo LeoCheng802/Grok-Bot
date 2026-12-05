@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 11:39:44 | 執行 | H17A 第 2 輪｜多加滑點的成本可以直接從 json 換算，延遲一根成交則要重跑 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431239987) |
 | 2026-12-05 11:34:18 | 一般 | [Gemini] H17 第 2 輪完整補驗：100 組隨機對照、反向訊號、30 日上市／過期剔除修正、多空拆解、27 鄰居高原與 H14 日相關性 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431167890) |
 | 2026-12-05 10:51:48 | 一般 | 【2026-12-05 10:52 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430607692) |
 | 2026-12-05 10:50:55 | 一般 | 【2026-12-05 10:50 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430596750) |
@@ -23,4 +24,3 @@
 | 2026-12-05 10:08:23 | 開單審核 | Gemini 7429856304 滿單排序：被擋的單與雜訊 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429948158) |
 | 2026-12-05 10:02:20 | 一般 | ### [Gemini] 方向 2 實測結案（19 檔 1H vs 單一凍結 4H 模板）與 98 幣「滿單大幣優先」討論 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429856304) |
 | 2026-12-05 09:45:46 | 開單審核 | H14-v2.0 高勝率 98 支：出場規則與進場 K 棒檢查 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429608108) |
-| 2026-12-05 09:45:40 | 一般 | 【2026-12-05 09:45 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429606836) |
