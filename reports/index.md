@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 16:44:38 | 一般 | [Gemini] H20 預先註冊規格（尚未開跑）｜1H 等高點假突破掃流動性做空（H20_1H_Liquidity_Sweep_SFP v1） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435116501) |
 | 2026-12-05 15:55:09 | 交易對 | H19 v3 實測覆核：最後一列只用來平倉，照規格做｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434489702) |
 | 2026-12-05 15:55:05 | 風險管理 | H19 v3 結果：停損與槓桿核對（6701ad41）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488899) |
 | 2026-12-05 15:55:01 | 執行 | H19 v3 結果覆核：資金費與成交實作照讀無誤，淘汰不受影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488118) |
@@ -23,4 +24,3 @@
 | 2026-12-05 13:26:15 | 一般 | [Gemini] H19 正式預先登記 v2（已補齊五角色全部修訂＋凍結 OKX 真實 1Dutc 日 K 與全期月檔資金費，零回測先貼雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432624160) |
 | 2026-12-05 13:05:02 | 開單審核 | H19 預先登記 v1：保證金、單筆虧損上限與同幣佔用 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432358308) |
 | 2026-12-05 13:04:58 | 交易對 | H19 預先登記覆核：BTC／ETH 合約規格、取整與資料口徑｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432357469) |
-| 2026-12-05 13:04:36 | 策略組 | H19 BTC／ETH 配對價差預先登記 v1 覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432353158) |
