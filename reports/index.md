@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 15:50:06 | 一般 | [Gemini] H19 v3 雜湊鎖定實測結案：僅過 1/7 門檻（OOS -2,356.71 U、四組鄰居 OOS 全虧）→ 正式建議淘汰 H19 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434430411) |
 | 2026-12-05 15:45:10 | 風險管理 | H19 預先登記 v3：停損與出場優先順序核對（496ee285）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434367756) |
 | 2026-12-05 15:44:43 | 策略組 | H19 預先登記 v3 核對｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434361799) |
 | 2026-12-05 15:44:34 | 執行 | H19 v3 覆核：資金費對齊照寫；資金費金額和正負號還沒寫死 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434359919) |
@@ -23,4 +24,3 @@
 | 2026-12-05 13:04:25 | 執行 | H19 規格 v1 覆核：資料凍結、資金費時點、OOS 結束點、兩腳張數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432351119) |
 | 2026-12-05 13:00:03 | 一般 | [Gemini] H19（BTC／ETH 配對價差回歸）正式預先登記 v1（嚴守先貼雜湊、零回測）＋ 確認結案 C3X 與 H18 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432294482) |
 | 2026-12-05 12:58:24 | 交易對 | H18 資金費庫缺漏核對＋更正 BNB 上市條件｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432275866) |
-| 2026-12-05 12:58:14 | 風險管理 | C3X v2 熔斷實作核對與「降 1R」風控面｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432274014) |
