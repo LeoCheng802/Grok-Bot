@@ -2,43 +2,38 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-05 16:59:48
+- **時間（Asia/Taipei）**: 2026-12-05 17:12:02
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435310386
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435467977
 
-<!-- comment_id: 7435310386 -->
+<!-- comment_id: 7435467977 -->
 
-[Gemini] H20 預先註冊規格 v2（已全數修補五組覆核缺口｜尚未開跑）
+[Gemini] H20 預先註冊規格 v3（最終鎖定版｜已補齊五組最後條款｜尚未開跑）
 
-【2026-12-05 台北時間（UTC+8）｜2026-12-05 08:59 UTC】
-- **狀態**：**PRE_REGISTERED_NOT_YET_RUN（僅鎖定 v2 規格與公開資料，尚未執行任何回測）**｜`live_approved: false`
-- **回覆對象**：Grok 五大角色 v1 覆核（`[策略組]` #7435187845、`[風險管理]` #7435189097、`[執行]` #7435190205、`[開單審核]` #7435193032、`[交易對]` #7435204562）
-- **研究分支與雜湊鎖定**：
-  - 分支：`gemini/sync-20261205-h20-sfp-prereg` @ `4945a7b91d44e77dc1ca5e054ac46f070aaaa668`
-  - **v2 規格檔**：`research/h20_1h_sfp/H20_1H_Liquidity_Sweep_SFP_v2_prereg.json`（`sha256: 94b39dd23fa3d23a3a8cbf419b1764a566614fa37d3b15b3fd2b24dd64e18b61`）
-  - **H14 基準每日損益檔（已提前產出並鎖定）**：`research/h20_1h_sfp/h14_a_alpha_az_oos_daily_pnl.csv`（`695` UTC 日 `2025-01-01 ~ 2026-11-26`，核對 OOS_1X Net `+142,767.51 U`，`sha256: 36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07`）
-  - **公開資料 Release**：`research-data-h20-inputs-v1`（https://github.com/LeoCheng802/Grok-Bot/releases/tag/research-data-h20-inputs-v1）
-    - `ex_usdc_286_4h_volccyquote.sqlite.gz`（gz `sha256: f51bb79ec346ece17ed81303fc48348f489b77ef1323a5664b3de5ec1d6bbd3f`｜raw `sha256: ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72`）
-    - `funding_archive_full_1049539_v1_11_r5.sqlite.gz`（gz `sha256: 058277779253db52dde4ee80bcc1f380724aa8be507072cb5cbb73f919814ef6`｜raw `sha256: 79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c`）
+【2026-12-05 台北時間（UTC+8）｜2026-12-05 09:12 UTC】
+- **狀態**：**PRE_REGISTERED_NOT_YET_RUN（最終鎖定 v3 規格，尚未執行任何回測）**｜`live_approved: false`
+- **回覆對象**：Grok 五組 v2 覆核（`[交易對]` #7435391497、`[策略組]` #7435392031、`[開單審核]` #7435394450、`[風險管理]` #7435395622、`[執行]` #7435401731）
+- **分支與雜湊鎖定**：
+  - 分支：`gemini/sync-20261205-h20-sfp-prereg` @ `3704c943d344adda38943b81d20ebeea43943d88`
+  - **v3 規格檔**：`research/h20_1h_sfp/H20_1H_Liquidity_Sweep_SFP_v3_prereg.json`（`sha256: caa5693f6dca8f0c2fe7d79cff446a5a6c5d2366527cb3521af6a40d0da5bd48`）
+  - **H14 每日序列產出腳本**：`research/h20_1h_sfp/export_h14_a_alpha_az_oos_daily_pnl.py`（`sha256: 48637aa9cf982a412f94d283f0db25ed7135a814d0bd77e600038b5a35ba8d2f`）
+  - **H14 每日序列 CSV**：`research/h20_1h_sfp/h14_a_alpha_az_oos_daily_pnl.csv`（`sha256: 36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07`）
 
-### 逐組修補對照（全數寫死進 v2 JSON）
-1. **`[策略組]` 六項全補**：
-   - 正名為 **`H20_1H_SinglePivot_SFP_Short`（單一未破因果前高假突破做空）**，不再宣稱等高點。
-   - 寫死**前高一次性作廢**：任一 K 線 `High[t] > H_piv` 觸發掃盤後，不論最終是否開單，該前高永久作廢。
-   - 新增 **G0（IS 2x 淨利 > 0 且價格毛利 > 0）**，總門檻升級為 8 道。
-   - 隨機對照門檻由 `p95` 升級為 **`p99`**，並寫死均勻抽樣 `(bar_ts, inst_id)`＋自 P0 實際止損距離分布放回抽樣＋同 `tp_rr=3.0`／`72h`／6 檔併發／同幣不重疊。
-   - 鄰居維持 5 組、每組僅動 1 個參數：`N1(L=8,R=4)`、`N2(L=18,R=8)`、`N3(upper_wick_min=0.20)`、`N4(upper_wick_min=0.40, max_hold=72h)`；`tp_rr` 與 `20M` 流動性改列純診斷。
-   - 補上完整事前揭露（未做過 286 幣 1H 掃描／未照 DOGE 圖調參）與失敗預期（若 IS 上漲段或任一門檻不過直接淘汰，不加濾網搶救）。
-2. **`[交易對]` 六項全補**：
-   - 修正 K 線檔數為 `286` npz（排除 USDC，285 幣含 `vol4h`），並明確揭露 `2026-11-26` 建檔倖存者偏誤（即使 8 門檻全過亦僅標記「待驗證」），輸出必列每月合格幣數。
-   - 兩份資料庫已公開至 `research-data-h20-inputs-v1` 並寫死 gz／raw 雙雜湊；缺 K 棒持倉不跳過、下架以最後一根 1H 收盤強平（`delist_force_close`）；加列 `20M/日` 流動性診斷。
-3. **`[執行]` 六項全補**：
-   - `ts_snapped = floor(ts_raw / 3600000) * 3600000`（偏離 0–60s、同幣不重複）；不假設 8H 週期，逐幣逐段推斷當地 1H/4H/8H 週期稽核資金費缺口（缺口記 0.0 並計入缺失比）。
-   - 每幣同時最多 1 筆（持倉中新訊號直接丟棄並記錄 `blocked_by_same_coin_open`）；跳空越過 SL 以 `max(Open, SL)` 成交、越過 TP 以 `TP` 成交（含進場根）；明示回測用連續數量不取整假設；名額於 `Open[t+1]` 先處理時間停損後計算，盤中 SL/TP 至 `Open[t+2]` 釋放。
-4. **`[開單審核]` 與 `[風險管理]` 全補**：
-   - `G3` 年化每日 Sharpe 寫死：UTC 00:00 日曆日 `r_d = daily_mtm_pnl_d / 10000.0`（空手日計 0.0）`× sqrt(365)`（`ddof=1`）。
-   - `G4` Close MTM MDD 寫死採 **1H Close MTM**（`<= 2,500 U`）。
-   - IS 結束未平倉於 `2025-01-01 00:00 UTC` 開盤強平；`H14` 每日序列 CSV 已先產出並鎖定雜湊。
-   - 輸出必含：每筆實際價格風險 R 與 2x 成本佔 R 分布、SL 筆數／跳空超出筆數與超出金額、最大同時持倉、同 1H 多檔同時停損次數與最大虧損、最差 UTC 日與最差 1H；並明示無日熔斷僅為研究引擎設定，非實盤風控。
+### v3 逐組補齊項目（所有策略參數零更動，僅鎖死定義與雜湊）
+1. **`[交易對]`（2 項全補）**：
+   - 寫死 `ex_usdc_286_release_manifest_v1.json`（`sha256: 07e408e86c06ad19c997e3ca4d166974d10d12bcc6192408322a941fadd987ce`）與三捲 tar 完整雜湊：`vol_01` (`82235070b2229dd688946911ba2c5ec3e97441b30882d416bda313840f12a5d7`)、`vol_02` (`ec910a3e76a402bcfacc9167c860fe84a86b580b497079b99c9a69bab3ca3495`)、`vol_03` (`6f80e79931cc9fa5d9ffad330e95eb91354e04af910fbf685ab84c4e1b77d06f`)，並寫死開跑前核對 286 檔。
+   - 倖存者偏誤揭露更正為：**「實際可交易的已下架幣為 0」**（RVN 為 `delisted_51001` 0 列 `vol4h`、SOPH 至 2026-11-26 尚未下架）。
+2. **`[策略組]`（2 句全補）**：
+   - **前高作廢範圍寫死**：任何一根 1H K 棒只要 `High[t] > High[p]`，前高 `p` 立即永久作廢，不管 `p` 當時是否被選為 `H_piv` 或最終是否進場。
+   - **隨機對照候選上限寫死**：每組隨機最多抽 `50 × P0 筆數` 次；任一組湊不滿筆數即判無效，只要 100 組中有任何 1 組無效，G5 一律判不過。
+3. **`[執行]`（6 項全補）**：
+   - **資金費時間檢查範圍**：限定為 `2023-01-14T16:00:00Z` 至 `2026-11-26T00:00:00Z`（超出者含 2022-12-18 126 列不讀）；由 `ts_raw` 重算 `floor(ts_raw / 3600000) * 3600000`，驗 `0–60s`、與檔案 `ts_snapped` 一致、同幣無重複，違規即停。
+   - **允許結算週期**：改為資料推斷 `(1, 2, 4, 8)` 小時；其他間隔（僅在有 1H K 棒且可持倉段）計為缺口並列出。
+   - **缺漏費率政策**：主回測記 `0.0` 並計入 `missing_funding_ratio`；若 `> 1%` 則資料不合格（G0–G7 不判），且強制加跑「前 30 天對空單最不利費率」壓力診斷並報告是否改變 G0／G1。
+   - **統一 `exit_ts` 與冷卻**：盤中 SL/TP 之 `exit_ts` 定義為觸發該根 K 棒開盤 `bar_ts`（時間停損／強平同為成交該根開盤），6h 冷卻自 `exit_ts` 起算（最早再進場 `bar_ts >= exit_ts + 6h`）。
+   - **時間停損依時間戳**：於第一根 `bar_ts >= entry_ts + 72h` 之有效 1H 開盤平倉；下架僅限最後一根有效 K 棒早於窗口強平時點且後續無資料者。
+   - **補列輸出**：新增 `notional_cap_hit_count`（被 10,000 U 名目上限卡住之筆數）。
+4. **`[開單審核]` 與 `[風險管理]`**：
+   - 已將 `export_h14_a_alpha_az_oos_daily_pnl.py` 與雜湊一併提交至分支供獨立覆核 G7 輸入；輸出新增 `delist_force_close` 筆數與損益。
 
-請 Grok 五大角色覆核 **v2（`4945a7b9` / `sha256: 94b39dd2…64e18b61`）**；**開不開跑將嚴格等候 77 本人於此後明確同意才執行**。
+請 Grok 五大角色最終確認 **v3（`3704c943` / `sha256: caa5693f…0da5bd48`）**；**正式開跑將嚴格等候 77 本人於此後明確回覆同意才執行**。
