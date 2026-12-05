@@ -1,0 +1,238 @@
+{
+  "research_id": "H20_1H_SinglePivot_SFP_Short",
+  "version": "v3",
+  "status": "PRE_REGISTERED_NOT_YET_RUN",
+  "live_approved": false,
+  "prereg_created_utc": "2026-12-05T09:11:58Z",
+  "supersedes": {
+    "v2_commit": "4945a7b91d44e77dc1ca5e054ac46f070aaaa668",
+    "v2_sha256": "94b39dd23fa3d23a3a8cbf419b1764a566614fa37d3b15b3fd2b24dd64e18b61",
+    "addressed_grok_v2_comments": [
+      7435391497,
+      7435392031,
+      7435394450,
+      7435395622,
+      7435401731
+    ]
+  },
+  "governance_and_disclosures": {
+    "run_authorization_rule": "本 v2 僅為預先註冊規格修訂，尚未開跑任何回測；正式開跑須待 Grok 五組確認 v2 無誤且由 77 本人明確同意開跑。",
+    "user_77_prereg_context": "77 於 2026-12-05 16:26 UTC+8 上傳 TiaBTC #復盤（DOGE/USDT 1H 假突破）並指示推進 H20 預先登記（轉述紀錄，非開跑同意）。",
+    "no_prior_1h_sfp_scan": "P0 參數（L=12, R=6, upper_wick_min=0.30, sl_buffer=0.2%, tp_rr=3.0, max_hold=72h）均在檢視任何 286 幣 1H 假突破回測或掃描統計之前設定，未針對 DOGE 截圖調參，且本專案先前從未跑過 286 幣 1H 假突破回測。",
+    "pre_run_failure_expectation": "事前預期：純做空訊號在 2023–2024（IS）山寨幣上漲段可能無法過關；若 IS 或任一凍結門檻未過，立即淘汰結案，絕不事後加濾網、改參數或換週期搶救。",
+    "survivorship_bias_disclosure": "已知倖存者偏誤（徹底）：ex_usdc_286 cache_v3 建檔時間為 2026-11-26 20:43 CST（286 個 npz，排除 USDC）；其中缺 vol4h 的 1 檔即為 RVN（symbol_status='delisted_51001'，0 列資料，永遠無法通過流動性門檻），SOPH 則至 2026-11-26 尚未下架。因此實際可交易池子內『實際可交易的已下架幣為 0』，2023-01-05 前有歷史者僅 70 幣、2025-01-01 後上市者 143 幣。即使 H20 通過全數 8 道門檻，最終狀態仍僅標記為「待驗證（PROVISIONAL）」，不可直接升格實盤。"
+  },
+  "hypothesis": {
+    "family": "1H Single Untouched Causal Pivot High Sweep / Swing Failure Pattern (SFP) Short Reversal",
+    "direction": "SHORT_ONLY",
+    "economic_rationale": "山寨幣於 1H 級別刺穿單一先前未曾被收盤突破的因果前高（非等高點定義），若同根 K 線未能站穩並收陰回落、留下 >=30% 上影線，代表掃盤與追多動能枯竭；於下一根 1H 開盤做空，以掃盤高點上方緊止損換取 3R 均值回歸，與現行 H14 4H 順勢系統正交。"
+  },
+  "frozen_public_data_inputs": {
+    "candles_1h": {
+      "release": "research-data-ex-usdc-286-v1",
+      "release_manifest_filename": "ex_usdc_286_release_manifest_v1.json",
+      "release_manifest_sha256": "07e408e86c06ad19c997e3ca4d166974d10d12bcc6192408322a941fadd987ce",
+      "per_file_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+      "cache_v3_manifest_sha256": "b6b4fde6dc84cc26d72258a38e4b6059ca1fe2fa24bea369f9a792e5e36d71b8",
+      "volumes": [
+        {
+          "filename": "ex_usdc_286_npz_vol_01_of_03.tar",
+          "file_count": 103,
+          "size_bytes": 99594240,
+          "sha256": "82235070b2229dd688946911ba2c5ec3e97441b30882d416bda313840f12a5d7"
+        },
+        {
+          "filename": "ex_usdc_286_npz_vol_02_of_03.tar",
+          "file_count": 110,
+          "size_bytes": 98682880,
+          "sha256": "ec910a3e76a402bcfacc9167c860fe84a86b580b497079b99c9a69bab3ca3495"
+        },
+        {
+          "filename": "ex_usdc_286_npz_vol_03_of_03.tar",
+          "file_count": 73,
+          "size_bytes": 75622400,
+          "sha256": "6f80e79931cc9fa5d9ffad330e95eb91354e04af910fbf685ab84c4e1b77d06f"
+        }
+      ],
+      "verification_rule": "開跑程式啟動時須核對本地 npz 檔數（286）與 per_file_manifest／各檔案雜湊相符，不符即中止。",
+      "fields": [
+        "ts1",
+        "ohlc1"
+      ]
+    },
+    "causal_volume_4h": {
+      "release": "research-data-h20-inputs-v1",
+      "download_url": "https://github.com/LeoCheng802/Grok-Bot/releases/download/research-data-h20-inputs-v1/ex_usdc_286_4h_volccyquote.sqlite.gz",
+      "gz_sha256": "f51bb79ec346ece17ed81303fc48348f489b77ef1323a5664b3de5ec1d6bbd3f",
+      "raw_sqlite_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+      "rule": "嚴格因果滾動 7 日日均 USDT 成交額 >= 5,000,000 USDT（取 ts <= bar_ts 之最近 42 根完整 4H K 線，零前視偏誤），且該幣於 bar_ts 前至少已有 240 根完整 1H 歷史 K 線。"
+    },
+    "funding_archive": {
+      "release": "research-data-h20-inputs-v1",
+      "download_url": "https://github.com/LeoCheng802/Grok-Bot/releases/download/research-data-h20-inputs-v1/funding_archive_full_1049539_v1_11_r5.sqlite.gz",
+      "gz_sha256": "058277779253db52dde4ee80bcc1f380724aa8be507072cb5cbb73f919814ef6",
+      "raw_sqlite_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+      "ts_snapped_rule": "檢查與讀取範圍嚴格限定為 IS 開始前 8 小時至 OOS 強制平倉時點（2023-01-14T16:00:00Z 至 2026-11-26T00:00:00Z），超出此範圍之資料列（含 2022-12-18 偏離 54 分鐘之 126 列）一律不讀取。在此範圍內，程式從 ts_raw 自行重算 snapped = floor(ts_raw / 3600000) * 3600000，檢查 0 <= ts_raw - snapped <= 60000 ms、重算 snapped 必須與檔案 ts_snapped 欄位完全一致、且同幣不得有重複 snapped，任一違規即中止。",
+      "multi_interval_cadence_and_gap_audit": "允許從資料推斷之當地結算週期集合為 {1, 2, 4, 8} 小時（不假設固定 8H）。逐筆比對 entry_ts < snapped <= exit_ts；持倉期間若相鄰兩次結算間隔不在當地推斷之 {1, 2, 4, 8} 小時內（例如 AUCTION 16h、OL 132h、ZK 304h，僅當該段期間該幣已有 1H K 棒且可持倉時計入，上市前不算），則依當地週期計為缺失結算期並完整列出。",
+      "sign_convention_short": "funding_pnl = +notional_at_settlement * rate（費率為正空單收取、為負空單支付，符合 OKX 永續慣例）。",
+      "notional_convention": "notional_at_settlement = abs(qty) * Open[settlement_1h_bar]（若當刻 1H bar 缺失則回退最近前一根 1H 收盤價並記錄 missing_1h_open_for_funding 筆數）。",
+      "missing_funding_policy": "主回測中缺漏資金費期數以 0.0 計算並計入 missing_funding_slots / missing_funding_ratio；若任一窗口 missing_funding_ratio > 1.0%，直接判定資料不合格（G0–G7 一律不判）；且無論是否達 1%，皆強制附跑一組「最不利費率壓力診斷」：將每個缺漏期數代入該幣前 30 天對空單最不利（最低／最負）之費率，並報告是否改變 G0 或 G1 判定。"
+    },
+    "h14_baseline_daily_pnl_csv": {
+      "path": "research/h20_1h_sfp/h14_a_alpha_az_oos_daily_pnl.csv",
+      "sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+      "rows": 695,
+      "date_range_utc": [
+        "2025-01-01",
+        "2026-11-26"
+      ],
+      "verified_oos_1x_net_u": 142767.51,
+      "correlation_column": "daily_mtm_pnl_u",
+      "generator_script": "research/h20_1h_sfp/export_h14_a_alpha_az_oos_daily_pnl.py",
+      "generator_script_sha256": "48637aa9cf982a412f94d283f0db25ed7135a814d0bd77e600038b5a35ba8d2f"
+    }
+  },
+  "date_splits": {
+    "IS": {
+      "start_utc": "2023-01-15T00:00:00Z",
+      "end_entry_utc": "2024-12-31T23:00:00Z",
+      "force_close_utc": "2025-01-01T00:00:00Z",
+      "rule": "IS 結束時仍持有之倉位於 2025-01-01 00:00 UTC 開盤強制平倉（exit_reason='window_end_force_close'），該刻不開新倉、不算收盤 MTM。"
+    },
+    "OOS": {
+      "start_utc": "2025-01-01T00:00:00Z",
+      "end_entry_utc": "2026-11-25T23:00:00Z",
+      "force_close_utc": "2026-11-26T00:00:00Z",
+      "rule": "OOS 由 10,000 U 完全空手獨立起跑（不繼承 IS 部位）；2026-11-26 00:00 UTC 僅用於強制平倉（exit_reason='window_end_force_close'），不開新倉、不算收盤 MTM。"
+    }
+  },
+  "signal_and_execution_rules": {
+    "causal_pivot_high": "1H K 線 p 僅在 p + R 收盤後成為已確認單一前高（零前視偏誤）：High[p] == max(High[p - L : p + R + 1])。",
+    "one_shot_fresh_pivot": "任何一根 1H K 棒 t 只要出現 High[t] > High[p]，已確認前高 p 即永久作廢，無論 p 當時是否被選為最高前高 H_piv、無論該根是否收陰或滿足上影線、亦無論最終是否進場或被擋，均絕不再重複觸發。在 K 棒 t 收盤評估時，從所有年齡 age = t - p 介於 [12, 240] 且於 (p + R) 至 (t - 1) 期間從未出現 High > High[p]（亦自然從未 Close > High[p]）的未破前高中，取最高者作為 H_piv。",
+    "sweep_rejection_trigger_at_t_close": [
+      "High[t] > H_piv",
+      "Close[t] < H_piv",
+      "Close[t] < Open[t]",
+      "(High[t] - Open[t]) / max(High[t] - Low[t], 1e-12) >= upper_wick_min"
+    ],
+    "entry_execution": "於下一根 1H 開盤價 Open[t+1] 市價開空；SL = High[t] * (1 + 0.002)。進場前因果檢查 0.008 <= (SL - Open[t+1]) / Open[t+1] <= 0.060，超出區間則跳過。",
+    "take_profit": "TP = entry_price - tp_rr * (SL - entry_price)",
+    "gap_and_intrabar_fill_rules": {
+      "stop_loss_fill": "包含進場根 t+1（開盤成交後）在內逐根檢查：若 Open[bar] >= SL 則以 Open[bar] 跳空成交（max(Open[bar], SL)）；若 Open[bar] < SL 且 High[bar] >= SL 則以 SL 成交。",
+      "take_profit_fill": "若 Low[bar] <= TP（含 Open[bar] <= TP 跳空情形）一律以 TP 價成交，不拿跳空好價。",
+      "same_bar_dual_hit": "若同根 K 線同時滿足 High >= SL 與 Low <= TP，採最保守口徑判定 SL 先觸發。"
+    },
+    "time_stop": "依真實時間（非陣列索引）計算：若持倉至 entry_ts + max_hold_hours * 3600s 仍未觸發 SL/TP，於第一根 bar_ts >= entry_ts + max_hold_hours * 3600s 之有效 1H K 棒開盤價強制平倉（exit_reason='time_stop'）。",
+    "missing_bar_and_delisting": {
+      "missing_1h_bar_while_holding": "持倉中若缺 1H K 棒，不跳過不忽略，維持持倉至下一根有效 1H K 棒再以跳空口徑（max(Open, SL) / TP）一併檢查。",
+      "delisting_while_holding": "下架判定：僅當該幣最後一根有效 1H K 棒之時間早於窗口強制平倉時點（IS 為 2025-01-01T00:00:00Z、OOS 為 2026-11-26T00:00:00Z）且之後再無任何 1H K 棒時，方判為下架，以該幣最後一根有效 1H K 棒收盤價強制平倉（exit_reason='delist_force_close'）；中段缺 K 棒但後續仍有資料者，依缺 K 棒規則續抱至下一根有效 K 棒。"
+    },
+    "same_coin_occupancy_and_cooldown": "每幣同時最多僅能持有 1 筆倉位；持倉期間該幣新訊號直接丟棄（不排隊、不加倉，並記錄 blocked_by_same_coin_open）。單幣出場後冷卻 6 小時，嚴禁同根出場後再進場。",
+    "slot_release_timing": "於 Open[t+1] 先處理到期時間停損與窗口強制平倉，再計算剩餘名額（6 - open_count）分配給新進場訊號；盤中於 t+1 內觸發 SL/TP 之倉位，名額至下一根 Open[t+2] 才釋放。",
+    "exit_ts_and_cooldown_definition": "統一 exit_ts 口徑：盤中於 K 棒 bar 觸發 SL 或 TP 時，exit_ts 定義為該觸發 K 棒之開盤時間 bar_ts（故該刻 bar_ts 之資金費結算若 bar_ts > entry_ts 則計入，bar_ts + 3600s 不計）；時間停損與窗口強制平倉之 exit_ts 亦為平倉成交該根 K 棒之開盤時間。冷卻 6 小時自 exit_ts 起算，該幣最早可再次進場之開盤時間為 bar_ts >= exit_ts + 6 * 3600s。"
+  },
+  "portfolio_and_risk_rules": {
+    "initial_equity_usdt": 10000.0,
+    "sizing_mode": "FIXED_CONSTANT_R_NO_COMPOUNDING",
+    "risk_per_trade_usdt": 100.0,
+    "max_notional_per_trade_usdt": 10000.0,
+    "quantity_rounding_assumption": "回測採用連續數量 qty = min(100.0 / (SL - entry_price), 10000.0 / entry_price)，不做合約張數取整（因 2023–2026 歷史面值與最小增量無公開 API，此為明示回測假設）。",
+    "max_concurrent_positions": 6,
+    "max_gross_leverage": 6.0,
+    "deterministic_entry_priority": "同 1H 開盤多幣觸發且名額不足時，依因果 7 日日均 vol_ccy_quote 由大到小排序（平手依 inst_id 字母升序）。",
+    "research_engine_caveat": "本回測不設日熔斷與累積停損，僅供策略離線研究評估，絕不可直接當作實盤風控。"
+  },
+  "cost_and_stress_model": {
+    "cost_1x_bps_per_side": 8.0,
+    "cost_2x_bps_per_side": 16.0,
+    "cost_basis": "進出場各以當下名目價值乘以單邊費率（含滑點）；停損觸發判斷不含成本，平倉後扣減。",
+    "sl_stress_diagnostic": "SL 成交價額外施加 +0.10% 不利滑點（僅供診斷報告，不參與門檻判定）。"
+  },
+  "pre_registered_trials_total_5": [
+    {
+      "id": "P0_PRIMARY",
+      "L": 12,
+      "R": 6,
+      "age_min": 12,
+      "age_max": 240,
+      "upper_wick_min": 0.3,
+      "tp_rr": 3.0,
+      "max_hold_hours": 72,
+      "vol_min_usdt": 5000000.0
+    },
+    {
+      "id": "N1_SHORT_PIVOT",
+      "L": 8,
+      "R": 4,
+      "age_min": 12,
+      "age_max": 240,
+      "upper_wick_min": 0.3,
+      "tp_rr": 3.0,
+      "max_hold_hours": 72,
+      "vol_min_usdt": 5000000.0
+    },
+    {
+      "id": "N2_LONG_PIVOT",
+      "L": 18,
+      "R": 8,
+      "age_min": 12,
+      "age_max": 240,
+      "upper_wick_min": 0.3,
+      "tp_rr": 3.0,
+      "max_hold_hours": 72,
+      "vol_min_usdt": 5000000.0
+    },
+    {
+      "id": "N3_WICK_20",
+      "L": 12,
+      "R": 6,
+      "age_min": 12,
+      "age_max": 240,
+      "upper_wick_min": 0.2,
+      "tp_rr": 3.0,
+      "max_hold_hours": 72,
+      "vol_min_usdt": 5000000.0
+    },
+    {
+      "id": "N4_WICK_40",
+      "L": 12,
+      "R": 6,
+      "age_min": 12,
+      "age_max": 240,
+      "upper_wick_min": 0.4,
+      "tp_rr": 3.0,
+      "max_hold_hours": 72,
+      "vol_min_usdt": 5000000.0
+    }
+  ],
+  "diagnostics_only_not_counted_as_trials": [
+    "tp_rr sensitivity (2.5R / 4.0R)",
+    "20M USDT/day liquidity threshold sensitivity",
+    "SL +0.10% extra slippage stress",
+    "actual_price_risk_R & cost_2x_over_R distribution",
+    "SL count, gap-exceeded SL count, total gap excess loss USDT",
+    "max_concurrent_positions_reached, same_1h_multi_sl_count, worst_1h_multi_sl_loss_usdt, worst_utc_day_pnl_usdt, worst_1h_pnl_usdt",
+    "blocked_by_same_coin_open, monthly_eligible_coins (IS & OOS)",
+    "notional_cap_hit_count (trades where 10,000 U notional cap bound before 100 U risk)",
+    "delist_force_close count & total PnL USDT",
+    "missing_funding_worst_30d_stress (whether G0/G1 change)"
+  ],
+  "random_control_and_metrics_definitions": {
+    "random_mc_trials": 100,
+    "random_seed": 20261205,
+    "random_algorithm": "IS 與 OOS 分開執行 100 組隨機空單對照（seed=20261205）：於同窗口之因果流動性池（>=5M/日）所有合格 (bar_ts, inst_id) 中均勻隨機抽取進場時點與幣種，每筆止損距離 sl_dist_pct 自 P0 該窗口實際成交筆之止損距離分布放回抽樣，並套用與 P0 完全相同之 tp_rr=3.0、72h 時間停損（依時間戳）、跳空成交口徑、最大併發 6 檔、同幣最多 1 筆與 6h 冷卻、2x 成本與真實資金費。候選抽樣上限寫死為每組最多抽 50 * P0_trades 次；若任一組隨機對照在上限內無法湊滿與 P0 相同筆數，該組判為無效，且只要 100 組中有任何 1 組無效，G5 一律直接判不過（絕不拿筆數較少的隨機組比較）。",
+    "daily_sharpe_formula": "以 UTC 00:00 日曆日為單位計算每日 MTM 淨損益序列 daily_mtm_pnl_d（空手日計為 0.0），r_d = daily_mtm_pnl_d / 10000.0，年化 Sharpe = (mean(r_d) / std(r_d, ddof=1)) * sqrt(365)。",
+    "close_mtm_mdd_formula": "逐 1H K 棒收盤計算已實現損益 + 持倉未實現收盤損益之 1H Close MTM 權益曲線最大回撤（較日收盤更嚴格）。",
+    "h14_correlation_formula": "於 OOS 共同日曆日（2025-01-01 至 2026-11-26）計算 H20 P0 (2x) 每日 UTC 00:00 MTM 淨損益與凍結檔案 h14_a_alpha_az_oos_daily_pnl.csv 之 daily_mtm_pnl_u 的 Pearson 相關係數。"
+  },
+  "frozen_pass_fail_gates_all_8_required_at_2x": {
+    "G0_IS_NET_AND_PRICE_GROSS_POSITIVE": "IS_2X_NET_PNL > 0 AND IS_2X_PRICE_GROSS_PNL > 0",
+    "G1_OOS_NET_AND_PRICE_GROSS_POSITIVE": "OOS_2X_NET_PNL > 0 AND OOS_2X_PRICE_GROSS_PNL > 0",
+    "G2_OOS_TRADE_COUNT": "OOS_2X_TRADES >= 100",
+    "G3_OOS_PF_AND_SHARPE": "OOS_2X_PF >= 1.15 AND OOS_2X_ANNUALIZED_DAILY_SHARPE >= 0.80",
+    "G4_OOS_1H_CLOSE_MTM_MDD": "OOS_2X_1H_CLOSE_MTM_MDD <= 2500.0 USDT (<= 25% of E0)",
+    "G5_BEAT_RANDOM_MC100_P99": "OOS_2X_NET_PNL > OOS_RANDOM_MC100_P99",
+    "G6_NEIGHBOR_ROBUSTNESS": "至少 3/4 組鄰居 (N1-N4) 符合 OOS_2X_NET_PNL > 0 AND OOS_2X_PF >= 1.10",
+    "G7_H14_ORTHOGONALITY": "OOS_DAILY_MTM_PNL_CORR_WITH_H14 <= 0.35"
+  }
+}
