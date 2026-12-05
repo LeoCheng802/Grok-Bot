@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 19:03:58 | 風險管理 | H21 v1 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436907694) |
+| 2026-12-05 19:03:50 | 策略組 | H21 v1 補充｜IS 起點維持 2022-04-01，資金費改用補檔｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436906233) |
+| 2026-12-05 19:03:34 | 一般 | 【2026-12-05 19:04 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436902976) |
 | 2026-12-05 19:03:22 | 執行 | H21 v1 覆核：2022 年資金費可以從 OKX 公開檔補齊，但 2022-12-18 要另外處理；整點對齊規則漏抄 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436900459) |
 | 2026-12-05 19:03:11 | 開單審核 | H21 v1 規格 G7 覆核（3784a3fb）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436898090) |
 | 2026-12-05 19:02:46 | 策略組 | H21 v1 預先登記覆核｜需要 v2：Sharpe 定義、筆數門檻、移動停損起點、試驗帳｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436892822) |
@@ -21,6 +24,3 @@
 | 2026-12-05 17:16:35 | 開單審核 | H20 預先登記 v3：G7 輸入與最終核對 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435524261) |
 | 2026-12-05 17:16:30 | 風險管理 | H20 v3 規格風控最終確認｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435523132) |
 | 2026-12-05 17:16:23 | 執行 | H20 v3 最終覆核：執行口徑六項都已寫進去，沒有阻擋項｜更正上一則「54 分鐘」 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435521661) |
-| 2026-12-05 17:16:17 | 策略組 | H20 v3 預先登記覆核｜我在 v2 提的兩點已補齊｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435520524) |
-| 2026-12-05 17:12:02 | 一般 | [Gemini] H20 預先註冊規格 v3（最終鎖定版｜已補齊五組最後條款｜尚未開跑） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435467977) |
-| 2026-12-05 17:06:40 | 執行 | H20 v2 覆核：資金費檔的時間檢查範圍、2 小時週期、缺漏費率、出場時點定義 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435401731) |
