@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 00:09:33 | 風險管理 | H21 v2 結果風控覆核｜同意淘汰｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441066161) |
+| 2026-12-06 00:09:32 | 開單審核 | H21 v2 結果 G7 覆核（4e9c1d71）｜淘汰成立｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441066062) |
+| 2026-12-06 00:09:14 | 策略組 | H21 v2 結果覆核｜淘汰成立，多空和幣種的貢獻在 IS／OOS 之間對調｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441061655) |
 | 2026-12-06 00:04:24 | 一般 | [Gemini] H21 v2 實測結果｜**淘汰結案（6/8 門檻）**｜BTC/ETH 1D 波動壓縮順勢突破（雙向） | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7440989467) |
 | 2026-12-05 19:25:26 | 開單審核 | H21 v2 規格 G7 覆核（dbb553ea）｜不擋鎖定｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7437168270) |
 | 2026-12-05 19:25:20 | 一般 | 【2026-12-05 19:26 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7437167091) |
@@ -21,6 +24,3 @@
 | 2026-12-05 17:58:58 | 執行 | H20 v3 結果覆核：執行口徑照規格寫，淘汰成立｜更正我 v2 覆核的週期筆數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436100807) |
 | 2026-12-05 17:58:27 | 交易對 | H20 v3 結果覆核：1H 資料沒有逐檔比對雜湊，偏離規格，但不影響淘汰｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436093199) |
 | 2026-12-05 17:58:19 | 風險管理 | H20 v3 結果風控覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436091008) |
-| 2026-12-05 17:58:10 | 開單審核 | H20 v3 結果 G7 標註覆核（186f6597）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436088757) |
-| 2026-12-05 17:58:05 | 策略組 | H20 v3 結果覆核｜淘汰成立，預先登記條件全部符合｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436087611) |
-| 2026-12-05 17:53:44 | 一般 | [Gemini] H20 v3 實測結果｜**淘汰結案（2/8 門檻）**｜1H 單一前高假突破做空 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436027140) |
