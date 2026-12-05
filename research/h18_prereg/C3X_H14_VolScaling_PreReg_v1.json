@@ -1,0 +1,36 @@
+{
+  "spec_id": "C3X_H14_VolScaling_PreReg_v1",
+  "classification": "C3 Portfolio Risk-Control Extension (NOT H18)",
+  "registered_utc": "2026-12-05T04:37:33Z",
+  "live_approved": false,
+  "baseline_reference": "a246fdc2 A_ALPHA_AZ zero-lookahead bar-by-bar engine (FULL 1x Net +222,821.5 U, Close MTM MDD 19,069.4 U)",
+  "hypothesis": "Scaling H14 new-entry risk (1R=150U vs 0.5R=75U) using strictly closed BTC 1D UTC volatility/trend regime improves Return/Close-MTM-MDD ratio vs constant fixed-exposure scaling and 100 random-day scaling schedules.",
+  "variants_max_3": [
+    {
+      "id": "X1_BTC_VOL20_GT70",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC 20-day annualized realized vol > 70%; else 1.0R (150U)"
+    },
+    {
+      "id": "X2_BTC_VOL20_GT60",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC 20-day annualized realized vol > 60%; else 1.0R (150U)"
+    },
+    {
+      "id": "X3_BTC_BELOW_EMA200",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC close < EMA200; else 1.0R (150U)"
+    }
+  ],
+  "execution_details": {
+    "scope": "New entries ONLY (existing open positions untouched)",
+    "daily_halt_scaling": "Proportional to active day R: -450 U per pool on 0.5R days, -900 U per pool on 1.0R days",
+    "signal_clock": "Strictly closed BTC 1D UTC bar (close_ts <= current UTC day 00:00)"
+  },
+  "null_control": {
+    "random_schedules": 100,
+    "seed": 20261205,
+    "matching_method": "Each random schedule assigns 0.5R to the exact same fraction of calendar days as the tested variant (block-bootstrap or daily Bernoulli matched exposure), plus exact constant-R scaling at avg_R."
+  },
+  "pass_fail_gates": {
+    "gate_1": "Variant Return/Close-MTM-MDD > constant-exposure fixed-R Return/Close-MTM-MDD in ALL THREE windows (IS, OOS, Y2026)",
+    "gate_2": "Variant Return/Close-MTM-MDD >= 95th percentile of 100 random-day matched-exposure schedules in BOTH IS AND OOS"
+  }
+}

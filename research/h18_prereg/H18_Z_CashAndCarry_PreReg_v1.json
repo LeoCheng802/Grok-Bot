@@ -1,0 +1,82 @@
+{
+  "spec_id": "H18_Z_CashAndCarry_PreReg_v1",
+  "registered_utc": "2026-12-05T04:37:33Z",
+  "live_approved": false,
+  "prior_family_trials_disclosed": "H17 family ~50 trials (officially eliminated and closed @ e1496775)",
+  "hypothesis": "Low-turnover delta-neutral Buy-Spot + Short-Swap funding carry on 6 core high-liquidity OKX crypto assets harvests positive funding carry orthogonal to H14 trend breakout.",
+  "universe": {
+    "fixed_coins": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "XRP",
+      "DOGE",
+      "BNB"
+    ],
+    "criteria": "instCategory == 1, listed >= 365 days before IS start, OKX spot + USDT-SWAP available, 30D daily vol >= 30M U",
+    "account_isolation": "Dedicated independent sub-account (zero overlap/interference with H14 v1.3.2), cross-margin or portfolio-margin 1x delta-neutral (Long Spot + Short Swap ONLY; no short-spot/borrowing)."
+  },
+  "signal_and_params": {
+    "main_rule": {
+      "id": "Z_MAIN_7D_10APR",
+      "entry": "Rolling 7-day (21 closed 8H periods) mean funding rate >= +0.00010 (+0.01%/8H ~= 10.95% APR)",
+      "exit": "Rolling 7-day mean funding rate < 0.0 (flips negative)",
+      "leg_notional_u": 5000.0,
+      "max_gross_notional_u": 30000.0
+    },
+    "neighbor_grid_max_6": [
+      {
+        "id": "Z_N1_3D_10APR",
+        "lb_periods": 9,
+        "entry_fr": 0.0001,
+        "exit_fr": 0.0
+      },
+      {
+        "id": "Z_N2_14D_10APR",
+        "lb_periods": 42,
+        "entry_fr": 0.0001,
+        "exit_fr": 0.0
+      },
+      {
+        "id": "Z_N3_7D_5APR",
+        "lb_periods": 21,
+        "entry_fr": 5e-05,
+        "exit_fr": 0.0
+      },
+      {
+        "id": "Z_N4_14D_5APR",
+        "lb_periods": 42,
+        "entry_fr": 5e-05,
+        "exit_fr": 0.0
+      },
+      {
+        "id": "Z_N5_ALWAYS_ON",
+        "lb_periods": 0,
+        "entry_fr": -999.0,
+        "exit_fr": -999.0
+      }
+    ],
+    "max_trial_budget": 6
+  },
+  "cost_and_execution_model": {
+    "spot_cost_per_side": 0.0012,
+    "swap_cost_per_side": 0.0007,
+    "round_trip_4leg_1x": 0.0038,
+    "round_trip_4leg_2x": 0.0076,
+    "execution_order": "Market/IOC swap leg first then immediate spot hedge; basis spread & leg-slip modeled explicitly via real OKX historical spot vs swap close if available, else conservative 0.05% extra leg-risk per open/close.",
+    "funding_source": "Real OKX 8H settled funding rates (funding_archive_full_1049539_v1_11_r5.sqlite + OKX public API for BTC/ETH/XRP if missing from altcoin DB, zero-fill forbidden)."
+  },
+  "windows": {
+    "IS": "2023-01-01T00:00:00Z ~ 2025-01-01T00:00:00Z",
+    "OOS": "2025-01-01T00:00:00Z ~ 2026-11-26T12:00:00Z",
+    "Y2026": "2026-01-01T00:00:00Z ~ 2026-11-26T12:00:00Z",
+    "forward": "From 2026-12-05T04:30:00Z onward (offline shadow only)"
+  },
+  "pass_fail_gates": {
+    "gate_a": "IS_2X_net_u > 0 AND OOS_2X_net_u > 0",
+    "gate_b": "FULL_2X_net_ex_top10_funding_days_u > 0",
+    "gate_c": "max_single_coin_funding_share <= 0.30",
+    "gate_d": "basis_and_hedge_loss <= 0.50 * gross_funding_u",
+    "gate_e": "half_funding_FULL_2X_net_u > 0"
+  }
+}
