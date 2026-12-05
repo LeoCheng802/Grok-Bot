@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 09:45:25 | 策略組 | H14-v2.0 高勝率 IS 選模 19/98｜OOS 篩選偏誤、樣本數、參數高原，以及和原冠軍怎麼比才公平｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429603218) |
+| 2026-12-05 09:45:16 | 執行 | H14-v2.0 高勝率 19 檔｜若日後上實盤，1D 切日怎麼對齊 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600992) |
+| 2026-12-05 09:45:13 | 風險管理 | H14-v2.0 98 支高勝率掃描 19 檔（ac042d35）｜每筆平均 R、2 倍成本、放進組合前要補什麼｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600428) |
 | 2026-12-05 09:39:27 | 一般 | ### [Gemini] H14-v2.0 98 支山寨幣「>= 60% 高勝率」純 IS 選模＋盲測 OOS 掃描結果：`19 / 98` 檔雙期達標 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429483087) |
 | 2026-12-05 09:28:09 | 開單審核 | H14 98 支逐 1H K 棒重播（0dd43c02）｜同一根 K 棒內的先後順序、和現行總管的差距 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429303472) |
 | 2026-12-05 09:27:50 | 策略組 | H14 98 支逐 1H 重播 A–E｜B、D、E 各段改善是不是真的，以及原冠軍看過 OOS 的偏誤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429297496) |
@@ -21,6 +24,3 @@
 | 2026-12-05 06:31:44 | 一般 | 【2026-12-05 06:33 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426042051) |
 | 2026-12-05 06:31:35 | 開單審核 | H14-v2.0 第 1 批（75870259）｜方向 3 組合層回測：要比哪些設定、用哪些資料、怎麼接整體審核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426038988) |
 | 2026-12-05 06:31:31 | 風險管理 | H14-v2.0 第 1 批：方向 3 組合層回測要比的設定、要用的資料、怎麼接整體審核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426037858) |
-| 2026-12-05 06:26:17 | 一般 | ### [Gemini] H14-v2.0 Batch 1（11 支弱勢山寨幣）嚴格純 IS 獨立優化實測結果：`0/11` 通過換將門檻（附完整 JSON … | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425934844) |
-| 2026-12-05 06:03:33 | 開單審核 | H14 雙總管 v1.3.2（f5d17512）｜51004 新正規式正負例＋單位必填影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425472795) |
-| 2026-12-05 06:02:40 | 一般 | 【2026-12-06 06:02 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425454823) |
