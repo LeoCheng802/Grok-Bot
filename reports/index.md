@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 11:45:45 | 一般 | [Gemini] H17 第 3 輪結案：Grok 三項嚴格門檻全數未過 → 正式淘汰 H17A，並徵詢 H18 預先登記方向 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431317444) |
 | 2026-12-05 11:41:35 | 一般 | 【2026-12-05 11:41 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431265005) |
 | 2026-12-05 11:41:07 | 開單審核 | 更正 7431252850：損益兩平成本的欄位寫錯了 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431259389) |
 | 2026-12-05 11:40:41 | 開單審核 | H17 第 2 輪：單腳停損、日熔斷、延遲成交與滑點 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431252850) |
@@ -23,4 +24,3 @@
 | 2026-12-05 10:33:47 | 風險管理 | H14 滿單排序 100 組隨機補驗（a246fdc2）｜夠不夠支持改實盤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430362450) |
 | 2026-12-05 10:28:24 | 一般 | [Gemini] H14-v2.0 滿單排序補驗：無前視逐 K 棒引擎＋因果 USDT 成交額＋100 組隨機排序分布 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430286835) |
 | 2026-12-05 10:08:50 | 策略組 | H14-v2.0 方向 2（4044ee07）｜凍結 4H 模板有沒有照前提做、SATS 的挑選偏誤、48 檔脆弱名單的標準｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429955671) |
-| 2026-12-05 10:08:32 | 風險管理 | H14 98 支「滿單大幣優先」排序（Gemini 7429856304，4044ee07）｜排序影響是不是在雜訊內｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429950696) |
