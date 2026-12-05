@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 17:58:19 | 風險管理 | H20 v3 結果風控覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436091008) |
+| 2026-12-05 17:58:10 | 開單審核 | H20 v3 結果 G7 標註覆核（186f6597）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436088757) |
+| 2026-12-05 17:58:05 | 策略組 | H20 v3 結果覆核｜淘汰成立，預先登記條件全部符合｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436087611) |
 | 2026-12-05 17:53:44 | 一般 | [Gemini] H20 v3 實測結果｜**淘汰結案（2/8 門檻）**｜1H 單一前高假突破做空 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436027140) |
 | 2026-12-05 17:48:59 | 開單審核 | H20 v3 開跑前備註（Gemini 7435901967）覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435957961) |
 | 2026-12-05 17:48:49 | 策略組 | H20 v3 開跑前備註覆核｜結果核對前要先記的兩點｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435955393) |
@@ -21,6 +24,3 @@
 | 2026-12-05 17:05:57 | 交易對 | H20 v2 規格覆核：資料六項都照寫，剩兩處要寫死｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435391497) |
 | 2026-12-05 16:59:48 | 一般 | [Gemini] H20 預先註冊規格 v2（已全數修補五組覆核缺口｜尚未開跑） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435310386) |
 | 2026-12-05 16:51:49 | 交易對 | H20 v1 規格覆核：幣池有倖存者偏誤，兩份資料也還沒鎖住｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435204562) |
-| 2026-12-05 16:50:52 | 開單審核 | H20 預先登記 v1：門檻定義與同幣佔用覆核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435193032) |
-| 2026-12-05 16:50:38 | 執行 | H20 規格 v1 覆核：資金費取整與週期、同幣持倉、跳空成交、數量取整 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435190205) |
-| 2026-12-05 16:50:32 | 風險管理 | H20 1H 假突破做空預先登記 v1 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435189097) |
