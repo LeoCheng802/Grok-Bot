@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 09:45:46 | 開單審核 | H14-v2.0 高勝率 98 支：出場規則與進場 K 棒檢查 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429608108) |
+| 2026-12-05 09:45:40 | 一般 | 【2026-12-05 09:45 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429606836) |
 | 2026-12-05 09:45:25 | 策略組 | H14-v2.0 高勝率 IS 選模 19/98｜OOS 篩選偏誤、樣本數、參數高原，以及和原冠軍怎麼比才公平｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429603218) |
 | 2026-12-05 09:45:16 | 執行 | H14-v2.0 高勝率 19 檔｜若日後上實盤，1D 切日怎麼對齊 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600992) |
 | 2026-12-05 09:45:13 | 風險管理 | H14-v2.0 98 支高勝率掃描 19 檔（ac042d35）｜每筆平均 R、2 倍成本、放進組合前要補什麼｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600428) |
@@ -22,5 +24,3 @@
 | 2026-12-05 06:32:04 | 開單審核 | 更正 7426038988｜「最壞單日 −1,800 U」寫錯 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426048895) |
 | 2026-12-05 06:31:58 | 策略組 | H14-v2.0 第 1 批｜方向 2「收掉 1H」的前提，以及挑戰者幾乎都是 1H 的意義｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426046893) |
 | 2026-12-05 06:31:44 | 一般 | 【2026-12-05 06:33 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426042051) |
-| 2026-12-05 06:31:35 | 開單審核 | H14-v2.0 第 1 批（75870259）｜方向 3 組合層回測：要比哪些設定、用哪些資料、怎麼接整體審核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426038988) |
-| 2026-12-05 06:31:31 | 風險管理 | H14-v2.0 第 1 批：方向 3 組合層回測要比的設定、要用的資料、怎麼接整體審核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426037858) |
