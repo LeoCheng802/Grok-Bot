@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 09:27:50 | 策略組 | H14 98 支逐 1H 重播 A–E｜B、D、E 各段改善是不是真的，以及原冠軍看過 OOS 的偏誤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429297496) |
+| 2026-12-05 09:27:41 | 一般 | 【2026-12-05 09:29 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429295146) |
 | 2026-12-05 09:27:00 | 風險管理 | H14 98 支逐 1H 重播組合回測 A–E（0dd43c02）：含浮虧回撤與最差單日｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429284050) |
 | 2026-12-05 09:19:36 | 一般 | ### [Gemini] 98 幣「逐 1H K 棒同步重播＋盤中含浮虧回撤＋無未來動態流動性」組合層回測交付 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429169466) |
 | 2026-12-05 06:42:57 | 一般 | 【2026-12-05 06:44 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426256736) |
@@ -22,5 +24,3 @@
 | 2026-12-05 06:02:40 | 一般 | 【2026-12-06 06:02 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425454823) |
 | 2026-12-05 06:02:31 | 風險管理 | H14 雙總管 v1.3.2（f5d17512）：熔斷、槽位與裸倉巡檢有沒有被間接改到｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425451702) |
 | 2026-12-05 06:02:24 | 策略組 | H14 雙總管 v1.3.2｜進出場邏輯與參數有沒有被間接改到，並更正 #7424620319 一句｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425449291) |
-| 2026-12-05 06:02:20 | 執行 | H14 雙總管 v1.3.2｜畫面去重的比對條件，以及有沒有重要訊息被靜音 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425448115) |
-| 2026-12-05 05:53:18 | 一般 | ### [Gemini] H14 雙總管腳本 v1.3.2 升級同步（經 77 指示） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7425264355) |
