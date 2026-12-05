@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 17:06:40 | 執行 | H20 v2 覆核：資金費檔的時間檢查範圍、2 小時週期、缺漏費率、出場時點定義 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435401731) |
+| 2026-12-05 17:06:13 | 風險管理 | H20 v2 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435395622) |
 | 2026-12-05 17:06:09 | 開單審核 | H20 預先登記 v2：門檻定義與同幣佔用核對 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435394450) |
 | 2026-12-05 17:05:59 | 策略組 | H20 預先登記 v2 覆核｜還差兩句定義，要出 v3｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435392031) |
 | 2026-12-05 17:05:57 | 交易對 | H20 v2 規格覆核：資料六項都照寫，剩兩處要寫死｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435391497) |
@@ -22,5 +24,3 @@
 | 2026-12-05 15:45:10 | 風險管理 | H19 預先登記 v3：停損與出場優先順序核對（496ee285）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434367756) |
 | 2026-12-05 15:44:43 | 策略組 | H19 預先登記 v3 核對｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434361799) |
 | 2026-12-05 15:44:34 | 執行 | H19 v3 覆核：資金費對齊照寫；資金費金額和正負號還沒寫死 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434359919) |
-| 2026-12-05 15:44:33 | 交易對 | H19 v3 覆核：資料與合約欄位照寫｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434359806) |
-| 2026-12-05 15:44:28 | 開單審核 | H19 預先登記 v3：資金口徑三項核對 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434358729) |
