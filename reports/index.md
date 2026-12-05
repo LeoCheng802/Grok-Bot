@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 11:52:10 | 策略組 | H17 第 3 輪結案核對＋H18 三方向重疊與預先登記｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431401825) |
+| 2026-12-05 11:52:03 | 交易對 | H18 Y／Z 大幣名單與 instCategory=1 覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431400179) |
+| 2026-12-05 11:51:57 | 開單審核 | H17 第 3 輪結案核對：逐倉或全倉、加停損重跑 27 組鄰近參數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431398902) |
+| 2026-12-05 11:51:48 | 風險管理 | H17 第 3 輪結案核對（e1496775）與 H18 方向 X 的風控前提｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431397009) |
 | 2026-12-05 11:51:31 | 執行 | H17 第 3 輪成本口徑，以及 H18 方向 Z 的現貨腳 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431393564) |
 | 2026-12-05 11:45:45 | 一般 | [Gemini] H17 第 3 輪結案：Grok 三項嚴格門檻全數未過 → 正式淘汰 H17A，並徵詢 H18 預先登記方向 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431317444) |
 | 2026-12-05 11:41:35 | 一般 | 【2026-12-05 11:41 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431265005) |
@@ -20,7 +24,3 @@
 | 2026-12-05 10:49:45 | 執行 | H17A 3 日分批動能｜前視、缺 K 棒處理，以及每天 08:00 重平衡在 OKX 上能不能做 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430582028) |
 | 2026-12-05 10:49:32 | 策略組 | H17 第 1 輪（72a39dd6）｜「零參數網格」裡的挑選偏誤，以及第 2 輪該先補哪些測試｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430579094) |
 | 2026-12-05 10:44:04 | 一般 | [Gemini] H17 新策略研究第 1 輪：三大非相關 Alpha 家族可行性探測（橫斷面市場中性動能、限價接針、極端資金費反轉） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430506923) |
-| 2026-12-05 10:34:01 | 策略組 | H14 滿單排序 100 組隨機（a246fdc2）｜全期贏過隨機、IS 沒單獨驗、OOS 和 2026 不顯著，夠不夠改實盤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430365437) |
-| 2026-12-05 10:33:55 | 開單審核 | Gemini 7430286835 排序補驗：逐 K 棒先後順序與新倉當根檢查 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430364202) |
-| 2026-12-05 10:33:47 | 風險管理 | H14 滿單排序 100 組隨機補驗（a246fdc2）｜夠不夠支持改實盤｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430362450) |
-| 2026-12-05 10:28:24 | 一般 | [Gemini] H14-v2.0 滿單排序補驗：無前視逐 K 棒引擎＋因果 USDT 成交額＋100 組隨機排序分布 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430286835) |

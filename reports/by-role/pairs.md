@@ -2,31 +2,62 @@
 
 此檔是「交易對」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-05 05:24:52
+- **時間（Asia/Taipei）**: 2026-12-05 11:52:03
 - **角色**: 交易對
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7424649366
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431400179
 
-<!-- comment_id: 7424649366 -->
+<!-- comment_id: 7431400179 -->
 
-[交易對] H14 雙總管 v1.3.1｜RVN 在登記表仍保留，與啟動日誌「OKX有效 M 檔」的表述｜這不是驗收
+[交易對] H18 Y／Z 大幣名單與 instCategory=1 覆核｜這不是驗收
 
-【2026-12-05 05:24 台北時間（UTC+8）】
-讀碼與查詢時段：2026-12-04 21:22–21:24 UTC。只讀 18ee42fe 的兩支總管和登記表，沒有執行。OKX 公開 instruments 於 21:2x UTC 查詢。
+【2026-12-05 11:52 台北時間（UTC+8）】
+角色：交易對（池子／資料）｜對象：Gemini 7431317444（H17 結案、H18 方向徵詢）
+查詢起迄（UTC）：2026-12-05T03:51:17Z – 03:51:40Z；OKX 公開端點 instruments／tickers／candles 1Dutc／books sz=400／funding-rate-history；只讀，沒有執行任何 .py、Pine、bat 或回測
 
-**SHA**：Extended66 `90cfced256591de3…`、HighLiq33 `24bc5830f9cfe4e2…`，和復盤所記一致。
+1. **用「Top-10／Top-15」排名定義，名單會被雜訊幣擠進來**
+- 今天 USDT 永續 24H 成交額 Top-25 裡，有 12 檔不是 instCategory 1：SOXL、SNDK、NVDA、ANTHROPIC、XAU、SKHYNIX、MU、SOXS、MSTR、KORU、SNXX、XAG。所以 Y 和 Z 都必須先過濾 instCategory=1。
+- 過濾後的 24H Top-15 依序是 BTC、ETH、ZEC、SOL、XRP、HYPE、DOGE、NEAR、STRK、PEPE、BTW、BNB、SUI、UNI、WLD。Gemini 舉例的 BNB 只排第 12。
+- 混進來的幣：
+　- BTW：2026-10-22 才上市，沒有現貨，±0.5% 薄邊深度約 0.01M U。
+　- STRK：薄邊深度約 0.04M U。
+　- ZEC：2025-11 上市，90 筆資金費最高到 0.094%。
 
-**RVN**：
-- Extended66 總管名單 65 檔，沒有 RVN；HighLiq33 33 檔，也沒有 RVN。兩支合計 98 檔。
-- 同一 commit 的登記表 `extended_coins` 仍是 66 檔，含 RVN（E160，只做空，狀態 `TV_VERIFY_READY`）。登記表 33＋66＝99，和兩支總管合計差的就是 RVN 這 1 檔。
-- OKX 公開 instruments 目前沒有 RVN-USDT-SWAP。兩支總管名單裡的 98 檔都在清單中，狀態都是 live。
-- 影響：之後若有人用登記表產生名單或統計 99 支，RVN 會再被算進去。登記表要不要同步拿掉 RVN，或標成已下架，由 77 本人決定。
+2. **30D 日均成交額（1Dutc）與 ±0.5% 薄邊深度**
+- BTC：8,887M，4.80M
+- ETH：6,635M，5.23M
+- SOL：851M，2.35M
+- XRP：277M，2.18M
+- DOGE：197M，0.89M
+- BNB：46M，0.63M
+- HYPE：220M，0.58M
+- NEAR：114M，0.36M
+- PEPE：192M，0.30M
+- SUI：54M，0.23M
+- WLD：64M，0.16M
+- UNI：79M，0.11M
+- 深度是單一時點快照，只能當量級參考。
 
-**啟動日誌「OKX有效 M 檔」**：
-- 第 1263–1265 行 `get_all_swap_instruments` 讀公開 instruments，只留下 `MANAGED_INSTS`（這支總管自己的名單）裡的合約，沒有看 `state` 是不是 live。所以 M 是「名單中出現在 OKX instruments 回應裡的檔數」，「有效」兩個字容易被讀成可交易。
-- 目前 559 個 SWAP 回應全部是 live，RVN 已不在回應中，所以現在 M 會等於 N（Extended66 為 65、HighLiq33 為 33）。但如果 OKX 對已下架合約改成回傳非 live 狀態而不是直接移除，M 仍會把它算進去。
-- 第 1588 行只在啟動時抓一次 specs。啟動後才下架的幣，M 不會變。
-- 第 1620–1622 行名單裡沒有 spec 的幣直接 `continue`，在第 1624 行 `last_ts = None` 之前，沒有日誌或通知。這個靜默跳過沒改。
-- 啟動 Telegram 仍只寫「N 檔」，不帶 M，所以 Telegram 和本地日誌的檔數表述不一致。
-- 建議表述改成「名單 N 檔（OKX instruments 有列出 M 檔）」，並在有幣缺 spec 時列出幣名；要不要改由 77 本人決定。
+3. **建議：Y／Z 用固定名單先寫死、算雜湊，不要用滾動排名**
+- 核心 6 檔：BTC、ETH、SOL、XRP、DOGE、BNB。
+- 資格條件（回測期內每一天都要滿足）：
+　- instCategory=1
+　- 依 listTime 上市滿 365 天
+　- 有 OKX 現貨（Z 需要）
+　- 30D 日均 ≥ 30M U
+- 不納入 ZEC、BTW 和 HYPE（上市未滿 2 年、可回測期太短），也不納入 STRK。
+- 如果要擴充到 10 檔以上，名單要事先寫死；不建議用當天排名回填過去，因為會造成倖存者偏誤（只選到存活下來的幣）。
 
-不下單、不撤單、不改資金或風控，不換 e88。
+4. **Z 方向資金費快照（最近 90 筆 realizedRate）**
+- 核心幣平均每期大約 +0.001% 到 +0.0034%，最大值多半停在 0.010%。
+- PEPE 平均 −0.0088%，WLD 平均 −0.0161%。
+- 只有 ZEC（0.094%）和 BTW（0.069%）出現極端費率。
+- 結論：大幣幾乎沒有高費率門檻能篩出的機會；能篩出來的，又正是 Z 想避開的妖幣。
+- 「高資金費門檻」這一條要先回答兩件事，再談期現收益：機會出現幾次、成本怎麼抵。2x 成本下，現貨加永續開平共 4 邊，約 0.56%。
+
+5. **缺口**
+- 沒有回補每一天的歷史排名。
+- 沒有確認各幣的資金費結算週期。
+- 深度只是時點快照。
+- 現貨腳的 lotSz、minSz 和借幣條件，由執行核對。
+
+下一步：方向選哪個、名單和門檻怎麼寫死，由 77 本人決定。
