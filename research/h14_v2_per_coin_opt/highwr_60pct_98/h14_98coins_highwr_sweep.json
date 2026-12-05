@@ -1,0 +1,4720 @@
+{
+  "generated_utc": "2026-12-05T01:38:44.613475+00:00",
+  "total_coins": 98,
+  "is_60pct_count": 96,
+  "oos_certified_60pct_count": 19,
+  "certified_coins": [
+    {
+      "coin_code": "037",
+      "coin": "TRX",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 30,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 43,
+        "wr": 72.09,
+        "pf": 2.662,
+        "net": 3133.2
+      },
+      "OOS": {
+        "tr": 27,
+        "wr": 74.07,
+        "pf": 2.125,
+        "net": 1198.6
+      },
+      "Y2026": {
+        "tr": 15,
+        "wr": 73.33,
+        "pf": 2.044,
+        "net": 652.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 27,
+        "wr": 74.07,
+        "pf": 1.945,
+        "net": 1004.7
+      }
+    },
+    {
+      "coin_code": "E124",
+      "coin": "EGLD",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 23,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 17,
+        "wr": 82.35,
+        "pf": 3.514,
+        "net": 1121.0
+      },
+      "OOS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.631,
+        "net": 569.2
+      },
+      "Y2026": {
+        "tr": 13,
+        "wr": 76.92,
+        "pf": 1.79,
+        "net": 355.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.519,
+        "net": 468.3
+      }
+    },
+    {
+      "coin_code": "E137",
+      "coin": "IOST",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 21,
+      "cfg": {
+        "tf": "4H",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 43,
+        "wr": 69.77,
+        "pf": 1.745,
+        "net": 1433.6
+      },
+      "OOS": {
+        "tr": 49,
+        "wr": 69.39,
+        "pf": 1.652,
+        "net": 1480.6
+      },
+      "Y2026": {
+        "tr": 24,
+        "wr": 75.0,
+        "pf": 2.194,
+        "net": 1072.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 49,
+        "wr": 69.39,
+        "pf": 1.521,
+        "net": 1182.9
+      }
+    },
+    {
+      "coin_code": "025",
+      "coin": "OP",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 17,
+        "wr": 76.47,
+        "pf": 2.588,
+        "net": 946.0
+      },
+      "OOS": {
+        "tr": 19,
+        "wr": 68.42,
+        "pf": 1.915,
+        "net": 805.2
+      },
+      "Y2026": {
+        "tr": 6,
+        "wr": 66.67,
+        "pf": 1.626,
+        "net": 181.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 19,
+        "wr": 68.42,
+        "pf": 1.875,
+        "net": 771.5
+      }
+    },
+    {
+      "coin_code": "036",
+      "coin": "TIA",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 15,
+        "wr": 80.0,
+        "pf": 3.106,
+        "net": 945.0
+      },
+      "OOS": {
+        "tr": 28,
+        "wr": 67.86,
+        "pf": 1.614,
+        "net": 827.3
+      },
+      "Y2026": {
+        "tr": 12,
+        "wr": 83.33,
+        "pf": 3.836,
+        "net": 851.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 28,
+        "wr": 67.86,
+        "pf": 1.523,
+        "net": 705.8
+      }
+    },
+    {
+      "coin_code": "009",
+      "coin": "BLUR",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 8,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 100,
+        "wr": 64.0,
+        "pf": 1.433,
+        "net": 2320.5
+      },
+      "OOS": {
+        "tr": 113,
+        "wr": 67.26,
+        "pf": 1.554,
+        "net": 3081.5
+      },
+      "Y2026": {
+        "tr": 44,
+        "wr": 65.91,
+        "pf": 1.399,
+        "net": 907.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 113,
+        "wr": 67.26,
+        "pf": 1.471,
+        "net": 2621.1
+      }
+    },
+    {
+      "coin_code": "E131",
+      "coin": "GAS",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 52,
+        "wr": 65.38,
+        "pf": 1.546,
+        "net": 1443.6
+      },
+      "OOS": {
+        "tr": 131,
+        "wr": 67.18,
+        "pf": 1.42,
+        "net": 2948.7
+      },
+      "Y2026": {
+        "tr": 58,
+        "wr": 67.24,
+        "pf": 1.41,
+        "net": 1288.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 131,
+        "wr": 67.18,
+        "pf": 1.316,
+        "net": 2216.1
+      }
+    },
+    {
+      "coin_code": "E105",
+      "coin": "ALGO",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 17,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 58,
+        "wr": 68.97,
+        "pf": 1.837,
+        "net": 2263.7
+      },
+      "OOS": {
+        "tr": 54,
+        "wr": 66.67,
+        "pf": 1.526,
+        "net": 1419.8
+      },
+      "Y2026": {
+        "tr": 20,
+        "wr": 70.0,
+        "pf": 1.872,
+        "net": 785.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 54,
+        "wr": 66.67,
+        "pf": 1.45,
+        "net": 1216.9
+      }
+    },
+    {
+      "coin_code": "034",
+      "coin": "STX",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.875,
+        "net": 778.3
+      },
+      "OOS": {
+        "tr": 24,
+        "wr": 66.67,
+        "pf": 1.499,
+        "net": 598.8
+      },
+      "Y2026": {
+        "tr": 8,
+        "wr": 87.5,
+        "pf": 5.244,
+        "net": 634.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 24,
+        "wr": 66.67,
+        "pf": 1.401,
+        "net": 481.7
+      }
+    },
+    {
+      "coin_code": "040",
+      "coin": "WLD",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 80,
+        "wr": 63.75,
+        "pf": 1.311,
+        "net": 1398.0
+      },
+      "OOS": {
+        "tr": 134,
+        "wr": 64.18,
+        "pf": 1.275,
+        "net": 2149.6
+      },
+      "Y2026": {
+        "tr": 62,
+        "wr": 62.9,
+        "pf": 1.11,
+        "net": 445.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 134,
+        "wr": 64.18,
+        "pf": 1.214,
+        "net": 1670.1
+      }
+    },
+    {
+      "coin_code": "005",
+      "coin": "ATOM",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 26,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 113,
+        "wr": 68.14,
+        "pf": 1.675,
+        "net": 3651.0
+      },
+      "OOS": {
+        "tr": 120,
+        "wr": 64.17,
+        "pf": 1.301,
+        "net": 1953.8
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 67.21,
+        "pf": 1.465,
+        "net": 1403.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 120,
+        "wr": 64.17,
+        "pf": 1.2,
+        "net": 1300.6
+      }
+    },
+    {
+      "coin_code": "E174",
+      "coin": "ZETA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 36,
+        "wr": 69.44,
+        "pf": 2.263,
+        "net": 2062.0
+      },
+      "OOS": {
+        "tr": 78,
+        "wr": 64.1,
+        "pf": 1.7,
+        "net": 2963.3
+      },
+      "Y2026": {
+        "tr": 29,
+        "wr": 65.52,
+        "pf": 1.764,
+        "net": 1189.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 78,
+        "wr": 64.1,
+        "pf": 1.629,
+        "net": 2664.7
+      }
+    },
+    {
+      "coin_code": "012",
+      "coin": "DOGE",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 14,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 25,
+        "wr": 60.0,
+        "pf": 1.747,
+        "net": 1137.4
+      },
+      "OOS": {
+        "tr": 22,
+        "wr": 63.64,
+        "pf": 2.005,
+        "net": 1211.4
+      },
+      "Y2026": {
+        "tr": 9,
+        "wr": 66.67,
+        "pf": 2.295,
+        "net": 591.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 22,
+        "wr": 63.64,
+        "pf": 1.905,
+        "net": 1090.8
+      }
+    },
+    {
+      "coin_code": "E177",
+      "coin": "ZRO",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 50,
+        "wr": 62.0,
+        "pf": 1.318,
+        "net": 904.3
+      },
+      "OOS": {
+        "tr": 222,
+        "wr": 63.06,
+        "pf": 1.346,
+        "net": 4252.1
+      },
+      "Y2026": {
+        "tr": 110,
+        "wr": 66.36,
+        "pf": 1.552,
+        "net": 3057.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 222,
+        "wr": 63.06,
+        "pf": 1.278,
+        "net": 3420.2
+      }
+    },
+    {
+      "coin_code": "E102",
+      "coin": "ACH",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 2,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 64,
+        "wr": 64.06,
+        "pf": 1.35,
+        "net": 1218.6
+      },
+      "OOS": {
+        "tr": 89,
+        "wr": 62.92,
+        "pf": 1.412,
+        "net": 2043.7
+      },
+      "Y2026": {
+        "tr": 38,
+        "wr": 71.05,
+        "pf": 1.857,
+        "net": 1421.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 89,
+        "wr": 62.92,
+        "pf": 1.337,
+        "net": 1670.6
+      }
+    },
+    {
+      "coin_code": "E143",
+      "coin": "LUNA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 74,
+        "wr": 59.46,
+        "pf": 1.505,
+        "net": 2243.0
+      },
+      "OOS": {
+        "tr": 80,
+        "wr": 62.5,
+        "pf": 1.596,
+        "net": 2666.8
+      },
+      "Y2026": {
+        "tr": 42,
+        "wr": 66.67,
+        "pf": 1.927,
+        "net": 1935.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 80,
+        "wr": 62.5,
+        "pf": 1.522,
+        "net": 2339.7
+      }
+    },
+    {
+      "coin_code": "033",
+      "coin": "STRK",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 54,
+        "wr": 68.52,
+        "pf": 1.69,
+        "net": 1752.1
+      },
+      "OOS": {
+        "tr": 120,
+        "wr": 62.5,
+        "pf": 1.277,
+        "net": 1867.6
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 62.3,
+        "pf": 1.263,
+        "net": 904.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 120,
+        "wr": 62.5,
+        "pf": 1.209,
+        "net": 1411.8
+      }
+    },
+    {
+      "coin_code": "E151",
+      "coin": "MINA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 25,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 122,
+        "wr": 66.39,
+        "pf": 1.892,
+        "net": 5608.8
+      },
+      "OOS": {
+        "tr": 116,
+        "wr": 61.21,
+        "pf": 1.542,
+        "net": 3769.8
+      },
+      "Y2026": {
+        "tr": 63,
+        "wr": 61.9,
+        "pf": 1.516,
+        "net": 1961.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 116,
+        "wr": 61.21,
+        "pf": 1.479,
+        "net": 3324.1
+      }
+    },
+    {
+      "coin_code": "E169",
+      "coin": "W",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 48,
+        "wr": 62.5,
+        "pf": 1.609,
+        "net": 1641.0
+      },
+      "OOS": {
+        "tr": 117,
+        "wr": 60.68,
+        "pf": 1.503,
+        "net": 3470.0
+      },
+      "Y2026": {
+        "tr": 53,
+        "wr": 62.26,
+        "pf": 1.614,
+        "net": 1848.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 117,
+        "wr": 60.68,
+        "pf": 1.448,
+        "net": 3091.6
+      }
+    }
+  ],
+  "all_results": [
+    {
+      "coin_code": "001",
+      "coin": "AAVE",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 19,
+      "cfg": {
+        "tf": "1D",
+        "arch": "RSI4_PB",
+        "params": {
+          "th": 25
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 21,
+        "wr": 76.19,
+        "pf": 2.571,
+        "net": 1151.1
+      },
+      "OOS": {
+        "tr": 17,
+        "wr": 52.94,
+        "pf": 0.824,
+        "net": -191.9
+      },
+      "Y2026": {
+        "tr": 9,
+        "wr": 55.56,
+        "pf": 0.978,
+        "net": -12.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 17,
+        "wr": 52.94,
+        "pf": 0.813,
+        "net": -203.9
+      }
+    },
+    {
+      "coin_code": "002",
+      "coin": "ADA",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 19,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 98,
+        "wr": 65.31,
+        "pf": 1.467,
+        "net": 2409.3
+      },
+      "OOS": {
+        "tr": 109,
+        "wr": 53.21,
+        "pf": 0.87,
+        "net": -989.7
+      },
+      "Y2026": {
+        "tr": 51,
+        "wr": 58.82,
+        "pf": 0.981,
+        "net": -58.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 109,
+        "wr": 53.21,
+        "pf": 0.82,
+        "net": -1373.5
+      }
+    },
+    {
+      "coin_code": "003",
+      "coin": "APT",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 22,
+        "wr": 72.73,
+        "pf": 2.508,
+        "net": 1366.7
+      },
+      "OOS": {
+        "tr": 12,
+        "wr": 33.33,
+        "pf": 0.492,
+        "net": -607.7
+      },
+      "Y2026": {
+        "tr": 5,
+        "wr": 40.0,
+        "pf": 0.642,
+        "net": -163.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 12,
+        "wr": 33.33,
+        "pf": 0.483,
+        "net": -618.4
+      }
+    },
+    {
+      "coin_code": "004",
+      "coin": "ARB",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 19,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 33,
+        "wr": 75.76,
+        "pf": 2.449,
+        "net": 1754.1
+      },
+      "OOS": {
+        "tr": 29,
+        "wr": 68.97,
+        "pf": 1.871,
+        "net": 1173.9
+      },
+      "Y2026": {
+        "tr": 9,
+        "wr": 55.56,
+        "pf": 0.985,
+        "net": -9.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 29,
+        "wr": 68.97,
+        "pf": 1.833,
+        "net": 1123.0
+      }
+    },
+    {
+      "coin_code": "005",
+      "coin": "ATOM",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 26,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 113,
+        "wr": 68.14,
+        "pf": 1.675,
+        "net": 3651.0
+      },
+      "OOS": {
+        "tr": 120,
+        "wr": 64.17,
+        "pf": 1.301,
+        "net": 1953.8
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 67.21,
+        "pf": 1.465,
+        "net": 1403.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 120,
+        "wr": 64.17,
+        "pf": 1.2,
+        "net": 1300.6
+      }
+    },
+    {
+      "coin_code": "008",
+      "coin": "BCH",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 67,
+        "wr": 65.67,
+        "pf": 1.966,
+        "net": 3052.5
+      },
+      "OOS": {
+        "tr": 50,
+        "wr": 44.0,
+        "pf": 0.603,
+        "net": -1495.4
+      },
+      "Y2026": {
+        "tr": 18,
+        "wr": 33.33,
+        "pf": 0.407,
+        "net": -974.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 50,
+        "wr": 44.0,
+        "pf": 0.579,
+        "net": -1575.8
+      }
+    },
+    {
+      "coin_code": "009",
+      "coin": "BLUR",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 8,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 100,
+        "wr": 64.0,
+        "pf": 1.433,
+        "net": 2320.5
+      },
+      "OOS": {
+        "tr": 113,
+        "wr": 67.26,
+        "pf": 1.554,
+        "net": 3081.5
+      },
+      "Y2026": {
+        "tr": 44,
+        "wr": 65.91,
+        "pf": 1.399,
+        "net": 907.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 113,
+        "wr": 67.26,
+        "pf": 1.471,
+        "net": 2621.1
+      }
+    },
+    {
+      "coin_code": "010",
+      "coin": "BNB",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 16,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 23,
+        "wr": 69.57,
+        "pf": 2.136,
+        "net": 883.5
+      },
+      "OOS": {
+        "tr": 23,
+        "wr": 65.22,
+        "pf": 1.325,
+        "net": 314.3
+      },
+      "Y2026": {
+        "tr": 8,
+        "wr": 50.0,
+        "pf": 0.702,
+        "net": -159.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 23,
+        "wr": 65.22,
+        "pf": 1.211,
+        "net": 208.2
+      }
+    },
+    {
+      "coin_code": "011",
+      "coin": "CRV",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 32,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 20,
+        "wr": 80.0,
+        "pf": 3.042,
+        "net": 1214.3
+      },
+      "OOS": {
+        "tr": 19,
+        "wr": 52.63,
+        "pf": 0.839,
+        "net": -217.1
+      },
+      "Y2026": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 0.99,
+        "net": -4.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 19,
+        "wr": 52.63,
+        "pf": 0.785,
+        "net": -290.1
+      }
+    },
+    {
+      "coin_code": "012",
+      "coin": "DOGE",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 14,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 25,
+        "wr": 60.0,
+        "pf": 1.747,
+        "net": 1137.4
+      },
+      "OOS": {
+        "tr": 22,
+        "wr": 63.64,
+        "pf": 2.005,
+        "net": 1211.4
+      },
+      "Y2026": {
+        "tr": 9,
+        "wr": 66.67,
+        "pf": 2.295,
+        "net": 591.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 22,
+        "wr": 63.64,
+        "pf": 1.905,
+        "net": 1090.8
+      }
+    },
+    {
+      "coin_code": "013",
+      "coin": "DOT",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 19,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 11,
+        "wr": 81.82,
+        "pf": 4.401,
+        "net": 1019.5
+      },
+      "OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 1.333,
+        "net": 146.9
+      },
+      "Y2026": {
+        "tr": 5,
+        "wr": 60.0,
+        "pf": 1.485,
+        "net": 144.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 1.307,
+        "net": 135.4
+      }
+    },
+    {
+      "coin_code": "014",
+      "coin": "ETC",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 142,
+        "wr": 67.61,
+        "pf": 1.541,
+        "net": 3785.1
+      },
+      "OOS": {
+        "tr": 96,
+        "wr": 46.88,
+        "pf": 0.652,
+        "net": -2668.7
+      },
+      "Y2026": {
+        "tr": 48,
+        "wr": 45.83,
+        "pf": 0.636,
+        "net": -1416.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 96,
+        "wr": 46.88,
+        "pf": 0.593,
+        "net": -3115.8
+      }
+    },
+    {
+      "coin_code": "015",
+      "coin": "ETHFI",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 2,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 40,
+        "wr": 62.5,
+        "pf": 1.251,
+        "net": 568.9
+      },
+      "OOS": {
+        "tr": 107,
+        "wr": 51.4,
+        "pf": 0.821,
+        "net": -1396.3
+      },
+      "Y2026": {
+        "tr": 54,
+        "wr": 50.0,
+        "pf": 0.769,
+        "net": -936.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 107,
+        "wr": 51.4,
+        "pf": 0.778,
+        "net": -1726.2
+      }
+    },
+    {
+      "coin_code": "017",
+      "coin": "HBAR",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 23,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 67,
+        "wr": 62.69,
+        "pf": 1.638,
+        "net": 2437.5
+      },
+      "OOS": {
+        "tr": 78,
+        "wr": 51.28,
+        "pf": 1.097,
+        "net": 554.4
+      },
+      "Y2026": {
+        "tr": 36,
+        "wr": 55.56,
+        "pf": 1.35,
+        "net": 844.5
+      },
+      "STRESS_2X_OOS": {
+        "tr": 78,
+        "wr": 51.28,
+        "pf": 1.046,
+        "net": 262.2
+      }
+    },
+    {
+      "coin_code": "018",
+      "coin": "ICP",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 16,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 70,
+        "wr": 60.0,
+        "pf": 1.485,
+        "net": 2011.7
+      },
+      "OOS": {
+        "tr": 73,
+        "wr": 54.79,
+        "pf": 1.157,
+        "net": 777.3
+      },
+      "Y2026": {
+        "tr": 28,
+        "wr": 46.43,
+        "pf": 0.814,
+        "net": -421.5
+      },
+      "STRESS_2X_OOS": {
+        "tr": 73,
+        "wr": 54.79,
+        "pf": 1.105,
+        "net": 521.0
+      }
+    },
+    {
+      "coin_code": "019",
+      "coin": "INJ",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 1,
+      "cfg": {
+        "tf": "4H",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 20,
+        "wr": 65.0,
+        "pf": 1.427,
+        "net": 445.4
+      },
+      "OOS": {
+        "tr": 44,
+        "wr": 59.09,
+        "pf": 1.079,
+        "net": 213.8
+      },
+      "Y2026": {
+        "tr": 15,
+        "wr": 60.0,
+        "pf": 1.101,
+        "net": 92.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 44,
+        "wr": 59.09,
+        "pf": 1.015,
+        "net": 41.6
+      }
+    },
+    {
+      "coin_code": "022",
+      "coin": "LINK",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 18,
+      "cfg": {
+        "tf": "4H",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 28,
+        "wr": 82.14,
+        "pf": 3.905,
+        "net": 2200.7
+      },
+      "OOS": {
+        "tr": 18,
+        "wr": 44.44,
+        "pf": 0.773,
+        "net": -343.6
+      },
+      "Y2026": {
+        "tr": 9,
+        "wr": 55.56,
+        "pf": 1.335,
+        "net": 201.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 18,
+        "wr": 44.44,
+        "pf": 0.726,
+        "net": -412.9
+      }
+    },
+    {
+      "coin_code": "024",
+      "coin": "NEAR",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 27,
+        "wr": 59.26,
+        "pf": 1.378,
+        "net": 622.9
+      },
+      "OOS": {
+        "tr": 28,
+        "wr": 53.57,
+        "pf": 1.107,
+        "net": 208.5
+      },
+      "Y2026": {
+        "tr": 13,
+        "wr": 61.54,
+        "pf": 1.538,
+        "net": 403.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 28,
+        "wr": 53.57,
+        "pf": 1.063,
+        "net": 123.0
+      }
+    },
+    {
+      "coin_code": "025",
+      "coin": "OP",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 17,
+        "wr": 76.47,
+        "pf": 2.588,
+        "net": 946.0
+      },
+      "OOS": {
+        "tr": 19,
+        "wr": 68.42,
+        "pf": 1.915,
+        "net": 805.2
+      },
+      "Y2026": {
+        "tr": 6,
+        "wr": 66.67,
+        "pf": 1.626,
+        "net": 181.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 19,
+        "wr": 68.42,
+        "pf": 1.875,
+        "net": 771.5
+      }
+    },
+    {
+      "coin_code": "026",
+      "coin": "ORDI",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 5,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 48,
+        "wr": 68.75,
+        "pf": 1.509,
+        "net": 1145.8
+      },
+      "OOS": {
+        "tr": 38,
+        "wr": 50.0,
+        "pf": 0.698,
+        "net": -859.7
+      },
+      "Y2026": {
+        "tr": 12,
+        "wr": 50.0,
+        "pf": 0.631,
+        "net": -334.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 38,
+        "wr": 50.0,
+        "pf": 0.634,
+        "net": -1040.8
+      }
+    },
+    {
+      "coin_code": "028",
+      "coin": "PYTH",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 25,
+      "cfg": {
+        "tf": "4H",
+        "arch": "RSI4_PB",
+        "params": {
+          "th": 25
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 65,
+        "wr": 64.62,
+        "pf": 1.378,
+        "net": 1307.1
+      },
+      "OOS": {
+        "tr": 122,
+        "wr": 56.56,
+        "pf": 0.983,
+        "net": -135.1
+      },
+      "Y2026": {
+        "tr": 55,
+        "wr": 58.18,
+        "pf": 1.046,
+        "net": 159.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 122,
+        "wr": 56.56,
+        "pf": 0.929,
+        "net": -563.5
+      }
+    },
+    {
+      "coin_code": "029",
+      "coin": "RAY",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 2,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 52,
+        "wr": 65.38,
+        "pf": 1.42,
+        "net": 1154.4
+      },
+      "OOS": {
+        "tr": 112,
+        "wr": 60.71,
+        "pf": 1.174,
+        "net": 1145.8
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 62.3,
+        "pf": 1.259,
+        "net": 894.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 112,
+        "wr": 60.71,
+        "pf": 1.11,
+        "net": 728.7
+      }
+    },
+    {
+      "coin_code": "030",
+      "coin": "SAND",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 95,
+        "wr": 65.26,
+        "pf": 1.504,
+        "net": 2474.2
+      },
+      "OOS": {
+        "tr": 119,
+        "wr": 62.18,
+        "pf": 1.229,
+        "net": 1564.8
+      },
+      "Y2026": {
+        "tr": 51,
+        "wr": 64.71,
+        "pf": 1.312,
+        "net": 863.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 119,
+        "wr": 62.18,
+        "pf": 1.148,
+        "net": 1014.6
+      }
+    },
+    {
+      "coin_code": "032",
+      "coin": "SOL",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 77,
+        "wr": 70.13,
+        "pf": 1.789,
+        "net": 2719.3
+      },
+      "OOS": {
+        "tr": 58,
+        "wr": 60.34,
+        "pf": 1.181,
+        "net": 599.2
+      },
+      "Y2026": {
+        "tr": 28,
+        "wr": 60.71,
+        "pf": 1.143,
+        "net": 233.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 58,
+        "wr": 60.34,
+        "pf": 1.087,
+        "net": 290.0
+      }
+    },
+    {
+      "coin_code": "033",
+      "coin": "STRK",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 54,
+        "wr": 68.52,
+        "pf": 1.69,
+        "net": 1752.1
+      },
+      "OOS": {
+        "tr": 120,
+        "wr": 62.5,
+        "pf": 1.277,
+        "net": 1867.6
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 62.3,
+        "pf": 1.263,
+        "net": 904.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 120,
+        "wr": 62.5,
+        "pf": 1.209,
+        "net": 1411.8
+      }
+    },
+    {
+      "coin_code": "034",
+      "coin": "STX",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.875,
+        "net": 778.3
+      },
+      "OOS": {
+        "tr": 24,
+        "wr": 66.67,
+        "pf": 1.499,
+        "net": 598.8
+      },
+      "Y2026": {
+        "tr": 8,
+        "wr": 87.5,
+        "pf": 5.244,
+        "net": 634.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 24,
+        "wr": 66.67,
+        "pf": 1.401,
+        "net": 481.7
+      }
+    },
+    {
+      "coin_code": "035",
+      "coin": "SUI",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 30,
+        "wr": 80.0,
+        "pf": 2.996,
+        "net": 1851.0
+      },
+      "OOS": {
+        "tr": 23,
+        "wr": 43.48,
+        "pf": 0.601,
+        "net": -776.1
+      },
+      "Y2026": {
+        "tr": 8,
+        "wr": 50.0,
+        "pf": 0.789,
+        "net": -124.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 23,
+        "wr": 43.48,
+        "pf": 0.587,
+        "net": -802.1
+      }
+    },
+    {
+      "coin_code": "036",
+      "coin": "TIA",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 15,
+        "wr": 80.0,
+        "pf": 3.106,
+        "net": 945.0
+      },
+      "OOS": {
+        "tr": 28,
+        "wr": 67.86,
+        "pf": 1.614,
+        "net": 827.3
+      },
+      "Y2026": {
+        "tr": 12,
+        "wr": 83.33,
+        "pf": 3.836,
+        "net": 851.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 28,
+        "wr": 67.86,
+        "pf": 1.523,
+        "net": 705.8
+      }
+    },
+    {
+      "coin_code": "037",
+      "coin": "TRX",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 30,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 43,
+        "wr": 72.09,
+        "pf": 2.662,
+        "net": 3133.2
+      },
+      "OOS": {
+        "tr": 27,
+        "wr": 74.07,
+        "pf": 2.125,
+        "net": 1198.6
+      },
+      "Y2026": {
+        "tr": 15,
+        "wr": 73.33,
+        "pf": 2.044,
+        "net": 652.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 27,
+        "wr": 74.07,
+        "pf": 1.945,
+        "net": 1004.7
+      }
+    },
+    {
+      "coin_code": "038",
+      "coin": "UNI",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 17,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 21,
+        "wr": 80.95,
+        "pf": 3.131,
+        "net": 1281.5
+      },
+      "OOS": {
+        "tr": 8,
+        "wr": 37.5,
+        "pf": 0.448,
+        "net": -414.0
+      },
+      "Y2026": {
+        "tr": 4,
+        "wr": 50.0,
+        "pf": 0.745,
+        "net": -76.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 8,
+        "wr": 37.5,
+        "pf": 0.423,
+        "net": -432.1
+      }
+    },
+    {
+      "coin_code": "039",
+      "coin": "WIF",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 46,
+        "wr": 63.04,
+        "pf": 1.356,
+        "net": 897.5
+      },
+      "OOS": {
+        "tr": 137,
+        "wr": 62.04,
+        "pf": 1.24,
+        "net": 1904.2
+      },
+      "Y2026": {
+        "tr": 64,
+        "wr": 64.06,
+        "pf": 1.365,
+        "net": 1261.9
+      },
+      "STRESS_2X_OOS": {
+        "tr": 137,
+        "wr": 62.04,
+        "pf": 1.176,
+        "net": 1397.0
+      }
+    },
+    {
+      "coin_code": "040",
+      "coin": "WLD",
+      "pool": "HL33",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 80,
+        "wr": 63.75,
+        "pf": 1.311,
+        "net": 1398.0
+      },
+      "OOS": {
+        "tr": 134,
+        "wr": 64.18,
+        "pf": 1.275,
+        "net": 2149.6
+      },
+      "Y2026": {
+        "tr": 62,
+        "wr": 62.9,
+        "pf": 1.11,
+        "net": 445.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 134,
+        "wr": 64.18,
+        "pf": 1.214,
+        "net": 1670.1
+      }
+    },
+    {
+      "coin_code": "041",
+      "coin": "XLM",
+      "pool": "HL33",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 14,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 93,
+        "wr": 70.97,
+        "pf": 1.978,
+        "net": 4211.1
+      },
+      "OOS": {
+        "tr": 103,
+        "wr": 53.4,
+        "pf": 0.879,
+        "net": -873.8
+      },
+      "Y2026": {
+        "tr": 49,
+        "wr": 59.18,
+        "pf": 1.165,
+        "net": 495.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 103,
+        "wr": 53.4,
+        "pf": 0.82,
+        "net": -1297.9
+      }
+    },
+    {
+      "coin_code": "E101",
+      "coin": "1INCH",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 15,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 16,
+        "wr": 75.0,
+        "pf": 3.115,
+        "net": 1278.9
+      },
+      "OOS": {
+        "tr": 11,
+        "wr": 36.36,
+        "pf": 0.534,
+        "net": -491.7
+      },
+      "Y2026": {
+        "tr": 5,
+        "wr": 80.0,
+        "pf": 3.794,
+        "net": 415.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 11,
+        "wr": 36.36,
+        "pf": 0.49,
+        "net": -538.3
+      }
+    },
+    {
+      "coin_code": "E102",
+      "coin": "ACH",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 2,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 64,
+        "wr": 64.06,
+        "pf": 1.35,
+        "net": 1218.6
+      },
+      "OOS": {
+        "tr": 89,
+        "wr": 62.92,
+        "pf": 1.412,
+        "net": 2043.7
+      },
+      "Y2026": {
+        "tr": 38,
+        "wr": 71.05,
+        "pf": 1.857,
+        "net": 1421.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 89,
+        "wr": 62.92,
+        "pf": 1.337,
+        "net": 1670.6
+      }
+    },
+    {
+      "coin_code": "E103",
+      "coin": "AEVO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 17,
+        "wr": 76.47,
+        "pf": 2.702,
+        "net": 1020.4
+      },
+      "OOS": {
+        "tr": 46,
+        "wr": 50.0,
+        "pf": 0.746,
+        "net": -881.5
+      },
+      "Y2026": {
+        "tr": 15,
+        "wr": 66.67,
+        "pf": 1.231,
+        "net": 174.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 46,
+        "wr": 50.0,
+        "pf": 0.71,
+        "net": -1003.0
+      }
+    },
+    {
+      "coin_code": "E104",
+      "coin": "AGLD",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 24,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 11,
+        "wr": 81.82,
+        "pf": 4.921,
+        "net": 1184.6
+      },
+      "OOS": {
+        "tr": 3,
+        "wr": 33.33,
+        "pf": 0.233,
+        "net": -226.6
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 33.33,
+        "pf": 0.233,
+        "net": -226.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 3,
+        "wr": 33.33,
+        "pf": 0.225,
+        "net": -228.9
+      }
+    },
+    {
+      "coin_code": "E105",
+      "coin": "ALGO",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 17,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 58,
+        "wr": 68.97,
+        "pf": 1.837,
+        "net": 2263.7
+      },
+      "OOS": {
+        "tr": 54,
+        "wr": 66.67,
+        "pf": 1.526,
+        "net": 1419.8
+      },
+      "Y2026": {
+        "tr": 20,
+        "wr": 70.0,
+        "pf": 1.872,
+        "net": 785.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 54,
+        "wr": 66.67,
+        "pf": 1.45,
+        "net": 1216.9
+      }
+    },
+    {
+      "coin_code": "E106",
+      "coin": "APE",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 66,
+        "wr": 66.67,
+        "pf": 1.626,
+        "net": 2089.8
+      },
+      "OOS": {
+        "tr": 55,
+        "wr": 56.36,
+        "pf": 1.109,
+        "net": 391.0
+      },
+      "Y2026": {
+        "tr": 24,
+        "wr": 54.17,
+        "pf": 0.995,
+        "net": -8.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 55,
+        "wr": 56.36,
+        "pf": 1.058,
+        "net": 209.7
+      }
+    },
+    {
+      "coin_code": "E107",
+      "coin": "API3",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 42,
+        "wr": 61.9,
+        "pf": 1.645,
+        "net": 1511.9
+      },
+      "OOS": {
+        "tr": 26,
+        "wr": 50.0,
+        "pf": 0.764,
+        "net": -447.8
+      },
+      "Y2026": {
+        "tr": 11,
+        "wr": 63.64,
+        "pf": 1.518,
+        "net": 309.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 26,
+        "wr": 50.0,
+        "pf": 0.677,
+        "net": -612.1
+      }
+    },
+    {
+      "coin_code": "E108",
+      "coin": "AR",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 14,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 32,
+        "wr": 68.75,
+        "pf": 1.687,
+        "net": 1026.1
+      },
+      "OOS": {
+        "tr": 25,
+        "wr": 56.0,
+        "pf": 0.986,
+        "net": -23.5
+      },
+      "Y2026": {
+        "tr": 11,
+        "wr": 72.73,
+        "pf": 2.013,
+        "net": 457.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 25,
+        "wr": 56.0,
+        "pf": 0.935,
+        "net": -107.5
+      }
+    },
+    {
+      "coin_code": "E109",
+      "coin": "ATH",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 66,
+        "wr": 65.15,
+        "pf": 1.438,
+        "net": 1505.3
+      },
+      "OOS": {
+        "tr": 207,
+        "wr": 58.45,
+        "pf": 1.059,
+        "net": 787.9
+      },
+      "Y2026": {
+        "tr": 105,
+        "wr": 58.1,
+        "pf": 1.077,
+        "net": 510.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 207,
+        "wr": 58.45,
+        "pf": 1.006,
+        "net": 81.0
+      }
+    },
+    {
+      "coin_code": "E111",
+      "coin": "AXS",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 10,
+        "wr": 90.0,
+        "pf": 6.586,
+        "net": 841.9
+      },
+      "OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 1.022,
+        "net": 10.2
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 0.0,
+        "pf": 0.0,
+        "net": -465.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 0.998,
+        "net": -1.0
+      }
+    },
+    {
+      "coin_code": "E112",
+      "coin": "BAND",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 47,
+        "wr": 61.7,
+        "pf": 1.357,
+        "net": 970.6
+      },
+      "OOS": {
+        "tr": 28,
+        "wr": 35.71,
+        "pf": 0.343,
+        "net": -1776.2
+      },
+      "Y2026": {
+        "tr": 11,
+        "wr": 54.55,
+        "pf": 0.691,
+        "net": -232.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 28,
+        "wr": 35.71,
+        "pf": 0.299,
+        "net": -1894.0
+      }
+    },
+    {
+      "coin_code": "E113",
+      "coin": "BICO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 9,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 104,
+        "wr": 62.5,
+        "pf": 1.512,
+        "net": 3121.7
+      },
+      "OOS": {
+        "tr": 64,
+        "wr": 43.75,
+        "pf": 0.814,
+        "net": -1006.5
+      },
+      "Y2026": {
+        "tr": 33,
+        "wr": 51.52,
+        "pf": 1.191,
+        "net": 455.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 64,
+        "wr": 43.75,
+        "pf": 0.779,
+        "net": -1195.5
+      }
+    },
+    {
+      "coin_code": "E114",
+      "coin": "BIGTIME",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 9,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 146,
+        "wr": 64.38,
+        "pf": 1.389,
+        "net": 3157.0
+      },
+      "OOS": {
+        "tr": 213,
+        "wr": 59.62,
+        "pf": 1.124,
+        "net": 1606.6
+      },
+      "Y2026": {
+        "tr": 110,
+        "wr": 63.64,
+        "pf": 1.317,
+        "net": 1915.9
+      },
+      "STRESS_2X_OOS": {
+        "tr": 213,
+        "wr": 59.62,
+        "pf": 1.056,
+        "net": 726.3
+      }
+    },
+    {
+      "coin_code": "E115",
+      "coin": "BONK",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 67,
+        "wr": 65.67,
+        "pf": 1.539,
+        "net": 1874.1
+      },
+      "OOS": {
+        "tr": 87,
+        "wr": 51.72,
+        "pf": 0.834,
+        "net": -1048.6
+      },
+      "Y2026": {
+        "tr": 40,
+        "wr": 52.5,
+        "pf": 0.848,
+        "net": -433.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 87,
+        "wr": 51.72,
+        "pf": 0.791,
+        "net": -1317.2
+      }
+    },
+    {
+      "coin_code": "E116",
+      "coin": "CELO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 87,
+        "wr": 62.07,
+        "pf": 1.691,
+        "net": 3452.1
+      },
+      "OOS": {
+        "tr": 65,
+        "wr": 53.85,
+        "pf": 1.264,
+        "net": 1190.9
+      },
+      "Y2026": {
+        "tr": 31,
+        "wr": 54.84,
+        "pf": 1.33,
+        "net": 696.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 65,
+        "wr": 53.85,
+        "pf": 1.213,
+        "net": 958.6
+      }
+    },
+    {
+      "coin_code": "E118",
+      "coin": "CHZ",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 138,
+        "wr": 63.77,
+        "pf": 1.307,
+        "net": 2328.8
+      },
+      "OOS": {
+        "tr": 83,
+        "wr": 57.83,
+        "pf": 1.032,
+        "net": 167.0
+      },
+      "Y2026": {
+        "tr": 37,
+        "wr": 62.16,
+        "pf": 1.279,
+        "net": 586.9
+      },
+      "STRESS_2X_OOS": {
+        "tr": 83,
+        "wr": 57.83,
+        "pf": 0.959,
+        "net": -215.5
+      }
+    },
+    {
+      "coin_code": "E120",
+      "coin": "CORE",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 10,
+        "wr": 80.0,
+        "pf": 3.551,
+        "net": 791.3
+      },
+      "OOS": {
+        "tr": 3,
+        "wr": 66.67,
+        "pf": 1.528,
+        "net": 80.5
+      },
+      "Y2026": {
+        "tr": 0,
+        "wr": 0.0,
+        "pf": 0.0,
+        "net": 0.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 3,
+        "wr": 66.67,
+        "pf": 1.492,
+        "net": 74.8
+      }
+    },
+    {
+      "coin_code": "E121",
+      "coin": "CRO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 25,
+        "wr": 72.0,
+        "pf": 1.826,
+        "net": 894.9
+      },
+      "OOS": {
+        "tr": 26,
+        "wr": 57.69,
+        "pf": 0.965,
+        "net": -58.5
+      },
+      "Y2026": {
+        "tr": 11,
+        "wr": 63.64,
+        "pf": 1.294,
+        "net": 176.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 26,
+        "wr": 57.69,
+        "pf": 0.899,
+        "net": -166.8
+      }
+    },
+    {
+      "coin_code": "E122",
+      "coin": "CVX",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "4H",
+        "arch": "RSI4_PB",
+        "params": {
+          "th": 25
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 27,
+        "wr": 77.78,
+        "pf": 2.681,
+        "net": 1505.7
+      },
+      "OOS": {
+        "tr": 138,
+        "wr": 50.72,
+        "pf": 0.788,
+        "net": -2162.7
+      },
+      "Y2026": {
+        "tr": 68,
+        "wr": 47.06,
+        "pf": 0.666,
+        "net": -1805.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 138,
+        "wr": 50.72,
+        "pf": 0.744,
+        "net": -2606.9
+      }
+    },
+    {
+      "coin_code": "E123",
+      "coin": "DYDX",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 8,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 107,
+        "wr": 61.68,
+        "pf": 1.282,
+        "net": 1712.0
+      },
+      "OOS": {
+        "tr": 136,
+        "wr": 59.56,
+        "pf": 1.149,
+        "net": 1228.9
+      },
+      "Y2026": {
+        "tr": 61,
+        "wr": 59.02,
+        "pf": 1.132,
+        "net": 494.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 136,
+        "wr": 59.56,
+        "pf": 1.087,
+        "net": 717.5
+      }
+    },
+    {
+      "coin_code": "E124",
+      "coin": "EGLD",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 23,
+      "cfg": {
+        "tf": "4H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 17,
+        "wr": 82.35,
+        "pf": 3.514,
+        "net": 1121.0
+      },
+      "OOS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.631,
+        "net": 569.2
+      },
+      "Y2026": {
+        "tr": 13,
+        "wr": 76.92,
+        "pf": 1.79,
+        "net": 355.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 21,
+        "wr": 71.43,
+        "pf": 1.519,
+        "net": 468.3
+      }
+    },
+    {
+      "coin_code": "E125",
+      "coin": "ENJ",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 5,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 87,
+        "wr": 63.22,
+        "pf": 1.39,
+        "net": 1886.3
+      },
+      "OOS": {
+        "tr": 179,
+        "wr": 57.54,
+        "pf": 1.073,
+        "net": 830.0
+      },
+      "Y2026": {
+        "tr": 98,
+        "wr": 61.22,
+        "pf": 1.277,
+        "net": 1574.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 179,
+        "wr": 57.54,
+        "pf": 1.009,
+        "net": 107.1
+      }
+    },
+    {
+      "coin_code": "E126",
+      "coin": "ENS",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 8,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 118,
+        "wr": 61.86,
+        "pf": 1.281,
+        "net": 1908.6
+      },
+      "OOS": {
+        "tr": 91,
+        "wr": 50.55,
+        "pf": 0.903,
+        "net": -669.6
+      },
+      "Y2026": {
+        "tr": 40,
+        "wr": 52.5,
+        "pf": 1.077,
+        "net": 222.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 91,
+        "wr": 50.55,
+        "pf": 0.859,
+        "net": -971.5
+      }
+    },
+    {
+      "coin_code": "E127",
+      "coin": "ETHW",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 15,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 63,
+        "wr": 66.67,
+        "pf": 1.884,
+        "net": 2795.5
+      },
+      "OOS": {
+        "tr": 68,
+        "wr": 48.53,
+        "pf": 1.103,
+        "net": 544.3
+      },
+      "Y2026": {
+        "tr": 37,
+        "wr": 45.95,
+        "pf": 0.903,
+        "net": -290.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 68,
+        "wr": 48.53,
+        "pf": 1.059,
+        "net": 307.9
+      }
+    },
+    {
+      "coin_code": "E128",
+      "coin": "FLOKI",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 13,
+        "wr": 76.92,
+        "pf": 2.704,
+        "net": 781.2
+      },
+      "OOS": {
+        "tr": 10,
+        "wr": 40.0,
+        "pf": 0.637,
+        "net": -326.3
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 33.33,
+        "pf": 0.374,
+        "net": -188.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 10,
+        "wr": 40.0,
+        "pf": 0.622,
+        "net": -339.4
+      }
+    },
+    {
+      "coin_code": "E129",
+      "coin": "FLOW",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 67,
+        "wr": 59.7,
+        "pf": 1.41,
+        "net": 1671.3
+      },
+      "OOS": {
+        "tr": 117,
+        "wr": 53.85,
+        "pf": 1.098,
+        "net": 794.7
+      },
+      "Y2026": {
+        "tr": 59,
+        "wr": 57.63,
+        "pf": 1.321,
+        "net": 1182.9
+      },
+      "STRESS_2X_OOS": {
+        "tr": 117,
+        "wr": 53.85,
+        "pf": 1.043,
+        "net": 344.5
+      }
+    },
+    {
+      "coin_code": "E130",
+      "coin": "GALA",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 18,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 88,
+        "wr": 65.91,
+        "pf": 1.815,
+        "net": 3716.2
+      },
+      "OOS": {
+        "tr": 46,
+        "wr": 36.96,
+        "pf": 0.55,
+        "net": -1967.2
+      },
+      "Y2026": {
+        "tr": 18,
+        "wr": 38.89,
+        "pf": 0.604,
+        "net": -656.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 46,
+        "wr": 36.96,
+        "pf": 0.523,
+        "net": -2083.3
+      }
+    },
+    {
+      "coin_code": "E131",
+      "coin": "GAS",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 52,
+        "wr": 65.38,
+        "pf": 1.546,
+        "net": 1443.6
+      },
+      "OOS": {
+        "tr": 131,
+        "wr": 67.18,
+        "pf": 1.42,
+        "net": 2948.7
+      },
+      "Y2026": {
+        "tr": 58,
+        "wr": 67.24,
+        "pf": 1.41,
+        "net": 1288.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 131,
+        "wr": 67.18,
+        "pf": 1.316,
+        "net": 2216.1
+      }
+    },
+    {
+      "coin_code": "E132",
+      "coin": "GLM",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 65,
+        "wr": 64.62,
+        "pf": 1.45,
+        "net": 1513.8
+      },
+      "OOS": {
+        "tr": 237,
+        "wr": 57.38,
+        "pf": 1.023,
+        "net": 351.3
+      },
+      "Y2026": {
+        "tr": 107,
+        "wr": 64.49,
+        "pf": 1.373,
+        "net": 2105.5
+      },
+      "STRESS_2X_OOS": {
+        "tr": 237,
+        "wr": 57.38,
+        "pf": 0.95,
+        "net": -756.3
+      }
+    },
+    {
+      "coin_code": "E133",
+      "coin": "GMT",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 22,
+        "wr": 63.64,
+        "pf": 1.298,
+        "net": 361.9
+      },
+      "OOS": {
+        "tr": 5,
+        "wr": 60.0,
+        "pf": 1.17,
+        "net": 50.8
+      },
+      "Y2026": {
+        "tr": 5,
+        "wr": 60.0,
+        "pf": 1.17,
+        "net": 50.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 5,
+        "wr": 60.0,
+        "pf": 1.135,
+        "net": 40.3
+      }
+    },
+    {
+      "coin_code": "E135",
+      "coin": "GRT",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 11,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 97,
+        "wr": 63.92,
+        "pf": 1.645,
+        "net": 3440.1
+      },
+      "OOS": {
+        "tr": 59,
+        "wr": 47.46,
+        "pf": 0.891,
+        "net": -505.4
+      },
+      "Y2026": {
+        "tr": 28,
+        "wr": 57.14,
+        "pf": 1.307,
+        "net": 553.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 59,
+        "wr": 47.46,
+        "pf": 0.846,
+        "net": -714.9
+      }
+    },
+    {
+      "coin_code": "E136",
+      "coin": "IMX",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 73,
+        "wr": 63.01,
+        "pf": 1.473,
+        "net": 1922.0
+      },
+      "OOS": {
+        "tr": 49,
+        "wr": 59.18,
+        "pf": 1.28,
+        "net": 841.4
+      },
+      "Y2026": {
+        "tr": 23,
+        "wr": 56.52,
+        "pf": 1.174,
+        "net": 262.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 49,
+        "wr": 59.18,
+        "pf": 1.22,
+        "net": 661.2
+      }
+    },
+    {
+      "coin_code": "E137",
+      "coin": "IOST",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 21,
+      "cfg": {
+        "tf": "4H",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 43,
+        "wr": 69.77,
+        "pf": 1.745,
+        "net": 1433.6
+      },
+      "OOS": {
+        "tr": 49,
+        "wr": 69.39,
+        "pf": 1.652,
+        "net": 1480.6
+      },
+      "Y2026": {
+        "tr": 24,
+        "wr": 75.0,
+        "pf": 2.194,
+        "net": 1072.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 49,
+        "wr": 69.39,
+        "pf": 1.521,
+        "net": 1182.9
+      }
+    },
+    {
+      "coin_code": "E138",
+      "coin": "IOTA",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 10,
+        "wr": 90.0,
+        "pf": 9.124,
+        "net": 1189.1
+      },
+      "OOS": {
+        "tr": 7,
+        "wr": 42.86,
+        "pf": 0.744,
+        "net": -153.0
+      },
+      "Y2026": {
+        "tr": 6,
+        "wr": 33.33,
+        "pf": 0.642,
+        "net": -214.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 7,
+        "wr": 42.86,
+        "pf": 0.73,
+        "net": -161.6
+      }
+    },
+    {
+      "coin_code": "E139",
+      "coin": "KSM",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 27,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 13,
+        "wr": 92.31,
+        "pf": 9.25,
+        "net": 1228.5
+      },
+      "OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 1.02,
+        "net": 9.3
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 66.67,
+        "pf": 1.381,
+        "net": 63.5
+      },
+      "STRESS_2X_OOS": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 0.997,
+        "net": -1.3
+      }
+    },
+    {
+      "coin_code": "E140",
+      "coin": "LDO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 2,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 52,
+        "wr": 61.54,
+        "pf": 1.254,
+        "net": 767.5
+      },
+      "OOS": {
+        "tr": 62,
+        "wr": 59.68,
+        "pf": 1.019,
+        "net": 71.0
+      },
+      "Y2026": {
+        "tr": 31,
+        "wr": 61.29,
+        "pf": 1.096,
+        "net": 174.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 62,
+        "wr": 59.68,
+        "pf": 0.909,
+        "net": -343.4
+      }
+    },
+    {
+      "coin_code": "E142",
+      "coin": "LQTY",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 16,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 46,
+        "wr": 73.91,
+        "pf": 2.308,
+        "net": 2398.3
+      },
+      "OOS": {
+        "tr": 100,
+        "wr": 59.0,
+        "pf": 0.967,
+        "net": -203.6
+      },
+      "Y2026": {
+        "tr": 51,
+        "wr": 56.86,
+        "pf": 0.867,
+        "net": -443.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 100,
+        "wr": 59.0,
+        "pf": 0.917,
+        "net": -514.8
+      }
+    },
+    {
+      "coin_code": "E143",
+      "coin": "LUNA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 74,
+        "wr": 59.46,
+        "pf": 1.505,
+        "net": 2243.0
+      },
+      "OOS": {
+        "tr": 80,
+        "wr": 62.5,
+        "pf": 1.596,
+        "net": 2666.8
+      },
+      "Y2026": {
+        "tr": 42,
+        "wr": 66.67,
+        "pf": 1.927,
+        "net": 1935.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 80,
+        "wr": 62.5,
+        "pf": 1.522,
+        "net": 2339.7
+      }
+    },
+    {
+      "coin_code": "E144",
+      "coin": "MAGIC",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 5,
+      "cfg": {
+        "tf": "4H",
+        "arch": "RSI4_PB",
+        "params": {
+          "th": 15
+        },
+        "dir": "SHORT",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 53,
+        "wr": 62.26,
+        "pf": 1.25,
+        "net": 747.8
+      },
+      "OOS": {
+        "tr": 51,
+        "wr": 54.9,
+        "pf": 0.776,
+        "net": -884.4
+      },
+      "Y2026": {
+        "tr": 24,
+        "wr": 54.17,
+        "pf": 0.875,
+        "net": -207.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 51,
+        "wr": 54.9,
+        "pf": 0.735,
+        "net": -1045.9
+      }
+    },
+    {
+      "coin_code": "E145",
+      "coin": "MANA",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 5,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 11,
+        "wr": 81.82,
+        "pf": 3.456,
+        "net": 738.0
+      },
+      "OOS": {
+        "tr": 12,
+        "wr": 41.67,
+        "pf": 0.555,
+        "net": -466.0
+      },
+      "Y2026": {
+        "tr": 7,
+        "wr": 57.14,
+        "pf": 1.038,
+        "net": 17.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 12,
+        "wr": 41.67,
+        "pf": 0.539,
+        "net": -482.6
+      }
+    },
+    {
+      "coin": "MERL",
+      "pool": "EX65",
+      "status": "NO_IS_60PCT",
+      "is_60_cnt": 0
+    },
+    {
+      "coin": "METIS",
+      "pool": "EX65",
+      "status": "NO_IS_60PCT",
+      "is_60_cnt": 0
+    },
+    {
+      "coin_code": "E150",
+      "coin": "MEW",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 81,
+        "wr": 62.96,
+        "pf": 1.372,
+        "net": 1669.1
+      },
+      "OOS": {
+        "tr": 199,
+        "wr": 57.79,
+        "pf": 1.038,
+        "net": 486.3
+      },
+      "Y2026": {
+        "tr": 94,
+        "wr": 55.32,
+        "pf": 0.929,
+        "net": -455.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 199,
+        "wr": 57.79,
+        "pf": 0.979,
+        "net": -263.7
+      }
+    },
+    {
+      "coin_code": "E151",
+      "coin": "MINA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 25,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 122,
+        "wr": 66.39,
+        "pf": 1.892,
+        "net": 5608.8
+      },
+      "OOS": {
+        "tr": 116,
+        "wr": 61.21,
+        "pf": 1.542,
+        "net": 3769.8
+      },
+      "Y2026": {
+        "tr": 63,
+        "wr": 61.9,
+        "pf": 1.516,
+        "net": 1961.6
+      },
+      "STRESS_2X_OOS": {
+        "tr": 116,
+        "wr": 61.21,
+        "pf": 1.479,
+        "net": 3324.1
+      }
+    },
+    {
+      "coin_code": "E152",
+      "coin": "NEO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 14,
+      "cfg": {
+        "tf": "4H",
+        "arch": "BB20_MR",
+        "params": {
+          "trend": 100
+        },
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 16,
+        "wr": 81.25,
+        "pf": 3.163,
+        "net": 971.4
+      },
+      "OOS": {
+        "tr": 8,
+        "wr": 37.5,
+        "pf": 0.438,
+        "net": -424.3
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 100.0,
+        "pf": 9.99,
+        "net": 330.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 8,
+        "wr": 37.5,
+        "pf": 0.401,
+        "net": -451.8
+      }
+    },
+    {
+      "coin_code": "E153",
+      "coin": "NMR",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 3,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 126,
+        "wr": 67.46,
+        "pf": 1.615,
+        "net": 3823.0
+      },
+      "OOS": {
+        "tr": 206,
+        "wr": 60.19,
+        "pf": 1.213,
+        "net": 2642.6
+      },
+      "Y2026": {
+        "tr": 112,
+        "wr": 65.18,
+        "pf": 1.527,
+        "net": 3105.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 206,
+        "wr": 60.19,
+        "pf": 1.132,
+        "net": 1640.8
+      }
+    },
+    {
+      "coin_code": "E154",
+      "coin": "NOT",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 16,
+        "wr": 75.0,
+        "pf": 2.296,
+        "net": 778.3
+      },
+      "OOS": {
+        "tr": 74,
+        "wr": 62.16,
+        "pf": 1.239,
+        "net": 1003.0
+      },
+      "Y2026": {
+        "tr": 41,
+        "wr": 60.98,
+        "pf": 1.171,
+        "net": 410.2
+      },
+      "STRESS_2X_OOS": {
+        "tr": 74,
+        "wr": 62.16,
+        "pf": 1.163,
+        "net": 683.6
+      }
+    },
+    {
+      "coin_code": "E155",
+      "coin": "ONE",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 80,
+        "wr": 63.75,
+        "pf": 1.319,
+        "net": 1399.0
+      },
+      "OOS": {
+        "tr": 187,
+        "wr": 59.89,
+        "pf": 1.16,
+        "net": 1800.4
+      },
+      "Y2026": {
+        "tr": 71,
+        "wr": 60.56,
+        "pf": 1.202,
+        "net": 847.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 187,
+        "wr": 59.89,
+        "pf": 1.098,
+        "net": 1104.4
+      }
+    },
+    {
+      "coin_code": "E156",
+      "coin": "ONT",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 113,
+        "wr": 62.83,
+        "pf": 1.605,
+        "net": 3858.3
+      },
+      "OOS": {
+        "tr": 53,
+        "wr": 43.4,
+        "pf": 0.85,
+        "net": -645.9
+      },
+      "Y2026": {
+        "tr": 18,
+        "wr": 44.44,
+        "pf": 1.001,
+        "net": 0.9
+      },
+      "STRESS_2X_OOS": {
+        "tr": 53,
+        "wr": 43.4,
+        "pf": 0.813,
+        "net": -801.2
+      }
+    },
+    {
+      "coin_code": "E157",
+      "coin": "PEOPLE",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 4,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 41,
+        "wr": 73.17,
+        "pf": 1.554,
+        "net": 922.7
+      },
+      "OOS": {
+        "tr": 39,
+        "wr": 48.72,
+        "pf": 0.625,
+        "net": -1129.2
+      },
+      "Y2026": {
+        "tr": 17,
+        "wr": 41.18,
+        "pf": 0.493,
+        "net": -762.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 39,
+        "wr": 48.72,
+        "pf": 0.567,
+        "net": -1301.5
+      }
+    },
+    {
+      "coin_code": "E159",
+      "coin": "RSR",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 17,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 82,
+        "wr": 65.85,
+        "pf": 1.697,
+        "net": 2995.8
+      },
+      "OOS": {
+        "tr": 49,
+        "wr": 48.98,
+        "pf": 0.676,
+        "net": -1201.6
+      },
+      "Y2026": {
+        "tr": 20,
+        "wr": 50.0,
+        "pf": 0.744,
+        "net": -370.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 49,
+        "wr": 48.98,
+        "pf": 0.643,
+        "net": -1319.9
+      }
+    },
+    {
+      "coin_code": "E161",
+      "coin": "SATS",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 66,
+        "wr": 62.12,
+        "pf": 1.349,
+        "net": 1335.8
+      },
+      "OOS": {
+        "tr": 79,
+        "wr": 48.1,
+        "pf": 0.725,
+        "net": -1748.0
+      },
+      "Y2026": {
+        "tr": 32,
+        "wr": 53.12,
+        "pf": 0.837,
+        "net": -368.8
+      },
+      "STRESS_2X_OOS": {
+        "tr": 79,
+        "wr": 48.1,
+        "pf": 0.681,
+        "net": -2020.8
+      }
+    },
+    {
+      "coin_code": "E164",
+      "coin": "SUSHI",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "1H",
+        "arch": "MACD_TURN",
+        "params": {
+          "trend": 100,
+          "ros": 45
+        },
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 45,
+        "wr": 64.44,
+        "pf": 1.373,
+        "net": 893.3
+      },
+      "OOS": {
+        "tr": 56,
+        "wr": 53.57,
+        "pf": 0.865,
+        "net": -523.7
+      },
+      "Y2026": {
+        "tr": 28,
+        "wr": 53.57,
+        "pf": 0.807,
+        "net": -373.5
+      },
+      "STRESS_2X_OOS": {
+        "tr": 56,
+        "wr": 53.57,
+        "pf": 0.772,
+        "net": -885.7
+      }
+    },
+    {
+      "coin_code": "E165",
+      "coin": "THETA",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 10,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 2.2
+      },
+      "IS": {
+        "tr": 83,
+        "wr": 60.24,
+        "pf": 1.575,
+        "net": 2862.9
+      },
+      "OOS": {
+        "tr": 82,
+        "wr": 53.66,
+        "pf": 1.107,
+        "net": 609.1
+      },
+      "Y2026": {
+        "tr": 39,
+        "wr": 56.41,
+        "pf": 1.166,
+        "net": 422.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 82,
+        "wr": 53.66,
+        "pf": 1.058,
+        "net": 328.5
+      }
+    },
+    {
+      "coin_code": "E166",
+      "coin": "TRB",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 13,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 132,
+        "wr": 65.91,
+        "pf": 1.642,
+        "net": 4496.3
+      },
+      "OOS": {
+        "tr": 80,
+        "wr": 50.0,
+        "pf": 0.765,
+        "net": -1414.8
+      },
+      "Y2026": {
+        "tr": 37,
+        "wr": 54.05,
+        "pf": 0.92,
+        "net": -204.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 80,
+        "wr": 50.0,
+        "pf": 0.718,
+        "net": -1700.4
+      }
+    },
+    {
+      "coin_code": "E167",
+      "coin": "TURBO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 70,
+        "wr": 64.29,
+        "pf": 1.49,
+        "net": 1844.8
+      },
+      "OOS": {
+        "tr": 72,
+        "wr": 52.78,
+        "pf": 0.982,
+        "net": -88.2
+      },
+      "Y2026": {
+        "tr": 32,
+        "wr": 50.0,
+        "pf": 0.841,
+        "net": -378.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 72,
+        "wr": 52.78,
+        "pf": 0.935,
+        "net": -325.0
+      }
+    },
+    {
+      "coin_code": "E169",
+      "coin": "W",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 7,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 48,
+        "wr": 62.5,
+        "pf": 1.609,
+        "net": 1641.0
+      },
+      "OOS": {
+        "tr": 117,
+        "wr": 60.68,
+        "pf": 1.503,
+        "net": 3470.0
+      },
+      "Y2026": {
+        "tr": 53,
+        "wr": 62.26,
+        "pf": 1.614,
+        "net": 1848.3
+      },
+      "STRESS_2X_OOS": {
+        "tr": 117,
+        "wr": 60.68,
+        "pf": 1.448,
+        "net": 3091.6
+      }
+    },
+    {
+      "coin_code": "E170",
+      "coin": "WOO",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 17,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 62,
+        "wr": 70.97,
+        "pf": 1.627,
+        "net": 1714.4
+      },
+      "OOS": {
+        "tr": 46,
+        "wr": 52.17,
+        "pf": 0.546,
+        "net": -1506.5
+      },
+      "Y2026": {
+        "tr": 21,
+        "wr": 47.62,
+        "pf": 0.396,
+        "net": -1002.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 46,
+        "wr": 52.17,
+        "pf": 0.508,
+        "net": -1627.9
+      }
+    },
+    {
+      "coin_code": "E171",
+      "coin": "XTZ",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 12,
+      "cfg": {
+        "tf": "1D",
+        "arch": "CCI_CROSS",
+        "params": {
+          "trend": 100,
+          "th": 100
+        },
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 11,
+        "wr": 81.82,
+        "pf": 2.852,
+        "net": 568.5
+      },
+      "OOS": {
+        "tr": 8,
+        "wr": 62.5,
+        "pf": 0.925,
+        "net": -33.8
+      },
+      "Y2026": {
+        "tr": 5,
+        "wr": 60.0,
+        "pf": 1.069,
+        "net": 20.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 8,
+        "wr": 62.5,
+        "pf": 0.895,
+        "net": -47.0
+      }
+    },
+    {
+      "coin_code": "E172",
+      "coin": "YFI",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 28,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 0.8,
+        "tp2_rr": 1.8
+      },
+      "IS": {
+        "tr": 70,
+        "wr": 74.29,
+        "pf": 2.447,
+        "net": 3971.9
+      },
+      "OOS": {
+        "tr": 76,
+        "wr": 59.21,
+        "pf": 1.198,
+        "net": 923.8
+      },
+      "Y2026": {
+        "tr": 42,
+        "wr": 59.52,
+        "pf": 1.206,
+        "net": 525.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 76,
+        "wr": 59.21,
+        "pf": 1.12,
+        "net": 559.7
+      }
+    },
+    {
+      "coin_code": "E173",
+      "coin": "YGG",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 16,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 10,
+        "wr": 80.0,
+        "pf": 3.994,
+        "net": 916.2
+      },
+      "OOS": {
+        "tr": 5,
+        "wr": 20.0,
+        "pf": 0.237,
+        "net": -463.0
+      },
+      "Y2026": {
+        "tr": 3,
+        "wr": 33.33,
+        "pf": 0.474,
+        "net": -159.4
+      },
+      "STRESS_2X_OOS": {
+        "tr": 5,
+        "wr": 20.0,
+        "pf": 0.231,
+        "net": -465.8
+      }
+    },
+    {
+      "coin_code": "E174",
+      "coin": "ZETA",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "SHORT",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 36,
+        "wr": 69.44,
+        "pf": 2.263,
+        "net": 2062.0
+      },
+      "OOS": {
+        "tr": 78,
+        "wr": 64.1,
+        "pf": 1.7,
+        "net": 2963.3
+      },
+      "Y2026": {
+        "tr": 29,
+        "wr": 65.52,
+        "pf": 1.764,
+        "net": 1189.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 78,
+        "wr": 64.1,
+        "pf": 1.629,
+        "net": 2664.7
+      }
+    },
+    {
+      "coin_code": "E175",
+      "coin": "ZIL",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 20,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 140,
+        "wr": 65.0,
+        "pf": 1.817,
+        "net": 6017.2
+      },
+      "OOS": {
+        "tr": 103,
+        "wr": 49.51,
+        "pf": 0.959,
+        "net": -310.6
+      },
+      "Y2026": {
+        "tr": 44,
+        "wr": 56.82,
+        "pf": 1.337,
+        "net": 903.7
+      },
+      "STRESS_2X_OOS": {
+        "tr": 103,
+        "wr": 49.51,
+        "pf": 0.913,
+        "net": -661.9
+      }
+    },
+    {
+      "coin_code": "E177",
+      "coin": "ZRO",
+      "pool": "EX65",
+      "status": "HIGH_WR_PASS",
+      "is_60_cnt": 6,
+      "cfg": {
+        "tf": "4H",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "BOTH",
+        "sl_atr": 2.5,
+        "tp1_rr": 0.8,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 50,
+        "wr": 62.0,
+        "pf": 1.318,
+        "net": 904.3
+      },
+      "OOS": {
+        "tr": 222,
+        "wr": 63.06,
+        "pf": 1.346,
+        "net": 4252.1
+      },
+      "Y2026": {
+        "tr": 110,
+        "wr": 66.36,
+        "pf": 1.552,
+        "net": 3057.0
+      },
+      "STRESS_2X_OOS": {
+        "tr": 222,
+        "wr": 63.06,
+        "pf": 1.278,
+        "net": 3420.2
+      }
+    },
+    {
+      "coin_code": "E178",
+      "coin": "ZRX",
+      "pool": "EX65",
+      "status": "OOS_FAIL",
+      "is_60_cnt": 15,
+      "cfg": {
+        "tf": "1D",
+        "arch": "EMA_PB",
+        "params": {},
+        "dir": "LONG",
+        "sl_atr": 3.0,
+        "tp1_rr": 1.0,
+        "tp2_rr": 0.0
+      },
+      "IS": {
+        "tr": 18,
+        "wr": 72.22,
+        "pf": 2.785,
+        "net": 1361.9
+      },
+      "OOS": {
+        "tr": 7,
+        "wr": 28.57,
+        "pf": 0.395,
+        "net": -448.0
+      },
+      "Y2026": {
+        "tr": 4,
+        "wr": 50.0,
+        "pf": 1.025,
+        "net": 7.1
+      },
+      "STRESS_2X_OOS": {
+        "tr": 7,
+        "wr": 28.57,
+        "pf": 0.386,
+        "net": -454.7
+      }
+    }
+  ]
+}

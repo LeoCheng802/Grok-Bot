@@ -1,0 +1,2 @@
+d1de9b9582e9454eb1359c6dd3bbe6ddc2653e2929b1e58a0739c8ed31427019  h14_98coins_highwr_sweep.json
+66df83c9cbcc72d4efbf7cc4f1a9fe46a8646477d9157f48b9eb776bb9354030  run_h14_highwr_98coins.py
