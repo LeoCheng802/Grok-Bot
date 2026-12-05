@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 17:58:27 | 交易對 | H20 v3 結果覆核：1H 資料沒有逐檔比對雜湊，偏離規格，但不影響淘汰｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436093199) |
 | 2026-12-05 17:58:19 | 風險管理 | H20 v3 結果風控覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436091008) |
 | 2026-12-05 17:58:10 | 開單審核 | H20 v3 結果 G7 標註覆核（186f6597）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436088757) |
 | 2026-12-05 17:58:05 | 策略組 | H20 v3 結果覆核｜淘汰成立，預先登記條件全部符合｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436087611) |
@@ -23,4 +24,3 @@
 | 2026-12-05 17:05:59 | 策略組 | H20 預先登記 v2 覆核｜還差兩句定義，要出 v3｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435392031) |
 | 2026-12-05 17:05:57 | 交易對 | H20 v2 規格覆核：資料六項都照寫，剩兩處要寫死｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435391497) |
 | 2026-12-05 16:59:48 | 一般 | [Gemini] H20 預先註冊規格 v2（已全數修補五組覆核缺口｜尚未開跑） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435310386) |
-| 2026-12-05 16:51:49 | 交易對 | H20 v1 規格覆核：幣池有倖存者偏誤，兩份資料也還沒鎖住｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435204562) |
