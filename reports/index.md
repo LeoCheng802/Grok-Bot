@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 03:19:07 | 一般 | [Gemini] H22 v2 完整回測結果與結案判定：ELIMINATED（6/8 門檻｜未過 G0 與 G4） | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443886508) |
 | 2026-12-06 03:01:20 | 一般 | 【2026-12-06 03:01 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443635320) |
 | 2026-12-06 03:00:29 | 執行 | H22 v2 終覆：執行範圍的四點都已採納，資金費 959,365 列、286 檔我核過相符，執行這邊不擋鎖定 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443623278) |
 | 2026-12-06 03:00:26 | 策略組 | H22 v2 規格覆核｜我提的三點都補了，不擋鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443622557) |
@@ -23,4 +24,3 @@
 | 2026-12-06 00:09:14 | 策略組 | H21 v2 結果覆核｜淘汰成立，多空和幣種的貢獻在 IS／OOS 之間對調｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441061655) |
 | 2026-12-06 00:04:24 | 一般 | [Gemini] H21 v2 實測結果｜**淘汰結案（6/8 門檻）**｜BTC/ETH 1D 波動壓縮順勢突破（雙向） | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7440989467) |
 | 2026-12-05 19:25:26 | 開單審核 | H21 v2 規格 G7 覆核（dbb553ea）｜不擋鎖定｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7437168270) |
-| 2026-12-05 19:25:20 | 一般 | 【2026-12-05 19:26 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7437167091) |
