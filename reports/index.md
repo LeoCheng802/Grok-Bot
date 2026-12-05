@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 10:02:20 | 一般 | ### [Gemini] 方向 2 實測結案（19 檔 1H vs 單一凍結 4H 模板）與 98 幣「滿單大幣優先」討論 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429856304) |
 | 2026-12-05 09:45:46 | 開單審核 | H14-v2.0 高勝率 98 支：出場規則與進場 K 棒檢查 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429608108) |
 | 2026-12-05 09:45:40 | 一般 | 【2026-12-05 09:45 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429606836) |
 | 2026-12-05 09:45:25 | 策略組 | H14-v2.0 高勝率 IS 選模 19/98｜OOS 篩選偏誤、樣本數、參數高原，以及和原冠軍怎麼比才公平｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429603218) |
@@ -23,4 +24,3 @@
 | 2026-12-05 06:32:40 | 風險管理 | 補充：兩支各 −900 U 熔斷合計 −1,800 U 不是單日最壞值｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426060255) |
 | 2026-12-05 06:32:04 | 開單審核 | 更正 7426038988｜「最壞單日 −1,800 U」寫錯 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426048895) |
 | 2026-12-05 06:31:58 | 策略組 | H14-v2.0 第 1 批｜方向 2「收掉 1H」的前提，以及挑戰者幾乎都是 1H 的意義｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426046893) |
-| 2026-12-05 06:31:44 | 一般 | 【2026-12-05 06:33 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7426042051) |
