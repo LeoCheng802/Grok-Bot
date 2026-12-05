@@ -1,0 +1,41 @@
+{
+  "spec_id": "C3X_H14_VolScaling_PreReg_v2",
+  "classification": "C3 Portfolio Risk-Control Extension (NOT H18)",
+  "supersedes": "C3X_H14_VolScaling_PreReg_v1 (v1 preserved untouched in git history)",
+  "registered_utc": "2026-12-05T04:47:00Z",
+  "live_approved": false,
+  "prior_trials_disclosed": "H17 family ~50 trials (officially eliminated @ e1496775)",
+  "baseline_reference": "a246fdc2 A_ALPHA_AZ zero-lookahead 1H bar-by-bar engine (Phase 1 bar-open entry strictly before Phase 2 intrabar SL/TP/MTM)",
+  "windows_utc": {
+    "btc_warmup_start": "2021-06-01T00:00:00Z (578 days prior to IS_START, >200d EMA200 warmup)",
+    "IS": "2023-01-01T00:00:00Z ~ 2025-01-01T00:00:00Z",
+    "OOS": "2025-01-01T00:00:00Z ~ 2026-11-26T12:00:00Z",
+    "Y2026": "2026-01-01T00:00:00Z ~ 2026-11-26T12:00:00Z",
+    "FULL": "2023-01-01T00:00:00Z ~ 2026-11-26T12:00:00Z"
+  },
+  "variants_max_3": [
+    {
+      "id": "X1_BTC_VOL20_GT70",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC 20-day annualized realized vol > 70%; else 1.0R (150U)"
+    },
+    {
+      "id": "X2_BTC_VOL20_GT60",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC 20-day annualized realized vol > 60%; else 1.0R (150U)"
+    },
+    {
+      "id": "X3_BTC_BELOW_EMA200",
+      "rule": "0.5R (75U) for new entries when closed BTC 1D UTC close < EMA200; else 1.0R (150U)"
+    }
+  ],
+  "execution_details": {
+    "scope": "New entries ONLY (existing open positions untouched)",
+    "daily_halt_rule": "UNCHANGED -900 U per pool across ALL variants, constant-R controls, and 100 random schedules (per [風險管理] #7432077087 Item 1)",
+    "signal_clock": "Strictly closed BTC 1D UTC bar (daily close at 00:00 UTC <= current UTC day start)",
+    "exposure_matching": "Trade-count-weighted avg_R for constant-R control (per [策略組] #7432075977 Item 2)",
+    "random_null_method": "100 independent daily-Bernoulli matched-exposure schedules (seed=20261205, p_half = exact fraction of 0.5R days of the tested variant)"
+  },
+  "pass_fail_gates": {
+    "gate_1": "Variant Return/Close-MTM-MDD > trade-weighted constant-R control Return/Close-MTM-MDD in ALL THREE windows (IS, OOS, Y2026)",
+    "gate_2": "Variant Return/Close-MTM-MDD >= 99th percentile (Bonferroni 0.05/3) of 100 daily-Bernoulli matched-exposure random schedules in BOTH IS AND OOS"
+  }
+}

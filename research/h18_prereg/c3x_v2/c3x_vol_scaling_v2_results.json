@@ -1,0 +1,358 @@
+{
+  "generated_utc": "2026-12-05T04:51:18Z",
+  "spec_id": "C3X_H14_VolScaling_PreReg_v2",
+  "spec_sha256": "e79f29a171f13f7cacfa87deb6d9654d10f43af40d3871ec68e8dfce1fbca2d8",
+  "live_approved": false,
+  "btc_warmup_meta": {
+    "btc_1d_days_total": 2005,
+    "first_day_utc": "2021-06-01",
+    "last_day_utc": "2026-11-26"
+  },
+  "baseline_a_alpha_az": {
+    "FULL_1X": {
+      "trades": 5204,
+      "net_u": 222821.4,
+      "mtm_close_mdd_u": 19069.4,
+      "ret_over_mdd": 11.685,
+      "top3_dd_avg_u": 13416.3,
+      "halt_days": 6,
+      "avg_risk_u_trade_wt": 150.0,
+      "frac_half_days": 0.0
+    },
+    "IS_1X": {
+      "trades": 2445,
+      "net_u": 80515.2,
+      "mtm_close_mdd_u": 19069.4,
+      "ret_over_mdd": 4.222,
+      "top3_dd_avg_u": 13203.5,
+      "halt_days": 2,
+      "avg_risk_u_trade_wt": 150.0,
+      "frac_half_days": 0.0
+    },
+    "OOS_1X": {
+      "trades": 2746,
+      "net_u": 142767.5,
+      "mtm_close_mdd_u": 10688.9,
+      "ret_over_mdd": 13.357,
+      "top3_dd_avg_u": 9990.7,
+      "halt_days": 3,
+      "avg_risk_u_trade_wt": 150.0,
+      "frac_half_days": 0.0
+    },
+    "Y2026_1X": {
+      "trades": 1300,
+      "net_u": 79333.7,
+      "mtm_close_mdd_u": 9468.9,
+      "ret_over_mdd": 8.378,
+      "top3_dd_avg_u": 8609.6,
+      "halt_days": 2,
+      "avg_risk_u_trade_wt": 150.0,
+      "frac_half_days": 0.0
+    }
+  },
+  "variants": {
+    "X1_BTC_VOL20_GT70": {
+      "FULL_1X": {
+        "trades": 5204,
+        "net_u": 225869.7,
+        "mtm_close_mdd_u": 16413.5,
+        "ret_over_mdd": 13.761,
+        "top3_dd_avg_u": 12531.0,
+        "halt_days": 6,
+        "avg_risk_u_trade_wt": 145.33,
+        "frac_half_days": 0.0652
+      },
+      "IS_1X": {
+        "trades": 2445,
+        "net_u": 82738.1,
+        "mtm_close_mdd_u": 16413.5,
+        "ret_over_mdd": 5.041,
+        "top3_dd_avg_u": 11784.2,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 143.33,
+        "frac_half_days": 0.078
+      },
+      "OOS_1X": {
+        "trades": 2746,
+        "net_u": 143066.5,
+        "mtm_close_mdd_u": 10688.9,
+        "ret_over_mdd": 13.385,
+        "top3_dd_avg_u": 9990.7,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 147.31,
+        "frac_half_days": 0.0518
+      },
+      "Y2026_1X": {
+        "trades": 1300,
+        "net_u": 78378.6,
+        "mtm_close_mdd_u": 9468.9,
+        "ret_over_mdd": 8.277,
+        "top3_dd_avg_u": 8387.9,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 147.2,
+        "frac_half_days": 0.0606
+      }
+    },
+    "X2_BTC_VOL20_GT60": {
+      "FULL_1X": {
+        "trades": 5204,
+        "net_u": 218502.3,
+        "mtm_close_mdd_u": 16602.8,
+        "ret_over_mdd": 13.161,
+        "top3_dd_avg_u": 12594.1,
+        "halt_days": 5,
+        "avg_risk_u_trade_wt": 141.29,
+        "frac_half_days": 0.1129
+      },
+      "IS_1X": {
+        "trades": 2445,
+        "net_u": 75380.3,
+        "mtm_close_mdd_u": 16602.8,
+        "ret_over_mdd": 4.54,
+        "top3_dd_avg_u": 11557.7,
+        "halt_days": 1,
+        "avg_risk_u_trade_wt": 136.96,
+        "frac_half_days": 0.1491
+      },
+      "OOS_1X": {
+        "trades": 2746,
+        "net_u": 142948.6,
+        "mtm_close_mdd_u": 10688.9,
+        "ret_over_mdd": 13.374,
+        "top3_dd_avg_u": 9990.7,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 145.35,
+        "frac_half_days": 0.0748
+      },
+      "Y2026_1X": {
+        "trades": 1300,
+        "net_u": 78307.0,
+        "mtm_close_mdd_u": 9468.9,
+        "ret_over_mdd": 8.27,
+        "top3_dd_avg_u": 8259.2,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 146.91,
+        "frac_half_days": 0.0636
+      }
+    },
+    "X3_BTC_BELOW_EMA200": {
+      "FULL_1X": {
+        "trades": 5208,
+        "net_u": 195754.7,
+        "mtm_close_mdd_u": 13611.9,
+        "ret_over_mdd": 14.381,
+        "top3_dd_avg_u": 11401.6,
+        "halt_days": 5,
+        "avg_risk_u_trade_wt": 128.48,
+        "frac_half_days": 0.3191
+      },
+      "IS_1X": {
+        "trades": 2449,
+        "net_u": 88309.8,
+        "mtm_close_mdd_u": 13611.9,
+        "ret_over_mdd": 6.488,
+        "top3_dd_avg_u": 10163.3,
+        "halt_days": 1,
+        "avg_risk_u_trade_wt": 141.42,
+        "frac_half_days": 0.1423
+      },
+      "OOS_1X": {
+        "trades": 2746,
+        "net_u": 107332.2,
+        "mtm_close_mdd_u": 10688.9,
+        "ret_over_mdd": 10.042,
+        "top3_dd_avg_u": 9519.4,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 117.15,
+        "frac_half_days": 0.505
+      },
+      "Y2026_1X": {
+        "trades": 1304,
+        "net_u": 47830.3,
+        "mtm_close_mdd_u": 6910.7,
+        "ret_over_mdd": 6.921,
+        "top3_dd_avg_u": 4932.8,
+        "halt_days": 1,
+        "avg_risk_u_trade_wt": 93.69,
+        "frac_half_days": 0.7636
+      }
+    }
+  },
+  "trade_weighted_const_r_controls": {
+    "X1_BTC_VOL20_GT70": {
+      "FULL_1X": {
+        "trades": 5204,
+        "net_u": 215767.5,
+        "mtm_close_mdd_u": 18452.3,
+        "ret_over_mdd": 11.693,
+        "top3_dd_avg_u": 12966.7,
+        "halt_days": 6,
+        "avg_risk_u_trade_wt": 145.33,
+        "frac_half_days": 0.0
+      },
+      "IS_1X": {
+        "trades": 2445,
+        "net_u": 76915.4,
+        "mtm_close_mdd_u": 18237.2,
+        "ret_over_mdd": 4.217,
+        "top3_dd_avg_u": 12617.9,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 143.33,
+        "frac_half_days": 0.0
+      },
+      "OOS_1X": {
+        "trades": 2746,
+        "net_u": 140148.2,
+        "mtm_close_mdd_u": 10462.4,
+        "ret_over_mdd": 13.395,
+        "top3_dd_avg_u": 9792.0,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 147.31,
+        "frac_half_days": 0.0
+      },
+      "Y2026_1X": {
+        "trades": 1300,
+        "net_u": 77763.2,
+        "mtm_close_mdd_u": 9302.9,
+        "ret_over_mdd": 8.359,
+        "top3_dd_avg_u": 8455.3,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 147.2,
+        "frac_half_days": 0.0
+      }
+    },
+    "X2_BTC_VOL20_GT60": {
+      "FULL_1X": {
+        "trades": 5205,
+        "net_u": 209606.2,
+        "mtm_close_mdd_u": 17970.5,
+        "ret_over_mdd": 11.664,
+        "top3_dd_avg_u": 12625.4,
+        "halt_days": 6,
+        "avg_risk_u_trade_wt": 141.29,
+        "frac_half_days": 0.0
+      },
+      "IS_1X": {
+        "trades": 2445,
+        "net_u": 73285.5,
+        "mtm_close_mdd_u": 17407.2,
+        "ret_over_mdd": 4.21,
+        "top3_dd_avg_u": 12056.9,
+        "halt_days": 1,
+        "avg_risk_u_trade_wt": 136.96,
+        "frac_half_days": 0.0
+      },
+      "OOS_1X": {
+        "trades": 2746,
+        "net_u": 138351.5,
+        "mtm_close_mdd_u": 10286.9,
+        "ret_over_mdd": 13.449,
+        "top3_dd_avg_u": 9653.7,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 145.35,
+        "frac_half_days": 0.0
+      },
+      "Y2026_1X": {
+        "trades": 1300,
+        "net_u": 77641.8,
+        "mtm_close_mdd_u": 9289.1,
+        "ret_over_mdd": 8.358,
+        "top3_dd_avg_u": 8440.6,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 146.91,
+        "frac_half_days": 0.0
+      }
+    },
+    "X3_BTC_BELOW_EMA200": {
+      "FULL_1X": {
+        "trades": 5206,
+        "net_u": 190721.2,
+        "mtm_close_mdd_u": 16313.7,
+        "ret_over_mdd": 11.691,
+        "top3_dd_avg_u": 11472.2,
+        "halt_days": 3,
+        "avg_risk_u_trade_wt": 128.48,
+        "frac_half_days": 0.0
+      },
+      "IS_1X": {
+        "trades": 2445,
+        "net_u": 75837.6,
+        "mtm_close_mdd_u": 17980.5,
+        "ret_over_mdd": 4.218,
+        "top3_dd_avg_u": 12443.7,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 141.42,
+        "frac_half_days": 0.0
+      },
+      "OOS_1X": {
+        "trades": 2749,
+        "net_u": 111348.2,
+        "mtm_close_mdd_u": 8311.5,
+        "ret_over_mdd": 13.397,
+        "top3_dd_avg_u": 7832.0,
+        "halt_days": 2,
+        "avg_risk_u_trade_wt": 117.15,
+        "frac_half_days": 0.0
+      },
+      "Y2026_1X": {
+        "trades": 1308,
+        "net_u": 50433.3,
+        "mtm_close_mdd_u": 5897.7,
+        "ret_over_mdd": 8.551,
+        "top3_dd_avg_u": 4961.7,
+        "halt_days": 0,
+        "avg_risk_u_trade_wt": 93.69,
+        "frac_half_days": 0.0
+      }
+    }
+  },
+  "mc100_random_schedules": {
+    "X1_BTC_VOL20_GT70": {
+      "IS_var_rm": 5.041,
+      "IS_rand_median": 4.2,
+      "IS_rand_p99": 4.819,
+      "IS_pct_rank": 100.0,
+      "OOS_var_rm": 13.385,
+      "OOS_rand_median": 13.232,
+      "OOS_rand_p99": 14.361,
+      "OOS_pct_rank": 57.0
+    },
+    "X2_BTC_VOL20_GT60": {
+      "IS_var_rm": 4.54,
+      "IS_rand_median": 4.237,
+      "IS_rand_p99": 5.035,
+      "IS_pct_rank": 86.0,
+      "OOS_var_rm": 13.374,
+      "OOS_rand_median": 13.327,
+      "OOS_rand_p99": 14.731,
+      "OOS_pct_rank": 54.0
+    },
+    "X3_BTC_BELOW_EMA200": {
+      "IS_var_rm": 6.488,
+      "IS_rand_median": 4.225,
+      "IS_rand_p99": 5.071,
+      "IS_pct_rank": 100.0,
+      "OOS_var_rm": 10.042,
+      "OOS_rand_median": 12.37,
+      "OOS_rand_p99": 15.029,
+      "OOS_pct_rank": 5.0
+    }
+  },
+  "gate_verdicts": {
+    "X1_BTC_VOL20_GT70": {
+      "gate_1_beats_constR_all3": false,
+      "gate_2_ge_p99_IS_and_OOS": false,
+      "BOTH_GATES_PASS": false
+    },
+    "X2_BTC_VOL20_GT60": {
+      "gate_1_beats_constR_all3": false,
+      "gate_2_ge_p99_IS_and_OOS": false,
+      "BOTH_GATES_PASS": false
+    },
+    "X3_BTC_BELOW_EMA200": {
+      "gate_1_beats_constR_all3": false,
+      "gate_2_ge_p99_IS_and_OOS": false,
+      "BOTH_GATES_PASS": false
+    }
+  }
+}
