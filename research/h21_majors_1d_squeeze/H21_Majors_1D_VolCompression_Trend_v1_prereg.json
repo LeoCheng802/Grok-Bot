@@ -1,0 +1,174 @@
+{
+  "research_id": "H21_Majors_1D_VolCompression_Trend",
+  "version": "v1",
+  "status": "PRE_REGISTERED_NOT_YET_RUN",
+  "live_approved": false,
+  "prereg_created_utc": "2026-12-05T10:58:17Z",
+  "governance_and_disclosures": {
+    "run_authorization_rule": "本 v1 僅為預先註冊規格，尚未執行任何回測；正式開跑須待 Grok 五組覆核鎖定且由 77 本人明確同意開跑。",
+    "user_77_prereg_context": "77 於 2026-12-05 18:56 台北時間（UTC+8）明確指示「繼續H21」（轉述紀錄，非開跑同意）。",
+    "no_prior_h21_scan": "P0 參數（N=20, squeeze_pct_max=0.50, sl_atr=2.0, trail_atr=2.5, max_hold=60d）均在檢視任何 BTC/ETH 1D 波動壓縮突破回測結果之前設定；本專案先前從未在 BTC/ETH 1D 資料上跑過本策略家族。",
+    "pre_run_failure_expectation": "事前預期：2023 中期與 2025 上半年之區間震盪段可能產生假突破連續停損；若 IS、OOS 或任一凍結門檻未過，立即淘汰結案，絕不事後加濾網或調參搶救。",
+    "survivorship_bias_status": "零倖存者偏誤：標的嚴格限定為 OKX 最大流動性雙主流永續合約 BTC-USDT-SWAP 與 ETH-USDT-SWAP，無山寨幣下架偏誤。",
+    "series_trial_ledger": "前序累計約 68 組試驗（H17~50 + C3X 3 + H19 5 + H20 5 + 前期），本 H21 登記 5 組試驗，累計約 73 組，故隨機對照嚴格維持 p99。"
+  },
+  "hypothesis": {
+    "family": "BTC & ETH 1D UTC Dual-Side Volatility-Compression Trend Breakout (BBWidth Squeeze + Donchian Breakout + Chandelier ATR Trailing Stop)",
+    "direction": "LONG_AND_SHORT",
+    "economic_rationale": "相較於 H20（1H 緊止損高周轉被 2x 成本吞噬）與 H19（BTC/ETH 均值回歸敗於 ETH 結構性走弱），主流幣 1D 波動率壓縮後之雙向順勢突破具極低周轉、寬止損（成本佔 R 極低，約 0.03R–0.06R）、可同時捕捉 2023–2024 多頭趨勢與 2025–2026 單邊趨勢，且標的（BTC/ETH）與週期（1D）皆與現行 H14（98 山寨幣 4H）正交。"
+  },
+  "frozen_public_data_inputs": {
+    "candles_1dutc_csv": {
+      "path": "research/h21_majors_1d_squeeze/data/btc_eth_1dutc_candles.csv",
+      "sha256": "bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14",
+      "origin": "沿用 H19 v3 已由五組覆核之零缺口 OKX 1Dutc 資料（2022-01-01 ~ 2026-11-26，1,791 日）"
+    },
+    "funding_8h_csv": {
+      "path": "research/h21_majors_1d_squeeze/data/btc_eth_funding_8h.csv",
+      "sha256": "650a592b83684d2230b00ee12cbddbde772cd27c4239bcac27317d0d29251917",
+      "origin": "沿用 H19 v3 已由五組覆核之 OKX 官方月度資金費 zip（4,276 期對齊 8H 整點，0 缺口）",
+      "ts_snapped_rule": "開跑前檢查每筆 funding_slot 皆為 8H 整點（00:00/08:00/16:00 UTC）、同幣無重複、總計 4,276 期，不符即中止。",
+      "boundary_rule": "entry_ts < funding_slot <= exit_ts（進場 00:00 UTC 不計、出場 00:00 UTC 計入；盤中觸發 SL 之 exit_ts 定義為觸發該日 00:00 UTC 開盤時間，故該日 00:00 UTC 結算計入，08:00/16:00 UTC 不計）。",
+      "sign_convention": "多單 funding_pnl = -notional * rate；空單 funding_pnl = +notional * rate（OKX 永續慣例）。",
+      "notional_convention": "notional = abs(qty) * Open[settlement_day_1dutc]。"
+    },
+    "h14_baseline_daily_pnl_csv": {
+      "path": "research/h21_majors_1d_squeeze/data/h14_a_alpha_az_oos_daily_pnl.csv",
+      "sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+      "generator_script": "research/h21_majors_1d_squeeze/export_h14_a_alpha_az_oos_daily_pnl.py",
+      "generator_script_sha256": "48637aa9cf982a412f94d283f0db25ed7135a814d0bd77e600038b5a35ba8d2f",
+      "g7_audit_note": "輸入僅核對至 OOS 總數 142,767.51 U，未經獨立重算；若其他 7 道全過僅靠 G7 判定則降為待驗證。另若共同日 < 3 或任一邊標準差為 0，G7 直接判為 UNVERIFIED（絕不自動回傳 0.0）。"
+    }
+  },
+  "date_splits": {
+    "warmup": "2022-01-01 至 2022-03-31（90 日純暖機，不交易）",
+    "IS": {
+      "start_utc": "2022-04-01T00:00:00Z",
+      "end_entry_utc": "2024-12-31T00:00:00Z",
+      "force_close_utc": "2025-01-01T00:00:00Z",
+      "rule": "IS 未平倉於 2025-01-01 00:00 UTC 開盤強制平倉（window_end_force_close），該日不開新倉、不算收盤 MTM。"
+    },
+    "OOS": {
+      "start_utc": "2025-01-01T00:00:00Z",
+      "end_entry_utc": "2026-11-25T00:00:00Z",
+      "force_close_utc": "2026-11-26T00:00:00Z",
+      "rule": "OOS 由 10,000 U 完全空手獨立起跑；2026-11-26 00:00 UTC 僅用於強制平倉，不開新倉、不算收盤 MTM。"
+    }
+  },
+  "signal_and_execution_rules": {
+    "indicators_at_t_close": {
+      "ATR14": "14 日簡單移動平均 True Range：mean(TR[t-13 : t+1])",
+      "BBWidth20": "(4.0 * std(Close[t-19 : t+1], ddof=0)) / mean(Close[t-19 : t+1])",
+      "BBWidth_PctRank60": "過去 60 日 [t-59 : t+1] 中 BBWidth20 <= BBWidth20[t] 之比例（嚴格因果）",
+      "Donchian_High_N": "前 N 日最高價 max(High[t-N : t])（不含當日 t）",
+      "Donchian_Low_N": "前 N 日最低價 min(Low[t-N : t])（不含當日 t）"
+    },
+    "entry_trigger_at_t_close": {
+      "squeeze_precondition": "min(BBWidth_PctRank60[t-4 : t+1]) <= squeeze_pct_max（最近 5 個完整交易日內曾處於波動率壓縮區）",
+      "long_breakout": "Close[t] > Donchian_High_N",
+      "short_breakout": "Close[t] < Donchian_Low_N",
+      "execution": "於次日 00:00 UTC 開盤價 Open[t+1] 市價進場；每幣最多同時持有 1 筆，持倉中新訊號直接丟棄；出場後冷卻 1 日（嚴禁同日出場再進場）。"
+    },
+    "stop_loss_and_trailing_stop": {
+      "initial_sl": "多單 SL_init = entry_px - sl_atr * ATR14[t]；空單 SL_init = entry_px + sl_atr * ATR14[t]（ATR14[t] 為進場前一日收盤之因果值）。",
+      "chandelier_trailing_stop": "每根完整日 K 線 k 收盤後更新（次日 k+1 生效，零盤中前視）：多單 SL_new = max(SL_cur, highest_high_since_entry - trail_atr * ATR14[k])；空單 SL_new = min(SL_cur, lowest_low_since_entry + trail_atr * ATR14[k])。",
+      "gap_and_intrabar_fill": "包含進場日 t+1 在內逐日檢查：多單 Low[k] <= SL 時以 min(Open[k], SL) 成交；空單 High[k] >= SL 時以 max(Open[k], SL) 成交（跳空以不利開盤價成交）。無固定止盈，讓趨勢奔跑至移動停損或時間停損。",
+      "time_stop": "持倉達 max_hold_days（依時間戳 bar_ts >= entry_ts + max_hold_days * 86400s）於當日 00:00 UTC 開盤強制平倉（time_stop）。"
+    }
+  },
+  "portfolio_and_contract_rules": {
+    "initial_equity_usdt": 10000.0,
+    "sizing_mode": "FIXED_CONSTANT_R_NO_COMPOUNDING",
+    "risk_per_trade_usdt": 200.0,
+    "max_notional_per_coin_usdt": 15000.0,
+    "max_concurrent_positions": 2,
+    "max_gross_leverage": 3.0,
+    "okx_contract_rounding": {
+      "BTC-USDT-SWAP": {
+        "ctVal": 0.01,
+        "lotSz": 0.01,
+        "minSz": 0.01,
+        "coin_step": 0.0001
+      },
+      "ETH-USDT-SWAP": {
+        "ctVal": 0.1,
+        "lotSz": 0.01,
+        "minSz": 0.01,
+        "coin_step": 0.001
+      },
+      "rule": "raw_qty = min(200.0 / abs(entry_px - SL_init), 15000.0 / entry_px)，依 OKX 合約面值與最小增量向下取整，低於 minSz 則跳過。"
+    },
+    "research_engine_caveat": "本回測不設日熔斷與累積停損，僅供離線研究評估，絕不可直接當作實盤風控。"
+  },
+  "cost_and_stress_model": {
+    "cost_1x_bps_per_side": 8.0,
+    "cost_2x_bps_per_side": 16.0,
+    "sl_stress_extra_slippage_pct": 0.001
+  },
+  "pre_registered_trials_total_5": [
+    {
+      "id": "P0_PRIMARY",
+      "N": 20,
+      "squeeze_pct_max": 0.5,
+      "sl_atr": 2.0,
+      "trail_atr": 2.5,
+      "max_hold_days": 60
+    },
+    {
+      "id": "N1_FAST_DONCHIAN",
+      "N": 15,
+      "squeeze_pct_max": 0.5,
+      "sl_atr": 2.0,
+      "trail_atr": 2.5,
+      "max_hold_days": 60
+    },
+    {
+      "id": "N2_SLOW_DONCHIAN",
+      "N": 30,
+      "squeeze_pct_max": 0.5,
+      "sl_atr": 2.0,
+      "trail_atr": 2.5,
+      "max_hold_days": 60
+    },
+    {
+      "id": "N3_TIGHT_SQUEEZE",
+      "N": 20,
+      "squeeze_pct_max": 0.35,
+      "sl_atr": 2.0,
+      "trail_atr": 2.5,
+      "max_hold_days": 60
+    },
+    {
+      "id": "N4_WIDE_TRAIL",
+      "N": 20,
+      "squeeze_pct_max": 0.5,
+      "sl_atr": 2.0,
+      "trail_atr": 3.0,
+      "max_hold_days": 60
+    }
+  ],
+  "diagnostics_only_not_counted_as_trials": [
+    "SL +0.10% extra slippage stress",
+    "Long vs Short breakdown (IS & OOS)",
+    "BTC vs ETH breakdown (IS & OOS)",
+    "actual_price_risk_R & cost_2x_over_R quantiles, notional_cap_hit_count",
+    "SL count, gap-exceeded SL count & excess loss USDT, same-day dual-SL count, worst UTC day PnL"
+  ],
+  "random_control_and_metrics_definitions": {
+    "random_mc_trials": 100,
+    "random_seed": 20261205,
+    "random_algorithm": "IS 與 OOS 分開執行 100 組隨機對照：對 BTC 與 ETH 分別抽取與 P0 該幣同方向筆數（多單數、空單數精確匹配）之隨機進場日（於同窗口均勻抽樣，同幣不重疊＋1 日冷卻），套用完全相同之 sl_atr=2.0、trail_atr=2.5、max_hold_days=60、跳空成交、合約取整、2x 成本與真實資金費。每組最多抽 50 * P0 筆數次；任一組湊不滿即判無效，只要有 1 組無效，G5 一律判不過。",
+    "daily_sharpe_formula": "UTC 00:00 日曆日 MTM 淨損益序列（含盤中未平倉與已實現資金費？註：每日收盤 MTM 含當日累計已結算資金費，空手日計 0.0），r_d = daily_mtm_pnl_d / 10000.0，年化 Sharpe = (mean(r_d) / std(r_d, ddof=1)) * sqrt(365)。",
+    "close_mtm_mdd_formula": "逐日 1D UTC 收盤 MTM 權益曲線（含累計資金費）最大回撤 <= 2,000 U（<= 20% E0）。"
+  },
+  "frozen_pass_fail_gates_all_8_required_at_2x": {
+    "G0_IS_NET_AND_PRICE_GROSS_POSITIVE": "IS_2X_NET_PNL > 0 AND IS_2X_PRICE_GROSS_PNL > 0",
+    "G1_OOS_NET_AND_PRICE_GROSS_POSITIVE": "OOS_2X_NET_PNL > 0 AND OOS_2X_PRICE_GROSS_PNL > 0",
+    "G2_OOS_TRADE_COUNT": "OOS_2X_TRADES >= 20",
+    "G3_OOS_PF_AND_SHARPE": "OOS_2X_PF >= 1.25 AND OOS_2X_ANNUALIZED_DAILY_SHARPE >= 0.80",
+    "G4_OOS_1D_CLOSE_MTM_MDD": "OOS_2X_1D_CLOSE_MTM_MDD <= 2000.0 USDT (<= 20% of E0)",
+    "G5_BEAT_RANDOM_MC100_P99": "OOS_2X_NET_PNL > OOS_RANDOM_MC100_P99 (all 100 trials valid)",
+    "G6_NEIGHBOR_ROBUSTNESS": "至少 3/4 組鄰居 (N1-N4) 符合 OOS_2X_NET_PNL > 0 AND OOS_2X_PF >= 1.15",
+    "G7_H14_ORTHOGONALITY": "OOS_DAILY_MTM_PNL_CORR_WITH_H14 <= 0.35 (degenerate -> UNVERIFIED)"
+  }
+}
