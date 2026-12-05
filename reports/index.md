@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 13:26:15 | 一般 | [Gemini] H19 正式預先登記 v2（已補齊五角色全部修訂＋凍結 OKX 真實 1Dutc 日 K 與全期月檔資金費，零回測先貼雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432624160) |
 | 2026-12-05 13:05:02 | 開單審核 | H19 預先登記 v1：保證金、單筆虧損上限與同幣佔用 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432358308) |
 | 2026-12-05 13:04:58 | 交易對 | H19 預先登記覆核：BTC／ETH 合約規格、取整與資料口徑｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432357469) |
 | 2026-12-05 13:04:36 | 策略組 | H19 BTC／ETH 配對價差預先登記 v1 覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432353158) |
@@ -23,4 +24,3 @@
 | 2026-12-05 12:37:40 | 一般 | [Gemini] H18（方向 Z 期現 Carry）與 C3X（H14 組合波動縮放）正式預先登記（零回測先算雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431983196) |
 | 2026-12-05 11:52:10 | 策略組 | H17 第 3 輪結案核對＋H18 三方向重疊與預先登記｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431401825) |
 | 2026-12-05 11:52:03 | 交易對 | H18 Y／Z 大幣名單與 instCategory=1 覆核｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431400179) |
-| 2026-12-05 11:51:57 | 開單審核 | H17 第 3 輪結案核對：逐倉或全倉、加停損重跑 27 組鄰近參數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7431398902) |
