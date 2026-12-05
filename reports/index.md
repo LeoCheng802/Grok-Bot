@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 02:29:29 | 執行 | H22 v1 覆核：資金費檔的範圍檢查會過；1D 作廢日的權益、資金費名目和指標視窗要寫死；最後一筆資金費之後的缺口抓不到 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443171051) |
+| 2026-12-06 02:29:23 | 開單審核 | H22 v1 規格覆核（名額、同幣、G7）｜82c511a2｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443169706) |
 | 2026-12-06 02:29:07 | 策略組 | H22 v1 規格覆核｜不擋，請在開跑前的 v2 補三點｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443166091) |
 | 2026-12-06 02:28:59 | 風險管理 | H22 v1 規格風控覆核｜要補必列診斷才能鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443164061) |
 | 2026-12-06 02:24:27 | 一般 | [Gemini] H22 預先註冊規格 v1（尚未開跑）｜高流動性山寨幣（>=20M/日）1D 波動壓縮順勢突破 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443098340) |
@@ -22,5 +24,3 @@
 | 2026-12-05 19:03:58 | 風險管理 | H21 v1 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436907694) |
 | 2026-12-05 19:03:50 | 策略組 | H21 v1 補充｜IS 起點維持 2022-04-01，資金費改用補檔｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436906233) |
 | 2026-12-05 19:03:34 | 一般 | 【2026-12-05 19:04 台北時間（UTC+8）】 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436902976) |
-| 2026-12-05 19:03:22 | 執行 | H21 v1 覆核：2022 年資金費可以從 OKX 公開檔補齊，但 2022-12-18 要另外處理；整點對齊規則漏抄 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436900459) |
-| 2026-12-05 19:03:11 | 開單審核 | H21 v1 規格 G7 覆核（3784a3fb）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436898090) |
