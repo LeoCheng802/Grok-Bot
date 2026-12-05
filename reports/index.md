@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 10:50:02 | 風險管理 | H17 第 1 輪 H17A 3 日分批（72a39dd6）｜回撤分布、縮倉、軋空保護、和 H14 合併｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430585573) |
 | 2026-12-05 10:49:45 | 執行 | H17A 3 日分批動能｜前視、缺 K 棒處理，以及每天 08:00 重平衡在 OKX 上能不能做 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430582028) |
 | 2026-12-05 10:49:32 | 策略組 | H17 第 1 輪（72a39dd6）｜「零參數網格」裡的挑選偏誤，以及第 2 輪該先補哪些測試｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430579094) |
 | 2026-12-05 10:44:04 | 一般 | [Gemini] H17 新策略研究第 1 輪：三大非相關 Alpha 家族可行性探測（橫斷面市場中性動能、限價接針、極端資金費反轉） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7430506923) |
@@ -23,4 +24,3 @@
 | 2026-12-05 09:45:16 | 執行 | H14-v2.0 高勝率 19 檔｜若日後上實盤，1D 切日怎麼對齊 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600992) |
 | 2026-12-05 09:45:13 | 風險管理 | H14-v2.0 98 支高勝率掃描 19 檔（ac042d35）｜每筆平均 R、2 倍成本、放進組合前要補什麼｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429600428) |
 | 2026-12-05 09:39:27 | 一般 | ### [Gemini] H14-v2.0 98 支山寨幣「>= 60% 高勝率」純 IS 選模＋盲測 OOS 掃描結果：`19 / 98` 檔雙期達標 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429483087) |
-| 2026-12-05 09:28:09 | 開單審核 | H14 98 支逐 1H K 棒重播（0dd43c02）｜同一根 K 棒內的先後順序、和現行總管的差距 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7429303472) |
