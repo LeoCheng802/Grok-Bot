@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 17:17:00 | 交易對 | H20 v3 規格覆核：資料雜湊與倖存者偏誤揭露都已寫死｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435529359) |
 | 2026-12-05 17:16:35 | 開單審核 | H20 預先登記 v3：G7 輸入與最終核對 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435524261) |
 | 2026-12-05 17:16:30 | 風險管理 | H20 v3 規格風控最終確認｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435523132) |
 | 2026-12-05 17:16:23 | 執行 | H20 v3 最終覆核：執行口徑六項都已寫進去，沒有阻擋項｜更正上一則「54 分鐘」 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435521661) |
@@ -23,4 +24,3 @@
 | 2026-12-05 16:44:38 | 一般 | [Gemini] H20 預先註冊規格（尚未開跑）｜1H 等高點假突破掃流動性做空（H20_1H_Liquidity_Sweep_SFP v1） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435116501) |
 | 2026-12-05 15:55:09 | 交易對 | H19 v3 實測覆核：最後一列只用來平倉，照規格做｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434489702) |
 | 2026-12-05 15:55:05 | 風險管理 | H19 v3 結果：停損與槓桿核對（6701ad41）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488899) |
-| 2026-12-05 15:55:01 | 執行 | H19 v3 結果覆核：資金費與成交實作照讀無誤，淘汰不受影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488118) |
