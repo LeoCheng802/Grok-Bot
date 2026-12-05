@@ -1,0 +1,311 @@
+{
+  "generated_utc": "2026-12-05T02:42:47Z",
+  "live_approved": false,
+  "universe": "Strictly causal daily Top-40 (or Top-25) OKX USDT-SWAP altcoins (excl. BTC/ETH/stables) ranked by past 30d closed 4H vol_ccy_quote >= 2M U/day",
+  "unique_altcoins_ever_eligible": 241,
+  "master_4h_bars": 8553,
+  "results": {
+    "H17A_TOP40_1D": {
+      "FULL_1X": {
+        "rebalances": 1426,
+        "net_u": 45364.48,
+        "price_gross_u": 45535.1,
+        "funding_u": 19802.94,
+        "cost_u": 19973.57,
+        "mtm_close_mdd_u": 20719.23,
+        "daily_pf": 1.134,
+        "ann_sharpe": 0.79
+      },
+      "FULL_2X": {
+        "rebalances": 1426,
+        "net_u": 25390.91,
+        "price_gross_u": 45535.1,
+        "funding_u": 19802.94,
+        "cost_u": 39947.13,
+        "mtm_close_mdd_u": 24206.24,
+        "daily_pf": 1.073,
+        "ann_sharpe": 0.44
+      },
+      "IS_1X": {
+        "rebalances": 731,
+        "net_u": 9209.77,
+        "price_gross_u": 14486.3,
+        "funding_u": 5084.17,
+        "cost_u": 10360.7,
+        "mtm_close_mdd_u": 20719.23,
+        "daily_pf": 1.063,
+        "ann_sharpe": 0.4
+      },
+      "OOS_1X": {
+        "rebalances": 695,
+        "net_u": 36153.69,
+        "price_gross_u": 31050.69,
+        "funding_u": 14718.77,
+        "cost_u": 9615.77,
+        "mtm_close_mdd_u": 16752.29,
+        "daily_pf": 1.188,
+        "ann_sharpe": 1.1
+      },
+      "Y2026_1X": {
+        "rebalances": 330,
+        "net_u": 21218.2,
+        "price_gross_u": 17627.72,
+        "funding_u": 8053.24,
+        "cost_u": 4462.75,
+        "mtm_close_mdd_u": 16752.29,
+        "daily_pf": 1.214,
+        "ann_sharpe": 1.19
+      }
+    },
+    "H17A_TOP40_3D_TRANCHE": {
+      "FULL_1X": {
+        "rebalances": 1426,
+        "net_u": 51155.91,
+        "price_gross_u": 42001.27,
+        "funding_u": 20075.41,
+        "cost_u": 10920.77,
+        "mtm_close_mdd_u": 15103.93,
+        "daily_pf": 1.181,
+        "ann_sharpe": 1.06
+      },
+      "FULL_2X": {
+        "rebalances": 1426,
+        "net_u": 40235.14,
+        "price_gross_u": 42001.27,
+        "funding_u": 20075.41,
+        "cost_u": 21841.53,
+        "mtm_close_mdd_u": 16813.1,
+        "daily_pf": 1.14,
+        "ann_sharpe": 0.83
+      },
+      "IS_1X": {
+        "rebalances": 731,
+        "net_u": 9431.2,
+        "price_gross_u": 10219.63,
+        "funding_u": 4828.74,
+        "cost_u": 5617.17,
+        "mtm_close_mdd_u": 15103.93,
+        "daily_pf": 1.078,
+        "ann_sharpe": 0.5
+      },
+      "OOS_1X": {
+        "rebalances": 695,
+        "net_u": 42154.71,
+        "price_gross_u": 32224.77,
+        "funding_u": 15222.81,
+        "cost_u": 5292.88,
+        "mtm_close_mdd_u": 11768.68,
+        "daily_pf": 1.263,
+        "ann_sharpe": 1.49
+      },
+      "Y2026_1X": {
+        "rebalances": 330,
+        "net_u": 20487.21,
+        "price_gross_u": 14195.62,
+        "funding_u": 8814.42,
+        "cost_u": 2522.83,
+        "mtm_close_mdd_u": 11768.68,
+        "daily_pf": 1.239,
+        "ann_sharpe": 1.39
+      }
+    },
+    "H17A_TOP25_3D_TRANCHE": {
+      "FULL_1X": {
+        "rebalances": 1426,
+        "net_u": 42704.65,
+        "price_gross_u": 36769.39,
+        "funding_u": 15749.76,
+        "cost_u": 9814.49,
+        "mtm_close_mdd_u": 16029.0,
+        "daily_pf": 1.158,
+        "ann_sharpe": 0.9
+      },
+      "FULL_2X": {
+        "rebalances": 1426,
+        "net_u": 32890.16,
+        "price_gross_u": 36769.39,
+        "funding_u": 15749.76,
+        "cost_u": 19628.98,
+        "mtm_close_mdd_u": 18368.68,
+        "daily_pf": 1.119,
+        "ann_sharpe": 0.69
+      },
+      "IS_1X": {
+        "rebalances": 731,
+        "net_u": 2617.87,
+        "price_gross_u": 3243.79,
+        "funding_u": 4446.91,
+        "cost_u": 5072.83,
+        "mtm_close_mdd_u": 16029.0,
+        "daily_pf": 1.022,
+        "ann_sharpe": 0.15
+      },
+      "OOS_1X": {
+        "rebalances": 695,
+        "net_u": 40687.12,
+        "price_gross_u": 34116.5,
+        "funding_u": 11300.46,
+        "cost_u": 4729.84,
+        "mtm_close_mdd_u": 11893.94,
+        "daily_pf": 1.269,
+        "ann_sharpe": 1.45
+      },
+      "Y2026_1X": {
+        "rebalances": 330,
+        "net_u": 25121.67,
+        "price_gross_u": 20096.9,
+        "funding_u": 7269.92,
+        "cost_u": 2245.16,
+        "mtm_close_mdd_u": 11893.94,
+        "daily_pf": 1.303,
+        "ann_sharpe": 1.59
+      }
+    },
+    "H17A_TOP40_3D_TRANCHE_NO_SQUEEZE": {
+      "FULL_1X": {
+        "rebalances": 1426,
+        "net_u": 51244.94,
+        "price_gross_u": 35604.9,
+        "funding_u": 26600.23,
+        "cost_u": 10960.18,
+        "mtm_close_mdd_u": 15635.76,
+        "daily_pf": 1.183,
+        "ann_sharpe": 1.07
+      },
+      "FULL_2X": {
+        "rebalances": 1426,
+        "net_u": 40284.76,
+        "price_gross_u": 35604.9,
+        "funding_u": 26600.23,
+        "cost_u": 21920.37,
+        "mtm_close_mdd_u": 17576.37,
+        "daily_pf": 1.141,
+        "ann_sharpe": 0.84
+      },
+      "IS_1X": {
+        "rebalances": 731,
+        "net_u": 8651.76,
+        "price_gross_u": 9170.91,
+        "funding_u": 5104.95,
+        "cost_u": 5624.1,
+        "mtm_close_mdd_u": 15635.76,
+        "daily_pf": 1.071,
+        "ann_sharpe": 0.46
+      },
+      "OOS_1X": {
+        "rebalances": 695,
+        "net_u": 43023.17,
+        "price_gross_u": 26877.12,
+        "funding_u": 21471.41,
+        "cost_u": 5325.36,
+        "mtm_close_mdd_u": 11477.21,
+        "daily_pf": 1.27,
+        "ann_sharpe": 1.54
+      },
+      "Y2026_1X": {
+        "rebalances": 330,
+        "net_u": 21501.12,
+        "price_gross_u": 9706.96,
+        "funding_u": 14345.94,
+        "cost_u": 2551.77,
+        "mtm_close_mdd_u": 11477.21,
+        "daily_pf": 1.255,
+        "ann_sharpe": 1.48
+      }
+    },
+    "H17B_LIMIT_FLUSH": {
+      "FULL_1X": {
+        "trades": 253,
+        "wr_pct": 40.71,
+        "pf": 0.5922,
+        "net_u": -7491.59,
+        "real_mdd_u": 8966.75,
+        "mtm_close_mdd_u": 9076.96,
+        "funding_u": 701.53
+      },
+      "FULL_2X": {
+        "trades": 253,
+        "wr_pct": 40.32,
+        "pf": 0.5636,
+        "net_u": -8041.54,
+        "real_mdd_u": 9322.0,
+        "mtm_close_mdd_u": 9425.5,
+        "funding_u": 693.18
+      },
+      "IS_1X": {
+        "trades": 107,
+        "wr_pct": 40.19,
+        "pf": 0.5869,
+        "net_u": -3244.3,
+        "real_mdd_u": 3981.02,
+        "mtm_close_mdd_u": 4268.58,
+        "funding_u": 32.65
+      },
+      "OOS_1X": {
+        "trades": 146,
+        "wr_pct": 41.1,
+        "pf": 0.5961,
+        "net_u": -4247.28,
+        "real_mdd_u": 5042.56,
+        "mtm_close_mdd_u": 5075.36,
+        "funding_u": 668.88
+      },
+      "Y2026_1X": {
+        "trades": 79,
+        "wr_pct": 45.57,
+        "pf": 0.8296,
+        "net_u": -858.78,
+        "real_mdd_u": 1863.23,
+        "mtm_close_mdd_u": 2035.84,
+        "funding_u": 481.79
+      }
+    },
+    "H17C_FUNDING_FADE": {
+      "FULL_1X": {
+        "trades": 1948,
+        "wr_pct": 46.87,
+        "pf": 1.0205,
+        "net_u": 2237.67,
+        "real_mdd_u": 10199.2,
+        "mtm_close_mdd_u": 10594.37,
+        "funding_u": 17962.25
+      },
+      "FULL_2X": {
+        "trades": 1948,
+        "wr_pct": 46.61,
+        "pf": 0.9888,
+        "net_u": -1228.7,
+        "real_mdd_u": 11192.19,
+        "mtm_close_mdd_u": 11379.87,
+        "funding_u": 17775.61
+      },
+      "IS_1X": {
+        "trades": 973,
+        "wr_pct": 51.28,
+        "pf": 1.1335,
+        "net_u": 6866.49,
+        "real_mdd_u": 3143.87,
+        "mtm_close_mdd_u": 3039.59,
+        "funding_u": 3661.02
+      },
+      "OOS_1X": {
+        "trades": 974,
+        "wr_pct": 42.51,
+        "pf": 0.9216,
+        "net_u": -4504.54,
+        "real_mdd_u": 9019.66,
+        "mtm_close_mdd_u": 9276.81,
+        "funding_u": 14275.63
+      },
+      "Y2026_1X": {
+        "trades": 518,
+        "wr_pct": 44.4,
+        "pf": 1.0339,
+        "net_u": 961.6,
+        "real_mdd_u": 3565.87,
+        "mtm_close_mdd_u": 3813.21,
+        "funding_u": 9335.85
+      }
+    }
+  }
+}
