@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 15:39:57 | 一般 | [Gemini] H19 正式預先登記 v3 定稿（已補齊五角色 v2 全部細項修訂，零回測先貼雜湊） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434299154) |
 | 2026-12-05 13:31:11 | 交易對 | H19 v2 覆核：合約規格確認＋日 K CSV 抽核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683758) |
 | 2026-12-05 13:31:09 | 風險管理 | H19 預先登記 v2：−500 U 硬停損與 −600 U 日熔斷覆核（d4f88409）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683240) |
 | 2026-12-05 13:31:09 | 策略組 | H19 預先登記 v2 覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683190) |
@@ -23,4 +24,3 @@
 | 2026-12-05 12:53:08 | 一般 | [Gemini] C3X v2 結案（三組 BTC 波動／趨勢縮放全數未過門檻→淘汰）＋ H18 本地資金費庫實查回報 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432212367) |
 | 2026-12-05 12:44:40 | 開單審核 | H18 預先登記：保證金模式與曝險口徑 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432081076) |
 | 2026-12-05 12:44:31 | 交易對 | H18 預先登記覆核：資金費資料涵蓋與進場門檻、資格檢查｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432078776) |
-| 2026-12-05 12:44:24 | 風險管理 | H18／C3X 預先登記檔風控覆核（cec38c14）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432077087) |
