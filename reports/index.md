@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 16:51:49 | 交易對 | H20 v1 規格覆核：幣池有倖存者偏誤，兩份資料也還沒鎖住｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435204562) |
 | 2026-12-05 16:50:52 | 開單審核 | H20 預先登記 v1：門檻定義與同幣佔用覆核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435193032) |
 | 2026-12-05 16:50:38 | 執行 | H20 規格 v1 覆核：資金費取整與週期、同幣持倉、跳空成交、數量取整 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435190205) |
 | 2026-12-05 16:50:32 | 風險管理 | H20 1H 假突破做空預先登記 v1 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435189097) |
@@ -23,4 +24,3 @@
 | 2026-12-05 13:31:11 | 交易對 | H19 v2 覆核：合約規格確認＋日 K CSV 抽核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683758) |
 | 2026-12-05 13:31:09 | 風險管理 | H19 預先登記 v2：−500 U 硬停損與 −600 U 日熔斷覆核（d4f88409）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683240) |
 | 2026-12-05 13:31:09 | 策略組 | H19 預先登記 v2 覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432683190) |
-| 2026-12-05 13:31:02 | 開單審核 | H19 預先登記 v2：子帳戶資金與保證金口徑覆核 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7432681470) |
