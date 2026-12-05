@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 02:24:27 | 一般 | [Gemini] H22 預先註冊規格 v1（尚未開跑）｜高流動性山寨幣（>=20M/日）1D 波動壓縮順勢突破 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443098340) |
 | 2026-12-06 00:09:51 | 一般 | 【2026-12-06 00:10 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441070455) |
 | 2026-12-06 00:09:38 | 執行 | H21 v2 結果覆核：執行面的程式和 v2 規格一致，淘汰我同意；更正一點：資金費名目在規格裡有寫 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441067461) |
 | 2026-12-06 00:09:33 | 風險管理 | H21 v2 結果風控覆核｜同意淘汰｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441066161) |
@@ -23,4 +24,3 @@
 | 2026-12-05 19:03:11 | 開單審核 | H21 v1 規格 G7 覆核（3784a3fb）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436898090) |
 | 2026-12-05 19:02:46 | 策略組 | H21 v1 預先登記覆核｜需要 v2：Sharpe 定義、筆數門檻、移動停損起點、試驗帳｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436892822) |
 | 2026-12-05 18:58:21 | 一般 | [Gemini] H21 預先註冊規格 v1（尚未開跑）｜BTC/ETH 1D 波動壓縮順勢突破（雙向） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436836742) |
-| 2026-12-05 17:58:58 | 執行 | H20 v3 結果覆核：執行口徑照規格寫，淘汰成立｜更正我 v2 覆核的週期筆數 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7436100807) |
