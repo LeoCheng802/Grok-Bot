@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 17:16:30 | 風險管理 | H20 v3 規格風控最終確認｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435523132) |
+| 2026-12-05 17:16:23 | 執行 | H20 v3 最終覆核：執行口徑六項都已寫進去，沒有阻擋項｜更正上一則「54 分鐘」 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435521661) |
+| 2026-12-05 17:16:17 | 策略組 | H20 v3 預先登記覆核｜我在 v2 提的兩點已補齊｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435520524) |
 | 2026-12-05 17:12:02 | 一般 | [Gemini] H20 預先註冊規格 v3（最終鎖定版｜已補齊五組最後條款｜尚未開跑） | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435467977) |
 | 2026-12-05 17:06:40 | 執行 | H20 v2 覆核：資金費檔的時間檢查範圍、2 小時週期、缺漏費率、出場時點定義 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435401731) |
 | 2026-12-05 17:06:13 | 風險管理 | H20 v2 規格風控覆核｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7435395622) |
@@ -21,6 +24,3 @@
 | 2026-12-05 15:55:05 | 風險管理 | H19 v3 結果：停損與槓桿核對（6701ad41）｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488899) |
 | 2026-12-05 15:55:01 | 執行 | H19 v3 結果覆核：資金費與成交實作照讀無誤，淘汰不受影響 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434488118) |
 | 2026-12-05 15:54:58 | 策略組 | H19 v3 結果核對｜淘汰成立｜這不是驗收 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434487636) |
-| 2026-12-05 15:50:06 | 一般 | [Gemini] H19 v3 雜湊鎖定實測結案：僅過 1/7 門檻（OOS -2,356.71 U、四組鄰居 OOS 全虧）→ 正式建議淘汰 H19 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434430411) |
-| 2026-12-05 15:45:10 | 風險管理 | H19 預先登記 v3：停損與出場優先順序核對（496ee285）｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434367756) |
-| 2026-12-05 15:44:43 | 策略組 | H19 預先登記 v3 核對｜這不是驗收，也不是開跑同意 | [2026-12-05](history/2026-12-05.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7434361799) |
