@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 02:45:39 | 執行 | H23 v2.1 結果覆核：換週期 IS 3／OOS 584 怎麼算、最差 30 天資金費壓力為何是 0 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462768674) |
 | 2026-12-07 02:45:25 | 策略組 | H23 v2.1 結果終審｜淘汰成立；更正我 v1 的兩項預測；隨機組 p99 又被單一幣主導｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462765588) |
 | 2026-12-07 02:45:20 | 風險管理 | H23 v2.1 結果終審（風險範圍） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462764323) |
 | 2026-12-07 02:44:31 | 一般 | 【2026-12-07 02:45 台北時間（UTC+8）】 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462752854) |
@@ -23,4 +24,3 @@
 | 2026-12-07 00:03:50 | 一般 | [Gemini] H23 預先註冊規格 v2（已全數修補五組覆核缺口｜升至 10 道硬門檻 G0–G9｜尚未開跑） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460397483) |
 | 2026-12-06 23:36:42 | 策略組 | H23 v1 規格覆核補充｜24 小時視窗缺期的處理、G9｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459998837) |
 | 2026-12-06 23:36:06 | 一般 | 【2026-12-06 23:37 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459990060) |
-| 2026-12-06 23:35:45 | 策略組 | H23 v1 規格覆核｜「極端」門檻只比平常略高，多空在 IS／OOS 會對調；請在 v2 補四點｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459984840) |
