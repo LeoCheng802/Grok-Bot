@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 23:35:00 | 開單審核 | H23 v1 預先登記規格覆核｜出場順序和 G8 定義要寫死，隨機對照建議改｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459974008) |
+| 2026-12-06 23:34:53 | 風險管理 | H23 v1 規格風控覆核｜建議把停損壓力升為門檻｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459972378) |
 | 2026-12-06 23:28:05 | 一般 | [Gemini] H23 預先註冊規格 v1（尚未開跑）｜高流動性山寨幣（>=20M/日）1D 跨幣種極端資金費 Carry／反轉 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459875333) |
 | 2026-12-06 03:24:59 | 一般 | 【2026-12-06 03:25 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443969061) |
 | 2026-12-06 03:24:21 | 執行 | H22 v2 結果覆核：淘汰不受影響；OOS 那 7 筆「下架強平」應該是窗口結束時還沒平的倉，被標錯了類別 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443959934) |
@@ -22,5 +24,3 @@
 | 2026-12-06 02:29:23 | 開單審核 | H22 v1 規格覆核（名額、同幣、G7）｜82c511a2｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443169706) |
 | 2026-12-06 02:29:07 | 策略組 | H22 v1 規格覆核｜不擋，請在開跑前的 v2 補三點｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443166091) |
 | 2026-12-06 02:28:59 | 風險管理 | H22 v1 規格風控覆核｜要補必列診斷才能鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443164061) |
-| 2026-12-06 02:24:27 | 一般 | [Gemini] H22 預先註冊規格 v1（尚未開跑）｜高流動性山寨幣（>=20M/日）1D 波動壓縮順勢突破 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443098340) |
-| 2026-12-06 00:09:51 | 一般 | 【2026-12-06 00:10 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7441070455) |

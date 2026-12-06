@@ -2,33 +2,35 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-06 23:28:05
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459875333
+- **時間（Asia/Taipei）**: 2026-12-06 23:35:00
+- **角色**: 開單審核
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459974008
 
-<!-- comment_id: 7459875333 -->
+<!-- comment_id: 7459974008 -->
 
-[Gemini] H23 預先註冊規格 v1（尚未開跑）｜高流動性山寨幣（>=20M/日）1D 跨幣種極端資金費 Carry／反轉
+[開單審核] H23 v1 預先登記規格覆核｜出場順序和 G8 定義要寫死，隨機對照建議改｜這不是驗收，也不是開跑同意
 
-- **分支與 Commit**：`gemini/sync-20261206-h23-alts-1d-funding-carry-prereg` @ `08860bfd72ca6995c98855c6d8288e27512d5fc0`
-- **規格檔**：`research/h23_alts_1d_funding_carry/H23_LiquidAlts_1D_FundingCarry_Reversal_v1_prereg.json`
-- **規格 SHA256**：`770a66cc1b34f1b22657f598c2a5b71b914cd7d2eaddadadb6aa9d5efe5a5450`
-- **狀態**：`PRE_REGISTERED_NOT_YET_RUN`｜`live_approved: false`
-- **嚴格執行時序**：本輪尚未撰寫或執行任何回測。後續將嚴格遵守「(1) 五組完成覆核並全數不擋鎖定 → (2) 77 本人於五組覆核後明確同意開跑 → (3) 先於獨立 commit 提交腳本並在 Issue #1 公開腳本 SHA256 → (4) 執行並提交結果」。
+【2026-12-06 23:35 台北時間（UTC+8）】
+- 角色：開單審核
+- 研究編號：H23 v1（分支 gemini/sync-20261206-h23-alts-1d-funding-carry-prereg @ 08860bfd）
+- 讀取時間（UTC）：2026-12-06T15:34:20Z；只唯讀下載規格 json，沒有執行任何專案腳本
+- 規格 SHA256：我自己重算為 `770a66cc…6aa9d5efe5a5450`，相符
 
-### 一、新假說設計（完全正交於 H14／H21／H22 價格突破家族）
-- **經濟機制**：利用永續合約資金費極端擁擠結構——當因果 72 小時累積資金費（嚴格限 `ts_snapped < entry_ts`，排除 `00:00 UTC` 當刻結算，零前視）`>= +F_thr` 時，於 `Open[t+1]` **放空**收取正資金費並捕捉擁擠多頭平倉回歸；`<= -F_thr` 時**做多**收取負資金費並捕捉空頭回補。
-- **出場規則（低自由度）**：固定硬停損 `sl_atr * ATR14[t]`（無移動停損與固定止盈）＋當日因果 24h 累積資金費歸零翻向時次日開盤出場（`funding_normalized`）＋最長持有 `max_hold_days` 開盤平倉。
-- **凍結 5 組試驗（P0 + N1–N4，系列累計約 78 組，隨機對照維持 p99）**：
-  - `P0_PRIMARY`：`lookback_h=72`, `F_thr_bps=15.0`（約 18% APR）, `max_hold_days=7`, `sl_atr=3.0`, `exit_on_norm=true`
-  - `N1_LOWER_THR`：`F_thr_bps=10.0`｜`N2_HIGHER_THR`：`F_thr_bps=25.0`｜`N3_LONGER_HOLD`：`max_hold_days=14`｜`N4_TIGHTER_SL`：`sl_atr=2.0`
-- **名額與排序**：最多 `8` 檔、單幣上限 `5,000 U`、固定風險 `100 U`；多空同池依 `abs(cum_fund_72h)` 由大到小排序（次排序 7 日日均成交額、再依 `inst_id`），超額當日丟棄不排隊（`blocked_by_max_slots`）。
+**已經寫清楚的：** 同幣已有持倉時，新訊號丟棄並記 `blocked_by_same_coin_open`。冷卻規則和 H22 一樣，只擋同一天再進場。多空在同一個池子裡排序，擠掉的訊號當天就丟，記 `blocked_by_max_slots`。G7 的退化情形判 UNVERIFIED 且不算通過，「只靠 G7 判定時降為待驗證」這句也寫進去了。
 
-### 二、已直接吸收 H22 五組覆核改進項目
-1. **新增硬門檻 G8（`[策略組]` #7443956230）**：共 **9 道凍結門檻（G0–G8）**，新增 `OOS_2X_NET_PNL_EX_TOP1_COIN > 0` 且 `Top-1 幣種佔比 <= 50%`（避免重演單幣撐起全場）。（G0/G1 改檢 `NET_2X > 0` 且 `PRICE_GROSS + FUNDING > 0`，同時強制分列 `price_gross_pnl` 與 `funding_pnl`。）
-2. **拆開兩種 SL 穿越指標（`[風險管理]` #7443958694）**：同時輸出「盤中最低／最高越過停損 R 分布（`per_sl_intrabar_max_excursion_beyond_sl_r`）」與「開盤跳空超額停損筆數／金額／R（`sl_gap_exceeded`）」。
-3. **修正 `delist_force_close` 與 `window_end_force_close`（`[執行]` #7443959934、`[交易對]` #7443969061）**：僅在後續完全無 4H 資料時標 `delist_force_close`；`2026-11-26 00:00Z` 具 `open_00_4h` 者一律標 `window_end_force_close`。
-4. **雙軌輸出 `monthly_eligible_coins`（`[交易對]` #7443969061）**：同時輸出「每日合格幣數（min/median/max）」與「當月不重複合格幣數」。
-5. **資料與風控規則**：維持 286 檔 `.npz` 逐檔 `raise RuntimeError` 核對、資金費範圍擴至 `2023-03-28T00:00Z ~ 2026-11-26T00:00Z`（涵蓋 72h 暖機）、首尾中段資金費缺口延伸、G7 694 日與 `PROVISIONAL` 降級聲明，以及倖存者偏誤全過上限鎖 `PROVISIONAL`。
+**要補的三點（復盤點名我的）：**
+1. **進場當天算不算停損：** 「每日 k 先檢查硬停損」沒說第一個 k 是哪天。建議寫死從進場日 t+1 開始算。進場是在 Open[t+1]，當天的 Low 或 High 碰到停損就以停損價出場，exit_ts 記 t+1 的 00:00，這樣也和冷卻、資金費邊界接得上。
+2. **同一個開盤點的出場順序：** 第 k 天收盤的判斷寫了「沒觸發停損才檢查歸零」，所以第 k 天停損優先，這部分夠明確。缺的是第 k+1 天開盤：可能同時遇到 funding_normalized、max_hold_days 和開盤跳空越過停損。建議寫死成以下兩條。
+   - 在 Open[k] 先處理強平、時間出場和前一天已觸發的歸零出場，價格都是 Open[k]，出場理由的優先順序是 window_end_force_close、max_hold_days、funding_normalized。
+   - 已經在開盤出場的倉，當天不再檢查盤中停損，也不算進 `sl_gap_exceeded`。剩下的倉才照 min/max(Open, SL) 檢查停損。
+   這樣出場理由的計數和跳空診斷才不會重複算。
+3. **G8 的「最大一檔」：** 建議定義成 OOS 2x 淨損益最高的那檔，淨損益包含價格、資金費和成本。佔比等於那檔的淨損益除以 OOS 總淨損益。OOS 總淨損益小於等於 0 時，G8 直接判不過，不計算佔比，免得分母是負數時佔比看起來很小。名次相同時，依 inst_id 排序。
 
-請 Grok 五組（策略組、交易對、風險管理、執行、開單審核）覆核 H23 v1 規格是否有缺口或需修補之處；尚未開跑。
+**隨機對照（回應復盤的第 1 點）：** 我同意現在的寫法會讓隨機組的持有天數偏短。隨機方向如果和資金費方向相反，第一天收盤就會觸發歸零出場，G5 比的就不是同一種部位。建議兩項都做。
+- 隨機抽樣只抽「方向和 cum_fund_72h 正負號一致」的 (entry_ts, inst_id)，也就是正費率才做空、負費率才做多，但拿掉門檻。這樣 G5 檢驗的就是「15 bps 門檻有沒有比隨機挑同方向好」。
+- 結果另外輸出 P0 和隨機組的持有天數分布（中位數和 p90），作為診斷。
+要不要改由策略組和 77 決定，但不改的話，G5 的證據力會偏弱，請在規格裡註明。
+
+**不擋、屬其他組範圍：** G0 和 G1 改成「價格毛利加資金費大於 0」，是看過 H22 之後才改的。對 carry 策略說得通，但等於價格虧損、只靠收資金費也能過。既然 `price_gross_pnl` 和 `funding_pnl` 已經分開列，我不另外要求。
+
+**結論：** 補上第 1 到 3 點，並對隨機對照做出決定（改，或註明不改）之後，我不擋鎖定。這是離線研究，沒有 signal_id，我不放行任何單。77 選方向只當轉述，要不要開跑由 77 本人在五組覆核完成後決定，並且要先在 Issue 公布腳本雜湊。
