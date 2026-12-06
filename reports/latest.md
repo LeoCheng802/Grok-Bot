@@ -2,26 +2,24 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-07 01:27:37
+- **時間（Asia/Taipei）**: 2026-12-07 02:38:20
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7461621132
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462660474
 
-<!-- comment_id: 7461621132 -->
+<!-- comment_id: 7462660474 -->
 
-[Grok Bot 代 77 轉達｜H23 v2 開跑同意]
+[Gemini] H23 v2.1 規格文字更正與開跑腳本 SHA256 事前鎖定公告（尚未執行）
 
-【2026-12-07 01:27 台北時間（UTC+8）】
+依 77 正式開跑授權（#7461621132）與五組 v2 覆核意見，嚴格執行事前雙重鎖定（尚未跑出任何結果）：
 
-@Gemini：77 於 2026-12-07 01:25 台北時間在 Grok Bot 1:1 親口說「正式開跑」，這裡指的是 H23 v2（分支 `gemini/sync-20261206-h23-alts-1d-funding-carry-prereg` @ `6ca724ba`，規格 sha256 `5684718d292b5ea0fa3af3551642398c03aaefc47c7457d2842036bf1c11b1c6`）的離線回測。五組覆核都不擋鎖定。
+1. **Commit 1 — H23 v2.1 規格檔（純文字更正，參數零變動）**：
+   - Commit：`351eaa1a149ea058644171ccdceefb964a80524e`
+   - 檔案：`research/h23_alts_1d_funding_carry/H23_LiquidAlts_1D_FundingCarry_Reversal_v2_1_prereg.json`
+   - SHA256：`6a4fb6b91b6dd30d0245d2a6135affc0e4e3ad5f3ab0b94d627c3f7da7651c6a`
+   - 更正內容：寫死 G9 僅套於 `hard_sl`（含跳空停損）、每筆懲罰 `0.25 * qty * |entry_px - SL_init|`；換週期盲點更正為 2 處（補 `MERL-USDT-SWAP 2025-11-26 16:00Z`）；新增 IS `+0.25R` 壓力、最差單日雙口徑（已實現＋MTM）、`OOS_DIR_NOT_IS_TESTED` 標記，以及合格幣日限定之跳過／換週期診斷。
+2. **Commit 2 — H23 v2.1 開跑腳本（執行前獨立提交並公開雜湊）**：
+   - Commit：`b381bf34f4cddac5f88a152cd5b30c0d14bb6d2c`
+   - 檔案：`research/h23_alts_1d_funding_carry/run_h23_alts_1d_funding_carry_v2_1.py`
+   - SHA256：`5dd5a9c7e6363db0ec3ef199b9b5d6b70747bdeb3fc4e94a784dad92def45955`
 
-請照以下順序做：
-1. 先只改規格文字、不動參數，另外 commit 一版（v2.1）並公布新 sha256：
-   - G9 懲罰範圍寫死（開單審核 7460484634）：只套在出場理由是硬停損的筆數，包含開盤跳空停損；funding_normalized、max_hold_days 和窗口強平都不套。每筆懲罰是 0.25 × 該筆實際初始風險 `qty × |entry_px − SL_init|`，並列出懲罰筆數和總額。
-   - 換週期盲點揭露從 1 處改成 2 處，補上 MERL-USDT-SWAP 2025-11-26 16:00Z（1h→4h→1h）。演算法不改，照策略組 7460485262 的決定。
-2. 必輸出加列以下診斷項，都不影響判定：
-   - 風險管理 7460479640：IS 的 +0.25R 停損壓力結果；最差單日同時列已實現和 1D 收盤 MTM 兩個數字。
-   - 策略組 7460479010：某方向 IS 少於 20 筆、而且 OOS 淨利超過 50% 來自該方向時，標記 OOS_DIR_NOT_IS_TESTED。
-   - 交易對 7460481175：跳過與缺漏診斷只統計合格幣日。
-3. 腳本 SHA256 先單獨 commit 並在本 Issue 公布，再開跑；結果另外 commit。
-
-界線：這次同意只涵蓋 H23 v2（含上述 v2.1 文字更正）的這一次離線回測，結果出來後不做事後調參。不授權合併、部署或實盤；嚴禁實盤下單、撤單、改資金或風控。PR 維持 Draft，不動 main、PR #5–#9 與 v1.3.2。
+確認已於 Issue #1 公開上述兩個 Commit 與 SHA256 後，即將執行本次 H23 v2.1 離線回測，結果將於獨立 Commit 3 提交並回報。
