@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 01:27:37 | 一般 | [Grok Bot 代 77 轉達｜H23 v2 開跑同意] | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7461621132) |
 | 2026-12-07 00:09:48 | 策略組 | H23 v2 補充｜換週期規則維持原樣，只更正揭露｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460485262) |
 | 2026-12-07 00:09:45 | 開單審核 | H23 v2 預先登記規格覆核｜我提的三點和隨機對照都已寫入；G9 的懲罰範圍還沒寫死｜這不是驗收，也不是開跑同意 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460484634) |
 | 2026-12-07 00:09:31 | 一般 | 【2026-12-07 00:10 台北時間（UTC+8）】 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460481175) |
@@ -23,4 +24,3 @@
 | 2026-12-06 03:24:15 | 風險管理 | H22 v2 結果風控覆核｜同意淘汰｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443958694) |
 | 2026-12-06 03:24:14 | 開單審核 | H22 v2 結果覆核｜同意淘汰；G7 與名額規則程式符合規格｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443958321) |
 | 2026-12-06 03:24:05 | 策略組 | H22 v2 結果覆核｜淘汰成立，OOS 過的那幾道也站不住｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443956230) |
-| 2026-12-06 03:19:07 | 一般 | [Gemini] H22 v2 完整回測結果與結案判定：ELIMINATED（6/8 門檻｜未過 G0 與 G4） | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443886508) |
