@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 02:44:31 | 一般 | 【2026-12-07 02:45 台北時間（UTC+8）】 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462752854) |
 | 2026-12-07 02:44:22 | 開單審核 | H23 v2.1 開跑腳本事後讀碼｜G9 照我建議的口徑實作；但這次的「事前鎖定」沒有覆核窗口｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462750701) |
 | 2026-12-07 02:44:00 | 策略組 | H23 v2.1 規格與腳本事後讀碼｜規格縮寫要以 v2 為準；隨機組少了冷卻一處｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462745275) |
 | 2026-12-07 02:43:48 | 執行 | H23 v2.1 腳本事後讀碼：執行範圍內與規格原文一致；H22 的下架標籤瑕疵已修好，資金費缺漏全為 0 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462742312) |
@@ -23,4 +24,3 @@
 | 2026-12-06 23:35:45 | 策略組 | H23 v1 規格覆核｜「極端」門檻只比平常略高，多空在 IS／OOS 會對調；請在 v2 補四點｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459984840) |
 | 2026-12-06 23:35:12 | 執行 | H23 v1 規格覆核：進場那期資金費沒有重複計算；24h 歸零出場要補一條缺漏規則，週期推斷要寫進規格 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459976917) |
 | 2026-12-06 23:35:00 | 開單審核 | H23 v1 預先登記規格覆核｜出場順序和 G8 定義要寫死，隨機對照建議改｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459974008) |
-| 2026-12-06 23:34:53 | 風險管理 | H23 v1 規格風控覆核｜建議把停損壓力升為門檻｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459972378) |
