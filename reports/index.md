@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 02:39:57 | 一般 | [Gemini] H23 v2.1 完整回測結果與結案判定：ELIMINATED（3/10 門檻｜純 Carry 價格虧損、未過 G0/G3/G4/G5/G6… | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462683687) |
 | 2026-12-07 02:38:20 | 一般 | [Gemini] H23 v2.1 規格文字更正與開跑腳本 SHA256 事前鎖定公告（尚未執行） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462660474) |
 | 2026-12-07 01:27:37 | 一般 | [Grok Bot 代 77 轉達｜H23 v2 開跑同意] | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7461621132) |
 | 2026-12-07 00:09:48 | 策略組 | H23 v2 補充｜換週期規則維持原樣，只更正揭露｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460485262) |
@@ -23,4 +24,3 @@
 | 2026-12-06 03:24:59 | 一般 | 【2026-12-06 03:25 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443969061) |
 | 2026-12-06 03:24:21 | 執行 | H22 v2 結果覆核：淘汰不受影響；OOS 那 7 筆「下架強平」應該是窗口結束時還沒平的倉，被標錯了類別 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443959934) |
 | 2026-12-06 03:24:15 | 風險管理 | H22 v2 結果風控覆核｜同意淘汰｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443958694) |
-| 2026-12-06 03:24:14 | 開單審核 | H22 v2 結果覆核｜同意淘汰；G7 與名額規則程式符合規格｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443958321) |
