@@ -1,0 +1,1095 @@
+{
+  "research_id": "H23_LiquidAlts_1D_FundingCarry_Reversal",
+  "version": "v2.1",
+  "executed_utc": "2026-12-06T18:38:52Z",
+  "runtime_seconds": 21.48,
+  "live_approved": false,
+  "verdict": "ELIMINATED",
+  "gates_passed_count": 3,
+  "gates_total": 10,
+  "data_invalid_missing_funding": false,
+  "frozen_gates_evaluation": {
+    "G0_IS_NET_TOTAL_GROSS_AND_TRADES": false,
+    "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": true,
+    "G2_OOS_TRADE_COUNT": true,
+    "G3_OOS_PF_AND_SHARPE": false,
+    "G4_OOS_1D_CLOSE_MTM_MDD": false,
+    "G5_BEAT_SAME_SIGN_RANDOM_MC100_P99": false,
+    "G6_NEIGHBOR_ROBUSTNESS": false,
+    "G7_H14_ORTHOGONALITY": true,
+    "G8_SINGLE_COIN_CONCENTRATION": false,
+    "G9_OOS_SL_PLUS_0_25R_STRESS": false
+  },
+  "neighbors_passed_count": 1,
+  "special_flags": {
+    "PURE_CARRY_NEGATIVE_PRICE_GROSS": true,
+    "OOS_DIR_NOT_IS_TESTED": false
+  },
+  "survivorship_bias_and_g7_provisional_notice": "ex_usdc_286 存在徹底倖存者偏誤（已下架幣=0，IS 早期偏誤更強），且 G7 輸入僅核對至總數 142,767.51 U；若其餘 9 道門檻全過、僅靠 G7 判定時亦降為待驗證（PROVISIONAL），絕不可直接升格實盤。",
+  "neighbor_coverage_note": "鄰居 N1–N4 僅改動 F_thr_bps、max_hold_days、sl_atr，未涵蓋 lookback_h、exit_on_norm 與 vol_min。",
+  "verified_input_hashes": {
+    "spec_v2_1_sha256": "6a4fb6b91b6dd30d0245d2a6135affc0e4e3ad5f3ab0b94d627c3f7da7651c6a",
+    "npz_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+    "verified_npz_file_count": 286,
+    "vol4h_db_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+    "funding_db_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+    "h14_csv_sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+    "okx_specs_snapshot_sha256": "fa6565506823f72bf999eb146e2e8a28d50713ccc01dafef9ebbbaa5d3037842",
+    "runner_script_sha256": "5dd5a9c7e6363db0ec3ef199b9b5d6b70747bdeb3fc4e94a784dad92def45955"
+  },
+  "funding_audit": {
+    "rows_checked_in_range": 960245,
+    "unique_inst_ids_in_range": 286,
+    "max_ts_raw_skew_ms": 45000,
+    "whitelist_exceptions_used": 0,
+    "known_cadence_blind_spots": [
+      "CNPY-USDT-SWAP 2026-09-15T12:00:00Z (2h->4h->2h)",
+      "MERL-USDT-SWAP 2025-11-26T16:00:00Z (1h->4h->1h)"
+    ]
+  },
+  "monthly_eligible_coins": {
+    "2023-04": {
+      "daily_min": 19,
+      "daily_median": 20.5,
+      "daily_max": 26,
+      "monthly_unique_eligible_coins": 33
+    },
+    "2023-05": {
+      "daily_min": 14,
+      "daily_median": 18.0,
+      "daily_max": 23,
+      "monthly_unique_eligible_coins": 30
+    },
+    "2023-06": {
+      "daily_min": 14,
+      "daily_median": 24.0,
+      "daily_max": 30,
+      "monthly_unique_eligible_coins": 39
+    },
+    "2023-07": {
+      "daily_min": 20,
+      "daily_median": 28.0,
+      "daily_max": 34,
+      "monthly_unique_eligible_coins": 43
+    },
+    "2023-08": {
+      "daily_min": 22,
+      "daily_median": 28.0,
+      "daily_max": 32,
+      "monthly_unique_eligible_coins": 38
+    },
+    "2023-09": {
+      "daily_min": 20,
+      "daily_median": 24.0,
+      "daily_max": 28,
+      "monthly_unique_eligible_coins": 38
+    },
+    "2023-10": {
+      "daily_min": 21,
+      "daily_median": 26.0,
+      "daily_max": 42,
+      "monthly_unique_eligible_coins": 45
+    },
+    "2023-11": {
+      "daily_min": 38,
+      "daily_median": 43.5,
+      "daily_max": 53,
+      "monthly_unique_eligible_coins": 60
+    },
+    "2023-12": {
+      "daily_min": 38,
+      "daily_median": 47.0,
+      "daily_max": 55,
+      "monthly_unique_eligible_coins": 60
+    },
+    "2024-01": {
+      "daily_min": 35,
+      "daily_median": 44.0,
+      "daily_max": 53,
+      "monthly_unique_eligible_coins": 66
+    },
+    "2024-02": {
+      "daily_min": 33,
+      "daily_median": 38.0,
+      "daily_max": 58,
+      "monthly_unique_eligible_coins": 64
+    },
+    "2024-03": {
+      "daily_min": 53,
+      "daily_median": 68.0,
+      "daily_max": 80,
+      "monthly_unique_eligible_coins": 83
+    },
+    "2024-04": {
+      "daily_min": 45,
+      "daily_median": 53.0,
+      "daily_max": 75,
+      "monthly_unique_eligible_coins": 77
+    },
+    "2024-05": {
+      "daily_min": 45,
+      "daily_median": 50.0,
+      "daily_max": 57,
+      "monthly_unique_eligible_coins": 72
+    },
+    "2024-06": {
+      "daily_min": 41,
+      "daily_median": 50.0,
+      "daily_max": 56,
+      "monthly_unique_eligible_coins": 63
+    },
+    "2024-07": {
+      "daily_min": 38,
+      "daily_median": 46.0,
+      "daily_max": 52,
+      "monthly_unique_eligible_coins": 60
+    },
+    "2024-08": {
+      "daily_min": 34,
+      "daily_median": 44.0,
+      "daily_max": 58,
+      "monthly_unique_eligible_coins": 68
+    },
+    "2024-09": {
+      "daily_min": 32,
+      "daily_median": 38.5,
+      "daily_max": 58,
+      "monthly_unique_eligible_coins": 66
+    },
+    "2024-10": {
+      "daily_min": 41,
+      "daily_median": 49.0,
+      "daily_max": 61,
+      "monthly_unique_eligible_coins": 68
+    },
+    "2024-11": {
+      "daily_min": 44,
+      "daily_median": 73.0,
+      "daily_max": 90,
+      "monthly_unique_eligible_coins": 99
+    },
+    "2024-12": {
+      "daily_min": 49,
+      "daily_median": 86.0,
+      "daily_max": 102,
+      "monthly_unique_eligible_coins": 110
+    },
+    "2025-01": {
+      "daily_min": 47,
+      "daily_median": 54.0,
+      "daily_max": 70,
+      "monthly_unique_eligible_coins": 79
+    },
+    "2025-02": {
+      "daily_min": 44,
+      "daily_median": 49.0,
+      "daily_max": 66,
+      "monthly_unique_eligible_coins": 74
+    },
+    "2025-03": {
+      "daily_min": 39,
+      "daily_median": 43.0,
+      "daily_max": 52,
+      "monthly_unique_eligible_coins": 71
+    },
+    "2025-04": {
+      "daily_min": 40,
+      "daily_median": 48.5,
+      "daily_max": 54,
+      "monthly_unique_eligible_coins": 76
+    },
+    "2025-05": {
+      "daily_min": 35,
+      "daily_median": 52.0,
+      "daily_max": 61,
+      "monthly_unique_eligible_coins": 73
+    },
+    "2025-06": {
+      "daily_min": 45,
+      "daily_median": 50.0,
+      "daily_max": 53,
+      "monthly_unique_eligible_coins": 66
+    },
+    "2025-07": {
+      "daily_min": 40,
+      "daily_median": 56.0,
+      "daily_max": 73,
+      "monthly_unique_eligible_coins": 84
+    },
+    "2025-08": {
+      "daily_min": 45,
+      "daily_median": 55.0,
+      "daily_max": 65,
+      "monthly_unique_eligible_coins": 81
+    },
+    "2025-09": {
+      "daily_min": 42,
+      "daily_median": 56.0,
+      "daily_max": 61,
+      "monthly_unique_eligible_coins": 87
+    },
+    "2025-10": {
+      "daily_min": 49,
+      "daily_median": 57.0,
+      "daily_max": 73,
+      "monthly_unique_eligible_coins": 93
+    },
+    "2025-11": {
+      "daily_min": 40,
+      "daily_median": 55.0,
+      "daily_max": 60,
+      "monthly_unique_eligible_coins": 83
+    },
+    "2025-12": {
+      "daily_min": 30,
+      "daily_median": 38.0,
+      "daily_max": 45,
+      "monthly_unique_eligible_coins": 63
+    },
+    "2026-01": {
+      "daily_min": 32,
+      "daily_median": 38.0,
+      "daily_max": 48,
+      "monthly_unique_eligible_coins": 71
+    },
+    "2026-02": {
+      "daily_min": 36,
+      "daily_median": 41.0,
+      "daily_max": 53,
+      "monthly_unique_eligible_coins": 77
+    },
+    "2026-03": {
+      "daily_min": 31,
+      "daily_median": 40.0,
+      "daily_max": 43,
+      "monthly_unique_eligible_coins": 72
+    },
+    "2026-04": {
+      "daily_min": 29,
+      "daily_median": 38.0,
+      "daily_max": 49,
+      "monthly_unique_eligible_coins": 70
+    },
+    "2026-05": {
+      "daily_min": 30,
+      "daily_median": 38.0,
+      "daily_max": 43,
+      "monthly_unique_eligible_coins": 70
+    },
+    "2026-06": {
+      "daily_min": 33,
+      "daily_median": 37.0,
+      "daily_max": 45,
+      "monthly_unique_eligible_coins": 63
+    },
+    "2026-07": {
+      "daily_min": 28,
+      "daily_median": 32.0,
+      "daily_max": 36,
+      "monthly_unique_eligible_coins": 60
+    },
+    "2026-08": {
+      "daily_min": 23,
+      "daily_median": 31.0,
+      "daily_max": 44,
+      "monthly_unique_eligible_coins": 64
+    },
+    "2026-09": {
+      "daily_min": 30,
+      "daily_median": 35.0,
+      "daily_max": 46,
+      "monthly_unique_eligible_coins": 63
+    },
+    "2026-10": {
+      "daily_min": 31,
+      "daily_median": 40.0,
+      "daily_max": 48,
+      "monthly_unique_eligible_coins": 74
+    },
+    "2026-11": {
+      "daily_min": 28,
+      "daily_median": 31.0,
+      "daily_max": 35,
+      "monthly_unique_eligible_coins": 48
+    }
+  },
+  "trials": {
+    "P0_PRIMARY": {
+      "params": {
+        "id": "P0_PRIMARY",
+        "lookback_h": 72,
+        "F_thr_bps": 15.0,
+        "max_hold_days": 7,
+        "sl_atr": 3.0,
+        "exit_on_norm": true
+      },
+      "IS": {
+        "trades": 686,
+        "long_trades": 326,
+        "short_trades": 360,
+        "price_gross_pnl_usdt": -1125.0749,
+        "funding_pnl_usdt": 1707.9392,
+        "total_gross_pnl_usdt": 582.8643,
+        "cost_1x_usdt": 435.9764,
+        "cost_2x_usdt": 871.9529,
+        "net_1x_usdt": 146.8879,
+        "net_2x_usdt": -289.0885,
+        "pf_1x": 1.0115,
+        "pf_2x": 0.9778,
+        "win_rate_2x": 0.4781,
+        "annualized_daily_sharpe_2x": -0.1051,
+        "mdd_1d_close_mtm_2x_usdt": 2876.3464,
+        "hard_sl_penalty_count": 61,
+        "sl_plus_0_25R_penalty_usdt": 1525.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -1814.0885,
+        "top1_coin": "TRB-USDT-SWAP",
+        "top1_net_2x_usdt": 562.6438,
+        "net_2x_ex_top1_coin_usdt": -851.7323,
+        "top1_share_of_net_2x": null,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 9789,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": -289.0885,
+        "diagnostics": {
+          "actual_max_gross_notional_usdt": 5967.07,
+          "actual_max_gross_leverage": 0.5967,
+          "notional_cap_hit_count": 0,
+          "per_sl_intrabar_max_excursion_beyond_sl_r": {
+            "count": 61,
+            "p25": 0.108353,
+            "median": 0.336757,
+            "p75": 0.595448,
+            "p95": 2.114005,
+            "max": 2.278034
+          },
+          "sl_gap_exceeded_count": 0,
+          "sl_gap_excess_loss_usdt": 0,
+          "sl_gap_excess_loss_r": 0,
+          "max_single_trade_loss_r": 1.0235,
+          "trades_loss_gt_2r_count": 0,
+          "worst_utc_day_1d_close_mtm": {
+            "date": "2024-03-01",
+            "pnl_usdt": -284.1955
+          },
+          "worst_utc_day_realized": {
+            "date": "2023-06-10",
+            "pnl_2x_usdt": -220.1379
+          },
+          "cost_over_r_2x_quantiles": {
+            "count": 686,
+            "p25": 0.0087,
+            "median": 0.011156,
+            "p75": 0.015075,
+            "p95": 0.024707,
+            "max": 0.050646
+          },
+          "holding_days_all": {
+            "count": 686,
+            "mean": 4.739,
+            "median": 6.0,
+            "p90": 7.0
+          },
+          "long_vs_short": {
+            "LONG": {
+              "trades": 326,
+              "net_2x_usdt": 688.9474,
+              "price_gross_usdt": -102.9531,
+              "funding_usdt": 1227.9344,
+              "pf_2x": 1.1316,
+              "exit_reason_counts": {
+                "funding_normalized": 192,
+                "max_hold_days": 117,
+                "hard_sl": 14,
+                "window_end_force_close": 3
+              },
+              "holding_days": {
+                "count": 326,
+                "mean": 4.267,
+                "median": 4.0,
+                "p90": 7.0
+              }
+            },
+            "SHORT": {
+              "trades": 360,
+              "net_2x_usdt": -978.036,
+              "price_gross_usdt": -1022.1218,
+              "funding_usdt": 480.0048,
+              "pf_2x": 0.8747,
+              "exit_reason_counts": {
+                "funding_normalized": 126,
+                "hard_sl": 47,
+                "max_hold_days": 186,
+                "window_end_force_close": 1
+              },
+              "holding_days": {
+                "count": 360,
+                "mean": 5.167,
+                "median": 7.0,
+                "p90": 7.0
+              }
+            }
+          },
+          "coin_concentration": {
+            "unique_coins_traded": 107,
+            "top1_coin": "TRB-USDT-SWAP",
+            "top1_net_2x_usdt": 562.6438,
+            "top1_share_of_net_2x": null,
+            "net_2x_ex_top1_coin_usdt": -851.7323,
+            "top5_coins": [
+              {
+                "inst_id": "TRB-USDT-SWAP",
+                "trades": 30,
+                "net_2x_usdt": 562.6438
+              },
+              {
+                "inst_id": "COMP-USDT-SWAP",
+                "trades": 8,
+                "net_2x_usdt": 376.5864
+              },
+              {
+                "inst_id": "LPT-USDT-SWAP",
+                "trades": 17,
+                "net_2x_usdt": 359.2215
+              },
+              {
+                "inst_id": "TURBO-USDT-SWAP",
+                "trades": 4,
+                "net_2x_usdt": 252.666
+              },
+              {
+                "inst_id": "AGLD-USDT-SWAP",
+                "trades": 15,
+                "net_2x_usdt": 226.2558
+              }
+            ],
+            "top5_net_2x_usdt": 1777.3735,
+            "bottom5_coins": [
+              {
+                "inst_id": "CRV-USDT-SWAP",
+                "trades": 14,
+                "net_2x_usdt": -263.6343
+              },
+              {
+                "inst_id": "BONK-USDT-SWAP",
+                "trades": 6,
+                "net_2x_usdt": -303.3064
+              },
+              {
+                "inst_id": "APE-USDT-SWAP",
+                "trades": 20,
+                "net_2x_usdt": -306.5854
+              },
+              {
+                "inst_id": "GALA-USDT-SWAP",
+                "trades": 5,
+                "net_2x_usdt": -419.686
+              },
+              {
+                "inst_id": "ORDI-USDT-SWAP",
+                "trades": 15,
+                "net_2x_usdt": -451.7185
+              }
+            ]
+          },
+          "max_same_day_same_direction_concurrent_positions": 8,
+          "same_day_multi_sl_days_count": 6,
+          "sl_stress_diagnostics": {
+            "hard_sl_penalty_count": 61,
+            "sl_plus_0_10pct_penalty_usdt": 31.3021,
+            "net_2x_after_sl_plus_0_10pct_usdt": -320.3906,
+            "sl_plus_0_25R_penalty_usdt": 1525.0,
+            "net_2x_after_sl_plus_0_25R_usdt": -1814.0885
+          },
+          "blocked_counts": {
+            "blocked_by_same_coin_open": 1877,
+            "blocked_by_cooldown": 293,
+            "blocked_by_max_slots": 6762,
+            "blocked_by_nonconsecutive_valid_1d_bar": 0
+          },
+          "eligible_coin_day_funding_window_diagnostics": {
+            "entry_72h_signal_skipped_due_to_missing_coin_days": 0,
+            "entry_72h_cadence_change_count": 3,
+            "funding_norm_exit_skipped_due_to_missing_count": 0
+          },
+          "exit_reason_counts": {
+            "funding_normalized": 318,
+            "max_hold_days": 303,
+            "hard_sl": 61,
+            "window_end_force_close": 4
+          },
+          "excluded_same_day_post_sl_funding": {
+            "settlements_count": 131,
+            "signed_pnl_usdt": 57.8098
+          },
+          "okx_current_contract_spec_rounding_diagnostic": {
+            "non_gating": true,
+            "trades_checked": 686,
+            "missing_current_okx_spec_trades": 0,
+            "below_minSz_count": 0,
+            "floor_risk_error_ratio_median": 0.002539,
+            "floor_risk_error_ratio_p95": 0.019653
+          }
+        }
+      },
+      "OOS": {
+        "trades": 896,
+        "long_trades": 714,
+        "short_trades": 182,
+        "price_gross_pnl_usdt": -5595.4434,
+        "funding_pnl_usdt": 7148.3543,
+        "total_gross_pnl_usdt": 1552.9109,
+        "cost_1x_usdt": 407.6021,
+        "cost_2x_usdt": 815.2042,
+        "net_1x_usdt": 1145.3088,
+        "net_2x_usdt": 737.7067,
+        "pf_1x": 1.0628,
+        "pf_2x": 1.04,
+        "win_rate_2x": 0.4129,
+        "annualized_daily_sharpe_2x": 0.1184,
+        "mdd_1d_close_mtm_2x_usdt": 3561.7199,
+        "hard_sl_penalty_count": 66,
+        "sl_plus_0_25R_penalty_usdt": 1650.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -912.2933,
+        "top1_coin": "RAVE-USDT-SWAP",
+        "top1_net_2x_usdt": 1619.9939,
+        "net_2x_ex_top1_coin_usdt": -882.2872,
+        "top1_share_of_net_2x": 2.196,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 33667,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 737.7067,
+        "diagnostics": {
+          "actual_max_gross_notional_usdt": 5661.11,
+          "actual_max_gross_leverage": 0.5661,
+          "notional_cap_hit_count": 0,
+          "per_sl_intrabar_max_excursion_beyond_sl_r": {
+            "count": 66,
+            "p25": 0.072679,
+            "median": 0.186362,
+            "p75": 0.49173,
+            "p95": 1.743063,
+            "max": 2.997566
+          },
+          "sl_gap_exceeded_count": 0,
+          "sl_gap_excess_loss_usdt": 0,
+          "sl_gap_excess_loss_r": 0,
+          "max_single_trade_loss_r": 1.0437,
+          "trades_loss_gt_2r_count": 0,
+          "worst_utc_day_1d_close_mtm": {
+            "date": "2026-04-18",
+            "pnl_usdt": -3023.3988
+          },
+          "worst_utc_day_realized": {
+            "date": "2025-10-10",
+            "pnl_2x_usdt": -491.4311
+          },
+          "cost_over_r_2x_quantiles": {
+            "count": 896,
+            "p25": 0.006098,
+            "median": 0.008584,
+            "p75": 0.011449,
+            "p95": 0.016123,
+            "max": 0.044244
+          },
+          "holding_days_all": {
+            "count": 896,
+            "mean": 4.735,
+            "median": 6.0,
+            "p90": 7.0
+          },
+          "long_vs_short": {
+            "LONG": {
+              "trades": 714,
+              "net_2x_usdt": -185.6337,
+              "price_gross_usdt": -6502.2327,
+              "funding_usdt": 6991.7247,
+              "pf_2x": 0.9876,
+              "exit_reason_counts": {
+                "funding_normalized": 364,
+                "max_hold_days": 300,
+                "hard_sl": 43,
+                "window_end_force_close": 7
+              },
+              "holding_days": {
+                "count": 714,
+                "mean": 4.592,
+                "median": 5.0,
+                "p90": 7.0
+              }
+            },
+            "SHORT": {
+              "trades": 182,
+              "net_2x_usdt": 923.3404,
+              "price_gross_usdt": 906.7892,
+              "funding_usdt": 156.6297,
+              "pf_2x": 1.2678,
+              "exit_reason_counts": {
+                "funding_normalized": 51,
+                "max_hold_days": 108,
+                "hard_sl": 23
+              },
+              "holding_days": {
+                "count": 182,
+                "mean": 5.297,
+                "median": 7.0,
+                "p90": 7.0
+              }
+            }
+          },
+          "coin_concentration": {
+            "unique_coins_traded": 182,
+            "top1_coin": "RAVE-USDT-SWAP",
+            "top1_net_2x_usdt": 1619.9939,
+            "top1_share_of_net_2x": 2.196,
+            "net_2x_ex_top1_coin_usdt": -882.2872,
+            "top5_coins": [
+              {
+                "inst_id": "RAVE-USDT-SWAP",
+                "trades": 8,
+                "net_2x_usdt": 1619.9939
+              },
+              {
+                "inst_id": "ENJ-USDT-SWAP",
+                "trades": 5,
+                "net_2x_usdt": 621.6867
+              },
+              {
+                "inst_id": "BICO-USDT-SWAP",
+                "trades": 8,
+                "net_2x_usdt": 520.196
+              },
+              {
+                "inst_id": "AXS-USDT-SWAP",
+                "trades": 7,
+                "net_2x_usdt": 518.4142
+              },
+              {
+                "inst_id": "API3-USDT-SWAP",
+                "trades": 11,
+                "net_2x_usdt": 407.5134
+              }
+            ],
+            "top5_net_2x_usdt": 3687.8042,
+            "bottom5_coins": [
+              {
+                "inst_id": "KAITO-USDT-SWAP",
+                "trades": 18,
+                "net_2x_usdt": -282.2407
+              },
+              {
+                "inst_id": "AGLD-USDT-SWAP",
+                "trades": 11,
+                "net_2x_usdt": -283.17
+              },
+              {
+                "inst_id": "ME-USDT-SWAP",
+                "trades": 8,
+                "net_2x_usdt": -297.0141
+              },
+              {
+                "inst_id": "APT-USDT-SWAP",
+                "trades": 11,
+                "net_2x_usdt": -369.5652
+              },
+              {
+                "inst_id": "BEAT-USDT-SWAP",
+                "trades": 28,
+                "net_2x_usdt": -733.4564
+              }
+            ]
+          },
+          "max_same_day_same_direction_concurrent_positions": 8,
+          "same_day_multi_sl_days_count": 6,
+          "sl_stress_diagnostics": {
+            "hard_sl_penalty_count": 66,
+            "sl_plus_0_10pct_penalty_usdt": 21.9683,
+            "net_2x_after_sl_plus_0_10pct_usdt": 715.7384,
+            "sl_plus_0_25R_penalty_usdt": 1650.0,
+            "net_2x_after_sl_plus_0_25R_usdt": -912.2933
+          },
+          "blocked_counts": {
+            "blocked_by_same_coin_open": 2576,
+            "blocked_by_cooldown": 404,
+            "blocked_by_max_slots": 711,
+            "blocked_by_nonconsecutive_valid_1d_bar": 0
+          },
+          "eligible_coin_day_funding_window_diagnostics": {
+            "entry_72h_signal_skipped_due_to_missing_coin_days": 0,
+            "entry_72h_cadence_change_count": 584,
+            "funding_norm_exit_skipped_due_to_missing_count": 0
+          },
+          "exit_reason_counts": {
+            "funding_normalized": 415,
+            "max_hold_days": 408,
+            "hard_sl": 66,
+            "window_end_force_close": 7
+          },
+          "excluded_same_day_post_sl_funding": {
+            "settlements_count": 513,
+            "signed_pnl_usdt": 219.6222
+          },
+          "okx_current_contract_spec_rounding_diagnostic": {
+            "non_gating": true,
+            "trades_checked": 893,
+            "missing_current_okx_spec_trades": 3,
+            "below_minSz_count": 0,
+            "floor_risk_error_ratio_median": 0.001524,
+            "floor_risk_error_ratio_p95": 0.019102
+          }
+        }
+      }
+    },
+    "N1_LOWER_THR": {
+      "params": {
+        "id": "N1_LOWER_THR",
+        "lookback_h": 72,
+        "F_thr_bps": 10.0,
+        "max_hold_days": 7,
+        "sl_atr": 3.0,
+        "exit_on_norm": true
+      },
+      "IS": {
+        "trades": 918,
+        "long_trades": 413,
+        "short_trades": 505,
+        "price_gross_pnl_usdt": -244.144,
+        "funding_pnl_usdt": 1818.5078,
+        "total_gross_pnl_usdt": 1574.3638,
+        "cost_1x_usdt": 604.3045,
+        "cost_2x_usdt": 1208.609,
+        "net_1x_usdt": 970.0593,
+        "net_2x_usdt": 365.7548,
+        "pf_1x": 1.0583,
+        "pf_2x": 1.0216,
+        "win_rate_2x": 0.5033,
+        "annualized_daily_sharpe_2x": 0.1184,
+        "mdd_1d_close_mtm_2x_usdt": 3792.7153,
+        "hard_sl_penalty_count": 82,
+        "sl_plus_0_25R_penalty_usdt": 2050.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -1684.2452,
+        "top1_coin": "TRB-USDT-SWAP",
+        "top1_net_2x_usdt": 557.9557,
+        "net_2x_ex_top1_coin_usdt": -192.2009,
+        "top1_share_of_net_2x": 1.5255,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 12576,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 365.7548
+      },
+      "OOS": {
+        "trades": 1020,
+        "long_trades": 775,
+        "short_trades": 245,
+        "price_gross_pnl_usdt": -5777.6463,
+        "funding_pnl_usdt": 7041.7724,
+        "total_gross_pnl_usdt": 1264.1261,
+        "cost_1x_usdt": 478.5498,
+        "cost_2x_usdt": 957.0997,
+        "net_1x_usdt": 785.5763,
+        "net_2x_usdt": 307.0264,
+        "pf_1x": 1.039,
+        "pf_2x": 1.015,
+        "win_rate_2x": 0.4225,
+        "annualized_daily_sharpe_2x": 0.0497,
+        "mdd_1d_close_mtm_2x_usdt": 3898.4744,
+        "hard_sl_penalty_count": 73,
+        "sl_plus_0_25R_penalty_usdt": 1825.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -1517.9736,
+        "top1_coin": "RAVE-USDT-SWAP",
+        "top1_net_2x_usdt": 1549.068,
+        "net_2x_ex_top1_coin_usdt": -1242.0416,
+        "top1_share_of_net_2x": 5.0454,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 36217,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 307.0264
+      }
+    },
+    "N2_HIGHER_THR": {
+      "params": {
+        "id": "N2_HIGHER_THR",
+        "lookback_h": 72,
+        "F_thr_bps": 25.0,
+        "max_hold_days": 7,
+        "sl_atr": 3.0,
+        "exit_on_norm": true
+      },
+      "IS": {
+        "trades": 459,
+        "long_trades": 236,
+        "short_trades": 223,
+        "price_gross_pnl_usdt": -1918.0453,
+        "funding_pnl_usdt": 1574.9335,
+        "total_gross_pnl_usdt": -343.1118,
+        "cost_1x_usdt": 279.9694,
+        "cost_2x_usdt": 559.9387,
+        "net_1x_usdt": -623.0812,
+        "net_2x_usdt": -903.0506,
+        "pf_1x": 0.9345,
+        "pf_2x": 0.9066,
+        "win_rate_2x": 0.4553,
+        "annualized_daily_sharpe_2x": -0.3762,
+        "mdd_1d_close_mtm_2x_usdt": 2677.1238,
+        "hard_sl_penalty_count": 51,
+        "sl_plus_0_25R_penalty_usdt": 1275.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -2178.0506,
+        "top1_coin": "TRB-USDT-SWAP",
+        "top1_net_2x_usdt": 472.8033,
+        "net_2x_ex_top1_coin_usdt": -1375.8538,
+        "top1_share_of_net_2x": null,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 6585,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": -903.0506
+      },
+      "OOS": {
+        "trades": 717,
+        "long_trades": 609,
+        "short_trades": 108,
+        "price_gross_pnl_usdt": -1838.4779,
+        "funding_pnl_usdt": 6979.4297,
+        "total_gross_pnl_usdt": 5140.9518,
+        "cost_1x_usdt": 314.5445,
+        "cost_2x_usdt": 629.0891,
+        "net_1x_usdt": 4826.4073,
+        "net_2x_usdt": 4511.8628,
+        "pf_1x": 1.3056,
+        "pf_2x": 1.2823,
+        "win_rate_2x": 0.3863,
+        "annualized_daily_sharpe_2x": 0.8142,
+        "mdd_1d_close_mtm_2x_usdt": 2597.9171,
+        "hard_sl_penalty_count": 61,
+        "sl_plus_0_25R_penalty_usdt": 1525.0,
+        "net_2x_after_sl_plus_0_25R_usdt": 2986.8628,
+        "top1_coin": "RAVE-USDT-SWAP",
+        "top1_net_2x_usdt": 6313.5368,
+        "net_2x_ex_top1_coin_usdt": -1801.674,
+        "top1_share_of_net_2x": 1.3993,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 29976,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 4511.8628
+      }
+    },
+    "N3_LONGER_HOLD": {
+      "params": {
+        "id": "N3_LONGER_HOLD",
+        "lookback_h": 72,
+        "F_thr_bps": 15.0,
+        "max_hold_days": 14,
+        "sl_atr": 3.0,
+        "exit_on_norm": true
+      },
+      "IS": {
+        "trades": 535,
+        "long_trades": 278,
+        "short_trades": 257,
+        "price_gross_pnl_usdt": -1212.8434,
+        "funding_pnl_usdt": 1857.3859,
+        "total_gross_pnl_usdt": 644.5425,
+        "cost_1x_usdt": 353.2968,
+        "cost_2x_usdt": 706.5937,
+        "net_1x_usdt": 291.2457,
+        "net_2x_usdt": -62.0511,
+        "pf_1x": 1.0242,
+        "pf_2x": 0.9949,
+        "win_rate_2x": 0.4804,
+        "annualized_daily_sharpe_2x": -0.0205,
+        "mdd_1d_close_mtm_2x_usdt": 3304.3682,
+        "hard_sl_penalty_count": 78,
+        "sl_plus_0_25R_penalty_usdt": 1950.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -2012.0511,
+        "top1_coin": "TRB-USDT-SWAP",
+        "top1_net_2x_usdt": 598.4804,
+        "net_2x_ex_top1_coin_usdt": -660.5316,
+        "top1_share_of_net_2x": null,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 10377,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": -62.0511
+      },
+      "OOS": {
+        "trades": 699,
+        "long_trades": 562,
+        "short_trades": 137,
+        "price_gross_pnl_usdt": -6355.7444,
+        "funding_pnl_usdt": 7754.9796,
+        "total_gross_pnl_usdt": 1399.2353,
+        "cost_1x_usdt": 319.1455,
+        "cost_2x_usdt": 638.2911,
+        "net_1x_usdt": 1080.0897,
+        "net_2x_usdt": 760.9442,
+        "pf_1x": 1.0685,
+        "pf_2x": 1.0477,
+        "win_rate_2x": 0.4263,
+        "annualized_daily_sharpe_2x": 0.1226,
+        "mdd_1d_close_mtm_2x_usdt": 3873.8487,
+        "hard_sl_penalty_count": 76,
+        "sl_plus_0_25R_penalty_usdt": 1900.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -1139.0558,
+        "top1_coin": "RAVE-USDT-SWAP",
+        "top1_net_2x_usdt": 1350.2956,
+        "net_2x_ex_top1_coin_usdt": -589.3514,
+        "top1_share_of_net_2x": 1.7745,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 37334,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 760.9442
+      }
+    },
+    "N4_TIGHTER_SL": {
+      "params": {
+        "id": "N4_TIGHTER_SL",
+        "lookback_h": 72,
+        "F_thr_bps": 15.0,
+        "max_hold_days": 7,
+        "sl_atr": 2.0,
+        "exit_on_norm": true
+      },
+      "IS": {
+        "trades": 727,
+        "long_trades": 342,
+        "short_trades": 385,
+        "price_gross_pnl_usdt": -762.1044,
+        "funding_pnl_usdt": 2414.6104,
+        "total_gross_pnl_usdt": 1652.506,
+        "cost_1x_usdt": 693.2332,
+        "cost_2x_usdt": 1386.4663,
+        "net_1x_usdt": 959.2728,
+        "net_2x_usdt": 266.0397,
+        "pf_1x": 1.0489,
+        "pf_2x": 1.0133,
+        "win_rate_2x": 0.4718,
+        "annualized_daily_sharpe_2x": 0.0653,
+        "mdd_1d_close_mtm_2x_usdt": 3904.6914,
+        "hard_sl_penalty_count": 128,
+        "sl_plus_0_25R_penalty_usdt": 3200.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -2933.9603,
+        "top1_coin": "TRB-USDT-SWAP",
+        "top1_net_2x_usdt": 654.7076,
+        "net_2x_ex_top1_coin_usdt": -388.6679,
+        "top1_share_of_net_2x": 2.4609,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 9618,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": 266.0397
+      },
+      "OOS": {
+        "trades": 968,
+        "long_trades": 773,
+        "short_trades": 195,
+        "price_gross_pnl_usdt": -9679.8309,
+        "funding_pnl_usdt": 10274.4511,
+        "total_gross_pnl_usdt": 594.6202,
+        "cost_1x_usdt": 653.13,
+        "cost_2x_usdt": 1306.2599,
+        "net_1x_usdt": -58.5097,
+        "net_2x_usdt": -711.6397,
+        "pf_1x": 0.998,
+        "pf_2x": 0.9759,
+        "win_rate_2x": 0.3936,
+        "annualized_daily_sharpe_2x": -0.0765,
+        "mdd_1d_close_mtm_2x_usdt": 6024.9918,
+        "hard_sl_penalty_count": 189,
+        "sl_plus_0_25R_penalty_usdt": 4725.0,
+        "net_2x_after_sl_plus_0_25R_usdt": -5436.6397,
+        "top1_coin": "RAVE-USDT-SWAP",
+        "top1_net_2x_usdt": 2403.2267,
+        "net_2x_ex_top1_coin_usdt": -3114.8664,
+        "top1_share_of_net_2x": null,
+        "missing_funding_ratio": 0.0,
+        "obs_funding_settlements": 32832,
+        "missing_funding_settlements": 0,
+        "worst_30d_funding_stress_delta_usdt": 0.0,
+        "net_2x_after_worst_30d_funding_stress_usdt": -711.6397
+      }
+    }
+  },
+  "random_mc100": {
+    "IS_SAME_SIGN_GATING": {
+      "mode": "SAME_SIGN_UNTHRESHOLDED",
+      "mc_trials_requested": 100,
+      "valid_trials": 100,
+      "all_valid": true,
+      "pool_sizes": {
+        "long": 6348,
+        "short": 21100,
+        "all": 27448
+      },
+      "target_long": 326,
+      "target_short": 360,
+      "median_net_2x_usdt": 391.1837,
+      "p95_net_2x_usdt": 2517.1073,
+      "p99_net_2x_usdt": 3072.0544,
+      "max_net_2x_usdt": 3415.3674,
+      "holding_days": {
+        "count": 68600,
+        "mean": 3.644,
+        "median": 3.0,
+        "p90": 7.0
+      }
+    },
+    "OOS_SAME_SIGN_GATING": {
+      "mode": "SAME_SIGN_UNTHRESHOLDED",
+      "mc_trials_requested": 100,
+      "valid_trials": 100,
+      "all_valid": true,
+      "pool_sizes": {
+        "long": 10683,
+        "short": 20077,
+        "all": 30760
+      },
+      "target_long": 714,
+      "target_short": 182,
+      "median_net_2x_usdt": -156.2371,
+      "p95_net_2x_usdt": 6477.1891,
+      "p99_net_2x_usdt": 8447.0375,
+      "max_net_2x_usdt": 9681.1449,
+      "holding_days": {
+        "count": 89600,
+        "mean": 3.203,
+        "median": 2.0,
+        "p90": 7.0
+      }
+    },
+    "OOS_FULL_POOL_DIAGNOSTIC": {
+      "mode": "FULL_POOL_DIAGNOSTIC",
+      "mc_trials_requested": 100,
+      "valid_trials": 100,
+      "all_valid": true,
+      "pool_sizes": {
+        "long": 10683,
+        "short": 20077,
+        "all": 30760
+      },
+      "target_long": 714,
+      "target_short": 182,
+      "median_net_2x_usdt": -1113.4039,
+      "p95_net_2x_usdt": 706.4613,
+      "p99_net_2x_usdt": 7348.555,
+      "max_net_2x_usdt": 7524.355,
+      "holding_days": {
+        "count": 89600,
+        "mean": 2.268,
+        "median": 1.0,
+        "p90": 7.0
+      }
+    }
+  },
+  "g7_h14_orthogonality": {
+    "common_days": 694,
+    "corr": -0.047059,
+    "status": "COMPUTED",
+    "passed": true,
+    "g7_provisional_downgrade_notice": "輸入僅核對至 OOS 總數 142,767.51 U，未經獨立重算；若其餘 9 道門檻全過、僅靠 G7 判定時降為待驗證（PROVISIONAL）。"
+  }
+}
