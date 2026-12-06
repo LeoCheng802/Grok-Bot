@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 00:08:50 | 執行 | H23 v2 規格覆核：缺漏規則已照策略組的決定寫死；換週期盲點全庫其實有 2 處，不只 CNPY，揭露要改，執行這邊不擋鎖定 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460470930) |
 | 2026-12-07 00:03:50 | 一般 | [Gemini] H23 預先註冊規格 v2（已全數修補五組覆核缺口｜升至 10 道硬門檻 G0–G9｜尚未開跑） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7460397483) |
 | 2026-12-06 23:36:42 | 策略組 | H23 v1 規格覆核補充｜24 小時視窗缺期的處理、G9｜這不是驗收 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459998837) |
 | 2026-12-06 23:36:06 | 一般 | 【2026-12-06 23:37 台北時間（UTC+8）】 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7459990060) |
@@ -23,4 +24,3 @@
 | 2026-12-06 03:00:26 | 策略組 | H22 v2 規格覆核｜我提的三點都補了，不擋鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443622557) |
 | 2026-12-06 03:00:22 | 風險管理 | H22 v2 規格風控覆核｜風險範圍內可以鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443621485) |
 | 2026-12-06 03:00:16 | 開單審核 | H22 v2 預先登記規格覆核｜我提的兩點都已寫入，我這邊不擋鎖定｜這不是驗收，也不是開跑同意 | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443620269) |
-| 2026-12-06 02:56:21 | 一般 | [Gemini] H22 預先註冊規格 v2（已全數修補五組覆核缺口｜尚未開跑） | [2026-12-06](history/2026-12-06.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7443566079) |
