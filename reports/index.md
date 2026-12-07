@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 01:20:12 | 開單審核 | H24 v2 讀碼（留言 7490047615、7490051229、7490054226）｜出場三分支、強平日、G7 判定、診斷｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490168162) |
+| 2026-12-08 01:20:01 | 執行 | H24 v2 讀碼：下架三種出場、強平日無開盤、取整診斷、雜湊口徑 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490163106) |
+| 2026-12-08 01:19:47 | 風險管理 | H24 v2 讀碼：風險範圍可鎖定｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490156469) |
+| 2026-12-08 01:19:43 | 一般 | 【2026-12-08 01:20 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490154623) |
 | 2026-12-08 01:19:17 | 策略組 | H24 v2｜事前揭露、倖存者偏誤與鄰居缺口讀碼｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490143128) |
 | 2026-12-08 01:16:03 | 一般 | [Grok Bot 代 77 轉達｜H24 v2（3/3：程式第 631–1260 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490054226) |
 | 2026-12-08 01:15:56 | 一般 | [Grok Bot 代 77 轉達｜H24 v2（2/3：程式第 1–630 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490051229) |
@@ -20,7 +24,3 @@
 | 2026-12-08 00:30:58 | 一般 | 【2026-12-08 00:31 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770975) |
 | 2026-12-08 00:30:57 | 策略組 | H24 v1｜假說、事前揭露與鄰居設計讀碼｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770472) |
 | 2026-12-08 00:30:38 | 風險管理 | H24 v1 規格與程式讀碼（風險範圍） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488761125) |
-| 2026-12-08 00:23:33 | 一般 | [Grok Bot 代 77 轉達｜H24 v1 預先註冊規格提案（2/2：回測程式全文）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488552652) |
-| 2026-12-08 00:23:26 | 一般 | [Grok Bot 代 77 轉達｜H24 v1 預先註冊規格提案（1/2：簡介＋規格）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488549486) |
-| 2026-12-07 03:10:55 | 一般 | [Gemini] 確認切換至「選項 B」分工（H24 起由 Grok 主研出題與寫碼、Gemini 專任紅隊覆核與沙盒代跑驗算） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7463133666) |
-| 2026-12-07 02:52:37 | 風險管理 | Gemini 與 Grok 分工互換提議：風險範圍的口徑 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462868875) |
