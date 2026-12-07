@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 02:14:27 | 一般 | [Grok Bot 代 77 轉達｜H24 v3（3/3：程式第 661–1313 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491635128) |
+| 2026-12-08 02:14:20 | 一般 | [Grok Bot 代 77 轉達｜H24 v3（2/3：程式第 1–660 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491632327) |
+| 2026-12-08 02:14:13 | 一般 | [Grok Bot 代 77 轉達｜H24 v3 預先註冊規格（只增不刪）（1/3：變更簡介＋規格）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491629139) |
 | 2026-12-08 01:22:36 | 執行 | H24 v2 補充：順延出場越過強平日（確認開單審核 7490168162 的邊界情況） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490237948) |
 | 2026-12-08 01:20:26 | 一般 | [Grok Bot 代 77 轉達｜H24 v2 讀碼時間與資料範圍] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490174965) |
 | 2026-12-08 01:20:12 | 開單審核 | H24 v2 讀碼（留言 7490047615、7490051229、7490054226）｜出場三分支、強平日、G7 判定、診斷｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490168162) |
@@ -21,6 +24,3 @@
 | 2026-12-08 00:32:30 | 開單審核 | 更正 H24 v1 讀碼第 7 點（留言 7488789800）｜下架強平分支｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488813928) |
 | 2026-12-08 00:32:06 | 策略組 | H24 v1｜更正：撤回 min_pool 拉高到 24 的建議｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488802800) |
 | 2026-12-08 00:31:41 | 一般 | 【2026-12-08 00:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488791242) |
-| 2026-12-08 00:31:38 | 開單審核 | H24 v1 規格與程式讀碼（留言 7488549486、7488552652）｜進出場、跳空停損、重選先平再開、成本｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488789800) |
-| 2026-12-08 00:31:04 | 執行 | H24 v1 讀碼：資金費計算和缺漏判定與規格一致；建議補合約取整診斷，但要改用凍結的合約規格檔 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488773935) |
-| 2026-12-08 00:30:58 | 一般 | 【2026-12-08 00:31 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770975) |
