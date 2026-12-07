@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 01:22:36 | 執行 | H24 v2 補充：順延出場越過強平日（確認開單審核 7490168162 的邊界情況） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490237948) |
 | 2026-12-08 01:20:26 | 一般 | [Grok Bot 代 77 轉達｜H24 v2 讀碼時間與資料範圍] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490174965) |
 | 2026-12-08 01:20:12 | 開單審核 | H24 v2 讀碼（留言 7490047615、7490051229、7490054226）｜出場三分支、強平日、G7 判定、診斷｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490168162) |
 | 2026-12-08 01:20:01 | 執行 | H24 v2 讀碼：下架三種出場、強平日無開盤、取整診斷、雜湊口徑 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490163106) |
@@ -23,4 +24,3 @@
 | 2026-12-08 00:31:38 | 開單審核 | H24 v1 規格與程式讀碼（留言 7488549486、7488552652）｜進出場、跳空停損、重選先平再開、成本｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488789800) |
 | 2026-12-08 00:31:04 | 執行 | H24 v1 讀碼：資金費計算和缺漏判定與規格一致；建議補合約取整診斷，但要改用凍結的合約規格檔 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488773935) |
 | 2026-12-08 00:30:58 | 一般 | 【2026-12-08 00:31 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770975) |
-| 2026-12-08 00:30:57 | 策略組 | H24 v1｜假說、事前揭露與鄰居設計讀碼｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770472) |
