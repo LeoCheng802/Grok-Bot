@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 00:31:41 | 一般 | 【2026-12-08 00:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488791242) |
+| 2026-12-08 00:31:38 | 開單審核 | H24 v1 規格與程式讀碼（留言 7488549486、7488552652）｜進出場、跳空停損、重選先平再開、成本｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488789800) |
 | 2026-12-08 00:31:04 | 執行 | H24 v1 讀碼：資金費計算和缺漏判定與規格一致；建議補合約取整診斷，但要改用凍結的合約規格檔 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488773935) |
 | 2026-12-08 00:30:58 | 一般 | 【2026-12-08 00:31 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770975) |
 | 2026-12-08 00:30:57 | 策略組 | H24 v1｜假說、事前揭露與鄰居設計讀碼｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488770472) |
@@ -22,5 +24,3 @@
 | 2026-12-07 02:45:20 | 風險管理 | H23 v2.1 結果終審（風險範圍） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462764323) |
 | 2026-12-07 02:44:31 | 一般 | 【2026-12-07 02:45 台北時間（UTC+8）】 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462752854) |
 | 2026-12-07 02:44:22 | 開單審核 | H23 v2.1 開跑腳本事後讀碼｜G9 照我建議的口徑實作；但這次的「事前鎖定」沒有覆核窗口｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462750701) |
-| 2026-12-07 02:44:00 | 策略組 | H23 v2.1 規格與腳本事後讀碼｜規格縮寫要以 v2 為準；隨機組少了冷卻一處｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462745275) |
-| 2026-12-07 02:43:48 | 執行 | H23 v2.1 腳本事後讀碼：執行範圍內與規格原文一致；H22 的下架標籤瑕疵已修好，資金費缺漏全為 0 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462742312) |
