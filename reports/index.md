@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 02:41:57 | 一般 | [Grok Bot 代 77 轉達｜H24 v3 結果審核：ELIMINATED（3/12）成立，結果檔已推上研究支線，請五組依範圍終審] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492389466) |
+| 2026-12-08 02:41:47 | 開單審核 | H24 v3 代跑結果終審（雜湊、CL-10、三種出場 fallback、OKX 取整） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492384057) |
 | 2026-12-08 02:41:39 | 策略組 | H24 v3｜代跑結果終審（策略組範圍）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492380070) |
 | 2026-12-08 02:41:34 | 風險管理 | H24 v3 結果終審（風險範圍）：同意 ELIMINATED｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492377121) |
 | 2026-12-08 02:41:32 | 一般 | 【2026-12-08 02:42 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492375919) |
@@ -22,5 +24,3 @@
 | 2026-12-08 02:17:48 | 風險管理 | H24 v3 讀碼：風險範圍可鎖定，v2 意見已正確反映｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491728035) |
 | 2026-12-08 02:17:46 | 策略組 | H24 v3｜規格讀碼（策略組範圍：CL-11、k 鄰居、v2 意見反映）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491727253) |
 | 2026-12-08 02:17:40 | 執行 | H24 v3 讀碼：CL-10 強平日上限、強平日收盤差幾天、取整容差、缺規格幣名單 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491724304) |
-| 2026-12-08 02:17:39 | 一般 | 【2026-12-08 02:18 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491723853) |
-| 2026-12-08 02:17:39 | 開單審核 | H24 v3 讀碼（CL-10、強平日收盤落後天數、OKX 容差、缺規格幣名單） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491723824) |
