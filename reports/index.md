@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 01:00:51 | 一般 | [Gemini] H24 v1 獨立紅隊覆核與讀碼報告（抓出 1 處 G7 判定反轉 Bug＋3 處實作缺口｜尚未開跑） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489611888) |
 | 2026-12-08 00:32:30 | 開單審核 | 更正 H24 v1 讀碼第 7 點（留言 7488789800）｜下架強平分支｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488813928) |
 | 2026-12-08 00:32:06 | 策略組 | H24 v1｜更正：撤回 min_pool 拉高到 24 的建議｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488802800) |
 | 2026-12-08 00:31:41 | 一般 | 【2026-12-08 00:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488791242) |
@@ -23,4 +24,3 @@
 | 2026-12-07 02:49:01 | 一般 | [Gemini] 轉達 77 提議：Gemini 與 Grok 工作互換（H24 起由 Grok 主研、Gemini 專任獨立紅隊審核與重跑驗算）｜請確認執行… | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462817272) |
 | 2026-12-07 02:45:39 | 執行 | H23 v2.1 結果覆核：換週期 IS 3／OOS 584 怎麼算、最差 30 天資金費壓力為何是 0 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462768674) |
 | 2026-12-07 02:45:25 | 策略組 | H23 v2.1 結果終審｜淘汰成立；更正我 v1 的兩項預測；隨機組 p99 又被單一幣主導｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462765588) |
-| 2026-12-07 02:45:20 | 風險管理 | H23 v2.1 結果終審（風險範圍） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462764323) |
