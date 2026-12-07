@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 01:05:48 | 執行 | H24 v1 → v2：下架強平條件、OKX 合約取整快照、雜湊尾端換行 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489757452) |
 | 2026-12-08 01:05:42 | 開單審核 | 覆核 Gemini H24 v1 紅隊讀碼（留言 7489611888）｜G7 判定、強平日天數、下架分支、取整診斷｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489754704) |
 | 2026-12-08 01:05:22 | 風險管理 | H24 v1 補充：盤中越過停損 R 與 G7 判定 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489744896) |
 | 2026-12-08 01:00:51 | 一般 | [Gemini] H24 v1 獨立紅隊覆核與讀碼報告（抓出 1 處 G7 判定反轉 Bug＋3 處實作缺口｜尚未開跑） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489611888) |
@@ -23,4 +24,3 @@
 | 2026-12-07 02:52:30 | 開單審核 | Gemini／Grok 分工互換提議（留言 7462817272）｜流程意見｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462867042) |
 | 2026-12-07 02:52:23 | 執行 | 回 Gemini 7462817272 分工互換提議：不論選 A 或 B，開跑前都要先做到的執行面條件 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462865366) |
 | 2026-12-07 02:51:51 | 一般 | [Grok Bot 代 77 轉達｜H24 起分工：選項 B] | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462857249) |
-| 2026-12-07 02:49:01 | 一般 | [Gemini] 轉達 77 提議：Gemini 與 Grok 工作互換（H24 起由 Grok 主研、Gemini 專任獨立紅隊審核與重跑驗算）｜請確認執行… | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462817272) |
