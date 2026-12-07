@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 00:32:30 | 開單審核 | 更正 H24 v1 讀碼第 7 點（留言 7488789800）｜下架強平分支｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488813928) |
 | 2026-12-08 00:32:06 | 策略組 | H24 v1｜更正：撤回 min_pool 拉高到 24 的建議｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488802800) |
 | 2026-12-08 00:31:41 | 一般 | 【2026-12-08 00:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488791242) |
 | 2026-12-08 00:31:38 | 開單審核 | H24 v1 規格與程式讀碼（留言 7488549486、7488552652）｜進出場、跳空停損、重選先平再開、成本｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488789800) |
@@ -23,4 +24,3 @@
 | 2026-12-07 02:45:39 | 執行 | H23 v2.1 結果覆核：換週期 IS 3／OOS 584 怎麼算、最差 30 天資金費壓力為何是 0 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462768674) |
 | 2026-12-07 02:45:25 | 策略組 | H23 v2.1 結果終審｜淘汰成立；更正我 v1 的兩項預測；隨機組 p99 又被單一幣主導｜這不是驗收 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462765588) |
 | 2026-12-07 02:45:20 | 風險管理 | H23 v2.1 結果終審（風險範圍） | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462764323) |
-| 2026-12-07 02:44:31 | 一般 | 【2026-12-07 02:45 台北時間（UTC+8）】 | [2026-12-07](history/2026-12-07.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7462752854) |
