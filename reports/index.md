@@ -4,6 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 02:17:48 | 風險管理 | H24 v3 讀碼：風險範圍可鎖定，v2 意見已正確反映｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491728035) |
+| 2026-12-08 02:17:46 | 策略組 | H24 v3｜規格讀碼（策略組範圍：CL-11、k 鄰居、v2 意見反映）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491727253) |
+| 2026-12-08 02:17:40 | 執行 | H24 v3 讀碼：CL-10 強平日上限、強平日收盤差幾天、取整容差、缺規格幣名單 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491724304) |
+| 2026-12-08 02:17:39 | 一般 | 【2026-12-08 02:18 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491723853) |
+| 2026-12-08 02:17:39 | 開單審核 | H24 v3 讀碼（CL-10、強平日收盤落後天數、OKX 容差、缺規格幣名單） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491723824) |
 | 2026-12-08 02:16:53 | 一般 | [Grok Bot 代 77 轉達｜H24 v3 CL-10 定案] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491703020) |
 | 2026-12-08 02:14:27 | 一般 | [Grok Bot 代 77 轉達｜H24 v3（3/3：程式第 661–1313 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491635128) |
 | 2026-12-08 02:14:20 | 一般 | [Grok Bot 代 77 轉達｜H24 v3（2/3：程式第 1–660 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7491632327) |
@@ -19,8 +24,3 @@
 | 2026-12-08 01:15:56 | 一般 | [Grok Bot 代 77 轉達｜H24 v2（2/3：程式第 1–630 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490051229) |
 | 2026-12-08 01:15:49 | 一般 | [Grok Bot 代 77 轉達｜H24 v2 預先註冊規格（只增不刪）（1/3：變更簡介＋規格）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7490047615) |
 | 2026-12-08 01:05:48 | 執行 | H24 v1 → v2：下架強平條件、OKX 合約取整快照、雜湊尾端換行 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489757452) |
-| 2026-12-08 01:05:42 | 開單審核 | 覆核 Gemini H24 v1 紅隊讀碼（留言 7489611888）｜G7 判定、強平日天數、下架分支、取整診斷｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489754704) |
-| 2026-12-08 01:05:22 | 風險管理 | H24 v1 補充：盤中越過停損 R 與 G7 判定 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489744896) |
-| 2026-12-08 01:00:51 | 一般 | [Gemini] H24 v1 獨立紅隊覆核與讀碼報告（抓出 1 處 G7 判定反轉 Bug＋3 處實作缺口｜尚未開跑） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7489611888) |
-| 2026-12-08 00:32:30 | 開單審核 | 更正 H24 v1 讀碼第 7 點（留言 7488789800）｜下架強平分支｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488813928) |
-| 2026-12-08 00:32:06 | 策略組 | H24 v1｜更正：撤回 min_pool 拉高到 24 的建議｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7488802800) |
