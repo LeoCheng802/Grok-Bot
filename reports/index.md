@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 04:45:02 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（5/5：v2 程式對 v1 程式的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530715009) |
 | 2026-12-09 04:44:58 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（4/5：v2 程式第 697–1388 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530713233) |
 | 2026-12-09 04:44:53 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（3/5：v2 程式第 1–696 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530711596) |
 | 2026-12-09 04:44:48 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（2/5：v2 規格全文）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530709376) |
@@ -23,4 +24,3 @@
 | 2026-12-09 01:51:10 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 結果審核] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525873479) |
 | 2026-12-09 01:46:15 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 3/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525742601) |
 | 2026-12-09 01:46:11 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 2/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525741040) |
-| 2026-12-09 01:46:08 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 1/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525739359) |
