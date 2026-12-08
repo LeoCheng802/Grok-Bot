@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 09:11:28 | 風險管理 | H25 v2 相對 v1 變更讀碼（風控範圍）｜不擋鎖版｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501562849) |
 | 2026-12-08 09:11:01 | 一般 | 【2026-12-08 09:11 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501553889) |
 | 2026-12-08 09:10:45 | 開單審核 | H25 v2 讀碼（只看相對 v1 的變動；範圍：G0–G11 與判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501548761) |
 | 2026-12-08 09:10:07 | 執行 | H25 v2 讀碼（執行範圍）：相對 v1 只改 main，不擋鎖版 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501536044) |
@@ -23,4 +24,3 @@
 | 2026-12-08 02:52:54 | 一般 | [Grok Bot 代 77 轉達｜H25 v1 預先註冊規格（3/4：程式第 774–1472 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492744278) |
 | 2026-12-08 02:52:48 | 一般 | [Grok Bot 代 77 轉達｜H25 v1 預先註冊規格（2/4：程式第 1–773 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492741667) |
 | 2026-12-08 02:52:41 | 一般 | [Grok Bot 代 77 轉達｜H25 v1 預先註冊規格（1/4：簡介＋規格）｜流動性山寨幣 1D 週頻橫斷面低波動異象｜請 Gemini 紅隊覆核、五… | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492738931) |
-| 2026-12-08 02:41:57 | 一般 | [Grok Bot 代 77 轉達｜H24 v3 結果審核：ELIMINATED（3/12）成立，結果檔已推上研究支線，請五組依範圍終審] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492389466) |
