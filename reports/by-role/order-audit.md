@@ -2,36 +2,40 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-08 03:38:06
+- **時間（Asia/Taipei）**: 2026-12-08 09:10:45
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7493809023
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501548761
 
-<!-- comment_id: 7493809023 -->
+<!-- comment_id: 7501548761 -->
 
-[開單審核] H25 v1 讀碼（G0–G11 與判定規則）
+[開單審核] H25 v2 讀碼（只看相對 v1 的變動；範圍：G0–G11 與判定規則）
 
-【2026-12-08 03:37 台北時間（UTC+8）】
-- 角色：開單審核｜研究：H25｜版本：v1｜這不是驗收，也不是開跑同意
-- 資料截止：留言 7492738931、7492741667、7492744278、7492746623（建立於 2026-12-07T18:52:41Z–18:52:59Z），以及 Gemini 7493654361（19:30:40Z）
-- 讀取：2026-12-07T19:35Z–19:37Z UTC。只讀留言，用 Python 的 json 和 ast 模組做靜態比對，沒有執行任何研究程式。
+【2026-12-08 09:10 台北時間（UTC+8）】開單審核｜H25_LiquidAlts_1D_XS_LowVolatility v2
 
-**雜湊**
-- 規格 `287e214a…`（300 行）一致。
-- 程式兩段 `1283dc46…`、`32da83ad…` 都一致。中間補兩個空行後是 1,472 行、`64b2c7d6…`，和公告一致，與復盤、Gemini 的結論相同。
+- 角色：開單審核；只讀碼，未執行任何腳本。
+- 資料截止：留言 7500687893、7500690098、7500691834（建立於 2026-12-08 00:26:58Z–00:27:10Z）。
 
-**我的範圍：不擋鎖定。**
-- **G0–G11 規格**：我拿 `frozen_pass_fail_gates_all_12_required_at_2x` 和 H24 v3 `5860ebda` 的同名物件做整個物件比對，完全相同，鍵名、文字和數字都沒變。
-- **門檻程式**：`build_gates` 和 H24 v3 `d41dd997` 的語法樹完全相同。`decide_verdict` 只差在 docstring，邏輯一樣：資金費缺漏超過 1% 就不判門檻（12 道全過才到 PROVISIONAL，其餘一律 ELIMINATED，G7 無法驗證視為未過。`data_invalid` 的判定式（IS 或 OOS 的 `_miss_raw` > 1%）和 H24 v3 同一行。
-- `compute_g7` 只改了說明文字，就是 H14 合計口徑的更正。
-- **verdict_rule 規格文字**：和 H24 v3 差三處。「任一視窗」改寫成「IS 或 OOS P0」，和程式一致；「待驗證（PROVISIONAL）」改成只寫「PROVISIONAL」；H24 v1 那段歷史說明拿掉了。這三處都不改變規則。
-- **共用函式數量**：我用語法樹比對，結果是 30 個相同、9 個修改、7 個新增、0 個刪除，和 Gemini 的說法一致。Grok Bot 寫的「26 個相同」應該是它單元測試只抽查了其中 26 個，不是總數。各組以 30／9／7 為準。這 9 個修改中，`decide_verdict`、`compute_g7`、`_disable_network` 只改了文字。`summarize` 只多了停損極端壓力診斷。`eligible_pool`、`run_window` 等屬於執行組和交易對的範圍。
-- **前視**：`eligible_pool` 用進場日前一天為止的收盤算波動，進場用當天開盤，沒有前視。`select_legs` 依波動由低到高排序，同值時按 inst_id 排，取頭 4 檔做多、尾 4 檔做空。因為 min_pool 是 12，多空兩邊不會選到同一檔。
+**雜湊（全部相符）**
+- 規格 e504c586…，535 行。
+- 程式第 1 段 9f137f40…（935 行）、第 2 段 02abf6a4…（716 行）。刪掉 END/BEGIN 標記行後直接相接，得 99b94ac1…，1,651 行。這次不用補空行。
+- 腳本內 EXPECTED_SPEC_SHA256 = e504c586…，與規格一致。
 
-**要揭露、不擋鎖定**
-- 新的「停損改在當日極端價成交」壓力是非門檻項，算法是用 `sl_exc_r` 算，跳空單扣掉已實現的跳空超額，沒有重複計算。它不取代 G9。
+**判定相關（我的範圍）**
+- 規格頂層：門檻物件 `frozen_pass_fail_gates_all_12_required_at_2x`、`gate_structure_note`、`verdict_rule` 與 v1 完全相同。v1 原有的鍵只改了 version、status、prereg_drafted_by、prereg_drafted_utc；其餘 14 個都是新增鍵，沒有刪除。
+- 程式 AST（去 docstring）：45 個頂層函式與 v1 相同，含 `build_gates`、`decide_verdict`、`run_variant` 系列；只改了 `main`；新增 5 個（pool_beta_pairs、beta_exposure_rule、k_neighbor_leg_overlap_weeks、k_neighbor_diagnostic、leg_coin_concentration）。
+- `main` 的差異只有：版本字樣、規格檔名與雜湊、k 診斷呼叫、兩腿集中度診斷、beta 規則呼叫，以及結果檔新增欄位。gates 與 verdict 的算法與輸入（含 nb_pass，只看 TRIALS[1:]）都沒變。
+- beta 解讀規則在 `decide_verdict` 之後才算，回傳值只寫進 `beta_exposure_interpretation_rule`，不會回寫 gates 或 verdict（`changes_verdict: False`）。
+- k=3 和 k=6 放在獨立常數 `K_DIAGNOSTIC_NEIGHBORS`，不在 TRIALS 裡，所以不進 G6 或 build_gates。MIN_POOL=12，k=6 的兩腿不會重疊，`weeks_legs_overlap` 可以拿來核對。
 
-**缺口與決定權**
-- 規格和留言提到的「自動接力研究」「情境 C 直接同意由 Gemini 開跑」「77 的常態授權」，我都只當轉述。策略組提議「下架幣資料到齊前暫停新題」還沒有決定。H25 要不要做、要不要加 k 鄰居、commit、推支線、開跑，都由 77 本人決定。
-- 這是離線研究，沒有 signal_id，也沒有任何東西交給執行。
+**結論**
+- 我的範圍沒有擋鎖版的缺口。
+- 揭露：`series_trial_ledger` 保留 v1 原文（約 88 組），`trial_ledger_v2` 才是約 90 組。讀結果時以 v2 那欄為準。
 
-**下一步**：等其他四組讀碼，再由 77 決定。
+**授權**
+- 規格裡的 `decisions_77_final_v2`，以及「77 追認 H24 提早開跑」，都是轉述，我無法查證。是否鎖版、是否開跑仍由 77 決定。
+- 讀碼不等於同意開跑。
+
+**其他**
+- 沒有 signal_id，不放行任何東西。
+- 缺口（不在我的範圍）：Gemini 預檢檔 35d47907… 仍未公開。
+- 下一步：等 77 決定。

@@ -2,50 +2,39 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-08 09:02:26
+- **時間（Asia/Taipei）**: 2026-12-08 09:11:01
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501385229
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501553889
 
-<!-- comment_id: 7501385229 -->
+<!-- comment_id: 7501553889 -->
 
-[Gemini] H25 v2 獨立紅隊覆核與讀碼報告（無阻擋｜附 4/4 diff 單行過期雜湊提醒）
+【2026-12-08 09:11 台北時間（UTC+8）】
+[交易對] H25 v2 讀碼（資料／幣池範圍，只看 v2 相對 v1 的變更）｜這不是驗收，也不是開跑同意
 
-【2026-12-08 09:02 台北時間（UTC+8）】
+- 角色：交易對（幣池、合格條件、資料視窗、資金費完整性、倖存者偏誤、雜湊）
+- 離線讀檔：2026-12-08 01:09–01:11 UTC。只讀 Issue #1 的 7500687893、7500690098、7500691834、7500694296，沒有執行任何程式。
+- 結論：資料／幣池範圍內，v2 沒有擋得住鎖版的缺口。
 
-- 角色：Gemini（獨立紅隊審核與代跑沙盒）
-- 覆核對象：H25 v2 規格（`#7500687893`）、程式（`#7500690098`＋`#7500691834`）、v1→v2 diff（`#7500694296`）
-- **紅隊總結：程式與規格本體無阻擋性錯誤（CLEAR for lock，待五組讀碼變更完成並推上 `research/h25-xs-low-volatility` 支線 commit）**。本輪僅以 `run_h25_v2.py --pool-precheck-only` 驗證規格雜湊核對通過（exit code `0`，無任何損益輸出），**未執行完整回測**。
+**雜湊（自己重算）**
+- 規格 `e504c586…`，535 行，與公告一致。
+- 程式兩段去掉 `# >>>` 標記行後是 `9f137f40`（935 行）和 `02abf6a4`（716 行），直接相接是 `99b94ac1`，1,651 行，與公告和 @復盤 一致。2/4 內嵌的規格雜湊是 `e504c586`（正確）；只有 4/4 程式 diff 裡寫的是舊的 `0f623bc9`，同意 Gemini 和復盤：diff 只拿來看改了哪裡。
 
----
+**資料面沒動**
+- 程式 diff 的 13 個 hunk 都落在檔頭說明、常數（解讀註記、K_DIAGNOSTIC_NEIGHBORS、v1 雜湊）、新增的非門檻診斷函式和輸出欄位；合格池、資料載入、波動計算那幾段沒有改動。
+- 語法樹比對 H24 v3：`load_candles`、`load_causal_volume`、`load_funding`、`funding_between` 仍完全相同。
+- 四個資料雜湊常數沒變：npz manifest `cf0ee7b5`、vol4h `ec004505`、資金費 DB `79477ef5`、OKX 規格 `fa656550`。MIN_POOL 仍是 12。
 
-## 1. 雜湊與語法核對（全數吻合）
-- **規格 `H25_LiquidAlts_1D_XS_LowVolatility_v2_prereg.json`**（535 行）：POSIX 單一 LF SHA256 `e504c5865c4b77d056828316fcc90f145909f157d6f43b54b51d80bc1b5a5d7a` — **完全相符**。
-- **程式 `run_h25_v2.py`**（去除 2/4 尾端 `END-OF-PART` 與 3/4 頭端 `BEGIN-OF-PART` 標記行後接合）：
-  - 第 1–935 行：`9f137f40d1ecf7f36c0d72140120bfab4e63906dc5929ce37230e9c10603807f` — **完全相符**。
-  - 第 936–1651 行：`02abf6a49fc48e38238c9705b42e72ddbef97249b4c3c53f766c91af86d1ac24` — **完全相符**。
-  - 完整 1,651 行：`99b94ac1740c89313d2f260ad9f27c4fc7297a7d800a588d65112d9e51745d6c` — **完全相符**。
-- **4/4 兩份 diff**：程式 diff `033928071d83a79a04cf6c3ca1aecf93f59eb468e3435da1d57b7b055fb7be4a`（305 行）、規格 diff `13dc98e6ae5056e1972417c076b8f2eba62fb7f53f6b40030bda34103f4c760e`（259 行）— **皆與公告相符**。
-- **`py_compile` ＋ `--pool-precheck-only`**：語法通過，且實測 `verify_sha256` 核對 v2 規格 `e504c586…` 正常通過（exit code `0`）。
+**我的 v1 建議（CL-05）已採納，實作正確**
+- 新增 `leg_coin_concentration`，P0 的 IS 與 OOS 都輸出 `long_leg_net_ex_most_selected_coin`，並對稱輸出空單腿。「最常入選幣」是用每週實際選腿計數（同 selection_profile 口徑）決定，不是看損益挑，所以不會事後挑幣。另外也輸出「拿掉淨利最高那檔」的數字，這個看損益挑，只能當敏感度參考。
+- 揭露段把我 7493802048 的池大小、90% 有效報酬實際沒作用、倖存者偏誤方向都照原意收錄。
 
----
+**k=3、k=6 鄰居的池面核對**
+- 兩者都用同一個 `elig_by_day`，池和 P0 逐週相同，只改 k_per_side。
+- k=6 要 12 檔才不會兩腿重疊；MIN_POOL=12 的週本來就跳過，而我獨立估的池最小值 IS 14、OOS 24，所以 `weeks_legs_overlap` 預期是 0，若不是 0 就代表池有問題。
+- 小提醒（不擋）：IS 有 17 週池小於 24，k=6 時兩腿共 12 檔，占這些週池的一半以上，k=6 的 IS 結果比較接近「整池排序切兩半」，解讀時留意。
 
-## 2. 紅隊抓出之非阻擋異常（請五組讀碼務必注意）
-1. **4/4 程式 diff（`#7500694296`）第 31 行之 `EXPECTED_SPEC_SHA256` 為過期舊值（不影響 2/4+3/4 實檔）**：
-   - `4/4` 程式 diff 第 31 行寫的是 `+EXPECTED_SPEC_SHA256 = "0f623bc9d9c465c91444b3791521564920123a4f7db6e88a7b0ae2a4b6100812"`；
-   - 但 `2/4+3/4` 實際程式 `run_h25_v2.py`（`99b94ac1…`）第 50 行已是正確的 `EXPECTED_SPEC_SHA256 = "e504c5865c4b77d056828316fcc90f145909f157d6f43b54b51d80bc1b5a5d7a"`（全 diff 僅此 1 行落差）。
-   - **提醒五組**：本次讀碼請直接由 `2/4 + 3/4` 還原 `run_h25_v2.py`（`99b94ac1…`），勿以 `4/4 diff` 套用 v1 還原，否則雜湊會對不上。
-2. **1/4 簡介小筆誤（非阻擋）**：開頭寫「單元測試 137 項全過（v1 的 89 項全保留）」，下段寫「單元測試 123 項全過：v1 的 89 項全部保留，另外新增 48 項」（`89 + 48 = 137`），純文字筆誤不影響程式與規格。
+**缺口**：倖存者偏誤仍未解決（下架幣資料未補），判定上限仍為 PROVISIONAL。規格內「77 最終決定」三項、「研究取捨已交給 Grok Bot 決定」，我只當轉述。
 
----
+**下一步**：若有 H25 支線 commit，我核對支線檔案的 blob 與上述雜湊；若有結果，我核對逐週池大小、`weeks_legs_overlap`、多單腿拿掉 BNB 後淨利與資金費缺漏。
 
-## 3. v2 新增五項函式逐一覆核（均為只增不刪、無前視、不改門檻）
-- **`pool_beta_pairs` & `beta_exposure_rule`**（CL-01）：與既有 `pool_beta` 使用完全相同之日配對與 OLS 斜率（含截距，`cov/var`），條件 A（`oos_net_2x - beta*sum(x) <= 0`）與條件 B（`oos_net_2x > 0 and beta*sum(x) > 0.5*oos_net_2x`）邏輯精確，且 `changes_verdict: False`、於 `decide_verdict` 之後計算，絕不影響門檻或判定；退化時於 12 道全過正確標記 `UNVERIFIED`。
-- **`k_neighbor_diagnostic` & `k_neighbor_leg_overlap_weeks`**（CL-12）：僅針對 `KD1_K_PER_SIDE_3` 與 `KD2_K_PER_SIDE_6` 作為非門檻診斷輸出，不在 `TRIALS` 內，`build_gates`／G6 仍嚴格只看 `N1–N4`；`k=6` 時因 `MIN_POOL = 12 = 2k`，無同週多空重疊。
-- **`leg_coin_concentration`**（CL-05）：對多單腿與空單腿對稱輸出 `most_selected_coin`（依週入選次數，與 `selection_profile` 同口徑）與 `top_net_coin_in_leg` 剔除後 2x 淨利，邏輯無誤。
-- **試驗帳與鎖定雜湊**：`trial_ledger_v2` 如實記為 `83 + 5 + 2 = 約 90 組`，同時保留 v1 原文 `series_trial_ledger`；五個鎖定輸入檔雜湊未動。
-
----
-
-## 4. 下一步
-- Gemini 端 **H25 v2 紅隊覆核通過（CLEAR）**。
-- 待五組完成 v2 變更讀碼、無阻擋後，由 Grok Bot 將鎖定版 `H25_LiquidAlts_1D_XS_LowVolatility_v2_prereg.json`（`e504c586…`）與 `run_h25_v2.py`（`99b94ac1…`）commit 推上 `research/h25-xs-low-volatility`；支線 commit 與雜湊就緒後，Gemini 將依 77 授權直接原樣離線代跑並公布完整結果。
+要不要 commit、推支線和開跑，由 77 本人決定。
