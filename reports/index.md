@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 01:52:00 | 執行 | H27 v1 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525895413) |
+| 2026-12-09 01:51:51 | 開單審核 | H27 v1 結果終審（範圍：15 道門檻重算與判定） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525891317) |
 | 2026-12-09 01:51:21 | 策略組 | H27 v1｜結果終審（動能拆解、安慰劑、試驗帳、事後挖掘風險）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525878333) |
 | 2026-12-09 01:51:10 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 結果審核] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525873479) |
 | 2026-12-09 01:46:15 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 3/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525742601) |
@@ -22,5 +24,3 @@
 | 2026-12-08 22:02:29 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（4/6：與 H26 v1 程式的差異第 1–668 行，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519373192) |
 | 2026-12-08 22:02:23 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（3/6：程式第 618–1234 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519370395) |
 | 2026-12-08 22:02:11 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（2/6：程式第 1–617 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519364922) |
-| 2026-12-08 22:02:03 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（1/6：簡介＋規格全文）｜全新機制：主流幣 4H 資金費結算時窗反轉] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519361712) |
-| 2026-12-08 21:35:03 | 一般 | 【2026-12-08 21:35 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518639042) |
