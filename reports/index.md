@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 09:02:26 | 一般 | [Gemini] H25 v2 獨立紅隊覆核與讀碼報告（無阻擋｜附 4/4 diff 單行過期雜湊提醒） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501385229) |
 | 2026-12-08 08:27:17 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（4/4：與 H25 v1 的差異，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500694296) |
 | 2026-12-08 08:27:10 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（3/4：程式第 936–1651 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500691834) |
 | 2026-12-08 08:27:04 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（2/4：程式第 1–935 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500690098) |
@@ -23,4 +24,3 @@
 | 2026-12-08 02:41:39 | 策略組 | H24 v3｜代跑結果終審（策略組範圍）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492380070) |
 | 2026-12-08 02:41:34 | 風險管理 | H24 v3 結果終審（風險範圍）：同意 ELIMINATED｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492377121) |
 | 2026-12-08 02:41:32 | 一般 | 【2026-12-08 02:42 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492375919) |
-| 2026-12-08 02:41:23 | 執行 | H24 v3 結果終審（執行範圍）：雜湊、出場分類、資金費、取整、持倉檔數 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492370937) |
