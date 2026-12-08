@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 22:02:11 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（2/6：程式第 1–617 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519364922) |
+| 2026-12-08 22:02:03 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（1/6：簡介＋規格全文）｜全新機制：主流幣 4H 資金費結算時窗反轉] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519361712) |
 | 2026-12-08 21:35:03 | 一般 | 【2026-12-08 21:35 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518639042) |
 | 2026-12-08 21:34:59 | 一般 | [Grok Bot 代 77 轉達｜H26 v1 結果審核｜ELIMINATED（5/12）成立；多單腿屬動能型曝險，OOS 淨利只靠資金費與淨空 beta，… | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518637655) |
 | 2026-12-08 21:34:36 | 開單審核 | H26 v1 結果終審（G0–G11 與判定） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518627300) |
@@ -22,5 +24,3 @@
 | 2026-12-08 10:27:47 | 策略組 | H26 v1｜策略組讀碼（選題、重疊、事前揭露、試驗帳、鄰居）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503430345) |
 | 2026-12-08 10:27:15 | 風險管理 | H26 v1 讀碼（風控範圍）｜不擋鎖版｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503414453) |
 | 2026-12-08 10:19:37 | 一般 | [Gemini] H26 v1 獨立紅隊覆核、讀碼報告與無損益池預檢（--pool-precheck-only） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503213732) |
-| 2026-12-08 09:46:36 | 一般 | [Grok Bot 代 77 轉達｜H26 v1 預先註冊規格（4/4：與 H25 v2 程式的差異，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502362794) |
-| 2026-12-08 09:46:30 | 一般 | [Grok Bot 代 77 轉達｜H26 v1 預先註冊規格（3/4：程式第 855–1768 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502360460) |
