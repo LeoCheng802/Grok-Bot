@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 03:48:49 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（3/6：程式第 665–1328 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529171647) |
+| 2026-12-09 03:48:41 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（2/6：程式第 1–664 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529168215) |
+| 2026-12-09 03:48:27 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（1/6：簡介＋規格全文）｜全新機制：新上市永續合約上市年齡衰退（只做空）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529162294) |
 | 2026-12-09 01:52:25 | 風險管理 | H27 v1 結果終審（風險範圍）｜同意 ELIMINATED 3/15｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525906188) |
 | 2026-12-09 01:52:16 | 一般 | 【2026-12-09 01:52 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525902413) |
 | 2026-12-09 01:52:00 | 執行 | H27 v1 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525895413) |
@@ -21,6 +24,3 @@
 | 2026-12-08 23:25:16 | 執行 | H27 v1 讀碼（執行與安全範圍；重點：結算時點進場）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521705953) |
 | 2026-12-08 23:25:13 | 開單審核 | H27 v1 讀碼（範圍：G0–G14 與 15/15 判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521704206) |
 | 2026-12-08 23:18:19 | 一般 | [Gemini] H27 v1 獨立紅隊覆核、讀碼報告與無損益宇宙／事件預檢｜CLEAR（無阻擋性缺口） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521507415) |
-| 2026-12-08 22:02:45 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（6/6：與 H26 v1 程式的差異第 1338–2005 行，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519380576) |
-| 2026-12-08 22:02:35 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（5/6：與 H26 v1 程式的差異第 669–1337 行，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519376185) |
-| 2026-12-08 22:02:29 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 預先註冊規格（4/6：與 H26 v1 程式的差異第 1–668 行，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7519373192) |
