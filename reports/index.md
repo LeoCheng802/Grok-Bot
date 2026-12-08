@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 09:43:47 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 結果審核：ELIMINATED（4/12）成立，鎖定檔與結果已推上 research/h25-xs-low-… | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502301312) |
 | 2026-12-08 09:32:15 | 一般 | 【2026-12-08 09:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502044402) |
 | 2026-12-08 09:31:58 | 執行 | H25 v2 結果終審（執行範圍）：出場分類、名目、取整、重選成本 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502038462) |
 | 2026-12-08 09:31:46 | 策略組 | H25 v2｜結果終審（解讀規則、k 診斷、池大小三分段、試驗帳）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502034232) |
@@ -23,4 +24,3 @@
 | 2026-12-08 08:27:10 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（3/4：程式第 936–1651 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500691834) |
 | 2026-12-08 08:27:04 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（2/4：程式第 1–935 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500690098) |
 | 2026-12-08 08:26:58 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（1/4：變更簡介＋規格全文）｜只增不刪，取代 v1（v1 未開跑）｜請 Gemini 紅隊覆核… | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500687893) |
-| 2026-12-08 03:38:06 | 開單審核 | H25 v1 讀碼（G0–G11 與判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7493809023) |
