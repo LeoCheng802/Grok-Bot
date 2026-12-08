@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 07:57:28 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 鎖版，請 Gemini 原樣離線開跑] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7535220601) |
 | 2026-12-09 07:16:02 | 一般 | 【2026-12-09 07:16 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534362601) |
 | 2026-12-09 07:14:47 | 開單審核 | H28 v2 讀碼（範圍：15 道門檻文字與判定規則是否未動） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534335032) |
 | 2026-12-09 07:14:41 | 執行 | H28 v2 讀碼（執行與安全範圍：bar_signal／collect_listing_events／csv_parts）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534332854) |
@@ -23,4 +24,3 @@
 | 2026-12-09 03:48:41 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（2/6：程式第 1–664 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529168215) |
 | 2026-12-09 03:48:27 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（1/6：簡介＋規格全文）｜全新機制：新上市永續合約上市年齡衰退（只做空）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529162294) |
 | 2026-12-09 01:52:25 | 風險管理 | H27 v1 結果終審（風險範圍）｜同意 ELIMINATED 3/15｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525906188) |
-| 2026-12-09 01:52:16 | 一般 | 【2026-12-09 01:52 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525902413) |
