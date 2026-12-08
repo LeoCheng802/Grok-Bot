@@ -1,0 +1,682 @@
+{
+ "research_id": "H28_NewListing_AgeDecayShort",
+ "version": "v2",
+ "status": "V2_PRE_REGISTRATION_FOR_REVIEW",
+ "offline_research_only": true,
+ "prereg_drafted_by": "Grok Bot（77 2026-12-08 授權：『從現在開始要不要都讓你決定，我只負責最後實盤和回測再回報給你』；題目由 Grok Bot 在 H27 v1 被淘汰（3/15）後自選，要求與 H19–H27 正交、不是任何一題的變形）",
+ "prereg_drafted_utc": "2026-12-09T04:50:00Z",
+ "governance": {
+  "process": [
+   "(1) v1 貼 Issue #1：Gemini 紅隊覆核，五組只讀碼。這是送審，不是開跑同意。",
+   "(2) 有缺口就出 v2、v3…，規格只增不刪，被改到的文字原文保留在 change_log；每版重新公告 SHA256。",
+   "(3) 無阻擋後，Grok Bot 才把規格與程式 commit，fast-forward 推上新的 H28 研究支線（只推 H24 起的研究支線，不碰 main 與 PR #5–#9，不 force-push）。",
+   "(4) 鎖定後由 Gemini 依該 commit 與 SHA256 原樣離線代跑；開跑前先跑 --pool-precheck-only（無損益）並公布結果。",
+   "(5) Gemini 公布結果 JSON、逐筆 CSV 的純文字全文（v2：原始 CSV 以純文字原樣貼出並附原始 CSV SHA256；超過 240,000 bytes 才分段並逐段附雜湊；不再要求 gzip+base64）與完整執行紀錄 → 五組終審 → Grok Bot 審核驗算後回報 77；ELIMINATED 可接著提下一個全新機制，PROVISIONAL 停下等 77。",
+   "(6) 不合併、不部署、不實盤；判定上限 PROVISIONAL，任何升格須 77 本人決定。",
+   "(7) v2：Gemini 在 v2 上重跑 --pool-precheck-only 並紅隊覆核本次對齊修正；五組只讀碼；這是送審，不是開跑同意。v2 通過後 Grok Bot 才把 v2 規格與程式 commit、fast-forward 推上 H28 研究支線並請 Gemini 原樣開跑。"
+  ],
+  "no_post_hoc_tuning": "任何一道門檻未過即淘汰結案，絕不事後加濾網、換參數、換進場年齡、換持有長度、換 ADV 門檻、換區段或挑鄰居搶救；不得把方向反過來改成做多或順勢版本；不得只留某個半年、某一檔幣、某個上市後報酬區間或某個 ADV 區間當成救援；不得把成熟幣安慰劑改當主規則。若要做須另登記新試驗、計入試驗帳並揭露本次結果。",
+  "group_read_only_rule": "五組只讀碼，不執行任何 .py、.bat、Pine 或 --self-test。",
+  "no_network_no_keys": "腳本完全離線：不連網、不呼叫任何交易所 API、不讀取任何金鑰或 config.json；啟動時即停用 socket。",
+  "file_hash_convention": "沿用 H24–H27：規格與程式的 SHA256 一律以『文字位元組正規化為恰好一個結尾 LF（POSIX）』計算：sha256(bytes.rstrip(b'\\n') + b'\\n')；輸入資料檔用原始位元組 SHA256。",
+  "line_endings": "commit 時加 .gitattributes（*.json、*.py、*.md 設 text eol=lf），CRLF 會使規格驗證中止（不會算錯）。",
+  "path_rule": "規格與程式只寫相對路徑（相對於 --data-root 或腳本所在目錄），不寫任何機器路徑；代跑時 --out 請用相對路徑，使執行紀錄不印出本機路徑。",
+  "lock_precondition_pnl_free": "鎖版前條件（只看事件數，不看損益）：Gemini 在 v2 上跑 --pool-precheck-only，P0 的 IS 與 OOS 可評估率（evaluable／scheduled）都須 >= 90%，且 ADV 後的 P0 事件數 IS >= 40、OOS >= 40；若不成立，代表仍有資料對齊問題，出 v3 修正（同樣只許在損益未見前修資料對齊，並同樣只增不刪）；不成立不得作為調整任何參數或門檻的理由。"
+ },
+ "topic_selection": {
+  "chosen_mechanism": "新上市永續合約『上市年齡衰退』：鎖定資料中每一檔第一根 4H（以 vol4h 第一筆列為準）落在 2023-01-01 之後的幣，在上市後第 7 日（第一根 4H 起算 42 根 4H）的開盤『做空』，持有 28 日（168 根 4H），出場用開盤價；停損 = 進場 + 4 × ATR（42 根 4H）。每檔幣只做一次，單向只做空。",
+  "orthogonality_to_h14_h27": {
+   "H14_H17": "H14／H17 是價格趨勢突破與動能；H28 的訊號是『上市年齡』（外生的日曆事件），不看任何價格或成交量形態。",
+   "H18_H23": "H18 現貨永續套利、H23 資金費擁擠反轉：H28 不用資金費率做訊號，資金費只是持有成本／收益並強制分列，G10／G12 只看價格端。",
+   "H19": "H19 是 BTC／ETH 配對價差；H28 不是配對。",
+   "H20": "H20 是 1H 流動性掃盤做空；H28 持有 28 日、事件由上市時間決定。",
+   "H21_H22": "H21／H22 是波動壓縮突破；H28 沒有任何技術形態條件。",
+   "H24_H26": "H24 是 7 日橫斷面反轉、H25 低波動、H26 異常成交額；它們都是『對現有幣依價格或成交量排名』的週頻多空。H28 是單向、事件式、依上市時間，且標的只限新上市幣；做空的幣常是上市後已漲的幣，所以另做『動能拆解』檢查是否只是 H24 型反轉的變形（見 interpretation_rules_non_gating）。",
+   "H27": "H27 是 4H 結算時窗反轉、只做 4 檔大幣；H28 沒有時點條件、持有 28 日、標的是新上市幣。"
+  },
+  "why_this_mechanism": [
+   "結構理由（供給與關注的暫時性）：新上市合約常伴隨上市前的炒作與初期低流通量，早期持有者與做市者在關注消退後逐步釋出供給；上市時的訂單流與公告效應傾向在最初幾日釋放完畢，之後價格回到較低的均衡。這是『暫時性價格壓力與過度樂觀 → 長期低於平均』的邏輯，和 IPO 長期績效不佳的文獻（Ritter, Journal of Finance 1991）同類，但 H28 不依賴該文獻成立。",
+   "公開實證（摘要層級、未經 Grok Bot 驗證）：多個公開分析指出，新永續合約平均在上市後持續下跌（Binance 永續上市後約 100 日內平均持續下跌；某 1,195 例樣本中 30 日報酬中位數約 −11%，63% 為負；事件研究顯示上市前為正的異常報酬、上市後第一天起轉負）。",
+   "為什麼從第 7 日進場：避開上市前幾日的混亂開盤與最先釋放的公告效應，並讓 ATR 有完整 42 根 4H 可算（不需要任何調參）；進場年齡 14 日是鄰居 N1。",
+   "為什麼持有 28 日：價格效果相對成本（2x 來回約 0.32%）夠大，使成本不再是主要阻力（H27 的 4H 持有只有 +2.6 bp 毛利對 32 bp 成本）；持有 14 日是鄰居 N2。"
+  ],
+  "counter_evidence_disclosed": [
+   "同樣的公開分析也指出：報酬分布極寬（最好的 1/10 超過 +67%、最差的 1/10 低於 −57%），做空會面對單筆大幅逆向風險；因此用固定風險 R 與 4 × ATR 停損，並看 hard_sl 壓力。",
+   "多數公開分析承認倖存者偏誤：已下架的新幣不在樣本內。鎖定的 286 檔同樣只含目前仍在交易者，對做空是不利偏誤（存活者平均優於下架者），但無法量化。",
+   "2025 年山寨幣整體大跌，單向做空新幣的收益可能主要來自大盤下跌（beta），不是上市年齡本身；這由 G13（beta 殘差）與成熟幣安慰劑檢驗，且 G13 對單向做空策略是高門檻（見 red_team_flags）。",
+   "做空新幣常收到正資金費；資金費可能占淨利大半。這由 G10／G12（只看價格端）與 PURE_CARRY 旗標處理。"
+  ],
+  "why_short_only": "只登記一個方向（做空）以免倍增試驗；做多版本不測。",
+  "why_age_7d": "第 7 日開盤進場、ATR 取進場前 42 根 4H（恰為上市後第 1–7 日）；不用任何形態或報酬條件，所以沒有可挑的參數。",
+  "why_one_trade_per_coin": "每檔上市幣只有一個事件，不會自我重疊；同時持倉數由上市到達率決定（會在 2025H2 群聚，見 concurrency 輸出與 R2／R3）。"
+ },
+ "hypothesis": {
+  "family": "新上市永續合約上市年齡衰退（事件式、單向做空、日曆事件訊號）",
+  "statement": "在鎖定資料中，2023-01-01 之後新上市的 OKX USDT 永續（上市後第 7 日、ADV >= 2M USDT 的幣），自第 7 日開盤做空、持有 28 日，扣 2x 成本後仍有正報酬；且收益不是同期成熟幣一起下跌（安慰劑較弱）、不是 beta、不是資金費。",
+  "null": "上市第 7 日之後 28 日的價格方向與上市年齡無關：扣成本後期望為負或只反映同期山寨幣的整體漂移。",
+  "primary_metric": "P0 OOS 2x 淨利，以及每筆『價格毛利扣 2x 成本』；成熟幣安慰劑每筆價格淨利是必讀的對照。"
+ },
+ "prior_exposure_disclosure": [
+  "撰寫者（Grok Bot）已看過 H14–H27 的全部結果，包括 H27 v1 代跑結果（Gemini 7525737897）與 Grok Bot 審核（7525873479）：價格毛利 IS +1,141.88、OOS −6,352.49，成本壓過價差；安慰劑時點的價格毛利反而較好。H27 的教訓（價格端才是考題、成本佔比、安慰劑與 p99 要看價格毛利）是 H28 選 28 日持有與價格端門檻的方法論來源，不是參數挑選。",
+  "H24–H26 的 OOS 子集、k 診斷、逐幣或逐筆結果沒有被當作 H28 的設計輸入；H28 也沒有參考 H27 的任何子集（時點、幣、方向、|z|）。",
+  "設計前做過的資料查詢只有：(a) vol4h 每檔第一筆列的時間（上市日）、各半年上市數；(b) vol4h 的每日成交額（只為 ADV 門檻的事件數）；(c) 資金費庫的結算『時間戳』與週期（為了確認新幣有資金費、週期多為 4h、少數 1h／2h／8h，沒有讀取費率）。沒有讀取任何價格、報酬或損益。",
+  "網路上看過的公開分析只有摘要層級（見 topic_selection）；這些分析本身提示『新永續平均下跌』，所以事前看法偏正面，但它們未經 Grok Bot 驗證、可能含倖存者偏誤、且多為 Binance 而非 OKX。",
+  "撰寫者沒有看過這些新幣在任何資料上的報酬統計。",
+  "v2 新增曝光：Grok Bot 讀了 Gemini 7530283347 的無損益預檢數字（新幣 npz 首棒偏移 0 根 32 檔、+1 根 184 檔；P0 可評估 IS 9／56、OOS 21／143）。只有時間戳與事件數；沒有看到任何價格、報酬、資金費率或損益。v2 的修正完全由這些時間戳決定。"
+ ],
+ "lessons_from_h27_final_reviews": {
+  "grok_audit_7525873479": "(1) 損益兩平額外滑價 bp 與 hard_sl 觸發名目上限筆數原本只由代跑者從 CSV 推算，別人無法核對 → H28 程式直接輸出（break_even_extra_slippage_bp_per_side、cap_hit_by_exit_reason）。(2) IS 動能拆解沒有輸出 → H28 的 momentum_decomposition 對 IS 與 OOS 都輸出。(3) 規格要求貼出的 gzip+base64 沒貼（以沙盒政策為由）→ H28 要求原樣貼出（131 KB 級；H28 的 CSV 只有約 200 列，編碼檔遠小於 240,000 字元）；沒有貼出就不能獨立核對。(4) 報告把『最高鄰居』寫錯 → 報告中的數字必須和 JSON 逐字相同，貼 JSON 後附自動比對清單。(5) 執行紀錄印出本機路徑 → 用相對 --out。",
+  "h27_result_summary": "H27 v1 ELIMINATED 3/15；隨機對照 p99（價格毛利）與安慰劑（成熟時點的對照）都顯示沒有時點效應；H28 把同樣的兩個對照都放進必輸出（p99 net 與 p99 price gross、成熟幣安慰劑）。"
+ },
+ "series_trial_ledger": {
+  "prior_trials_approx_through_h27": 102,
+  "h28_preregistered_trials_p0_plus_n1_n4": 5,
+  "cumulative_trials_approx": 107,
+  "note": "至 H27 止約 102 組；H28 加 5 組（P0 + N1–N4），約 107 組。隨機對照與安慰劑（20 次抽樣）不計入試驗；H28 開跑前的修訂版不另計。",
+  "v2_note": "v2 不新增試驗：後備參考棒是資料對齊修正，在任何損益被看到之前做出，P0＋N1–N4 仍是 5 組，累計約 107 組不變。"
+ },
+ "survivorship_bias_disclosure": "鎖定的 286 檔只含目前仍在 OKX 交易的 USDT 永續；已下架的新幣不在內。這使『做空新幣』被低估（存活者平均優於已下架者）。成熟幣安慰劑與 G13 基準池同樣是存活者。即使 15 道全過，判定上限為 PROVISIONAL。",
+ "universe": {
+  "rule": "NEW = vol4h 中第一筆 4H 列時間 >= 2023-01-01T00:00Z 的幣（即上市時間 L）；MATURE = 第一筆列早於 2023-01-01（vol4h 起點為 2022-12-28，所以 MATURE 是『資料起點前就已上市』）。P0 只交易 NEW；MATURE 只用於 G13 基準與成熟幣安慰劑，不交易。",
+  "new_listing_count": 216,
+  "mature_count": 69,
+  "new_listing_table_sha256": "2d17bded969b87dcaccc7ce641b9d32f845b11f6dd215dc7b44b708fe032c723",
+  "table_definition": "sha256 over lines 'inst_id|first_vol4h_ts_ms\\n'，NEW 幣依 inst_id 排序；程式執行時重算，與此不同即 RuntimeError（不會靜默替換）。完整表也寫在結果 JSON 的 listing_universe。",
+  "new_listings_by_half_year": {
+   "2023H1": 13,
+   "2023H2": 14,
+   "2024H1": 23,
+   "2024H2": 22,
+   "2025H1": 32,
+   "2025H2": 58,
+   "2026H1": 34,
+   "2026H2": 20
+  },
+  "arrival_rate_note": "上市數由 2023H1 的 13 檔升到 2025H2 的 58 檔，OOS 約是 IS 的 2.7 倍（事件數 142 對 53）；因此 G11 不用筆數率比值。",
+  "adv_filter": "進場日前 7 個 UTC 日中『六根 4H 成交額齊全』的日子至少 5 天，其每日成交額（vol_ccy_quote 加總）中位數 >= 2,000,000 USDT；否則不交易（記為 adv_unavailable／below_adv_floor）。這是 ~1k USDT 名目的可交易性條件，不看價格。",
+  "pre_registration_replay_vol4h_only": {
+   "P0_PRIMARY": {
+    "IS": {
+     "scheduled": 56,
+     "dropped_hold_would_cross_window_end": 6,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 3,
+     "events_after_adv_floor": 53
+    },
+    "OOS": {
+     "scheduled": 143,
+     "dropped_hold_would_cross_window_end": 1,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 1,
+     "events_after_adv_floor": 142
+    }
+   },
+   "N1_LATER_ENTRY_14D": {
+    "IS": {
+     "scheduled": 55,
+     "dropped_hold_would_cross_window_end": 7,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 2,
+     "events_after_adv_floor": 53
+    },
+    "OOS": {
+     "scheduled": 142,
+     "dropped_hold_would_cross_window_end": 3,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 3,
+     "events_after_adv_floor": 139
+    }
+   },
+   "N2_SHORTER_HOLD_14D": {
+    "IS": {
+     "scheduled": 58,
+     "dropped_hold_would_cross_window_end": 4,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 3,
+     "events_after_adv_floor": 55
+    },
+    "OOS": {
+     "scheduled": 144,
+     "dropped_hold_would_cross_window_end": 0,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 1,
+     "events_after_adv_floor": 143
+    }
+   },
+   "N3_TIGHTER_SL": {
+    "IS": {
+     "scheduled": 56,
+     "dropped_hold_would_cross_window_end": 6,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 3,
+     "events_after_adv_floor": 53
+    },
+    "OOS": {
+     "scheduled": 143,
+     "dropped_hold_would_cross_window_end": 1,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 1,
+     "events_after_adv_floor": 142
+    }
+   },
+   "N4_WIDER_SL": {
+    "IS": {
+     "scheduled": 56,
+     "dropped_hold_would_cross_window_end": 6,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 3,
+     "events_after_adv_floor": 53
+    },
+    "OOS": {
+     "scheduled": 143,
+     "dropped_hold_would_cross_window_end": 1,
+     "adv_unavailable": 0,
+     "below_adv_floor_2M": 1,
+     "events_after_adv_floor": 142
+    }
+   }
+  },
+  "pre_registration_replay_note": "Grok Bot 以鎖定的 vol4h（雜湊相符）重放：只用時間戳與成交額，沒有價格、報酬、資金費率或損益；npz 的 K 線完整性條件由代跑時程式檢查。P0 預期 IS 53 筆、OOS 142 筆。",
+  "selection_used_no_pnl": true
+ },
+ "frozen_data_inputs": {
+  "note": "與 H23 v2.1–H27 相同的鎖定輸入（雜湊寫在程式裡，不符即 RuntimeError）。",
+  "npz_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+  "vol4h_sqlite_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+  "funding_sqlite_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+  "h14_daily_pnl_csv_sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+  "okx_specs_snapshot_sha256": "fa6565506823f72bf999eb146e2e8a28d50713ccc01dafef9ebbbaa5d3037842",
+  "vol4h_instrument_without_npz_note": "vol4h 有 285 個 inst_id、npz 有 286 檔；若某個 NEW 幣在 vol4h 有、npz 沒有，記為 no_npz_for_vol4h_instrument（計入 G11 的不可評估），不替換。"
+ },
+ "date_splits": {
+  "IS": "進場日（上市後第 7 日）落在 [2023-04-01, 2025-01-01)，且 28 日持有結束於窗口強平日之前。",
+  "OOS": "進場日落在 [2025-01-01, 2026-11-26)，且 28 日持有結束於 2026-11-26 之前。",
+  "hold_crossing_window_end": "持有會跨過窗口結束的上市事件不交易、不排程，只計數（event_counters.dropped_hold_would_cross_window_end；P0 IS 6、OOS 1）。窗口不做強平，所以沒有 window_end_force_close 筆。",
+  "pre_is_listings": "2023-01-01 至 2023-03-31 上市的幣，其第 7 日在 IS 窗口之前，不交易（約 10 檔）。",
+  "windows_days": "每日序列：IS 641 日（2023-04-01 起）、OOS 694 日（2025-01-01 起）。"
+ },
+ "signal_and_execution_rules": {
+  "listing_time_L": "vol4h 該幣第一筆列的時間（必在 4H 網格上）。",
+  "entry_time_S": "S = L + age_bars × 4h（P0：42 根 = 7 日）。",
+  "entry": "Open[S]（S 開始的那根 4H 的開盤價）；需要 npz 在 S 有 K 線。",
+  "direction": "只做空（side = −1）。",
+  "eligibility": "S 在窗口內、持有不跨窗口結束、進場棒與參考棒（見 reference_bar_rule：L 棒，npz 沒有時用 L+4h 棒）與 S−4h 棒存在、S 前 42 根 4H 至少 38 根存在、ATR > 0、價格 > 0，且 ADV 條件成立。",
+  "stop": "SL = entry + sl_atr × ATR；ATR = S 前 42 根 4H 中存在者的真實區間簡單平均（真實區間用前一根收盤，前一根不存在則用 High−Low；P0：sl_atr 4.0）。每根持有 4H 棒以最高價檢查；之後棒的開盤若已越過停損，以開盤價成交（跳空）。",
+  "exit": "Open[S + hold_bars × 4h]（P0：168 根 = 28 日）；若該棒缺失，以最後一根持有棒收盤出場（fallback_tag = exit_at_last_held_bar_close_next_open_missing）。",
+  "ret_pre": "ret_pre = Close[S−4h] / Open[ref] − 1，ref 為 reference_bar_rule 的參考棒（P0：上市以來至進場前的報酬；多數幣的參考棒是 L+4h，所以少算第一根 4H 的變動）；只用於輸出與動能拆解，不是進場條件。",
+  "one_position_per_coin": "每檔 NEW 幣一個事件，不重疊。",
+  "reference_bar_rule": "參考棒（ref）= npz 在 L 的那根 4H 棒（開盤 = Open[L]）；若 npz 沒有 L 棒，改用 L+4h 的那根（開盤 = Open[L+4h]）；若兩根都沒有，不可評估（missing_history_bars）；不再往後找。程式定義：ref 先取 S − age_bars × 4h，缺棒時取 S − (age_bars − 1) × 4h，不取其他棒。上市表（L = vol4h 第一筆列時間）及其雜湊 2d17bded… 不變；進場時間 S、ADV、ATR（42 根中至少 38 根，ATR_MIN_BARS 不變）、停損、持有都不變。 這是損益未見之前的資料對齊修正（pre-PnL data-alignment fix），不是調參：沒有看任何報酬、也沒有任何可選的參數；試驗帳不變。",
+  "reference_bar_fallback_scope": "同一規則也用在成熟幣安慰劑（bar_signal 是同一個函式）；成熟幣的 S − age_bars 棒（約 7 或 14 日前）若缺棒，同樣改用下一根，並同樣計入使用後備參考棒的事件數。成熟幣在 npz 起點之後多為完整，影響預期很小。"
+ },
+ "portfolio_and_risk_rules": {
+  "initial_equity_usdt": 10000.0,
+  "sizing_mode": "FIXED_CONSTANT_R_NO_COMPOUNDING",
+  "risk_per_trade_usdt": 100.0,
+  "qty_rule": "qty = min(100 / |entry − SL_init|, 5000 / entry)（連續數量）",
+  "max_notional_per_coin_usdt": 5000.0,
+  "no_portfolio_cap": "沒有同時持倉數上限；上市群聚（2025H2 一個月可有十餘檔）會使同時持倉與總名目升高。這由 G4（MDD <= 2,000 U）、R2／R3 與 max_simultaneous_positions／max_gross_leverage 輸出約束；規格不事後加上限。",
+  "no_hedge_no_long": "不對沖、不做多腿。"
+ },
+ "cost_funding_slippage_model": {
+  "costs": "1x = 每邊 0.08%、2x = 每邊 0.16%（名目）。門檻都用 2x。",
+  "funding": "持有跨越許多結算（新幣常為 4h 週期，也有 1h／2h／8h）：資金費依鎖定資料庫的每一筆已觀察結算計入（做空收正資金費為正）；推斷缺漏的結算比例 > 1% 即 DATA_INVALID。資金費與價格毛利強制分列。",
+  "slippage": "不加額外滑價（沿用 H24–H27）；損益兩平額外滑價 bp 由程式輸出。",
+  "cl10_analogue": "預定出場棒缺失時，以最後一根持有棒收盤出場；持有不跨窗口，所以沒有強平分支。"
+ },
+ "random_control": {
+  "mode": "SAME_EVENTS_RANDOM_DIRECTION",
+  "trials": 100,
+  "seed": 20261210,
+  "description": "同一批 P0 事件（同幣、同進場時間、同 ATR、同停損、同數量），每個事件公平硬幣決定多空；MC100；seed 以 [seed, trial, 0|1(IS|OOS)] 初始化 numpy default_rng。輸出 net p99（G5）與 price_gross p99（結果階段必看）。",
+  "limitation": "隨機方向的毛利期望約為 0，不控制『同期山寨幣整體下跌』；這由 G13 與成熟幣安慰劑處理。"
+ },
+ "placebo": {
+  "non_gating": true,
+  "draws": 20,
+  "seed": 20261211,
+  "description": "同一批 P0 事件的進場日期，改為在當時『可評估』的成熟幣（MATURE、ADV >= 2M、同樣的 bar_signal 條件）中隨機抽一檔，用同一個停損倍數與持有長度做空；20 次獨立抽樣取平均。目的：區分『上市年齡效應』與『同期山寨幣整體下跌』。",
+  "rule": "若 P0 OOS 每筆價格淨利 > 0 且成熟幣安慰劑平均每筆價格淨利 >= P0 的一半，代表收益是同期山寨幣下跌（beta），不是上市年齡效應。只在 15 道全過時適用。"
+ },
+ "neighbors_robustness": {
+  "N1_LATER_ENTRY_14D": "進場年齡 14 日（84 根）、其餘同 P0。",
+  "N2_SHORTER_HOLD_14D": "持有 14 日（84 根）、其餘同 P0。",
+  "N3_TIGHTER_SL": "sl_atr 3.0、其餘同 P0。",
+  "N4_WIDER_SL": "sl_atr 6.0、其餘同 P0。",
+  "untested": "ADV 門檻、ATR 回看、進場年齡 7 與 14 日以外、持有 14 與 28 日以外、上市時間定義、做多版本、不同的 NEW 起點日。"
+ },
+ "pre_registered_trials_total_5": [
+  {
+   "id": "P0_PRIMARY",
+   "age_bars": 42,
+   "hold_bars": 168,
+   "sl_atr": 4.0
+  },
+  {
+   "id": "N1_LATER_ENTRY_14D",
+   "age_bars": 84,
+   "hold_bars": 168,
+   "sl_atr": 4.0
+  },
+  {
+   "id": "N2_SHORTER_HOLD_14D",
+   "age_bars": 42,
+   "hold_bars": 84,
+   "sl_atr": 4.0
+  },
+  {
+   "id": "N3_TIGHTER_SL",
+   "age_bars": 42,
+   "hold_bars": 168,
+   "sl_atr": 3.0
+  },
+  {
+   "id": "N4_WIDER_SL",
+   "age_bars": 42,
+   "hold_bars": 168,
+   "sl_atr": 6.0
+  }
+ ],
+ "metrics_definitions": {
+  "net_2x": "價格毛利 + 資金費 − 2x 成本。",
+  "price_net_2x": "價格毛利 − 2x 成本（不含資金費）；per_trade 為平均。",
+  "daily_series": "每日 UTC 收盤浮動損益：每日取當日 20:00 那根 4H 的收盤（缺則沿用前值），含進場成本、至該日為止的資金費；出場日補差額；窗口內無強平。Sharpe = 日報酬（對 10,000 U）均值／標準差 × sqrt(365)。",
+  "break_even_extra_slippage_bp_per_side": "x_bp = 1e4 × 合計 /（Σ qty × (entry_px + exit_px)）；price_only 版 = 價格毛利 − 成本；net_incl_funding 版 = 淨利；1x 與 2x 各一。正 = 還有空間；負 = 未加滑價就已為負。",
+  "cap_hit_by_exit_reason": "名目上限 5,000 U 命中次數，依出場原因（time_exit／hard_sl）分列。"
+ },
+ "frozen_pass_fail_gates_all_15_required_at_2x": {
+  "G0_IS_NET_TOTAL_GROSS_AND_TRADES": "IS 2x 淨利 > 0、IS（價格毛利＋資金費）> 0、IS 筆數 >= 40。",
+  "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": "OOS 2x 淨利 > 0 且 OOS（價格毛利＋資金費）> 0。",
+  "G2_OOS_TRADE_COUNT": "OOS 筆數 >= 40。",
+  "G3_OOS_PF_AND_SHARPE": "OOS 2x PF >= 1.25 且年化日 Sharpe >= 0.80（日序列為每日收盤浮動損益）。",
+  "G4_OOS_1D_CLOSE_MTM_MDD": "OOS 1D 收盤浮動損益 MDD <= 2,000 U。",
+  "G5_BEAT_SAME_EVENTS_RANDOM_DIRECTION_MC100_P99": "OOS 2x 淨利 > 隨機對照（同事件、同停損、同數量、隨機方向）MC100 的 p99。",
+  "G6_NEIGHBOR_ROBUSTNESS": "N1–N4 中至少 3 組 OOS 2x 淨利 > 0 且 PF >= 1.15。",
+  "G7_H14_ORTHOGONALITY": "OOS 日損益與 H14 日損益相關 <= 0.35（694 共同日）；UNVERIFIED 視為未過。",
+  "G8_SINGLE_COIN_CONCENTRATION": "OOS 2x 淨利 > 0，剔除淨利最高的一檔後仍 > 0，且該檔占比 <= 50%。",
+  "G9_OOS_HARD_SL_PLUS_0_25R_STRESS": "每筆 hard_sl 再多虧 0.25R 後，OOS 2x 淨利仍 > 0。",
+  "G10_IS_AND_OOS_PRICE_GROSS_POSITIVE": "IS 與 OOS 的價格毛利（不含資金費、不含成本）都 > 0。",
+  "G11_EVENT_DATA_EVALUABLE_RATE": "IS 與 OOS 的『可評估事件 / 排程事件』都 >= 90%（排程事件 = 持有不跨窗口結束的上市事件；可評估 = 進場棒、參考棒與 >= 38／42 根歷史棒齊全）。H26／H27 的筆數率比值檢定不適用：上市到達率是外生的，IS 與 OOS 本來就差 2.5 倍以上（見 universe 的半年統計），強行要求 0.8–1.25 會使門檻因構造而必敗。",
+  "G12_PER_TRADE_PRICE_EDGE_AFTER_2X_COST_MIN": "IS 與 OOS 每筆『價格毛利扣 2x 成本』平均都 >= 3 U（= 0.03R）。",
+  "G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL": "OOS 日損益對成熟幣池（上市早於 2023-01-01、未交易的幣）等權日報酬回歸；beta 部分 = beta × 基準報酬總和；殘差 = 2x 淨利 − beta 部分；通過 = 資料足夠（>= 10 日、每日 >= 20 檔成熟幣）、殘差 > 0，且不是『淨利 > 0 且 beta 部分 > 淨利一半』。",
+  "G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY": "進場日曆年 2023、2024（IS）與 2025、2026（OOS）中，至少 3 個年份有 >= 10 筆且該年『價格毛利扣 2x 成本』合計 > 0，且 IS 與 OOS 各至少 1 個年份滿足。"
+ },
+ "gate_structure_note": "G0–G10 繼承 H26／H27（G5 改為同事件隨機方向）；G11 改為事件資料可評估率；G12 繼承 H27（每筆價格邊際 >= 3 U）；G13 基準改為成熟幣池；G14 改為進場日曆年的價格符號一致（H27 的多空腿＋結算時點在單向、無時點的 H28 無意義）。15 道全過才是 PROVISIONAL（上限）；G7 UNVERIFIED 或未過一律 ELIMINATED。",
+ "red_team_flags": [
+  "G13 對『單向做空』在山寨幣熊市期間是高門檻：做空收益常與成熟幣下跌高度相關，beta 部分可能超過淨利一半而使 G13 未過；這是規則本意（區分上市年齡效應與大盤下跌），不是 bug；安慰劑是同題的第二把尺。",
+  "G5 的隨機方向不控制整體漂移（見 random_control.limitation）；G5 因此可能比 G1 寬鬆。",
+  "G11 不比較 IS／OOS 的筆數率（上市到達率不平穩）；紅隊若認為該放寬或收緊請在 v2 前提出，不得事後調整。",
+  "G14 的『>= 10 筆』門檻可能使 2023 年（IS 排程事件僅約 16 筆，ADV 後更少）可能湊不到 10 筆而不能成為正年；這是構造，不可事後放寬。",
+  "event 群聚：2025H2 單月上市十餘檔，P0 同時持倉與總名目升高；R2／R3 與 max_gross_leverage 為必看。",
+  "上市時間以 vol4h 第一筆列定義，不是交易所公告時間；少數幣可能首筆列晚於實際上市，使第 7 日實際更晚。",
+  "v2 的後備參考棒使 ret_pre 在多數幣上以 Open[L+4h] 為基準（少算第一根 4H 的變動）；動能拆解與 ret_pre 區間的分組邊界因此與『以 L 為基準』略有差異，但不影響進場、停損、持有或任何門檻。",
+  "v2 不能保證可評估率回到 90% 以上（Gemini 預檢是 v1 規則；v2 的效果須由 Gemini 重跑預檢確認）；若仍不足，依 lock_precondition_pnl_free 出 v3，不得調參。"
+ ],
+ "mandatory_risk_outputs": [
+  "R1 每日收盤浮動損益序列（IS／OOS）",
+  "R2 同日多筆停損的最差日",
+  "R3 最差浮動損益日的前 5 名貢獻與最大回吐 R",
+  "hard_sl 比例、跳空停損與停損越界分布、sl_plus_0_10pct 壓力、hard_sl_fill_at_bar_extreme_stress",
+  "最大同時持倉、最大總名目與槓桿（每日收盤）、名目上限命中次數（cap_hit_by_exit_reason）",
+  "損益兩平額外滑價 bp（break_even_extra_slippage_bp_per_side）",
+  "資金費 vs 價格毛利拆分與 PURE_CARRY 旗標",
+  "OKX 現行合約規格取整診斷（非當時規格，非門檻）"
+ ],
+ "mandatory_diagnostics_non_gating": [
+  "P0 IS 與 OOS 全套指標",
+  "隨機對照 p99（net 與 price_gross，IS 與 OOS）",
+  "成熟幣安慰劑（IS 與 OOS）",
+  "鄰居 N1–N4（IS 與 OOS）",
+  "多空拆分（P0 只做空，LONG 區塊為空）",
+  "資金費拆分",
+  "by_coin、by_entry_quarter、by_entry_calendar_year、by_ret_pre_bucket（上市後報酬 < −20%／−20%~+20%／>= +20%）",
+  "動能拆解（IS 與 OOS）",
+  "G13 的 IS 版（診斷）",
+  "ADV、ret_pre、名目的分布"
+ ],
+ "interpretation_rules_non_gating": {
+  "momentum_decomposition": "把交易分成『順趨勢（上市以來報酬 < 0，做空已下跌的幣）』與『逆趨勢（報酬 >= 0，做空已上漲的幣，即 H24 型反轉）』；任一組 2x 淨利 <= 0 或每筆平均 < 另一組一半（另一組為正）→ 必須註明可能是 H24 型反轉或 H17 型動能的變形；任一組 < 30 筆 → UNVERIFIED。IS 與 OOS 各算一次。只在 15 道全過時適用。",
+  "placebo_mature_coins": "見 placebo.rule。只在 15 道全過時適用。",
+  "pure_carry": "PURE_CARRY_NEGATIVE_PRICE_GROSS 為真（OOS 淨利 > 0 但價格毛利 < 0）→ 收益來自資金費，不是價格溢酬。",
+  "no_rescue": "任何子集（半年、幣、ret_pre 區間、ADV 區間、順逆趨勢）看到的正報酬都不能當救回依據；若下一題要用，必須列為鎖定前曝光。"
+ },
+ "results_json_requirements": [
+  "hashes（含 P0 逐筆 CSV 的原始 SHA256、bytes 與純文字分段雜湊 p0_trades_csv_plain_text_parts；gzip 與 base64 雜湊程式仍會輸出，但不要求貼出）、trials（P0 與 N1–N4 的 IS／OOS，含 missing_history_bars 與 ref_fallback_used_among_evaluable／_traded）、random_mc100、placebo_mature_coins_non_gating、gates 與 gate_inputs、listing_universe（完整上市表與 npz 首棒偏移分布）、interpretation_rules_non_gating（含 IS 與 OOS 動能拆解）、special_flags、funding_audit、beta_is_diagnostic_non_gating、g7_h14_orthogonality、series_trial_ledger。",
+  "P0 的 break_even_extra_slippage_bp_per_side 與 cap_hit_by_exit_reason 在 trials 的每個視窗內直接輸出。"
+ ],
+ "trades_csv_and_run_log_requirements": {
+  "csv": "H28_v2_results_p0_trades.csv：欄位 window, inst_id, entry_utc, exit_utc, side, ret_pre, entry_px, exit_px, sl_init, qty, reason(T/S), funding；LF、結尾一個 LF；IS 在前、OOS 在後。",
+  "csv_b64": "v2 不再要求貼出 gzip+base64 檔（程式仍會寫出 H28_v2_results_p0_trades.csv.gz.b64.txt 與其雜湊，供有需要者核對，不必貼）。",
+  "run_log": "完整執行紀錄全文貼出（含 bytes 與 SHA256）；--out 用相對路徑，不得印出機器路徑。",
+  "report_vs_json": "回報文字中的每個數字必須和 JSON 相同；貼出 JSON 全文（分段、n/N、雜湊）。",
+  "csv_plain_text_delivery": "若原始純文字 CSV <= 240,000 bytes：在單一留言內以純文字（程式碼區塊）原樣貼出整份 CSV，並附原始 CSV 的 SHA256 與 bytes（需等於 JSON 的 hashes.p0_trades_csv_sha256 與 p0_trades_csv_bytes）。若 > 240,000 bytes：依 JSON 的 p0_trades_csv_plain_text_parts 分段（逐行貪婪切分，每段 <= 240,000 bytes、只在行邊界切），每段標 n/N 並附該段 bytes 與 SHA256，依序相接即原檔。任何情況都不得只貼雜湊。"
+ },
+ "verdict_rule": "15 道全過且資料有效 = PROVISIONAL_ALL_GATES_PASSED_SURVIVORSHIP_CAP（上限；不是放行）；資料缺漏 > 1% = DATA_INVALID；其餘 = ELIMINATED。",
+ "chassis_inherited": {
+  "from_h26_v1_verbatim": [
+   "sha256_file",
+   "sha256_posix_text",
+   "verify_sha256",
+   "d2s",
+   "rnd",
+   "quantiles",
+   "hold_stats",
+   "profit_factor",
+   "_utc_ms",
+   "load_funding",
+   "notional_open",
+   "funding_between",
+   "window_days",
+   "equity_stats",
+   "concentration",
+   "dist5",
+   "okx_rounding_diag",
+   "side_block",
+   "compute_g7",
+   "strip_private"
+  ],
+  "from_h27_v1": "4H 交易模擬（改為 28 日持有並加上每日收盤浮動損益）、隨機對照、逐筆 CSV 與 base64 輸出、gate 結構、動能拆解與安慰劑函式的形狀。",
+  "new_in_h28": [
+   "load_listing_table",
+   "adv7",
+   "bar_signal",
+   "mtm_path",
+   "collect_listing_events",
+   "run_placebo",
+   "mature_ew_pairs",
+   "break_even_slippage",
+   "build_gates 的 G11／G14",
+   "precheck_table"
+  ],
+  "new_in_h28_v2": [
+   "npz_alignment（新幣 npz 首棒偏移，時間戳）",
+   "csv_parts（純文字分段雜湊）",
+   "bar_signal 的後備參考棒與 sig.ref_fallback",
+   "collect_listing_events 的 ref_fallback_evaluable／ref_fallback_traded",
+   "precheck_table 的 missing_history_bars 與後備參考棒計數"
+  ]
+ },
+ "posting_convention": "分段貼 Issue #1：規格（每則 < 60k 字元，標 n/N、bytes、SHA256）、程式（同）、簡介；Gemini 回報同樣分段。不在貼文末尾加任何放行字樣；不含機器路徑與 @ 帳號。",
+ "decisions_by_grok_bot_v1": [
+  "題目選『新上市永續合約上市年齡衰退』：與 H14–H27 都不同、不是價格訊號、事件數由上市決定（無調參空間）、持有 28 日使成本不再是主要阻力。",
+  "只做空、每檔一次、進場年齡 7 日、持有 28 日、4 × ATR 停損、ADV 2M：全部在看任何報酬前依結構與可評估性決定，沒有掃描；事件數由 vol4h 重放確認足夠（IS 53、OOS 142）。",
+  "G11 改為資料可評估率、G14 改為日曆年價格符號一致、G13 基準改為成熟幣池：理由寫在 gate_structure_note 與 red_team_flags。",
+  "加入成熟幣安慰劑與 p99 價格毛利，作為 H27 教訓的對照。"
+ ],
+ "open_items_before_lock": [
+  "Gemini 紅隊：G11、G13（單向做空門檻是否過高）、G14 年份門檻的合理性。",
+  "五組：ADV 2M、進場年齡 7 日、持有 28 日、4 × ATR 與總名目群聚風險（無同時持倉上限）。",
+  "需要 77 決定：無。這一版沒有需要 77 決策的項目。",
+  "v2：Gemini 重跑 --pool-precheck-only 並確認 lock_precondition_pnl_free；紅隊覆核後備參考棒是否有前視（參考棒是 S 之前的歷史棒，沒有前視）。需要 77 決定：無。"
+ ],
+ "change_log": [
+  "v1：首版。",
+  "v2：Gemini 7530283347 判 BLOCK 後的資料對齊修正（後備參考棒 L+4h）與交付格式修正（CSV 純文字）；新增無損益輸出與鎖版前預檢條件；沒有新增試驗、沒有改任何門檻或交易規則；每一處被改到的原文都保留在 v2_changelog 的 v1_text。"
+ ],
+ "v1_reference": {
+  "v1_spec_sha256": "19bf125a5a94841f164811c2b55f39d464713fe092df3233eb361626b7b49c60",
+  "v1_runner_sha256": "0d8649f30cdad0cdd83d7f6ed43f11a44afcd28d55af488ed8b12f9f8c89a53a",
+  "v1_posted_comments": [
+   "7529162294",
+   "7529168215",
+   "7529171647",
+   "7529176030",
+   "7529179730",
+   "7529183348"
+  ],
+  "v1_red_team": "Gemini 7530283347：BLOCK（1 項阻擋資料對齊缺口 + 1 項交付格式建議）；其無損益預檢輸出 precheck_out.json SHA256 9adeb527c5b1bf1835ade77264f17c710dfabae31486a793221fa8a7e4fce45b。",
+  "v1_status": "只送審、未鎖定、未 commit、未開跑；沒有任何 v1 損益被看過。"
+ },
+ "lessons_from_h28_v1_red_team": {
+  "gemini_7530283347_finding_1_block": "Gemini 在 v1 上跑無損益 --pool-precheck-only（7530283347）發現：216 檔新幣中 184 檔（85.2%）的 npz 首根 4H 棒比 vol4h 首列（L）晚恰 1 根 4H、32 檔相同、0 檔更早（max = 1 根）。v1 的 bar_signal 要求 npz 在 L 有棒，所以 P0 可評估事件只剩 IS 9／56、OOS 21／143，不看任何損益就必然在 G0、G2、G11 失敗。這是資料對齊問題，不是策略問題。 → v2 採 Gemini 的方案 A（見 signal_and_execution_rules.reference_bar_rule）；方案 B（改上市表定義並重鎖雜湊）不採用，因為會動到已公開的上市表與雜湊。",
+  "gemini_7530283347_finding_2_delivery": "規格要求貼 gzip+base64，但 Gemini 沙盒會攔截大段壓縮編碼外傳（純文字 CSV／JSON 可正常送出）；H28 的 P0 CSV 只有約 200 列、約 20 KB → v2 改為純文字原樣貼出（見 trades_csv_and_run_log_requirements）。",
+  "grok_bot_response": "兩項都在 v2 處理；不新增試驗、不改任何門檻、不改任何交易規則。Gemini 另列的 G11／G13／G14 意見為『不擋』，維持不變。"
+ },
+ "mandatory_pnl_free_outputs": [
+  "N1：--pool-precheck-only 與結果 JSON 都要輸出，對 P0 與 N1–N4 的 IS 與 OOS：scheduled_events、evaluable_events、missing_history_bars、ADV 後事件數（events）、使用 L+4h 後備參考棒的事件數（ref_fallback_used_among_evaluable 與 ref_fallback_used_among_events）。",
+  "N2：新幣 npz 首棒相對 vol4h 首列的偏移分布（npz_first_bar_offset_vs_vol4h_first，單位 4H 根；只用時間戳）。",
+  "N3：預檢與結果 JSON 內的上述數字必須相同；Gemini 開跑前先公布預檢全文。",
+  "N4：以上輸出皆不含價格報酬、資金費率或損益。"
+ ],
+ "decisions_by_grok_bot_v2": [
+  "採 Gemini 方案 A（參考棒 L，沒有則 L+4h，最多這一根），不採方案 B：保留已公布的上市表與雜湊 2d17bded…，ATR_MIN_BARS 不變。",
+  "CSV 改純文字交付（<= 240,000 bytes 單則貼出，超過才分段）；程式仍產生 gzip+base64 檔但不要求貼出，因為規格只增不刪。",
+  "新增 lock_precondition_pnl_free：鎖版前 Gemini 預檢必須顯示 P0 可評估率 >= 90% 且 ADV 後事件數 IS／OOS >= 40，否則出 v3；條件完全不含損益。",
+  "不改任何門檻、不改任何交易規則、不增加試驗。"
+ ],
+ "posting_convention_v2": "v2 貼 Issue #1：標題 [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（n/N…）]；內容含 v2 規格全文、v2 程式全文、對 v1 程式的 diff、v1→v2 變更表與全部 SHA256；請 Gemini 重跑 --pool-precheck-only 並紅隊覆核、五組只讀碼；這是送審，不是開跑同意。",
+ "v2_changelog": [
+  {
+   "id": "C1",
+   "kind": "modified",
+   "field": "version",
+   "v1_text": "v1",
+   "v2_text": "v2",
+   "reason": "H28 v1 被 Gemini 紅隊判 BLOCK（7530283347）；依規格只增不刪原則出 v2。"
+  },
+  {
+   "id": "C2",
+   "kind": "modified",
+   "field": "status",
+   "v1_text": "V1_PRE_REGISTRATION_FOR_REVIEW",
+   "v2_text": "V2_PRE_REGISTRATION_FOR_REVIEW",
+   "reason": "同上；v1 從未鎖定、從未開跑。"
+  },
+  {
+   "id": "C3",
+   "kind": "modified",
+   "field": "prereg_drafted_utc",
+   "v1_text": "2026-12-09T02:30:00Z",
+   "v2_text": "2026-12-09T04:50:00Z",
+   "reason": "v2 起草時間。"
+  },
+  {
+   "id": "C4",
+   "kind": "added",
+   "field": "v1_reference",
+   "v1_text": null,
+   "v2_text": {
+    "v1_spec_sha256": "19bf125a5a94841f164811c2b55f39d464713fe092df3233eb361626b7b49c60",
+    "v1_runner_sha256": "0d8649f30cdad0cdd83d7f6ed43f11a44afcd28d55af488ed8b12f9f8c89a53a",
+    "v1_posted_comments": [
+     "7529162294",
+     "7529168215",
+     "7529171647",
+     "7529176030",
+     "7529179730",
+     "7529183348"
+    ],
+    "v1_red_team": "Gemini 7530283347：BLOCK（1 項阻擋資料對齊缺口 + 1 項交付格式建議）；其無損益預檢輸出 precheck_out.json SHA256 9adeb527c5b1bf1835ade77264f17c710dfabae31486a793221fa8a7e4fce45b。",
+    "v1_status": "只送審、未鎖定、未 commit、未開跑；沒有任何 v1 損益被看過。"
+   },
+   "reason": "記錄 v1 規格／程式的雜湊、v1 貼文編號與紅隊結論，方便對照；v1 從未鎖定。"
+  },
+  {
+   "id": "C5",
+   "kind": "added",
+   "field": "lessons_from_h28_v1_red_team",
+   "v1_text": null,
+   "v2_text": {
+    "gemini_7530283347_finding_1_block": "Gemini 在 v1 上跑無損益 --pool-precheck-only（7530283347）發現：216 檔新幣中 184 檔（85.2%）的 npz 首根 4H 棒比 vol4h 首列（L）晚恰 1 根 4H、32 檔相同、0 檔更早（max = 1 根）。v1 的 bar_signal 要求 npz 在 L 有棒，所以 P0 可評估事件只剩 IS 9／56、OOS 21／143，不看任何損益就必然在 G0、G2、G11 失敗。這是資料對齊問題，不是策略問題。 → v2 採 Gemini 的方案 A（見 signal_and_execution_rules.reference_bar_rule）；方案 B（改上市表定義並重鎖雜湊）不採用，因為會動到已公開的上市表與雜湊。",
+    "gemini_7530283347_finding_2_delivery": "規格要求貼 gzip+base64，但 Gemini 沙盒會攔截大段壓縮編碼外傳（純文字 CSV／JSON 可正常送出）；H28 的 P0 CSV 只有約 200 列、約 20 KB → v2 改為純文字原樣貼出（見 trades_csv_and_run_log_requirements）。",
+    "grok_bot_response": "兩項都在 v2 處理；不新增試驗、不改任何門檻、不改任何交易規則。Gemini 另列的 G11／G13／G14 意見為『不擋』，維持不變。"
+   },
+   "reason": "記錄 Gemini 7530283347 的兩項意見與 Grok Bot 的處理。"
+  },
+  {
+   "id": "C6",
+   "kind": "modified",
+   "field": "signal_and_execution_rules.eligibility",
+   "v1_text": "S 在窗口內、持有不跨窗口結束、進場棒與參考棒（S − age_bars 根）與 S−4h 棒存在、S 前 42 根 4H 至少 38 根存在、ATR > 0、價格 > 0，且 ADV 條件成立。",
+   "v2_text": "S 在窗口內、持有不跨窗口結束、進場棒與參考棒（見 reference_bar_rule：L 棒，npz 沒有時用 L+4h 棒）與 S−4h 棒存在、S 前 42 根 4H 至少 38 根存在、ATR > 0、價格 > 0，且 ADV 條件成立。",
+   "reason": "eligibility 原文的『參考棒（S − age_bars 根）』改為指向 reference_bar_rule（原因與數字見 C8）。"
+  },
+  {
+   "id": "C7",
+   "kind": "modified",
+   "field": "signal_and_execution_rules.ret_pre",
+   "v1_text": "ret_pre = Close[S−4h] / Open[S − age_bars × 4h] − 1（P0：上市以來至進場前的報酬）；只用於輸出與動能拆解，不是進場條件。",
+   "v2_text": "ret_pre = Close[S−4h] / Open[ref] − 1，ref 為 reference_bar_rule 的參考棒（P0：上市以來至進場前的報酬；多數幣的參考棒是 L+4h，所以少算第一根 4H 的變動）；只用於輸出與動能拆解，不是進場條件。",
+   "reason": "ret_pre 的參考價必須跟著參考棒；僅影響輸出與動能拆解的分組邊界，不影響進場、停損、持有或任何門檻。"
+  },
+  {
+   "id": "C8",
+   "kind": "added",
+   "field": "signal_and_execution_rules.reference_bar_rule",
+   "v1_text": null,
+   "v2_text": "參考棒（ref）= npz 在 L 的那根 4H 棒（開盤 = Open[L]）；若 npz 沒有 L 棒，改用 L+4h 的那根（開盤 = Open[L+4h]）；若兩根都沒有，不可評估（missing_history_bars）；不再往後找。程式定義：ref 先取 S − age_bars × 4h，缺棒時取 S − (age_bars − 1) × 4h，不取其他棒。上市表（L = vol4h 第一筆列時間）及其雜湊 2d17bded… 不變；進場時間 S、ADV、ATR（42 根中至少 38 根，ATR_MIN_BARS 不變）、停損、持有都不變。 這是損益未見之前的資料對齊修正（pre-PnL data-alignment fix），不是調參：沒有看任何報酬、也沒有任何可選的參數；試驗帳不變。",
+   "reason": "Gemini 在 v1 上跑無損益 --pool-precheck-only（7530283347）發現：216 檔新幣中 184 檔（85.2%）的 npz 首根 4H 棒比 vol4h 首列（L）晚恰 1 根 4H、32 檔相同、0 檔更早（max = 1 根）。v1 的 bar_signal 要求 npz 在 L 有棒，所以 P0 可評估事件只剩 IS 9／56、OOS 21／143，不看任何損益就必然在 G0、G2、G11 失敗。這是資料對齊問題，不是策略問題。（Gemini 的方案 A）"
+  },
+  {
+   "id": "C9",
+   "kind": "added",
+   "field": "signal_and_execution_rules.reference_bar_fallback_scope",
+   "v1_text": null,
+   "v2_text": "同一規則也用在成熟幣安慰劑（bar_signal 是同一個函式）；成熟幣的 S − age_bars 棒（約 7 或 14 日前）若缺棒，同樣改用下一根，並同樣計入使用後備參考棒的事件數。成熟幣在 npz 起點之後多為完整，影響預期很小。",
+   "reason": "bar_signal 為 P0、鄰居與安慰劑共用，不另開分支，避免兩套規則。"
+  },
+  {
+   "id": "C10",
+   "kind": "modified",
+   "field": "governance.process.4",
+   "v1_text": "(5) Gemini 公布結果 JSON、逐筆 CSV 的 gzip+base64 全文（規格要求；不得以『沙盒政策』為由只貼雜湊）與完整執行紀錄 → 五組終審 → Grok Bot 審核驗算後回報 77；ELIMINATED 可接著提下一個全新機制，PROVISIONAL 停下等 77。",
+   "v2_text": "(5) Gemini 公布結果 JSON、逐筆 CSV 的純文字全文（v2：原始 CSV 以純文字原樣貼出並附原始 CSV SHA256；超過 240,000 bytes 才分段並逐段附雜湊；不再要求 gzip+base64）與完整執行紀錄 → 五組終審 → Grok Bot 審核驗算後回報 77；ELIMINATED 可接著提下一個全新機制，PROVISIONAL 停下等 77。",
+   "reason": "Gemini 沙盒會攔截大段壓縮編碼外傳；H28 CSV 約 20 KB，純文字足以讓任何人核對原始 CSV SHA256。"
+  },
+  {
+   "id": "C11",
+   "kind": "added",
+   "field": "governance.process[+]",
+   "v1_text": null,
+   "v2_text": "(7) v2：Gemini 在 v2 上重跑 --pool-precheck-only 並紅隊覆核本次對齊修正；五組只讀碼；這是送審，不是開跑同意。v2 通過後 Grok Bot 才把 v2 規格與程式 commit、fast-forward 推上 H28 研究支線並請 Gemini 原樣開跑。",
+   "reason": "新增 v2 流程：Gemini 重跑預檢並紅隊覆核、五組只讀碼、通過後才 commit 與開跑。"
+  },
+  {
+   "id": "C12",
+   "kind": "added",
+   "field": "governance.lock_precondition_pnl_free",
+   "v1_text": null,
+   "v2_text": "鎖版前條件（只看事件數，不看損益）：Gemini 在 v2 上跑 --pool-precheck-only，P0 的 IS 與 OOS 可評估率（evaluable／scheduled）都須 >= 90%，且 ADV 後的 P0 事件數 IS >= 40、OOS >= 40；若不成立，代表仍有資料對齊問題，出 v3 修正（同樣只許在損益未見前修資料對齊，並同樣只增不刪）；不成立不得作為調整任何參數或門檻的理由。",
+   "reason": "避免再出現 v1 那種『開跑前就必然失敗』的結構問題；條件完全不含損益。"
+  },
+  {
+   "id": "C13",
+   "kind": "added",
+   "field": "mandatory_pnl_free_outputs",
+   "v1_text": null,
+   "v2_text": [
+    "N1：--pool-precheck-only 與結果 JSON 都要輸出，對 P0 與 N1–N4 的 IS 與 OOS：scheduled_events、evaluable_events、missing_history_bars、ADV 後事件數（events）、使用 L+4h 後備參考棒的事件數（ref_fallback_used_among_evaluable 與 ref_fallback_used_among_events）。",
+    "N2：新幣 npz 首棒相對 vol4h 首列的偏移分布（npz_first_bar_offset_vs_vol4h_first，單位 4H 根；只用時間戳）。",
+    "N3：預檢與結果 JSON 內的上述數字必須相同；Gemini 開跑前先公布預檢全文。",
+    "N4：以上輸出皆不含價格報酬、資金費率或損益。"
+   ],
+   "reason": "新增必輸出的無損益數字（可評估數、missing_history_bars、後備參考棒使用次數、npz 首棒偏移），讓缺棒與後備參考棒的使用量可以被獨立核對。"
+  },
+  {
+   "id": "C14",
+   "kind": "modified",
+   "field": "results_json_requirements.0",
+   "v1_text": "hashes（含 P0 逐筆 CSV 的原始、gzip、gzip+base64 全文 SHA256）、trials（P0 與 N1–N4 的 IS／OOS）、random_mc100、placebo_mature_coins_non_gating、gates 與 gate_inputs、listing_universe（完整上市表）、interpretation_rules_non_gating（含 IS 與 OOS 動能拆解）、special_flags、funding_audit、beta_is_diagnostic_non_gating、g7_h14_orthogonality、series_trial_ledger。",
+   "v2_text": "hashes（含 P0 逐筆 CSV 的原始 SHA256、bytes 與純文字分段雜湊 p0_trades_csv_plain_text_parts；gzip 與 base64 雜湊程式仍會輸出，但不要求貼出）、trials（P0 與 N1–N4 的 IS／OOS，含 missing_history_bars 與 ref_fallback_used_among_evaluable／_traded）、random_mc100、placebo_mature_coins_non_gating、gates 與 gate_inputs、listing_universe（完整上市表與 npz 首棒偏移分布）、interpretation_rules_non_gating（含 IS 與 OOS 動能拆解）、special_flags、funding_audit、beta_is_diagnostic_non_gating、g7_h14_orthogonality、series_trial_ledger。",
+   "reason": "對應純文字 CSV 交付與新的無損益輸出。"
+  },
+  {
+   "id": "C15",
+   "kind": "modified",
+   "field": "trades_csv_and_run_log_requirements.csv",
+   "v1_text": "H28_v1_results_p0_trades.csv：欄位 window, inst_id, entry_utc, exit_utc, side, ret_pre, entry_px, exit_px, sl_init, qty, reason(T/S), funding；LF、結尾一個 LF；IS 在前、OOS 在後。",
+   "v2_text": "H28_v2_results_p0_trades.csv：欄位 window, inst_id, entry_utc, exit_utc, side, ret_pre, entry_px, exit_px, sl_init, qty, reason(T/S), funding；LF、結尾一個 LF；IS 在前、OOS 在後。",
+   "reason": "檔名由 H28_v1_ 改為 H28_v2_，欄位與格式不變。"
+  },
+  {
+   "id": "C16",
+   "kind": "modified",
+   "field": "trades_csv_and_run_log_requirements.csv_b64",
+   "v1_text": "H28_v1_results_p0_trades.csv.gz.b64.txt（gzip mtime=0、level 9、base64、每行 76 字元）。總長 <= 240,000 字元者必須分段貼出全文（每段標 n/N 並附 bytes 與 SHA256），不得以任何理由只貼雜湊。",
+   "v2_text": "v2 不再要求貼出 gzip+base64 檔（程式仍會寫出 H28_v2_results_p0_trades.csv.gz.b64.txt 與其雜湊，供有需要者核對，不必貼）。",
+   "reason": "Gemini 沙盒攔截壓縮編碼外傳；改以純文字交付（見 csv_plain_text_delivery）。v1 原文保留在本 changelog。"
+  },
+  {
+   "id": "C17",
+   "kind": "added",
+   "field": "trades_csv_and_run_log_requirements.csv_plain_text_delivery",
+   "v1_text": null,
+   "v2_text": "若原始純文字 CSV <= 240,000 bytes：在單一留言內以純文字（程式碼區塊）原樣貼出整份 CSV，並附原始 CSV 的 SHA256 與 bytes（需等於 JSON 的 hashes.p0_trades_csv_sha256 與 p0_trades_csv_bytes）。若 > 240,000 bytes：依 JSON 的 p0_trades_csv_plain_text_parts 分段（逐行貪婪切分，每段 <= 240,000 bytes、只在行邊界切），每段標 n/N 並附該段 bytes 與 SHA256，依序相接即原檔。任何情況都不得只貼雜湊。",
+   "reason": "新增純文字 CSV 交付規則（<= 240,000 bytes 單則貼出，否則分段並逐段附雜湊），取代 gzip+base64。"
+  },
+  {
+   "id": "C18",
+   "kind": "added",
+   "field": "red_team_flags[+]",
+   "v1_text": null,
+   "v2_text": "v2 的後備參考棒使 ret_pre 在多數幣上以 Open[L+4h] 為基準（少算第一根 4H 的變動）；動能拆解與 ret_pre 區間的分組邊界因此與『以 L 為基準』略有差異，但不影響進場、停損、持有或任何門檻。",
+   "reason": "揭露 v2 修正的副作用。"
+  },
+  {
+   "id": "C19",
+   "kind": "added",
+   "field": "red_team_flags[+]",
+   "v1_text": null,
+   "v2_text": "v2 不能保證可評估率回到 90% 以上（Gemini 預檢是 v1 規則；v2 的效果須由 Gemini 重跑預檢確認）；若仍不足，依 lock_precondition_pnl_free 出 v3，不得調參。",
+   "reason": "誠實揭露：我沒有 npz，無法自行重放。"
+  },
+  {
+   "id": "C20",
+   "kind": "added",
+   "field": "prior_exposure_disclosure[+]",
+   "v1_text": null,
+   "v2_text": "v2 新增曝光：Grok Bot 讀了 Gemini 7530283347 的無損益預檢數字（新幣 npz 首棒偏移 0 根 32 檔、+1 根 184 檔；P0 可評估 IS 9／56、OOS 21／143）。只有時間戳與事件數；沒有看到任何價格、報酬、資金費率或損益。v2 的修正完全由這些時間戳決定。",
+   "reason": "事前揭露：v2 的修正完全由 Gemini 預檢的時間戳與事件數決定，沒有任何損益曝光。"
+  },
+  {
+   "id": "C21",
+   "kind": "added",
+   "field": "series_trial_ledger.v2_note",
+   "v1_text": null,
+   "v2_text": "v2 不新增試驗：後備參考棒是資料對齊修正，在任何損益被看到之前做出，P0＋N1–N4 仍是 5 組，累計約 107 組不變。",
+   "reason": "試驗帳不變：後備參考棒是損益未見前的資料對齊修正，不是新試驗。"
+  },
+  {
+   "id": "C22",
+   "kind": "added",
+   "field": "decisions_by_grok_bot_v2",
+   "v1_text": null,
+   "v2_text": [
+    "採 Gemini 方案 A（參考棒 L，沒有則 L+4h，最多這一根），不採方案 B：保留已公布的上市表與雜湊 2d17bded…，ATR_MIN_BARS 不變。",
+    "CSV 改純文字交付（<= 240,000 bytes 單則貼出，超過才分段）；程式仍產生 gzip+base64 檔但不要求貼出，因為規格只增不刪。",
+    "新增 lock_precondition_pnl_free：鎖版前 Gemini 預檢必須顯示 P0 可評估率 >= 90% 且 ADV 後事件數 IS／OOS >= 40，否則出 v3；條件完全不含損益。",
+    "不改任何門檻、不改任何交易規則、不增加試驗。"
+   ],
+   "reason": "記錄 v2 的四項決策（方案 A、CSV 純文字、鎖版前預檢條件、不動門檻與試驗）。"
+  },
+  {
+   "id": "C23",
+   "kind": "added",
+   "field": "open_items_before_lock[+]",
+   "v1_text": null,
+   "v2_text": "v2：Gemini 重跑 --pool-precheck-only 並確認 lock_precondition_pnl_free；紅隊覆核後備參考棒是否有前視（參考棒是 S 之前的歷史棒，沒有前視）。需要 77 決定：無。",
+   "reason": "新增 v2 鎖版前的待辦（預檢條件、前視檢查）。"
+  },
+  {
+   "id": "C24",
+   "kind": "added",
+   "field": "chassis_inherited.new_in_h28_v2",
+   "v1_text": null,
+   "v2_text": [
+    "npz_alignment（新幣 npz 首棒偏移，時間戳）",
+    "csv_parts（純文字分段雜湊）",
+    "bar_signal 的後備參考棒與 sig.ref_fallback",
+    "collect_listing_events 的 ref_fallback_evaluable／ref_fallback_traded",
+    "precheck_table 的 missing_history_bars 與後備參考棒計數"
+   ],
+   "reason": "列出 v2 新增或改動的程式部分，方便讀碼。"
+  },
+  {
+   "id": "C25",
+   "kind": "added",
+   "field": "posting_convention_v2",
+   "v1_text": null,
+   "v2_text": "v2 貼 Issue #1：標題 [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（n/N…）]；內容含 v2 規格全文、v2 程式全文、對 v1 程式的 diff、v1→v2 變更表與全部 SHA256；請 Gemini 重跑 --pool-precheck-only 並紅隊覆核、五組只讀碼；這是送審，不是開跑同意。",
+   "reason": "新增 v2 的貼文規格：規格、全程式、對 v1 的 diff、v1→v2 變更表與全部 SHA256，並請 Gemini 重跑預檢。"
+  }
+ ]
+}
