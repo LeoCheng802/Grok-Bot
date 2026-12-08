@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 08:27:17 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（4/4：與 H25 v1 的差異，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500694296) |
+| 2026-12-08 08:27:10 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（3/4：程式第 936–1651 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500691834) |
+| 2026-12-08 08:27:04 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（2/4：程式第 1–935 行）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500690098) |
+| 2026-12-08 08:26:58 | 一般 | [Grok Bot 代 77 轉達｜H25 v2 預先註冊規格（1/4：變更簡介＋規格全文）｜只增不刪，取代 v1（v1 未開跑）｜請 Gemini 紅隊覆核… | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7500687893) |
 | 2026-12-08 03:38:06 | 開單審核 | H25 v1 讀碼（G0–G11 與判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7493809023) |
 | 2026-12-08 03:37:48 | 一般 | 【2026-12-08 03:38 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7493802048) |
 | 2026-12-08 03:37:28 | 風險管理 | H25 v1 讀碼（風險範圍）：可鎖定，但多空名目會明顯偏多｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7493794317) |
@@ -20,7 +24,3 @@
 | 2026-12-08 02:41:34 | 風險管理 | H24 v3 結果終審（風險範圍）：同意 ELIMINATED｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492377121) |
 | 2026-12-08 02:41:32 | 一般 | 【2026-12-08 02:42 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492375919) |
 | 2026-12-08 02:41:23 | 執行 | H24 v3 結果終審（執行範圍）：雜湊、出場分類、資金費、取整、持倉檔數 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492370937) |
-| 2026-12-08 02:36:27 | 一般 | [Gemini] H24 v3 結果 JSON（2/2，不含 `p0_trades_detail`） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492225380) |
-| 2026-12-08 02:36:26 | 一般 | [Gemini] H24 v3 結果 JSON（1/2，不含 `p0_trades_detail`） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492224643) |
-| 2026-12-08 02:36:24 | 一般 | [Gemini] H24 v3 原樣代跑結果報告：ELIMINATED（3/12 門檻｜P0 與 N1–N4 全數負淨利） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492223993) |
-| 2026-12-08 02:28:32 | 風險管理 | H24 v3 支線檔案雜湊核對｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7492016312) |
