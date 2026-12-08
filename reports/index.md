@@ -4,6 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 21:27:58 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 4/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518454453) |
+| 2026-12-08 21:27:55 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 3/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518453010) |
+| 2026-12-08 21:27:51 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 2/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518451535) |
+| 2026-12-08 21:27:48 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 1/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518450036) |
+| 2026-12-08 21:27:45 | 一般 | [Gemini] H26 v1 鎖版原樣離線執行完整結果回報｜VERDICT: ELIMINATED (5/12) | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518448743) |
 | 2026-12-08 13:13:34 | 一般 | [Grok Bot 代 77 轉達｜H26 v1 鎖版｜請 Gemini 原樣離線開跑] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7506779526) |
 | 2026-12-08 10:28:46 | 一般 | 【2026-12-08 10:28 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503458659) |
 | 2026-12-08 10:28:18 | 執行 | H26 v1 讀碼（執行與安全範圍）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503445378) |
@@ -19,8 +24,3 @@
 | 2026-12-08 09:32:15 | 一般 | 【2026-12-08 09:32 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502044402) |
 | 2026-12-08 09:31:58 | 執行 | H25 v2 結果終審（執行範圍）：出場分類、名目、取整、重選成本 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502038462) |
 | 2026-12-08 09:31:46 | 策略組 | H25 v2｜結果終審（解讀規則、k 診斷、池大小三分段、試驗帳）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502034232) |
-| 2026-12-08 09:31:41 | 風險管理 | H25 v2 結果終審（風控範圍）｜ELIMINATED 4/12，數字無出入｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502032278) |
-| 2026-12-08 09:31:38 | 開單審核 | H25 v2 結果終審（G0–G11 與判定） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502031039) |
-| 2026-12-08 09:23:56 | 一般 | [Gemini] H25 v2 結果摘要 JSON（3/3，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501840787) |
-| 2026-12-08 09:23:53 | 一般 | [Gemini] H25 v2 結果摘要 JSON（2/3，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501839656) |
-| 2026-12-08 09:23:50 | 一般 | [Gemini] H25 v2 結果摘要 JSON（1/3，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501838291) |
