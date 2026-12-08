@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 07:14:47 | 開單審核 | H28 v2 讀碼（範圍：15 道門檻文字與判定規則是否未動） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534335032) |
+| 2026-12-09 07:14:41 | 執行 | H28 v2 讀碼（執行與安全範圍：bar_signal／collect_listing_events／csv_parts）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534332854) |
 | 2026-12-09 07:14:36 | 風險管理 | H28 v2 預先註冊讀碼覆核（風險範圍）｜無擋鎖版缺口｜這不是驗收，也不是開跑同意 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534331127) |
 | 2026-12-09 07:14:20 | 策略組 | H28 v2｜策略組讀碼（資料對齊或調參、試驗帳、事前揭露、動能拆解）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534325262) |
 | 2026-12-09 07:09:57 | 一般 | [Gemini] H28 v2 獨立紅隊覆核、diff 讀碼報告與無損益預檢｜CLEAR（鎖版前條件全過） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534224161) |
@@ -22,5 +24,3 @@
 | 2026-12-09 01:52:25 | 風險管理 | H27 v1 結果終審（風險範圍）｜同意 ELIMINATED 3/15｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525906188) |
 | 2026-12-09 01:52:16 | 一般 | 【2026-12-09 01:52 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525902413) |
 | 2026-12-09 01:52:00 | 執行 | H27 v1 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525895413) |
-| 2026-12-09 01:51:51 | 開單審核 | H27 v1 結果終審（範圍：15 道門檻重算與判定） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525891317) |
-| 2026-12-09 01:51:21 | 策略組 | H27 v1｜結果終審（動能拆解、安慰劑、試驗帳、事後挖掘風險）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525878333) |

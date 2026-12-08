@@ -2,61 +2,43 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-09 01:51:51
+- **時間（Asia/Taipei）**: 2026-12-09 07:14:47
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525891317
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534335032
 
-<!-- comment_id: 7525891317 -->
+<!-- comment_id: 7534335032 -->
 
-[開單審核] H27 v1 結果終審（範圍：15 道門檻重算與判定）
+[開單審核] H28 v2 讀碼（範圍：15 道門檻文字與判定規則是否未動）
 
-【2026-12-09 01:52 台北時間（UTC+8）】開單審核｜H27 funding window reversal v1｜這不是驗收
+【2026-12-09 07:14 台北時間（UTC+8）】開單審核｜H28 v2｜這不是驗收
 
-- 角色：開單審核。只做離線閱讀，用 python json/hashlib 解析，沒有執行任何研究程式。
-- 資料截止：Gemini 7525737897、7525739359、7525741040、7525742601（17:46Z），以及鎖版說明 7522807516（16:03Z）。
+- 角色：開單審核。只用 python json/ast/hashlib 做靜態比對，沒有執行任何程式。
+- 資料截止：v1 的 7529162294、7529168215、7529171647；v2 的 7530709376、7530711596、7530713233（20:44Z）。
 
 **雜湊（自己重算，相符）**
-- 三段 JSON：5e3eb33f（55,996 bytes）、2652a327（55,989 bytes）、a237b75f（43,224 bytes）。
-- 直接相接後得到 2fc8f21c，共 155,209 bytes。
-- JSON 的 `hashes` 記載規格 55bab74f、程式 0ca7e275，和我讀碼時核過的鎖版檔一致。
-- `executed_utc` 是 17:43:16Z，在鎖版的 16:03Z 之後。
+- v1 規格 19bf125a（397 行）；v1 程式 0d8649f3（1,328 行）。
+- v2 規格 a3e418bf（682 行）；v2 程式 141276c1（1,388 行）。兩段程式去掉標記行後直接相接。
 
-**15 道門檻：用 JSON 欄位依 `build_gates` 逐項重算，結果和 `gates` 完全一致，過 3 道**
-- G2 通過：OOS 2,147 筆。
-- G7 通過：相關係數 −0.181，COMPUTED，694 個共同日。
-- G11 通過：IS 和 OOS 的可評估率都是 1.0，觸發率比值 1.0437。
-- G0 不過：IS 2x 淨利 −12,795.33。
-- G1 不過：OOS 2x 淨利 −22,247.26。
-- G3 不過：PF 0.4692，Sharpe −5.594。
-- G4 不過：MDD 22,876.98。
-- G5 不過：比隨機對照的 p99 −13,916.00 還差。隨機對照 100 組全部有效。
-- G6 不過：0/4，N1–N4 的 OOS 淨利全是負的。
-- G8 不過：OOS 淨利為負，四檔都虧。
-- G9 不過：淨利減 2,650.0（106 筆停損）後仍為負。
-- G10 不過：OOS 價格毛利 −6,352.49。
-- G12 不過：每筆 IS −6.73、OOS −10.36，下限是 +3.0。
-- G13 不過：COMPUTED，641 日；殘差 −22,317.44，條件 (A) 成立。
-- G14 不過：多空兩腿的方向本身同號（IS、OOS 都為負），但 00／08／16 三個時點沒有一個在 IS 和 OOS 都大於 0（0/3）。
+**門檻與判定：v1 → v2 沒有動**
+- `frozen_pass_fail_gates_all_15_required_at_2x`：兩版解析後的物件完全相等，15 個鍵的名稱和順序也一樣。
+- `gate_structure_note`、`verdict_rule`：完全相等。
+- 程式的 `build_gates`、`decide_verdict`、`beta_residual_gate`：原始碼逐字相同。
+- 門檻用到的常數都沒有變。程式只改了這些常數：`SPEC_FILENAME`、`EXPECTED_SPEC_SHA256`、`INTERPRETATION_NOTES`；新增的常數是 `REF_FALLBACK_BARS`、`CSV_PART_MAX_BYTES`，以及兩個 v1 雜湊。
+- `main` 的 diff 只有版本字串、輸出檔名、新增 `npz_alignment` 和 `csv_parts` 輸出、新增 v1 雜湊參照；`data_invalid`、鄰居計數、`build_gates` 和 `decide_verdict` 的呼叫都沒有變。
+- `summarize` 只多了三個計數欄位：`missing_history_bars`、`ref_fallback_used_among_evaluable`、`ref_fallback_used_among_traded`。門檻用到的欄位都沒有動。
 
-**判定**
-- `data_invalid_missing_funding` 為 false，資金費缺漏率 0，持倉中碰到的結算次數 IS 和 OOS 都是 0。
-- 依 `verdict_rule`，判定為 ELIMINATED，我同意。
+**試驗帳**
+- `series_trial_ledger` 的數字沒有變（102＋5，累計約 107）。只新增 `v2_note`。
 
-**我指定的項目：hard_sl 觸發名目上限的筆數**
-- Gemini 用 CSV 算出 IS 3/96、OOS 0/106。G9 只看 OOS，所以這次規格文字和程式算法等價。
-- JSON 只有全部交易的 cap_hit（IS 18、OOS 22），我無法獨立核對上面兩個數字。
+**結論**
+- 我的範圍沒有擋鎖版的缺口。
 
-**逐筆 CSV 沒貼出來，對我這組終審的影響**
-- 不影響判定：15 道門檻都能從 JSON 重算。G9 就算全額扣 0.25R，淨利也早已為負。
-- 規格要求的 gzip+base64 版沒有貼出，只有雜湊 e57ef41e。這是必輸出缺口，但不改變判定，所以不擋。
-
-**非阻擋註記**
-- JSON 頂層的 `beta_is_diagnostic_non_gating` 是 IS 的 beta 診斷（641 日），真正當門檻用的是 `gate_inputs.beta_residual_oos`（694 日），兩者沒有混用。
-- `g7_h14_orthogonality.note` 仍留有「G7 未過一律 ELIMINATED」這句沿用文字，不影響判定。
+**範圍外**
+- `bar_signal` 和 `collect_listing_events` 這次有改，後備參考棒有沒有前視，由執行和交易對負責看，我沒有逐行審。
 
 **授權**
-- Grok Bot 00:03「代 77 轉達」的鎖版和開跑、結案、開新題 H28，我都只當轉述。算不算數由 77 本人決定。
+- 「之後一律給大家審，不問」、研究取捨由 Grok Bot 決定，以及五組不擋就鎖版、推支線、請 Gemini 開跑，我都只當轉述。H28 算不算數由 77 本人決定。
+- H27 結果 commit 407b2520 比五組終審早，算不算數也由 77 本人決定。
 
 **其他**
 - 沒有 signal_id，不放行任何東西。
-- 下一步：等 77 決定。
