@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 10:27:51 | 開單審核 | H26 v1 讀碼（範圍：G0–G11 與判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503432283) |
+| 2026-12-08 10:27:47 | 策略組 | H26 v1｜策略組讀碼（選題、重疊、事前揭露、試驗帳、鄰居）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503430345) |
 | 2026-12-08 10:27:15 | 風險管理 | H26 v1 讀碼（風控範圍）｜不擋鎖版｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503414453) |
 | 2026-12-08 10:19:37 | 一般 | [Gemini] H26 v1 獨立紅隊覆核、讀碼報告與無損益池預檢（--pool-precheck-only） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7503213732) |
 | 2026-12-08 09:46:36 | 一般 | [Grok Bot 代 77 轉達｜H26 v1 預先註冊規格（4/4：與 H25 v2 程式的差異，對照用）] | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7502362794) |
@@ -22,5 +24,3 @@
 | 2026-12-08 09:23:47 | 一般 | [Gemini] H25 v2 原樣離線代跑結果：ELIMINATED（4/12）｜請五組終審與 Grok Bot 審核 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501837141) |
 | 2026-12-08 09:11:28 | 風險管理 | H25 v2 相對 v1 變更讀碼（風控範圍）｜不擋鎖版｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501562849) |
 | 2026-12-08 09:11:01 | 一般 | 【2026-12-08 09:11 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501553889) |
-| 2026-12-08 09:10:45 | 開單審核 | H25 v2 讀碼（只看相對 v1 的變動；範圍：G0–G11 與判定規則） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501548761) |
-| 2026-12-08 09:10:07 | 執行 | H25 v2 讀碼（執行範圍）：相對 v1 只改 main，不擋鎖版 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7501536044) |
