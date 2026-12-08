@@ -1,0 +1,329 @@
+{
+ "research_id": "H27_Majors_4H_FundingSettlementWindowReversal",
+ "version": "v1",
+ "status": "V1_PRE_REGISTRATION_FOR_REVIEW",
+ "offline_research_only": true,
+ "prereg_drafted_by": "Grok Bot（77 選定方向：短週期時段／資金費結算時窗效應，4H 網格、持有數小時、少數主流幣；確切假說、規則與宇宙由 Grok Bot 依文獻與結構理由決定；77 2026-12-08 原話：『從現在開始要不要都讓你決定，我只負責最後實盤和回測再回報給你』）",
+ "prereg_drafted_utc": "2026-12-08T14:00:00Z",
+ "governance": {
+  "process": [
+   "(1) v1 貼 Issue #1：Gemini 紅隊覆核，五組（策略組、交易對、開單審核、執行、風險管理）只讀碼。這是送審，不是開跑同意。",
+   "(2) 有缺口就出 v2、v3…，規格只增不刪，被改到的文字原文保留在 change_log；每版重新公告 SHA256。",
+   "(3) Gemini 與五組讀完、無阻擋後，Grok Bot 才把規格與程式 commit，fast-forward 推上新的 H27 研究支線（只推 H24 起的研究支線，不碰 main 與 PR #5–#9，不 force-push）。",
+   "(4) 鎖定後由 Gemini 依該 commit 與 SHA256 原樣離線代跑；開跑前先跑 --pool-precheck-only（無損益）並公布結果。",
+   "(5) Gemini 公布結果 JSON、逐筆 CSV 與雜湊、完整執行紀錄 → 五組終審 → Grok Bot 審核驗算後回報 77；ELIMINATED 可接著提下一個全新機制，PROVISIONAL 停下等 77。",
+   "(6) 不合併、不部署、不實盤；判定上限 PROVISIONAL，任何升格須 77 本人決定。"
+  ],
+  "no_post_hoc_tuning": "任何一道門檻未過即淘汰結案，絕不事後加濾網、換參數、換 z 門檻、換持有長度、換區段或挑鄰居搶救；不得把方向反過來改成順勢（動能）版本；不得只留某個結算時點（00／08／16）、某一檔幣、某一側（多或空）或某個 |z| 區間當成救援；不得把安慰劑時點（04／12／20）的結果改當主規則。若要做須另登記新試驗、計入試驗帳並揭露本次結果。",
+  "group_read_only_rule": "五組只讀碼，不執行任何 .py、.bat、Pine 或 --self-test。",
+  "no_network_no_keys": "腳本完全離線：不連網、不呼叫任何交易所 API、不讀取任何金鑰或 config.json；啟動時即停用 socket。",
+  "file_hash_convention": "沿用 H24–H26：規格與程式的 SHA256 一律以『文字位元組正規化為恰好一個結尾 LF（POSIX）』計算：sha256(bytes.rstrip(b'\\n') + b'\\n')；輸入資料檔（npz/sqlite/csv/json 快照）用原始位元組 SHA256。",
+  "line_endings": "commit 時加 .gitattributes（*.json、*.py、*.md 設 text eol=lf），CRLF 會使規格驗證中止（不會算錯）。",
+  "path_rule": "規格與程式只寫相對路徑（相對於 --data-root 或腳本所在目錄），不寫任何機器路徑。"
+ },
+ "topic_selection": {
+  "chosen_mechanism": "資金費結算時窗反轉：在每個 8h 資金費結算時點 S（00、08、16 UTC），若結算前那根 4H 棒 [S−4h, S) 的收盤對收盤對數報酬 r_pre 的絕對值 >= 1.0 倍 σ（σ = 再之前 42 根 4H 對數報酬的標準差），就在 Open[S] 反向進場，持有一根 4H，Open[S+4h] 出場。",
+  "why_this_mechanism": [
+   "77 指定方向：短週期時段／結算時窗效應、4H 網格、持有數小時、少數主流幣。",
+   "結構理由：永續合約每 8h 結算資金費，部分參與者會在結算前調整部位以收取或避開資金費（例如資金費為正時多單在結算前減倉、空單加倉），形成集中在結算前的單向流量；結算一過，這股暫時性壓力消失，價格可能部分回補。這是『暫時性價格壓力 → 反轉』的流動性供給邏輯。",
+   "文獻支持時點：Hansen, Kim & Kimbrough（Journal of Financial Econometrics, doi:10.1093/jjfinec/nbac034）發現加密貨幣成交量與波動在 00h、16h UTC（08h 較小）出現尖峰，並把它與資金費結算時間連結。",
+   "文獻支持方向：Wen, Bouri, Xu & Zhao（North American Journal of Economics and Finance 2022, doi:10.1016/j.najef.2022.101733）發現比特幣日內同時有動能與反轉，反轉與過度反應有關，且在流動性較低時較強。",
+   "與 H20–H26 都不同：據 Grok Bot 留存的 H20–H26 規格，沒有一題以資金費結算時點為訊號；H23、H26 的獲利都主要來自資金費，H27 主規則依構造不碰任何資金費結算，專測價格端。"
+  ],
+  "counter_evidence_disclosed": [
+   "open-familyoffice 公開回測：『結算前賣、結算後買』在扣成本之前就已不成立（未經 Grok Bot 驗證）。",
+   "maza 等公開分析：結算前沒有明顯漂移，資金費大致像股利一樣約 1.2 倍反映在價格（未經 Grok Bot 驗證）。",
+   "Baur 等關於加密貨幣日內／星期效應的研究：時段效應不持續。",
+   "因此事前看法偏負面：H27 是誠實測試，不是預期會過。"
+  ],
+  "why_reversal_not_continuation": "結構理由（暫時性壓力在結算後消失）與 Wen et al. 的反轉證據都指向反轉；只登記一個方向，不同時測順勢版本以免倍增試驗。",
+  "why_one_bar_hold": "77 指定持有數小時；一根 4H 恰好是結算後到下一個非結算邊界，且讓持倉不跨越任何結算（見 cost_funding_slippage_model.funding）。",
+  "why_z_normalised": "以各幣自身近 7 日 4H 波動標準化，讓不同幣、不同波動時期的觸發頻率可比，也讓 G11 的頻率穩定性有意義。"
+ },
+ "hypothesis": {
+  "family": "少數主流幣 4H 資金費結算時窗反轉（單幣時間序列，非橫斷面）",
+  "statement": "在 00／08／16 UTC 結算時點，結算前一根 4H 的大幅移動（|z| >= 1）之後的一根 4H，價格傾向反向移動，扣 2x 成本後仍有正報酬，且此效應不只是一般 4H 反轉（安慰劑時點較弱）、不是 beta、不是資金費。",
+  "null": "結算時點後一根 4H 的方向與結算前一根無關；扣成本後期望為負。",
+  "primary_metric": "P0 OOS 2x 淨利與每筆『價格毛利扣 2x 成本』。"
+ },
+ "prior_exposure_disclosure": [
+  "撰寫者（Grok Bot）已看過 H14–H26 的全部結果，包括 H26 v1 代跑結果（Gemini 7518448743）與 Grok Bot 審核（7518637655）：OOS 2x 淨利 +315.25 U 全部來自資金費（價格毛利 −422.50、資金費 +1,549.53），且幾乎可由淨空頭 beta 解釋（beta 部分占淨利 105.48%）；五組終審 7518625042、7518625787、7518626875、7518627300、7518639042 也都看過。",
+  "H23（1D 資金費 carry 反轉）同樣是獲利靠資金費、價格端在虧。這兩次經驗是 H27 主規則『依構造不含資金費』與新增價格端門檻（G12、G14）的直接原因；這是方法上的教訓，不是參數挑選。",
+  "H26 的逐幣結果看過，其中 LTC 在 H26 OOS 空單腿淨利 +266.88 U（7 日持有、橫斷面）；LTC 也是 H27 宇宙的一檔。H27 宇宙完全由 universe 規則決定，沒有參考任何 H14–H26 的逐幣或子集損益。",
+  "不使用任何 H24–H26 OOS 子集作為設計輸入（策略組 7518625042）：H26 的逆動能群組、k=3、N2 等看過 OOS 後的子集，H27 都沒有用；H27 也不是 H26 的變形（時間尺度 4H 對 7 日、單幣時間序列對橫斷面、訊號是價格對成交額）。",
+  "設計前只做過兩項資料查詢，都沒有價格報酬與損益：(a) vol4h 在 IS 之前（2022-12-28 至 2023-04-01）的每日成交額中位數與 2023-03-01 至 2026-11-26 的覆蓋率；(b) 資金費庫的結算『時間戳』（首次結算時間、週期、結算時點），沒有讀取費率。",
+  "文獻與公開回測只看摘要層級；反面證據已列在 topic_selection.counter_evidence_disclosed。",
+  "撰寫者沒有看過這 4 檔幣在任何資料上的 4H 時段報酬統計。"
+ ],
+ "lessons_from_h26_final_reviews": {
+  "strategy_7518625042": "動能拆解要寫成規格裡的數字規則（不是留言）→ interpretation_rules_non_gating.momentum_decomposition；不得用 H24–H26 OOS 子集當題目 → prior_exposure_disclosure；試驗帳從約 97 起累計 → series_trial_ledger。",
+  "execution_7518625787": "H26 IS 停損穿越達 7.40R，G9 的 0.25R 可能低估 → 加列 hard_sl_fill_at_bar_extreme_stress，並把它列為紅隊重點；完整明細與執行紀錄沒有貼出 → 程式固定輸出逐筆 CSV（含 SHA256 與 gzip+base64 版本），代跑須貼 CSV 雜湊、列數與完整執行紀錄；報告須和 JSON 逐字核對（H26 的 G2 筆數誤植）。",
+  "risk_7518626875": "資金費與價格要分開 → 主規則持倉不跨結算（資金費依構造為 0，程式核對 funding_settlements_inside_holds = 0）、G10 沿用、G12 用『價格毛利扣 2x 成本』；H26 的獲利是資金費加淨空 beta → G13 beta 殘差升格為門檻。",
+  "order_review_7518627300": "G0／G1 過不代表訊號有效 → 新增 G12（每筆價格邊際下限）、G13（beta 殘差）、G14（IS／OOS 方向一致）；G10 已證明能抓到 carry，原樣保留。",
+  "pairs_7518639042": "分段標號曾出錯（Part 0/4）→ 本次各段標 n/N 且由程式檢查；低流動性、成交量尖峰的幣風險高 → H27 只用 IS 前成交額最高、自資料起點即上市的 4 檔。"
+ },
+ "series_trial_ledger": "至 H26 止約 97 組（H26：5 組加 k=3／6 兩組診斷）；H27 預先登記 5 組（P0 + N1–N4），累計約 102 組。隨機對照與安慰劑不計入試驗數，嚴格維持 p99。H27 開跑前的修訂版（v2、v3…）不另計試驗。",
+ "survivorship_bias_disclosure": "宇宙規則要求 2023-03-01 至 2026-11-26 的成交額與 K 線資料完整，等於要求這 4 檔至今仍在交易（存續條件帶有前視）。4 檔都是大型、長期上市的合約，影響方向推論為偏樂觀但幅度小（未查證）。即使 15 道門檻全過，判定上限仍為 PROVISIONAL。",
+ "universe": {
+  "rule": "候選 = 鎖定 286 檔中同時滿足：(1) 資金費庫首次結算 <= 2021-09-01T00:00:00Z（資料庫起點 2021-08-31T16:00Z 即已上市）；(2) 2023-03-28 至 2026-11-26 的結算恰為每 8h、只在 00／08／16 UTC；(3) 2023-03-01 至 2026-11-26（不含）vol4h 列數與 npz 4H 根數覆蓋率皆 >= 99%；(4) IS 前 2022-12-28 至 2023-04-01（不含）至少 85 個『6 根 4H 成交額齊全』的日子。依 IS 前每日成交額（USDT）中位數由高到低排序（同值依 inst_id），取前 4 檔。",
+  "result": [
+   "LTC-USDT-SWAP",
+   "DOGE-USDT-SWAP",
+   "SOL-USDT-SWAP",
+   "FIL-USDT-SWAP"
+  ],
+  "runtime_check": "程式執行時重算；結果與上列（含順序）不同即 raise RuntimeError，不會靜默替換。",
+  "pre_registration_replay": "Grok Bot 以鎖定的 vol4h 與資金費庫（雜湊相符）重放此規則：35 檔候選，前 4 名為 LTC（IS 前日成交額中位數約 2.30 億 USDT）、DOGE（約 1.76 億）、SOL（約 1.35 億）、FIL（約 1.08 億）；第 5 名起為 CFX、MASK、ETC、XRP。npz 不在 Grok Bot 手上，第 (3) 條的 npz 部分由代跑時程式檢查。",
+  "excluded_by_rule_examples": "APT（首次結算 2022-12-31）、OP（2022-07-31）IS 前成交額雖更高，但上市太晚而排除；這是事前的結構條件，不看任何報酬。",
+  "why_4_coins": "77 要求『少數主流幣』；4 檔、每檔每日 3 個結算時點，IS／OOS 各約 7,700／8,300 個事件，|z| >= 1 推估約三成觸發，筆數足夠；同時持倉最多 4 筆，最大總名目 20,000 U（2.0x）。",
+  "btc_eth_gap": "77 指名 BTC、ETH、SOL。鎖定的 286 檔資料（npz、vol4h、資金費庫）不含 BTC 與 ETH，所以 v1 只能納入 SOL。主規則不需要資金費資料（持倉不跨結算），因此若 77 要加入 BTC、ETH，只需新增兩檔 4H K 線（OKX USDT 永續，2022-12 起）並鎖定其 SHA256，作為 v2 的加列輸入；這需要 77 決定，也需要 Gemini 提供原檔。Grok Bot 盒上只有 BTC 4H（另一來源，非鎖定），沒有 ETH 4H。",
+  "selection_used_no_pnl": true
+ },
+ "frozen_data_inputs": {
+  "note": "與 H23 v2.1、H24 v3、H25 v2、H26 v1 完全同一批檔案與目錄結構；路徑皆相對於 --data-root（H14 CSV、OKX 快照可另指定）。",
+  "candles_npz_manifest": {
+   "path": "ex_usdc_286/ex_usdc_286_npz_manifest_v1.json",
+   "sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+   "rule": "逐檔核對 manifest 內 286 個 .npz 之 SHA256（目錄 ex_usdc_286/extracted/cache_v3/），不符 raise RuntimeError。npz 鍵：ts4（4H 開盤 ms）、ohlc4（O,H,L,C）。H27 直接使用 4H OHLC；1D 棒只用於 G13 基準報酬（6 根 4H 齊全才是有效 1D）。"
+  },
+  "causal_volume_4h_sqlite": {
+   "path": "ex_usdc_286_4h_volccyquote.sqlite",
+   "table": "vol4h(inst_id, ts, vol_ccy_quote)",
+   "sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+   "h27_use": "只用於宇宙規則（IS 前成交額與覆蓋率），不進訊號。"
+  },
+  "funding_archive_sqlite": {
+   "path": "funding_db/funding_archive_full_1049539_v1_11_r5.sqlite",
+   "table": "funding_archive(inst_id, ts_snapped, ts_raw, rate, source_ym)",
+   "sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+   "rule": "load_funding 原樣沿用（960,245 列、286 檔、ts 容差與重複檢查、缺漏推斷）。H27 用途：宇宙規則（只用時間戳）與持倉資金費計算（P0 依構造為 0）。"
+  },
+  "h14_baseline_daily_pnl_csv": {
+   "path": "預設 <腳本目錄>/data/h14_a_alpha_az_oos_daily_pnl.csv（或 --h14-csv）",
+   "columns": "utc_date, daily_mtm_pnl_u",
+   "sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+   "note": "沿用 H23–H26 G7 的同一檔，未經獨立重算。"
+  },
+  "okx_contract_specs_snapshot": {
+   "path": "預設 <腳本目錄>/data/okx_usdt_swap_specs_snapshot.json（或 --okx-specs）",
+   "sha256": "fa6565506823f72bf999eb146e2e8a28d50713ccc01dafef9ebbbaa5d3037842",
+   "usage": "僅供非門檻取整診斷；用的是『現行』規格而非當時歷史規格。"
+  }
+ },
+ "date_splits": {
+  "IS": {
+   "start_utc": "2023-04-01T00:00:00Z",
+   "first_event_utc": "2023-04-01T00:00:00Z",
+   "last_event_utc": "2024-12-31T16:00:00Z",
+   "force_close_utc": "2025-01-01T00:00:00Z"
+  },
+  "OOS": {
+   "start_utc": "2025-01-01T00:00:00Z",
+   "first_event_utc": "2025-01-01T00:00:00Z",
+   "last_event_utc": "2026-11-25T16:00:00Z",
+   "force_close_utc": "2026-11-26T00:00:00Z"
+  },
+  "daily_series_days": {
+   "IS": {
+    "first": "2023-04-01",
+    "last": "2024-12-31",
+    "days": 641
+   },
+   "OOS": {
+    "first": "2025-01-01",
+    "last": "2026-11-25",
+    "days": 694
+   }
+  },
+  "rule": "IS 與 OOS 各自由 10,000 U 空手起跑；事件 = 視窗內每日 00／08／16 UTC × 4 檔。P0 每筆在同一 UTC 日內進出，最後一個事件（16:00）20:00 出場，早於強平日。",
+  "cl10_analogue": "沿用 H24 v3 CL-10 精神：出場若需順延，不得越過強平時點；預定出場棒缺失時，以最後一根持有棒收盤出場（fallback_tag = exit_at_last_held_bar_close_next_open_missing）；預定出場 >= 強平時點時標記 window_end_force_close。各分支筆數見 exit_fallback_counts。",
+  "warmup": "每個事件需要 S 之前連續 44 根 4H（約 7.3 日）加進場棒；npz 自 2022-12 起，IS 第一個事件前已足夠。缺棒的事件記為不可評估（missing_history_bars／missing_entry_bar），計入 G11。"
+ },
+ "signal_and_execution_rules": {
+  "settlement_boundaries_utc": [
+   0,
+   8,
+   16
+  ],
+  "signal_bar": "S 前一根 4H [S−4h, S)；r_pre = ln(C[S−4h 棒] / C[S−8h 棒])（收盤對收盤）。",
+  "sigma": "σ = 再之前 42 個 4H 對數報酬（結束於 S−8h 棒，不含訊號棒）的樣本標準差（ddof=1）；σ <= 0 視為不可評估。",
+  "trigger": "|r_pre / σ| >= z_min（P0：1.0）。",
+  "direction": "side = −sign(r_pre)：結算前漲就做空、跌就做多。",
+  "entry": "Open[S]（S 開始的那根 4H 的開盤價）。",
+  "stop": "SL = entry − side × sl_atr × ATR；ATR = 截至訊號棒（含）42 根 4H 真實區間的簡單平均（P0：sl_atr 2.0）。每根持有棒以最高／最低價檢查；之後棒的開盤若已越過停損，以開盤價成交（跳空）。",
+  "exit": "Open[S + hold_bars × 4h]（P0：hold_bars 1）。",
+  "eligibility": "4 檔宇宙每個事件都評估；不另設流動性過濾（宇宙已是最高流動性的 4 檔）。",
+  "one_position_per_coin": "同一幣同一時點最多 1 筆；P0 持有一根 4H，事件間隔 8h，不會重疊。"
+ },
+ "portfolio_and_risk_rules": {
+  "initial_equity_usdt": 10000.0,
+  "sizing_mode": "FIXED_CONSTANT_R_NO_COMPOUNDING",
+  "risk_per_trade_usdt": 100.0,
+  "qty_rule": "qty = min(100 / |entry − SL_init|, 5000 / entry)（連續數量）",
+  "max_notional_per_coin_usdt": 5000.0,
+  "max_nominal_gross_leverage_by_construction": "4 × 5,000 / 10,000 = 2.0x 上限",
+  "single_coin_concentration_cap": "事前：每幣每事件最多 1 筆、名目 <= 5,000 U；事後：G8 單幣淨利占比 <= 50% 且剔除第一名幣後淨利 > 0。",
+  "caveat": "本回測不設日熔斷，僅供離線研究，不可直接當實盤風控。"
+ },
+ "cost_funding_slippage_model": {
+  "cost_1x_bps_per_side": 8.0,
+  "cost_2x_bps_per_side": 16.0,
+  "cost_note": "成本含手續費與滑價，按名目 qty × 成交價 × 每邊費率計，進出各一次；所有門檻以 2x 判定。2x 來回 = 0.32% 名目；依各幣 ATR 推估約 0.10–0.16R／筆（推估、未查證），是本題最大阻力。",
+  "funding": "持倉期間 entry_ts < ts_snapped <= exit_ts 之結算：多單 −notional×rate、空單 +notional×rate（load_funding／funding_between 原樣沿用）。P0 進場在 S（S 的結算不計入）、出場在 S+4h（04／12／20 UTC，8h 週期幣不是結算時點）→ P0 資金費依構造為 0；停損出場的 exit_ts 為該棒結束前 1 ms。程式輸出 funding_settlements_inside_holds，P0 必須為 0，否則 special_flags.P0_FUNDING_SETTLEMENT_INSIDE_HOLD 為真（資料週期異常）。缺漏比例 > 1% 判 DATA_INVALID（沿用）。",
+  "g9_sl_plus_0_25R": "僅套用於 hard_sl 出場；每筆懲罰 = 0.25 × qty × |entry − SL_init|；IS 與 OOS 都輸出（OOS 參與判定）。",
+  "slippage_diagnostics_non_gating": "SL +0.10% 價格壓力、跳空超額虧損、停損改在該 4H 棒最低／最高價成交的極端壓力（hard_sl_fill_at_bar_extreme_stress）。"
+ },
+ "random_control": {
+  "trials": 100,
+  "seed": 20261210,
+  "algorithm": "IS 與 OOS 分開：沿用 P0 實際觸發的每一個事件（同幣、同時點、同 ATR、同停損距離與數量規則），方向改為公平硬幣隨機（rng = numpy default_rng([20261210, j, 0=IS／1=OOS])，每事件 random() < 0.5 為多）；進出場、停損、成本、資金費規則與 P0 相同。G5：P0 OOS 2x 淨利 > 隨機 100 次 OOS 2x 淨利的 p99。",
+  "adaptation_flag": "改編（須紅隊覆核）：H24–H26 是『同池隨機選幣』；H27 為單幣時間序列，改成『同事件隨機方向』，直接檢驗方向資訊。高週轉下隨機方向的淨利中位數約等於 −總成本，因此 G5 很可能比 G1 寬鬆（不具約束力）；Grok Bot 不另加更嚴的變形，以免挑門檻。"
+ },
+ "neighbors_robustness": {
+  "N1_LOWER_Z": {
+   "z_min": 0.75
+  },
+  "N2_HIGHER_Z": {
+   "z_min": 1.5
+  },
+  "N3_TIGHTER_SL": {
+   "sl_atr": 1.5
+  },
+  "N4_WIDER_SL": {
+   "sl_atr": 3.0
+  },
+  "rule": "其餘參數同 P0；G6：4 組中至少 3 組 OOS 2x 淨利 > 0 且 PF >= 1.15（沿用）。",
+  "not_tested": "持有棒數（固定 1）、σ 與 ATR 回看（42）、訊號棒定義、宇宙大小、結算時點集合皆未測。"
+ },
+ "pre_registered_trials_total_5": [
+  {
+   "id": "P0_PRIMARY",
+   "z_min": 1.0,
+   "sl_atr": 2.0,
+   "hold_bars": 1
+  },
+  {
+   "id": "N1_LOWER_Z",
+   "z_min": 0.75,
+   "sl_atr": 2.0,
+   "hold_bars": 1
+  },
+  {
+   "id": "N2_HIGHER_Z",
+   "z_min": 1.5,
+   "sl_atr": 2.0,
+   "hold_bars": 1
+  },
+  {
+   "id": "N3_TIGHTER_SL",
+   "z_min": 1.0,
+   "sl_atr": 1.5,
+   "hold_bars": 1
+  },
+  {
+   "id": "N4_WIDER_SL",
+   "z_min": 1.0,
+   "sl_atr": 3.0,
+   "hold_bars": 1
+  }
+ ],
+ "metrics_definitions": {
+  "daily_1d_close_mtm_equity": "每日 UTC 收盤 Eq_d = 10,000 + 已平倉 2x（或 1x）淨損益累計。P0 每筆在同一 UTC 日內進出，沒有隔夜部位；損益記在出場日（00:00 出場記前一日）。序列涵蓋 start .. force_close−1 日（IS 641、OOS 694，與 G7 共同日一致）。Sharpe、G4 MDD、G7 均用同一序列。",
+  "sharpe": "r_d = (Eq_d − Eq_{d−1}) / 10,000，年化 = mean / std(ddof=1) × sqrt(365)。",
+  "mdd": "同一序列之最大回撤（U）。",
+  "pf": "逐筆 2x 淨損益：正值總和 / |負值總和|。",
+  "price_net_2x": "逐筆 price_gross − cost_2x（不含資金費）；per-trade 版本為總和除以筆數。"
+ },
+ "frozen_pass_fail_gates_all_15_required_at_2x": {
+  "G0_IS_NET_TOTAL_GROSS_AND_TRADES": "IS_2X_NET_PNL > 0 AND (IS_PRICE_GROSS + IS_FUNDING) > 0 AND IS_TRADES >= 40",
+  "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": "OOS_2X_NET_PNL > 0 AND (OOS_PRICE_GROSS + OOS_FUNDING) > 0",
+  "G2_OOS_TRADE_COUNT": "OOS_TRADES >= 40",
+  "G3_OOS_PF_AND_SHARPE": "OOS_PF_2X >= 1.25 AND OOS_ANNUALIZED_DAILY_SHARPE_2X >= 0.80",
+  "G4_OOS_1D_CLOSE_MTM_MDD": "OOS_MDD_1D_CLOSE_MTM_2X <= 2000 U",
+  "G5_BEAT_SAME_CADENCE_RANDOM_MC100_P99": "OOS_2X_NET_PNL > RANDOM_MC100_OOS_P99（改編：同事件隨機方向，見 random_control）",
+  "G6_NEIGHBOR_ROBUSTNESS": ">= 3 of 4 neighbors with OOS_2X_NET_PNL > 0 AND OOS_PF_2X >= 1.15",
+  "G7_H14_ORTHOGONALITY": "corr(P0 OOS daily 2x PnL, H14 daily_mtm_pnl_u) <= 0.35 over the 694 common days; UNVERIFIED counts as failed",
+  "G8_SINGLE_COIN_CONCENTRATION": "OOS_2X_NET_PNL > 0 AND top1 coin share <= 50% AND OOS net ex top1 coin > 0（逐字沿用；4 檔宇宙下自然占比約 25%，須紅隊覆核是否過寬）",
+  "G9_OOS_HARD_SL_PLUS_0_25R_STRESS": "OOS_2X_NET_PNL − 0.25R × OOS_HARD_SL_COUNT > 0",
+  "G10_NEW_IS_AND_OOS_PRICE_GROSS_POSITIVE": "IS_PRICE_GROSS > 0 AND OOS_PRICE_GROSS > 0",
+  "G11_NEW_CADENCE_STABILITY": "（改編：單位由『週』改為『幣 × 結算時點事件』）IS 與 OOS 可評估事件比例 >= 0.90，且 (OOS 筆數 / OOS 排定事件) ÷ (IS 筆數 / IS 排定事件) 介於 0.80 與 1.25",
+  "G12_H27_PER_TRADE_PRICE_EDGE_AFTER_2X_COST_MIN": "（新增）IS 與 OOS 各自的每筆 price_net_2x 平均 >= +3.0 U（= 0.03R）",
+  "G13_H27_OOS_BETA_RESIDUAL": "（新增；H25 v2 策略組 7493788461 的 beta 解讀規則升格為門檻）基準 = 4 檔等權日報酬（收盤對收盤，當日至少 3 檔有效）；beta = P0 OOS 每日 2x 損益對基準的 OLS 斜率（含截距）；beta 部分 = beta × Σ基準；PASS iff 狀態 COMPUTED（>= 10 日）且 OOS_2X_NET − beta 部分 > 0 且 NOT（OOS_2X_NET > 0 且 beta 部分 > 0.5 × OOS_2X_NET）",
+  "G14_H27_IS_OOS_SIGN_CONSISTENCY": "（新增）多單、空單各自在 IS 與 OOS 都 >= 20 筆，且各自的 price_net_2x 總和在 IS 與 OOS 同號（皆不為 0）；並且 00／08／16 三個結算時點中，IS 與 OOS『同時』price_net_2x > 0 的時點 >= 2 個"
+ },
+ "gate_structure_note": "G0–G11 鍵名與門檻數字逐字沿用 H24 v3／H25 v2／H26 v1；G5 的隨機對照內容與 G11 的單位改編已明寫並列入 red_team_flags；G12–G14 為 H27 加列。G7 未過或 UNVERIFIED 一律 ELIMINATED；只有 15/15 才可能是 PROVISIONAL（H24–H26 的 12/12 規則加上 3 道新門檻）。",
+ "red_team_flags": [
+  "G5 改編為『同事件隨機方向』；預期不具約束力（隨機方向約 −總成本）。是否需要更嚴的對照（例如安慰劑時點升格為門檻）請紅隊判斷；Grok Bot 預設不加，以免挑門檻。",
+  "G8 逐字沿用；4 檔宇宙下單幣自然占比約 25%，50% 門檻相對寬鬆。",
+  "G11 單位改為事件；z 門檻是相對各幣自身波動，觸發率應穩定，G11 主要檢查資料缺口。",
+  "G12 的 3.0 U（0.03R）是 Grok Bot 定的下限：約為每筆 2x 成本的二至三成（推估），用來吸收 2x 模型之外的滑價（執行 7518625787）。",
+  "G13 基準是 4 檔等權，不是 BTC（鎖定資料沒有 BTC）。",
+  "P0 每筆只持有一根 4H：停損很少觸發，G9 可能不具約束力；請同看 hard_sl_fill_at_bar_extreme_stress 與 sl_intraday_excursion_beyond_sl_r。",
+  "訊號用收盤對收盤（含 S−4h 棒開盤跳空），進場用 Open[S]；Open[S] 與 C[S−4h 棒] 在 OKX 4H 資料通常相同或極近，請執行組確認。",
+  "宇宙只有 SOL 是 77 指名的幣；BTC、ETH 不在鎖定資料內（見 universe.btc_eth_gap）。"
+ ],
+ "mandatory_risk_outputs": {
+  "R1_daily_1d_close_mtm_equity_series": "IS 與 OOS 之 P0 每日權益序列（1x 與 2x）與每日 2x 損益，全數寫入結果 JSON（IS 641 日、OOS 694 日）。",
+  "R2_worst_same_day_multi_stop_combined_realized_loss": "同一 UTC 日 >= 2 筆 hard_sl 之天數，與其中合計 2x 已實現淨損最大的一天（日期、筆數、幣別、金額）。",
+  "R3_worst_mtm_day_top_contributors_and_max_giveback_R": "2x 最差日之前 5 大虧損貢獻（幣、方向、金額）；以及逐筆最大浮盈回吐 R = (持倉期間 4H 棒最有利極值的 2x 浮動價值（扣來回 2x 成本）− 最終 2x 淨損益) / (qty × |entry − SL_init|)，附該筆明細。"
+ },
+ "mandatory_diagnostics_non_gating": [
+  "價格毛利／資金費／成本拆解；PURE_CARRY_NEGATIVE_PRICE_GROSS 與 P0_FUNDING_SETTLEMENT_INSIDE_HOLD 標記；funding_settlements_inside_holds",
+  "多空拆解（side_block 原樣沿用：筆數、淨利、價格毛利、資金費、PF、出場原因、持有時間、停損、跳空、越過停損 R）",
+  "依結算時點（00／08／16）、依幣、依日曆年、依 |z| 區間（<1.5、1.5–2、>=2）的 price_net_2x",
+  "每筆價格毛利與 2x 成本的名目 bps（price_gross_bps_of_notional_per_trade、cost_2x_bps_of_notional_per_trade）",
+  "名目分布、名目上限觸發次數、每事件淨名目與總名目分布、最大同時持倉、最大總槓桿",
+  "SL +0.10% 壓力、停損改在 4H 棒極值成交的壓力、剔除最好 10 天後淨利、OKX 取整診斷",
+  "出場原因與 fallback 分支計數、不可評估事件原因計數",
+  "IS 的 beta 殘差（同 G13 算法，只做診斷）",
+  "安慰劑（04／12／20 UTC）IS／OOS 全部摘要",
+  "隨機對照的價格毛利中位數與 p99（對照 G5 是否具約束力）"
+ ],
+ "interpretation_rules_non_gating": {
+  "type": "解讀規則：不是門檻，不增加門檻數，不計入試驗數，不改變 verdict；只在 15 道門檻全過且資料有效時適用。",
+  "momentum_decomposition": "依進場前 7 日（42 根 4H）報酬 trend7 = C[S−4h 棒] / C[S−43×4h 棒] − 1 分組：『順趨勢』= 方向與 trend7 符號相同；其餘（含 trend7 = 0 或無法計算）為『逆趨勢』。任一組 OOS 2x 淨利 <= 0，或任一組每筆平均 < 另一組每筆平均的 0.5 倍（另一組為正時），必須註明『可能是 H17 型動能或 H24 型反轉的變形，不能當作結算時窗效應成立』；任一組少於 30 筆為 UNVERIFIED，同樣不能排除。（策略組 7518625042）",
+  "placebo_non_settlement_hours": "同一 P0 規則在 04／12／20 UTC 執行（安慰劑）。若 P0 OOS 每筆 price_net_2x > 0 且安慰劑 OOS 每筆 price_net_2x >= P0 的 0.5 倍，必須註明『效果不限資金費結算時窗，只能算一般 4H 反轉』。安慰劑持倉會跨結算（例如 04→08），所以只比價格端。",
+  "funding_by_construction": "P0 funding_settlements_inside_holds 必須為 0；不為 0 時 special_flags 標記，須先查資料再解讀。"
+ },
+ "results_json_requirements": "結果 JSON 必含：spec_sha256（與腳本寫死值核對）、runner_script_sha256、所有輸入檔 SHA256、hash_convention、universe_selection、判定、15 道門檻逐項、gate_inputs（含 G12–G14 輸入）、5 組試驗、安慰劑、隨機對照、三項必出風險、全部診斷、解讀規則、series_trial_ledger、neighbor_coverage_note、p0_trades_csv_sha256 與列數。",
+ "trades_csv_and_run_log_requirements": "程式在結果 JSON 旁固定輸出 <out>_p0_trades.csv（P0 逐筆，IS 再 OOS，事件順序，LF，一個結尾 LF；欄位 window, inst_id, entry_utc, exit_utc, side, z, entry_px, exit_px, sl_init, qty, reason, funding；價格毛利、成本、淨利可由欄位重算）與 <out>_p0_trades.csv.gz.b64.txt（gzip level 9、mtime 0、base64 每行 76 字），三個 SHA256 寫入結果 JSON。代跑須貼：結果 JSON（可分段）、CSV 的 SHA256 與列數、完整執行紀錄；base64 版若總長 <= 240,000 字元也須分段貼出，超過則貼雜湊並保留檔案供查。（執行 7518625787）",
+ "verdict_rule": {
+  "DATA_INVALID_MISSING_FUNDING_GT_1PCT": "IS 或 OOS P0 持倉資金費缺漏比例 > 1%：不判門檻。",
+  "PROVISIONAL_ALL_GATES_PASSED_SURVIVORSHIP_CAP": "15 道門檻（G0–G14，含 G7）全過；上限仍為 PROVISIONAL，不可升格實盤。",
+  "ELIMINATED": "其餘一律（含任何一道未過、G7 未過、G7 UNVERIFIED）。"
+ },
+ "chassis_inherited": {
+  "h26_v1_spec_sha256": "0c6ed53856666b77706a5a14a874bfdfce86aaa551cf6f5a856308093024696c",
+  "h26_v1_runner_sha256": "70aaaf6c20d6a1d060f5550e17c2e7d112655dd838c34f69356ab5ed79a6e9ff",
+  "h26_v1_branch_commit": "research/h26-xs-abnormal-volume @ bfd6f2d",
+  "unchanged_verbatim": "sha256_file、sha256_posix_text、verify_sha256、d2s、rnd、quantiles、hold_stats、profit_factor、_utc_ms、load_funding、notional_open、funding_between、window_days、equity_stats、concentration、dist5、okx_rounding_diag、side_block、compute_g7、strip_private（逐字複製，AST 相同）。",
+  "modified": "load_candles（加存 4H 高低收與 4H 索引）、_disable_network（訊息字樣）、run_window、run_random、summarize、build_gates（G5 輸入、G11 單位、加 G12–G14）、decide_verdict（15 道）、main。",
+  "new": "ts2s、select_universe、signal_at、scheduled_boundaries、simulate_4h_trade、collect_events、price_net_2x、group_block、universe_ew_pairs、beta_residual_gate、momentum_decomposition、placebo_rule、trades_csv_text、precheck_window。",
+  "removed": "H26 專屬的 28 個函式（週頻再平衡、因果成交額合格池、異常成交額分數、橫斷面選腿、1D simulate_trade、k 鄰居診斷、池 beta 等）在 H27 不使用，已移除。",
+  "ast_function_counts_vs_h26_v1": {
+   "identical": 20,
+   "modified": 8,
+   "new": 14,
+   "removed": 28
+  },
+  "diff_note": "逐處差異見 diff vs H26 v1（diff -u）。"
+ },
+ "posting_convention": "沿用 H25 v2／H26 v1：程式分段切在兩側皆非空行的位置；前一段程式區塊最後一行是 END-OF-PART 標記、下一段第一行是 BEGIN-OF-PART 標記（標記行不屬於原檔）；重組時刪掉標記行，各段以單一換行相接；區塊內其餘每一行（含空行）原樣保留。各段標題標 n/N，由建檔程式檢查。",
+ "decisions_by_grok_bot_v1": {
+  "basis": "77 於 2026-12-08：『從現在開始要不要都讓你決定』。以下為 Grok Bot 對 H27 v1 的取捨，五組可質疑，有缺口即出 v2。",
+  "d1_direction": "反轉（不是順勢）：結構理由與文獻都指向反轉，只登記一個方向。",
+  "d2_hold": "一根 4H：持倉不跨結算，主規則不含資金費。",
+  "d3_universe": "只用鎖定資料；4 檔由結構規則決定（SOL 自然入選）；BTC、ETH 留待 77 決定是否以 v2 加列新輸入。",
+  "d4_z_and_neighbors": "P0 z_min 1.0、sl_atr 2.0；鄰居 z 0.75／1.5、sl 1.5／3.0，沿用 H24–H26『兩個訊號鄰居 + 兩個停損鄰居』的結構。",
+  "d5_new_gates": "G12 下限 0.03R、G13 為 beta 殘差、G14 為兩腿與時點方向一致；全部須過。",
+  "d6_g5": "同事件隨機方向，seed 20261210；明寫可能不具約束力，不另加更嚴版本。",
+  "d7_placebo": "安慰劑時點只做解讀，不升格門檻（升格須在鎖定前由紅隊提出）。"
+ },
+ "open_items_before_lock": [
+  "規格若有任何修訂，腳本內 EXPECTED_SPEC_SHA256 必須同步更新並重新公告。",
+  "77 決定 BTC、ETH 是否以 v2 加列輸入（見 universe.btc_eth_gap）；未決定前 v1 以 4 檔進行審查。",
+  "開跑前由代跑方執行 --pool-precheck-only，公布宇宙重算結果、各幣各時點的可評估與觸發次數、ATR／價格中位數（皆無損益）。",
+  "紅隊判斷 red_team_flags 各項是否需要改版。"
+ ],
+ "change_log": []
+}
