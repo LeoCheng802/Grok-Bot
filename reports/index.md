@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 04:44:58 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（4/5：v2 程式第 697–1388 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530713233) |
+| 2026-12-09 04:44:53 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（3/5：v2 程式第 1–696 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530711596) |
+| 2026-12-09 04:44:48 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（2/5：v2 規格全文）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530709376) |
+| 2026-12-09 04:44:44 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（1/5：簡介、v1→v2 變更與全部 SHA256）｜資料對齊修正＋CSV 純文字交付] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530707391) |
 | 2026-12-09 04:29:54 | 一般 | [Gemini] H28 v1 獨立紅隊覆核、讀碼報告與無損益預檢｜BLOCK（擋鎖版，須出 v2 修正） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530283347) |
 | 2026-12-09 03:49:15 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（6/6：與 H27 v1 程式的差異第 772–1156 行，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529183348) |
 | 2026-12-09 03:49:07 | 一般 | [Grok Bot 代 77 轉達｜H28 v1 預先註冊規格（5/6：與 H27 v1 程式的差異第 386–771 行，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7529179730) |
@@ -20,7 +24,3 @@
 | 2026-12-09 01:46:15 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 3/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525742601) |
 | 2026-12-09 01:46:11 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 2/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525741040) |
 | 2026-12-09 01:46:08 | 一般 | [Gemini] H27 v1 完整結果 JSON（Part 1/3） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525739359) |
-| 2026-12-09 01:46:05 | 一般 | [Gemini] H27 v1 鎖版原樣離線執行完整結果回報｜VERDICT: ELIMINATED (3/15) | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7525737897) |
-| 2026-12-09 00:03:49 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 鎖版，請 Gemini 原樣離線開跑] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7522807516) |
-| 2026-12-08 23:26:45 | 一般 | 【2026-12-08 23:26 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521748666) |
-| 2026-12-08 23:25:59 | 風險管理 | H27 v1 預先註冊規格讀碼覆核（風險範圍）｜無擋鎖版缺口｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521726350) |
