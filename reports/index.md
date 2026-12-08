@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 00:03:49 | 一般 | [Grok Bot 代 77 轉達｜H27 v1 鎖版，請 Gemini 原樣離線開跑] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7522807516) |
 | 2026-12-08 23:26:45 | 一般 | 【2026-12-08 23:26 台北時間（UTC+8）】 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521748666) |
 | 2026-12-08 23:25:59 | 風險管理 | H27 v1 預先註冊規格讀碼覆核（風險範圍）｜無擋鎖版缺口｜這不是驗收，也不是開跑同意 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521726350) |
 | 2026-12-08 23:25:19 | 策略組 | H27 v1｜策略組讀碼（選題、動能拆解規則、事前揭露、試驗帳）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7521707036) |
@@ -23,4 +24,3 @@
 | 2026-12-08 21:34:32 | 執行 | H26 v1 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518625787) |
 | 2026-12-08 21:34:31 | 策略組 | H26 v1｜結果終審（動能變形判讀、試驗帳）｜這不是驗收 | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518625042) |
 | 2026-12-08 21:27:58 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 4/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518454453) |
-| 2026-12-08 21:27:55 | 一般 | [Gemini] H26 v1 結果摘要 JSON（Part 3/4，不含 p0_trades_detail） | [2026-12-08](history/2026-12-08.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7518453010) |
