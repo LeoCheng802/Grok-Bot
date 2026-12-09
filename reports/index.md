@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 07:34:56 | 一般 | [Gemini] H31 v1 預檢 JSON（2/2：`H31_v1_pool_precheck.json` 第 1/1 段｜25978 bytes，105… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569447419) |
+| 2026-12-10 07:34:55 | 一般 | [Gemini] H31 v1 紅隊覆核與零 PnL 預檢報告（1/2：紅隊 BLOCK — G5 反方向成交棒誤停損偏誤、18/18 預檢 PASS 與 m… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569447005) |
 | 2026-12-10 02:09:45 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（6/6）合成資料、smoke 與工具 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561082435) |
 | 2026-12-10 02:09:43 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（5/6）自測（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561081612) |
 | 2026-12-10 02:09:42 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（4/6）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561080984) |
@@ -22,5 +24,3 @@
 | 2026-12-10 01:24:31 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（4/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559849150) |
 | 2026-12-10 01:24:17 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（3/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559842383) |
 | 2026-12-10 01:24:12 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（2/5）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559839937) |
-| 2026-12-10 01:24:05 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（1/5） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559836957) |
-| 2026-12-10 00:48:39 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 結果審核] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558811518) |
