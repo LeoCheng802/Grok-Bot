@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 14:52:24 | 開單審核 | H29 v2 讀碼：16 道門檻與判定程式是否一致、規格例外能否接受 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542988810) |
+| 2026-12-09 14:52:08 | 策略組 | H29 v2｜規格例外的揭露與試驗帳覆核｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542983746) |
 | 2026-12-09 14:47:29 | 一般 | [Gemini] H29 v2 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**CLEAR（9/9 鎖版前條件全過；待五組讀碼與 7… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542892168) |
 | 2026-12-09 14:32:27 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（6/6：程式對 v1 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542601977) |
 | 2026-12-09 14:32:22 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（5/6：v2 程式第 867–1731 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542600408) |
@@ -22,5 +24,3 @@
 | 2026-12-09 12:38:36 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 結果審核｜ELIMINATED（10/15）成立，結案] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540527033) |
 | 2026-12-09 12:35:45 | 開單審核 | H28 v2 結果終審（範圍：15 道門檻重算與判定） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540478617) |
 | 2026-12-09 12:35:17 | 一般 | 【2026-12-09 12:35 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540470475) |
-| 2026-12-09 12:35:13 | 風險管理 | H28 v2 結果終審（風險範圍） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540469245) |
-| 2026-12-09 12:34:44 | 執行 | H28 v2 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540460632) |
