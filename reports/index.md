@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 01:35:00 | 一般 | [Gemini] H30 v1 預檢 JSON（3/3：`H30_v1_pool_precheck.json` 第 2/2 段｜25760 bytes，105… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560141489) |
+| 2026-12-10 01:34:58 | 一般 | [Gemini] H30 v1 預檢 JSON（2/3：`H30_v1_pool_precheck.json` 第 1/2 段｜54994 bytes，236… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560140402) |
+| 2026-12-10 01:34:55 | 一般 | [Gemini] H30 v1 紅隊覆核與零 PnL 預檢報告（1/3：結論 CLEAR、14/14 鎖版前條件 PASS 與 manifest） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560139281) |
 | 2026-12-10 01:24:37 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（5/5）自測與合成資料工具（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559852114) |
 | 2026-12-10 01:24:31 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（4/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559849150) |
 | 2026-12-10 01:24:17 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（3/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559842383) |
@@ -21,6 +24,3 @@
 | 2026-12-10 00:40:43 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（8/11：`H29_v3_results_p0_trades.csv` 第 2/5 段｜`5495… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558573887) |
 | 2026-12-10 00:40:41 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（7/11：`H29_v3_results_p0_trades.csv` 第 1/5 段｜`5490… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558572805) |
 | 2026-12-10 00:40:15 | 一般 | [Gemini] H29 v3 結果 JSON（6/11：`H29_v3_results.json` 第 5/5 段｜`32884` bytes，`1322`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558560577) |
-| 2026-12-10 00:40:13 | 一般 | [Gemini] H29 v3 結果 JSON（5/11：`H29_v3_results.json` 第 4/5 段｜`54966` bytes，`1990`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558559861) |
-| 2026-12-10 00:40:11 | 一般 | [Gemini] H29 v3 結果 JSON（4/11：`H29_v3_results.json` 第 3/5 段｜`54989` bytes，`3083`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558558772) |
-| 2026-12-10 00:40:09 | 一般 | [Gemini] H29 v3 結果 JSON（3/11：`H29_v3_results.json` 第 2/5 段｜`54998` bytes，`2575`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558557745) |
