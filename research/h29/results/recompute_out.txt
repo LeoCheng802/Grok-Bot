@@ -1,0 +1,99 @@
+PASS IS: trades 878 == JSON 878
+PASS IS: net_2x mine -7731.1264 vs JSON -7731.127
+PASS IS: net_1x mine -6293.4111 vs JSON -6293.4118
+PASS IS: price_gross mine -4823.8987 vs JSON -4823.8987
+PASS IS: funding mine -31.7972 vs JSON -31.7979
+PASS IS: cost_2x mine 2875.4304 vs JSON 2875.4304
+PASS IS: price net/trade mine -8.7692 vs JSON -8.7692
+PASS IS: PF 2x mine 0.5869 vs JSON 0.5869
+PASS IS: PF 1x mine 0.6470 vs JSON 0.647
+PASS IS: Sharpe 2x (from JSON equity) mine -2.4072 vs JSON -2.4072
+PASS IS: Sharpe 1x (from JSON equity) mine -1.9788 vs JSON -1.9788
+PASS IS: MDD 2x (from JSON equity) mine 8005.8700 vs JSON 8005.8727
+PASS IS: MDD 1x (from JSON equity) mine 6716.0600 vs JSON 6716.0561
+PASS IS: hard-SL +0.25R penalty mine 1100.0000 vs JSON 1100.0
+PASS IS: price-only break-even bp/side mine -42.8420 vs JSON -42.842
+PASS IS: hard_sl count 44 == 44
+PASS IS: break-even bp/side net 2x mine -43.0190 vs JSON -43.019
+PASS IS: top1 coin BCH-USDT-SWAP 221.09 vs JSON BCH-USDT-SWAP 221.0882
+PASS IS: equity_2x last - E0 == net_2x (no force-close seam) -7731.13
+PASS IS 2023: n 319, net_2x -3073.50, price net -3078.95 vs JSON 319/-3073.5041/-3078.953
+PASS IS 2024: n 559, net_2x -4657.62, price net -4620.38 vs JSON 559/-4657.6229/-4620.3761
+PASS IS adv7_10M_to_20M: n 285 net -1745.99 vs JSON 285/-1745.9918; per year {'2023': (134, -1046.5), '2024': (151, -699.5)}
+PASS IS adv7_ge_20M: n 593 net -5985.13 vs JSON 593/-5985.1352; per year {'2023': (185, -2027.0), '2024': (408, -3958.1)}
+PASS IS LONG: n 428 net -1697.37 vs JSON 428/-1697.3667
+PASS IS SHORT: n 450 net -6033.76 vs JSON 450/-6033.7603
+PASS OOS: trades 1034 == JSON 1034
+PASS OOS: net_2x mine 380.0926 vs JSON 380.0924
+PASS OOS: net_1x mine 2072.0640 vs JSON 2072.0638
+PASS OOS: price_gross mine 3844.4203 vs JSON 3844.4202
+PASS OOS: funding mine -80.3848 vs JSON -80.385
+PASS OOS: cost_2x mine 3383.9428 vs JSON 3383.9428
+PASS OOS: price net/trade mine 0.4453 vs JSON 0.4453
+PASS OOS: PF 2x mine 1.0208 vs JSON 1.0208
+PASS OOS: PF 1x mine 1.1192 vs JSON 1.1192
+PASS OOS: Sharpe 2x (from JSON equity) mine 0.0808 vs JSON 0.0808
+PASS OOS: Sharpe 1x (from JSON equity) mine 0.4392 vs JSON 0.4392
+PASS OOS: MDD 2x (from JSON equity) mine 2164.0500 vs JSON 2164.0553
+PASS OOS: MDD 1x (from JSON equity) mine 1848.8800 vs JSON 1848.8831
+PASS OOS: hard-SL +0.25R penalty mine 975.0000 vs JSON 975.0
+PASS OOS: price-only break-even bp/side mine 2.1772 vs JSON 2.1772
+PASS OOS: hard_sl count 39 == 39
+PASS OOS: break-even bp/side net 2x mine 1.7972 vs JSON 1.7972
+PASS OOS: top1 coin BERA-USDT-SWAP 641.76 vs JSON BERA-USDT-SWAP 641.7637
+PASS OOS: equity_2x last - E0 == net_2x (no force-close seam) 380.09
+PASS OOS 2025: n 514, net_2x 1262.91, price net 1305.83 vs JSON 514/1262.9145/1305.8321
+PASS OOS 2026: n 520, net_2x -882.82, price net -845.35 vs JSON 520/-882.8221/-845.3548
+PASS OOS adv7_10M_to_20M: n 366 net 883.41 vs JSON 366/883.4147; per year {'2025': (150, 1018.7), '2026': (216, -135.3)}
+PASS OOS adv7_ge_20M: n 668 net -503.32 vs JSON 668/-503.3223; per year {'2025': (364, 244.2), '2026': (304, -747.5)}
+PASS OOS LONG: n 428 net 1252.95 vs JSON 428/1252.9533
+PASS OOS SHORT: n 606 net -872.86 vs JSON 606/-872.8609
+PASS IS: CSV obeys locked rules (ADV>=10M, z>=1, beta>=0.5, 12h exit, notional<=5000, risk<=100, <=5/event, one direction/event, no overlap): violations={}
+PASS OOS: CSV obeys locked rules (ADV>=10M, z>=1, beta>=0.5, 12h exit, notional<=5000, risk<=100, <=5/event, one direction/event, no overlap): violations={}
+PASS CSV events OOS 238 == JSON per-event control events_per_trial 238
+PASS CSV events IS 200 == JSON per-event control events_per_trial 200
+
+--- gates (mine vs Gemini/JSON)
+PASS G0 G0_IS_NET_TOTAL_GROSS_AND_TRADES: mine=False JSON=False
+PASS G1 G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE: mine=True JSON=True
+PASS G2 G2_OOS_TRADE_COUNT: mine=True JSON=True
+PASS G3 G3_OOS_PF_AND_SHARPE: mine=False JSON=False
+PASS G4 G4_OOS_1D_CLOSE_MTM_MDD: mine=False JSON=False
+PASS G5 G5_BEAT_RANDOM_DIRECTION_MC100_P99_PER_TRADE_AND_PER_EVENT: mine=False JSON=False
+PASS G6 G6_NEIGHBOR_ROBUSTNESS: mine=False JSON=False
+PASS G7 G7_H14_ORTHOGONALITY: mine=True JSON=True
+PASS G8 G8_SINGLE_COIN_CONCENTRATION: mine=False JSON=False
+PASS G9 G9_OOS_HARD_SL_PLUS_0_25R_STRESS: mine=False JSON=False
+PASS G10 G10_IS_AND_OOS_PRICE_GROSS_POSITIVE: mine=False JSON=False
+PASS G11 G11_DATA_EVALUABLE_RATE_AND_MIN_IS_YEAR_TRADES: mine=True JSON=True
+PASS G12 G12_PER_TRADE_PRICE_EDGE_AFTER_2X_COST_MIN: mine=False JSON=False
+PASS G13 G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL: mine=False JSON=False
+PASS G14 G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY: mine=False JSON=False
+PASS G15 G15_PLACEBO_A_RANDOM_FOLLOWERS_HARD_GATE: mine=True JSON=True
+PASS gate count mine 5 == JSON 5 (verdict ELIMINATED)
+PASS G13 internal arithmetic: residual = net - beta component  [{'status': 'COMPUTED', 'days_used': 694, 'beta_pnl_usdt_per_unit_ew_return': -368.5984, 'alpha_daily_usdt': -0.098, 'sum_ew_return_over_days_used': -1.21573, 'beta_component_usdt': 448.1161, 'net_2x_usdt': 380.0924, 'residual_net_2x_minus_beta_component_usdt': -68.0237, 'corr_with_ew_return': -0.1068, 'condition_residual_le_0': True, 'condition_beta_component_gt_half_net': True, 'passed': False}]
+PASS G5 inputs: JSON net -145.1217 / 2273.2786 match random_mc100
+PASS G15 JSON gate_inputs: P0 0.4453 placebo A -1.4655; mine P0 0.4453 A -1.4655
+PASS G7 corr 0.092786 <= 0.35, 694 common days  [0.092786]
+PASS G6: neighbours 0/4 pass; N1 OOS -2562.2676/PF 0.9223, N2 OOS -1123.2997/PF 0.8967, N3 OOS -796.1897/PF 0.9677, N4 OOS 884.2123/PF 1.0315
+approx per-trade p99 302.3 (JSON -145.1217) ; approx per-event p99 3038.1 (JSON 2273.2786)
+PASS approximate sign-flip control reproduces the ordering: per-trade p99 < P0 net < per-event p99 (P0 net 380.1)  [approx per-trade p99 302.3, per-event p99 3038.1]
+PASS approximate controls are NOT a re-simulation (stop-outs on flipped trades are not re-run); both approximate p99s sit on the same side of P0 net as the JSON p99s  [approx per-trade/per-event p99 302/3038; JSON -145.1217/2273.2786; approx medians -3536/-3746 vs JSON -3544.8301/-3717.0659]
+PASS locked spec file sha256 == 2f33decf…44c8cb
+PASS JSON hashes: spec/runner == locked
+PASS JSON hashes: CSV sha/bytes/rows == reassembled CSV
+PASS JSON hashes: input hashes == frozen constants
+PASS CSV parts in JSON (5) match the byte ranges, each <= 55,000 bytes; 14 columns, one trailing LF
+PASS JSON ends with one LF, no CR; 252,836 bytes
+PASS trial ledger 114 (107 + 5 + 2)
+PASS 16 gates, spec gate keys == JSON gate keys
+PASS mandatory top-level outputs present (19)
+PASS per-trial outputs present for P0 + N1-N4 x IS/OOS; break_even_extra_slippage_bp_per_side and cap_hit_by_exit_reason inside every window
+PASS random control (per-trade seed 20261210, per-event 20261212) and placebo A seed 20261211 as pre-registered, 100 trials / 20 draws
+PASS placebo labels: A hard gate G15, B non-gating; key is 'placebos' (v2 label bug fixed)
+PASS vol4h disclosure: RVN-USDT-SWAP; per-year IS 87+125=212, OOS 113+129=242 == scheduled shocks
+PASS ADV split flagged non-gating, changes_verdict false
+PASS G11a/total evaluable: IS 208/212 (98.11%), OOS 242/242; IS liquidity skips 4 all in 2023Q2
+PASS conclusion scope keeps 'not BTC'; no machine paths / live_approved in JSON
+
+94 checks, 0 failures
