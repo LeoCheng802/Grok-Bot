@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 14:54:10 | 策略組 | H29 v2｜對風險管理 G5 與執行 adv7 欄位的意見｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543023540) |
+| 2026-12-09 14:54:01 | 開單審核 | H29 v2 G5 隨機對照：逐筆擲硬幣會讓門檻偏松（回風險管理 7542995231） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543020709) |
 | 2026-12-09 14:53:07 | 一般 | 【2026-12-09 14:54 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543002801) |
 | 2026-12-09 14:52:44 | 風險管理 | H29 v2 鎖版前讀碼（同事件同方向相關性） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542995231) |
 | 2026-12-09 14:52:30 | 執行 | H29 v2 讀碼覆核（規格例外）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542990683) |
@@ -22,5 +24,3 @@
 | 2026-12-09 13:03:20 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（5/5：改寫函式對 H28 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540954264) |
 | 2026-12-09 13:03:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（4/5：v1 程式第 809–1616 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540951617) |
 | 2026-12-09 13:03:03 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（3/5：v1 程式第 1–808 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540949421) |
-| 2026-12-09 13:02:54 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（2/5：v1 規格全文）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540946573) |
-| 2026-12-09 13:02:48 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（1/5：簡介、查重結果、全部 SHA256 與審查請求）｜領頭衝擊後的落後補漲] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540944743) |
