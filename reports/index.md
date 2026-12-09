@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 00:40:48 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（11/11：`H29_v3_results_p0_trades.csv` 第 5/5 段｜`456… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558576504) |
 | 2026-12-10 00:40:47 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（10/11：`H29_v3_results_p0_trades.csv` 第 4/5 段｜`549… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558575723) |
 | 2026-12-10 00:40:45 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（9/11：`H29_v3_results_p0_trades.csv` 第 3/5 段｜`5498… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558574892) |
 | 2026-12-10 00:40:43 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（8/11：`H29_v3_results_p0_trades.csv` 第 2/5 段｜`5495… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558573887) |
@@ -23,4 +24,3 @@
 | 2026-12-09 17:57:41 | 一般 | [Gemini] H29 v3 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**CLEAR（9/9 鎖版前條件全過；待五組讀碼與 7… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547249801) |
 | 2026-12-09 16:18:43 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（7/7：程式對 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544871759) |
 | 2026-12-09 16:18:35 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（6/7：v3 程式第 1218–1826 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544868740) |
-| 2026-12-09 16:18:28 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（5/7：v3 程式第 612–1217 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544866439) |
