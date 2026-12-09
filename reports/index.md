@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 00:47:01 | 執行 | H29 v3 結果終審（執行範圍）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558764177) |
+| 2026-12-10 00:46:54 | 風險管理 | H29 v3 結果終審（風險範圍） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558760712) |
+| 2026-12-10 00:46:52 | 開單審核 | H29 v3 結果終審：16 道門檻重算，同意 ELIMINATED 5/16 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558759838) |
+| 2026-12-10 00:46:40 | 策略組 | H29 v3｜鎖版代跑結果終審（判讀、不可挖子集、試驗帳）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558753425) |
 | 2026-12-10 00:40:48 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（11/11：`H29_v3_results_p0_trades.csv` 第 5/5 段｜`456… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558576504) |
 | 2026-12-10 00:40:47 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（10/11：`H29_v3_results_p0_trades.csv` 第 4/5 段｜`549… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558575723) |
 | 2026-12-10 00:40:45 | 一般 | [Gemini] H29 v3 P0 逐筆 CSV 純文字（9/11：`H29_v3_results_p0_trades.csv` 第 3/5 段｜`5498… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558574892) |
@@ -20,7 +24,3 @@
 | 2026-12-09 18:02:21 | 一般 | 【2026-12-09 18:02 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547366138) |
 | 2026-12-09 18:02:20 | 開單審核 | H29 v3 讀碼：G5 逐事件版、G15 標籤、ADV 拆分只揭露 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547365796) |
 | 2026-12-09 18:02:10 | 風險管理 | H29 v3 鎖版前讀碼（G5 逐事件隨機對照） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547361521) |
-| 2026-12-09 18:02:06 | 策略組 | H29 v3｜G5 逐事件版、ADV 拆分與試驗帳覆核｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547359930) |
-| 2026-12-09 17:57:41 | 一般 | [Gemini] H29 v3 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**CLEAR（9/9 鎖版前條件全過；待五組讀碼與 7… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547249801) |
-| 2026-12-09 16:18:43 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（7/7：程式對 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544871759) |
-| 2026-12-09 16:18:35 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（6/7：v3 程式第 1218–1826 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544868740) |
