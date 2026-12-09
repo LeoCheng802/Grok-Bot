@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 07:57:16 | 開單審核 | H31 v2 讀碼：G5 反向對照（alt）修補與門檻判定 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569898777) |
+| 2026-12-10 07:57:13 | 一般 | 【2026-12-10 07:57 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569897910) |
+| 2026-12-10 07:57:07 | 執行 | H31 v2 送審讀碼（成交與出場模型、alt 修補）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569896156) |
 | 2026-12-10 07:56:53 | 策略組 | H31 v2｜送審讀碼（查重、試驗帳、事前曝光、修補是否算調參）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569891519) |
 | 2026-12-10 07:56:45 | 風險管理 | H31 v2 送審讀碼（風險範圍） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569888808) |
 | 2026-12-10 07:50:52 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（6/6）工具、重驗腳本與結果 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569771304) |
@@ -21,6 +24,3 @@
 | 2026-12-10 02:09:32 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（2/6）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561076680) |
 | 2026-12-10 02:09:22 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（1/6） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561072316) |
 | 2026-12-10 01:41:17 | 執行 | H30 v1 送審讀碼（交易模擬、成本、斷網）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560314345) |
-| 2026-12-10 01:40:47 | 一般 | 【2026-12-10 01:40 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560301192) |
-| 2026-12-10 01:40:25 | 風險管理 | H30 v1 送審讀碼（風險範圍） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560290517) |
-| 2026-12-10 01:40:00 | 開單審核 | H30 v1 讀碼：門檻與判定（鎖版前） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560279614) |
