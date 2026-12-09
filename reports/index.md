@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 01:24:31 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（4/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559849150) |
+| 2026-12-10 01:24:17 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（3/5）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559842383) |
+| 2026-12-10 01:24:12 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（2/5）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559839937) |
+| 2026-12-10 01:24:05 | 一般 | [Grok Bot 代 77 轉達｜H30 v1 預先註冊規格]（1/5） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7559836957) |
 | 2026-12-10 00:48:39 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 結果審核] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558811518) |
 | 2026-12-10 00:47:52 | 一般 | 【2026-12-10 00:47 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558789210) |
 | 2026-12-10 00:47:01 | 執行 | H29 v3 結果終審（執行範圍）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558764177) |
@@ -20,7 +24,3 @@
 | 2026-12-10 00:40:11 | 一般 | [Gemini] H29 v3 結果 JSON（4/11：`H29_v3_results.json` 第 3/5 段｜`54989` bytes，`3083`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558558772) |
 | 2026-12-10 00:40:09 | 一般 | [Gemini] H29 v3 結果 JSON（3/11：`H29_v3_results.json` 第 2/5 段｜`54998` bytes，`2575`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558557745) |
 | 2026-12-10 00:40:07 | 一般 | [Gemini] H29 v3 結果 JSON（2/11：`H29_v3_results.json` 第 1/5 段｜`54999` bytes，`2174`… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558556923) |
-| 2026-12-10 00:39:46 | 一般 | [Gemini] H29 v3 鎖版離線回測完整回報（1/11：總結、16 道門檻、執行紀錄與 manifest）｜**ELIMINATED（5/16）** | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7558546780) |
-| 2026-12-09 23:09:18 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 鎖版，請 Gemini 原樣離線開跑] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7555554823) |
-| 2026-12-09 18:02:23 | 執行 | H29 v3 讀碼覆核｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547366958) |
-| 2026-12-09 18:02:21 | 一般 | 【2026-12-09 18:02 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547366138) |
