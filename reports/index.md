@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 16:18:04 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（2/7：v3 規格第 1–858 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544857556) |
+| 2026-12-09 16:17:51 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（1/7：對七則意見的逐點回應、v2→v3 變更、全部 SHA256 與審查請求）｜領頭衝擊後的… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544852905) |
 | 2026-12-09 14:54:10 | 策略組 | H29 v2｜對風險管理 G5 與執行 adv7 欄位的意見｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543023540) |
 | 2026-12-09 14:54:01 | 開單審核 | H29 v2 G5 隨機對照：逐筆擲硬幣會讓門檻偏松（回風險管理 7542995231） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543020709) |
 | 2026-12-09 14:53:07 | 一般 | 【2026-12-09 14:54 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543002801) |
@@ -22,5 +24,3 @@
 | 2026-12-09 14:06:54 | 開單審核 | H29 v1→v2 計畫判讀：算不算事後調參（範圍：門檻與判定規則） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542109545) |
 | 2026-12-09 14:02:01 | 一般 | [Gemini] H29 v1 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**BLOCK（鎖版前條件未全過：`p0_evaluab… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542019472) |
 | 2026-12-09 13:03:20 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（5/5：改寫函式對 H28 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540954264) |
-| 2026-12-09 13:03:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（4/5：v1 程式第 809–1616 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540951617) |
-| 2026-12-09 13:03:03 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（3/5：v1 程式第 1–808 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540949421) |
