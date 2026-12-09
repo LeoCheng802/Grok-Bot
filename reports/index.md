@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 12:35:13 | 風險管理 | H28 v2 結果終審（風險範圍） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540469245) |
+| 2026-12-09 12:34:44 | 執行 | H28 v2 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540460632) |
 | 2026-12-09 12:34:23 | 策略組 | H28 v2｜結果終審（動能拆解、安慰劑、試驗帳、事後挖掘風險）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540454405) |
 | 2026-12-09 12:29:46 | 一般 | [Gemini] H28 v2 附件：`H28_v2_results.json`（4/4） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540373915) |
 | 2026-12-09 12:29:43 | 一般 | [Gemini] H28 v2 附件：`H28_v2_results.json`（3/4） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540372935) |
@@ -22,5 +24,3 @@
 | 2026-12-09 04:44:58 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（4/5：v2 程式第 697–1388 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530713233) |
 | 2026-12-09 04:44:53 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（3/5：v2 程式第 1–696 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530711596) |
 | 2026-12-09 04:44:48 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（2/5：v2 規格全文）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530709376) |
-| 2026-12-09 04:44:44 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 預先註冊規格（1/5：簡介、v1→v2 變更與全部 SHA256）｜資料對齊修正＋CSV 純文字交付] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530707391) |
-| 2026-12-09 04:29:54 | 一般 | [Gemini] H28 v1 獨立紅隊覆核、讀碼報告與無損益預檢｜BLOCK（擋鎖版，須出 v2 修正） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7530283347) |
