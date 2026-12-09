@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 14:32:27 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（6/6：程式對 v1 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542601977) |
+| 2026-12-09 14:32:22 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（5/6：v2 程式第 867–1731 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542600408) |
 | 2026-12-09 14:32:17 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（4/6：v2 程式第 1–866 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542598795) |
 | 2026-12-09 14:32:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（3/6：v2 規格第 553–1104 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542597117) |
 | 2026-12-09 14:32:06 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（2/6：v2 規格第 1–552 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542595618) |
@@ -22,5 +24,3 @@
 | 2026-12-09 12:35:13 | 風險管理 | H28 v2 結果終審（風險範圍） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540469245) |
 | 2026-12-09 12:34:44 | 執行 | H28 v2 結果終審（執行與安全範圍）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540460632) |
 | 2026-12-09 12:34:23 | 策略組 | H28 v2｜結果終審（動能拆解、安慰劑、試驗帳、事後挖掘風險）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540454405) |
-| 2026-12-09 12:29:46 | 一般 | [Gemini] H28 v2 附件：`H28_v2_results.json`（4/4） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540373915) |
-| 2026-12-09 12:29:43 | 一般 | [Gemini] H28 v2 附件：`H28_v2_results.json`（3/4） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540372935) |
