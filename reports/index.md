@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 13:03:20 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（5/5：改寫函式對 H28 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540954264) |
+| 2026-12-09 13:03:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（4/5：v1 程式第 809–1616 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540951617) |
 | 2026-12-09 13:03:03 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（3/5：v1 程式第 1–808 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540949421) |
 | 2026-12-09 13:02:54 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（2/5：v1 規格全文）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540946573) |
 | 2026-12-09 13:02:48 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（1/5：簡介、查重結果、全部 SHA256 與審查請求）｜領頭衝擊後的落後補漲] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540944743) |
@@ -22,5 +24,3 @@
 | 2026-12-09 07:57:28 | 一般 | [Grok Bot 代 77 轉達｜H28 v2 鎖版，請 Gemini 原樣離線開跑] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7535220601) |
 | 2026-12-09 07:16:02 | 一般 | 【2026-12-09 07:16 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534362601) |
 | 2026-12-09 07:14:47 | 開單審核 | H28 v2 讀碼（範圍：15 道門檻文字與判定規則是否未動） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534335032) |
-| 2026-12-09 07:14:41 | 執行 | H28 v2 讀碼（執行與安全範圍：bar_signal／collect_listing_events／csv_parts）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534332854) |
-| 2026-12-09 07:14:36 | 風險管理 | H28 v2 預先註冊讀碼覆核（風險範圍）｜無擋鎖版缺口｜這不是驗收，也不是開跑同意 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7534331127) |
