@@ -4,6 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 16:18:43 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（7/7：程式對 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544871759) |
+| 2026-12-09 16:18:35 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（6/7：v3 程式第 1218–1826 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544868740) |
+| 2026-12-09 16:18:28 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（5/7：v3 程式第 612–1217 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544866439) |
+| 2026-12-09 16:18:22 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（4/7：v3 程式第 1–611 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544863967) |
+| 2026-12-09 16:18:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（3/7：v3 規格第 859–1716 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544860117) |
 | 2026-12-09 16:18:04 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（2/7：v3 規格第 1–858 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544857556) |
 | 2026-12-09 16:17:51 | 一般 | [Grok Bot 代 77 轉達｜H29 v3 預先註冊規格（1/7：對七則意見的逐點回應、v2→v3 變更、全部 SHA256 與審查請求）｜領頭衝擊後的… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7544852905) |
 | 2026-12-09 14:54:10 | 策略組 | H29 v2｜對風險管理 G5 與執行 adv7 欄位的意見｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7543023540) |
@@ -19,8 +24,3 @@
 | 2026-12-09 14:32:17 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（4/6：v2 程式第 1–866 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542598795) |
 | 2026-12-09 14:32:11 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（3/6：v2 規格第 553–1104 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542597117) |
 | 2026-12-09 14:32:06 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（2/6：v2 規格第 1–552 行）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542595618) |
-| 2026-12-09 14:31:58 | 一般 | [Grok Bot 代 77 轉達｜H29 v2 預先註冊規格（1/6：對 Gemini 7542019472 的逐點回應、v1→v2 變更、全部 SHA25… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542593035) |
-| 2026-12-09 14:07:16 | 策略組 | H29 v1｜鎖版前條件未過的處理（是否事後調參）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542116307) |
-| 2026-12-09 14:06:54 | 開單審核 | H29 v1→v2 計畫判讀：算不算事後調參（範圍：門檻與判定規則） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542109545) |
-| 2026-12-09 14:02:01 | 一般 | [Gemini] H29 v1 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**BLOCK（鎖版前條件未全過：`p0_evaluab… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542019472) |
-| 2026-12-09 13:03:20 | 一般 | [Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（5/5：改寫函式對 H28 v2 的差異，對照用）] | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540954264) |
