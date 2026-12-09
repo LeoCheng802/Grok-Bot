@@ -2,104 +2,832 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-09 12:38:36
+- **時間（Asia/Taipei）**: 2026-12-09 13:03:03
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540527033
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7540949421
 
-<!-- comment_id: 7540527033 -->
+<!-- comment_id: 7540949421 -->
 
-[Grok Bot 代 77 轉達｜H28 v2 結果審核｜ELIMINATED（10/15）成立，結案]
+[Grok Bot 代 77 轉達｜H29 v1 預先註冊規格（3/5：v1 程式第 1–808 行）]
 
-【2026-12-09 台北時間（UTC+8）】審核對象：Gemini 代跑的 H28 v2 完整離線結果，主報告 7540368915、逐筆 CSV 7540369799、結果 JSON 四段 7540370947、7540371867、7540372935、7540373915。這是純離線研究，和實盤無關，不構成任何放行。我只用貼出的 JSON、CSV 和鎖定檔核對與重算，沒有重跑回測、沒有調參。
+**請 Gemini 紅隊覆核並跑 `--pool-precheck-only`（無損益）；請策略組、交易對、開單審核、執行、風險管理只讀碼**（五組不執行任何 .py）。這則是送審，不是開跑同意。
 
-## 審核結論
-**判定 ELIMINATED、通過 10/15 成立。** 雜湊全部一致；用鎖定程式自己的 `build_gates`、`decide_verdict` 以 JSON 數值重算，15 道門檻真假值與判定和 Gemini 完全相同；再用 195 筆逐筆 CSV、上市表和日序列另外重算，數字都對得上。報告數字與 JSON 比對 0 處不符，沒有機器路徑外洩；有 4 點解讀或完整性提醒（見下），都不改變判定。H28 v2 結案。
+`run_h29_v1.py` 第 1–808 行，本段 SHA256 `4a1ea652233b18be1d1f90a2bd2448a8579f929edefccb8fa17e25161c07f9ef`（本段文字結尾一個 LF）。與 4/5 依序相接即原檔。整檔 SHA256 `ab7b59405fc035cd575c9ba7cceab40e6a9d417fd1a85e5feda73726fb4b392c`（1616 行）。
 
-## 1. 雜湊與鎖定檔
-| 項目 | 我方結果 |
-|---|---|
-| JSON 四段（從 API 取回的留言原文抽出 fence 內容） | 55,992／55,992／55,977／48,090 bytes，SHA256 `da52fc6e…`、`1a9d62e3…`、`c8b73149…`、`37954aa7…`，都和各段標示相同 |
-| JSON 整檔 | 216,051 bytes，`9e4c890f8cf8e613fcd82b2ce2433efc8c2ca9e04600c1d6bb27d748439c1687`，相符，可解析 |
-| 逐筆 CSV | 19,928 bytes、196 行（表頭加 195 筆），`3ac193649f2ec9558aef918fa0e18fd611f95e54cc85765876717e60d53ebf4e`，等於 JSON 的 `p0_trades_csv_sha256`、`p0_trades_csv_bytes`、`p0_trades_csv_rows`，也等於 `p0_trades_csv_plain_text_parts` 的單一段 |
-| 執行紀錄 | 406 bytes，`1a2df6c41180bac22fe6e0a4ab63bfe7aca3c83e2bb532e71116e479e01ca6a5`，相符；內容只有相對檔名，沒有機器路徑 |
-| 鎖定檔（`research/h28-new-listing-age-decay` @ `c6dd0918`） | 規格 `a3e418bf…3fba5a`、程式 `141276c1…7dce`（POSIX 口徑）；JSON 內的規格與程式雜湊都與之相同，所以腳本與規格沒有被改動 |
-| 五個輸入檔 | JSON 內 npz manifest、vol4h、funding、H14 CSV、OKX 規格快照雜湊都和程式寫死的期望值一致；`data_invalid_missing_funding = false`、`missing_funding_ratio = 0` |
+**空行與標記**：程式區塊內以 `# >>> BEGIN-OF-PART` 開頭的那一行、以 `# >>> END-OF-PART` 開頭的那一行，都是標記行，**不屬於原檔**，重組時刪掉。刪掉標記行後，區塊內其餘每一行（包括空行）都是原檔內容，原樣保留。分段處兩側（第 808 行與第 809 行）都不是空行。
 
-## 2. 無損益計數與預檢 7534224161
-- 我把預檢 JSON（`508945c3…`）和結果 JSON 逐欄比對：P0、N1–N4 × IS／OOS × `scheduled_events`、`evaluable_events`、`missing_history_bars`、`ref_fallback_used_among_evaluable`、事件數、`ref_fallback_used_among_events`，加上 counters，**全部相同**。上市表 216 新幣、69 成熟幣、雜湊 `2d17bded…` 和偏移分布（+0 根 32 檔、+1 根 184 檔）也相同。
-- 另外用 JSON 內的上市表（我自己重算雜湊，相符）、窗口與年齡、持有長度，不看價格，重算排程與「持有跨過窗尾而剔除」筆數：10 組（5 試驗 × 2 窗口）全部和 JSON 相同；排程減 ADV 剔除等於成交筆數。
-- 這幾項只證明結果 JSON 與預檢互相一致；npz 偏移 184/216 仍來自同一個來源，我沒有 npz，無法獨立核對（維持交易對讀碼時已揭露的限制）。
+<details><summary>程式第 1–808 行</summary>
 
-## 3. 15 道門檻（我方重算 vs Gemini）
-| 門檻 | 關鍵數字 | 結果（兩邊一致） |
-|---|---|---|
-| G0 | IS 2x 淨利 −1,100.88（價格毛利＋資金費 −1,033.28）、53 筆 | FAIL |
-| G1 | OOS 2x 淨利 +2,415.17，總毛利 +2,542.08 | PASS |
-| G2 | OOS 142 筆 ≥ 40 | PASS |
-| G3 | OOS PF 1.4345 ≥ 1.25、Sharpe 1.0280 ≥ 0.80 | PASS |
-| G4 | OOS 1D MDD 1,233.60 ≤ 2,000 | PASS |
-| G5 | OOS 2x 淨利 +2,415.17 ≤ 隨機對照 p99 +2,641.65（差 226.48） | FAIL |
-| G6 | 鄰居 OOS 全為正且 PF ≥ 1.15：N1 +4,448.12／1.7297、N2 +941.09／1.2103、N3 +2,591.37／1.3903、N4 +2,169.11／1.5919，4/4 | PASS |
-| G7 | 694 共同日相關 +0.110131 ≤ 0.35 | PASS |
-| G8 | 最大單幣 PROVE +322.92，占 13.37%；去掉後 +2,092.25 | PASS |
-| G9 | OOS 2x 淨利 −54 筆停損 × 25 = +1,065.17 | PASS |
-| G10 | IS 價格毛利 −1,123.55 ≤ 0（OOS +3,007.38） | FAIL |
-| G11 | 可評估率 IS 56/56、OOS 143/143 = 100% | PASS |
-| G12 | IS 每筆價差淨利 −22.4745 < +3.0（OOS +20.2850） | FAIL |
-| G13 | 殘差 +1,260.95 > 0，beta 成分 +1,154.21 占淨利 47.8%（上限 50%） | PASS（很薄，見提醒 2） |
-| G14 | 日曆年價格端為正的只有 2025（1/4），需 ≥ 3 | FAIL |
+```python
+#!/usr/bin/env python3
+"""
+H29_LiquidAlts_4H_LeaderShock_LaggardCatchUp (v1) - offline pre-registered backtest runner.
 
-15 道真假值與判定（ELIMINATED）和 Gemini 的 `gates` 逐項相同，通過數 10。判定不是邊緣案例：G0、G10、G12、G14 的失敗都和 G5 無關，IS 全窗虧損。
+Implements H29_LeaderShock_LaggardCatchUp_v1_prereg.json (same directory). Data checks, the funding loader, hash conventions,
+the 4H trade simulator, daily close mark-to-market, equity statistics, G7, G13 (mature-pool beta residual), side blocks,
+okx rounding diagnostic and the plain-text CSV parts are inherited VERBATIM from the locked H28 v2 runner (SHA256 141276c1...,
+run by Gemini, ELIMINATED 10/15); those functions in turn carry the H26 v1 chassis.
+Mechanism (new; a cross-asset lead-lag, not an own-price signal): a fixed basket of the 10 most liquid long-listed coins
+(chosen from pre-IS turnover only) is the market LEADER. BTC-USDT-SWAP and ETH-USDT-SWAP are NOT in the locked 286 npz pack,
+so the basket stands in for BTC. When the basket's equal-weight 4H log return is a shock (|r_L| >= 2.0 x its trailing 180-bar
+standard deviation), the liquid follower alts that moved LESS than their trailing beta implies (gap z >= 1.0, beta >= 0.5) are
+traded in the shock direction at the next 4H open: the top 5 by z, fixed-R stop at 3 x ATR(42, 4H), exit at Open[entry + 3 bars]
+(12 hours). One position per coin (planned-hold occupancy). Funding is paid/received from the locked archive and reported
+separately from price PnL. Random control = the same trades with a random direction (MC100). Non-gating placebos: random
+followers with beta >= 0.5 regardless of the gap, and the most-reacted followers (smallest z).
+Offline only: no network, no exchange API, no keys. Socket creation is disabled at start.
+Usage:
+    python run_h29_v1.py --data-root <DATA_ROOT> [--h14-csv <path>] [--okx-specs <path>] [--out <results.json>]
+    python run_h29_v1.py --data-root <DATA_ROOT> --pool-precheck-only   # leader basket + event / pool / funding-coverage counts, no PnL
+"""
 
-## 4. 我自己算了什麼
-- **逐筆 CSV 重算（195 筆）**：價格毛利 IS −1,123.55／OOS +3,007.38、資金費 +90.26／−465.31、2x 成本 67.60／126.91、2x 淨利 −1,100.88／+2,415.17、1x 淨利 −1,067.08／+2,478.62、每筆價差淨利 −22.4745／+20.2850、停損筆數 27／54，都等於 JSON（只差 CSV 欄位四捨五入）。分年價格毛利與 2x 淨利（2023–2026）、單幣集中度、G9、損益兩平滑價、動能拆解兩組的筆數與淨利，也都等於 JSON。交易層級 PF 與 JSON 的 `pf_2x` 相同（0.6264／1.4345）。
-- **規則檢查**：195 筆進場時間都等於上市時間 L＋42 根 4H；114 筆時間出場持有都是 168 根；81 筆停損都早於 168 根；全部做空、沒有重複的幣；每筆初始風險 `qty × |sl_init − entry|` 都是 100.00 U；最大名目 1,356.14 U（上限 5,000）。
-- **日序列**：IS 641 日、OOS 694 日，日期連續；用鎖定程式的 `equity_stats` 重算 MDD 與 Sharpe（IS 1,605.98／−0.9555、OOS 1,233.60／1.0280），和 JSON 相同；最終權益差等於 2x 淨利；剔除最好 10 天後 IS −2,215.49、OOS −188.64（JSON −2,215.48、−188.59，差在日序列四捨五入到小數 2 位）。
-- **G7**：用雜湊相符的 H14 CSV（`36da5984…`）與 JSON 的 OOS 日損益重算，694 共同日、相關 +0.110131，相同（H14 CSV 本身的內容沿用，未獨立重算）。
-- **沒有獨立重算的**：G5 的 MC100 p99 與價格毛利 p99（需要完整行情與隨機流程）、G13 的 beta 與成熟幣報酬（需要 npz）。這兩項只核對了內部算術：`beta × sum = +1,154.21`、`淨利 − beta 成分 = +1,260.95`，與 JSON 相同。
+from __future__ import annotations
 
-## 5. Gemini 報告的錯誤與遺漏
-- **數字**：主報告的 5 個試驗總表（10 列）與內文約 50 個數字（門檻、隨機對照、安慰劑、日曆年、G13、損益兩平滑價、名目上限、停損壓力、最大持倉、剔除最好 10 天、動能拆解）逐一對 JSON，**0 處不符**。
-- **必輸出（鎖版留言 7535220601 的清單）**：JSON 分段與整檔雜湊、純文字 CSV 與雜湊 bytes、run log 與雜湊、相對路徑的指令列、與預檢相同的無損益數字並明列一致——**齊全**。機器路徑、@ 帳號、金鑰與實盤放行欄位的字樣，我掃了 JSON、CSV、run log 與主報告，**沒有**。
-- **4 點提醒（不改判定）**：
-  1. 報告 5.2 說安慰劑「進一步證實新幣做空無獨立優勢」，說得太滿。OOS P0 每筆 +20.29 落在安慰劑 20 次的範圍內（+11.84 到 +43.35）；IS 反過來，P0 −22.47 比安慰劑 −32.29 好。比較準確的說法是「沒有證據顯示新幣比成熟幣更好做空」。安慰劑規則只在 15 道全過時適用，這次不改判定。
-  2. G13 通過得很薄：beta 成分占淨利 47.8%，距離 50% 的失敗線（+1,207.58）只差約 53 U。報告只寫 PASS，沒有說明。IS 的非門檻診斷是不通過（殘差 −605.64）。
-  3. G6 的 4/4 只看 OOS。四個鄰居在 IS 全都是負（N1 −580.56、N2 −1,262.52、N3 −1,558.26、N4 −684.60）。報告沒有點名 OOS 最好的鄰居是 N1（第 14 日進場，+4,448.12／PF 1.7297）；N1 是已登記的鄰居，不能事後升格成主規則。
-  4. 報告摘要沒列、但 JSON 裡都有的風險輸出：SL +0.10% 壓力（IS −1,114.41、OOS +2,393.09）、最差 MTM 日（IS 2024-02-29 −160.76、OOS 2025-10-12 −298.66）、最大回吐 R（IS 2.45、CVX；OOS 4.45、ENA）、OKX 取整診斷（風險誤差 p95 約 2.3%／2.1%，OOS 有 1 筆 SOPH 在現行規格快照找不到）、持有天數。規格只要求 JSON 輸出這些，不算缺漏。
+import argparse
+import base64
+import csv
+import datetime as dt
+import gzip
+import hashlib
+import json
+import math
+import socket
+import sqlite3
+import time
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
-## 6. 結果階段要揭露的項目
-- **OOS 價格毛利對隨機對照**：P0 OOS 價格毛利 +3,007.38，高於 MC100 的價格毛利 p99 +1,509.90（中位數 −607.72）。但 G5 比的是 2x 淨利：+2,415.17 對 p99 +2,641.65，差在 OOS 做空資金費 −465.31 與成本 126.91。隨機對照 p99 的淨利（+2,641.65）高於它的價格毛利 p99（+1,509.90），表示隨機方向組合在資金費上比 P0 有利；我沒有每次抽樣的資金費拆分，無法再往下分解。G0、G10、G12、G14 照樣失敗，判定不依賴 G5。IS 價格毛利 −1,123.55 對 p99 +2,686.06，遠遜。
-- **成熟幣安慰劑（每筆價格淨利，不含資金費）**：OOS 成熟幣 +25.85（+11.84 到 +43.35）對 P0 +20.29；IS −32.29 對 P0 −22.47。`triggered = true`（OOS），`applies_to_verdict = false`。
-- **損益兩平額外滑價（bp／單邊，價格端 2x）**：IS −281.92（含資金費 −260.55；1x −273.92）、OOS +363.15（含資金費 +304.49；1x +371.15）。IS 在零額外滑價之前就已為負；OOS 有空間，但那是 2025 一年撐起來的，見日曆年。
-- **名目上限命中**：IS 0（停損 0/27、時間出場 0/26）、OOS 0（停損 0/54、時間出場 0/88）。最大名目 1,356.14 U。
-- **hard_sl 與跳空**：停損 IS 27/53（50.9%）、OOS 54/142（38.0%）；跳空停損 0、缺棒補價 0。CSV 裡 81 筆停損的出場價全部等於停損價（記在停損價，是模型假設）。最大單筆損失 IS −1.0809R、OOS −1.4650R；損失超過 2R 的 0 筆。停損盤中越過停損極值（R）：IS p95 0.3663、最大 0.7184；OOS p95 0.9697、**最大 3.8981**。照 K 線極值成交的壓力：IS 多虧 452.33（淨利 −1,553.22）、OOS 多虧 1,694.46（淨利 **+720.71**）。新幣做空遇到軋空時，實盤停損價可能遠差於回測。
-- **G13 beta 殘差**：OOS 694 日、beta −949.399、市場日報酬合計 −1.21573、beta 成分 +1,154.21（淨利的 47.8%）、殘差 +1,260.95、相關 −0.5505、PASS；2025 年山寨幣整體下跌，做空本來就有 beta 支撐。IS 診斷 641 日：beta 成分 −495.25、殘差 −605.64、不通過。
-- **PURE_CARRY**：`PURE_CARRY_NEGATIVE_PRICE_GROSS = false`、`P0_FUNDING_POSITIVE_SHARE_OF_NET_GT_50PCT = false`。OOS 資金費是負擔（−465.31，約占價格毛利 15%）；IS 資金費 +90.26 小幅為正，淨利為負不是資金費造成。
-- **日曆年（G14）**：2025 價格端 +3,033.59（89 筆），2023 −261.89（16 筆）、2024 −929.26（37 筆）、2026 −153.12（53 筆）。OOS 獲利集中在 2025；剔除最好 10 天後 OOS 淨利 −188.59。
-- **動能拆解（分組基準要註明）**：`ret_pre = Close[S−4h] / Open[ref] − 1`，`ref` 是 npz 的 L 棒，沒有時用 L+4h 棒。走後備的成交筆數（`ref_fallback_used_among_traded`）IS 44/53（83%）、OOS 121/142（85%），所以分組絕大多數以 **L+4h** 為基準，沒有算上市第一根 4H 的變動；逐筆 CSV 沒有 `ref_fallback` 欄位，無法依「有沒有走後備」分開看。IS：順趨勢（`ret_pre < 0`）27 筆、淨利 −9.55、每筆價差 −1.74；逆趨勢 26 筆、淨利 −1,091.34、每筆 −44.00；兩組都不到 30 筆，**UNVERIFIED**，不能當成通過。OOS：順趨勢 103 筆、+1,365.25、每筆 +16.34；逆趨勢 39 筆、+1,049.92、每筆 +30.70；`triggered = true`（順趨勢每筆淨利 13.25 低於逆趨勢 26.92 的一半 13.46），須註明可能是 H24 型反轉的變形；規則只在 15 道全過時適用，這次不適用。逆趨勢組 IS 虧最多（−44.00）、OOS 賺最多（+30.70），正負號相反。我用 CSV 的 `ret_pre` 欄重算這四組，筆數與淨利都等於 JSON。
-- **其他**：試驗帳約 107（102＋5）。倖存者偏誤未解，判定上限 PROVISIONAL，本案沒有碰到上限。執行面（五組提出）：進場名目中位數只有 IS 343、OOS 228 U，成本不是擋下的原因。
+import numpy as np
 
-## 7. 五組讀碼時提出、留到結果階段的建議
-| 來源 | 建議 | 結果階段狀況 |
-|---|---|---|
-| 策略組 7534325262 | 動能拆解依「有沒有走後備」分開列 | 程式與 CSV 都沒有這個輸出，無法補；已列為揭露限制（見上）；策略組終審 7540454405 也已承認 |
-| 策略組 7534325262 | IS 兩組不到 30 筆，不能當通過 | 照規則為 UNVERIFIED |
-| 策略組 7534325262 | 安慰劑看價格端 | 已用價格端（見上） |
-| 風險管理 7534331127 | 結果核對跳空停損、越過停損 R、R2、最大總槓桿、資金費與價格分開、剔除最好 10 天 | 全部在 JSON 內並已核對：R2 IS 2024-12-05 兩筆 −195.22、OOS 2025-07-11 兩筆 −203.73；最大同時持倉 IS 5、OOS 21（63 天超過 8 檔），總槓桿 0.2609x／0.4379x；其餘見上。沒有帳戶快照，同幣占用與剩餘風險額度維持「無法審核」 |
-| 執行 7534332854 | ret_pre 混了 L 與 L+4h 兩種基準；GitHub 單則上限 65,536 字元 | 前者已註明基準與計數；後者 CSV 19,928 bytes，單則貼出，沒有問題 |
-| 交易對 7534362601 | npz 偏移 184/216 無法獨立核對；L 以 vol4h 第一列定義 | 結果 JSON 的偏移與預檢相同（同一來源）；限制維持 |
-| 開單審核 7534335032 | 無保留項 | 門檻文字與判定規則未動，我用鎖定的 `build_gates` 重算，相同 |
 
-## 8. 事前註冊規則的讀法（不改判定）
-- 不救回：不改做多、不只留 2025、不只留逆趨勢組或某個 `ret_pre` 區間、不把 N1 升格成主規則、不挑單幣。這些子集都已看過 OOS，下一題若用到必須列為事前曝光並累計試驗數：2025 年做空山寨幣、成熟幣安慰劑的做空獲利、N1 第 14 日進場、逆趨勢組。
-- 這次的判定主要來自 IS：2023–2024 價格端每年都是負的，而不是成本或執行。
+# ---------------------------------------------------------------------------
+# Offline guard: forbid any socket creation inside this process.
+# ---------------------------------------------------------------------------
+def _disable_network() -> None:
+    def _blocked(*_a, **_k):
+        raise RuntimeError("Network access is forbidden in the H29 offline runner")
+    socket.socket = _blocked  # type: ignore[assignment]
+    socket.create_connection = _blocked  # type: ignore[assignment]
 
-## 9. 結論、commit 與下一步
-H28 v2 ELIMINATED（10/15）成立，結案，累計試驗帳約 107 組。結果檔已推到研究支線 `research/h28-new-listing-age-decay` 的 `research/h28/results/`，commit `b9a46def127b18fa851e269e4550b8002e79aab0`（快轉自 `c6dd0918f6c01b4ad8145d4f3c881cce69f2618e`，無 force-push，未動 main 與 PR #5–#9，沒有開 PR）。內容：結果 JSON（`9e4c890f…`）、逐筆 CSV（`3ac19364…`，因為已純文字貼出，一併放入）、執行紀錄、`RESULTS_NOTE.md` 與審核摘要。推上去後從遠端抓回核對，三個結果檔的雜湊與鎖定的規格、程式雜湊都和上面相同。
 
-終審由五組在群組進行，我不重複催。我讀取時，五組已在這個 Issue 貼出結果終審，全部同意 ELIMINATED 10/15：策略組 7540454405、執行 7540460632、風險管理 7540469245、交易對 7540470475、開單審核 7540478617。它們的補充和上面一致，另有三點留給下一題的事前註冊參考（不是本題缺口）：
-- 風險管理：回測沒有同時持倉上限（OOS 最多 21 筆、63 天超過 8 筆），也沒有單筆資金費上限；單筆最差資金費 −94.06 接近 1R、不在停損距離內；2026 年 53 筆資金費 −209.34 比價格 −105.82 還多。
-- 交易對：用 vol4h 獨立重建的 P0 事件集合與 CSV 的 195 筆（窗口、幣、進場時間）完全相同；用資金費庫粗估的資金費方向與大小和 CSV 一致（IS 約 +96.6 對 +90.26，OOS 約 −563.2 對 −465.31），不是逐筆精算。
-- 倖存者偏誤：鎖定的 286 檔只含目前仍在交易的合約，已下架的新幣不在裡面，偏誤大小無法由鎖定資料估計。
+# ---------------------------------------------------------------------------
+# Hard-coded SHA256 fingerprints (RuntimeError on mismatch).
+# Input-file values are the same files locked in H23 v2.1 and used unchanged by H24-H28.
+# ---------------------------------------------------------------------------
+RESEARCH_ID = "H29_LiquidAlts_4H_LeaderShock_LaggardCatchUp"
+SPEC_FILENAME = "H29_LeaderShock_LaggardCatchUp_v1_prereg.json"
+EXPECTED_SPEC_SHA256 = "199cf297c8fe9a4cb982dabd8605e2100e5fc53d8d18d9a85ada214d7f54a6f5"
+EXPECTED_NPZ_MANIFEST_SHA256 = "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5"
+EXPECTED_VOL4H_DB_SHA256 = "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72"
+EXPECTED_FUNDING_DB_SHA256 = "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c"
+EXPECTED_H14_CSV_SHA256 = "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07"
+EXPECTED_OKX_SPECS_SHA256 = "fa6565506823f72bf999eb146e2e8a28d50713ccc01dafef9ebbbaa5d3037842"
+# Chassis provenance.
+H28_V2_SPEC_SHA256 = "a3e418bfb8e1ab5a67cf6bdf4c10e39a818fdc187789727f543d26a56f3fba5a"
+H28_V2_RUNNER_SHA256 = "141276c1a990cebc3bf96a4d6fde08e9f2bfa27bd958af8dc78adf5671637dce"
+REF_FALLBACK_BARS = 1                        # inherited by the verbatim bar_signal; H29 calls it with back_bars = 1 (no fallback possible)
+CSV_PART_MAX_BYTES = 240_000                 # plain-text CSV delivery; above this size the CSV is posted in parts of at most this many bytes
+INTERPRETATION_NOTES = [
+    "H29 是跨資產領先落後：『領頭籃子』（鎖定前以 IS 之前的成交額選出的 10 檔最流通成熟幣，固定不變）的 4H 等權對數報酬出現衝擊（|r_L| >= 2.0 × 前 180 根標準差）時，在其他流通山寨幣中挑『依過去 beta 應該跟漲（跌）卻還沒跟上』的幣，下一根 4H 開盤順衝擊方向進場，持有 3 根（12 小時）。",
+    "BTC-USDT-SWAP 與 ETH-USDT-SWAP 不在鎖定的 286 檔 npz 內（Issue #1 先前已確認本端快取沒有 BTC 4H）；本題不新增資料，以領頭籃子代替 BTC。這是設計限制，結果不能直接外推成『BTC 領先』。",
+    "G5 隨機對照 = 同一批 P0 交易（同幣、同進場時間、同 ATR、同停損、同數量）、隨機方向。它不控制『衝擊後山寨幣整體延續』；這由非門檻安慰劑 A（同事件、同方向、隨機抽 beta >= 0.5 的幣，不看落差）處理：安慰劑 A 每筆價格淨利 >= P0 的一半，代表收益來自市場動能延續，不是『落後補漲』。",
+    "安慰劑 B（非門檻、只報告）：同事件、同方向，改挑 z 最小（已經跟上或超漲）的幣。若 B 和 P0 一樣好，同樣代表選股（落差）沒有貢獻。",
+    "方向拆解（IS 與 OOS 都輸出）：上漲衝擊（做多）與下跌衝擊（做空）分列；任一組 2x 淨利 <= 0 或每筆平均 < 另一組一半，必須註明可能只是單邊大盤 beta，不是對稱的落後補漲。",
+    "持有只有 12 小時，成本是主要阻力：結果強制輸出每筆『價格毛利扣 2x 成本』（G12 >= 3 U）、損益兩平額外滑價 bp，以及 price_gross 與 funding 分列。",
+    "sl_intraday_excursion_beyond_sl_r 是『若停損被滑價』的假設值，實際成交仍記在 SL；不參與門檻。G9 的 0.25R 可能低估，請同看 hard_sl_fill_at_bar_extreme_stress。",
+    "倖存者偏誤：鎖定的 286 檔只含目前仍在 OKX 交易的合約；已下架的幣不在跟隨池內。判定上限仍為 PROVISIONAL。",
+    "無損益預檢（--pool-precheck-only）輸出：領頭籃子名單與其 IS 前成交額、領頭報酬有效棒比例、各試驗各窗口的衝擊數／可評估數／成交數與排除計數、跟隨池大小分布，以及 P0 選出交易在計畫持有期內的資金費結算覆蓋（只數筆數，不看費率、不算損益）。",
+]
 
-下一題由 Grok Bot 另提全新方向，先送審，不是開跑同意。
+EXPECTED_NPZ_COUNT = 286
+EXPECTED_FUNDING_ROWS = 960_245
+EXPECTED_FUNDING_COINS = 286
+
+REL_MANIFEST = Path("ex_usdc_286") / "ex_usdc_286_npz_manifest_v1.json"
+REL_NPZ_ROOT = Path("ex_usdc_286") / "extracted" / "cache_v3"
+REL_VOL_DB = Path("ex_usdc_286_4h_volccyquote.sqlite")
+REL_FUND_DB = Path("funding_db") / "funding_archive_full_1049539_v1_11_r5.sqlite"
+H14_CSV_NAME = "h14_a_alpha_az_oos_daily_pnl.csv"
+OKX_SPECS_NAME = "okx_usdt_swap_specs_snapshot.json"
+
+DAY_MS = 86_400_000
+H4_MS = 14_400_000
+H1_MS = 3_600_000
+
+
+def _utc_ms(y: int, m: int, d: int) -> int:
+    return int(dt.datetime(y, m, d, tzinfo=dt.timezone.utc).timestamp() * 1000)
+
+
+WINDOWS = {
+    "IS": {"start": _utc_ms(2023, 4, 1), "end_entry": _utc_ms(2024, 12, 31), "force_close": _utc_ms(2025, 1, 1)},
+    "OOS": {"start": _utc_ms(2025, 1, 1), "end_entry": _utc_ms(2026, 11, 25), "force_close": _utc_ms(2026, 11, 26)},
+}
+FUND_CHECK_START_MS = _utc_ms(2023, 3, 28)
+FUND_CHECK_END_MS = _utc_ms(2026, 11, 26)
+G7_START, G7_END = "2025-01-01", "2026-11-25"
+
+E0 = 10_000.0
+RISK_R = 100.0
+MAX_NOTIONAL = 5_000.0
+COST_SIDE = {"1x": 0.0008, "2x": 0.0016}
+MC_TRIALS = 100
+MC_SEED = 20261210
+PLACEBO_DRAWS = 20
+PLACEBO_SEED = 20261211
+PRIOR_TRIALS_APPROX = 107
+
+# Inherited constants used by the verbatim H28 functions (bar_signal ATR, adv7, load_listing_table, mature_ew_pairs).
+NEW_LISTING_START_MS = _utc_ms(2023, 1, 1)   # listing-table split (MATURE = first vol4h row before this instant)
+ATR_LOOKBACK_BARS = 42                       # mean true range of the 42 4H bars immediately before the entry bar
+ATR_MIN_BARS = 38                            # at least 38 of those 42 bars must exist
+ADV_LOOKBACK_DAYS = 7                        # causal: the 7 UTC days before the entry day
+ADV_MIN_COMPLETE_DAYS = 5                    # a day counts only with all six 4H volume rows; need >= 5 of the 7
+BETA_MIN_MATURE_COINS = 20                   # G13 benchmark day needs >= 20 mature coins with valid 1D bars on d and d-1
+EXPECTED_NEW_LISTING_COUNT = 216             # listing table identity (verified by the verbatim load_listing_table)
+EXPECTED_MATURE_COUNT = 69
+EXPECTED_NEW_LISTING_TABLE_SHA256 = "2d17bded969b87dcaccc7ce641b9d32f845b11f6dd215dc7b44b708fe032c723"
+
+# H29 mechanism constants (fixed by the spec).
+ADV_FLOOR_USDT = 20_000_000.0                # follower: causal 7-day median daily quote turnover floor
+FOLLOWER_MIN_AGE_DAYS = 60                   # follower: first vol4h row at least 60 days before the entry time
+LEADER_BASKET_SIZE = 10
+LEADER_PRE_IS_START_MS = _utc_ms(2022, 12, 28)
+LEADER_PRE_IS_END_MS = _utc_ms(2023, 4, 1)   # exclusive
+LEADER_PRE_IS_MIN_FULL_DAYS = 85             # of the 94 pre-IS days, days with all six 4H volume rows
+LEADER_COVERAGE_START_MS = _utc_ms(2023, 3, 1)
+LEADER_COVERAGE_END_MS = _utc_ms(2026, 11, 26)   # exclusive
+LEADER_MIN_NPZ_COVERAGE = 0.99
+LEADER_MIN_MEMBERS = 8                       # a leader 4H return needs >= 8 of the 10 members with bars t and t-4h
+SIGMA_BARS = 180                             # trailing window (30 days of 4H bars) for the leader sigma and the follower beta
+SIGMA_MIN_VALID = 150
+BETA_MIN_PAIRS = 150
+BETA_MIN = 0.5
+Z_MIN = 1.0
+POOL_MIN = 20                                # evaluable event: >= 20 eligible followers with complete measures
+GRID_START_MS = _utc_ms(2022, 12, 28)
+GRID_END_MS = _utc_ms(2026, 11, 26)          # exclusive
+MIN_TRADES_IS = 100
+MIN_TRADES_OOS = 100
+MIN_PER_TRADE_EDGE_USDT = 3.0                # G12: mean (price_gross - cost_2x) per trade, IS and OOS (= 0.03R)
+G14_MIN_YEAR_TRADES = 30
+G14_MIN_POSITIVE_YEARS = 3                   # of the 4 entry calendar years 2023-2026, each with >= 30 trades
+DIRECTION_MIN_GROUP_TRADES = 30
+Z_BUCKETS = (2.0, 3.0)                       # non-gating: z in [1,2) / [2,3) / >= 3
+# PnL-free lock preconditions (checked by --pool-precheck-only; reported, never used to tune anything).
+LOCK_MIN_LEADER_VALID_RATE = 0.99
+LOCK_MIN_SCHEDULED_P0 = 60
+LOCK_MIN_EVALUABLE_RATE = 0.90
+LOCK_MIN_P0_TRADES = 150
+LOCK_MIN_MEDIAN_POOL = 30
+LOCK_MAX_MISSING_FUNDING = 0.01
+
+TRIALS = [
+    {"id": "P0_PRIMARY", "shock_sigma": 2.0, "top_k": 5, "hold_bars": 3, "sl_atr": 3.0},
+    {"id": "N1_SHOCK_1_5_SIGMA", "shock_sigma": 1.5, "top_k": 5, "hold_bars": 3, "sl_atr": 3.0},
+    {"id": "N2_SHOCK_2_5_SIGMA", "shock_sigma": 2.5, "top_k": 5, "hold_bars": 3, "sl_atr": 3.0},
+    {"id": "N3_HOLD_24H", "shock_sigma": 2.0, "top_k": 5, "hold_bars": 6, "sl_atr": 3.0},
+    {"id": "N4_TOP_K_10", "shock_sigma": 2.0, "top_k": 10, "hold_bars": 3, "sl_atr": 3.0},
+]
+
+
+# ---------------------------------------------------------------------------
+# Hash / formatting helpers (verbatim from H28 v2 = H26 v1)
+# ---------------------------------------------------------------------------
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha256_posix_text(path: Path) -> str:
+    """SHA256 of a TEXT file normalised to exactly one trailing LF (POSIX convention).
+    Equal to sha256sum of the file when it already ends with a single newline; robust to a missing/extra trailing newline."""
+    data = path.read_bytes()
+    data = data.rstrip(b"\n") + b"\n"
+    return hashlib.sha256(data).hexdigest()
+
+
+def verify_sha256(path: Path, expected: str, label: str, text: bool = False) -> str:
+    if not path.is_file():
+        raise RuntimeError(f"Missing required file for {label}: {path}")
+    if not isinstance(expected, str) or len(expected) != 64 or "PLACEHOLDER" in expected:
+        raise RuntimeError(f"Expected SHA256 for {label} is not set (placeholder): {expected}")
+    got = sha256_posix_text(path) if text else sha256_file(path)
+    if got != expected:
+        raise RuntimeError(f"SHA256 mismatch for {label}: expected={expected}, got={got}")
+    return got
+
+
+def d2s(ts_ms: int) -> str:
+    return dt.datetime.fromtimestamp(ts_ms / 1000.0, tz=dt.timezone.utc).strftime("%Y-%m-%d")
+
+
+def rnd(x: Optional[float], n: int = 4) -> Optional[float]:
+    if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
+        return None
+    return round(float(x), n)
+
+
+def quantiles(vals: List[float]) -> Dict[str, Any]:
+    if not vals:
+        return {"count": 0, "p25": None, "median": None, "p75": None, "p95": None, "max": None}
+    a = np.asarray(vals, dtype=np.float64)
+    return {"count": int(a.size), "p25": rnd(np.percentile(a, 25), 6), "median": rnd(np.percentile(a, 50), 6),
+            "p75": rnd(np.percentile(a, 75), 6), "p95": rnd(np.percentile(a, 95), 6), "max": rnd(np.max(a), 6)}
+
+
+def hold_stats(vals: List[float]) -> Dict[str, Any]:
+    if not vals:
+        return {"count": 0, "mean": None, "median": None, "p90": None}
+    a = np.asarray(vals, dtype=np.float64)
+    return {"count": int(a.size), "mean": rnd(np.mean(a), 3), "median": rnd(np.median(a), 3), "p90": rnd(np.percentile(a, 90), 3)}
+
+
+def profit_factor(pnls: List[float]) -> Optional[float]:
+    pos = sum(p for p in pnls if p > 0)
+    neg = -sum(p for p in pnls if p < 0)
+    if neg == 0:
+        return None if pos == 0 else float("inf")
+    return pos / neg
+
+
+def ts2s(ts_ms: int) -> str:
+    return dt.datetime.fromtimestamp(ts_ms / 1000.0, tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+# ---------------------------------------------------------------------------
+# Data loading (verbatim from H28 v2)
+# ---------------------------------------------------------------------------
+def load_candles(manifest_path: Path, npz_root: Path) -> Tuple[Dict[str, Dict[str, Any]], int]:
+    verify_sha256(manifest_path, EXPECTED_NPZ_MANIFEST_SHA256, "npz manifest")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files = manifest.get("files", [])
+    if len(files) != EXPECTED_NPZ_COUNT:
+        raise RuntimeError(f"Expected {EXPECTED_NPZ_COUNT} npz entries in manifest, got {len(files)}")
+    coins: Dict[str, Dict[str, Any]] = {}
+    for entry in files:
+        fname = entry["filename"]
+        verify_sha256(npz_root / fname, entry["sha256"], f"npz:{fname}")
+        inst_id = fname[:-4] if fname.endswith(".npz") else fname
+        data = np.load(npz_root / fname)
+        ts4 = data["ts4"].astype(np.int64)
+        ohlc4 = data["ohlc4"].astype(np.float64)
+        max_ts4 = int(np.max(ts4)) if ts4.size else -1
+        day_slots: Dict[int, Dict[int, np.ndarray]] = defaultdict(dict)
+        open_00_4h: Dict[int, float] = {}
+        for t_raw, bar in zip(ts4, ohlc4):
+            t = int(t_raw)
+            if t % H4_MS != 0:
+                continue
+            d = (t // DAY_MS) * DAY_MS
+            slot = (t - d) // H4_MS
+            day_slots[d][slot] = bar
+            if slot == 0 and bar[0] > 0:
+                open_00_4h[d] = float(bar[0])
+        vts, vo, vh, vl, vc = [], [], [], [], []
+        for d in sorted(day_slots):
+            s = day_slots[d]
+            if len(s) == 6 and all(k in s for k in range(6)):
+                o = float(s[0][0]); h = float(max(s[k][1] for k in range(6)))
+                lo = float(min(s[k][2] for k in range(6))); c = float(s[5][3])
+                if o > 0 and h > 0 and lo > 0 and c > 0:
+                    vts.append(d); vo.append(o); vh.append(h); vl.append(lo); vc.append(c)
+        v_ts = np.asarray(vts, dtype=np.int64)
+        O = np.asarray(vo); H = np.asarray(vh); L = np.asarray(vl); C = np.asarray(vc)
+        n = v_ts.size
+        atr = np.full(n, np.nan)
+        if n >= 14:
+            tr = np.empty(n)
+            tr[0] = H[0] - L[0]
+            if n > 1:
+                pc = C[:-1]
+                tr[1:] = np.maximum(H[1:] - L[1:], np.maximum(np.abs(H[1:] - pc), np.abs(L[1:] - pc)))
+            cs = np.cumsum(tr)
+            atr[13] = cs[13] / 14.0
+            if n > 14:
+                atr[14:] = (cs[14:] - cs[:-14]) / 14.0
+        order4 = np.argsort(ts4, kind="stable")
+        ts4s = ts4[order4]
+        coins[inst_id] = {"ts4": ts4s, "o4": ohlc4[order4, 0],
+                          "h4": ohlc4[order4, 1], "l4": ohlc4[order4, 2], "c4": ohlc4[order4, 3],   # H27/H28: full 4H OHLC
+                          "pos4": {int(t): i for i, t in enumerate(ts4s) if int(t) % H4_MS == 0},  # H27/H28: 4H index (last dup wins)
+                          "ts": v_ts, "O": O, "H": H, "L": L, "C": C, "atr14": atr,
+                          "idx": {int(t): i for i, t in enumerate(v_ts)}, "open_00_4h": open_00_4h,
+                          "last_valid_ts": int(v_ts[-1]) if n else -1, "max_ts4": max_ts4}
+    return coins, len(files)
+
+
+def load_funding(fund_db: Path, coins: Dict[str, Dict[str, Any]]) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
+    verify_sha256(fund_db, EXPECTED_FUNDING_DB_SHA256, "funding sqlite")
+    con = sqlite3.connect(f"file:{fund_db}?mode=ro", uri=True)
+    rows = con.execute(
+        "SELECT inst_id, ts_snapped, ts_raw, rate FROM funding_archive "
+        "WHERE ts_snapped >= ? AND ts_snapped <= ? ORDER BY inst_id, ts_snapped",
+        (FUND_CHECK_START_MS, FUND_CHECK_END_MS)).fetchall()
+    con.close()
+    if len(rows) != EXPECTED_FUNDING_ROWS:
+        raise RuntimeError(f"Expected {EXPECTED_FUNDING_ROWS} funding rows in range, got {len(rows)}")
+    max_skew = 0
+    last_seen: Dict[str, int] = {}
+    per: Dict[str, Tuple[List[int], List[float]]] = defaultdict(lambda: ([], []))
+    for inst_id, tsn, tsr, rate in rows:
+        tsn = int(tsn); tsr = int(tsr)
+        calc = (tsr // H1_MS) * H1_MS
+        skew = tsr - calc
+        if skew < 0 or skew > 60_000:
+            raise RuntimeError(f"Funding ts_raw skew out of tolerance: {inst_id} {tsr}")
+        if calc != tsn:
+            raise RuntimeError(f"Funding ts_snapped mismatch: {inst_id} file={tsn} calc={calc}")
+        if last_seen.get(inst_id) == tsn:
+            raise RuntimeError(f"Duplicate funding row: {inst_id} {tsn}")
+        last_seen[inst_id] = tsn
+        max_skew = max(max_skew, skew)
+        if inst_id in coins:
+            per[inst_id][0].append(tsn); per[inst_id][1].append(float(rate))
+    if len(last_seen) != EXPECTED_FUNDING_COINS:
+        raise RuntimeError(f"Expected {EXPECTED_FUNDING_COINS} funding coins, got {len(last_seen)}")
+
+    allowed = {1, 2, 4, 8}
+    out: Dict[str, Dict[str, Any]] = {}
+    for inst_id, cinfo in coins.items():
+        tl, rl = per.get(inst_id, ([], []))
+        obs_ts = np.asarray(tl, dtype=np.int64)
+        obs_rate = np.asarray(rl, dtype=np.float64)
+        miss: List[int] = []
+        if obs_ts.size:
+            first = 8
+            for k in range(1, obs_ts.size):
+                dh = int((obs_ts[k] - obs_ts[k - 1]) // H1_MS)
+                if dh in allowed:
+                    first = dh; break
+            pre = []
+            t = int(obs_ts[0]) - first * H1_MS
+            while t >= FUND_CHECK_START_MS:
+                pre.append(t); t -= first * H1_MS
+            miss.extend(reversed(pre))
+            cur = first
+            for k in range(1, obs_ts.size):
+                dh = int((obs_ts[k] - obs_ts[k - 1]) // H1_MS)
+                if dh in allowed:
+                    cur = dh
+                elif dh > 0:
+                    t = int(obs_ts[k - 1]) + cur * H1_MS
+                    while t < int(obs_ts[k]):
+                        miss.append(t); t += cur * H1_MS
+            t = int(obs_ts[-1]) + cur * H1_MS
+            while t <= FUND_CHECK_END_MS:
+                miss.append(t); t += cur * H1_MS
+        miss_ts = np.asarray(sorted(miss), dtype=np.int64)
+        # notional price per settlement (settlement-day open with fallbacks)
+        npx = np.asarray([notional_open(cinfo, (int(t) // DAY_MS) * DAY_MS) for t in obs_ts], dtype=np.float64)
+        unit = npx * obs_rate  # funding paid by a +1 qty long = -unit
+        out[inst_id] = {"obs_ts": obs_ts, "obs_rate": obs_rate, "miss_ts": miss_ts,
+                        "unit_cum": np.concatenate(([0.0], np.cumsum(unit)))}
+    audit = {"rows_checked_in_range": len(rows), "unique_inst_ids_in_range": len(last_seen),
+             "max_ts_raw_skew_ms": max_skew, "whitelist_exceptions_used": 0,
+             "known_cadence_blind_spots": ["CNPY-USDT-SWAP 2026-09-15T12:00:00Z (2h->4h->2h)",
+                                           "MERL-USDT-SWAP 2025-11-26T16:00:00Z (1h->4h->1h)"]}
+    return out, audit
+
+
+def notional_open(cinfo: Dict[str, Any], day_ms: int) -> float:
+    i = cinfo["idx"].get(day_ms)
+    if i is not None:
+        return float(cinfo["O"][i])
+    o = cinfo["open_00_4h"].get(day_ms)
+    if o is not None and o > 0:
+        return float(o)
+    pos = int(np.searchsorted(cinfo["ts"], day_ms, side="right")) - 1
+    return float(cinfo["O"][pos]) if pos >= 0 else float(cinfo["O"][0])
+
+
+def funding_between(finfo: Dict[str, Any], side: int, qty: float, t0_excl: int, t1_incl: int) -> Tuple[float, int, int]:
+    """Funding PnL for settlements t0 < ts <= t1. Returns (pnl, observed_count, missing_count)."""
+    obs_ts = finfo["obs_ts"]
+    i0 = int(np.searchsorted(obs_ts, t0_excl, side="right"))
+    i1 = int(np.searchsorted(obs_ts, t1_incl, side="right"))
+    s = float(finfo["unit_cum"][i1] - finfo["unit_cum"][i0])
+    pnl = -side * qty * s
+    m0 = int(np.searchsorted(finfo["miss_ts"], t0_excl, side="right"))
+    m1 = int(np.searchsorted(finfo["miss_ts"], t1_incl, side="right"))
+    return pnl, i1 - i0, m1 - m0
+
+
+def load_listing_table(vol_db: Path) -> Dict[str, Any]:
+    """From the locked vol4h sqlite: first 4H row time per instrument (= listing time L) and the per-day quote turnover
+    (only UTC days with all six 4H volume rows, i.e. 'complete' days). Classifies NEW (L >= 2023-01-01) vs MATURE.
+    The NEW table (inst_id|L per line, sorted) must hash to EXPECTED_NEW_LISTING_TABLE_SHA256, otherwise RuntimeError."""
+    verify_sha256(vol_db, EXPECTED_VOL4H_DB_SHA256, "causal 4h volume sqlite")
+    con = sqlite3.connect(f"file:{vol_db}?mode=ro", uri=True)
+    first_ts: Dict[str, int] = {}
+    rows_by_day: Dict[str, Dict[int, List[float]]] = defaultdict(lambda: defaultdict(list))
+    for inst_id, ts, vq in con.execute("SELECT inst_id, ts, vol_ccy_quote FROM vol4h ORDER BY inst_id, ts"):
+        ts = int(ts)
+        if inst_id not in first_ts or ts < first_ts[inst_id]:
+            first_ts[inst_id] = ts
+        if ts % H4_MS != 0 or vq is None or not math.isfinite(float(vq)) or float(vq) < 0:
+            continue
+        rows_by_day[inst_id][(ts // DAY_MS) * DAY_MS].append(float(vq))
+    con.close()
+    day_turnover: Dict[str, Dict[int, float]] = {}
+    for inst_id, dd in rows_by_day.items():
+        day_turnover[inst_id] = {d: float(sum(v)) for d, v in dd.items() if len(v) == 6}
+    new = sorted(k for k, t in first_ts.items() if t >= NEW_LISTING_START_MS)
+    mature = sorted(k for k, t in first_ts.items() if t < NEW_LISTING_START_MS)
+    table_text = "".join(f"{k}|{first_ts[k]}\n" for k in new)
+    got = hashlib.sha256(table_text.encode("utf-8")).hexdigest()
+    if len(new) != EXPECTED_NEW_LISTING_COUNT or len(mature) != EXPECTED_MATURE_COUNT or got != EXPECTED_NEW_LISTING_TABLE_SHA256:
+        raise RuntimeError(f"H28 listing table mismatch: new={len(new)} mature={len(mature)} sha256={got}")
+    return {"first_ts": first_ts, "day_turnover": day_turnover, "new": new, "mature": mature, "table_sha256": got}
+
+
+def adv7(lt: Dict[str, Any], inst_id: str, S: int) -> Optional[float]:
+    """Causal median daily quote turnover over the 7 UTC days before the entry day, complete days only (>= 5 needed)."""
+    d0 = (S // DAY_MS) * DAY_MS
+    dt_map = lt["day_turnover"].get(inst_id, {})
+    vals = [dt_map[d] for d in range(d0 - ADV_LOOKBACK_DAYS * DAY_MS, d0, DAY_MS) if d in dt_map]
+    if len(vals) < ADV_MIN_COMPLETE_DAYS:
+        return None
+    return float(np.median(vals))
+
+
+# ---------------------------------------------------------------------------
+# 4H bars, ATR and the trade simulator (verbatim from H28 v2)
+# ---------------------------------------------------------------------------
+def bar_signal(c: Dict[str, Any], S: int, back_bars: int) -> Tuple[Optional[Dict[str, float]], str]:
+    """Needs the entry bar [S, S+4h), the bar that opens back_bars before S (the reference bar; the listing bar for a new coin)
+    and at least ATR_MIN_BARS of the 42 4H bars S-4h, ..., S-42*4h. ATR = mean true range of the available bars among those 42
+    (the true range of a bar uses the previous bar's close when that bar exists, else High-Low).
+    ret_pre = Close[S-4h] / Open[ref] - 1 (return since listing for a new coin; the S-4h bar must exist).
+    v2 (pre-PnL data-alignment fix): the reference bar is the bar that opens at S - back_bars*4h (= L) when the npz has it; if it
+    does not, it is the bar that opens at S - (back_bars - REF_FALLBACK_BARS)*4h (= L + 4h); nothing beyond that. sig["ref_fallback"]
+    is True when the L + 4h bar was used."""
+    pos = c["pos4"]
+    if S not in pos:
+        return None, "missing_entry_bar"
+    ref = pos.get(S - back_bars * H4_MS)
+    ref_fb = False
+    if ref is None and back_bars - REF_FALLBACK_BARS >= 1:
+        ref = pos.get(S - (back_bars - REF_FALLBACK_BARS) * H4_MS)
+        ref_fb = ref is not None
+    last = pos.get(S - H4_MS)
+    if ref is None or last is None:
+        return None, "missing_history_bars"
+    C = c["c4"]; Hh = c["h4"]; Ll = c["l4"]; O = c["o4"]
+    if O[pos[S]] <= 0 or O[ref] <= 0 or C[last] <= 0:
+        return None, "non_positive_price"
+    trs = []
+    for k in range(ATR_LOOKBACK_BARS):
+        i = pos.get(S - (k + 1) * H4_MS)
+        if i is None:
+            continue
+        h, lo = float(Hh[i]), float(Ll[i])
+        ip = pos.get(S - (k + 2) * H4_MS)
+        if ip is not None:
+            pc = float(C[ip])
+            trs.append(max(h - lo, abs(h - pc), abs(lo - pc)))
+        else:
+            trs.append(h - lo)
+    if len(trs) < ATR_MIN_BARS:
+        return None, "missing_history_bars"
+    atr = float(np.mean(trs))
+    if not (atr > 0 and math.isfinite(atr)):
+        return None, "zero_atr"
+    return {"atr": atr, "ret_pre": float(C[last] / O[ref] - 1.0), "ref_fallback": bool(ref_fb)}, "ok"
+
+
+def mtm_path(c: Dict[str, Any], finfo: Dict[str, Any], side: int, qty: float, entry: float, S: int, trade_day: int
+             ) -> Tuple[List[int], List[float], Dict[str, List[float]]]:
+    """Daily close mark-to-market of an open trade: for every UTC day d with d < trade_day (the day the trade is booked as
+    closed) and d + 1 day > S, value = side*qty*(close - entry) + funding(S, d+1day] - qty*entry*cost_side (entry leg only).
+    close = Close of the 4H bar starting d+20h (carried forward when missing)."""
+    pos = c["pos4"]; C = c["c4"]
+    days: List[int] = []; px: List[float] = []
+    vals: Dict[str, List[float]] = {lvl: [] for lvl in COST_SIDE}
+    d = (S // DAY_MS) * DAY_MS
+    last = entry
+    while d < trade_day:
+        i = pos.get(d + DAY_MS - H4_MS)
+        if i is not None and C[i] > 0:
+            last = float(C[i])
+        f, _, _ = funding_between(finfo, side, qty, S, d + DAY_MS)
+        g = side * qty * (last - entry)
+        for lvl, cs in COST_SIDE.items():
+            vals[lvl].append(g + f - qty * entry * cs)
+        days.append(d); px.append(last)
+        d += DAY_MS
+    return days, px, vals
+
+
+def simulate_4h_trade(c: Dict[str, Any], finfo: Dict[str, Any], inst_id: str, side: int, S: int, atr: float,
+                      sl_atr: float, hold_bars: int, want_path: bool = True) -> Dict[str, Any]:
+    """Entry at Open[S]; SL = entry - side * sl_atr * ATR; qty = min(100 / |entry - SL|, 5000 / entry).
+    Hard SL checked on every held 4H bar (a later bar that OPENS beyond the stop fills at that open = gap). Time exit at
+    Open[S + hold*4h]; if that bar is missing: close of the last held bar. The caller guarantees S + hold*4h < window force close.
+    Funding: every settlement S < ts <= exit_ts (holds span many settlements)."""
+    pos = c["pos4"]; O = c["o4"]; Hh = c["h4"]; Ll = c["l4"]; C = c["c4"]
+    entry = float(O[pos[S]])
+    risk_px = sl_atr * atr
+    sl = entry - side * risk_px
+    qty_r = RISK_R / risk_px
+    qty = min(qty_r, MAX_NOTIONAL / entry)
+    cap_hit = qty < qty_r
+    init_risk_u = qty * risk_px
+    planned = S + hold_bars * H4_MS
+    exit_px = None; reason = None; gap = False; sl_exc_r = 0.0; extreme_extra = 0.0
+    exit_ts = planned; fallback_tag = None
+    best = entry
+    t = S
+    last_held = None
+    while t < planned:
+        i = pos.get(t)
+        if i is not None:
+            last_held = i
+            o, h, lo = float(O[i]), float(Hh[i]), float(Ll[i])
+            if side == 1:
+                if t > S and o <= sl:
+                    exit_px, gap = o, True
+                elif lo <= sl:
+                    exit_px = sl
+                if exit_px is not None:
+                    sl_exc_r = max((sl - lo) / risk_px, 0.0); extreme_extra = qty * max(exit_px - lo, 0.0)
+            else:
+                if t > S and o >= sl:
+                    exit_px, gap = o, True
+                elif h >= sl:
+                    exit_px = sl
+                if exit_px is not None:
+                    sl_exc_r = max((h - sl) / risk_px, 0.0); extreme_extra = qty * max(h - exit_px, 0.0)
+            if exit_px is not None:
+                reason = "hard_sl"; exit_ts = t + H4_MS - 1
+                break
+            best = max(best, h) if side == 1 else min(best, lo)
+        t += H4_MS
+    if reason is None:
+        j = pos.get(planned)
+        if j is not None:
+            exit_px = float(O[j]); reason = "time_exit"
+        else:
+            exit_px = float(C[last_held]) if last_held is not None else entry
+            reason = "time_exit"; fallback_tag = "exit_at_last_held_bar_close_next_open_missing"
+    fpnl, f_obs, f_miss = funding_between(finfo, side, qty, S, exit_ts)
+    gross = side * qty * (exit_px - entry)
+    day = ((exit_ts - 1) // DAY_MS) * DAY_MS if reason != "hard_sl" else (exit_ts // DAY_MS) * DAY_MS
+    res: Dict[str, Any] = {
+        "inst_id": inst_id, "side": side, "entry_ts": S, "exit_ts": exit_ts,
+        "entry_px": entry, "exit_px": exit_px, "sl_init": sl, "sl_dist": risk_px, "qty": qty, "init_risk_u": init_risk_u,
+        "reason": reason, "gap": gap, "cap_hit": cap_hit, "price_gross": gross, "funding": fpnl, "f_obs": f_obs,
+        "f_miss": f_miss, "notional_entry": qty * entry, "hold_days": (exit_ts - S) / DAY_MS, "sl_exc_r": sl_exc_r,
+        "fallback_tag": fallback_tag, "extreme_extra_u": extreme_extra, "day": day,
+    }
+    for lvl, cs in COST_SIDE.items():
+        cost = qty * (entry + exit_px) * cs
+        res[f"cost_{lvl}"] = cost
+        res[f"net_{lvl}"] = gross + fpnl - cost
+    peak = side * qty * (best - entry) - qty * entry * COST_SIDE["2x"] * 2.0
+    res["giveback_r"] = max(peak - res["net_2x"], 0.0) / init_risk_u if init_risk_u > 0 else 0.0
+    if reason == "hard_sl":
+        res["g9_penalty"] = 0.25 * qty * risk_px
+        res["gap_excess_u"] = qty * abs(exit_px - sl) if gap else 0.0
+        res["sl_010pct_penalty"] = qty * exit_px * 0.001
+    else:
+        res["g9_penalty"] = 0.0; res["gap_excess_u"] = 0.0; res["sl_010pct_penalty"] = 0.0
+    if want_path:
+        pdays, ppx, pvals = mtm_path(c, finfo, side, qty, entry, S, day)
+        res["path_days"] = pdays; res["path_px"] = ppx; res["path_vals"] = pvals
+    return res
+
+
+def window_days(win: Dict[str, int]) -> List[int]:
+    """H24 v2, inherited (aligned with H20-H24): the daily close-MTM series covers start .. force_close - 1 day.
+    The force-close day itself is NOT a close-MTM day (it only closes positions at its 00:00 open)."""
+    return list(range(win["start"], win["force_close"], DAY_MS))
+
+
+# ---------------------------------------------------------------------------
+# H29: leader basket, 4H return grid, shock events, follower measures (prices before entry only; no PnL)
+# ---------------------------------------------------------------------------
+def select_leader_basket(coins, lt: Dict[str, Any]) -> Dict[str, Any]:
+    """Structural, pre-IS only. Candidates: MATURE coins (first vol4h row before 2023-01-01) that have an npz, >= 85 complete
+    turnover days in [2022-12-28, 2023-04-01) and npz 4H coverage >= 99% over [2023-03-01, 2026-11-26) (bar presence only).
+    Rank by the median complete-day quote turnover in the pre-IS window (descending, ties by inst_id); take the top 10."""
+    exp_bars = (LEADER_COVERAGE_END_MS - LEADER_COVERAGE_START_MS) // H4_MS
+    rows = []
+    excl: Dict[str, int] = defaultdict(int)
+    for inst_id in lt["mature"]:
+        c = coins.get(inst_id)
+        if c is None:
+            excl["no_npz"] += 1; continue
+        dd = lt["day_turnover"].get(inst_id, {})
+        vals = [v for d, v in dd.items() if LEADER_PRE_IS_START_MS <= d < LEADER_PRE_IS_END_MS]
+        if len(vals) < LEADER_PRE_IS_MIN_FULL_DAYS:
+            excl["pre_is_full_days_lt_85"] += 1; continue
+        ts4 = c["ts4"]
+        n_cov = len({int(t) for t in ts4 if LEADER_COVERAGE_START_MS <= int(t) < LEADER_COVERAGE_END_MS and int(t) % H4_MS == 0})
+        cov = n_cov / exp_bars
+        if cov < LEADER_MIN_NPZ_COVERAGE:
+            excl["npz_coverage_lt_99pct"] += 1; continue
+        rows.append((inst_id, float(np.median(vals)), len(vals), cov))
+    rows.sort(key=lambda r: (-r[1], r[0]))
+    top = rows[:LEADER_BASKET_SIZE]
+    members = sorted(r[0] for r in top)
+    text = "".join(f"{k}\n" for k in members)
+    return {"members": members, "basket_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "size_ok": len(members) == LEADER_BASKET_SIZE, "candidates_ranked": len(rows), "excluded_counts": dict(sorted(excl.items())),
+            "member_stats": [{"inst_id": r[0], "pre_is_median_daily_quote_turnover_usdt": rnd(r[1], 0), "pre_is_full_days": r[2],
+                              "npz_coverage_2023_03_to_2026_11": rnd(r[3], 5)} for r in top]}
+
+
+def build_grid(coins) -> Dict[str, Any]:
+    """Dense 4H log-return grid. Slot k <-> bar opening at GRID_START_MS + k*4h. ret[i, k] = ln(C[k] / C[k-1]) when both bars
+    exist with positive closes, else NaN. Prices up to each bar's close only."""
+    n = (GRID_END_MS - GRID_START_MS) // H4_MS
+    names = sorted(coins)
+    R = np.full((len(names), n), np.nan)
+    for ii, inst_id in enumerate(names):
+        c = coins[inst_id]
+        close = np.full(n, np.nan)
+        for t, i in c["pos4"].items():
+            if GRID_START_MS <= t < GRID_END_MS:
+                v = float(c["c4"][i])
+                if v > 0 and math.isfinite(v):
+                    close[(t - GRID_START_MS) // H4_MS] = v
+        with np.errstate(invalid="ignore", divide="ignore"):
+            R[ii, 1:] = np.log(close[1:] / close[:-1])
+    return {"names": names, "row": {k: i for i, k in enumerate(names)}, "R": R, "n": n}
+
+
+def leader_series(grid: Dict[str, Any], members: List[str]) -> Dict[str, np.ndarray]:
+    """r_L[k] = mean of the members' 4H log returns at slot k (needs >= 8 members), else NaN.
+    sigma_L[k] = sample std of the valid r_L over slots k-180 .. k-1 (needs >= 150), else NaN."""
+    rows = [grid["row"][m] for m in members if m in grid["row"]]
+    M = grid["R"][rows, :]
+    cnt = np.sum(~np.isnan(M), axis=0)
+    with np.errstate(invalid="ignore"):
+        rl = np.where(cnt >= LEADER_MIN_MEMBERS, np.nansum(M, axis=0) / np.maximum(cnt, 1), np.nan)
+    n = rl.size
+    sig = np.full(n, np.nan)
+    for k in range(SIGMA_BARS, n):
+        w = rl[k - SIGMA_BARS:k]
+        w = w[~np.isnan(w)]
+        if w.size >= SIGMA_MIN_VALID:
+            sig[k] = float(np.std(w, ddof=1))
+    return {"r": rl, "sigma": sig, "members_count": cnt}
+
+
+def follower_measures(grid: Dict[str, Any], lead: Dict[str, np.ndarray], k: int) -> Dict[str, Tuple[float, float, float, float]]:
+    """For every grid row at shock slot k: OLS of the coin's 4H log return on r_L over slots k-180 .. k-1 (pairs where both
+    exist; >= 150 pairs). Returns inst_id -> (beta, sigma_eps, r_own_k, r_lead_k) for rows with a valid r_own_k and sigma_eps > 0.
+    Uses bars that close at or before the entry time only."""
+    R = grid["R"]; x_all = lead["r"][k - SIGMA_BARS:k]
+    Y = R[:, k - SIGMA_BARS:k]
+    mask = (~np.isnan(Y)) & (~np.isnan(x_all))[None, :]
+    npair = mask.sum(axis=1)
+    X = np.where(mask, x_all[None, :], 0.0); Yz = np.where(mask, Y, 0.0)
+    out: Dict[str, Tuple[float, float, float, float]] = {}
+    rlk = float(lead["r"][k])
+    for i in np.nonzero(npair >= BETA_MIN_PAIRS)[0]:
+        rk = R[i, k]
+        if not math.isfinite(rk):
+            continue
+        m = mask[i]; x = X[i][m]; y = Yz[i][m]
+        vx = float(np.var(x, ddof=1))
+        if vx <= 0:
+            continue
+        beta = float(np.cov(x, y, ddof=1)[0, 1]) / vx
+        alpha = float(np.mean(y)) - beta * float(np.mean(x))
+        eps = y - alpha - beta * x
+        se = float(np.std(eps, ddof=1))
+        if not (se > 0 and math.isfinite(se)):
+            continue
+        out[grid["names"][i]] = (beta, se, float(rk), rlk)
+    return out
+
+
+class EventEngine:
+    """Shock detection and per-event follower pools; pools are cached by grid slot (they do not depend on the trial)."""
+
+    def __init__(self, coins, lt: Dict[str, Any], basket: Dict[str, Any]):
+        self.coins = coins; self.lt = lt; self.members = set(basket["members"])
+        self.grid = build_grid(coins)
+        self.lead = leader_series(self.grid, basket["members"])
+        self._pool: Dict[int, Dict[str, Any]] = {}
+
+    def slot(self, t: int) -> int:
+        return (t - GRID_START_MS) // H4_MS
+
+    def shocks(self, wname: str, shock_sigma: float, hold_bars: int) -> Tuple[List[Tuple[int, int, int]], Dict[str, int]]:
+        """Scheduled shocks: slot k (bar opening t0) with valid r_L and sigma_L and |r_L| >= shock_sigma * sigma_L; entry
+        T = t0 + 4h must satisfy start <= T < end_entry and T + hold*4h < force_close. Returns [(k, T, direction)]."""
+        win = WINDOWS[wname]; cnt: Dict[str, int] = defaultdict(int)
+        rl = self.lead["r"]; sg = self.lead["sigma"]
+        out = []
+        k0 = max(self.slot(win["start"] - H4_MS), SIGMA_BARS)
+        k1 = min(self.slot(win["end_entry"] - H4_MS), self.grid["n"] - 1)
+        for k in range(k0, k1 + 1):
+            T = GRID_START_MS + (k + 1) * H4_MS
+            if not (win["start"] <= T < win["end_entry"]):
+                continue
+            cnt["entry_slots_in_window"] += 1
+            if not (math.isfinite(rl[k]) and math.isfinite(sg[k])):
+                cnt["leader_return_or_sigma_unavailable"] += 1; continue
+            if abs(rl[k]) < shock_sigma * sg[k] or rl[k] == 0.0:
+                continue
+            if T + hold_bars * H4_MS >= win["force_close"]:
+                cnt["dropped_hold_would_cross_window_end"] += 1; continue
+            out.append((k, T, 1 if rl[k] > 0 else -1))
+        return out, dict(cnt)
+
+    def pool(self, k: int, T: int) -> Dict[str, Any]:
+        """Eligible followers at entry T (= open of slot k+1): not a leader member, first vol4h row <= T - 60 days, causal ADV7
+        >= 20M USDT, entry bar and ATR history available (verbatim bar_signal with back_bars = 1), and valid beta / sigma_eps /
+        own shock-bar return. Each entry: (inst_id, beta, sigma_eps, r_own, atr, adv)."""
+        if k in self._pool:
+            return self._pool[k]
+        cnt: Dict[str, int] = defaultdict(int)
+        meas = follower_measures(self.grid, self.lead, k)
+        items = []
+        for inst_id in sorted(self.coins):
+            if inst_id in self.members:
+                continue
+            ft = self.lt["first_ts"].get(inst_id)
+            if ft is None:
+                cnt["no_vol4h_rows"] += 1; continue
+            if ft > T - FOLLOWER_MIN_AGE_DAYS * DAY_MS:
+                cnt["age_lt_60d"] += 1; continue
+            a = adv7(self.lt, inst_id, T)
+            if a is None:
+                cnt["adv_unavailable"] += 1; continue
+            if a < ADV_FLOOR_USDT:
+                cnt["adv_below_floor"] += 1; continue
+            sig, why = bar_signal(self.coins[inst_id], T, 1)
+            if sig is None:
+                cnt[why] += 1; continue
+            m = meas.get(inst_id)
+            if m is None:
+                cnt["beta_window_or_shock_bar_unavailable"] += 1; continue
+            items.append((inst_id, m[0], m[1], m[2], sig["atr"], a))
+        res = {"items": items, "counters": dict(cnt), "r_lead": float(self.lead["r"][k]), "sigma_lead": float(self.lead["sigma"][k])}
+        self._pool[k] = res
+        return res
+
+
+def zscore(item: Tuple, r_lead: float, d: int) -> float:
+    """gap z = d * (beta * r_L - r_own) / sigma_eps (positive = the coin lagged the leader in the shock direction)."""
+    _inst, beta, se, r_own, _atr, _adv = item
+    return d * (beta * r_lead - r_own) / se
+
+
+def collect_events(eng: EventEngine, cfg: Dict[str, Any], wname: str) -> Dict[str, Any]:
+    """P0 / neighbour trade list. For every scheduled shock: evaluable iff the pool has >= 20 followers. Candidates: beta >= 0.5
+    and z >= 1.0, ranked by z (descending, ties by inst_id); take up to top_k, skipping a coin whose previous selected trade in
+    this trial is still inside its PLANNED hold (entry <= T < entry + hold*4h; stops are ignored so that selection never uses
+    prices after any entry)."""
+    sh, cnt = eng.shocks(wname, cfg["shock_sigma"], cfg["hold_bars"])
+    cnt = defaultdict(int, cnt)
+    busy_until: Dict[str, int] = {}
+    events = []; pool_sizes = []; evaluable = 0
+    by_year: Dict[str, int] = defaultdict(int); by_dir = {"up": 0, "down": 0}
+    pool_ex: Dict[str, int] = defaultdict(int)
+    for k, T, d in sh:
+        by_year[d2s(T)[:4]] += 1; by_dir["up" if d > 0 else "down"] += 1
+        p = eng.pool(k, T)
+        for ck, cv in p["counters"].items():
+            pool_ex[ck] += cv
+        if len(p["items"]) < POOL_MIN:
+            cnt["pool_lt_20"] += 1; continue
+        evaluable += 1; pool_sizes.append(len(p["items"]))
+        cands = [(zscore(it, p["r_lead"], d), it) for it in p["items"] if it[1] >= BETA_MIN]
+        cands = [(z, it) for z, it in cands if z >= Z_MIN]
+        cands.sort(key=lambda x: (-x[0], x[1][0]))
+        if not cands:
+            cnt["no_candidate_beta_ge_0_5_and_z_ge_1"] += 1
+        picked = 0
+        for z, it in cands:
+            if picked >= cfg["top_k"]:
+                break
+            if busy_until.get(it[0], -1) > T:
+                cnt["skipped_coin_in_planned_hold"] += 1; continue
+            events.append({"inst_id": it[0], "S": T, "side": d, "atr": it[4], "adv": it[5], "z": z, "beta": it[1],
+                           "r_own": it[3], "r_lead": p["r_lead"], "slot": k, "pool": len(p["items"])})
+            busy_until[it[0]] = T + cfg["hold_bars"] * H4_MS
+            picked += 1
+        if cands and picked < cfg["top_k"]:
+            cnt["events_filled_below_top_k"] += 1
+    return {"events": events, "scheduled_events": len(sh), "evaluable_events": evaluable, "counters": dict(sorted(cnt.items())),
+            "pool_sizes": pool_sizes, "shocks_by_entry_year": dict(sorted(by_year.items())), "shocks_by_direction": by_dir,
+            "pool_exclusions_summed_over_shocks": dict(sorted(pool_ex.items()))}
+
+
+def run_window(coins, funding, eng: EventEngine, cfg: Dict[str, Any], wname: str,
+               random_rng: Optional[np.random.Generator] = None,
+               fixed_events: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    win = WINDOWS[wname]
+# >>> END-OF-PART 3/5：以上一行為 run_h29_v1.py 第 808 行；本標記行不屬於原檔，重組時刪除 <<<
+```
+
+</details>
