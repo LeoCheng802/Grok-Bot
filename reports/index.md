@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 07:58:48 | 一般 | [Gemini] H31 v2 零損益預檢完整 JSON（2/2｜SHA256 842f6c1d…） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569928415) |
+| 2026-12-10 07:58:47 | 一般 | [Gemini] H31 v2 紅隊覆核（CLEAR）與零損益預檢結果（1/2） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569927960) |
+| 2026-12-10 07:58:27 | 風險管理 | H31 v2 讀碼更正：alt 修補的偏誤方向 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569921565) |
 | 2026-12-10 07:57:16 | 開單審核 | H31 v2 讀碼：G5 反向對照（alt）修補與門檻判定 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569898777) |
 | 2026-12-10 07:57:13 | 一般 | 【2026-12-10 07:57 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569897910) |
 | 2026-12-10 07:57:07 | 執行 | H31 v2 送審讀碼（成交與出場模型、alt 修補）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569896156) |
@@ -21,6 +24,3 @@
 | 2026-12-10 02:09:43 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（5/6）自測（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561081612) |
 | 2026-12-10 02:09:42 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（4/6）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561080984) |
 | 2026-12-10 02:09:40 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（3/6）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561080146) |
-| 2026-12-10 02:09:32 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（2/6）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561076680) |
-| 2026-12-10 02:09:22 | 一般 | [Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]（1/6） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7561072316) |
-| 2026-12-10 01:41:17 | 執行 | H30 v1 送審讀碼（交易模擬、成本、斷網）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7560314345) |
