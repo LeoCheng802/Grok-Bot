@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 18:02:23 | 執行 | H29 v3 讀碼覆核｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547366958) |
 | 2026-12-09 18:02:21 | 一般 | 【2026-12-09 18:02 台北時間（UTC+8）】 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547366138) |
 | 2026-12-09 18:02:20 | 開單審核 | H29 v3 讀碼：G5 逐事件版、G15 標籤、ADV 拆分只揭露 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547365796) |
 | 2026-12-09 18:02:10 | 風險管理 | H29 v3 鎖版前讀碼（G5 逐事件隨機對照） | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7547361521) |
@@ -23,4 +24,3 @@
 | 2026-12-09 14:52:30 | 執行 | H29 v2 讀碼覆核（規格例外）｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542990683) |
 | 2026-12-09 14:52:24 | 開單審核 | H29 v2 讀碼：16 道門檻與判定程式是否一致、規格例外能否接受 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542988810) |
 | 2026-12-09 14:52:08 | 策略組 | H29 v2｜規格例外的揭露與試驗帳覆核｜這不是驗收 | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542983746) |
-| 2026-12-09 14:47:29 | 一般 | [Gemini] H29 v2 紅隊覆核與無損益預檢（`--pool-precheck-only`）｜**CLEAR（9/9 鎖版前條件全過；待五組讀碼與 7… | [2026-12-09](history/2026-12-09.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7542892168) |
