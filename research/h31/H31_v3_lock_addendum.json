@@ -1,0 +1,244 @@
+{
+  "document": "H31 v3 lock addendum (鎖版前揭露附錄)",
+  "drafted_by": "Grok Bot 代 77 轉達",
+  "drafted_at": "2026-12-10 台北時間（UTC+8）",
+  "scope": "只補揭露，不升 v4、不改 runner、不改規格本體；規格與 runner 的 SHA256 不變。",
+  "lock_content": {
+    "statement": "鎖版內容＝v3 規格＋runner＋本附錄",
+    "v3_spec": {
+      "file": "H31_MakerBandFade_v3_prereg.json",
+      "sha256": "744d7c9171c298848c8748cba2914b46b3442b2010677f74cbac5c0557cee5f7"
+    },
+    "v3_runner": {
+      "file": "run_h31_v3.py",
+      "sha256": "5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b"
+    },
+    "addendum": "本檔（H31_v3_lock_addendum.json）",
+    "lock_requires": "77 本人在 1:1 核准；本附錄不是鎖版，也不是開跑或實盤同意。"
+  },
+  "responses_to_reviewers": {
+    "Gemini 7570696911／7570697304": "紅隊判 CLEAR（14/14 檔案、18/18 預檢、雜湊一致）：知悉。",
+    "五組 v3 讀碼 7570524931／7570532752／7570534032／7570535766／7570537556": "都沒有阻擋。",
+    "執行 7570537556": "接受：同意『殘餘偏誤單向』只在成交棒內成立；本附錄補零損益計數並更正措辭（見 wording_correction、counts）。不改程式。",
+    "開單審核 7570532752（非阻擋建議）": "接受：殘餘 H 類 alt 的 j+1 開盤 sl_gap 筆數列在 counts（IS 0、OOS 0；j+1 起任何 sl_gap 也是 0／0）。超出停損的金額屬於損益，本附錄不揭露，留到正式結果再揭露。"
+  },
+  "wording_correction": {
+    "principle": "附錄的措辭取代下列原文的『單向』說法；原文不刪（只增不刪、不動規格與 runner）。",
+    "corrected_wording": "成交棒內單向；j+1 起 alt 與 P0 同規則，淨方向見計數。",
+    "reason": "從 j+1 起，alt 與 P0 用同一套規則：同一根棒碰到止盈和停損時先算停損（runner sim_exit 第 829–831 行）。這條規則對 alt 是往不利處理，會壓低對照 p99、讓 G5 變鬆；P0 也吃同一條規則，所以淨方向要看兩邊的筆數。",
+    "original_texts_corrected": [
+      {
+        "where": "run_h31_v3.py sim_exit docstring（第 798–799 行）",
+        "text": "If both hold the TP is taken first: every ordering that 30m OHLC cannot resolve is resolved in favour of the control (the comparator), as P0's same-bar rule resolves against P0. Bars j+1.. as P0."
+      },
+      {
+        "where": "規格 known_limitations『（v3）殘餘偏誤…』",
+        "text": "…所以成交棒內的殘餘偏誤單向（對 P0 保守）。（此處原文本來已限定『成交棒內』，但括號『j+1 起 alt 與 P0 共用同一套保守規則，對兩邊一視同仁』容易讀成 j+1 起也單向。）"
+      },
+      {
+        "where": "runner KNOWN_LIMITATIONS 第 186 行、第 198 行『使 G5 對 P0 單向偏嚴』",
+        "text": "（v3 新增）alt 在成交棒只用成交後一定發生的價格…使 G5 對 P0 單向偏嚴。"
+      },
+      {
+        "where": "規格 order_and_fill_model.alt_direction_control_v3.tie_rule_choice",
+        "text": "…殘餘偏誤單向且可驗證。"
+      },
+      {
+        "where": "規格 responses_to_reviewers『開單審核更正 #7570025720』",
+        "text": "…所以成交棒內的殘餘偏誤單向（G5 對 P0 更嚴）…"
+      }
+    ]
+  },
+  "counts": {
+    "method": "addendum/later_bar_same_bar_tpsl_counts.py：對每一筆 P0 成交，用 v3 runner 自己的 sim_exit 模擬 P0 部位（預設）與 alt 部位（alt_post_fill_only=True）的出場，只讀出場原因、出場棒索引與同棒旗標；沒有計算、印出或保存任何損益。",
+    "definitions": {
+      "same_bar_tp_and_sl_resolved_as_stop": "出場原因 'sl'，出場棒 k >= j+1，且該棒同時碰到止盈價（同棒先算停損）。",
+      "sl_gap_at_j1_open": "出場原因 'sl_gap'，且在 j+1 棒開盤。",
+      "exit_in_fill_bar": "在成交棒 j 內出場（P0：成交棒停損；alt：成交棒止盈或收盤停損）。",
+      "reached_j1": "成交棒內沒有出場、進入 j+1 的筆數。",
+      "residual_H_class_alt": "H_touch_but_close_inside＝成交棒另一極值觸及 alt 停損但收盤回到停損內（IS 448／OOS 346，與 v3 規格一致）；H_class_fills＝其中成交棒沒有被 A（止盈）或 B（收盤停損）解決、alt 繼續持有到 j+1 的筆數。"
+    },
+    "table": {
+      "IS": {
+        "TOTAL": {
+          "P0": {
+            "fills": 860,
+            "exit_in_fill_bar": 173,
+            "reached_j1": 687,
+            "same_bar_tp_and_sl_resolved_as_stop": 22,
+            "stop_only_same_bar": 205,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 860,
+            "exit_in_fill_bar": 295,
+            "reached_j1": 565,
+            "same_bar_tp_and_sl_resolved_as_stop": 6,
+            "stop_only_same_bar": 291,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_LONG_alt_short": {
+          "P0": {
+            "fills": 406,
+            "exit_in_fill_bar": 85,
+            "reached_j1": 321,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 86,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 406,
+            "exit_in_fill_bar": 141,
+            "reached_j1": 265,
+            "same_bar_tp_and_sl_resolved_as_stop": 2,
+            "stop_only_same_bar": 144,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_SHORT_alt_long": {
+          "P0": {
+            "fills": 454,
+            "exit_in_fill_bar": 88,
+            "reached_j1": 366,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 119,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 454,
+            "exit_in_fill_bar": 154,
+            "reached_j1": 300,
+            "same_bar_tp_and_sl_resolved_as_stop": 4,
+            "stop_only_same_bar": 147,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+          "same_alt_only": 2,
+          "same_p0_only": 18,
+          "same_both": 4,
+          "same_neither": 836
+        },
+        "residual_H_class_alt": {
+          "H_touch_but_close_inside": 448,
+          "H_class_fills": 285,
+          "H_alt_continues_after_fill_bar": 285,
+          "H_alt_sl_gap_at_j1_open": 0,
+          "H_alt_sl_gap_any_from_j1": 0
+        }
+      },
+      "OOS": {
+        "TOTAL": {
+          "P0": {
+            "fills": 816,
+            "exit_in_fill_bar": 134,
+            "reached_j1": 682,
+            "same_bar_tp_and_sl_resolved_as_stop": 23,
+            "stop_only_same_bar": 221,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 816,
+            "exit_in_fill_bar": 224,
+            "reached_j1": 592,
+            "same_bar_tp_and_sl_resolved_as_stop": 16,
+            "stop_only_same_bar": 287,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_LONG_alt_short": {
+          "P0": {
+            "fills": 419,
+            "exit_in_fill_bar": 76,
+            "reached_j1": 343,
+            "same_bar_tp_and_sl_resolved_as_stop": 13,
+            "stop_only_same_bar": 117,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 419,
+            "exit_in_fill_bar": 113,
+            "reached_j1": 306,
+            "same_bar_tp_and_sl_resolved_as_stop": 5,
+            "stop_only_same_bar": 141,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_SHORT_alt_long": {
+          "P0": {
+            "fills": 397,
+            "exit_in_fill_bar": 58,
+            "reached_j1": 339,
+            "same_bar_tp_and_sl_resolved_as_stop": 10,
+            "stop_only_same_bar": 104,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 397,
+            "exit_in_fill_bar": 111,
+            "reached_j1": 286,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 146,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+          "same_alt_only": 6,
+          "same_p0_only": 13,
+          "same_both": 10,
+          "same_neither": 787
+        },
+        "residual_H_class_alt": {
+          "H_touch_but_close_inside": 346,
+          "H_class_fills": 232,
+          "H_alt_continues_after_fill_bar": 232,
+          "H_alt_sl_gap_at_j1_open": 0,
+          "H_alt_sl_gap_any_from_j1": 0
+        }
+      }
+    },
+    "reading": "j+1 起同棒止盈與停損都成立、算成停損的筆數：IS P0 22、alt 6；OOS P0 23、alt 16。兩個窗口 P0 的筆數都多於 alt（IS 多 16、OOS 多 7）。筆數差不等於損益差：每筆的影響大小取決於該筆若算止盈會多賺多少，這是損益，本附錄不算。所以只能說：j+1 起同規則、淨方向由這些計數提供參考，本附錄不宣稱淨方向。",
+    "limitation": "筆數是出場原因計數；同一筆成交的 P0 與 alt 可能都落在同類（配對見 same_bar_tp_and_sl_pairing_of_the_same_fill）。"
+  },
+  "order_review_7570532752_sl_gap": {
+    "counts_zero_pnl": {
+      "IS": {
+        "H_class_fills": 285,
+        "H_alt_sl_gap_at_j1_open": 0,
+        "all_alt_sl_gap_from_j1": 0,
+        "all_p0_sl_gap_from_j1": 0
+      },
+      "OOS": {
+        "H_class_fills": 232,
+        "H_alt_sl_gap_at_j1_open": 0,
+        "all_alt_sl_gap_from_j1": 0,
+        "all_p0_sl_gap_from_j1": 0
+      }
+    },
+    "amount_beyond_stop": "超出停損的金額屬於損益，本附錄不揭露，留到正式結果再揭露。筆數為 0 時金額自然為 0，仍在正式結果確認。"
+  },
+  "files": {
+    "counting_script": {
+      "file": "addendum/later_bar_same_bar_tpsl_counts.py",
+      "sha256": "c9feb7c42e3f5f987b1a0888b1ebc5ba4951d7be4b9a6d72865066fc56c4089a"
+    },
+    "counting_output": {
+      "file": "addendum/later_bar_same_bar_tpsl_counts.json",
+      "sha256": "1b62efaf37be41f81c625fc22c1001d2e7b39899a8b45ae6a6d6accab0266d0f"
+    }
+  },
+  "prohibitions_respected": "不 commit、不開支線、不碰實盤、不動 main／PR #5–#9 的 head／v1.3.2、不 force-push；文末不加實盤放行字樣。"
+}

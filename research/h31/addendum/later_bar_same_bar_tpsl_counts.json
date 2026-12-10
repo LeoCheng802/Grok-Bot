@@ -1,0 +1,184 @@
+{
+ "runner": "run_h31_v3.py",
+ "note": "exit-reason / geometry counts only; no PnL computed, printed or stored",
+ "windows": {
+  "IS": {
+   "groups": {
+    "TOTAL": {
+     "P0": {
+      "fills": 860,
+      "exit_in_fill_bar": 173,
+      "reached_j1": 687,
+      "same_bar_tp_and_sl_resolved_as_stop": 22,
+      "stop_only_same_bar": 205,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 448,
+      "timeout_or_data_end": 12
+     },
+     "alt": {
+      "fills": 860,
+      "exit_in_fill_bar": 295,
+      "reached_j1": 565,
+      "same_bar_tp_and_sl_resolved_as_stop": 6,
+      "stop_only_same_bar": 291,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 258,
+      "timeout_or_data_end": 10
+     }
+    },
+    "P0_LONG_alt_short": {
+     "P0": {
+      "fills": 406,
+      "exit_in_fill_bar": 85,
+      "reached_j1": 321,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 86,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 217,
+      "timeout_or_data_end": 7
+     },
+     "alt": {
+      "fills": 406,
+      "exit_in_fill_bar": 141,
+      "reached_j1": 265,
+      "same_bar_tp_and_sl_resolved_as_stop": 2,
+      "stop_only_same_bar": 144,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 113,
+      "timeout_or_data_end": 6
+     }
+    },
+    "P0_SHORT_alt_long": {
+     "P0": {
+      "fills": 454,
+      "exit_in_fill_bar": 88,
+      "reached_j1": 366,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 119,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 231,
+      "timeout_or_data_end": 5
+     },
+     "alt": {
+      "fills": 454,
+      "exit_in_fill_bar": 154,
+      "reached_j1": 300,
+      "same_bar_tp_and_sl_resolved_as_stop": 4,
+      "stop_only_same_bar": 147,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 145,
+      "timeout_or_data_end": 4
+     }
+    }
+   },
+   "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+    "same_alt_only": 2,
+    "same_p0_only": 18,
+    "same_both": 4,
+    "same_neither": 836
+   },
+   "residual_H_class_alt": {
+    "H_touch_but_close_inside": 448,
+    "H_class_fills": 285,
+    "H_alt_continues_after_fill_bar": 285,
+    "H_alt_sl_gap_at_j1_open": 0,
+    "H_alt_sl_gap_any_from_j1": 0
+   }
+  },
+  "OOS": {
+   "groups": {
+    "TOTAL": {
+     "P0": {
+      "fills": 816,
+      "exit_in_fill_bar": 134,
+      "reached_j1": 682,
+      "same_bar_tp_and_sl_resolved_as_stop": 23,
+      "stop_only_same_bar": 221,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 421,
+      "timeout_or_data_end": 17
+     },
+     "alt": {
+      "fills": 816,
+      "exit_in_fill_bar": 224,
+      "reached_j1": 592,
+      "same_bar_tp_and_sl_resolved_as_stop": 16,
+      "stop_only_same_bar": 287,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 272,
+      "timeout_or_data_end": 17
+     }
+    },
+    "P0_LONG_alt_short": {
+     "P0": {
+      "fills": 419,
+      "exit_in_fill_bar": 76,
+      "reached_j1": 343,
+      "same_bar_tp_and_sl_resolved_as_stop": 13,
+      "stop_only_same_bar": 117,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 206,
+      "timeout_or_data_end": 7
+     },
+     "alt": {
+      "fills": 419,
+      "exit_in_fill_bar": 113,
+      "reached_j1": 306,
+      "same_bar_tp_and_sl_resolved_as_stop": 5,
+      "stop_only_same_bar": 141,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 150,
+      "timeout_or_data_end": 10
+     }
+    },
+    "P0_SHORT_alt_long": {
+     "P0": {
+      "fills": 397,
+      "exit_in_fill_bar": 58,
+      "reached_j1": 339,
+      "same_bar_tp_and_sl_resolved_as_stop": 10,
+      "stop_only_same_bar": 104,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 215,
+      "timeout_or_data_end": 10
+     },
+     "alt": {
+      "fills": 397,
+      "exit_in_fill_bar": 111,
+      "reached_j1": 286,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 146,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 122,
+      "timeout_or_data_end": 7
+     }
+    }
+   },
+   "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+    "same_alt_only": 6,
+    "same_p0_only": 13,
+    "same_both": 10,
+    "same_neither": 787
+   },
+   "residual_H_class_alt": {
+    "H_touch_but_close_inside": 346,
+    "H_class_fills": 232,
+    "H_alt_continues_after_fill_bar": 232,
+    "H_alt_sl_gap_at_j1_open": 0,
+    "H_alt_sl_gap_any_from_j1": 0
+   }
+  }
+ }
+}

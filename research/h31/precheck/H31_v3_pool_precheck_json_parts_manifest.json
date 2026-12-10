@@ -1,0 +1,16 @@
+{
+ "file": "H31_v3_pool_precheck.json",
+ "bytes": 29712,
+ "sha256_of_whole_file": "cf68b10ae8f07dbbea5fc764f646be6d4dd09aebd67eebcf79beae53c28b1e61",
+ "max_part_bytes": 55000,
+ "part_count": 1,
+ "parts": [
+  {
+   "part": 1,
+   "bytes": 29712,
+   "lines": 1092,
+   "sha256": "cf68b10ae8f07dbbea5fc764f646be6d4dd09aebd67eebcf79beae53c28b1e61"
+  }
+ ],
+ "rule": "每段只在行邊界切、每段 <= max_part_bytes；依序相接即原檔，相接後的 SHA256 必須等於 sha256_of_whole_file。"
+}

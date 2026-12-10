@@ -1,0 +1,60 @@
+{
+ "P0_PRIMARY_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "P0_PRIMARY_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N1_TP_1_0PCT_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N1_TP_1_0PCT_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N2_TP_2_0PCT_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N2_TP_2_0PCT_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N3_BAND_0_35ATR_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N3_BAND_0_35ATR_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N4_BAND_0_75ATR_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N4_BAND_0_75ATR_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N5_SL_1_5PCT_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N5_SL_1_5PCT_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "N6_SL_3_0PCT_IS": {
+  "orders": 5128,
+  "identical": true
+ },
+ "N6_SL_3_0PCT_OOS": {
+  "orders": 5552,
+  "identical": true
+ },
+ "all_identical": true,
+ "orders_compared": 74760
+}

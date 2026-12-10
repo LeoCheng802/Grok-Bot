@@ -1,0 +1,19 @@
+{
+ "IS": {
+  "alts": 860,
+  "tp_in_fill_bar": 244,
+  "tp_in_fill_bar_and_close_beyond_stop": 18,
+  "sl_fill_bar_close_beyond_stop": 51,
+  "sl_gap_at_next_open": 0,
+  "geometry_match": true
+ },
+ "OOS": {
+  "alts": 816,
+  "tp_in_fill_bar": 180,
+  "tp_in_fill_bar_and_close_beyond_stop": 21,
+  "sl_fill_bar_close_beyond_stop": 44,
+  "sl_gap_at_next_open": 0,
+  "geometry_match": true
+ },
+ "all_match": true
+}

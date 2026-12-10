@@ -1,0 +1,436 @@
+{
+ "research_id": "H31_LiquidAlts_30m_MakerBandFade_ShortTP",
+ "version": "v1",
+ "status": "V1_PRE_REGISTRATION_FOR_REVIEW_NOT_LOCKED",
+ "drafted_by": "Grok Bot（代 77 轉達）",
+ "drafted_at": "2026-12-10 台北時間（UTC+8）",
+ "offline_research_only": true,
+ "live_trading": "禁止。本規格與程式只做離線研究：不下單、不撤單、不改資金或風控、不連任何交易所 API、不讀任何金鑰或 config。",
+ "context": {
+  "h30_v1_status": "依 77 指示 H30 v1 擱置、不鎖版。Gemini 已在 7560139281 判 CLEAR（預檢 14/14 條件過），保留紀錄即可；H30 從未以真實資料計算任何損益。策略組 7560279097 另以查重理由（H30 是 H23 資金費 carry 的變形）阻擋，該意見一併保留。",
+  "origin_of_topic": "77 在 2026-12-10 01:37（台北時間）於 1:1 說：「那就不要在同一塊地上挖啊，我是建議掛單方式建倉，短線止盈」（背景：他問為什麼 115 組都沒有一組更好；Grok Bot 的推論是同質的公開 K 線資料、taker 成本吃掉小優勢、多重檢定）。01:40 又說：「我習慣1-2%止盈，都可以測測看」。",
+  "what_changes_vs_h24_h30": "H24–H30 全部是 taker 進出場、持有 12 小時到 28 日的訊號研究。H31 換的是『執行結構』：maker 限價掛單建倉（進場成本 2 bp，不是 8 bp）、maker 限價止盈、持有不超過當天。"
+ },
+ "runner": {
+  "file": "run_h31_v1.py",
+  "spec_hash_check": "程式內寫死本規格的 SHA256（POSIX 單一結尾 LF），不符即中止。",
+  "modes": {
+   "full": "python3 run_h31_v1.py --data-root <DATA_ROOT> --h14-csv <H14_CSV> --out H31_v1_results.json",
+   "pool_precheck_only": "python3 run_h31_v1.py --data-root <DATA_ROOT> --pool-precheck-only --out H31_v1_pool_precheck.json（不產生任何損益）"
+  },
+  "optional": "--tick-manifest（預設 <DATA_ROOT>/ex_usdc_286/cache_v3_manifest.json）、--okx-specs（非門檻的取整診斷；快照不在 Grok Bot 盒子上，可省略）"
+ },
+ "data_inventory": {
+  "method": "Grok Bot 2026-12-10 在盒子上解開凍結 release（npz manifest cf0ee7b5… 286 檔逐檔 SHA256 相符），只算覆蓋、缺棒、tick 對齊與池子大小；沒有計算任何報酬或損益。",
+  "frozen_inputs": {
+   "npz_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+   "npz_count": 286,
+   "cache_v3_manifest_sha256": "b6b4fde6dc84cc26d72258a38e4b6059ca1fe2fa24bea369f9a792e5e36d71b8",
+   "cache_v3_manifest_meta": "version v3.0-public-merged；built 2026-11-26 20:43 台北；source cutoff 2026-11-26 20:00 台北；287 個 symbol 條目（含 286 檔 npz）",
+   "vol4h_db_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+   "funding_db_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+   "funding_pnl_range_rows": 960245,
+   "h14_csv_sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+   "listing_table": {
+    "new_count": 216,
+    "mature_count": 69,
+    "sha256": "2d17bded969b87dcaccc7ce641b9d32f845b11f6dd215dc7b44b708fe032c723"
+   }
+  },
+  "bars_available": {
+   "30m": "ts30／ohlc30，286 檔都有；只有 OHLC，沒有成交量。每檔 30m 起點與 4H 起點相同。",
+   "1H": "ts1／ohlc1，OHLC，沒有成交量。",
+   "4H": "ts4／ohlc4。",
+   "1D": "由 4H 組成（H26 load_candles 原樣）。",
+   "4H 成交額": "vol4h（vol_ccy_quote）。"
+  },
+  "bars_absent": [
+   "1m",
+   "5m",
+   "15m"
+  ],
+  "trades_or_orderbook": "凍結輸入裡沒有逐筆成交、沒有訂單簿。盒子上另有 40 個 OKX 逐日成交 zip（2023–2026 每年 10 個幣日，約 69 MB，來自先前的 tick 抽樣稽核），不在凍結輸入內、未鎖雜湊，H31 不使用，只揭露其存在。",
+  "coverage_30m": {
+   "IS_2023_04_01_to_2024_12_31": {
+    "coins_with_30m": 142,
+    "coins_listed_before_IS_start": 80,
+    "bars": 3221709,
+    "missing_bars_inside_each_coin_span": 0,
+    "coverage_min": 1.0,
+    "flat_bar_share_h_eq_l": 0.00034
+   },
+   "OOS_2025_01_01_to_2026_11_26": {
+    "coins_with_30m": 286,
+    "bars": 7241026,
+    "missing_bars_inside_each_coin_span": 0,
+    "coverage_min": 1.0,
+    "flat_bar_share_h_eq_l": 5.8e-05
+   }
+  },
+  "tick": {
+   "source": "cache_v3_manifest.json 的 symbols[*].spec.tickSz（現行快照，非歷史 tick）",
+   "30m_close_aligned_to_current_tick_median_share": 1.0,
+   "coins_alignment_below_0_9": {
+    "IS": [
+     "ADA",
+     "NEAR",
+     "SOL",
+     "TRB",
+     "XRP"
+    ],
+    "OOS": [
+     "PENDLE",
+     "SOON"
+    ]
+   },
+   "note": "對齊率低代表該幣的 tick 曾經比現在細；穿越門檻另設 1 bp 下限，降低用現行 tick 的偏差。"
+  },
+  "universe_pnl_free_adv7_ge_20m_with_valid_atr": {
+   "IS": {
+    "event_days": 641,
+    "pool_min": 14,
+    "pool_p05": 20,
+    "pool_median": 42,
+    "pool_max": 102,
+    "days_pool_lt_12": 0,
+    "distinct_coins_in_top8": 62,
+    "top8_most_frequent": "SOL 627、DOGE 568、XRP 362、PEPE 355、ORDI 346、LTC 230、WLD 230、OP 205、SUI 183、TRB 177（天數）"
+   },
+   "OOS": {
+    "event_days": 694,
+    "pool_min": 23,
+    "pool_p05": 30,
+    "pool_median": 43,
+    "pool_max": 73,
+    "days_pool_lt_12": 0,
+    "distinct_coins_in_top8": 105,
+    "top8_most_frequent": "DOGE 694、SOL 694、XRP 683、PEPE 539、SUI 336、HYPE 336、ZEC 268、ADA 152、PUMP 117、WLD 105（天數）"
+   },
+   "note": "BTC、ETH 不在 286 檔內（H29 v1 已確認）。這是以每日 00:00 的 ADV7 排名取前 8 檔的次數，沒有看任何價格報酬。"
+  },
+  "fees": {
+   "okx_regular_usdt_perp": "maker 0.02%、taker 0.05%（一般用戶 Lv1）。",
+   "sources": [
+    "OKX 說明頁『How are futures trading fees calculated』（2026-08-26 更新）：Lv1 taker 0.05%、maker 0.02%。",
+    "OKX 2026-07-30 公告（2026-08-14 生效）：一般用戶合約 maker 0.0200%、taker 0.0500%。",
+    "本專案 2026-11-27 的 pr8inv 報告與各引擎一直用 maker 0.02%／taker 0.05%／滑價 0.03%。"
+   ],
+   "h31_cost_model": {
+    "maker_side": {
+     "1x": 0.0002,
+     "2x": 0.0004,
+     "note": "maker 進場與 maker 止盈都在掛單價成交，不加滑價。2x = 壓力測試。"
+    },
+    "taker_side": {
+     "1x": 0.0008,
+     "2x": 0.0016,
+     "note": "停損、逾時（及 data_end）出場是 taker：0.05% 手續費 + 0.03% 滑價；2x 加倍。"
+    },
+    "gates_use": "2x",
+    "conservative_note": "maker 費率若因 VIP 等級更低，不改本規格；返佣（負 maker 費）不計。"
+   }
+  },
+  "stop_condition_check": "交辦第 4 步：若完全沒有短週期資料就停止回報不貼。盤點結果有 30m（286 檔全有、無缺棒），不觸發停止；但沒有 1m／5m／15m、沒有逐筆與訂單簿，以下列為已知限制並採最保守的同棒規則。"
+ },
+ "known_limitations": [
+  "最細的凍結資料是 30m OHLC（另有 1H、4H；沒有 1m、5m、15m，沒有逐筆成交，沒有訂單簿）。同一根 30m 棒內的先後無法判斷，一律採最保守假設：同棒同時穿過止盈與停損算先停損；成交那根棒內只允許停損、不允許止盈；OCO 兩邊同棒都被穿過時，算成交在『那根棒收盤比較差』的一邊（收盤 < 帶中點算做多，否則做空）。",
+  "成交模型不模擬排隊位置與部分成交：只要求價格穿過掛單價至少一個穿越單位（max(1 tick, 1 bp × 價格)），只碰到不算成交。真實 maker 單即使被穿過也可能只部分成交，這會高估成交數量；被穿過一個單位以上的單通常會成交。",
+  "tick 用凍結 release 內 cache_v3_manifest.json 的『現行』tickSz（2026-11-26 快照），不是當時的歷史 tick；穿越門檻設 1 bp 下限，降低這個偏差。沒有 tick 的幣不入池（計數揭露）。",
+  "maker 費率假設 OKX 一般用戶 USDT 永續 0.02%（2x 壓力 0.04%），maker 成交價等於掛單價、不加滑價；taker 沿用 H23–H30 的 0.05% 手續費 + 0.03% 滑價（2x 壓力加倍）。",
+  "30m 與 1H 沒有成交量欄位；流動性只用 vol4h 的因果 ADV7（H24–H26 規則）。",
+  "286 檔是 2026-11 仍在交易的幣，已下架幣不在資料中；判定上限 PROVISIONAL。"
+ ],
+ "hypothesis": {
+  "family": "高流動性山寨幣（因果 ADV7 >= 20M、當天前 8 名）30m『固定波動帶 maker 掛單 + 短線 maker 止盈』",
+  "statement": "每天 00:00 UTC，在當天最流通的 8 檔幣，以 00:00 那根 30m 的開盤價 O 為中心，掛買單在 O − d、賣單在 O + d（d = 0.5 × 前一日 1D ATR(14)），一邊成交另一邊即撤（OCO），掛 4 小時。成交後掛 maker 止盈（P0 1.5%），停損 2%（taker），最晚在下一個 00:00 以 taker 出場。假說：高流動性山寨幣在日內被推離開盤價 0.5 ATR 後，短時間內的回撤足以讓 1.5% 的 maker 止盈先成交，扣 2 倍成本後仍有正的價格報酬，而且勝過同一批成交隨機方向的 p99，也勝過隨機掛單深度的安慰劑。",
+  "null": "成交後的短線方向與掛單方向無關（或順勢延續、逆選擇），扣成本後價格期望 <= 0；maker 低成本省下的只是費用，不能變成正期望。",
+  "economic_rationale_inference_not_verified": "推論（未查證）：日內被市價單推離開盤一段距離後，短線流動性提供者會回補，價格部分回撤；maker 進場省下 taker 的手續費與滑價（每邊約 6 bp），讓原本被 taker 成本吃掉的小幅回撤有機會變成正期望。反面風險是逆選擇：限價單常在價格繼續往同方向走時才成交。所以成交後 N 根棒的逆向走勢分布是必輸出。",
+  "primary_metric": "P0 OOS 2x 淨利；機制成立與否以價格損益（價格毛利扣 2x 成本，不含資金費）判斷，且以『每張掛單（含未成交）』與『每筆成交』兩個口徑都看。",
+  "why_this_entry_is_simple": "進場只有一條規則：00:00 開盤價 ± 0.5 ATR。不用任何報酬、成交額、資金費、上市年齡排序，也不用樞紐點、費波那契、均線或 BTC 閘門。池子只取 ADV7 前 8 名（流動性），與方向無關。",
+  "distinct_from_prior": {
+   "H24": "週頻 7 日報酬橫斷面反轉、taker、持有 7 日；H31 不做橫斷面排序，單幣日內、maker、持有 < 1 日。兩者都有『反向』成分，H31 的反向是對當天開盤價的固定距離，不是對過去報酬的排名。",
+   "H25": "30 日已實現波動橫斷面；H31 只用 ATR 決定掛單距離，不按波動選幣。",
+   "H26": "異常成交額；H31 不看成交額變化（只用 ADV7 前 8 名當流動性濾網）。",
+   "H27": "主流幣資金費結算時點反轉；H31 不看資金費與結算時點。",
+   "H28": "新上市年齡衰退做空；H31 多空對稱，不看上市年齡（ADV 前 8 名多是成熟大幣，見 data_inventory）。",
+   "H29": "領頭籃子衝擊後落後補漲（跨資產延遲、順勢、taker、12 小時）；H31 不看其他幣，方向是逆著當天偏離。",
+   "H30": "資金費擁擠度週頻橫斷面（擱置）；H31 不用資金費。",
+   "earlier_overlaps_disclosed": {
+    "H20": "H20 v3（1H 單一前高掃盪 SFP 空單，ELIMINATED）也是『價格被推過某個水位後反向』。差別：H20 用樞紐前高、只做空、taker 進場、1H；H31 用開盤價 ± ATR 的固定帶、多空對稱、maker 進場、30m。『被推離後反向』這個成分重疊，請策略組判斷是否算同一家族。",
+    "H19": "H19 是 BTC／ETH 價差均值回歸（配對）；H31 是單幣對自身開盤價。",
+    "H21_H22": "H21／H22 是波動壓縮後順勢突破；H31 方向相反（逆偏離），也不需要壓縮。",
+    "FIB_4H_Long_v3_and_RETEST24": "77 的既有掛單策略（FIB 4H v3 多單：4H 擺動區間深層回撤 0.94 掛單、價格須高於 EMA60、BTC 日線閘門、未成交逾時撤單；RETEST24 R1／R2：回測掛單、附掛 TP／SL、24 小時逾時）都是『限價掛單建倉』。H31 與它們的差別：不用擺動高低點或突破水位，帶子以每天 00:00 開盤價為中心；多空對稱 OCO；沒有趨勢或 BTC 濾網；每天平倉。『掛單建倉』這個執行成分與 77 的既有策略同源，這是 77 01:37 的指示本身。FIB 4H v3 程式註解內的回測數字（29 檔 × 5 年：0.886 回撤 −36,550 U、0.94 回撤 +49,444 U，越深越好）Grok Bot 看過，列為事前曝光。"
+   },
+   "dedup_gap": "Grok Bot 只查了 Issue #1 的 H19–H30 規格、本端 long_struct 檔與 H29 v1 查重摘要（7540944743）；H1–H18 的完整結果文字沒有逐一重讀。請策略組補查是否有其他『固定帶逆偏離』或『maker 掛單』的已淘汰題目。"
+  }
+ },
+ "universe": {
+  "candidates": "鎖定的 286 檔 npz（OKX USDT 永續）。",
+  "eligibility_at_E": "ADV7 >= 20,000,000 USDT（E 之前 [E − 7 日, E − 4h] 恰好 42 根 4H 成交額總和 / 7；E 之前至少 90 根有效 1D 棒；H24–H26 load_causal_volume 原樣），E − 1 日的 1D ATR(14) 有限且 > 0，E 當刻有一根 30m 棒（它的開盤價是帶子中心），且有已知 tick。",
+  "ranking": "依 (−ADV7, inst_id) 排序取前 K = 8 檔。",
+  "min_pool": 12,
+  "small_pool_rule": "合格池 < 12 檔的日子不下單（計入 G11 分母）。",
+  "adv7_rule_fixed_in_advance": "20M 下限沿用 H24–H26，寫規格前就定死；不得因預檢或結果改成 10M 或其他值，不得事後依 ADV 拆子集。"
+ },
+ "order_and_fill_model": {
+  "event": "每天 00:00 UTC（E）。IS：2023-04-01 起、最後下單日 2024-12-31；OOS：2025-01-01 起、最後下單日 2026-11-25。",
+  "band": "d = band_atr × ATR14_1D(E − 1)；買單 L = floor_tick(O_E − d)、賣單 U = ceil_tick(O_E + d)；O_E = E 那根 30m 的開盤價。",
+  "order_life": "8 根 30m（4 小時）；OCO：一邊成交，另一邊同時撤銷。",
+  "fill_rule": "某根 30m 的 low <= L − pen 才算買單成交（high >= U + pen 才算賣單成交），pen = max(1 tick, 1 bp × 掛單價)。只碰到掛單價（low == L 或 low 介於 L − pen 與 L 之間）不算成交。成交價 = 掛單價（開盤跳空穿過也只給掛單價，保守）。",
+  "oco_same_bar": "同一根棒兩邊都被穿過：收盤 < (L + U) / 2 算做多成交，否則算做空成交，標記 oco_ambiguous 並計數。",
+  "unfilled": "4 小時內沒有任何一邊被穿過 = 未成交，記 0 損益，但留在每張掛單的分母（G12、G15）與成交率統計中。",
+  "exits": {
+   "take_profit": "maker：成交價 × (1 ± tp)，往遠離成交價的方向取整到 tick，也要穿過一個穿越單位才算成交；成交價 = 止盈價。成交那根棒內不允許止盈。",
+   "stop": "taker：成交價 × (1 ∓ sl)。成交那根棒內允許停損（sl_fill_bar）；之後的棒開盤就跳空穿過停損，以開盤價出場（sl_gap）；同棒同時穿過止盈與停損，算停損（same_bar_tp_and_stop_resolved_as_stop 計數）。",
+   "timeout": "taker：下一個 00:00（E + 1 日）或之後第一根 30m 的開盤價。7 日內沒有任何 30m 棒則以最後一根收盤出場（data_end）。"
+  },
+  "sizing": "固定風險 R = 100 U：qty = min(100 / (成交價 × sl), 5,000 / 成交價)。sl = 2% 時兩者相等（名目 5,000 U）；sl = 1.5% 時名目上限 5,000 U 生效（風險 75 U）；sl = 3% 時名目 3,333 U。",
+  "costs": "maker 進出：名目 × maker_side；taker 出場：名目 × taker_side。2x 成本是門檻口徑。",
+  "funding": "持有期 (成交棒開始, 出場時刻] 內的每次結算（H26 funding_between 原樣）。",
+  "daily_pnl": "所有部位在下一個 00:00 前平倉（逾時出場在 E + 1 日開盤），每筆損益歸到下單日 E；G3、G4、G7、G13 都用這個日序列（未下單或無成交的日子記 0）。",
+  "concurrency": "每天最多 8 筆同時持倉（一檔一張 OCO）；最大同時持倉數、最大同時名目與相對 10,000 U 的槓桿為必輸出。"
+ },
+ "trials": {
+  "P0_PRIMARY": {
+   "band_atr": 0.5,
+   "tp": 0.015,
+   "sl": 0.02
+  },
+  "N1_TP_1_0PCT": {
+   "band_atr": 0.5,
+   "tp": 0.01,
+   "sl": 0.02
+  },
+  "N2_TP_2_0PCT": {
+   "band_atr": 0.5,
+   "tp": 0.02,
+   "sl": 0.02
+  },
+  "N3_BAND_0_35ATR": {
+   "band_atr": 0.35,
+   "tp": 0.015,
+   "sl": 0.02
+  },
+  "N4_BAND_0_75ATR": {
+   "band_atr": 0.75,
+   "tp": 0.015,
+   "sl": 0.02
+  },
+  "N5_SL_1_5PCT": {
+   "band_atr": 0.5,
+   "tp": 0.015,
+   "sl": 0.015
+  },
+  "N6_SL_3_0PCT": {
+   "band_atr": 0.5,
+   "tp": 0.015,
+   "sl": 0.03
+  },
+  "fixed_for_all": {
+   "K": 8,
+   "min_pool": 12,
+   "order_life_bars_30m": 8,
+   "pen": "max(1 tick, 1 bp)",
+   "adv7_floor_usdt": 20000000
+  },
+  "tp_source": "止盈參數來自 77 實盤的習慣，是事前給定的，不是看資料後選的：77 於 2026-12-10 01:40（台北）說「我習慣1-2%止盈，都可以測測看」。P0 取中間值 1.5%；1.0% 與 2.0% 列為鄰居 N1、N2，同樣要過 G6，三個值的結果全部列出（gate_inputs.tp_values_all_reported）。不准事後從三個值裡挑最好的當結論。",
+  "other_neighbors": "掛單距離（0.35／0.75 ATR）與停損距離（1.5%／3.0%）照原計畫，是寫規格時的設計決定，不是看過資料後的修改。",
+  "no_post_hoc_pick": "N1–N6 再好也不能變成新的主參數；判定只看 P0 與 16 道門檻。"
+ },
+ "random_control": {
+  "per_trade_version_G5a": {
+   "seed": 20261216,
+   "trials": 100,
+   "rule": "同一批 P0 成交（同幣、同成交棒、同成交價），每筆獨立 50% 做多、50% 做空；每筆的反方向出場事先模擬一次（見 G5 文字）。"
+  },
+  "per_event_version_G5b": {
+   "seed": 20261217,
+   "trials": 100,
+   "rule": "同一批 P0 成交，每天抽一次方向，當天所有成交同方向（H29 終審要求的事件層級對照）。"
+  },
+  "p99_rule": "OOS 2x 淨利 MC100 的第 99 百分位（numpy percentile 預設線性內插）。",
+  "validity": "每次試驗的成交筆數必須等於 P0；否則 all_valid = false → G5 未過（fail closed）。",
+  "rng": "numpy default_rng([seed, 試驗序號, 0 = IS / 1 = OOS])。"
+ },
+ "placebo": {
+  "A_random_band_depth": {
+   "hard_gate": "G15",
+   "non_gating": false,
+   "seed": 20261218,
+   "draws": 20,
+   "rule": "同一天、同幣、同止盈止損與成交出場規則，每張單的掛單距離換成 u × d，u ~ U(0,1) 每張獨立；口徑是每張掛單（含未成交）的價格毛利扣 2x 成本。",
+   "rng": "numpy default_rng([20261218, 抽樣序號, 0 = IS / 1 = OOS])"
+  },
+  "flipped_book_non_gating": "同一批成交全部反向（順勢）。只揭露，不入門檻；若明顯較好，代表偏離會延續（動能），H31 不得因此反向重提而不入試驗帳。"
+ },
+ "frozen_pass_fail_gates_all_16_required_at_2x": {
+  "G0_IS_NET_TOTAL_GROSS_AND_FILLS": "IS 2x 淨利 > 0、IS（價格毛利＋資金費）> 0、IS 成交筆數 >= 100。",
+  "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": "OOS 2x 淨利 > 0 且 OOS（價格毛利＋資金費）> 0。",
+  "G2_OOS_FILLED_TRADE_COUNT": "OOS 成交筆數 >= 100（未成交的單不算筆數，但留在每張掛單的分母裡，見 G12、G15）。",
+  "G3_OOS_PF_AND_SHARPE": "OOS 2x PF >= 1.25 且年化日 Sharpe >= 0.80（每日 2x 損益歸到下單日 E；部位在下一個 00:00 前全數平倉）。",
+  "G4_OOS_DAILY_MDD": "OOS 每日 2x 損益序列（同上歸日）的 MDD <= 2,000 U。",
+  "G5_BEAT_RANDOM_DIRECTION_MC100_P99_PER_TRADE_AND_PER_EVENT": "OOS 2x 淨利必須『同時』大於兩個隨機方向對照的 MC100 p99（任一個有無效試驗或算不出都算未過）：對照用『同一批成交』——同幣、同一根成交棒、同一個成交價（所以掛單距離相同）、同止盈止損百分比、同出場規則與成本口徑，只換方向；每筆 P0 成交的反方向事先模擬一次（alt）。(a) 逐筆版 seed 20261216：每筆獨立 50% 做多、50% 做空；(b) 逐事件版 seed 20261217：每天抽一次方向，當天所有成交同方向。未成交的單在對照裡也不成交。註：反方向在同一價位其實不會是 maker 成交（例如價格往下穿過 L 時在 L 賣出），這是只隔離『方向』貢獻的假想對照，成本照 maker 計。",
+  "G6_NEIGHBOR_ROBUSTNESS_TP_NEIGHBORS_REQUIRED": "N1（止盈 1.0%）與 N2（止盈 2.0%）兩組都必須過，且 N3–N6（掛單距離 0.35／0.75 ATR、停損 1.5%／3.0%）至少 3 組過；『過』= OOS 2x 淨利 > 0 且 OOS 2x PF >= 1.15。",
+  "G7_H14_ORTHOGONALITY": "OOS 日損益與 H14 日損益相關 <= 0.35（2025-01-01 至 2026-11-25 共同日；H26 compute_g7 原樣）；UNVERIFIED 視為未過。",
+  "G8_SINGLE_COIN_CONCENTRATION": "OOS 2x 淨利 > 0，剔除淨利最高的一檔後仍 > 0，且該檔占比 <= 50%。",
+  "G9_OOS_STOP_PLUS_0_25R_STRESS": "每一筆停損出場（sl、sl_gap、sl_fill_bar）再多虧 0.25R（25 U）後，OOS 2x 淨利仍 > 0。",
+  "G10_IS_AND_OOS_PRICE_GROSS_POSITIVE": "IS 與 OOS 的價格毛利（不含資金費、不含成本）都 > 0。",
+  "G11_EXECUTED_EVENT_RATE_AND_MIN_IS_YEAR_FILLS": "IS 與 OOS 的『執行事件比例』（池子 >= 12 檔而下單的日數 / 排程日數）都 >= 90%；且 P0 在 IS 日曆年 2023（只含 4–12 月）與 2024 各至少 60 筆成交。",
+  "G12_PRICE_EDGE_AFTER_2X_COST_PER_FILL_AND_PER_ORDER": "IS 與 OOS 都要同時滿足：每筆成交的『價格毛利扣 2x 成本』平均 >= 3 U（0.03R），且『每張掛單（含未成交，未成交記 0）』的價格淨利平均 >= 1 U。未成交的單不得從分母剔除。",
+  "G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL": "OOS 日損益對成熟幣池（vol4h 第一列早於 2023-01-01 的幣，當日 >= 20 檔有效）等權日報酬做 OLS（含截距，H29 v3 函式原樣）；beta 部分 = beta × 基準報酬加總；殘差 = 2x 淨利 − beta 部分。通過 = 資料足夠、殘差 > 0，且不是『淨利 > 0 且 beta 部分 > 淨利一半』。",
+  "G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY": "下單日曆年 2023、2024（IS）與 2025、2026（OOS）中，至少 3 個年份有 >= 30 筆成交且該年『價格毛利扣 2x 成本』合計 > 0，且 IS 與 OOS 各至少 1 個年份滿足。",
+  "G15_PLACEBO_A_RANDOM_BAND_DEPTH_STRICT": "（硬門檻、嚴格版）OOS 安慰劑 A：同一天、同幣、同止盈止損、同成交與出場規則，只把掛單距離換成 u × d（u 每張單獨立從 U(0,1) 抽），20 次，seed 20261218。比較『每張掛單（含未成交）』的價格毛利扣 2x 成本。通過 = P0 每張掛單價格淨利 > 0，且 20 次平均 < P0 的一半，且 20 次中最好的一次 <= P0（H29 v3 的安慰劑 A 最佳一次 0.5406 高於 P0 0.4453 仍通過，這次不允許）。無法計算視為未過。"
+ },
+ "verdict_rules": {
+  "data_invalid": "P0 IS 或 OOS 的資金費缺漏比例 > 1% → DATA_INVALID_MISSING_FUNDING_GT_1PCT。",
+  "provisional": "16 道全過 → PROVISIONAL_ALL_GATES_PASSED_SURVIVORSHIP_CAP（倖存者偏誤上限，不是放行）。",
+  "eliminated": "其餘一律 ELIMINATED。G5 無效、G7 UNVERIFIED、G13 UNVERIFIED、G15 無法計算都算未過。",
+  "no_live_meaning": "任何判定都不構成實盤放行。"
+ },
+ "results_json_requirements": [
+  "verdict、gates_passed_count、gates_total（16）、gates（16 鍵，順序同本規格）、gate_inputs（兩個 G5 p99、鄰居明細、三個止盈值的 IS／OOS 淨利與 PF、G13 beta 殘差、G15 明細、IS 年度成交數、執行事件比例、每筆成交與每張掛單的價格淨利）",
+  "trials：P0 與 N1–N6 的 IS／OOS：掛單數、成交數、未成交數、成交率、未成交率、OCO 同棒數、多空成交數、排程／執行事件、每日池子大小分布、排除計數、分年掛單與成交、價格毛利、資金費、1x／2x 成本與淨利、PF、年化日 Sharpe、每日 MDD、停損數與 +0.25R 罰金、每筆成交與每張掛單的價格淨利、單幣集中度、損益兩平額外滑價、出場原因、同棒止盈停損數、分腿（LONG_BUY_AT_LOWER_BAND、SHORT_SELL_AT_UPPER_BAND）、分年價格與資金費、持有時間分布（全部與各出場原因）、同時持倉、資金費缺漏比例",
+  "P0 diagnostics：成交後第 1、2、4、8 根 30m 收盤相對成交價、按部位方向的位移（bp，負 = 逆向）分布與逆向比例（逆選擇揭露）；worst_events（最差／最好 5 天、當天 >= 2 筆成交且全部停損的天數與其中最差一天、虧損 > 300 U 的天數）；扣最好 10 天後淨利；每天成交數、進場名目、下單時 ADV7、掛單距離占開盤價百分比的分布；OKX 現行規格取整診斷（有提供快照時）",
+  "random_mc100：IS／OOS 各有 per_trade 與 per_event：seed、試驗數、有效數、all_valid、成交數、有成交的天數、淨利中位數／p95／p99／最大、價格毛利中位數／p99、平均做多比例",
+  "placebos：IS／OOS 的安慰劑 A：seed、抽樣數、每次掛單數、平均成交數、平均／最好／最差每張掛單價格淨利、平均淨利、平均資金費",
+  "flipped_book_non_gating、g7_h14_orthogonality、series_trial_ledger、hashes（規格、程式、輸入、tick 清單、上市表、逐單 CSV）、known_limitations、interpretation_notes、fine_bar_audit、tick_audit、funding_audit、monthly_adv7_eligible_coins",
+  "P0 逐單 CSV（19 欄，含未成交列：window, event_utc, inst_id, adv7, band_d, buy_limit, sell_limit, filled, oco_ambiguous, side, fill_bar_utc, entry_px, exit_utc, exit_px, reason, qty, tp_px, sl_px, funding），可重算成交率、價格毛利、成本與淨利；CSV 與結果 JSON 都以 <= 55,000 bytes 分段（各段與整檔 SHA256）"
+ ],
+ "mandatory_pnl_free_outputs": [
+  "--pool-precheck-only 只讀 K 線、tick 清單、vol4h、資金費庫；只判斷『會不會成交』（成交數、成交率、OCO 同棒數），不模擬出場、不輸出任何損益。",
+  "資料覆蓋：選中幣日的 30m 覆蓋率與缺棒幣日數；各窗口 30m 缺棒（每檔缺棒數、缺口次數、最長缺口）。",
+  "可交易宇宙：各年 ADV 合格的不重複幣數、各月 ADV 合格幣數；每個 trial × 窗口的排程、執行、池子大小分布、排除原因計數（沒有 ATR、E 時沒有 30m 棒、沒有 tick）。",
+  "tick 稽核：有 tick 與沒有 tick 的幣。",
+  "每個 trial × 窗口：掛單數、分年掛單、成交數、分年成交、成交率、OCO 同棒數與比例、不重複下單幣與成交幣數、預定持有期資金費缺漏、掛單距離占開盤價百分比的分布。",
+  "鎖版前條件（無損益）逐項真假與 all_passed。"
+ ],
+ "series_trial_ledger": {
+  "prior_trials_approx_through_h30_v1": 115,
+  "h31_v1_additions": 1,
+  "cumulative_trials_approx": 116,
+  "note": "依指示 +1 記為 116：H30 v1 雖擱置、從未以真實資料開跑，仍計入 115（H29 v3 止 114 = 107 + 5 + 2，再 +1）。113／114 的差異：策略組 7543023540 主張 H29 v3 是收緊、不另計，H29 止為 113，依其算法 H30 為 114、本題為 115。若把 P0 + N1–N6 七組都計入，則為 122（策略組算法 121）。判讀多重檢定時以較保守者看；若策略組認定 H31 屬於 H20 或既有掛單家族，則延續該家族計數。隨機對照、安慰劑、反向書不計入試驗。"
+ },
+ "governance": {
+  "process": "Grok Bot 寫規格與程式並自測 → 貼 Issue #1 → Gemini 只跑 --pool-precheck-only 並紅隊覆核 → 五組（策略組、交易對、開單審核、執行、風險管理）只讀碼、不執行 → 依意見只增不刪補版 → 鎖版前條件全過 → 77 本人核准鎖版 → 鎖版 commit → Gemini 原樣離線開跑 → Grok Bot 審核、五組終審 → 回報 77。",
+  "freeze_rule": "預檢（--pool-precheck-only）任一鎖版前條件未過：H31 v1 不鎖版、不開跑；不准調任何參數（掛單距離、止盈、停損、掛單時間、K、MIN_POOL、穿越單位）、不准放寬 ADV（20M 不得下修）、不准延後 IS 起點或改窗口。只能另提新題目，並把本預檢結果列為事前曝光、計入試驗帳。",
+  "no_post_hoc_tuning": "看到結果之後，不得改任何參數、門檻、對照或子集；鄰居、反向書、分年、分腿、逆選擇分布都只揭露。三個止盈值都要列，不得挑最好的一個。",
+  "lock_requires_77_personal_approval": "鎖版需 77 本人在 1:1 親口核准；Grok Bot、五組或 Gemini 的意見都不代替。",
+  "line_endings": "規格與程式一律 LF；SHA256 以 POSIX 單一結尾 LF 計。",
+  "no_secrets": "不得公開金鑰、config 或私人路徑；程式只接受資料根目錄參數，輸出不含機器路徑。",
+  "no_live": "嚴禁實盤下單、撤單、改資金或風控；本研究任何階段都沒有 live 開關。"
+ },
+ "lock_preconditions": {
+  "pnl_free_from_precheck": {
+   "selected_coin_days_30m_coverage_IS_and_OOS": ">= 0.99",
+   "executed_event_rate_IS_and_OOS": ">= 0.95",
+   "median_pool_IS_and_OOS": ">= 20",
+   "p0_fills_IS_and_OOS": ">= 400",
+   "p0_fills_IS_2023_and_2024": ">= 60 each",
+   "oco_ambiguous_share_of_fills_IS_and_OOS": "<= 0.05",
+   "planned_hold_missing_funding_IS_and_OOS": "<= 1%",
+   "distinct_filled_coins_IS_and_OOS": ">= 20",
+   "tick_unknown_exclusions_IS_and_OOS": "<= 1% of orders placed"
+  },
+  "process": [
+   "Gemini 用鎖定資料跑 --pool-precheck-only，貼出完整 JSON（分段、各段與整檔 SHA256），上列條件全過。",
+   "Gemini 紅隊覆核結論為 CLEAR（或其指出的缺口已以只增不刪的新版補上並重新覆核）。",
+   "五組讀碼完成且沒有阻擋意見（含策略組的查重判斷）。",
+   "規格、程式 SHA256 固定；程式內寫死的規格雜湊等於規格檔。",
+   "77 本人核准鎖版（1:1 親口）。"
+  ],
+  "if_any_fails": "依 governance.freeze_rule 處理：不調參、不放寬 ADV。"
+ },
+ "prior_exposure_disclosure": {
+  "H29_results_seen": "H29 v3（ELIMINATED 5/16）：OOS 2x 淨利 +380.09、IS −7,731.13；OOS 做多 +1,252.95、做空 −872.86；2025 年 +1,262.91、2026 年 −882.82；ADV7 10–20M 組 OOS +883.41、>= 20M 組 −503.32；Top1 BERA；G5 逐事件 p99 2,273.28；G15 安慰劑 A 最佳一次 0.5406 > P0 0.4453。H31 不以 H29 的任何子集為依據。H29 的教訓（同事件多筆要有逐事件對照、安慰劑最佳一次不得高於 P0）已寫進 G5(b) 與 G15。",
+  "H30_precheck_seen": "H30 v1 只做過無損益預檢（Gemini 7560139281）：14/14 鎖版前條件過；IS 92 週、OOS 99 週；池子中位數 IS 44、OOS 43（最小 14／24）；曾符合 ADV7 >= 20M 的幣 233 檔；OOS 選中幣新上市占比 多 78%、空 85%；OOS 做多腿 7 日費率加總中位數 −3.65%。H30 從未計算任何損益。H31 的池子（ADV7 >= 20M）與 H30 同一條規則，所以池子大小相近是已知的。",
+  "H30_prereg_correction": "更正：H30 規格的事前曝光寫『盒子上沒有鎖定資料』，這句不正確。凍結 npz release、vol4h、資金費庫與 H14 CSV 都在 Grok Bot 的盒子上（先前搜尋漏看了工作目錄）。H30 的開發只用了合成資料，沒有讀任何資金費水位；但這句話本身錯了，在此更正。",
+  "H31_inventory_seen": "寫 H31 規格前，Grok Bot 用真實凍結資料做了無損益盤點（見 data_inventory）：30m 覆蓋、缺棒、tick 對齊、每日 ADV 前 8 名的幣與次數。沒有計算任何報酬、成交後走勢或損益，也沒有看任何幣的日內振幅分布。",
+  "H31_runner_real_data_check": "規格與程式定稿後，Grok Bot 在凍結資料上執行過一次 --pool-precheck-only（不含損益），只為確認程式能在真實資料結構上跑完；只看了結束碼、lock_preconditions_pnl_free.all_passed 與輸出檔 SHA256，沒有讀成交數、成交率等細項。輸出檔 SHA256 寫在送審第 1 則。",
+  "H24_to_H28_seen": "H24（7 日報酬反轉）、H25（低波動）、H26（異常成交額，淨利全靠資金費）、H27（資金費結算時點）、H28（新上市衰退做空，2025 好、2026 不行）的結果都看過，皆 ELIMINATED。",
+  "H20_seen": "H20 v3（1H 前高掃盪 SFP 空單）ELIMINATED，結果看過（細節未在本次重讀）。",
+  "FIB_4H_seen": "FIB 4H v3 程式註解裡的掛單深度回測（0.886 −36,550 U、0.94 +49,444 U，29 檔 × 5 年、只做多、高於 EMA60）看過。這是『越深越好』的既有印象；H31 的 P0 掛單距離 0.5 ATR 是寫規格時依『大約一半的日波動』定的，不是依此調整；N3／N4 的 0.35／0.75 ATR 照原計畫。",
+  "general_knowledge": "『日內偏離後回撤』『maker 進場省成本』是市場常見說法（推論、未查證），不是從本資料得出的。"
+ },
+ "interpretation_rules_non_gating": [
+  "H31 測的是執行結構（maker 進場 + 短 maker 止盈）；若 G10、G12 不過，代表價格本身沒有優勢，省下的成本不足以翻正。",
+  "若 G5(a) 過、G5(b) 不過：代表收益來自當天大家同向的日子（市場方向），不是逆偏離本身。",
+  "若成交後第 1–2 根的逆向比例很高、且停損占多數：代表逆選擇主導，不得以『放寬停損』重提而不入試驗帳。",
+  "若反向書明顯較好：代表偏離延續（動能）；不得反向重提而不入試驗帳。",
+  "三個止盈值、分年、分腿只揭露；不得只留某個止盈值、一腿或某些年份。",
+  "G13 beta 部分 > 淨利一半時，即使其他門檻都過也是 ELIMINATED。"
+ ],
+ "chassis_inherited": {
+  "verbatim_from_h26_v1_runner_70aaaf6c": [
+   "sha256_file",
+   "sha256_posix_text",
+   "verify_sha256",
+   "d2s",
+   "rnd",
+   "quantiles",
+   "hold_stats",
+   "profit_factor",
+   "load_candles",
+   "all_entry_days",
+   "load_causal_volume",
+   "load_funding",
+   "notional_open",
+   "funding_between",
+   "equity_stats",
+   "concentration",
+   "dist5",
+   "okx_rounding_diag",
+   "compute_g7",
+   "strip_private"
+  ],
+  "verbatim_from_h29_v3_runner_0727f5c5": [
+   "load_listing_table",
+   "price_net_2x",
+   "group_block",
+   "break_even_slippage",
+   "mature_ew_pairs",
+   "beta_residual_gate",
+   "csv_parts",
+   "write_parts_manifest"
+  ],
+  "new_in_h31": [
+   "load_fine_bars",
+   "load_ticks",
+   "floor_tick",
+   "ceil_tick",
+   "pen_unit",
+   "event_days",
+   "build_pool",
+   "find_fill",
+   "sim_exit",
+   "make_trade",
+   "adverse_moves",
+   "place_and_run",
+   "run_window",
+   "year_of",
+   "price_funding_block",
+   "concurrency",
+   "summarize",
+   "orders_csv_text",
+   "run_random",
+   "run_placebo_a",
+   "placebo_a_gate",
+   "flipped_book",
+   "neighbor_pass",
+   "build_gates",
+   "decide_verdict",
+   "precheck_table",
+   "main"
+  ]
+ },
+ "open_items_before_lock": [
+  "Gemini 預檢：30m 覆蓋、成交率、OCO 同棒比例、tick 缺漏、可交易宇宙是否滿足鎖版前條件。",
+  "Gemini 紅隊（特別是成交模型、同棒規則、隨機對照『另一邊』的處理、安慰劑 A 的口徑）。",
+  "策略組查重：H20 與既有掛單策略（FIB 4H、RETEST24）是否構成同一家族。",
+  "五組讀碼意見。",
+  "77 本人核准。"
+ ],
+ "posting_convention": "Issue #1 分則張貼，每則 < 60k 字元；標頭『[Grok Bot 代 77 轉達｜H31 v1 預先註冊規格]』；不寫任何實盤放行字樣。",
+ "change_log": [
+  "v1（2026-12-10，台北）：首版。依 77 01:37 指示（掛單建倉、短線止盈）提出；01:40 依 77 實盤習慣把止盈定為 P0 1.5%、鄰居 1.0%／2.0%。H30 v1 依 77 指示擱置、不鎖版。"
+ ]
+}
