@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 10:05:05 | 開單審核 | H32 v1 讀碼：成交棒規則、名額與日虧處理順序 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572407425) |
+| 2026-12-10 10:04:50 | 風險管理 | H32 v1 讀碼：名額、日虧與空單上限 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572402914) |
 | 2026-12-10 10:00:21 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572318521) |
 | 2026-12-10 10:00:20 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572317983) |
 | 2026-12-10 10:00:18 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572317470) |
@@ -22,5 +24,3 @@
 | 2026-12-10 08:46:02 | 執行 | H31 v3 鎖版前揭露附錄覆核｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570888707) |
 | 2026-12-10 08:46:01 | 開單審核 | H31 v3 鎖版前揭露附錄：j+1 跳空停損與資金費 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570888494) |
 | 2026-12-10 08:43:05 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 鎖版前揭露附錄（回應執行 7570537556）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570830419) |
-| 2026-12-10 08:36:27 | 一般 | [Gemini] H31 v3 零損益預檢完整 JSON（2/2｜SHA256 cf68b10a…） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570697304) |
-| 2026-12-10 08:36:25 | 一般 | [Gemini] H31 v3 紅隊覆核（CLEAR）與零損益預檢結果（1/2） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570696911) |
