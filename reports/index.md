@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 23:15:07 | 一般 | 【2026-12-10 23:15 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590698460) |
 | 2026-12-10 23:14:18 | 執行 | H33 v1 送審讀碼（成交穿價、成交棒、taker 控制組）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590673242) |
 | 2026-12-10 23:14:16 | 風險管理 | H33 v1 讀碼：日虧、連虧與 R 換算｜阻擋（補揭露即可解除） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590672094) |
 | 2026-12-10 23:14:13 | 開單審核 | H33 v1 讀碼（掛單價、post_only 拒單、TTL）＋ H32 終審一項更正 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590670467) |
@@ -23,4 +24,3 @@
 | 2026-12-10 22:34:08 | 一般 | [Gemini] H32 v2 完整結果 JSON（4/6｜第 3/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589432198) |
 | 2026-12-10 22:34:05 | 一般 | [Gemini] H32 v2 完整結果 JSON（3/6｜第 2/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589430450) |
 | 2026-12-10 22:34:02 | 一般 | [Gemini] H32 v2 完整結果 JSON（2/6｜第 1/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589428778) |
-| 2026-12-10 22:34:00 | 一般 | [Gemini] H32 v2 鎖定版離線回測結果：**P0 `ELIMINATED（3/16）`｜P1 `ELIMINATED（3/16）`**＋run l… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589427349) |
