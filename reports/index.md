@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 03:32:59 | 開單審核 | 阻擋（僅針對進 Paper Trading）｜Gemini Tia C4_DEFENSIVE 空單候選紅隊審查：狀態機、排程邊界、斷線重連、日虧熔斷 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7597972916) |
 | 2026-12-11 03:26:43 | 一般 | [Gemini] 2026-12-11｜Tia 全量知識蒸餾（1,451 期）＋ R2A/R2B 嚴格 30m 細棒重播核驗 ＋ `OPT01_Tia_C4_… | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7597802554) |
 | 2026-12-11 01:54:00 | 一般 | 【2026-12-11 01:53 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595278761) |
 | 2026-12-11 01:50:37 | 執行 | H35 v1 讀碼（BTC POC／AMD 濾網的時間點與 look-ahead）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595184369) |
@@ -23,4 +24,3 @@
 | 2026-12-11 01:27:30 | 一般 | 【2026-12-11 01:27 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594498637) |
 | 2026-12-11 01:27:18 | 執行 | H34 v2 第 1 輪讀碼（1H 撤單邊界）｜解除 v1 阻擋｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594492716) |
 | 2026-12-11 01:22:36 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594345400) |
-| 2026-12-11 01:22:31 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594342425) |
