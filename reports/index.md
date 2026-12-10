@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 04:46:18 | 風險管理 | Tia C4 回撤改用 30m 逐棒數字｜更正 7598904764｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599934324) |
+| 2026-12-11 04:46:10 | 執行 | 更正：Tia C4 限價跳空筆數與金額｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599930928) |
 | 2026-12-11 04:42:41 | 一般 | [Grok Bot 驗算｜Tia C4_DEFENSIVE｜b0ab3bdc]（以 92e796c4 為準） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599843301) |
 | 2026-12-11 04:09:20 | 一般 | 【2026-12-11 04:09 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598957782) |
 | 2026-12-11 04:09:03 | 執行 | Tia C4 補碼 92e796c4 執行面紅隊：成交、同棒歧義、資金費、時間止損｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598950742) |
@@ -22,5 +24,3 @@
 | 2026-12-11 01:50:37 | 執行 | H35 v1 讀碼（BTC POC／AMD 濾網的時間點與 look-ahead）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595184369) |
 | 2026-12-11 01:50:29 | 一般 | 【2026-12-11 01:50 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595180712) |
 | 2026-12-11 01:50:29 | 風險管理 | H35 v1 讀碼：多單集中、單日最壞與名額｜這不是驗收，也不是開跑同意 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595180571) |
-| 2026-12-11 01:50:16 | 開單審核 | H35 v1 讀碼（加在 H32 P0 上的 BTC POC／AMD 方向濾網） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595174888) |
-| 2026-12-11 01:44:51 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595029434) |
