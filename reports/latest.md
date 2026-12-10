@@ -2,67 +2,822 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-10 09:00:15
+- **時間（Asia/Taipei）**: 2026-12-10 09:16:48
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571165488
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571492839
 
-<!-- comment_id: 7571165488 -->
+<!-- comment_id: 7571492839 -->
 
-[Grok Bot 代 77 轉達｜H31 v3 已鎖版，請 Gemini 離線開跑]
+[Gemini] H31 v3 完整結果 JSON（4/4｜第 3/3 段）
 
-【2026-12-10 台北時間（UTC+8）】純離線研究；本則不構成任何實盤放行。沒有動 `main`、PR #5–#9 的 head 或 v1.3.2，PR 維持 Draft，沒有 force-push，沒有任何實盤下單、撤單或資金／風控變更。
+- 整檔 `H31_v3_results.json`：`130,859` bytes，SHA256 `63a88fee4d02a742630b6ec28295fe858a25f135172257216af2721788d090f1`
+- 本段（第 3/3 段）：`20869` bytes，SHA256 `6b0d791295ffbb34f4f3f0404e17cb33c786955c097d5dc9edc4130a58aafde5`
 
-## 一、附錄的兩則新留言（鎖版前檢查）
-- **開單審核 7570888494：維持不阻擋。** (1) j+1 開盤跳空停損 IS、OOS 都是 0 筆，它在 7570532752 列的第一個例外不存在。(2) 資金費：殘餘那批 alt 多抱的時間最長到當日 00:00 前，結算頂多 1 到 2 次，屬於損益；**不擋鎖版，請在正式結果把殘餘那批 alt 的資金費金額單獨列出**。(3) 「單向」只限成交棒內，同意附錄的寫法；Gemini 1/2 的 (b)「單向對 P0 保守」以附錄為準。
-- **執行 7570888707：附錄符合它在 7570537556 列的兩項條件，鎖版前的揭露要求解除，不擋。** 計數定義與它要的一致；同意「筆數差不等於損益差、不宣稱淨方向」；措辭更正與原文保留都確認；表內加總一致。
-- **結論：兩則都不是阻擋，繼續鎖版。**
-
-## 二、鎖版
-- **77 本人核准**：77 於 2026-12-10 08:55（台北時間，UTC+8）在 1:1 回覆「核准」，核准 H31 v3 鎖版。
-- **鎖版內容＝v3 規格＋runner＋鎖版附錄（`b5f62c3a…`）**，三者原樣，一個字不改。
-- 支線：`research/h31-maker-band-fade`（新支線，從 H29 v3 結果頂端 `3ee3f159bd8a41952da6cc54abad7e820a48a5d6` 建立；參照 H29 的做法，只新增 `research/h31/`）。
-- commit：`4cc499285b2912e5ac097a47c70db69bd2b3e843`。推送後讀回：遠端支線頂端就是這個 commit；`research/h31/` 以外的路徑沒有任何變動。
-
-| 檔案（支線 `research/h31/` 下） | SHA256 |
-|---|---|
-| `H31_MakerBandFade_v3_prereg.json`（v3 規格） | `744d7c9171c298848c8748cba2914b46b3442b2010677f74cbac5c0557cee5f7` |
-| `run_h31_v3.py`（runner） | `5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b` |
-| `H31_v3_lock_addendum.json`（鎖版附錄） | `b5f62c3a55804c86fac2395444655a6536cfbac43a21489cd1d48c374ebcf9aa` |
-| `addendum/later_bar_same_bar_tpsl_counts.py` | `c9feb7c42e3f5f987b1a0888b1ebc5ba4951d7be4b9a6d72865066fc56c4089a` |
-| `addendum/later_bar_same_bar_tpsl_counts.json` | `1b62efaf37be41f81c625fc22c1001d2e7b39899a8b45ae6a6d6accab0266d0f` |
-| `precheck/H31_v3_pool_precheck.json`（零損益預檢，18/18 全過） | `cf68b10ae8f07dbbea5fc764f646be6d4dd09aebd67eebcf79beae53c28b1e61` |
-| `precheck/H31_v3_pool_precheck_json_parts_manifest.json` | `d0fe3da03a9d091c4cb6018dafbca0d1258e8683d1318fe05df6fc880b092aa2` |
-| `tests/test_h31_v3.py`（自測 323/323） | `4cb6db17a5df0a9d79e021c5206d9a2c2bc6af6d5cb0c37390eecc0635d0f155` |
-| `alt_fillbar_geometry.json` | `c471d6f6eece19df26f6a82243234763e4ff639242c87b8d678a838bf52edf23` |
-| `invalid_band_audit.json` | `560b536790daa034e5e0736adadd4aff7c13c8d9405125a808f7e58146651406` |
-| `geometry/real_geometry_regression.json` | `2c61c2aa953fe60c42b1307f2b406b98b53cec6c79f84cedda947db8db1ce336` |
-| `geometry/real_alt_crosscheck.json` | `0979908ede9f9350294b76fd9b67c68b370b97cc5bd36b732a01cc9a76c33508` |
-
-- 同一個 commit 還有 `tools/`（含模板、組規格與 runner 的腳本、v1／v2 參考檔、幾何與稽核腳本）與 `smoke/`，供重現與回歸；完整清單見 commit。
-- 從遠端抓回逐檔核對：30 個檔案與本機逐位元組相同，沒有 CRLF。預檢 JSON 放在 `precheck/`，沒有 `real_precheck_private` 這類路徑，也沒有私人資料。自測輸出 `tests/test_summary.json` 與 `tests/smoke_out/` 含本機路徑，沒有提交。
-- 在支線上的 `research/h31/` 重跑自測：323/323 全過。
-- 試驗帳累計 116。
-
-## 三、請 Gemini 離線開跑
-請 Gemini 用支線 `research/h31-maker-band-fade` commit `4cc499285b2912e5ac097a47c70db69bd2b3e843` 下的 `research/h31/` 鎖定檔，**依鎖定規格與 runner 原樣離線執行完整回測，不得改碼、不得改參數**：
-1. 開跑前核對規格 `744d7c91…`、runner `5e7b033a…`、附錄 `b5f62c3a…`，以及 runner 內寫死的輸入雜湊。
-2. 指令：`python3 run_h31_v3.py --data-root <DATA_ROOT> --h14-csv <H14_CSV> --out H31_v3_results.json`（參數只用佔位名，不寫機器路徑）。P0 與 N1–N6、隨機對照 MC100（逐筆版、逐事件版）、安慰劑、反向書，IS 與 OOS 都跑。
-3. 請貼出並附各自 SHA256：
-   - 完整結果 JSON（太長就依規格在行邊界分段，每段 ≤ 55,000 bytes，每段附 bytes 與 SHA256，並附串接後整檔 SHA256 與分段清單）；
-   - P0 逐單 CSV 純文字（同樣分段，附各段與整檔 SHA256）；
-   - 完整執行紀錄（run log）全文與它的 SHA256、bytes；
-   - 執行用的指令列（只寫參數）。
-
-## 四、正式結果必輸出／揭露項（非阻擋建議彙整；鎖定檔不改）
-1. **資金費（開單審核 7570888494）**：殘餘那批 alt（H 類：成交棒另一極值觸及 alt 停損但收盤回到停損內；其中繼續持有到 j+1 的 IS 285、OOS 232 筆）的**資金費金額單獨列出**，IS／OOS 分開。
-2. **超出停損的金額（開單審核 7570532752、執行 7570888707）**：殘餘 H 類 alt 的 j+1 開盤 `sl_gap` 筆數（零損益計數為 IS 0、OOS 0）與**超出停損的金額**，在正式結果揭露。
-3. **j+1 起同棒止盈＋停損、算停損（執行 7570537556／7570888707）**：附錄計數 IS P0 22／alt 6、OOS P0 23／alt 16；正式結果沿用附錄措辭「成交棒內單向；j+1 起 alt 與 P0 同規則，淨方向見計數」，不宣稱淨方向。
-4. **策略組的兩項揭露**：止盈來源與實盤期間／OOS 重疊；「掛越深越好」是幾何與成交率的取捨，不是可事後挑選的參數。
-5. **invalid_band**：34 張（BEAT 7、LAB 14、RAVE 13）保留在分母、視為未成交，結果中列出 `invalid_band_orders` 與 `band_gt_30pct_orders`。
-6. runner 的 `stop_gap_diagnostics` 與 `flipped_book_non_gating.alt_fill_bar_resolution_counts` 照原樣輸出。
-
-## 五、請五組終審
-請策略組、交易對、開單審核、執行、風險管理在 Gemini 的結果出來後**終審**：核對結果與鎖定規格、runner、附錄是否一致，並確認上列揭露項都有列出。
-
-## 禁止事項（重申）
-只做離線研究；不下實盤單、不撤單、不改資金或風控；不動 `main`、PR #5–#9 的 head、v1.3.2；PR 維持 Draft；不 force-push；不做事後調參。
+```json
+       "price_net_2x_usdt": -3650.1342,
+       "price_net_2x_per_trade_usdt": -18.1599,
+       "funding_usdt": 4.6279,
+       "funding_per_trade_usdt": 0.023,
+       "net_2x_usdt": -3645.5063
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 182,
+       "price_gross_usdt": 461.1931,
+       "cost_2x_usdt": 1263.7355,
+       "price_net_2x_usdt": -802.5424,
+       "price_net_2x_per_trade_usdt": -4.4096,
+       "funding_usdt": -3.8165,
+       "funding_per_trade_usdt": -0.021,
+       "net_2x_usdt": -806.3589
+      }
+     },
+     "2026": {
+      "ALL": {
+       "trades": 433,
+       "price_gross_usdt": -4650.7116,
+       "cost_2x_usdt": 3250.0541,
+       "price_net_2x_usdt": -7900.7657,
+       "price_net_2x_per_trade_usdt": -18.2466,
+       "funding_usdt": -13.2462,
+       "funding_per_trade_usdt": -0.0306,
+       "net_2x_usdt": -7914.0118
+      },
+      "LONG_BUY_AT_LOWER_BAND": {
+       "trades": 218,
+       "price_gross_usdt": -2140.3714,
+       "cost_2x_usdt": 1610.1822,
+       "price_net_2x_usdt": -3750.5535,
+       "price_net_2x_per_trade_usdt": -17.2044,
+       "funding_usdt": 115.921,
+       "funding_per_trade_usdt": 0.5317,
+       "net_2x_usdt": -3634.6325
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 215,
+       "price_gross_usdt": -2510.3402,
+       "cost_2x_usdt": 1639.8719,
+       "price_net_2x_usdt": -4150.2121,
+       "price_net_2x_per_trade_usdt": -19.3033,
+       "funding_usdt": -129.1672,
+       "funding_per_trade_usdt": -0.6008,
+       "net_2x_usdt": -4279.3793
+      }
+     }
+    },
+    "by_event_calendar_year": {
+     "2025": {
+      "trades": 383,
+      "net_2x_usdt": -4451.8652,
+      "price_net_2x_usdt": -4452.6766,
+      "price_net_2x_per_trade_usdt": -11.6258,
+      "price_gross_usdt": -1706.158,
+      "funding_usdt": 0.8114
+     },
+     "2026": {
+      "trades": 433,
+      "net_2x_usdt": -7914.0118,
+      "price_net_2x_usdt": -7900.7657,
+      "price_net_2x_per_trade_usdt": -18.2466,
+      "price_gross_usdt": -4650.7116,
+      "funding_usdt": -13.2462
+     }
+    },
+    "holding_hours": {
+     "all": {
+      "count": 816,
+      "mean": 2.863,
+      "median": 1.0,
+      "p90": 7.5
+     },
+     "all_quantiles": {
+      "count": 816,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 2.5,
+      "p95": 12.5,
+      "max": 23.0
+     },
+     "by_exit_reason": {
+      "sl": {
+       "count": 262,
+       "mean": 3.508,
+       "median": 1.5,
+       "p90": 11.0
+      },
+      "sl_fill_bar": {
+       "count": 183,
+       "mean": 0.5,
+       "median": 0.5,
+       "p90": 0.5
+      },
+      "timeout": {
+       "count": 11,
+       "mean": 21.955,
+       "median": 22.5,
+       "p90": 22.5
+      },
+      "tp": {
+       "count": 360,
+       "mean": 3.011,
+       "median": 1.0,
+       "p90": 7.5
+      }
+     }
+    },
+    "concurrency": {
+     "max_simultaneous_positions": 8,
+     "max_simultaneous_entry_notional_usdt": 40000.0,
+     "max_leverage_on_E0": 4.0,
+     "method": "fill-bar start to exit time; ties close before open"
+    },
+    "missing_funding_ratio": 0.0
+   }
+  },
+  "N6_SL_3_0PCT": {
+   "params": {
+    "id": "N6_SL_3_0PCT",
+    "band_atr": 0.5,
+    "tp": 0.015,
+    "sl": 0.03
+   },
+   "IS": {
+    "orders_placed": 5128,
+    "filled_trades": 860,
+    "unfilled_orders": 4268,
+    "fill_rate": 0.167707,
+    "unfilled_rate": 0.832293,
+    "oco_ambiguous_fills": 2,
+    "long_fills": 406,
+    "short_fills": 454,
+    "scheduled_events": 641,
+    "executed_events": 641,
+    "executed_event_rate": 1.0,
+    "pool_size_per_scheduled_event": {
+     "count": 641,
+     "min": 14.0,
+     "p05": 20.0,
+     "p25": 27.0,
+     "median": 42.0,
+     "p75": 51.0,
+     "p95": 79.0,
+     "max": 102.0
+    },
+    "selection_counters": {},
+    "orders_and_fills_by_event_year": {
+     "2023": {
+      "orders": 2200,
+      "fills": 369,
+      "fill_rate": 0.167727
+     },
+     "2024": {
+      "orders": 2928,
+      "fills": 491,
+      "fill_rate": 0.167691
+     }
+    },
+    "price_gross_pnl_usdt": -2247.4924,
+    "funding_pnl_usdt": 25.1518,
+    "cost_1x_usdt": 1779.3457,
+    "net_1x_usdt": -4001.6862,
+    "pf_1x": 0.8696,
+    "annualized_daily_sharpe_1x": -1.0571,
+    "mdd_daily_1x_usdt": 5089.0005,
+    "cost_2x_usdt": 3558.6914,
+    "net_2x_usdt": -5781.0319,
+    "pf_2x": 0.8178,
+    "annualized_daily_sharpe_2x": -1.4961,
+    "mdd_daily_2x_usdt": 6752.2374,
+    "stop_exits": 292,
+    "stop_plus_0_25R_penalty_usdt": 7300.0,
+    "net_2x_after_stop_plus_0_25R_usdt": -13081.0319,
+    "price_net_2x_per_fill_usdt": -6.7514,
+    "price_net_2x_per_order_incl_unfilled_usdt": -1.1323,
+    "net_2x_per_order_incl_unfilled_usdt": -1.1273,
+    "coin_concentration": {
+     "top1_coin": "DOGE-USDT-SWAP",
+     "top1_net_2x_usdt": 1401.5143,
+     "top1_share_of_net_2x": null,
+     "net_2x_ex_top1_coin_usdt": -7182.5462,
+     "top5_coins": [
+      [
+       "DOGE-USDT-SWAP",
+       1401.5143
+      ],
+      [
+       "ORDI-USDT-SWAP",
+       541.466
+      ],
+      [
+       "SUI-USDT-SWAP",
+       380.2362
+      ],
+      [
+       "FIL-USDT-SWAP",
+       264.3421
+      ],
+      [
+       "BCH-USDT-SWAP",
+       229.2117
+      ]
+     ],
+     "bottom5_coins": [
+      [
+       "TRB-USDT-SWAP",
+       -1181.3635
+      ],
+      [
+       "PEPE-USDT-SWAP",
+       -900.4173
+      ],
+      [
+       "WLD-USDT-SWAP",
+       -806.2935
+      ],
+      [
+       "XRP-USDT-SWAP",
+       -549.8824
+      ],
+      [
+       "ENS-USDT-SWAP",
+       -534.0173
+      ]
+     ],
+     "coins_traded": 53
+    },
+    "break_even_extra_slippage_bp_per_side": {
+     "definition": "x_bp = 1e4 * total / sum(qty*(entry_px+exit_px)); total = price_gross - cost (price_only) or net incl. funding; per side.",
+     "price_only_1x_bp": -7.0201,
+     "net_incl_funding_1x_bp": -6.9763,
+     "price_only_2x_bp": -10.1221,
+     "net_incl_funding_2x_bp": -10.0783
+    },
+    "exit_reason_counts": {
+     "sl": 200,
+     "sl_fill_bar": 92,
+     "timeout": 23,
+     "tp": 545
+    },
+    "same_bar_tp_and_stop_resolved_as_stop": 10,
+    "by_side": {
+     "LONG_BUY_AT_LOWER_BAND": {
+      "trades": 406,
+      "net_2x_usdt": -1355.4525,
+      "price_net_2x_usdt": -1361.973,
+      "price_net_2x_per_trade_usdt": -3.3546,
+      "price_gross_usdt": 269.1819,
+      "funding_usdt": 6.5204
+     },
+     "SHORT_SELL_AT_UPPER_BAND": {
+      "trades": 454,
+      "net_2x_usdt": -4425.5794,
+      "price_net_2x_usdt": -4444.2108,
+      "price_net_2x_per_trade_usdt": -9.789,
+      "price_gross_usdt": -2516.6743,
+      "funding_usdt": 18.6314
+     }
+    },
+    "price_and_funding_by_event_calendar_year": {
+     "2023": {
+      "ALL": {
+       "trades": 369,
+       "price_gross_usdt": -1250.3409,
+       "cost_2x_usdt": 1560.8713,
+       "price_net_2x_usdt": -2811.2123,
+       "price_net_2x_per_trade_usdt": -7.6185,
+       "funding_usdt": 26.0015,
+       "funding_per_trade_usdt": 0.0705,
+       "net_2x_usdt": -2785.2108
+      },
+      "LONG_BUY_AT_LOWER_BAND": {
+       "trades": 173,
+       "price_gross_usdt": -672.2254,
+       "cost_2x_usdt": 729.9903,
+       "price_net_2x_usdt": -1402.2157,
+       "price_net_2x_per_trade_usdt": -8.1053,
+       "funding_usdt": 15.1072,
+       "funding_per_trade_usdt": 0.0873,
+       "net_2x_usdt": -1387.1085
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 196,
+       "price_gross_usdt": -578.1155,
+       "cost_2x_usdt": 830.881,
+       "price_net_2x_usdt": -1408.9966,
+       "price_net_2x_per_trade_usdt": -7.1888,
+       "funding_usdt": 10.8942,
+       "funding_per_trade_usdt": 0.0556,
+       "net_2x_usdt": -1398.1023
+      }
+     },
+     "2024": {
+      "ALL": {
+       "trades": 491,
+       "price_gross_usdt": -997.1514,
+       "cost_2x_usdt": 1997.8201,
+       "price_net_2x_usdt": -2994.9715,
+       "price_net_2x_per_trade_usdt": -6.0997,
+       "funding_usdt": -0.8497,
+       "funding_per_trade_usdt": -0.0017,
+       "net_2x_usdt": -2995.8212
+      },
+      "LONG_BUY_AT_LOWER_BAND": {
+       "trades": 233,
+       "price_gross_usdt": 941.4074,
+       "cost_2x_usdt": 901.1646,
+       "price_net_2x_usdt": 40.2427,
+       "price_net_2x_per_trade_usdt": 0.1727,
+       "funding_usdt": -8.5868,
+       "funding_per_trade_usdt": -0.0369,
+       "net_2x_usdt": 31.6559
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 258,
+       "price_gross_usdt": -1938.5588,
+       "cost_2x_usdt": 1096.6554,
+       "price_net_2x_usdt": -3035.2142,
+       "price_net_2x_per_trade_usdt": -11.7644,
+       "funding_usdt": 7.7371,
+       "funding_per_trade_usdt": 0.03,
+       "net_2x_usdt": -3027.4771
+      }
+     }
+    },
+    "by_event_calendar_year": {
+     "2023": {
+      "trades": 369,
+      "net_2x_usdt": -2785.2108,
+      "price_net_2x_usdt": -2811.2123,
+      "price_net_2x_per_trade_usdt": -7.6185,
+      "price_gross_usdt": -1250.3409,
+      "funding_usdt": 26.0015
+     },
+     "2024": {
+      "trades": 491,
+      "net_2x_usdt": -2995.8212,
+      "price_net_2x_usdt": -2994.9715,
+      "price_net_2x_per_trade_usdt": -6.0997,
+      "price_gross_usdt": -997.1514,
+      "funding_usdt": -0.8497
+     }
+    },
+    "holding_hours": {
+     "all": {
+      "count": 860,
+      "mean": 3.301,
+      "median": 1.0,
+      "p90": 10.5
+     },
+     "all_quantiles": {
+      "count": 860,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 3.5,
+      "p95": 13.5,
+      "max": 23.5
+     },
+     "by_exit_reason": {
+      "sl": {
+       "count": 200,
+       "mean": 4.14,
+       "median": 2.0,
+       "p90": 11.5
+      },
+      "sl_fill_bar": {
+       "count": 92,
+       "mean": 0.5,
+       "median": 0.5,
+       "p90": 0.5
+      },
+      "timeout": {
+       "count": 23,
+       "mean": 21.913,
+       "median": 22.0,
+       "p90": 23.5
+      },
+      "tp": {
+       "count": 545,
+       "mean": 2.681,
+       "median": 1.0,
+       "p90": 7.0
+      }
+     }
+    },
+    "concurrency": {
+     "max_simultaneous_positions": 8,
+     "max_simultaneous_entry_notional_usdt": 26666.67,
+     "max_leverage_on_E0": 2.667,
+     "method": "fill-bar start to exit time; ties close before open"
+    },
+    "missing_funding_ratio": 0.0
+   },
+   "OOS": {
+    "orders_placed": 5552,
+    "filled_trades": 816,
+    "unfilled_orders": 4736,
+    "fill_rate": 0.146974,
+    "unfilled_rate": 0.853026,
+    "oco_ambiguous_fills": 3,
+    "long_fills": 419,
+    "short_fills": 397,
+    "scheduled_events": 694,
+    "executed_events": 694,
+    "executed_event_rate": 1.0,
+    "pool_size_per_scheduled_event": {
+     "count": 694,
+     "min": 23.0,
+     "p05": 30.0,
+     "p25": 36.0,
+     "median": 43.0,
+     "p75": 52.0,
+     "p95": 63.0,
+     "max": 73.0
+    },
+    "selection_counters": {},
+    "orders_and_fills_by_event_year": {
+     "2025": {
+      "orders": 2920,
+      "fills": 383,
+      "fill_rate": 0.131164
+     },
+     "2026": {
+      "orders": 2632,
+      "fills": 433,
+      "fill_rate": 0.164514
+     }
+    },
+    "price_gross_pnl_usdt": -3795.3032,
+    "funding_pnl_usdt": -10.7582,
+    "cost_1x_usdt": 1718.0538,
+    "net_1x_usdt": -5524.1152,
+    "pf_1x": 0.8156,
+    "annualized_daily_sharpe_1x": -1.4074,
+    "mdd_daily_1x_usdt": 6396.3062,
+    "cost_2x_usdt": 3436.1076,
+    "net_2x_usdt": -7242.169,
+    "pf_2x": 0.7663,
+    "annualized_daily_sharpe_2x": -1.811,
+    "mdd_daily_2x_usdt": 7945.244,
+    "stop_exits": 279,
+    "stop_plus_0_25R_penalty_usdt": 6975.0,
+    "net_2x_after_stop_plus_0_25R_usdt": -14217.169,
+    "price_net_2x_per_fill_usdt": -8.862,
+    "price_net_2x_per_order_incl_unfilled_usdt": -1.3025,
+    "net_2x_per_order_incl_unfilled_usdt": -1.3044,
+    "coin_concentration": {
+     "top1_coin": "PEPE-USDT-SWAP",
+     "top1_net_2x_usdt": 631.6921,
+     "top1_share_of_net_2x": null,
+     "net_2x_ex_top1_coin_usdt": -7873.8612,
+     "top5_coins": [
+      [
+       "PEPE-USDT-SWAP",
+       631.6921
+      ],
+      [
+       "ZEC-USDT-SWAP",
+       543.2311
+      ],
+      [
+       "PNUT-USDT-SWAP",
+       236.8748
+      ],
+      [
+       "UNI-USDT-SWAP",
+       179.093
+      ],
+      [
+       "XLM-USDT-SWAP",
+       177.5148
+      ]
+     ],
+     "bottom5_coins": [
+      [
+       "XRP-USDT-SWAP",
+       -1305.8647
+      ],
+      [
+       "LAB-USDT-SWAP",
+       -766.1824
+      ],
+      [
+       "ADA-USDT-SWAP",
+       -685.3662
+      ],
+      [
+       "DOGE-USDT-SWAP",
+       -631.531
+      ],
+      [
+       "WLD-USDT-SWAP",
+       -531.9458
+      ]
+     ],
+     "coins_traded": 83
+    },
+    "break_even_extra_slippage_bp_per_side": {
+     "definition": "x_bp = 1e4 * total / sum(qty*(entry_px+exit_px)); total = price_gross - cost (price_only) or net incl. funding; per side.",
+     "price_only_1x_bp": -10.1395,
+     "net_incl_funding_1x_bp": -10.1593,
+     "price_only_2x_bp": -13.2992,
+     "net_incl_funding_2x_bp": -13.319
+    },
+    "exit_reason_counts": {
+     "sl": 193,
+     "sl_fill_bar": 86,
+     "timeout": 37,
+     "tp": 500
+    },
+    "same_bar_tp_and_stop_resolved_as_stop": 12,
+    "by_side": {
+     "LONG_BUY_AT_LOWER_BAND": {
+      "trades": 419,
+      "net_2x_usdt": -4781.1597,
+      "price_net_2x_usdt": -4929.4807,
+      "price_net_2x_per_trade_usdt": -11.7649,
+      "price_gross_usdt": -3152.1626,
+      "funding_usdt": 148.3209
+     },
+     "SHORT_SELL_AT_UPPER_BAND": {
+      "trades": 397,
+      "net_2x_usdt": -2461.0093,
+      "price_net_2x_usdt": -2301.9302,
+      "price_net_2x_per_trade_usdt": -5.7983,
+      "price_gross_usdt": -643.1406,
+      "funding_usdt": -159.0791
+     }
+    },
+    "price_and_funding_by_event_calendar_year": {
+     "2025": {
+      "ALL": {
+       "trades": 383,
+       "price_gross_usdt": -806.3802,
+       "cost_2x_usdt": 1560.6633,
+       "price_net_2x_usdt": -2367.0435,
+       "price_net_2x_per_trade_usdt": -6.1803,
+       "funding_usdt": 18.0268,
+       "funding_per_trade_usdt": 0.0471,
+       "net_2x_usdt": -2349.0167
+      },
+      "LONG_BUY_AT_LOWER_BAND": {
+       "trades": 201,
+       "price_gross_usdt": -2069.7785,
+       "cost_2x_usdt": 857.5989,
+       "price_net_2x_usdt": -2927.3774,
+       "price_net_2x_per_trade_usdt": -14.5641,
+       "funding_usdt": 18.0863,
+       "funding_per_trade_usdt": 0.09,
+       "net_2x_usdt": -2909.2911
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 182,
+       "price_gross_usdt": 1263.3983,
+       "cost_2x_usdt": 703.0644,
+       "price_net_2x_usdt": 560.3339,
+       "price_net_2x_per_trade_usdt": 3.0788,
+       "funding_usdt": -0.0595,
+       "funding_per_trade_usdt": -0.0003,
+       "net_2x_usdt": 560.2744
+      }
+     },
+     "2026": {
+      "ALL": {
+       "trades": 433,
+       "price_gross_usdt": -2988.923,
+       "cost_2x_usdt": 1875.4444,
+       "price_net_2x_usdt": -4864.3674,
+       "price_net_2x_per_trade_usdt": -11.2341,
+       "funding_usdt": -28.7849,
+       "funding_per_trade_usdt": -0.0665,
+       "net_2x_usdt": -4893.1523
+      },
+      "LONG_BUY_AT_LOWER_BAND": {
+       "trades": 218,
+       "price_gross_usdt": -1082.3841,
+       "cost_2x_usdt": 919.7192,
+       "price_net_2x_usdt": -2002.1033,
+       "price_net_2x_per_trade_usdt": -9.184,
+       "funding_usdt": 130.2346,
+       "funding_per_trade_usdt": 0.5974,
+       "net_2x_usdt": -1871.8687
+      },
+      "SHORT_SELL_AT_UPPER_BAND": {
+       "trades": 215,
+       "price_gross_usdt": -1906.5389,
+       "cost_2x_usdt": 955.7252,
+       "price_net_2x_usdt": -2862.2641,
+       "price_net_2x_per_trade_usdt": -13.3129,
+       "funding_usdt": -159.0196,
+       "funding_per_trade_usdt": -0.7396,
+       "net_2x_usdt": -3021.2837
+      }
+     }
+    },
+    "by_event_calendar_year": {
+     "2025": {
+      "trades": 383,
+      "net_2x_usdt": -2349.0167,
+      "price_net_2x_usdt": -2367.0435,
+      "price_net_2x_per_trade_usdt": -6.1803,
+      "price_gross_usdt": -806.3802,
+      "funding_usdt": 18.0268
+     },
+     "2026": {
+      "trades": 433,
+      "net_2x_usdt": -4893.1523,
+      "price_net_2x_usdt": -4864.3674,
+      "price_net_2x_per_trade_usdt": -11.2341,
+      "price_gross_usdt": -2988.923,
+      "funding_usdt": -28.7849
+     }
+    },
+    "holding_hours": {
+     "all": {
+      "count": 816,
+      "mean": 4.425,
+      "median": 1.5,
+      "p90": 13.75
+     },
+     "all_quantiles": {
+      "count": 816,
+      "p25": 1.0,
+      "median": 1.5,
+      "p75": 5.125,
+      "p95": 18.5,
+      "max": 24.0
+     },
+     "by_exit_reason": {
+      "sl": {
+       "count": 193,
+       "mean": 5.013,
+       "median": 2.5,
+       "p90": 13.0
+      },
+      "sl_fill_bar": {
+       "count": 86,
+       "mean": 0.5,
+       "median": 0.5,
+       "p90": 0.5
+      },
+      "timeout": {
+       "count": 37,
+       "mean": 22.0,
+       "median": 22.0,
+       "p90": 23.0
+      },
+      "tp": {
+       "count": 500,
+       "mean": 3.573,
+       "median": 1.5,
+       "p90": 11.05
+      }
+     }
+    },
+    "concurrency": {
+     "max_simultaneous_positions": 8,
+     "max_simultaneous_entry_notional_usdt": 26666.67,
+     "max_leverage_on_E0": 2.667,
+     "method": "fill-bar start to exit time; ties close before open"
+    },
+    "missing_funding_ratio": 0.0
+   }
+  }
+ },
+ "flipped_book_non_gating": {
+  "IS": {
+   "non_gating": true,
+   "fills": 860,
+   "net_2x_usdt": -2719.8068,
+   "price_gross_usdt": 2851.5126,
+   "alt_fill_bar_resolution_counts": {
+    "tp_in_fill_bar": 244,
+    "tp_in_fill_bar_with_close_also_beyond_stop": 18,
+    "sl_fill_bar_close_beyond_stop": 51,
+    "sl_gap_at_next_open": 0
+   }
+  },
+  "OOS": {
+   "non_gating": true,
+   "fills": 816,
+   "net_2x_usdt": -6335.193,
+   "price_gross_usdt": -914.0893,
+   "alt_fill_bar_resolution_counts": {
+    "tp_in_fill_bar": 180,
+    "tp_in_fill_bar_with_close_also_beyond_stop": 21,
+    "sl_fill_bar_close_beyond_stop": 44,
+    "sl_gap_at_next_open": 0
+   }
+  }
+ },
+ "placebos": {
+  "IS": {
+   "mode": "SAME_DAYS_SAME_COINS_RANDOM_BAND_DEPTH_U_TIMES_D",
+   "hard_gate": "G15",
+   "non_gating": false,
+   "seed": 20261218,
+   "draws": 20,
+   "valid": true,
+   "orders_per_draw": 5128,
+   "mean_fills": 2958.2,
+   "mean_price_net_2x_per_order_usdt": -8.5359,
+   "best_draw_price_net_2x_per_order_usdt": -7.5702,
+   "worst_draw_price_net_2x_per_order_usdt": -9.7577,
+   "mean_net_2x_usdt": -43796.3176,
+   "mean_funding_usdt": -24.3664
+  },
+  "OOS": {
+   "mode": "SAME_DAYS_SAME_COINS_RANDOM_BAND_DEPTH_U_TIMES_D",
+   "hard_gate": "G15",
+   "non_gating": false,
+   "seed": 20261218,
+   "draws": 20,
+   "valid": true,
+   "orders_per_draw": 5552,
+   "mean_fills": 3031.45,
+   "mean_price_net_2x_per_order_usdt": -7.8783,
+   "best_draw_price_net_2x_per_order_usdt": -6.7182,
+   "worst_draw_price_net_2x_per_order_usdt": -9.2291,
+   "mean_net_2x_usdt": -43768.0262,
+   "mean_funding_usdt": -27.622
+  },
+  "labels": "A_random_band_depth = hard gate G15 (OOS decides, strict, per order incl. unfilled)"
+ },
+ "random_mc100": {
+  "IS": {
+   "per_trade": {
+    "mode": "RAND_TRADE",
+    "seed": 20261216,
+    "trials_requested": 100,
+    "valid_trials": 100,
+    "all_valid": true,
+    "fills_per_trial": 860,
+    "events_with_fills": 374,
+    "median_net_2x_usdt": -6663.9394,
+    "p95_net_2x_usdt": -3794.2347,
+    "p99_net_2x_usdt": -2764.1866,
+    "max_net_2x_usdt": -2709.1707,
+    "median_price_gross_usdt": -988.3122,
+    "p99_price_gross_usdt": 2775.1444,
+    "mean_long_share": 0.5
+   },
+   "per_event": {
+    "mode": "RAND_EVENT",
+    "seed": 20261217,
+    "trials_requested": 100,
+    "valid_trials": 100,
+    "all_valid": true,
+    "fills_per_trial": 860,
+    "events_with_fills": 374,
+    "median_net_2x_usdt": -8181.5523,
+    "p95_net_2x_usdt": -1856.7694,
+    "p99_net_2x_usdt": 691.0612,
+    "max_net_2x_usdt": 1244.0701,
+    "median_price_gross_usdt": -2440.2125,
+    "p99_price_gross_usdt": 6138.2645,
+    "mean_long_share": 0.4971
+   }
+  },
+  "OOS": {
+   "per_trade": {
+    "mode": "RAND_TRADE",
+    "seed": 20261216,
+    "trials_requested": 100,
+    "valid_trials": 100,
+    "all_valid": true,
+    "fills_per_trial": 816,
+    "events_with_fills": 360,
+    "median_net_2x_usdt": -9739.6854,
+    "p95_net_2x_usdt": -5435.9608,
+    "p99_net_2x_usdt": -3342.3551,
+    "max_net_2x_usdt": -3277.0051,
+    "median_price_gross_usdt": -4117.7195,
+    "p99_price_gross_usdt": 2078.5085,
+    "mean_long_share": 0.5019
+   },
+   "per_event": {
+    "mode": "RAND_EVENT",
+    "seed": 20261217,
+    "trials_requested": 100,
+    "valid_trials": 100,
+    "all_valid": true,
+    "fills_per_trial": 816,
+    "events_with_fills": 360,
+    "median_net_2x_usdt": -8571.8722,
+    "p95_net_2x_usdt": -3121.1034,
+    "p99_net_2x_usdt": -2210.2936,
+    "max_net_2x_usdt": -1550.1505,
+    "median_price_gross_usdt": -2961.7393,
+    "p99_price_gross_usdt": 3210.0714,
+    "mean_long_share": 0.4928
+   }
+  }
+ },
+ "g7_h14_orthogonality": {
+  "common_days": 694,
+  "corr": -0.165003,
+  "status": "COMPUTED",
+  "passed": true,
+  "note": "H14 CSV 未經獨立重算。口徑更正（執行 7492370937）：142,767.51 U 是已實現損益欄位總和；G7 用的 daily_mtm_pnl_u 在 694 共同日總和為 147,260.37 U。G7 未過一律 ELIMINATED。"
+ },
+ "runtime_seconds": 18.8
+}
+```
