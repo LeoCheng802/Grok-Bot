@@ -1,0 +1,227 @@
+PASS IS_fills_equal_json  [860/5128]
+PASS IS_price_gross_funding_match_json  [-6325.7471 42.4461]
+PASS IS_cost_net_match_json  [net2 -12200.7856]
+PASS IS_pf_sharpe_mdd_match_json  [pf 0.7241 sh -2.6474 mdd 12970.29]
+PASS IS_reasons_match_json  [{'timeout': 12, 'tp': 448, 'sl': 227, 'sl_fill_bar': 173}]
+PASS IS_executed_event_rate_100pct  [641/641]
+PASS IS_stop_penalty_match_json  [10000.00]
+PASS IS_breakeven_bp_match_json  [-14.2319]
+PASS IS_per_fill_per_order_match_json  [-14.2363 -2.3875]
+PASS OOS_fills_equal_json  [816/5552]
+PASS OOS_price_gross_funding_match_json  [-6488.8977 -97.7659]
+PASS OOS_cost_net_match_json  [net2 -12214.6161]
+PASS OOS_pf_sharpe_mdd_match_json  [pf 0.7104 sh -2.4934 mdd 12613.68]
+PASS OOS_reasons_match_json  [{'tp': 421, 'sl': 244, 'sl_fill_bar': 134, 'timeout': 17}]
+PASS OOS_executed_event_rate_100pct  [694/694]
+PASS OOS_stop_penalty_match_json  [9450.00]
+PASS OOS_breakeven_bp_match_json  [-14.8569]
+PASS OOS_per_fill_per_order_match_json  [-14.8491 -2.1824]
+PASS gate_G0_IS_NET_TOTAL_GROSS_AND_FILLS  [recomputed=False json=False]
+PASS gate_G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE  [recomputed=False json=False]
+PASS gate_G2_OOS_FILLED_TRADE_COUNT  [recomputed=True json=True]
+PASS gate_G3_OOS_PF_AND_SHARPE  [recomputed=False json=False]
+PASS gate_G4_OOS_DAILY_MDD  [recomputed=False json=False]
+PASS gate_G5_BEAT_RANDOM_DIRECTION_MC100_P99_PER_TRADE_AND_PER_EVENT  [recomputed=False json=False]
+PASS gate_G6_NEIGHBOR_ROBUSTNESS_TP_NEIGHBORS_REQUIRED  [recomputed=False json=False]
+PASS gate_G7_H14_ORTHOGONALITY  [recomputed=True json=True]
+PASS gate_G8_SINGLE_COIN_CONCENTRATION  [recomputed=False json=False]
+PASS gate_G9_OOS_STOP_PLUS_0_25R_STRESS  [recomputed=False json=False]
+PASS gate_G10_IS_AND_OOS_PRICE_GROSS_POSITIVE  [recomputed=False json=False]
+PASS gate_G11_EXECUTED_EVENT_RATE_AND_MIN_IS_YEAR_FILLS  [recomputed=True json=True]
+PASS gate_G12_PRICE_EDGE_AFTER_2X_COST_PER_FILL_AND_PER_ORDER  [recomputed=False json=False]
+PASS gate_G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL  [recomputed=False json=False]
+PASS gate_G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY  [recomputed=False json=False]
+PASS gate_G15_PLACEBO_A_RANDOM_BAND_DEPTH_STRICT  [recomputed=False json=False]
+PASS gates_passed_count  [3]
+PASS verdict_ELIMINATED
+PASS g5_p99_values_in_mc100
+PASS data_valid_funding_missing_le_1pct  [False]
+PASS disclosure5_IS_invalid_band_count_matches_json  [{}]
+PASS disclosure6_IS_stop_gap_diag_matches_csv  [sl_gap 0 sl_fill_bar 173]
+PASS disclosure6_IS_worst_trade_matches_json  [-112.6942]
+PASS disclosure5_OOS_invalid_band_count_matches_json  [{'RAVE-USDT-SWAP': 13, 'LAB-USDT-SWAP': 14, 'BEAT-USDT-SWAP': 7}]
+PASS disclosure6_OOS_stop_gap_diag_matches_csv  [sl_gap 0 sl_fill_bar 134]
+PASS disclosure6_OOS_worst_trade_matches_json  [-158.3821]
+PASS disclosure5_oos_gt30pct_filled_are_3_all_stopped  [[('2025-11-07', 'JELLYJELLY-USDT-SWAP', 'SHORT', 52.97, 'sl_fill_bar'), ('2026-07-08', 'LAB-USDT-SWAP', 'LONG', 44.56, 'sl'), ('2026-08-11', 'BEAT-USDT-SWAP', 'LONG', 30.15, 'sl_fill_bar')]]
+PASS disclosure5_invalid_34_BEAT7_LAB14_RAVE13  [{'RAVE-USDT-SWAP': 13, 'LAB-USDT-SWAP': 14, 'BEAT-USDT-SWAP': 7}]
+PASS disclosure2_alt_sl_gap_next_open_zero
+PASS disclosure3_p0_same_bar_counts_22_23
+PASS disclosure4_tp_values_all_reported_and_n4_not_flipping
+PASS disclosure4_notes_in_json
+PASS hashes_in_json_match_lock
+PASS no_machine_paths_no_live_flag
+{
+ "IS": {
+  "orders": 5128,
+  "n": 860,
+  "pg": -6325.7470734557855,
+  "fu": 42.44609627,
+  "c1": 2958.742319639908,
+  "c2": 5917.484639279816,
+  "net1": -9242.043296825694,
+  "net2": -12200.7856164656,
+  "pf2": 0.7240982801626485,
+  "pf1": 0.7808829331878758,
+  "sharpe2": -2.647430086762859,
+  "mdd2": 12970.289038654422,
+  "stops": 400,
+  "pen": 10000.0,
+  "price_edge_fill": -14.236315945041397,
+  "price_edge_order": -2.387525685010843,
+  "be2_price_bp": -14.231946163426292,
+  "be2_net_bp": -14.182605387139757,
+  "top1": [
+   "DOGE-USDT-SWAP",
+   1342.908402688066
+  ],
+  "coins": 53,
+  "years": {
+   "2023": {
+    "n": 369,
+    "pnet2": -4845.1406805436,
+    "net2": -4806.2952586336005
+   },
+   "2024": {
+    "n": 491,
+    "pnet2": -7398.091032192001,
+    "net2": -7394.490357832001
+   }
+  },
+  "reasons": {
+   "timeout": 12,
+   "tp": 448,
+   "sl": 227,
+   "sl_fill_bar": 173
+  },
+  "long": 406,
+  "by_side": {
+   "LONG": {
+    "n": 406,
+    "net2": -4554.029609961892
+   },
+   "SHORT": {
+    "n": 454,
+    "net2": -7646.75600650371
+   }
+  },
+  "scheduled": 641,
+  "event_days_in_csv": 641
+ },
+ "OOS": {
+  "orders": 5552,
+  "n": 816,
+  "pg": -6488.897673493411,
+  "fu": -97.76585133,
+  "c1": 2813.976310485669,
+  "c2": 5627.952620971338,
+  "net1": -9400.63983530908,
+  "net2": -12214.61614579475,
+  "pf2": 0.7104326659436738,
+  "pf1": 0.7663282860641867,
+  "sharpe2": -2.4934207212027206,
+  "mdd2": 12613.676343009904,
+  "stops": 378,
+  "pen": 9450.0,
+  "price_edge_fill": -14.849081243216602,
+  "price_edge_order": -2.182429808080826,
+  "be2_price_bp": -14.856889546951297,
+  "be2_net_bp": -14.976763641239401,
+  "top1": [
+   "ZEC-USDT-SWAP",
+   752.7543572674043
+  ],
+  "coins": 83,
+  "years": {
+   "2025": {
+    "n": 383,
+    "pnet2": -4817.1804664324445,
+    "net2": -4799.302141042444
+   },
+   "2026": {
+    "n": 433,
+    "pnet2": -7299.669828032305,
+    "net2": -7415.314004752306
+   }
+  },
+  "reasons": {
+   "tp": 421,
+   "sl": 244,
+   "sl_fill_bar": 134,
+   "timeout": 17
+  },
+  "long": 419,
+  "by_side": {
+   "LONG": {
+    "n": 419,
+    "net2": -8177.887546527117
+   },
+   "SHORT": {
+    "n": 397,
+    "net2": -4036.7285992676334
+   }
+  },
+  "scheduled": 694,
+  "event_days_in_csv": 694
+ },
+ "decomposition": {
+  "IS": {
+   "n": 860,
+   "tp": 448,
+   "sl": 400,
+   "sl_in_fill_bar": 173,
+   "timeout": 12,
+   "win_rate_tp": 0.5209302325581395,
+   "loss_rate_sl": 0.46511627906976744,
+   "avg_tp_price_gross": 75.20269241663811,
+   "avg_sl_price_gross": -99.99999999999447,
+   "breakeven_tp_rate_price_only": 0.5707674843386203,
+   "price_gross_per_fill": -7.355519852855565,
+   "cost1x_per_fill": 3.4403980460929167,
+   "cost2x_per_fill": 6.880796092185833,
+   "tp_pg_total": 33690.806202653876,
+   "sl_pg_total": -39999.99999999779,
+   "timeout_pg_total": -16.55327611187305,
+   "cost1x_share_of_net1x_loss": 0.320139413397482,
+   "cost2x_share_of_net2x_loss": 0.4850084925100118
+  },
+  "OOS": {
+   "n": 816,
+   "tp": 421,
+   "sl": 378,
+   "sl_in_fill_bar": 134,
+   "timeout": 17,
+   "win_rate_tp": 0.5159313725490197,
+   "loss_rate_sl": 0.4632352941176471,
+   "avg_tp_price_gross": 75.16388247367124,
+   "avg_sl_price_gross": -100.00000000000237,
+   "breakeven_tp_rate_price_only": 0.5708939456456268,
+   "price_gross_per_fill": -7.952080482222318,
+   "cost1x_per_fill": 3.4485003804971432,
+   "cost2x_per_fill": 6.8970007609942865,
+   "tp_pg_total": 31643.99452141559,
+   "sl_pg_total": -37800.000000000895,
+   "timeout_pg_total": -332.89219490810706,
+   "cost1x_share_of_net1x_loss": 0.29933880669657087,
+   "cost2x_share_of_net2x_loss": 0.46075558607782613
+  }
+ },
+ "gates": {
+  "G0_IS_NET_TOTAL_GROSS_AND_FILLS": false,
+  "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": false,
+  "G2_OOS_FILLED_TRADE_COUNT": true,
+  "G3_OOS_PF_AND_SHARPE": false,
+  "G4_OOS_DAILY_MDD": false,
+  "G5_BEAT_RANDOM_DIRECTION_MC100_P99_PER_TRADE_AND_PER_EVENT": false,
+  "G6_NEIGHBOR_ROBUSTNESS_TP_NEIGHBORS_REQUIRED": false,
+  "G7_H14_ORTHOGONALITY": true,
+  "G8_SINGLE_COIN_CONCENTRATION": false,
+  "G9_OOS_STOP_PLUS_0_25R_STRESS": false,
+  "G10_IS_AND_OOS_PRICE_GROSS_POSITIVE": false,
+  "G11_EXECUTED_EVENT_RATE_AND_MIN_IS_YEAR_FILLS": true,
+  "G12_PRICE_EDGE_AFTER_2X_COST_PER_FILL_AND_PER_ORDER": false,
+  "G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL": false,
+  "G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY": false,
+  "G15_PLACEBO_A_RANDOM_BAND_DEPTH_STRICT": false
+ }
+}
+CHECKS 52 FAILED 0

@@ -1,0 +1,28 @@
+{
+ "file": "H31_v3_results.json",
+ "bytes": 130859,
+ "sha256_of_whole_file": "6038874264d61400b3f4fd197d7bef7d6164c42498963a35ad84f42d64da2054",
+ "max_part_bytes": 55000,
+ "part_count": 3,
+ "parts": [
+  {
+   "part": 1,
+   "bytes": 54999,
+   "lines": 1938,
+   "sha256": "1db7cb614a301d9c7edd8d77b77caab253ead41fe3b479bee89d816296c928e9"
+  },
+  {
+   "part": 2,
+   "bytes": 54991,
+   "lines": 2172,
+   "sha256": "b451c78cb8e1d8e653c9c727f82ab1db865ca649ae8cc73ce3f7243805ecd639"
+  },
+  {
+   "part": 3,
+   "bytes": 20869,
+   "lines": 806,
+   "sha256": "6962f28886a0f91bd49ff5817ce68a2bc94322bb4eb9ccb052b475d55e46a5e6"
+  }
+ ],
+ "rule": "每段只在行邊界切、每段 <= max_part_bytes；依序相接即原檔，相接後的 SHA256 必須等於 sha256_of_whole_file。"
+}

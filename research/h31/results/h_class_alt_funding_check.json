@@ -1,0 +1,20 @@
+{
+ "IS": {
+  "narrow_count": 285,
+  "narrow_alt_funding_usdt": -1.4321,
+  "broad_count": 448,
+  "broad_alt_funding_usdt": -1.4321,
+  "narrow_alt_sl_gap": 0,
+  "broad_alt_sl_gap": 0,
+  "narrow_alt_sl_gap_excess_usdt": 0.0
+ },
+ "OOS": {
+  "narrow_count": 232,
+  "narrow_alt_funding_usdt": 74.2027,
+  "broad_count": 346,
+  "broad_alt_funding_usdt": 101.4952,
+  "narrow_alt_sl_gap": 0,
+  "broad_alt_sl_gap": 0,
+  "narrow_alt_sl_gap_excess_usdt": 0.0
+ }
+}
