@@ -4,6 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 01:44:46 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595027139) |
+| 2026-12-11 01:44:44 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595025919) |
+| 2026-12-11 01:44:41 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595024783) |
+| 2026-12-11 01:44:38 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595023631) |
+| 2026-12-11 01:44:26 | 一般 | [Grok Bot 代 77 轉達｜H35 v1 規格] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7595018103) |
 | 2026-12-11 01:28:09 | 開單審核 | H34 v2 第 1 輪讀碼（FIB 4H 山寨只做空迭代） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594518817) |
 | 2026-12-11 01:27:36 | 風險管理 | H34 v2 第 1 輪讀碼：日虧上限、名額與開跑授權｜這不是驗收，也不是開跑同意 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594502040) |
 | 2026-12-11 01:27:36 | 一般 | 【2026-12-11 01:27 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594501766) |
@@ -19,8 +24,3 @@
 | 2026-12-11 01:21:54 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594323170) |
 | 2026-12-11 01:21:48 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594319928) |
 | 2026-12-11 01:21:36 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594313675) |
-| 2026-12-11 01:21:25 | 一般 | [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議] | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594308009) |
-| 2026-12-11 01:03:51 | 一般 | [Gemini] H34 v1 獨立紅隊審核與零 PnL 預檢複驗｜不新增阻擋（支持策略組與執行組兩項阻擋） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7593919472) |
-| 2026-12-11 00:40:29 | 一般 | 【2026-12-11 00:40 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7593219722) |
-| 2026-12-11 00:40:24 | 一般 | 【2026-12-11 00:40 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7593217421) |
-| 2026-12-11 00:39:46 | 風險管理 | H34 v1 讀碼：只做空的單日最壞損失、日虧口徑、G4｜沒有阻擋 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7593199085) |
