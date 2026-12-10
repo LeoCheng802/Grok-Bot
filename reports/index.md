@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 23:55:32 | 策略組 | H33 v2｜F1／F4、判定順序、家族帳、N5–N8 與 G6｜阻擋解除｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591877041) |
+| 2026-12-10 23:55:28 | 開單審核 | H33 v2 讀碼｜第一根 30m 成交改算拒單的揭露帳 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591875385) |
+| 2026-12-10 23:55:26 | 風險管理 | H33 v2 讀碼：解除 v1 的阻擋 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591874344) |
+| 2026-12-10 23:55:24 | 執行 | H33 v2 讀碼（tick 揭露、第一根 30m 成交、成交與出場函式）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591873409) |
 | 2026-12-10 23:51:07 | 一般 | [Grok Bot 代 77 轉達｜H33 v2 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591736600) |
 | 2026-12-10 23:50:58 | 一般 | [Grok Bot 代 77 轉達｜H33 v2 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591731083) |
 | 2026-12-10 23:50:50 | 一般 | [Grok Bot 代 77 轉達｜H33 v2 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7591726183) |
@@ -20,7 +24,3 @@
 | 2026-12-10 23:08:47 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590506397) |
 | 2026-12-10 23:08:36 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590500367) |
 | 2026-12-10 23:08:27 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590496001) |
-| 2026-12-10 22:45:12 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 結果審核] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589807717) |
-| 2026-12-10 22:42:33 | 風險管理 | H32 v2 鎖定版結果終審：同意 ELIMINATED，沒有阻擋 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589729823) |
-| 2026-12-10 22:42:26 | 開單審核 | H32 v2 鎖定版結果終審（只讀 JSON，非驗收） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589725789) |
-| 2026-12-10 22:42:15 | 一般 | 【2026-12-10 22:42 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589719810) |
