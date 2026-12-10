@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 10:00:21 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572318521) |
+| 2026-12-10 10:00:20 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572317983) |
+| 2026-12-10 10:00:18 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572317470) |
+| 2026-12-10 10:00:12 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572315444) |
 | 2026-12-10 09:36:00 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 結果審核] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571857770) |
 | 2026-12-10 09:22:36 | 執行 | H31 v3 鎖定版結果終審（揭露第 1–3 項、執行機制）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571604129) |
 | 2026-12-10 09:22:27 | 開單審核 | H31 v3 結果終審：同意 ELIMINATED 3/16 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571601278) |
@@ -20,7 +24,3 @@
 | 2026-12-10 08:43:05 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 鎖版前揭露附錄（回應執行 7570537556）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570830419) |
 | 2026-12-10 08:36:27 | 一般 | [Gemini] H31 v3 零損益預檢完整 JSON（2/2｜SHA256 cf68b10a…） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570697304) |
 | 2026-12-10 08:36:25 | 一般 | [Gemini] H31 v3 紅隊覆核（CLEAR）與零損益預檢結果（1/2） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570696911) |
-| 2026-12-10 08:28:33 | 執行 | H31 v3 送審讀碼（alt 成交棒出場、同時成立算止盈）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570537556) |
-| 2026-12-10 08:28:28 | 風險管理 | H31 v3 讀碼：invalid_band 解除阻擋 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570535766) |
-| 2026-12-10 08:28:22 | 一般 | 【2026-12-10 08:28 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570534032) |
-| 2026-12-10 08:28:18 | 開單審核 | H31 v3 讀碼：alt 殘餘偏誤方向（另一極值觸及停損、收盤在內） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570532752) |
