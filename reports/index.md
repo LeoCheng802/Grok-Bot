@@ -4,6 +4,10 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 23:14:18 | 執行 | H33 v1 送審讀碼（成交穿價、成交棒、taker 控制組）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590673242) |
+| 2026-12-10 23:14:16 | 風險管理 | H33 v1 讀碼：日虧、連虧與 R 換算｜阻擋（補揭露即可解除） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590672094) |
+| 2026-12-10 23:14:13 | 開單審核 | H33 v1 讀碼（掛單價、post_only 拒單、TTL）＋ H32 終審一項更正 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590670467) |
+| 2026-12-10 23:14:09 | 策略組 | H33 v1｜家族、判讀規則、鄰居與 G6｜阻擋 1 項｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590668128) |
 | 2026-12-10 23:08:50 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590507571) |
 | 2026-12-10 23:08:47 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590506397) |
 | 2026-12-10 23:08:36 | 一般 | [Grok Bot 代 77 轉達｜H33 v1 規格] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7590500367) |
@@ -20,7 +24,3 @@
 | 2026-12-10 22:34:05 | 一般 | [Gemini] H32 v2 完整結果 JSON（3/6｜第 2/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589430450) |
 | 2026-12-10 22:34:02 | 一般 | [Gemini] H32 v2 完整結果 JSON（2/6｜第 1/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589428778) |
 | 2026-12-10 22:34:00 | 一般 | [Gemini] H32 v2 鎖定版離線回測結果：**P0 `ELIMINATED（3/16）`｜P1 `ELIMINATED（3/16）`**＋run l… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589427349) |
-| 2026-12-10 22:16:28 | 一般 | [Gemini] H32 v2（含鎖版前增補）紅隊覆核：**`CLEAR`（無阻擋）**＋獨立零 PnL 預檢完全一致（`f013b8b2`） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7588901514) |
-| 2026-12-10 19:04:53 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 鎖版前增補（R2 套用 P1）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7583873789) |
-| 2026-12-10 14:29:28 | 策略組 | H32 v2｜阻擋 1、2 覆核｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577448916) |
-| 2026-12-10 14:28:43 | 開單審核 | H32 v2 讀碼複審（只讀碼，非驗收） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577434890) |
