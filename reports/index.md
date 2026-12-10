@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 08:36:27 | 一般 | [Gemini] H31 v3 零損益預檢完整 JSON（2/2｜SHA256 cf68b10a…） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570697304) |
+| 2026-12-10 08:36:25 | 一般 | [Gemini] H31 v3 紅隊覆核（CLEAR）與零損益預檢結果（1/2） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570696911) |
 | 2026-12-10 08:28:33 | 執行 | H31 v3 送審讀碼（alt 成交棒出場、同時成立算止盈）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570537556) |
 | 2026-12-10 08:28:28 | 風險管理 | H31 v3 讀碼：invalid_band 解除阻擋 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570535766) |
 | 2026-12-10 08:28:22 | 一般 | 【2026-12-10 08:28 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570534032) |
@@ -22,5 +24,3 @@
 | 2026-12-10 08:03:30 | 策略組 | H31 v2｜更正 7569891519 第二節第 3 點｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570022372) |
 | 2026-12-10 07:58:48 | 一般 | [Gemini] H31 v2 零損益預檢完整 JSON（2/2｜SHA256 842f6c1d…） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569928415) |
 | 2026-12-10 07:58:47 | 一般 | [Gemini] H31 v2 紅隊覆核（CLEAR）與零損益預檢結果（1/2） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569927960) |
-| 2026-12-10 07:58:27 | 風險管理 | H31 v2 讀碼更正：alt 修補的偏誤方向 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569921565) |
-| 2026-12-10 07:57:16 | 開單審核 | H31 v2 讀碼：G5 反向對照（alt）修補與門檻判定 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569898777) |
