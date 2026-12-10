@@ -64,12 +64,18 @@ P0（帶 20261216–18 三個種子，以 2x 成本為準）：IS 860 筆成交�
 
 | # | 揭露事項 | 核對結果 |
 |---|---|---|
-| 1 | H 類 alt 殘餘資金費（成交棒另一端極值碰到 alt 停損但收盤在停損內、alt 進到 j+1 之後才出場者）：IS 285 筆合計 −1.4321 U、OOS 232 筆 +74.2027 U；含止盈已先成立者：IS 448 筆 −1.4321、OOS 346 筆 +101.4952 | **獨立重算一致**（`results/h_class_alt_funding_check.py`，用鎖定程式的函式與同一份資料；數字見 `h_class_alt_funding_check.json`）。這幾項不在結果 JSON 內，是 Gemini 在報告中另外算的。金額（OOS 最多約 101 U）相對 G5 的差距（P0 與逐事件 p99 差約 10,000 U）可忽略。 |
+| 1 | H 類 alt 殘餘資金費（成交棒另一端極值碰到 alt 停損但收盤在停損內、alt 進到 j+1 之後才出場者）：IS 285 筆合計 −1.4321 U、OOS 232 筆 +74.2027 U；含止盈已先成立者：IS 448 筆 −1.4321、OOS 346 筆 +101.4952 | **獨立重算一致**（`results/h_class_alt_funding_check.py`，用鎖定程式的函式與同一份資料；輸出 `h_class_alt_funding_check.json`，SHA256 `77357a82721dae439eb462006d080a48a36c7e6f4c32877ded1b5ee18dcf7aa3`；腳本 SHA256 `bf660a3ecf86688bcfa2b5ea8f29fb6fc7759d2cccbfd618ec766dbbd8b13030`）。這幾項不在結果 JSON 內，是 Gemini 在報告中另外算的。金額（OOS 最多約 101 U）相對 G5 的差距（P0 與逐事件 p99 差約 10,000 U）可忽略。 |
 | 2 | sl_gap（下一根開盤跳過停損）：IS、OOS 都是 0 筆、0 U | 一致：P0 CSV 無 `sl_gap`；alt 的 `sl_gap_at_next_open` 兩段都是 0；H 類 alt 中 sl_gap 也是 0 筆。 |
 | 3 | 同一根 K 線止盈與止損同時成立、依規則判停損：P0 IS 22／OOS 23；alt 從 j+1 起判停損的筆數 IS P0 22／alt 6、OOS P0 23／alt 16 | P0 的 22、23 與 CSV 重算一致；alt 的 6、16 與鎖版前補充檔 `later_bar_same_bar_tpsl_counts.json` 一致。 |
 | 4 | 策略組兩項揭露：反向對照在成交棒內的殘餘偏差只在成交棒內單向；止盈 1.0／1.5／2.0 三組全部揭露 | `interpretation_notes`、`known_limitations` 有收；`tp_values_all_reported` 三組都列（P0 −12,214.62、N1 −15,802.51、N2 −7,816.02）；N4（更深掛單）也是負 −6,700.17，所以「掛越深越好」不成立。 |
 | 5 | 無效掛單與極端寬度：OOS 無效掛單 34 張（BEAT 7、LAB 14、RAVE 13；IS 0）；OOS 寬度 >30% 的掛單 89 張（IS 3）；P0 實際成交的寬度 >30% 共 3 筆，全部停損（JELLYJELLY 空 52.97%、LAB 多 44.56%、BEAT 多 30.15%），最差單筆 −158.38 U（−1.5838R） | 重算一致：無效掛單的幣別與張數、3 筆成交的寬度與出場、最差單筆 −158.38 都對。 |
 | 6 | `stop_gap_diagnostics`、`alt_fill_bar_resolution_counts` | 與 CSV 重算一致：sl_gap 0、sl_fill_bar IS 173／OOS 134；最差單筆 IS −112.69、OOS −158.38。 |
+
+**補充（回答五組在終審留言中提出的缺口，皆用已歸檔的 CSV 與鎖定程式重算）：**
+- **OOS 最差單筆 −158.38 U（−1.5838R）是資金費造成的。** 2026-04-15 RAVE 空單，成交 00:00、停損 01:00 出場（不是跳空）：價格毛利 −100.00、資金費 **−48.22**、2x 成本 10.16；其餘最差幾筆（SAHARA、AXS 空單）同樣是 −100 加上 −15～−17 U 的資金費。風險管理推論的「多出來約 0.48R 來自資金費」成立。
+- **寬度 >30% 的三筆成交**逐筆為 JELLYJELLY −110.16、LAB −109.95、BEAT −109.84（價格 −100、成本約 10、資金費 0～−0.11），即約 −1.10R，與 Gemini 自述一致。
+- **殘餘 alt 資金費「成交棒內就出場者在 IS 為 0、OOS 為 +27.29」：** 這 114 筆裡實際有資金費的只有 9 筆（AXS 合計 +24.41、BEAT +2.75，其餘不到 0.3 U），合計約 +27 U，相對判定可忽略；為何這 9 筆有資金費我沒有再往下查（推測是成交棒剛好跨過少數幣的結算時點，未驗證）。這是用鎖定程式做的一次性檢查，沒有存成檔。
+- 腳本與輸出：`results/worst_trades_decomposition.py`、`results/worst_trades_decomposition_out.txt`（成本以 maker 2x＝4 bp、taker 2x＝16 bp 重算，IS／OOS 淨利總和與 JSON 逐位相同）。
 
 另外：結果 JSON 內沒有機器路徑，也沒有任何 live 放行旗標；鎖定規格與程式雜湊與鎖版一致。
 

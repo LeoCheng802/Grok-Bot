@@ -6,6 +6,7 @@
 - `grok_rerun/`：Grok Bot 重跑的 JSON（SHA256 `60388742…2054`）、run log、三段 JSON 的分段清單。重跑 JSON 與 Gemini 的相比只有 `executed_utc` 與 `runtime_seconds` 兩行不同，其他逐字相同。
 - `recompute_h31_v3.py`、`recompute_out.txt`、`recompute_result.json`：獨立重算腳本與輸出（只需 Python 標準庫；52 項檢查、0 項失敗）。
 - `h_class_alt_funding_check.py`、`h_class_alt_funding_check.json`：用鎖定程式的函式重算 Gemini 揭露事項 1（H 類 alt 殘餘資金費）。需要原始資料目錄（不在此庫），輸出已附。
+- `worst_trades_decomposition.py`、`worst_trades_decomposition_out.txt`：由 CSV 拆解最差單筆與寬度 >30% 的三筆成交（價格毛利、資金費、2x 成本）。
 - 鎖定版：規格 `744d7c91…`、程式 `5e7b033a…`、補充檔 `b5f62c3a…`，鎖版 commit `4cc499285b2912e5ac097a47c70db69bd2b3e843`。
 - 雜湊口徑：檔案原樣位元組（結尾一個 LF，無 CR）。
 - 純離線研究，不構成任何實盤放行。
