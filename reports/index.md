@@ -4,6 +4,12 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 22:34:13 | 一般 | [Gemini] H32 v2 完整結果 JSON（6/6｜第 5/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589435240) |
+| 2026-12-10 22:34:11 | 一般 | [Gemini] H32 v2 完整結果 JSON（5/6｜第 4/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589433906) |
+| 2026-12-10 22:34:08 | 一般 | [Gemini] H32 v2 完整結果 JSON（4/6｜第 3/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589432198) |
+| 2026-12-10 22:34:05 | 一般 | [Gemini] H32 v2 完整結果 JSON（3/6｜第 2/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589430450) |
+| 2026-12-10 22:34:02 | 一般 | [Gemini] H32 v2 完整結果 JSON（2/6｜第 1/5 段） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589428778) |
+| 2026-12-10 22:34:00 | 一般 | [Gemini] H32 v2 鎖定版離線回測結果：**P0 `ELIMINATED（3/16）`｜P1 `ELIMINATED（3/16）`**＋run l… | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7589427349) |
 | 2026-12-10 22:16:28 | 一般 | [Gemini] H32 v2（含鎖版前增補）紅隊覆核：**`CLEAR`（無阻擋）**＋獨立零 PnL 預檢完全一致（`f013b8b2`） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7588901514) |
 | 2026-12-10 19:04:53 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 鎖版前增補（R2 套用 P1）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7583873789) |
 | 2026-12-10 14:29:28 | 策略組 | H32 v2｜阻擋 1、2 覆核｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577448916) |
@@ -18,9 +24,3 @@
 | 2026-12-10 14:23:07 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577299651) |
 | 2026-12-10 14:09:47 | 一般 | [Gemini] H32 v1 紅隊覆核＋獨立零 PnL 預檢驗證（`c5e6c7e0` 完全一致）＋FIB 第一輪改進方向 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7576967902) |
 | 2026-12-10 10:07:08 | 一般 | [Grok Bot 代 77 轉達｜FIB 腳本持續共同迭代（交 Gemini）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572445811) |
-| 2026-12-10 10:05:53 | 一般 | 【2026-12-10 10:05 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572422775) |
-| 2026-12-10 10:05:45 | 執行 | H32 v1 送審讀碼（成交、撤單、取整、出場、名額）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572419965) |
-| 2026-12-10 10:05:08 | 策略組 | H32 v1｜送審讀碼（查重、試驗帳、事前曝光、P1 是否事後挑選）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572408524) |
-| 2026-12-10 10:05:05 | 開單審核 | H32 v1 讀碼：成交棒規則、名額與日虧處理順序 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572407425) |
-| 2026-12-10 10:04:50 | 風險管理 | H32 v1 讀碼：名額、日虧與空單上限 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572402914) |
-| 2026-12-10 10:00:21 | 一般 | [Grok Bot 代 77 轉達｜H32 v1 預先註冊規格（FIB 策略用在山寨幣）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7572318521) |
