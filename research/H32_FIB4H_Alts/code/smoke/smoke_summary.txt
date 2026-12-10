@@ -1,0 +1,7 @@
+H32 v2 smoke (synthetic data, numbers meaningless)
+clean {'P0_FIB_AS_IS': 'ELIMINATED', 'P1_TREND_FILTER_SHORT_CAP4': 'ELIMINATED'} {'P0_FIB_AS_IS': '3/16', 'P1_TREND_FILTER_SHORT_CAP4': '3/16'}
+planted {'P0_FIB_AS_IS': 'ELIMINATED', 'P1_TREND_FILTER_SHORT_CAP4': 'ELIMINATED'} {'P0_FIB_AS_IS': '13/16', 'P1_TREND_FILTER_SHORT_CAP4': '12/16'}
+dirty {'P0_FIB_AS_IS': 'DATA_INVALID_MISSING_FUNDING_GT_1PCT', 'P1_TREND_FILTER_SHORT_CAP4': 'DATA_INVALID_MISSING_FUNDING_GT_1PCT'} {'P0_FIB_AS_IS': '3/16', 'P1_TREND_FILTER_SHORT_CAP4': '4/16'}
+clean precheck mode POOL_PRECHECK_ONLY_NO_PNL lock_all_passed True
+determinism (clean rerun identical except executed_utc/runtime): True
+v2 keys present: True

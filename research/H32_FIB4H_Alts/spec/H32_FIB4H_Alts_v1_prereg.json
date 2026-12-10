@@ -1,0 +1,238 @@
+{
+ "research_id": "H32_FIB4H_Alts_TrendFilter",
+ "version": "v1",
+ "status": "DRAFT_PREREG_FOR_REVIEW（未鎖版；鎖版須 77 本人在 1:1 核准）",
+ "offline_research_only": true,
+ "requested_by": "77（t139u：「這版結束後看看fib策略用在山寨幣效果好不好」）",
+ "process": "選項 B：Grok Bot 寫規格與 runner；Gemini 紅隊覆核並代跑；五組讀碼。規格交大家審；鎖版前要 Gemini 跑 --pool-precheck-only 且鎖版條件全過，再由 77 在 1:1 核准。",
+ "question": [
+  "Q1（P0）：77 實盤的 FIB 4H v3 規則原樣用在 OKX USDT 永續山寨幣上，扣 2 倍成本後在 OOS 是否有可靠正期望？",
+  "Q2（P1）：事先寫死的趨勢濾網（幣或 BTC 日線處於上漲時不開新空單、處於下跌時不開新多單）加上『同時最多 4 格空單』，是否讓 FIB 成立？背景：77 回報實盤在近期上漲段一直掛空、表現差。"
+ ],
+ "rules_source": {
+  "short": {
+   "file": "FIB_4H_Short_v3_1H_Cancel.py",
+   "sha256": "6f8358590c14f934d04973681fa442b71d4a9bc7104d6c6ddddaf1659774aca1",
+   "note": "Grok Bot 工作機上的唯讀副本（shared-risk 修補工作的原檔）；該工作的 README 記載它與 ZH 上的 FIB_4H_Short_v3.py 內容相同。"
+  },
+  "long": {
+   "file": "FIB_4H_Long_v3.py",
+   "sha256": "c52ea221c70d72ff19b23b568b516eb84d747647a7d7c4249c95054e536cdbe9",
+   "note": "同上，唯讀副本。"
+  },
+  "not_found": "記憶裡提到的 FIB_4H_Short_v3(10).py 與 FIB_4H_Short_v9.py 在工作機與已授權的 repo 都找不到，無法比對；以上兩支是能取得的最完整版本。差異須 77 確認（見 confirm_with_77）。",
+  "runner_fidelity": "runner 的 indicators／signal／價格取整／止盈止損價／1H 撤單判斷，由 tests/test_h32_v1.py 拿腳本原函式（逐字複製，標註來源 SHA256）在合成 K 線上逐根比對。"
+ },
+ "differences_vs_memory": [
+  {
+   "item": "空單進場位",
+   "memory": "v3 只掛 0.618 反彈位",
+   "script": "ENTRY_LEVEL 預設 0.886（註解：0.618 −13,620U、0.94 +63,900U 的歷史回測）",
+   "h32_v1": "P0 用腳本預設 0.886；77 若確認實盤用別的值（環境變數），v2 鎖版前改 P0。"
+  },
+  {
+   "item": "多單 RSI",
+   "memory": "多單鏡像、去掉 RSI",
+   "script": "多單仍有 RSI 55–85 過濾（且 close > EMA60）",
+   "h32_v1": "P0 依腳本保留 RSI 55–85。"
+  },
+  {
+   "item": "名額",
+   "memory": "倉位加掛單 ≤ 12",
+   "script": "每支腳本 MAX_OPEN_TRADES 預設 24（各自一邊）；shared-risk 修補版改成多空合計 12",
+   "h32_v1": "多空合計 12（倉位 + 未成交掛單），依 77 的實盤設定。"
+  },
+  {
+   "item": "日虧上限的『日』",
+   "memory": "每邊 600 U",
+   "script": "原腳本以 UTC 日計已實現價格損益（不含費用）；shared-risk 修補版改台北日",
+   "h32_v1": "依原腳本：每邊各自 600 U、UTC 日。"
+  },
+  {
+   "item": "多空參數不對稱",
+   "memory": "多單鏡像空單",
+   "script": "空：0.886、TP 2%、SL 4%、回看 12、RSI 20–40、有 1H 撤單、無連虧暫停；多：0.618、TP 2.5%、SL 4%、回看 24、RSI 55–85、無 1H 撤單、連虧 3 次停 24 h",
+   "h32_v1": "照腳本，不對稱保留。"
+  }
+ ],
+ "p0_rules_reproduced": {
+  "universe": "凍結 286 檔 OKX USDT 永續中所有幣，排除 base 為 BTC／ETH／XAU（腳本 is_excluded：instId 以 '-' 切開取第一段）。腳本本身掃描所有在市的 USDT 永續；本研究只有凍結資料（見 survivorship）。",
+  "schedule": "每根 4H 開盤 B（UTC 00/04/08/12/16/20）掃描一次；腳本在 4H 收盤後 15 分鐘內送單，回測視為在 B 送單。",
+  "history": "需要 B 之前連續、已收盤的 4H 至少 60 根，最多取 180 根（market/candles limit=181）；B 本身也要存在。另需 B 所在台北日之前 60 個台北日都有日 K（腳本用 OKX 1D，回測以『該台北日有任何 4H 棒』代替）。",
+  "indicators": "EMA60：先取前 60 根收盤平均，之後 ema += (p − ema)×2/61；RSI14：Wilder，用前 14 個變動的平均起算；gain+loss = 0 時 RSI = 50。用的是 B 之前的 n 根收盤（n = 連續根數，上限 180），所以 EMA 起點隨 n 改變，這是腳本原樣。",
+  "short_filter": "最後一根收盤 < EMA60 且 20 ≤ RSI ≤ 40",
+  "long_filter": "最後一根收盤 > EMA60 且 55 ≤ RSI ≤ 85",
+  "swing": "op = B 的開盤價；hi／lo = op 與最近 LOOKBACK 根已收盤 4H 的最高／最低（空 12 根、多 24 根）",
+  "short_price": "raw = round(lo + (hi − lo)×0.886, 4)；須 0.0005 ≤ (raw − op)/op ≤ 0.10；px = Decimal(str(raw)) 往下取整到 tickSz；px ≤ 0 不掛",
+  "long_price": "raw = round(hi − (hi − lo)×0.618, 4)；須 0.0005 ≤ (op − raw)/op ≤ 0.10；px 同上取整",
+  "priority": "同一根 4H：空單依 RSI 由高到低、多單依進場深度 (op − raw)/op 由深到淺",
+  "order": "post_only 限價、附帶 TP／SL 觸發單（觸發價用最新成交價，觸發後市價出場 tpOrdPx = slOrdPx = −1）。空：TP = px×(1 − 0.02)、SL = px×(1 + 0.04)；多：TP = px×(1 + 0.025)、SL = px×(1 − 0.04)；都用 Decimal 計算後往下取整到 tick（腳本 price_targets）。",
+  "ttl": "掛單 48 h 未成交撤單",
+  "cancel_1h_short_only": "每個整點檢查：剛收完的 1H K 收紅（c > o）、h > l 且 (h − c)×5 ≤ (h − l)，就撤掉該幣在此整點之前建立、尚未成交的空單。回測用兩根 30m 合成 1H，缺棒不撤。",
+  "sizing": "每筆風險 150 U：qty = 150 /(px × 0.04)，名目 3,750 U（不按 lotSz 取整）",
+  "limits": "每幣每邊同時最多一筆（掛單或倉位）；倉位 + 未成交掛單多空合計 ≤ 12；每邊每 UTC 日已實現價格虧損達 600 U 後當日不再掛新單；每邊每日新單 ≤ 100；多單連虧 3 筆暫停 24 h（空單關閉）；MAX_TOTAL_RISK 3,600 U 在 12 格下不會觸發。",
+  "btc_filter_in_script": "腳本有可選的 BTC_FILTER（off／10pct／200ma），預設 off；P0 用 off。"
+ },
+ "portfolio_model": {
+  "sweep": "依 4H 開盤 B 時序處理：先釋放 end_ts ≤ B 的名額（成交後出場、未成交的撤單或到期），把已實現價格損益記到出場的 UTC 日（各邊分開）並更新多單連虧狀態；再處理 B 的候選單。",
+  "same_bar_interleave": "實盤是兩支程式各自送單；回測把同一根 B 的空、多候選依各自排序後『空、多交錯』（空先）輪流佔名額。這是假設，列入 confirm_with_77。",
+  "checks_in_order": [
+   "（P1／鄰居）趨勢濾網",
+   "每幣每邊唯一",
+   "多空合計 12 格",
+   "（P1／鄰居）空單同時上限 4",
+   "該邊當日已實現虧損 ≥ 600 U",
+   "該邊當日新單已達 100",
+   "多單連虧暫停中"
+  ],
+  "checks_note": "任何一項不過就跳過這張候選單、換下一張；順序只影響計數器歸類，不影響結果。",
+  "lifecycle_independent": "每張單的成交、撤單、出場只由該幣自己的 30m 路徑決定，與名額無關；名額只決定這張單會不會被掛出。"
+ },
+ "fill_and_exit_model": {
+  "fill": "在 [B, min(B + 48h, 強平時點)) 內第一根 30m 棒穿過掛單價至少 pen = max(1 tick, 1 bp × px) 才算成交（空：high ≥ px + pen；多：low ≤ px − pen），成交價 = px。只碰到不算。（H31 的教訓）",
+  "cancel_before_fill": "空單若在某整點 hb 觸發 1H 撤單，且到 hb 之前都沒成交，就在 hb 撤單；之後的棒不再算成交。",
+  "fill_bar": "成交棒內只用成交之後一定發生的價格：空單用該棒 high 判停損（high ≥ SL）、用 close 判止盈（close ≤ TP，出場價 TP）；多單用 low 判停損、close 判止盈。兩者都成立算停損。停損出場價 = SL。",
+  "later_bars": "下一根起：開盤已越過 SL → 以開盤價出場（sl_gap）；開盤已越過 TP → 以 TP 出場（tp_gap，保守）；棒內同時碰 SL 與 TP → 停損先；只碰其一照價出場。無時間停損。",
+  "window_end": "到強平時點仍持倉 → 以強平時點那根 30m 的開盤價出場（window_end）；資料先結束 → data_end（最多 7 天缺口）。未成交掛單在強平時點撤單。",
+  "costs": "進場 maker：1x 2 bp、2x 4 bp；出場 taker（含滑價）：1x 8 bp、2x 16 bp；以名目計。2x 為準。",
+  "funding": "持倉期間依凍結資金費資料庫逐筆計入（與 H31 底盤相同函式）；缺資料比例 > 1% → DATA_INVALID。",
+  "daily_pnl": "日損益記在出場的 UTC 日（已實現制，不做逐日盯市）；G3／G4／G7／G13 都用這條日序列。"
+ },
+ "trend_filter": {
+  "definition": "日線上漲 = UTC 日收盤 > EMA_n（日線，前 n 天 SMA 起算、alpha = 2/(n+1)）且 > 7 天前收盤；日線下跌 = 收盤 < EMA_n 且 < 7 天前收盤；其餘中性。",
+  "timing": "用 B 之前最後一個『完整 UTC 日』（B 所在 UTC 日的前一天）。",
+  "sources": "COIN：該幣由凍結 4H 合成的 UTC 日線；BTC：H19 公開的 BTC-USDT 1D UTC K 線（h19_btc_eth_1dutc_candles.csv，SHA256 bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14，2022-01-01 → 2026-11-26，共 1,791 列，在 Gemini 的 H19 公開分支 research/h19_btc_eth_pair/data/）。",
+  "rule": "空單：任一指定來源為『上漲』就不掛；多單：任一指定來源為『下跌』就不掛。某來源當天沒有值（例如新幣還不夠 n 天）→ 該來源不擋（事先寫死）。",
+  "short_cap": "P1：空單（掛單 + 倉位）同時最多 4 格，仍受 12 格總名額限制。"
+ },
+ "windows": {
+  "IS": {
+   "entries": "2023-04-01 → 2024-12-31（UTC，含）",
+   "force_close": "2025-01-01 00:00 UTC"
+  },
+  "OOS": {
+   "entries": "2025-01-01 → 2026-11-25（UTC，含）",
+   "force_close": "2026-11-26 00:00 UTC"
+  },
+  "note": "IS／OOS 各自從空倉開始，名額與日虧狀態不跨期。"
+ },
+ "trials": {
+  "primary_books": {
+   "P0_FIB_AS_IS": "腳本規則原樣（無濾網、無空單上限）",
+   "P1_TREND_FILTER_SHORT_CAP4": "P0 + 趨勢濾網（COIN 或 BTC，EMA50、7 天）+ 空單同時 ≤ 4 格"
+  },
+  "neighbors_of_P1_fixed_in_advance": {
+   "N1_COIN_FILTER_ONLY": "只用幣本身的濾網，無空單上限",
+   "N2_BTC_FILTER_ONLY": "只用 BTC 濾網，無空單上限",
+   "N3_COIN_OR_BTC_NO_CAP": "幣或 BTC 濾網，無空單上限",
+   "N4_SHORT_CAP4_ONLY": "只有空單上限 4，無濾網",
+   "N5_P1_EMA20": "P1，EMA 長度 20",
+   "N6_P1_EMA100": "P1，EMA 長度 100"
+  },
+  "side_splits_not_trials": {
+   "P0_SHORT_ONLY": "P0 只做空（12 格全給空單）",
+   "P0_LONG_ONLY": "P0 只做多"
+  },
+  "no_post_hoc": "以上全部事先寫死；不得依結果挑鄰居、改長度、改上限、改閘門。鄰居再好也不取代 P1。"
+ },
+ "gates_per_primary_book": {
+  "G0_IS_NET_TOTAL_GROSS_AND_FILLS": "IS 2x 淨利 > 0、價格毛利 + 資金費 > 0、IS 成交 ≥ 100",
+  "G1_OOS_NET_AND_TOTAL_GROSS_POSITIVE": "OOS 2x 淨利 > 0 且價格毛利 + 資金費 > 0",
+  "G2_OOS_FILLED_TRADE_COUNT": "OOS 成交 ≥ 100",
+  "G3_OOS_PF_AND_SHARPE": "OOS 2x PF ≥ 1.25 且日 Sharpe（年化）≥ 0.8",
+  "G4_OOS_DAILY_MDD": "OOS 2x 日淨值最大回撤 ≤ 3,000 U（20 R）",
+  "G5_BEAT_RANDOM_DIRECTION_MC100_P99_PER_TRADE_AND_PER_EVENT": "OOS 2x 淨利 > 隨機方向 100 次的 p99，逐筆（seed 20261219）與逐事件（同一成交 UTC 日同方向，seed 20261220）都要過",
+  "G6_ROBUSTNESS": "P0：只做空、只做多兩本都要 OOS 2x 淨利 > 0 且 PF ≥ 1.15。P1：N5、N6 都過，且 N1–N4 至少 2 組過（過 = OOS 2x 淨利 > 0 且 PF ≥ 1.15）",
+  "G7_H14_ORTHOGONALITY": "OOS（2025-01-01 → 2026-11-25）日 2x 損益與 H14 日損益（daily_mtm_pnl_u）的相關係數 ≤ 0.35（H31 底盤同一函式）",
+  "G8_SINGLE_COIN_CONCENTRATION": "OOS 淨利 > 0、扣掉最賺的一檔仍 > 0、最賺一檔 ≤ 總淨利 50%",
+  "G9_OOS_STOP_PLUS_0_25R_STRESS": "每筆停損再多虧 0.25 R（37.5 U）後 OOS 2x 淨利仍 > 0",
+  "G10_IS_AND_OOS_PRICE_GROSS_POSITIVE": "IS 與 OOS 價格毛利都 > 0",
+  "G11_EXECUTED_BAR_RATE_AND_MIN_IS_YEAR_FILLS": "IS、OOS 可執行 4H 棒比例（≥ 30 檔可評估）≥ 90%，且 IS 2023、2024 年各 ≥ 60 筆成交",
+  "G12_PRICE_EDGE_AFTER_2X_COST_PER_FILL_AND_PER_ORDER": "IS 與 OOS：2x 價格淨利每筆成交 ≥ 4.5 U（0.03 R）且每張掛單（含未成交）≥ 1.5 U（0.01 R）",
+  "G13_OOS_BETA_RESIDUAL_VS_MATURE_POOL": "OOS 日 2x 損益對成熟幣（2023 前上市）等權池日報酬做 OLS（含截距），beta 成分 = beta × 報酬總和；殘差 = 2x 淨利 − beta 成分須 > 0，且淨利 > 0 時 beta 成分不得 > 淨利一半（H31 底盤同一函式）",
+  "G14_CALENDAR_YEAR_PRICE_SIGN_CONSISTENCY": "按掛單年份：成交 ≥ 30 且 2x 價格淨利 > 0 的年份 ≥ 3，且 IS、OOS 各至少 1 年",
+  "G15_PLACEBO_A_RANDOM_LEVEL_DEPTH_STRICT": "同一批實際掛出的單，把掛單價換成 op + u×(px − op)（u ~ U(0,1)，seed 20261221，20 次），用同樣成交與出場規則；要求 OOS 每張單 2x 價格淨利 > 0、安慰劑平均 < 本書一半、最好的一次 ≤ 本書"
+ },
+ "controls": {
+  "G5_alt_position": "對照部位 = 同一成交價、反方向、用原單那一邊的 TP／SL 百分比；成交棒內只用成交後的價格（對對照部位有利的方向判止盈）。隨機方向就是逐筆或逐事件在原單與對照部位之間抽。",
+  "flipped_book": "全部換成對照部位的結果，只揭露、不判決。",
+  "controls_do_not_rerun_slots": "G5 與 G15 固定使用實際掛出的單，不重跑名額互動。"
+ },
+ "verdict_rule": "每本主書各自判定：16 道閘門全過 → PROVISIONAL_ALL_GATES_PASSED_SURVIVORSHIP_CAP（因倖存者偏誤，上限就是 PROVISIONAL）；任一未過 → ELIMINATED；資金費缺資料 > 1% → DATA_INVALID_MISSING_FUNDING_GT_1PCT。不得用一本救另一本。",
+ "trial_ledger": {
+  "prior_through_h31": 116,
+  "h32_v1_additions": 2,
+  "cumulative": 118,
+  "conservative_counting_neighbors": 124,
+  "strategy_group_counting": "H31 止 115 → 117（保守 123）",
+  "not_counted": "只做空／只做多拆分、隨機對照、安慰劑、翻轉書"
+ },
+ "prior_exposure_disclosure": [
+  "FIB 腳本的參數本身就是作者在重疊歷史上回測調出來的（腳本註解：空單 0.618 −13,620U vs 0.94 +63,900U、多單 0.886 −36,550U vs 0.94 +49,444U、TP／SL 與 RSI 區間的網格），OOS 對這些參數不乾淨；本題只原樣重現，不得再調。",
+  "先前題目 Q23／Q24（Fib 多／空基準）：−48,606 U／−43,606 U。",
+  "R1R2-VS-FIB-OPT-01：Fib 每筆風險 150、2,507 筆、−25,178 U（level 0.886、TP 2%／SL 4%、TTL 48 h）。",
+  "77 的實盤期間與 OOS 重疊，且 77 已知近期上漲段做空表現差——P1 的濾網方向就是由這個觀察來的，等於已看過部分 OOS 結果；這點必須揭露，P1 若通過也只能是 PROVISIONAL。",
+  "趨勢濾網的定義（EMA50、7 天、COIN 或 BTC、空單上限 4）在寫規格前沒有在本資料上跑過任何損益。"
+ ],
+ "overlap_disclosure": {
+  "with_fib_4h_v3_live": "P0 就是實盤規則的重現；差異見 differences_vs_memory 與 known_limitations。",
+  "with_h31": "只共用 maker 成交方法（穿價 max(1 tick, 1 bp)、成交棒只用成交後價格）、凍結的 286 檔資料、資金費資料庫與底盤函式；訊號、出場、名額規則完全不同。H31 已判 ELIMINATED，H32 不沿用其任何參數。"
+ },
+ "survivorship": "研究範圍原本要含已下架合約，但凍結資料只有 2026-11 仍在交易的 286 檔，也沒有 BTC 本身的 30m 資料。倖存者偏誤（對多單有利、對空單不利或相反都可能）無法消除；判定上限 PROVISIONAL。",
+ "data_inputs": {
+  "npz_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
+  "tick_manifest_sha256": "b6b4fde6dc84cc26d72258a38e4b6059ca1fe2fa24bea369f9a792e5e36d71b8",
+  "vol4h_db_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
+  "funding_db_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
+  "h14_csv_sha256": "36da5984510c12d53df6c3c6d6f6f4d11c5c7923912f4b59b4579ec70b78fd07",
+  "btc_1d_csv_sha256": "bd3b42bf473a08dbe50900656c9c9c91a31b401b7ff98eb147d93daa69cb1d14",
+  "okx_specs_sha256_optional": "fa6565506823f72bf999eb146e2e8a28d50713ccc01dafef9ebbbaa5d3037842",
+  "same_release_as": "H23–H31 的凍結 release（286 npz）"
+ },
+ "chassis_inherited": "runner 的共用函式（雜湊、K 線與資金費載入、淨值統計、集中度、G7、G13、上市表、CSV 分段等 30 個）逐字複製自已鎖版的 H31 v3 runner（SHA256 5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b），可用 tools/build_runner_h32_v1.py 重建並比對。",
+ "lock_preconditions_pnl_free": {
+  "run": "Gemini 用 --pool-precheck-only 跑真實資料（不算出場、損益、勝負）",
+  "conditions_each_window": [
+   "掛單存續期 30m 覆蓋率 ≥ 99%",
+   "可執行 4H 棒比例 ≥ 95%",
+   "不受名額限制的 P0 成交 ≥ 400",
+   "成交後 72 h 資金費缺資料 ≤ 1%",
+   "有成交的幣 ≥ 20 檔",
+   "缺 tick 的幣棒 ≤ 1%",
+   "BTC 趨勢值（EMA50 與 EMA100）每天都有"
+  ],
+  "conditions_is": [
+   "IS 2023、2024 年不受名額限制的成交各 ≥ 60"
+  ],
+  "rule": "任一項未過：H32 v1 不鎖版、不開跑、不准調參數，只能另提新題並把預檢列為事前曝光。全過也要 77 本人在 1:1 核准才鎖版。"
+ },
+ "mandatory_outputs": [
+  "每本主書 16 道閘門與輸入值",
+  "所有 trials 的 IS／OOS 摘要（成交、撤單原因、各邊、年份、名額計數、濾網擋單數）",
+  "隨機方向 MC100（逐筆、逐事件）",
+  "安慰劑 A",
+  "翻轉書",
+  "G7、G13 細節",
+  "訊號計數（含 round(·,4) 造成的增減）",
+  "逐單 CSV（P0、P1）與 SHA256、分段",
+  "雜湊（spec、runner、資料、FIB 規則來源）"
+ ],
+ "confirm_with_77": [
+  "實盤空單 ENTRY_LEVEL 是多少？腳本預設 0.886，記憶寫 0.618。",
+  "實盤多單是否還有 RSI 55–85？記憶寫『去掉 RSI』。",
+  "名額是多空合計 12，還是每邊各自上限？",
+  "日虧 600 U 以 UTC 日還是台北日計？",
+  "實盤環境變數有沒有改 TP／SL／TTL／LOOKBACK／RSI 區間／SCAN_INTERVAL？",
+  "FIB_4H_Short_v9.py 與 FIB_4H_Short_v3(10).py 和 v3_1H_Cancel 有什麼差別？哪一支才是現在在跑的？",
+  "帳戶是單向持倉（net）還是雙向（long/short）？同幣同時有多空時實盤怎麼處理？",
+  "同一根 4H 多空兩支程式誰先送單？回測假設空、多交錯。",
+  "1H 撤單是否在 48 h 內『每個整點』都檢查（腳本 review_hourly_orders 原樣如此）？回測照做，代表多數空單會在成交前被撤；若實盤只檢查第一個整點或有其他條件，P0 要在 v2 改。",
+  "round(raw, 4) 對低價幣會讓掛單價失真或訊號消失（預檢有計數）；實盤是否已改成依 tick 取整？"
+ ],
+ "governance": {
+  "lock": "須 77 本人在 1:1 核准",
+  "commit": "鎖版前不 commit、不開支線",
+  "live": "純離線研究；不碰實盤腳本與設定；結果不構成實盤依據"
+ },
+ "known_limitations_ref": "完整清單在 runner 的 KNOWN_LIMITATIONS（會原樣寫進結果 JSON）。"
+}

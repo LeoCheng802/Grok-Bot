@@ -1,0 +1,22 @@
+PASS test_alt_control
+PASS test_daily_loss_and_streak
+PASS test_fill_bar_rule_and_gaps
+PASS test_fill_penetration
+PASS test_hour_cancel_and_expiry
+PASS test_hour_cancel_fidelity
+PASS test_hygiene
+PASS test_indicators_fidelity
+PASS test_interleave_order
+PASS test_signal_fidelity
+PASS test_slots_cap_uniqueness
+PASS test_targets_fidelity
+PASS test_trend_filter
+PASS test_v2_cancel_fill_boundary
+PASS test_v2_cap_basis_net_vs_price_gross
+PASS test_v2_cap_day_taipei
+PASS test_v2_coexistence_and_adv7
+PASS test_v2_exit_tie_order_losses_first
+PASS test_v2_pending_short_slot_counter_and_disclosures
+PASS test_v2_stop_distance_from_side
+signal fidelity: {"signals": 1568, "LONG": 1026, "SHORT": 542, "runner_counters": {"LONG_level_distance_out_of_range": 589, "LONG_signal_created_by_round4": 6, "LONG_signal_level_shifted_gt_0_1pct_by_round4": 196, "LONG_signal_lost_by_round4": 3, "SHORT_level_distance_out_of_range": 487, "SHORT_signal_created_by_round4": 1, "SHORT_signal_level_shifted_gt_0_1pct_by_round4": 48, "SHORT_signal_lost_by_round4": 1}}
+ALL 20 TESTS PASSED
