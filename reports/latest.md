@@ -2,673 +2,561 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-11 01:22:12
+- **時間（Asia/Taipei）**: 2026-12-11 01:22:36
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594332682
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594345400
 
-<!-- comment_id: 7594332682 -->
+<!-- comment_id: 7594345400 -->
 
 [Grok Bot 代 77 轉達｜H34 v2 規格＋迭代協議]
 
-第 7/11 段：自測檔與輸出、smoke 摘要
+第 11/11 段：tools/runner_body.py
 
-### `tests/test_h34_v2.py`（38128 bytes，SHA256 `7b227246b5719709908c045d45237b82be1d73534b380df0471259d4b074ab1e`）
+### `tools/runner_body.py`（41076 bytes，SHA256 `0ccbcbe4ae349d0cade4828e8fc2bcc63aee0a460b2dd00f170bbc6614ef8f4b`）
 
 ```python
-"""H34 v2 self-tests (offline, no network, synthetic data only; no live-script text is embedded).
-1) Verbatim reuse: every function the builder copied is byte-identical (ast source segment) to the locked H32 v2 runner, and every
-   patched function equals the H32 function after exactly the listed substitutions (needs H32_V2_RUNNER; skipped when missing).
-2) Equivalence: with the cancel-boundary flag off, H34's lifecycle / run_book equal H32 v2's; the short-only book equals H32's
-   side-split ("SHORT",) book on hand-built scenarios; longs are never traded.
-3) New rules: boundary-fill modes (False / True / "OPEN_THROUGH") and the OPEN_THROUGH vs INTRABAR class, ADV7 floor, run_random seed map
-   {IS:0, OOS:1, FWD:2}, F1-F8, v2 verdict ladder (screen, fill-rule dependence, DSR, selection, forward), DSR math, best-version
-   selection and improvement rule, G6 time split, forward-release whitelist, trial ledgers (124/130/152/159/177), win-rate walls,
-   spec hash, v1 spec kept verbatim, iteration-protocol numbers.
-4) Hygiene: no placeholders, no private paths, network disabled, precheck has no PnL fields.
-Run: python tests/test_h34_v2.py   (or pytest). Set H32_V2_RUNNER=<path to run_h32_v2.py> for the H32 comparisons."""
-import ast, hashlib, importlib.util, json, math, os, socket, tempfile
-from pathlib import Path
-import numpy as np
-
-ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("h34", ROOT / "run_h34_v2.py")
-R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
-H32_RUNNER = Path(os.environ.get("H32_V2_RUNNER", str(ROOT.parent / "h32_v2" / "run_h32_v2.py")))
-H32 = None
-if H32_RUNNER.is_file():
-    _s32 = importlib.util.spec_from_file_location("h32", H32_RUNNER); H32 = importlib.util.module_from_spec(_s32); _s32.loader.exec_module(H32)
-_sb = importlib.util.spec_from_file_location("bld", ROOT / "tools" / "build_runner_h34_v2.py")
-BLD = importlib.util.module_from_spec(_sb); _sb.loader.exec_module(BLD)
-
-H4 = R.H4_MS; DAY = R.DAY_MS; M30 = R.M30_MS; H1 = R.H1_MS
-B0 = R.WINDOWS["IS"]["start"]
-EMPTY_FUND = {"obs_ts": np.zeros(0, np.int64), "unit_cum": np.zeros(1), "miss_ts": np.zeros(0, np.int64)}
-
-
-def need_h32():
-    if H32 is None:
-        print("   (SKIPPED: H32 v2 runner not found; set H32_V2_RUNNER)")
-    return H32 is not None
+# ---------------------------------------------------------------------------
+# H34: forward data release (only the data identity may change; every rule stays frozen)
+# ---------------------------------------------------------------------------
+def apply_forward_release(path: Optional[Path]) -> Dict[str, Any]:
+    """Forward manifest = JSON {"forward_end_entry_utc": "YYYY-MM-DD", "overrides": {NAME: value}}. Only names in
+    FORWARD_OVERRIDABLE may be set; anything else -> RuntimeError. Without a manifest the FWD window is empty (status
+    NO_FORWARD_DATA_RELEASE). The manifest's SHA256 is recorded in the output."""
+    if path is None:
+        return {"status": "NO_FORWARD_DATA_RELEASE", "window": None}
+    raw = path.read_bytes()
+    m = json.loads(raw.decode("utf-8"))
+    extra = set(m) - {"forward_end_entry_utc", "overrides", "note"}
+    if extra:
+        raise RuntimeError(f"forward release manifest: unknown keys {sorted(extra)}")
+    ov = m.get("overrides", {})
+    bad = sorted(k for k in ov if k not in FORWARD_OVERRIDABLE)
+    if bad:
+        raise RuntimeError(f"forward release manifest may not override {bad}")
+    g = globals()
+    for k, v in ov.items():
+        if isinstance(g[k], int) and not isinstance(v, int):
+            raise RuntimeError(f"forward override {k} must be an integer")
+        if isinstance(g[k], str) and not (isinstance(v, str) and len(v) == 64):
+            raise RuntimeError(f"forward override {k} must be a 64-hex SHA256")
+        g[k] = v
+    y, mo, d = (int(x) for x in str(m["forward_end_entry_utc"]).split("-"))
+    end_entry = _utc_ms(y, mo, d)
+    if end_entry < FWD_START_MS:
+        raise RuntimeError("forward_end_entry_utc is before the forward start 2026-12-11")
+    WINDOWS["FWD"] = {"start": FWD_START_MS, "end_entry": end_entry, "force_close": end_entry + DAY_MS}
+    return {"status": "FORWARD_DATA_RELEASE_APPLIED", "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+            "overrides": {k: ov[k] for k in sorted(ov)}, "window": [d2s(FWD_START_MS), d2s(end_entry)]}
 
 
-# ----------------------------------------------------------------------------- 1) verbatim reuse
-def test_verbatim_and_patched_functions():
-    if not need_h32():
-        return
-    assert BLD.posix_sha(H32_RUNNER.read_bytes()) == R.H32_V2_RUNNER_SHA256 == BLD.H32_SHA
-    s32 = H32_RUNNER.read_text(encoding="utf-8"); s34 = (ROOT / "run_h34_v2.py").read_text(encoding="utf-8")
-    d32 = {n.name: ast.get_source_segment(s32, n) for n in ast.parse(s32).body if isinstance(n, ast.FunctionDef)}
-    d34 = {n.name: ast.get_source_segment(s34, n) for n in ast.parse(s34).body if isinstance(n, ast.FunctionDef)}
-    verbatim = patched = 0
-    for name, text in d32.items():
-        if name in BLD.REPLACED_BY_BODY or name == "_disable_network":
+def study_windows() -> List[str]:
+    return [w for w in ("IS", "OOS", "FWD") if w in WINDOWS]
+
+
+def fill_utc_days(run: Dict[str, Any]) -> int:
+    """Distinct UTC days that contain at least one fill (by the fill bar's UTC day)."""
+    return len({o["fill_bar_ts"] // DAY_MS for o in run["orders"] if o.get("trade")})
+
+
+# ---------------------------------------------------------------------------
+# H34: win-rate walls of the short rule (non-gating; formula, no data)
+# ---------------------------------------------------------------------------
+def win_rate_walls() -> Dict[str, Any]:
+    """Break-even win rate and the win-rate walls of G3 (PF 1.25) and G9 (stop + 0.25 R) for the short rule TP 2 % / SL 4 %.
+    Assumptions: no gap, no funding, exits exactly at TP / SL, 2x cost = maker 0.04 % + taker 0.16 % = 0.20 % of notional,
+    R = 4 % x notional = 150 U (G9 penalty 0.25 R on every stop)."""
+    tp = float(FIB["SHORT"]["tp"]); sl = float(FIB["SHORT"]["sl"])
+    cost = MAKER_SIDE["2x"] + TAKER_SIDE["2x"]
+    win = tp - cost; loss = sl + cost                       # net win / net loss as a fraction of notional
+    be = loss / (win + loss)
+    g3 = G3_MIN_PF * loss / (win + G3_MIN_PF * loss)        # PF = p*win / ((1-p)*loss) >= 1.25
+    pen = 0.25 * sl                                         # extra loss per stop (fraction of notional)
+    g9 = (loss + pen) / (win + loss + pen)                  # expectancy > 0 after the penalty
+    R = RISK_R                                              # fixed risk per trade; notional = R / SL = 3,750 U
+    return {"non_gating": True, "round_trip_cost_2x_pct_of_notional": rnd(100 * cost, 4), "R_usdt": R,
+            "net_win_R": rnd(win / sl, 4), "net_loss_R": rnd(-loss / sl, 4),
+            "break_even_win_rate": rnd(be, 6), "g3_pf_1_25_win_rate_wall": rnd(g3, 6), "g9_stop_plus_0_25R_win_rate_wall": rnd(g9, 6),
+            "assumptions": "零跳空、零資金費、出場剛好在 TP／SL、2x 成本 = maker 0.04% + taker 0.16% = 名目 0.20%；止盈只有停損的一半（TP 2%／SL 4%），所以勝率牆很高。"}
+
+
+# ---------------------------------------------------------------------------
+# H34 forward checks (v1 F1-F4 + v2 F5-F8) and the forward verdict ladder
+# ---------------------------------------------------------------------------
+def forward_halves_pass(run: Optional[Dict[str, Any]]) -> Optional[bool]:
+    """F8 input: the forward fills sorted by fill bar time, split into a first and a second half (first half = floor(n / 2) fills);
+    both halves need net 2x > 0 and PF >= 1.15. None when there is no forward run or < 2 fills."""
+    if run is None:
+        return None
+    tt = [o["trade"] for o in sorted((o for o in run["orders"] if o.get("trade")), key=lambda o: (o["fill_bar_ts"], o["inst_id"]))]
+    if len(tt) < 2:
+        return None
+    h = len(tt) // 2
+    def ok(x):
+        pf = profit_factor([t["net_2x"] for t in x])
+        return sum(t["net_2x"] for t in x) > 0 and pf is not None and pf >= G6_PASS_PF
+    return bool(ok(tt[:h]) and ok(tt[h:]))
+
+
+def forward_checks(fwd: Optional[Dict[str, Any]], rand_fwd: Optional[Dict[str, Any]], rand_fwd_event: Optional[Dict[str, Any]] = None,
+                   book: str = "P1_SHORT_ONLY_TREND_CAP4") -> Dict[str, Any]:
+    """F1 = >= 30 fills AND >= 20 distinct UTC fill days; F2 net 2x > 0 and PF >= 1.15; F3 price net per fill > 0 and above the book's H32
+    benchmark (F3_BENCHMARK_BY_BOOK); F4 beats BOTH random-direction p99 (per trade, per UTC day); v2: F5 forward daily MDD <= 3,000 U (G4);
+    F6 single-coin concentration (G8 rule); F7 net after the stop + 0.25 R penalty > 0 (G9); F8 both halves (by fill time) net > 0 and PF >= 1.15."""
+    if fwd is None:
+        return {"status": "NO_FORWARD_DATA_RELEASE", "forward_trades": 0, "forward_fill_utc_days": 0,
+                "f1_thresholds": {"trades": FWD_MIN_TRADES, "distinct_utc_fill_days": FWD_MIN_FILL_DAYS},
+                "checks": {k: False for k in FORWARD_CHECK_KEYS}}
+    n = fwd["filled_trades"]; days = fwd["_fill_days"]; pf = fwd["_pf2_raw"]; pnf = fwd["_pn_fill_raw"]; net = fwd["_net2_raw"]
+    p99 = (rand_fwd or {}).get("_p99_raw"); p99e = (rand_fwd_event or {}).get("_p99_raw")
+    conc = fwd.get("coin_concentration") or {}
+    top1v = conc.get("top1_net_2x_usdt"); exv = conc.get("net_2x_ex_top1_coin_usdt")
+    chk = {
+        "F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20": n >= FWD_MIN_TRADES and days >= FWD_MIN_FILL_DAYS,
+        "F2_FWD_NET_2X_POSITIVE_AND_PF": net > 0 and pf is not None and pf >= G6_PASS_PF,
+        "F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET": bool(pnf is not None and pnf > 0 and pnf > F3_BENCHMARK_BY_BOOK[book]),
+        "F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT": bool(
+            (rand_fwd or {}).get("all_valid") and (rand_fwd_event or {}).get("all_valid") and p99 is not None and p99e is not None
+            and net > p99 and net > p99e),
+        "F5_FWD_DAILY_MDD_LE_G4": fwd.get("_mdd2_raw") is not None and fwd["_mdd2_raw"] <= G4_MAX_MDD_USDT,
+        "F6_FWD_SINGLE_COIN_CONCENTRATION_G8": bool(net > 0 and top1v is not None and exv is not None and exv > 0 and top1v / net <= 0.50),
+        "F7_FWD_STOP_PLUS_0_25R_STRESS_G9": (net - fwd.get("_pen_raw", 0.0)) > 0,
+        "F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF": bool(fwd.get("_halves_pass")),
+    }
+    assert list(chk) == FORWARD_CHECK_KEYS
+    wins = sum(1 for x in fwd.get("_trade_nets", []) if x > 0)
+    return {"status": "COMPUTED", "forward_trades": n, "forward_fill_utc_days": days,
+            "f1_thresholds": {"trades": FWD_MIN_TRADES, "distinct_utc_fill_days": FWD_MIN_FILL_DAYS},
+            "f3_benchmark_price_net_2x_per_fill_usdt": F3_BENCHMARK_BY_BOOK[book],
+            "win_rate_wilson_95_non_gating": wilson_ci(wins, n),
+            "checks": {k: bool(v) for k, v in chk.items()}}
+
+
+def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> Optional[Dict[str, Any]]:
+    """Wilson 95 % interval of a win rate (non-gating disclosure, 策略組 7593219722)."""
+    if n <= 0:
+        return None
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return {"wins": k, "n": n, "win_rate": rnd(p, 6), "lo": rnd(max(0.0, c - h), 6), "hi": rnd(min(1.0, c + h), 6)}
+
+
+def decide_verdict(gates: Dict[str, bool], data_invalid: bool, fwd: Dict[str, Any], fill_rule_dependent_oos: bool = False,
+                   fill_rule_dependent_fwd: bool = False, selected: bool = True, dsr_ok: bool = True) -> str:
+    """v2 ladder. IS/OOS 16 gates are a SCREEN; only the selected best version enters the forward ladder; cap without forward data =
+    PROVISIONAL_EXPLORATORY."""
+    if data_invalid:
+        return "DATA_INVALID_MISSING_FUNDING_GT_1PCT"
+    if not (len(gates) == 16 and all(gates.values())):
+        return "ELIMINATED_IS_OOS_SCREEN"
+    if fill_rule_dependent_oos:
+        return "SCREEN_FAILED_FILL_RULE_DEPENDENT"
+    if not dsr_ok:
+        return "SCREEN_PASS_DSR_BELOW_0_95_NOT_SELECTED"
+    if not selected:
+        return "SCREEN_PASS_NOT_SELECTED_PROVISIONAL_EXPLORATORY"
+    if not fwd["checks"]["F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20"]:
+        return "PROVISIONAL_EXPLORATORY_FORWARD_F1_NOT_MET"
+    if fill_rule_dependent_fwd:
+        return "FILL_RULE_DEPENDENT_NOT_POSITIVE_EVIDENCE"
+    if all(fwd["checks"].values()):
+        return "PASS_FORWARD_GE_30_SURVIVORSHIP_DISCLOSED"
+    return "ELIMINATED_FORWARD"
+
+
+# ---------------------------------------------------------------------------
+# H34 v2: deflated Sharpe ratio (Bailey & Lopez de Prado 2014) for the best-version rule
+# ---------------------------------------------------------------------------
+_ND = NormalDist()
+
+
+def daily_sharpe_moments(daily_pnl: List[float]) -> Optional[Dict[str, float]]:
+    """Per-day Sharpe (not annualised) of the daily 2x net returns (daily PnL / E0, every UTC day of the window), skew, kurtosis (non-excess)."""
+    r = np.asarray(daily_pnl, dtype=np.float64) / E0
+    if r.size < 3:
+        return None
+    sd = float(np.std(r, ddof=1))
+    if sd <= 0:
+        return None
+    mu = float(np.mean(r)); z = (r - mu) / float(np.std(r, ddof=0))
+    return {"sr": mu / sd, "skew": float(np.mean(z ** 3)), "kurt": float(np.mean(z ** 4)), "T": int(r.size)}
+
+
+def expected_max_sr(sr_var: float, n_trials: int) -> float:
+    """SR0 = sqrt(V) * ((1 - g) * Z^-1(1 - 1/N) + g * Z^-1(1 - 1/(N e)))."""
+    if n_trials < 2 or sr_var <= 0:
+        return 0.0
+    return math.sqrt(sr_var) * ((1 - EULER_GAMMA) * _ND.inv_cdf(1 - 1.0 / n_trials) + EULER_GAMMA * _ND.inv_cdf(1 - 1.0 / (n_trials * math.e)))
+
+
+def deflated_sharpe(m: Optional[Dict[str, float]], sr0: float) -> Optional[float]:
+    if m is None:
+        return None
+    sr = m["sr"]
+    den = 1 - m["skew"] * sr + (m["kurt"] - 1) / 4.0 * sr * sr
+    if den <= 0:
+        return None
+    return float(_ND.cdf((sr - sr0) * math.sqrt(m["T"] - 1) / math.sqrt(den)))
+
+
+def iteration_selection(screen: Dict[str, bool], moments: Dict[str, Optional[Dict[str, float]]], oos_net: Dict[str, float],
+                        n_trials: int, round_of: Dict[str, int], this_round: int) -> Dict[str, Any]:
+    """Best-version rule (frozen): V = sample variance (ddof 1) of the per-day OOS Sharpe across ALL candidate books in this run;
+    N = FIB-family running ledger; eligible = screen passed (all 16 gates incl. G5 / G15, not fill-rule dependent, data valid) AND
+    DSR >= ITER_DSR_MIN; best = max (DSR, OOS net 2x, id). Improvement = the best is a variant first run in this round AND its DSR beats
+    the best eligible earlier-round variant by >= ITER_IMPROVE_MIN_DSR (or no earlier-round variant is eligible)."""
+    srs = [m["sr"] for m in moments.values() if m is not None]
+    V = float(np.var(srs, ddof=1)) if len(srs) >= 2 else 0.0
+    sr0 = expected_max_sr(V, n_trials)
+    dsr = {b: deflated_sharpe(moments[b], sr0) for b in moments}
+    elig = sorted(b for b in moments if screen.get(b) and dsr[b] is not None and dsr[b] >= ITER_DSR_MIN)
+    best = max(elig, key=lambda b: (dsr[b], oos_net[b], b)) if elig else None
+    earlier = [b for b in elig if round_of[b] < this_round]
+    prev_best = max((dsr[b] for b in earlier), default=None)
+    improved = bool(best is not None and round_of[best] == this_round and (prev_best is None or dsr[best] - prev_best >= ITER_IMPROVE_MIN_DSR))
+    ranking = sorted(moments, key=lambda b: (-(dsr[b] if dsr[b] is not None else -1.0), -oos_net[b], b))
+    return {"round": this_round, "n_trials_for_deflation": n_trials, "sr_cross_section_variance": V, "expected_max_sr_sr0": sr0,
+            "dsr_oos_2x": {b: (rnd(dsr[b], 6) if dsr[b] is not None else None) for b in sorted(moments)},
+            "per_day_sharpe_oos_2x": {b: (rnd(moments[b]["sr"], 6) if moments[b] else None) for b in sorted(moments)},
+            "screen_passed": {b: bool(screen.get(b)) for b in sorted(moments)}, "eligible": elig, "best_version": best,
+            "best_dsr": (rnd(dsr[best], 6) if best else None), "earlier_round_best_eligible_dsr": (rnd(prev_best, 6) if prev_best is not None else None),
+            "this_round_improved": improved, "top3_by_dsr_information_only": ranking[:3],
+            "outcome": "BEST_VERSION_SELECTED" if best else "NO_QUALIFIED_VERSION"}
+
+
+# ---------------------------------------------------------------------------
+# H34 v2: non-gating breakdowns
+# ---------------------------------------------------------------------------
+def listing_breakdown(ctx: Dict[str, Any], run: Dict[str, Any]) -> Dict[str, Any]:
+    """Fills, net 2x and PF by NEW (listed >= 2023-01-01) / MATURE and by listing age < 90 days at B (交易對 7593217421)."""
+    lt = ctx["lt"]; first = lt["first_ts"]; new = set(lt["new"]); mature = set(lt["mature"])
+    groups: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for o in run["orders"]:
+        t = o.get("trade")
+        if not t:
             continue
-        assert name in d34, name
-        if name in BLD.PATCHES:
-            t = text
-            for old, new in BLD.PATCHES[name]:
-                assert t.count(old) == 1, (name, old[:50])
-                t = t.replace(old, new)
-            assert d34[name] == t, name; patched += 1
-        else:
-            assert d34[name] == text, name; verbatim += 1
-    assert (verbatim, patched) == (61, 8)
-    new_names = set(d34) - set(d32)
-    assert {"apply_forward_release", "study_windows", "fill_utc_days", "win_rate_walls", "forward_checks", "trial_ledger",
-            "g6_p0_pass", "g6_p1_pass", "forward_halves_pass", "wilson_ci", "daily_sharpe_moments", "expected_max_sr", "deflated_sharpe",
-            "iteration_selection", "listing_breakdown", "boundary_breakdown", "g6_time_split", "iteration_protocol_summary", "alt_level_precheck"} <= new_names
+        k = o["inst_id"]
+        groups["NEW" if k in new else ("MATURE" if k in mature else "UNCLASSIFIED")].append(t)
+        if k in first:
+            groups["AGE_LT_90D" if o["B"] - first[k] < NEW_LISTING_YOUNG_DAYS * DAY_MS else "AGE_GE_90D"].append(t)
+    return {"non_gating": True, **{g: block_with_pf(groups.get(g, [])) for g in ("NEW", "MATURE", "UNCLASSIFIED", "AGE_LT_90D", "AGE_GE_90D")}}
 
 
-def test_constants_equal_h32():
-    if not need_h32():
-        return
-    for k in ("FIB", "RISK_R", "MAKER_SIDE", "TAKER_SIDE", "PEN_MIN_BP", "ORDER_TTL_MS", "DAILY_LOSS_LIMIT_USDT", "MAX_NEW_ENTRIES_PER_DAY",
-              "MAX_SLOTS_TOTAL", "TREND_EMA_D1", "TREND_LOOKBACK_D1", "SHORT_CAP_P1", "MC_TRIALS", "MC_TRADE_SEED", "MC_EVENT_SEED",
-              "PLACEBO_DRAWS", "PLACEBO_SEED", "MIN_FILLS_IS", "MIN_FILLS_OOS", "MIN_IS_YEAR_FILLS", "MIN_PER_FILL_EDGE_USDT",
-              "MIN_PER_ORDER_EDGE_USDT", "G14_MIN_YEAR_TRADES", "G14_MIN_POSITIVE_YEARS", "G6_PASS_PF", "G3_MIN_PF", "G3_MIN_SHARPE",
-              "G4_MAX_MDD_USDT", "G11_MIN_EXECUTED_RATE", "LEVEL_DIST_MIN", "LEVEL_DIST_MAX", "EMA_LEN_4H", "RSI_LEN", "GATE_KEYS",
-              "EXPECTED_NPZ_MANIFEST_SHA256", "EXPECTED_VOL4H_DB_SHA256", "EXPECTED_FUNDING_DB_SHA256", "EXPECTED_H14_CSV_SHA256",
-              "EXPECTED_TICK_MANIFEST_SHA256", "EXPECTED_BTC_1D_CSV_SHA256", "EXPECTED_NEW_LISTING_TABLE_SHA256"):
-        assert getattr(R, k) == getattr(H32, k), k
-    assert H32.WINDOWS["IS"] == R.WINDOWS["IS"] and H32.WINDOWS["OOS"] == R.WINDOWS["OOS"]
-    assert R.FIB["SHORT"]["entry_level"] == "0.886" and R.FIB["SHORT"]["cancel_1h"] is True and R.FIB["SHORT"]["loss_streak"] == 0
-    assert R.BASE["sides"] == ("SHORT",) and all(t["sides"] == ("SHORT",) for t in R.TRIALS + R.DISCLOSURE_BOOKS + R.V2_DISCLOSURE_BOOKS)
+def boundary_breakdown(primary: Dict[str, Any], all_run: Dict[str, Any], open_run: Dict[str, Any], primary_raw: Dict[str, Any],
+                       all_raw: Dict[str, Any], open_raw: Dict[str, Any]) -> Dict[str, Any]:
+    """執行 7593197907 解除條件 1 / 2: counts by class in the primary book (cancelled), fills / net by class in the ALL book, the
+    OPEN_THROUGH-only book, and the fill-rule-dependence flag (primary net > 0 and ALL-boundary book net <= 0)."""
+    canc = defaultdict(int)
+    for o in primary["orders"]:
+        if o.get("boundary_class") and not o.get("trade"):
+            canc[o["boundary_class"]] += 1
+    cls: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for o in all_run["orders"]:
+        if o.get("trade") and o.get("boundary_class"):
+            cls[o["boundary_class"]].append(o["trade"])
+    dep = bool(primary_raw["_net2_raw"] > 0 and all_raw["_net2_raw"] <= 0)
+    return {"non_gating_except_fill_rule_dependence": True,
+            "primary_boundary_orders_cancelled_by_class": {"OPEN_THROUGH": canc.get("OPEN_THROUGH", 0), "INTRABAR": canc.get("INTRABAR", 0)},
+            "all_boundary_book_boundary_fills_by_class": {c: block_with_pf(cls.get(c, [])) for c in ("OPEN_THROUGH", "INTRABAR")},
+            "primary": {"fills": primary_raw["filled_trades"], "net_2x_usdt": primary_raw["net_2x_usdt"], "pf_2x": primary_raw["pf_2x"]},
+            "all_boundary_fills_book": {"fills": all_raw["filled_trades"], "net_2x_usdt": all_raw["net_2x_usdt"], "pf_2x": all_raw["pf_2x"]},
+            "open_through_only_book": {"fills": open_raw["filled_trades"], "net_2x_usdt": open_raw["net_2x_usdt"], "pf_2x": open_raw["pf_2x"]},
+            "fill_rule_dependent": dep,
+            "rule": "主書淨額 > 0 但 ALL 邊界成交帳淨額 ≤ 0 → FILL_RULE_DEPENDENT：結論寫『成交規則依賴』，不得當正面證據，也不得被選為最佳版本；前向同規則。"}
 
 
-# ----------------------------------------------------------------------------- 2) hand-built scenarios
-def flat_fine(p=100.0, days=6, start=None):
-    start = B0 - DAY if start is None else start
-    n = days * 48; ts = start + np.arange(n, dtype=np.int64) * M30
-    return {"ts": ts, "o": np.full(n, p), "h": np.full(n, p), "l": np.full(n, p), "c": np.full(n, p)}
+def trial_ledger() -> Dict[str, Any]:
+    """v2 ledgers (策略組 option A): P0 is H32's already-counted reproduction, so the MAIN ledger no longer adds it as an H34 trial;
+    every CONSERVATIVE ledger keeps the v1 count (ledgers never shrink). Every new variant adds +1 to every ledger."""
+    v2_add = len(NEW_VARIANTS_ROUND_1)                                          # round-1 new variants (V1, V2, V3)
+    h34_books = len(TRIALS)                                                     # v1's 8 (incl. P0) + new variants = cumulative H34 books
+    main_ = PRIOR_MAIN_THROUGH_H33 + (H34_PRIMARY_ADDITIONS - len(BASELINE_BOOKS)) + v2_add
+    topic_cons = PRIOR_MAIN_THROUGH_H33 + H34_PRIMARY_ADDITIONS + H34_V1_NEIGHBORS + v2_add
+    all_cons = H33_CONSERVATIVE_LEDGER + H32_NEIGHBORS + H34_PRIMARY_ADDITIONS + H34_V1_NEIGHBORS + v2_add
+    fib_strict = H32_FIB_FAMILY_LOWER_BOUND + h34_books
+    fib_running = H33_FIB_INFORMED_LEDGER + h34_books
+    return {"prior_main_through_h33": PRIOR_MAIN_THROUGH_H33, "h34_v1_primary": H34_PRIMARY_ADDITIONS, "h34_v1_neighbors": H34_V1_NEIGHBORS,
+            "p0_known_baseline_not_a_new_trial_in_main": list(BASELINE_BOOKS),
+            "h34_v2_round1_variants": v2_add, "h34_cumulative_books_incl_p0": h34_books, "h34_candidate_books_run_this_round": len(CANDIDATE_BOOKS),
+            "h34_trial_cap": ITER_H34_TRIAL_CAP,
+            "main_cumulative": main_, "topic_conservative_h34": topic_cons,
+            "all_cumulative_conservative_quotable": all_cons,
+            "fib_family_lower_bound_strict": fib_strict, "fib_family_running_informed_incl_h33": fib_running,
+            "dsr_deflation_n_trials": fib_running,
+            "formulas": {"main": f"{PRIOR_MAIN_THROUGH_H33} + 1 (v1 P1; P0 = H32 baseline, not a new trial) + {v2_add} (v2 V1, V2, V3)",
+                         "topic_conservative_h34": f"{PRIOR_MAIN_THROUGH_H33} + {H34_PRIMARY_ADDITIONS} (v1 P0, P1; P0 kept, never subtract) + {H34_V1_NEIGHBORS} (v1 N1-N6) + {v2_add}",
+                         "all_cumulative_conservative_quotable": f"{H33_CONSERVATIVE_LEDGER} (H33 conservative) + {H32_NEIGHBORS} (H32 N1-N6) + {H34_PRIMARY_ADDITIONS} + {H34_V1_NEIGHBORS} + {v2_add}",
+                         "fib_family_strict": f"{H32_FIB_FAMILY_LOWER_BOUND} (H32 R3) + {h34_books} (all H34 books incl. P0)",
+                         "fib_family_running": f"{H33_FIB_INFORMED_LEDGER} (H33) + {h34_books}"},
+            "v1_reference": {"main": 122, "topic_conservative": 128, "all_cumulative_conservative": 150, "fib_strict": 157, "fib_running": 175},
+            "naming": "主帳 = 只算新試驗；本題保守帳 = 只算 H34 題目（內部用，不對外引用）；對外保守帳 = 全累計保守帳（H32、H33、H34 全部鄰居都算，對外只引用這個）；FIB 家族帳分嚴格下限與續算，DSR 的 N 用續算（最大）。",
+            "note": "v2 起依迭代協議：每個新版本或變體在主帳、本題保守帳、對外保守帳、FIB 家族帳各 +1。P0 依方案 A 不是新試驗（主帳不加），但保守帳不扣。"}
 
 
-def setbar(f, t, o=None, h=None, l=None, c=None):
-    k = int(np.searchsorted(f["ts"], t))
-    assert f["ts"][k] == t
-    for key, v in (("o", o), ("h", h), ("l", l), ("c", c)):
-        if v is not None:
-            f[key][k] = v
-
-
-def lc(mod, f, side, px, hflags=None, fc=None, tick=0.01, **kw):
-    return mod.lifecycle({"X": f}, {"X": tick}, {"X": EMPTY_FUND}, hflags or {}, "X", side, px, B0,
-                         fc if fc is not None else mod.WINDOWS["IS"]["force_close"], True, True, **kw)
-
-
-def book_ctx(fines, cands_by_bar, trends=None):
-    return {"signals": {"IS": cands_by_bar}, "signals_meta": {"IS": {"evaluable_by_bar": {}}},
-            "fine": fines, "ticks": {k: 0.01 for k in fines}, "funding": {k: EMPTY_FUND for k in fines},
-            "hflags": {k: {} for k in fines}, "trends": trends or {50: {"BTC": {}, "COIN": {}}}, "cache": {}, "lt": {"day_turnover": {}}}
-
-
-def cand(inst, side, B, px, rsi=30.0, depth=0.01):
-    return {"B": B, "inst_id": inst, "side": side, "px": px, "op": 100.0, "hi": 0, "lo": 0, "rsi": rsi, "depth": depth, "n_hist": 180}
-
-
-def strip(o):
-    return json.dumps(o, sort_keys=True, default=lambda x: x.tolist() if hasattr(x, "tolist") else str(x))
-
-
-def untag(o):
-    """Drop the v2-only "boundary_class" tag (H32 has no such key) before comparing with H32."""
-    if isinstance(o, list):
-        return [untag(x) for x in o]
-    return {k: v for k, v in o.items() if k != "boundary_class"}
-
-
-def scenario_fines():
+# ---------------------------------------------------------------------------
+# H34 v2: G6 rules
+# ---------------------------------------------------------------------------
+def g6_time_split(oos_run: Dict[str, Any]) -> Dict[str, Any]:
+    """v2 G6 (策略組 7593219722): the book's OWN OOS split by order year, 2025 and 2026 each need net 2x > 0 and PF >= 1.15
+    (no neighbour can rescue the book)."""
+    by: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for o in oos_run["orders"]:
+        if o.get("trade"):
+            by[year_of(o["B"])].append(o["trade"])
     out = {}
-    f = flat_fine(); setbar(f, B0 + 2 * M30, h=101.5); out["fill2h"] = (f, "SHORT", 101.0, {B0: True})
-    f = flat_fine(); setbar(f, B0 + M30, h=101.5); out["fill_in_1h"] = (f, "SHORT", 101.0, {B0: True})
-    f = flat_fine(); setbar(f, B0, h=105.1, c=100.0); out["sl_fill_bar"] = (f, "SHORT", 101.0, {})
-    f = flat_fine(); setbar(f, B0, h=101.5, l=98.0, c=98.9); out["tp_fill_bar"] = (f, "SHORT", 101.0, {})
-    f = flat_fine(); setbar(f, B0, h=101.5); setbar(f, B0 + 4 * M30, o=98.0, l=97.0); out["tp_gap"] = (f, "SHORT", 101.0, {})
-    f = flat_fine(); out["expired"] = (f, "SHORT", 101.0, {})
-    f = flat_fine(); setbar(f, B0 + 2 * M30, l=94.0, c=97.0); out["long_sl"] = (f, "LONG", 99.0, {})
+    for y in ("2025", "2026"):
+        tt = by.get(y, []); pf = profit_factor([t["net_2x"] for t in tt]) if tt else None
+        out[y] = {"fills": len(tt), "net_2x_usdt": rnd(sum(t["net_2x"] for t in tt)), "pf_2x": rnd(pf) if pf is not None else None,
+                  "passed": bool(tt and sum(t["net_2x"] for t in tt) > 0 and pf is not None and pf >= G6_PASS_PF)}
+    return {"years": out, "passed": all(v["passed"] for v in out.values())}
+
+
+def g6_p0_pass(detail: Dict[str, Any]) -> bool:
+    """v1 rule (kept for the record; superseded in v2 by g6_time_split): >= 2 of N1, N2, N4 pass on OOS 2x."""
+    return sum(1 for k in P0_NEIGHBORS if detail[k]["passed"]) >= G6_P0_MIN_PASS
+
+
+def g6_p1_pass(detail: Dict[str, Any]) -> bool:
+    """P1 v1 rule (still required for P1 in v2, in addition to the time split): N5 and N6 pass AND >= 2 of N1-N4 pass."""
+    return all(detail[k]["passed"] for k in P1_LENGTH_NEIGHBORS) and sum(1 for k in P1_FILTER_NEIGHBORS if detail[k]["passed"]) >= G6_P1_MIN_FILTER_PASS
+
+
+# ---------------------------------------------------------------------------
+# H34 v2: evaluation of one candidate book (IS/OOS screen)
+# ---------------------------------------------------------------------------
+def evaluate_book(ctx, runs, raw, book: str, g6: bool, g6_detail: Dict[str, Any], h14_csv: Path, disc_runs: Dict[str, Any],
+                  disc_raw: Dict[str, Any]) -> Dict[str, Any]:
+    wins = study_windows()
+    rand = {w: {"per_trade": run_random(runs[book][w], "RAND_TRADE", MC_TRADE_SEED),
+                "per_event": run_random(runs[book][w], "RAND_EVENT", MC_EVENT_SEED)} for w in wins}
+    placebo = {w: run_placebo_a(ctx, runs[book][w]) for w in ("IS", "OOS")}
+    g7 = compute_g7(h14_csv, runs[book]["OOS"])
+    xs, ys = mature_ew_pairs(ctx["coins"], ctx["lt"]["mature"], runs[book]["OOS"])
+    beta_res = beta_residual_gate(xs, ys, raw[book]["OOS"]["_net2_raw"])
+    g15 = placebo_a_gate(raw[book]["OOS"], placebo["OOS"])
+    IS = raw[book]["IS"]; OOS = raw[book]["OOS"]
+    gates = build_gates(IS, OOS, rand["OOS"]["per_trade"], rand["OOS"]["per_event"], g6, g7, beta_res, g15)
+    a_id = book + BOUNDARY_ALL_SUFFIX; o_id = book + BOUNDARY_OPEN_SUFFIX
+    bnd = {w: boundary_breakdown(runs[book][w], disc_runs[a_id][w], disc_runs[o_id][w], raw[book][w], disc_raw[a_id][w], disc_raw[o_id][w]) for w in wins}
+    FWD = raw[book].get("FWD")
+    fwd = forward_checks(FWD, rand.get("FWD", {}).get("per_trade"), rand.get("FWD", {}).get("per_event"), book)
+    data_invalid = bool(any(raw[book][w]["_missing_ratio_raw"] > 0.01 for w in wins if raw[book][w]["filled_trades"]))
+    screen = bool(not data_invalid and all(gates.values()) and not bnd["OOS"]["fill_rule_dependent"])
+    return {"screen_passed": screen, "gates_passed_count": sum(gates.values()), "gates_total": len(gates), "gates": gates,
+            "forward": fwd, "data_invalid_missing_funding": data_invalid,
+            "fill_rule_dependent": {w: bnd[w]["fill_rule_dependent"] for w in wins}, "cancel_boundary_v2": bnd,
+            "listing_breakdown_non_gating": {w: listing_breakdown(ctx, runs[book][w]) for w in wins},
+            "new_variant_round_1": book in NEW_VARIANTS_ROUND_1,
+            "entry_level_short": TRIALS_BY_ID[book].get("entry_level") or FIB["SHORT"]["entry_level"],
+            "gate_inputs": {"oos_random_per_trade_p99_net_2x_usdt": rand["OOS"]["per_trade"]["p99_net_2x_usdt"],
+                            "oos_random_per_event_p99_net_2x_usdt": rand["OOS"]["per_event"]["p99_net_2x_usdt"],
+                            "g6_detail": g6_detail, "beta_residual_oos": beta_res, "placebo_a_gate_G15": g15,
+                            "is_order_year_fills": {y: (IS["by_order_calendar_year"].get(y) or {}).get("trades", 0) for y in ("2023", "2024")},
+                            "executed_bar_rate": {"IS": IS["executed_bar_rate"], "OOS": OOS["executed_bar_rate"]},
+                            "price_net_2x_per_fill_usdt": {"IS": IS["price_net_2x_per_fill_usdt"], "OOS": OOS["price_net_2x_per_fill_usdt"]},
+                            "price_net_2x_per_order_incl_unfilled_usdt": {"IS": IS["price_net_2x_per_order_incl_unfilled_usdt"],
+                                                                          "OOS": OOS["price_net_2x_per_order_incl_unfilled_usdt"]},
+                            "g4_mdd_pct_of_E0": {"OOS": rnd(100.0 * OOS["_mdd2_raw"] / E0, 4), "threshold_pct": rnd(100.0 * G4_MAX_MDD_USDT / E0, 4)}},
+            "f3_benchmark_price_net_2x_per_fill_usdt": F3_BENCHMARK_BY_BOOK[book],
+            "random_mc100": rand, "placebos": {w: strip_private(placebo[w]) for w in ("IS", "OOS")}, "g7_h14_orthogonality": g7,
+            "flipped_book_non_gating": {w: flipped_book(runs[book][w]) for w in wins}}
+
+
+def alt_level_precheck(ctx: Dict[str, Any]) -> Dict[str, Any]:
+    """PnL-free, NON-GATING precheck of the alternative short entry levels (V3 0.618): signals, unconstrained fills (each signal as an
+    independent order, no slots, no exits), distinct filled coins and fill UTC days, cancel-boundary counts by class. No PnL."""
+    out: Dict[str, Any] = {"non_gating": True, "pnl_free": True}
+    for lev in ALT_ENTRY_LEVELS:
+        out[lev] = {}
+        for w in study_windows():
+            win = WINDOWS[w]; sig = ctx["signals_alt_level"][lev][w]
+            allc = [c for B in sorted(sig) for c in sig[B] if c["side"] == "SHORT"]
+            n_fill = 0; coins: set = set(); days: set = set(); bcls: Dict[str, int] = defaultdict(int)
+            for cd in allc:
+                od = lifecycle(ctx["fine"], ctx["ticks"], ctx["funding"], ctx["hflags"][cd["inst_id"]], cd["inst_id"], cd["side"], cd["px"], cd["B"],
+                               win["force_close"], simulate=False)
+                if od.get("boundary_class"):
+                    bcls[od["boundary_class"]] += 1
+                if od.get("filled"):
+                    n_fill += 1; coins.add(cd["inst_id"]); days.add(od["fill_bar_ts"] // DAY_MS)
+            out[lev][w] = {"short_signals": len(allc), "unconstrained_short_fills": n_fill,
+                           "unconstrained_short_fill_rate_of_signals": rnd(n_fill / len(allc), 6) if allc else None,
+                           "distinct_filled_coins": len(coins), "fill_utc_days": len(days),
+                           "cancel_1h_boundary_by_class": {"OPEN_THROUGH": bcls.get("OPEN_THROUGH", 0), "INTRABAR": bcls.get("INTRABAR", 0)},
+                           "signal_counters": ctx["signals_meta"][w].get(f"counters_short_entry_level_{lev}", {})}
     return out
 
 
-def test_lifecycle_equals_h32_when_boundary_off():
-    if not need_h32():
-        return
-    for name, (f, side, px, hf) in scenario_fines().items():
-        a = lc(H32, f, side, px, hf); b = lc(R, f, side, px, hf); c = lc(R, f, side, px, hf, boundary_fill=False)
-        assert strip(a) == strip(untag(b)) == strip(untag(c)), name
-        assert ("boundary_class" in b) == (name == "fill2h"), name          # only the boundary order is tagged
+def iteration_protocol_summary() -> Dict[str, Any]:
+    return {"round": ITER_ROUND, "max_new_variants_per_round": ITER_MAX_NEW_VARIANTS_PER_ROUND, "h34_trial_cap": ITER_H34_TRIAL_CAP,
+            "h34_cumulative_books_incl_p0": len(TRIALS), "candidate_books_run": list(CANDIDATE_BOOKS),
+            "new_variants_this_round": list(NEW_VARIANTS_ROUND_1), "known_baseline_not_rerun": P0_BASELINE_KNOWN, "stop_after_rounds_without_improvement": ITER_NO_IMPROVE_STOP_ROUNDS,
+            "dsr_min": ITER_DSR_MIN, "improve_min_dsr": ITER_IMPROVE_MIN_DSR, "round_of_trial": ROUND_OF_TRIAL,
+            "verdict_cap_without_forward": "PROVISIONAL_EXPLORATORY",
+            "forward_upgrade_needs": {"fills": FWD_MIN_TRADES, "distinct_utc_fill_days": FWD_MIN_FILL_DAYS, "checks": FORWARD_CHECK_KEYS}}
 
 
-def test_boundary_fill_modes_and_classes():
-    # INTRABAR: the bar that starts exactly at the cancel hour opens below the fill price and trades through it inside the bar
-    f = flat_fine(); setbar(f, B0 + 2 * M30, h=101.5)
-    off = lc(R, f, "SHORT", 101.0, {B0: True}); on = lc(R, f, "SHORT", 101.0, {B0: True}, boundary_fill=True)
-    ot = lc(R, f, "SHORT", 101.0, {B0: True}, boundary_fill="OPEN_THROUGH")
-    assert not off["filled"] and off["end_reason"] == "cancel_1h" and off["end_ts"] == B0 + H1 and off["boundary_class"] == "INTRABAR"
-    assert on["filled"] and on["fill_bar_ts"] == B0 + 2 * M30 and on["boundary_class"] == "INTRABAR"
-    assert not ot["filled"] and ot["boundary_class"] == "INTRABAR"            # OPEN_THROUGH mode fills only the gap-through class
-    # OPEN_THROUGH: the cancel-hour bar opens at or above px + penetration
-    f = flat_fine(); setbar(f, B0 + 2 * M30, o=101.6, h=101.8, c=101.6)
-    res = {bf: lc(R, f, "SHORT", 101.0, {B0: True}, boundary_fill=bf) for bf in (False, True, "OPEN_THROUGH")}
-    assert all(r["boundary_class"] == "OPEN_THROUGH" for r in res.values())
-    assert not res[False]["filled"] and res[True]["filled"] and res["OPEN_THROUGH"]["filled"]
-    f = flat_fine(); setbar(f, B0 + 3 * M30, h=101.5)           # a fill after the cancel hour stays a cancel in every mode, untagged
-    for bf in (False, True, "OPEN_THROUGH"):
-        r = lc(R, f, "SHORT", 101.0, {B0: True}, boundary_fill=bf); assert not r["filled"] and "boundary_class" not in r
-    f = flat_fine(); setbar(f, B0 + M30, h=101.5)               # a fill inside the first hour is a fill in every mode, untagged
-    for bf in (False, True, "OPEN_THROUGH"):
-        r = lc(R, f, "SHORT", 101.0, {B0: True}, boundary_fill=bf); assert r["filled"] and "boundary_class" not in r
-    # candidate books never use the flag; v2 disclosure books: ALL + OPEN_THROUGH per candidate (10) + 2 P1 cap books = 22
-    assert not any(t.get("boundary_fill") for t in R.TRIALS) and all(t["boundary_fill"] for t in R.DISCLOSURE_BOOKS)
-    ids = [d["id"] for d in R.V2_DISCLOSURE_BOOKS]
-    assert len(ids) == len(set(ids)) == 22 and not any(i.startswith("P0_") for i in ids)
-    assert "P1_SHORT_ONLY_TREND_CAP4__CAP_NET_2X" in ids and "P1_SHORT_ONLY_TREND_CAP4__CAP_TAIPEI_DAY" in ids
-    for b in R.CANDIDATE_BOOKS:
-        assert b + R.BOUNDARY_ALL_SUFFIX in ids and b + R.BOUNDARY_OPEN_SUFFIX in ids
-    d = {x["id"]: x for x in R.V2_DISCLOSURE_BOOKS}
-    assert d["V1_P0S_ADV7_GE_5M" + R.BOUNDARY_OPEN_SUFFIX]["boundary_fill"] == "OPEN_THROUGH" and d["V1_P0S_ADV7_GE_5M" + R.BOUNDARY_OPEN_SUFFIX]["adv7_min"] == 5e6
+def main(argv: Optional[List[str]] = None) -> Dict[str, Any]:
+    _disable_network()
+    t0 = time.time()
+    ap = argparse.ArgumentParser(description="H34 v2 offline pre-registered backtest, iteration round 1 (FIB 4H short side only, on alts)")
+    ap.add_argument("--data-root", required=True, help="Directory containing the frozen H23-H31 input files")
+    ap.add_argument("--btc-1d-csv", default=None, help=f"{BTC_1D_CSV_NAME} (H19 public data; default: <script dir>/data/{BTC_1D_CSV_NAME})")
+    ap.add_argument("--tick-manifest", default=None, help="cache_v3_manifest.json of the frozen release (default: <data-root>/ex_usdc_286/cache_v3_manifest.json)")
+    ap.add_argument("--h14-csv", default=None, help=f"Path to {H14_CSV_NAME} (public H14 daily pnl csv; default: <script dir>/data/{H14_CSV_NAME})")
+    ap.add_argument("--out", default=None, help="Results JSON path")
+    ap.add_argument("--pool-precheck-only", action="store_true", help="PnL-free precheck (coverage, signals, fill counts)")
+    ap.add_argument("--forward-release-manifest", default=None, help="JSON naming a NEW data release that covers the forward window")
+    args = ap.parse_args(argv)
+    base = Path(__file__).resolve().parent
+    data_root = Path(args.data_root)
+    spec_path = base / SPEC_FILENAME
+    tick_path = Path(args.tick_manifest) if args.tick_manifest else data_root / REL_TICK_MANIFEST
+    btc_path = Path(args.btc_1d_csv) if args.btc_1d_csv else base / "data" / BTC_1D_CSV_NAME
+    h14_csv = Path(args.h14_csv) if args.h14_csv else base / "data" / H14_CSV_NAME
+    default_out = "H34_v2_pool_precheck.json" if args.pool_precheck_only else "H34_v2_results.json"
+    out_path = Path(args.out) if args.out else base / default_out
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    spec_sha = verify_sha256(spec_path, EXPECTED_SPEC_SHA256, "H34 v2 spec", text=True)
+    script_sha = sha256_posix_text(Path(__file__).resolve())
+    fwd_rel = apply_forward_release(Path(args.forward_release_manifest) if args.forward_release_manifest else None)
+    print("[1/5] candles (286 npz, SHA256 per file), 30m, 4H, ticks, listing table, funding, BTC 1D; signals ...", flush=True)
+    ctx, audit = build_context(data_root, tick_path, btc_path)
+    hashes = {"hash_convention": "SHA256 over text bytes normalised to exactly one trailing LF (POSIX) for spec/runner; raw bytes for data",
+              "spec_sha256": spec_sha, "runner_script_sha256": script_sha, "npz_manifest_sha256": EXPECTED_NPZ_MANIFEST_SHA256,
+              "verified_npz_file_count": audit["n_npz"], "tick_manifest_sha256": EXPECTED_TICK_MANIFEST_SHA256,
+              "vol4h_db_sha256": EXPECTED_VOL4H_DB_SHA256, "funding_db_sha256": EXPECTED_FUNDING_DB_SHA256,
+              "listing_table_sha256": ctx["lt"]["table_sha256"], "btc_1d_csv_sha256": EXPECTED_BTC_1D_CSV_SHA256,
+              "fib_short_rules_source_sha256": FIB_SHORT_SCRIPT_SHA256, "forward_release": fwd_rel,
+              "h34_v1_reference": {"spec_sha256": H34_V1_SPEC_SHA256, "runner_sha256": H34_V1_RUNNER_SHA256},
+              "h32_v2_reference": {"spec_sha256": H32_V2_SPEC_SHA256, "runner_sha256": H32_V2_RUNNER_SHA256,
+                                   "results_json_sha256": H32_V2_RESULTS_JSON_SHA256, "archive_commit": H32_ARCHIVE_COMMIT}}
+    if args.pool_precheck_only:
+        pre = precheck_table(ctx, audit["tick_audit"], ctx["btc"])
+        pre["v3_alt_entry_level_non_gating"] = alt_level_precheck(ctx)
+        pre["forward_window"] = ({"status": "FORWARD_DATA_RELEASE_APPLIED", "window": fwd_rel["window"]} if "FWD" in WINDOWS else
+                                 {"status": "NO_FORWARD_DATA_RELEASE", "forward_start_utc": d2s(FWD_START_MS), "data_freeze_date_utc": DATA_FREEZE_DATE_UTC,
+                                  "forward_trades": 0, "forward_fill_utc_days": 0,
+                                  "f1_thresholds": {"trades": FWD_MIN_TRADES, "distinct_utc_fill_days": FWD_MIN_FILL_DAYS},
+                                  "note": "凍結 release 不含前向窗；前向判讀要等 2026-12-11 之後的新資料 release。"})
+        res = {"research_id": RESEARCH_ID, "version": VERSION, "mode": "POOL_PRECHECK_ONLY_NO_PNL", "offline_research_only": True,
+               "hashes": hashes, "fine_bar_audit": audit["fine_audit"], "funding_audit": audit["funding_audit"],
+               "known_limitations": KNOWN_LIMITATIONS, "win_rate_walls": win_rate_walls(), "trial_ledger": trial_ledger(),
+               "iteration_protocol": iteration_protocol_summary(), "p0_known_baseline": P0_BASELINE_KNOWN,
+               "h32_short_fill_rate_reference": SHORT_SIGNAL_FILL_RATE_H32_PRECHECK, "precheck": pre}
+        out_path.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"pool precheck -> {out_path} lock_preconditions_all_passed={res['precheck']['lock_preconditions_pnl_free']['all_passed']}", flush=True)
+        write_parts_manifest(out_path)
+        return res
+    verify_sha256(h14_csv, EXPECTED_H14_CSV_SHA256, "H14 daily pnl csv")
+    hashes["h14_csv_sha256"] = EXPECTED_H14_CSV_SHA256
+    wins = study_windows()
 
-def mixed_ctx():
-    names = [f"C{i:02d}" for i in range(15)]
-    fines = {k: flat_fine(days=8) for k in names}
-    for k in names[:3]:
-        setbar(fines[k], B0, h=106.0)                           # stops out in the fill bar
-    longs = [f"L{i}" for i in range(3)]
-    for k in longs:
-        fines[k] = flat_fine(days=8)
-    cb = {B0: [cand(k, "SHORT", B0, 101.0, rsi=39 - i) for i, k in enumerate(names)] + [cand(k, "LONG", B0, 99.0) for k in longs],
-          B0 + H4: [cand(k, "SHORT", B0 + H4, 101.0) for k in names]}
-    return fines, cb
-
-
-def test_short_only_book_equals_h32_side_split_and_never_trades_longs():
-    fines, cb = mixed_ctx()
-    r = R.run_book(book_ctx(fines, cb), dict(R.BASE), "IS")
-    assert r["orders"] and all(o["side"] == "SHORT" for o in r["orders"]) and len(r["orders"]) == 15
-    assert not any(k.startswith("LONG") for k in r["counters"])                  # the long candidates are skipped before any counter
-    if need_h32():
-        a = H32.run_book(book_ctx(fines, cb), {**H32.BASE, "sides": ("SHORT",)}, "IS")
-        assert strip(a["orders"]) == strip(untag(r["orders"])) and dict(a["counters"]) == dict(r["counters"])
-        for cfg32, cfg34 in (({**H32.BASE, "sides": ("SHORT",), "short_cap": 4}, {**R.BASE, "short_cap": 4}),):
-            a = H32.run_book(book_ctx(fines, cb), cfg32, "IS"); b = R.run_book(book_ctx(fines, cb), cfg34, "IS")
-            assert strip(a["orders"]) == strip(untag(b["orders"]))
-
-
-def test_slots_cap_daily_loss_and_trend():
-    names = [f"C{i:02d}" for i in range(15)]
-    fines = {k: flat_fine() for k in names}
-    cb = {B0: [cand(k, "SHORT", B0, 101.0, rsi=39 - i) for i, k in enumerate(names)], B0 + H4: [cand(k, "SHORT", B0 + H4, 101.0) for k in names]}
-    r = R.run_book(book_ctx(fines, cb), dict(R.BASE), "IS")
-    assert len(r["orders"]) == 12 and [o["inst_id"] for o in r["orders"]] == names[:12] and r["counters"]["SHORT_skip_slots_full"] == 6
-    r = R.run_book(book_ctx(fines, cb), {**R.BASE, "short_cap": 4}, "IS")
-    assert len(r["orders"]) == 4 and r["counters"]["SHORT_skip_short_cap"] == 22
-    names = [f"S{i}" for i in range(5)]
-    fines = {k: flat_fine() for k in names}
-    for k in names[:4]:
-        setbar(fines[k], B0, h=106.0)                           # each short stops out in its fill bar: -150 U price gross
-    cb = {B0: [cand(k, "SHORT", B0, 101.0) for k in names[:4]], B0 + H4: [cand("S4", "SHORT", B0 + H4, 101.0)]}
-    r = R.run_book(book_ctx(fines, cb), dict(R.BASE), "IS")
-    assert len(r["orders"]) == 4 and r["counters"]["SHORT_skip_daily_loss_limit"] == 1    # 4 x 150 = 600 U reached
-    # no short loss streak: shorts keep trading after consecutive stops (H32 rule: streak pause is a long-side rule)
-    names = [f"T{i}" for i in range(4)]
-    fines = {k: flat_fine() for k in names}
-    for k in names[:3]:
-        setbar(fines[k], B0 + H1, h=106.0)
-    cb = {B0: [cand(k, "SHORT", B0, 101.0) for k in names[:3]], B0 + H4: [cand("T3", "SHORT", B0 + H4, 101.0)]}
-    r = R.run_book(book_ctx(fines, cb), dict(R.BASE), "IS")
-    assert "SHORT_skip_loss_streak_pause" not in r["counters"] and len(r["orders"]) == 4
-    d = (B0 // DAY) * DAY - DAY
-    fines = {"A": flat_fine(), "B": flat_fine()}
-    cb = {B0: [cand("A", "SHORT", B0, 101.0), cand("B", "SHORT", B0, 101.0)]}
-    tr = {50: {"BTC": {d: 1}, "COIN": {"A": {d: 1}, "B": {d: 0}}}}
-    r = R.run_book(book_ctx(fines, cb, tr), {**R.BASE, "trend": "COIN"}, "IS")
-    assert [o["inst_id"] for o in r["orders"]] == ["B"]         # only the coin in an uptrend (+1) is blocked
-    r = R.run_book(book_ctx(fines, cb, tr), {**R.BASE, "trend": "BTC"}, "IS")
-    assert r["orders"] == []                                    # BTC uptrend blocks every short
-
-
-def test_scan_signals_level_override_and_v3_signal_choice():
-    # one coin, steady downtrend so EMA/RSI filters can pass; compare 0.886 vs 0.618 levels on the same bars
-    n = 400; ts = B0 - 300 * H4 + np.arange(n, dtype=np.int64) * H4
-    c = 100.0 * np.exp(-0.0015 * np.arange(n)) * (1 + 0.01 * np.sin(np.arange(n) / 3.0))
-    o = np.r_[c[0], c[:-1]]; h = np.maximum(o, c) * 1.01; l = np.minimum(o, c) * 0.99
-    g = {"ts": ts, "o": o, "h": h, "l": l, "c": c, "run": np.arange(1, n + 1)}
-    win = {"start": B0, "end_entry": B0 + 20 * DAY, "force_close": B0 + 25 * DAY}
-    saved = R.daily_history_ok
-    try:
-        R.daily_history_ok = lambda g_, t_: True
-        from collections import defaultdict as dd
-        a = R.scan_signals({"X": g}, {"X": 0.0001}, win, dd(int))
-        b = R.scan_signals({"X": g}, {"X": 0.0001}, win, dd(int), {"SHORT": "0.618"})
-        a2 = R.scan_signals({"X": g}, {"X": 0.0001}, win, dd(int), None)
-    finally:
-        R.daily_history_ok = saved
-    assert strip(a) == strip(a2)                                       # no override = H32 behaviour
-    sa = {(x["B"], x["inst_id"]): x for v in a.values() for x in v if x["side"] == "SHORT"}
-    sb = {(x["B"], x["inst_id"]): x for v in b.values() for x in v if x["side"] == "SHORT"}
-    both = set(sa) & set(sb)
-    assert sa and sb and both, (len(sa), len(sb))
-    for k in both:
-        x, y = sa[k], sb[k]
-        assert y["px"] < x["px"] and abs(y["px"] - R.align_down(round(y["lo"] + (y["hi"] - y["lo"]) * 0.618, 4), 0.0001)) < 1e-12
-    la = {(x["B"], x["inst_id"]) for v in a.values() for x in v if x["side"] == "LONG"}
-    lb = {(x["B"], x["inst_id"]) for v in b.values() for x in v if x["side"] == "LONG"}
-    assert la == lb                                                     # the long side is untouched by a SHORT override
-    # run_book picks the signal set by cfg["entry_level"]
-    fines = {"A": flat_fine()}
-    ctx = book_ctx(fines, {B0: [cand("A", "SHORT", B0, 101.0)]})
-    ctx["signals_alt_level"] = {"0.618": {"IS": {B0: [cand("A", "SHORT", B0, 100.5)]}}}
-    r0 = R.run_book(ctx, dict(R.BASE), "IS"); ctx["cache"] = {}
-    r1 = R.run_book(ctx, R.TRIALS_BY_ID["V3_P0S_FIB_0618"], "IS")
-    assert [o_["px"] for o_ in r0["orders"]] == [101.0] and [o_["px"] for o_ in r1["orders"]] == [100.5]
-
-
-def test_adv7_floor_blocks_low_and_unknown_liquidity():
-    names = ["HI", "LO", "UNK"]
-    fines = {k: flat_fine() for k in names}
-    cb = {B0: [cand(k, "SHORT", B0, 101.0) for k in names]}
-    ctx = book_ctx(fines, cb)
-    d0 = (B0 // DAY) * DAY
-    ctx["lt"]["day_turnover"] = {"HI": {d0 - i * DAY: 9e6 for i in range(1, 8)}, "LO": {d0 - i * DAY: 1e6 for i in range(1, 8)}}
-    assert R.adv7_at(ctx["lt"], "HI", B0) == 9e6 and R.adv7_at(ctx["lt"], "LO", B0) == 1e6 and R.adv7_at(ctx["lt"], "UNK", B0) is None
-    r = R.run_book(ctx, {**R.BASE, "adv7_min": 5e6}, "IS")
-    assert [o["inst_id"] for o in r["orders"]] == ["HI"] and r["counters"]["SHORT_blocked_adv7"] == 2
-    ctx["cache"] = {}
-    assert len(R.run_book(ctx, dict(R.BASE), "IS")["orders"]) == 3              # no floor in the v1 books
-    t = {x["id"]: x for x in R.TRIALS}
-    assert t["V1_P0S_ADV7_GE_5M"] == {**R.BASE, "id": "V1_P0S_ADV7_GE_5M", "adv7_min": 5e6}
-    assert t["V2_P1S_ADV7_GE_5M"] == {**t["P1_SHORT_ONLY_TREND_CAP4"], "id": "V2_P1S_ADV7_GE_5M", "adv7_min": 5e6}
-
-
-# ----------------------------------------------------------------------------- 3) new rules
-T0 = R._utc_ms(2025, 3, 3)
-
-
-def _fake_run(window, n=40, seed=7):
-    rng = np.random.default_rng(seed); orders = []
-    for k in range(n):
-        ts = T0 + int(k // 3) * DAY + (k % 3) * H4
-        a, b = float(rng.normal(0, 30)), float(rng.normal(0, 30))
-        orders.append({"B": ts, "fill_bar_ts": ts, "trade": {"side": 1, "net_2x": a}, "alt": {"side": -1, "net_2x": b}})
-    return {"window": window, "orders": orders}
-
-
-def test_run_random_seed_map():
-    for mode, seed in (("RAND_TRADE", R.MC_TRADE_SEED), ("RAND_EVENT", R.MC_EVENT_SEED)):
-        res = {w: R.run_random(_fake_run(w), mode, seed) for w in ("IS", "OOS", "FWD")}
-        assert res["FWD"]["_p99_raw"] != res["OOS"]["_p99_raw"]
-        fills = _fake_run("FWD")["orders"]
-        nl = np.asarray([o["trade"]["net_2x"] for o in fills]); ns = np.asarray([o["alt"]["net_2x"] for o in fills])
-        ev = {d: i for i, d in enumerate(sorted({o["fill_bar_ts"] // DAY for o in fills}))}
-        evo = np.asarray([ev[o["fill_bar_ts"] // DAY] for o in fills]); nets = []
-        for t in range(R.MC_TRIALS):
-            rng = np.random.default_rng([seed, t, 2])
-            il = rng.integers(0, 2, size=len(fills)).astype(bool) if mode == "RAND_TRADE" else rng.integers(0, 2, size=len(ev)).astype(bool)[evo]
-            nets.append(float(np.sum(np.where(il, nl, ns))))
-        assert abs(res["FWD"]["_p99_raw"] - float(np.percentile(nets, 99))) < 1e-9
-        if need_h32():
-            for w in ("IS", "OOS"):
-                a = H32.run_random(_fake_run(w), mode, seed); b = dict(res[w])
-                assert a == b, w
-
-
-def test_verdict_ladder_v2_and_f1_f8():
-    allp = {k: True for k in R.GATE_KEYS}; onef = dict(allp); onef["G15_PLACEBO_A_RANDOM_LEVEL_DEPTH_STRICT"] = False
-    P = "PROVISIONAL_EXPLORATORY_FORWARD_F1_NOT_MET"
-    f0 = R.forward_checks(None, None)
-    assert f0["status"] == "NO_FORWARD_DATA_RELEASE" and R.decide_verdict(allp, False, f0) == P          # the best possible verdict today
-    assert R.decide_verdict(onef, False, f0) == "ELIMINATED_IS_OOS_SCREEN" and R.decide_verdict(allp, True, f0).startswith("DATA_INVALID")
-    assert R.decide_verdict(allp, False, f0, fill_rule_dependent_oos=True) == "SCREEN_FAILED_FILL_RULE_DEPENDENT"
-    assert R.decide_verdict(allp, False, f0, dsr_ok=False) == "SCREEN_PASS_DSR_BELOW_0_95_NOT_SELECTED"
-    assert R.decide_verdict(allp, False, f0, selected=False) == "SCREEN_PASS_NOT_SELECTED_PROVISIONAL_EXPLORATORY"
-    good = {"filled_trades": 29, "_fill_days": 25, "_net2_raw": 500.0, "_pf2_raw": 2.0, "_pn_fill_raw": 5.0, "_mdd2_raw": 400.0,
-            "coin_concentration": {"top1_net_2x_usdt": 100.0, "net_2x_ex_top1_coin_usdt": 400.0}, "_pen_raw": 100.0, "_halves_pass": True}
-    rnd_ = {"all_valid": True, "_p99_raw": 100.0}
-    assert R.decide_verdict(allp, False, R.forward_checks(good, rnd_, rnd_)) == P                         # 29 fills: never PASS
-    f30 = R.forward_checks({**good, "filled_trades": 30}, rnd_, rnd_)
-    assert all(f30["checks"].values())
-    assert R.decide_verdict(allp, False, f30) == "PASS_FORWARD_GE_30_SURVIVORSHIP_DISCLOSED" and R.decide_verdict(onef, False, f30) == "ELIMINATED_IS_OOS_SCREEN"
-    assert R.decide_verdict(allp, False, f30, fill_rule_dependent_fwd=True) == "FILL_RULE_DEPENDENT_NOT_POSITIVE_EVIDENCE"
-    assert R.decide_verdict(allp, False, f30, selected=False) == "SCREEN_PASS_NOT_SELECTED_PROVISIONAL_EXPLORATORY"   # forward only for the best
-    bad = {**good, "filled_trades": 45, "_fill_days": 19, "_net2_raw": -900.0, "_pf2_raw": 0.5, "_pn_fill_raw": -9.0}
-    f = R.forward_checks(bad, rnd_, rnd_); assert R.decide_verdict(allp, False, f) == P and f["forward_fill_utc_days"] == 19
-    f = R.forward_checks({**bad, "_fill_days": 20}, rnd_, rnd_); assert R.decide_verdict(allp, False, f) == "ELIMINATED_FORWARD"
-    assert R.FWD_MIN_TRADES == 30 and R.FWD_MIN_FILL_DAYS == 20
-    g = {**good, "filled_trades": 40}
-    K = R.FORWARD_CHECK_KEYS
-    assert len(K) == 8 and list(R.forward_checks(g, rnd_, rnd_)["checks"]) == K
-    # F3 per book benchmark (both negative, so > 0 is binding)
-    assert "P0_SHORT_ONLY" not in R.F3_BENCHMARK_BY_BOOK and R.F3_BENCHMARK_BY_BOOK["P1_SHORT_ONLY_TREND_CAP4"] == -8.2288
-    assert R.F3_BENCHMARK_BY_BOOK["V3_P0S_FIB_0618"] == -10.6088 and R.F3_BENCHMARK_BY_BOOK["N4_SHORT_CAP4_ONLY"] == -10.6088
-    assert R.F3_BENCHMARK_BY_BOOK["V1_P0S_ADV7_GE_5M"] == -10.6088 and R.F3_BENCHMARK_BY_BOOK["V2_P1S_ADV7_GE_5M"] == -8.2288
-    assert not R.forward_checks({**g, "_pn_fill_raw": -1.0}, rnd_, rnd_)["checks"][K[2]]
-    # F4: both p99 values are needed
-    assert not R.forward_checks(g, rnd_, {"all_valid": True, "_p99_raw": 600.0})["checks"][K[3]]
-    assert not R.forward_checks(g, rnd_, None)["checks"][K[3]] and not R.forward_checks(g, None, rnd_)["checks"][K[3]]
-    assert not R.forward_checks(g, {"all_valid": False, "_p99_raw": 1.0}, rnd_)["checks"][K[3]]
-    # F5-F8
-    assert not R.forward_checks({**g, "_mdd2_raw": 3000.01}, rnd_, rnd_)["checks"][K[4]] and R.forward_checks({**g, "_mdd2_raw": 3000.0}, rnd_, rnd_)["checks"][K[4]]
-    assert not R.forward_checks({**g, "coin_concentration": {"top1_net_2x_usdt": 260.0, "net_2x_ex_top1_coin_usdt": 240.0}}, rnd_, rnd_)["checks"][K[5]]
-    assert not R.forward_checks({**g, "coin_concentration": {"top1_net_2x_usdt": 100.0, "net_2x_ex_top1_coin_usdt": -1.0}}, rnd_, rnd_)["checks"][K[5]]
-    assert not R.forward_checks({**g, "_pen_raw": 500.0}, rnd_, rnd_)["checks"][K[6]]
-    assert not R.forward_checks({**g, "_halves_pass": False}, rnd_, rnd_)["checks"][K[7]]
-    w = R.wilson_ci(21, 30); assert w["lo"] < 0.7 < w["hi"] and abs(w["lo"] - 0.521) < 0.01 and R.wilson_ci(0, 0) is None
-
-
-def test_forward_halves():
-    def run(nets):
-        return {"orders": [{"inst_id": "X", "fill_bar_ts": T0 + i * DAY, "trade": {"net_2x": x}} for i, x in enumerate(nets)]}
-    assert R.forward_halves_pass(None) is None and R.forward_halves_pass(run([5.0])) is None
-    assert R.forward_halves_pass(run([50.0, -10.0, 50.0, -10.0]))
-    assert not R.forward_halves_pass(run([-50.0, -10.0, 50.0, 90.0]))          # first half negative
-    assert not R.forward_halves_pass(run([50.0, 40.0, -50.0, 10.0]))           # second half negative
-    assert R.forward_halves_pass(run([50.0, -10.0, 60.0, -10.0, 1.0]))          # first half = floor(5/2) = 2 fills
-
-
-def test_g6_rules():
-    def oos(rows):
-        return {"orders": [{"B": R._utc_ms(y, 6, 1) + i * DAY, "trade": {"net_2x": x}} for i, (y, x) in enumerate(rows)]}
-    assert R.g6_time_split(oos([(2025, 50.0), (2025, -10.0), (2026, 30.0)]))["passed"]
-    assert not R.g6_time_split(oos([(2025, 50.0), (2026, -30.0), (2026, 10.0)]))["passed"]     # 2026 negative
-    assert not R.g6_time_split(oos([(2025, 50.0), (2025, 40.0)]))["passed"]                     # 2026 empty
-    d = R.g6_time_split(oos([(2025, 50.0), (2025, -45.0), (2026, 30.0)]))
-    assert not d["passed"] and d["years"]["2025"]["pf_2x"] < R.G6_PASS_PF                          # PF 1.11 < 1.15
-    allb = {k: {"passed": False} for k in R.P0_NEIGHBORS + R.P1_FILTER_NEIGHBORS + R.P1_LENGTH_NEIGHBORS}
-    assert not R.g6_p0_pass(allb)                                    # v1 rule kept for the record only
-    d = {k: dict(v) for k, v in allb.items()}
-    for k in ("N5_P1S_EMA20", "N6_P1S_EMA100", "N1_COIN_FILTER_ONLY"):
-        d[k]["passed"] = True
-    assert not R.g6_p1_pass(d)
-    d["N3_COIN_OR_BTC_NO_CAP"]["passed"] = True; assert R.g6_p1_pass(d)
-    d["N6_P1S_EMA100"]["passed"] = False; assert not R.g6_p1_pass(d)
-    src = (ROOT / "run_h34_v2.py").read_text(encoding="utf-8")
-    m = src[src.index("def main("):]
-    assert "g6_time_split" in m and "g6_p1_pass" in m
-
-
-def test_forward_release_whitelist():
-    saved_w = dict(R.WINDOWS); saved_g = {k: getattr(R, k) for k in R.FORWARD_OVERRIDABLE}
-    try:
-        with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "m.json"
-            for body in ({"forward_end_entry_utc": "2027-01-31", "overrides": {"MIN_FILLS_OOS": 1}},
-                         {"forward_end_entry_utc": "2027-01-31", "overrides": {"FWD_MIN_TRADES": 1}},
-                         {"forward_end_entry_utc": "2026-12-09", "overrides": {}},
-                         {"forward_end_entry_utc": "2027-01-31", "overrides": {"EXPECTED_NPZ_COUNT": "290"}},
-                         {"forward_end_entry_utc": "2027-01-31", "extra": 1}):
-                p.write_text(json.dumps(body))
-                try:
-                    R.apply_forward_release(p); raise AssertionError(f"accepted {body}")
-                except RuntimeError:
-                    pass
-            p.write_text(json.dumps({"forward_end_entry_utc": "2027-01-31", "overrides": {"EXPECTED_NPZ_COUNT": 290, "EXPECTED_FUNDING_DB_SHA256": "ab" * 32}}))
-            info = R.apply_forward_release(p)
-            assert R.EXPECTED_NPZ_COUNT == 290 and R.WINDOWS["FWD"]["start"] == R._utc_ms(2026, 12, 11) == R.FWD_START_MS
-            assert info["manifest_sha256"] == hashlib.sha256(p.read_bytes()).hexdigest() and R.study_windows() == ["IS", "OOS", "FWD"]
-        assert R.apply_forward_release(None)["status"] == "NO_FORWARD_DATA_RELEASE"
-    finally:
-        R.WINDOWS.clear(); R.WINDOWS.update(saved_w)
-        for k, v in saved_g.items():
-            setattr(R, k, v)
-    assert R.study_windows() == ["IS", "OOS"]
-
-
-def test_fill_utc_days():
-    run = _fake_run("FWD", n=9)                                    # 3 fills per UTC day -> 3 days
-    assert R.fill_utc_days(run) == 3
-    run["orders"].append({"B": T0, "fill_bar_ts": T0 + 40 * DAY, "trade": None}); assert R.fill_utc_days(run) == 3   # unfilled orders do not count
-
-
-def test_trial_ledger_and_constants():
-    t = R.trial_ledger()
-    assert (t["main_cumulative"], t["topic_conservative_h34"], t["all_cumulative_conservative_quotable"],
-            t["fib_family_lower_bound_strict"], t["fib_family_running_informed_incl_h33"], t["dsr_deflation_n_trials"]) == (124, 131, 153, 160, 178, 178)
-    assert t["h34_cumulative_books_incl_p0"] == 11 and t["h34_candidate_books_run_this_round"] == 10 and t["h34_trial_cap"] == 40
-    assert t["h34_v2_round1_variants"] == 3 and t["p0_known_baseline_not_a_new_trial_in_main"] == ["P0_SHORT_ONLY"]
-    assert len(R.TRIALS) == 11 and len(R.NEIGHBOR_IDS) == 6 and len(R.GATE_KEYS) == 16 and len(R.DISCLOSURE_BOOKS) == 2
-    assert R.CANDIDATE_BOOKS == tuple(x["id"] for x in R.TRIALS[1:]) and "P0_SHORT_ONLY" not in R.CANDIDATE_BOOKS
-    assert set(R.ROUND_OF_TRIAL) == set(R.CANDIDATE_BOOKS) and set(R.ROUND_OF_TRIAL.values()) == {1}
-    assert R.NEW_VARIANTS_ROUND_1 == ("V1_P0S_ADV7_GE_5M", "V2_P1S_ADV7_GE_5M", "V3_P0S_FIB_0618") and R.ALT_ENTRY_LEVELS == ("0.618",)
-    assert R.P0_BASELINE_KNOWN["status"] == "KNOWN_BASELINE_H32_ELIMINATED_NOT_RERUN" and R.P0_BASELINE_KNOWN["OOS"]["fills"] == 523
-    assert R.TRIALS_BY_ID["V3_P0S_FIB_0618"] == {**R.BASE, "id": "V3_P0S_FIB_0618", "entry_level": "0.618"}
-    assert R.FIB["SHORT"]["entry_level"] == "0.886"                     # 0.886 stays the baseline level
-    assert [t_["id"] for t_ in R.TRIALS[:2]] == list(R.PRIMARY_BOOKS)
-    assert R.TRIALS[0]["trend"] is None and R.TRIALS[0]["short_cap"] is None
-    assert R.TRIALS[1]["trend"] == "COIN_OR_BTC" and R.TRIALS[1]["short_cap"] == 4 and R.TRIALS[1]["trend_ema"] == 50
-    assert R.FWD_START_MS == R._utc_ms(2026, 12, 11) and R.DATA_FREEZE_DATE_UTC == "2026-12-10"
-    assert (R.ITER_ROUND, R.ITER_MAX_NEW_VARIANTS_PER_ROUND, R.ITER_H34_TRIAL_CAP, R.ITER_NO_IMPROVE_STOP_ROUNDS) == (1, 6, 40, 3)
-    assert (R.ITER_DSR_MIN, R.ITER_IMPROVE_MIN_DSR) == (0.95, 0.01) and abs(R.EULER_GAMMA - 0.5772156649) < 1e-9
-    assert R.H32_FIB_FAMILY_LOWER_BOUND + R.ITER_H34_TRIAL_CAP == 189 and R.H33_FIB_INFORMED_LEDGER + R.ITER_H34_TRIAL_CAP == 207
-    assert R.H32_SHORT_SUBSET_BENCHMARK["oos_price_net_2x_per_fill_usdt"] == -15.5469
-
-
-def test_dsr_math_and_selection():
-    from statistics import NormalDist
-    nd = NormalDist()
-    # expected max SR on known inputs
-    V, N = 0.0004, 177
-    e = math.sqrt(V) * ((1 - 0.5772156649015329) * nd.inv_cdf(1 - 1 / N) + 0.5772156649015329 * nd.inv_cdf(1 - 1 / (N * math.e)))
-    assert abs(R.expected_max_sr(V, N) - e) < 1e-12 and R.expected_max_sr(0.0, N) == 0.0 and R.expected_max_sr(V, 1) == 0.0
-    # moments of a known daily series
-    pnl = [100.0, -50.0, 30.0, 0.0, 80.0, -20.0]
-    m = R.daily_sharpe_moments(pnl); r = np.asarray(pnl) / R.E0
-    assert abs(m["sr"] - r.mean() / r.std(ddof=1)) < 1e-12 and m["T"] == 6
-    z = (r - r.mean()) / r.std(ddof=0)
-    assert abs(m["skew"] - float(np.mean(z ** 3))) < 1e-12 and abs(m["kurt"] - float(np.mean(z ** 4))) < 1e-12
-    assert R.daily_sharpe_moments([0.0, 0.0, 0.0]) is None and R.daily_sharpe_moments([1.0, 2.0]) is None
-    mm = {"sr": 0.1, "skew": 0.0, "kurt": 3.0, "T": 401}
-    assert abs(R.deflated_sharpe(mm, 0.0) - nd.cdf(0.1 * 20 / math.sqrt(1 + 0.5 * 0.01))) < 1e-12
-    assert abs(R.deflated_sharpe(mm, 0.1) - 0.5) < 1e-12 and R.deflated_sharpe(None, 0.0) is None
-    # selection: screen + DSR >= 0.95; ties broken by OOS net then id; improvement only for a variant first run this round
-    mom = {"A": {"sr": 0.120, "skew": 0.0, "kurt": 3.0, "T": 2000}, "B": {"sr": 0.115, "skew": 0.0, "kurt": 3.0, "T": 2000},
-           "C": {"sr": 0.130, "skew": 0.0, "kurt": 3.0, "T": 2000}, "D": {"sr": 0.110, "skew": 0.0, "kurt": 3.0, "T": 2000},
-           "F": {"sr": 0.060, "skew": 0.0, "kurt": 3.0, "T": 2000}, "E": None}
-    net = {"A": 900.0, "B": 800.0, "C": 950.0, "D": -10.0, "E": 0.0, "F": 5.0}
-    scr = {"A": True, "B": True, "C": False, "D": False, "E": True, "F": True}
-    s1 = R.iteration_selection(scr, mom, net, 177, {k: 1 for k in mom}, 1)
-    assert s1["best_version"] == "A" and s1["eligible"] == ["A", "B"] and s1["this_round_improved"]   # C fails the screen
-    assert abs(s1["sr_cross_section_variance"] - float(np.var([0.120, 0.115, 0.130, 0.110, 0.060], ddof=1))) < 1e-15
-    s2 = R.iteration_selection(scr, mom, net, 177, {"A": 1, "B": 2, "C": 2, "D": 1, "E": 2, "F": 2}, 2)
-    assert s2["best_version"] == "A" and not s2["this_round_improved"]                               # best is an earlier-round book
-    mom2 = dict(mom); mom2["B"] = {"sr": 0.120, "skew": 0.0, "kurt": 3.0, "T": 2000}
-    s3 = R.iteration_selection(scr, mom2, {**net, "B": 901.0}, 177, {"A": 1, "B": 2, "C": 2, "D": 1, "E": 2, "F": 2}, 2)
-    assert s3["best_version"] == "B" and not s3["this_round_improved"]                               # same DSR: < 0.01 better
-    assert s1["dsr_oos_2x"]["F"] < 0.95 and "F" not in s1["eligible"]                                  # screen pass but DSR too low
-    s4 = R.iteration_selection({k: False for k in mom}, mom, net, 177, {k: 1 for k in mom}, 1)
-    assert s4["best_version"] is None and s4["outcome"] == "NO_QUALIFIED_VERSION" and not s4["this_round_improved"]
-
-
-def test_boundary_breakdown_flag():
-    o = lambda c, t: {"boundary_class": c, "trade": t}
-    T = lambda n: {"net_2x": n, "price_gross": n + 8.0, "cost_2x": 7.5, "funding": -0.5}
-    prim = {"orders": [o("INTRABAR", None), o("OPEN_THROUGH", None), o("INTRABAR", None)]}
-    allr = {"orders": [o("INTRABAR", T(-50.0)), o("OPEN_THROUGH", T(10.0)), {"trade": T(5.0)}]}
-    raw = lambda n: {"_net2_raw": n, "filled_trades": 1, "net_2x_usdt": n, "pf_2x": None}
-    b = R.boundary_breakdown(prim, allr, allr, raw(100.0), raw(-1.0), raw(5.0))
-    assert b["fill_rule_dependent"] and b["primary_boundary_orders_cancelled_by_class"] == {"OPEN_THROUGH": 1, "INTRABAR": 2}
-    assert b["all_boundary_book_boundary_fills_by_class"]["INTRABAR"]["trades"] == 1
-    assert not R.boundary_breakdown(prim, allr, allr, raw(100.0), raw(0.01), raw(5.0))["fill_rule_dependent"]
-    assert not R.boundary_breakdown(prim, allr, allr, raw(-5.0), raw(-9.0), raw(5.0))["fill_rule_dependent"]   # primary not positive
-
-
-def test_win_rate_walls():
-    w = R.win_rate_walls()
-    assert (w["break_even_win_rate"], w["g3_pf_1_25_win_rate_wall"], w["g9_stop_plus_0_25R_win_rate_wall"]) == (0.7, 0.744681, 0.742857)
-    assert (w["net_win_R"], w["net_loss_R"], w["R_usdt"], w["round_trip_cost_2x_pct_of_notional"]) == (0.45, -1.05, 150.0, 0.2)
-
-
-def test_spec_hash_v1_verbatim_and_protocol():
-    assert R.sha256_posix_text(ROOT / R.SPEC_FILENAME) == R.EXPECTED_SPEC_SHA256
-    spec = json.loads((ROOT / R.SPEC_FILENAME).read_text(encoding="utf-8"))
-    txt = json.dumps(spec, ensure_ascii=False)
-    assert "@@" not in txt and "PLACEHOLDER" not in txt and "TODO" not in txt and "live_approved" not in txt
-    assert spec["version"] == "v2" and spec["live_trading"] == "FORBIDDEN" and spec["v1_spec_sha256"] == R.H34_V1_SPEC_SHA256
-    v1 = spec["v1_spec_verbatim"]                                   # add-only: v1 kept as parsed JSON, canonical form re-hashes to v1 sha
-    assert hashlib.sha256((json.dumps(v1, ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest() == R.H34_V1_SPEC_SHA256
-    assert R.H34_V1_SPEC_SHA256.startswith("db8b30a3") and R.H34_V1_RUNNER_SHA256.startswith("62d29e76")
-    v1p = ROOT.parent / "h34_v1" / "H34_FIB4H_Alts_ShortOnly_v1_prereg.json"
-    if v1p.is_file():
-        assert R.sha256_posix_text(v1p) == R.H34_V1_SPEC_SHA256 and json.loads(v1p.read_text(encoding="utf-8")) == v1
-    rev = spec["v2_revision"]
-    for k in ("authority", "execution_block_resolution", "strategy_block_resolution", "iteration_protocol", "round_1_variants",
-              "verdict_ladder_v2", "trial_ledger_v2", "lock_preconditions_pnl_free_v2"):
-        assert k in rev, k
-    tl = json.dumps(rev["trial_ledger_v2"], ensure_ascii=False)
-    for n in ("124", "131", "153", "160", "178"):
-        assert n in tl, n
-    ip = json.dumps(rev["iteration_protocol"], ensure_ascii=False)
-    for needle in ("0.95", "0.01", "178", "40", "PROVISIONAL", "G5", "G15", "30", "20"):
-        assert needle in ip, needle
-    for needle in ("00:43", "00:16", "7593197907", "7593219722", "7593919472", "方案 A", "0.618", "XAU", "study_windows", "OPEN_THROUGH",
-                   "INTRABAR", "FILL_RULE_DEPENDENT", "2026-12-08"):
-        assert needle in txt, needle
-    assert {t["id"] for t in R.TRIALS[2:8]} == set(R.NEIGHBOR_IDS)
-
-
-# ----------------------------------------------------------------------------- 4) hygiene
-def test_precheck_has_no_pnl_fields():
-    src = (ROOT / "run_h34_v2.py").read_text(encoding="utf-8")
-    seg = src[src.index("def precheck_table"):src.index("def build_context")]
-    assert "simulate=False" in seg
-    for bad in ("price_gross", "net_2x", "net_1x", "\"trade\"", "sim_exit", "make_trade", "market_control", "run_book"):
-        assert bad not in seg, bad
-
-
-def test_hygiene():
-    src = (ROOT / "run_h34_v2.py").read_text(encoding="utf-8")
-    for bad in ("13,620", "13620", "63,900", "63900", "live_approved"):
-        assert bad not in src, bad
-    assert "@@" not in src and 'EXPECTED_SPEC_SHA256 = "' in src and len(R.EXPECTED_SPEC_SHA256) == 64
-    for bad in ("/" + "workspace", "/" + "home/", "/" + "Users/", "api_key", "apikey", "secret", "passphrase", "okx_specs_name", "--okx", "live" + "_src", "requests", "urllib"):
-        assert bad not in src.lower(), bad
-    for f in (Path(__file__), ROOT / R.SPEC_FILENAME):
-        t = f.read_text(encoding="utf-8")
-        for bad in ("/" + "workspace/", "/" + "home/", "/" + "Users/", "live" + "_src"):
-            assert bad not in t, (f.name, bad)
-    R._disable_network()
-    try:
-        socket.socket(); raise AssertionError("network not disabled")
-    except RuntimeError:
-        pass
+    print(f"[2/5] {len(CANDIDATE_BOOKS)} candidate books (all short-only) and {len(V2_DISCLOSURE_BOOKS)} non-gating disclosure books ...", flush=True)
+    runs: Dict[str, Dict[str, Any]] = {}; raw: Dict[str, Dict[str, Any]] = {}; trials_out: Dict[str, Any] = {}
+    for cfg in [t for t in TRIALS if t["id"] in CANDIDATE_BOOKS]:      # v2: P0 = known H32 baseline, not re-run (option A)
+        tid = cfg["id"]
+        runs[tid] = {}; raw[tid] = {}; trials_out[tid] = {"params": {k: (list(v) if isinstance(v, tuple) else v) for k, v in cfg.items()},
+                                                           "first_round": ROUND_OF_TRIAL[tid]}
+        for w in wins:
+            r = run_book(ctx, cfg, w, True, want_alt=True)
+            s = summarize(r, True, None)
+            s["_fill_days"] = fill_utc_days(r); s["fill_utc_days"] = s["_fill_days"]
+            s["_halves_pass"] = forward_halves_pass(r); s["_trade_nets"] = [o["trade"]["net_2x"] for o in r["orders"] if o.get("trade")]
+            runs[tid][w] = r; raw[tid][w] = s; trials_out[tid][w] = s
+    disc_runs: Dict[str, Dict[str, Any]] = {}; disc_raw: Dict[str, Dict[str, Any]] = {}; disclosure_out: Dict[str, Any] = {}
+    for cfg in V2_DISCLOSURE_BOOKS:
+        tid = cfg["id"]; disc_runs[tid] = {}; disc_raw[tid] = {}
+        disclosure_out[tid] = {"params": {k: (list(v) if isinstance(v, tuple) else v) for k, v in cfg.items()}, "non_gating": True}
+        for w in wins:
+            r = run_book(ctx, cfg, w, True, want_alt=False)
+            s = summarize(r, False, None)
+            disc_runs[tid][w] = r; disc_raw[tid][w] = s
+            disclosure_out[tid][w] = strip_private(s)
+            disclosure_out[tid][w]["cap_reached_side_days"] = r["cap_reached_side_days"]
+    print("[3/5] controls (random direction MC100 per trade and per day, placebo A), G7, beta, DSR selection ...", flush=True)
+    def _g6(names):
+        return {k: {"oos_net_2x_usdt": raw[k]["OOS"]["net_2x_usdt"], "oos_pf_2x": raw[k]["OOS"]["pf_2x"], "passed": book_pass(raw[k]["OOS"])} for k in names}
+    g6_p1_detail = _g6(P1_FILTER_NEIGHBORS + P1_LENGTH_NEIGHBORS)
+    books: Dict[str, Any] = {}
+    for b in CANDIDATE_BOOKS:
+        ts_ = g6_time_split(runs[b]["OOS"])
+        if b == "P1_SHORT_ONLY_TREND_CAP4":
+            g6 = bool(ts_["passed"] and g6_p1_pass(g6_p1_detail))
+            det = {"rule": "v2：本書 OOS 依掛單年份切成 2025、2026，兩段都要 2x 淨利 > 0 且 PF >= 1.15；P1 另外仍要 v1 規則（N5、N6 都過且 N1–N4 至少 2 組過）。",
+                   "time_split": ts_, "v1_p1_rule_books": g6_p1_detail, "v1_p1_rule_passed": g6_p1_pass(g6_p1_detail)}
+        else:
+            g6 = bool(ts_["passed"])
+            det = {"rule": "v2：本書 OOS 依掛單年份切成 2025、2026，兩段都要 2x 淨利 > 0 且 PF >= 1.15（不能用鄰居或子集補救）。", "time_split": ts_}
+        books[b] = evaluate_book(ctx, runs, raw, b, g6, det, h14_csv, disc_runs, disc_raw)
+    moments = {b: daily_sharpe_moments(runs[b]["OOS"]["daily_pnl_2x"]) for b in CANDIDATE_BOOKS}
+    sel = iteration_selection({b: books[b]["screen_passed"] for b in CANDIDATE_BOOKS}, moments,
+                              {b: raw[b]["OOS"]["_net2_raw"] for b in CANDIDATE_BOOKS}, trial_ledger()["dsr_deflation_n_trials"],
+                              ROUND_OF_TRIAL, ITER_ROUND)
+    for b in CANDIDATE_BOOKS:
+        d = sel["dsr_oos_2x"][b]
+        books[b]["dsr_oos_2x"] = d
+        books[b]["verdict"] = decide_verdict(books[b]["gates"], books[b]["data_invalid_missing_funding"], books[b]["forward"],
+                                             books[b]["fill_rule_dependent"]["OOS"], bool(books[b]["fill_rule_dependent"].get("FWD")),
+                                             selected=(b == sel["best_version"]), dsr_ok=bool(d is not None and d >= ITER_DSR_MIN))
+    risk_books = ["P1_SHORT_ONLY_TREND_CAP4"] + ([sel["best_version"]] if sel["best_version"] and sel["best_version"] != "P1_SHORT_ONLY_TREND_CAP4" else [])
+    for b in risk_books:
+        books[b]["non_gating_disclosures"] = {w: risk_disclosures(ctx, runs[b][w], w) for w in wins}
+    def _seg(b, key):
+        return sum(t["net_2x"] for o in runs[b]["OOS"]["orders"] if (t := o.get("trade")) and ((o["B"] >= OBS_WINDOW_START_MS) == key))
+    obs = {}
+    for b in CANDIDATE_BOOKS:
+        d_in, d_out = _seg(b, True), _seg(b, False); tot = d_in + d_out
+        obs[b] = {"oos_net_2x_total_usdt": rnd(tot), "within_observation_window_usdt": rnd(d_in), "outside_observation_window_usdt": rnd(d_out),
+                  "share_within_observation_window": rnd(d_in / tot, 6) if tot > 0 else None,
+                  "rule_R1_triggered": bool(tot > 0 and (d_in >= 0.5 * tot or d_out < 0))}
+    p1_seg = books["P1_SHORT_ONLY_TREND_CAP4"]["non_gating_disclosures"]["OOS"]["oos_segments"]["after_param_freeze"]["trades"]
+    best_seg = (books[sel["best_version"]]["non_gating_disclosures"]["OOS"]["oos_segments"]["after_param_freeze"]["trades"]
+                if sel["best_version"] else None)
+    interp = {"oos_observation_window_split_by_book": {
+        "non_gating": True, "observation_window_utc": [d2s(OBS_WINDOW_START_MS), d2s(OBS_WINDOW_END_MS - DAY_MS)],
+        "rule_R1": "v2：P0 不重跑，所以 R1 改成每本書自己的 OOS 淨利在觀察窗內外的拆分；淨利 > 0 但一半以上來自觀察窗、或觀察窗外為負 → 觸發 R1。",
+        "books": obs},
+        "rule_R2_no_clean_oos": {"P1_after_param_freeze_trades": p1_seg, "best_version_after_param_freeze_trades": best_seg,
+                                 "triggered": bool(p1_seg < 30 and (best_seg is None or best_seg < 30))},
+        "p0_known_baseline": P0_BASELINE_KNOWN,
+        "forward_accumulation_estimate": FWD_ACCUMULATION_ESTIMATE}
+    print("[4/5] orders CSV ...", flush=True)
+    csv_text = orders_csv_text(runs); csv_bytes = csv_text.encode("utf-8")
+    hashes.update({"orders_csv_sha256": hashlib.sha256(csv_bytes).hexdigest(), "orders_csv_bytes": len(csv_bytes),
+                   "orders_csv_rows": csv_text.count("\n") - 1, "orders_csv_plain_text_parts": csv_parts(csv_bytes)})
+    print("[5/5] write ...", flush=True)
+    for b in CANDIDATE_BOOKS:
+        for w in wins:
+            raw[b][w].pop("_trade_nets", None)
+    result: Dict[str, Any] = {
+        "research_id": RESEARCH_ID, "version": VERSION, "offline_research_only": True,
+        "executed_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "iteration_round": ITER_ROUND, "iteration_selection": sel, "iteration_protocol": iteration_protocol_summary(),
+        "best_version": sel["best_version"], "best_version_verdict": books[sel["best_version"]]["verdict"] if sel["best_version"] else "NO_QUALIFIED_VERSION",
+        "verdicts": {b: books[b]["verdict"] for b in CANDIDATE_BOOKS},
+        "gates_passed": {b: f"{books[b]['gates_passed_count']}/{books[b]['gates_total']}" for b in CANDIDATE_BOOKS},
+        "p0_known_baseline": P0_BASELINE_KNOWN, "books": books, "trial_ledger": trial_ledger(), "win_rate_walls": win_rate_walls(),
+        "h32_short_subset_benchmark": H32_SHORT_SUBSET_BENCHMARK, "f3_benchmark_by_book": F3_BENCHMARK_BY_BOOK, "hashes": hashes,
+        "conclusion_scope": "結論只及於凍結的 286 檔 OKX USDT 永續（不含 BTC、ETH、XAU 與已下架合約），以 30m／4H OHLC 與保守成交假設重現 FIB 4H v3 空單規則；不得外推到真實撮合、其他交易所或實盤。IS／OOS 已被 H32 看過，IS／OOS 只是篩選；沒有前向資料時判定上限是 PROVISIONAL_EXPLORATORY。",
+        "known_limitations": KNOWN_LIMITATIONS, "interpretation_notes": INTERPRETATION_NOTES,
+        "fine_bar_audit": audit["fine_audit"], "tick_audit": audit["tick_audit"], "funding_audit": audit["funding_audit"],
+        "signal_counters": {w: ctx["signals_meta"][w]["counters"] for w in wins},
+        "trials": trials_out, "disclosure_books_non_gating": disclosure_out, "interpretation_inputs": interp,
+    }
+    result["runtime_seconds"] = round(time.time() - t0, 1)
+    clean = strip_private(result)
+    csv_path = out_path.with_name(out_path.stem + "_orders.csv")
+    csv_path.write_bytes(csv_bytes)
+    out_path.write_text(json.dumps(clean, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"best={clean['best_version']} verdict={clean['best_version_verdict']} gates={clean['gates_passed']} -> {out_path}", flush=True)
+    write_parts_manifest(out_path)
+    print(f"orders csv sha256={hashes['orders_csv_sha256']} rows={hashes['orders_csv_rows']}", flush=True)
+    return clean
 
 
 if __name__ == "__main__":
-    import sys
-    fails = 0
-    for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_") and callable(v)):
-        try:
-            fn(); print(f"PASS {name}")
-        except Exception as e:  # noqa: BLE001
-            import traceback; fails += 1; print(f"FAIL {name}: {type(e).__name__}: {e}"); traceback.print_exc()
-    print(f"{'ALL PASSED' if not fails else str(fails) + ' FAILED'}")
-    sys.exit(1 if fails else 0)
+    main()
 ```
 
-### `tests/test_output.txt`（799 bytes，SHA256 `6e2a29f66bf0757b86f2d858e9c1aa116e3bfa0b2f07bf05c34721cf4d771619`）
-
-```text
-PASS test_adv7_floor_blocks_low_and_unknown_liquidity
-PASS test_boundary_breakdown_flag
-PASS test_boundary_fill_modes_and_classes
-PASS test_constants_equal_h32
-PASS test_dsr_math_and_selection
-PASS test_fill_utc_days
-PASS test_forward_halves
-PASS test_forward_release_whitelist
-PASS test_g6_rules
-PASS test_hygiene
-PASS test_lifecycle_equals_h32_when_boundary_off
-PASS test_precheck_has_no_pnl_fields
-PASS test_run_random_seed_map
-PASS test_scan_signals_level_override_and_v3_signal_choice
-PASS test_short_only_book_equals_h32_side_split_and_never_trades_longs
-PASS test_slots_cap_daily_loss_and_trend
-PASS test_spec_hash_v1_verbatim_and_protocol
-PASS test_trial_ledger_and_constants
-PASS test_verbatim_and_patched_functions
-PASS test_verdict_ladder_v2_and_f1_f8
-PASS test_win_rate_walls
-ALL PASSED
-```
-
-### `smoke/smoke_summary.txt`（12284 bytes，SHA256 `cf9878e040e2c1d951f367bb7ba3063f0eea9a6e4bcc0235edd4fc99fc78304d`）
-
-```text
-H34 v2 smoke summary (SYNTHETIC data; numbers are meaningless; runner sha256 635c3ba1665621a14c9dcd13e5f8fe032e74fdccfe24b217cba2a745562c6aeb POSIX convention)
-Synthetic data = the H32 v1 synthetic sets (clean / planted / dirty). Smoke scripts patch ONLY data-input hashes/counts; the spec hash check is not overridden.
-Candidate books run = 10 (P1, N1-N6, V1, V2, V3); P0 is the known H32 baseline and is not run (option A).
-
-[clean precheck-only]
-pool precheck -> <out> lock_preconditions_all_passed=False
-SMOKE_OK POOL_PRECHECK_ONLY_NO_PNL None None
-(lock preconditions fail on clean synthetic data by design: too few short fills)
-
-[clean full run, run 1 / run 2]
-best=None verdict=NO_QUALIFIED_VERSION gates={'P1_SHORT_ONLY_TREND_CAP4': '6/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '6/16', 'N5_P1S_EMA20': '7/16', 'N6_P1S_EMA100': '6/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '6/16', 'V3_P0S_FIB_0618': '4/16'} -> <out>
-orders csv sha256=8c1e6e54e2562e218c05c45e992970acae20d5f9d31372fbf403610fdd6ddf95 rows=295763
-SMOKE_OK {'P1_SHORT_ONLY_TREND_CAP4': 'ELIMINATED_IS_OOS_SCREEN', 'N1_COIN_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N2_BTC_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N3_COIN_OR_BTC_NO_CAP': 'ELIMINATED_IS_OOS_SCREEN', 'N4_SHORT_CAP4_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N5_P1S_EMA20': 'ELIMINATED_IS_OOS_SCREEN', 'N6_P1S_EMA100': 'ELIMINATED_IS_OOS_SCREEN', 'V1_P0S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V2_P1S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V3_P0S_FIB_0618': 'ELIMINATED_IS_OOS_SCREEN'} {'P1_SHORT_ONLY_TREND_CAP4': '6/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '6/16', 'N5_P1S_EMA20': '7/16', 'N6_P1S_EMA100': '6/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '6/16', 'V3_P0S_FIB_0618': '4/16'} 121.8
-best=None verdict=NO_QUALIFIED_VERSION gates={'P1_SHORT_ONLY_TREND_CAP4': '6/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '6/16', 'N5_P1S_EMA20': '7/16', 'N6_P1S_EMA100': '6/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '6/16', 'V3_P0S_FIB_0618': '4/16'} -> <out>
-orders csv sha256=8c1e6e54e2562e218c05c45e992970acae20d5f9d31372fbf403610fdd6ddf95 rows=295763
-SMOKE_OK {'P1_SHORT_ONLY_TREND_CAP4': 'ELIMINATED_IS_OOS_SCREEN', 'N1_COIN_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N2_BTC_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N3_COIN_OR_BTC_NO_CAP': 'ELIMINATED_IS_OOS_SCREEN', 'N4_SHORT_CAP4_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N5_P1S_EMA20': 'ELIMINATED_IS_OOS_SCREEN', 'N6_P1S_EMA100': 'ELIMINATED_IS_OOS_SCREEN', 'V1_P0S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V2_P1S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V3_P0S_FIB_0618': 'ELIMINATED_IS_OOS_SCREEN'} {'P1_SHORT_ONLY_TREND_CAP4': '6/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '6/16', 'N5_P1S_EMA20': '7/16', 'N6_P1S_EMA100': '6/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '6/16', 'V3_P0S_FIB_0618': '4/16'} 118.7
-determinism: orders CSV identical (sha 8c1e6e54...); results JSON identical except executed_utc and runtime_seconds
-
-[planted]
-best=None verdict=NO_QUALIFIED_VERSION gates={'P1_SHORT_ONLY_TREND_CAP4': '12/16', 'N1_COIN_FILTER_ONLY': '14/16', 'N2_BTC_FILTER_ONLY': '14/16', 'N3_COIN_OR_BTC_NO_CAP': '14/16', 'N4_SHORT_CAP4_ONLY': '13/16', 'N5_P1S_EMA20': '11/16', 'N6_P1S_EMA100': '12/16', 'V1_P0S_ADV7_GE_5M': '14/16', 'V2_P1S_ADV7_GE_5M': '12/16', 'V3_P0S_FIB_0618': '11/16'} -> <out>
-orders csv sha256=11f3e1bf046d1bd009691a87e7df2fd3b2a7800bb804f617762401588f05fab0 rows=318253
-SMOKE_OK {'P1_SHORT_ONLY_TREND_CAP4': 'ELIMINATED_IS_OOS_SCREEN', 'N1_COIN_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N2_BTC_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N3_COIN_OR_BTC_NO_CAP': 'ELIMINATED_IS_OOS_SCREEN', 'N4_SHORT_CAP4_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N5_P1S_EMA20': 'ELIMINATED_IS_OOS_SCREEN', 'N6_P1S_EMA100': 'ELIMINATED_IS_OOS_SCREEN', 'V1_P0S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V2_P1S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V3_P0S_FIB_0618': 'ELIMINATED_IS_OOS_SCREEN'} {'P1_SHORT_ONLY_TREND_CAP4': '12/16', 'N1_COIN_FILTER_ONLY': '14/16', 'N2_BTC_FILTER_ONLY': '14/16', 'N3_COIN_OR_BTC_NO_CAP': '14/16', 'N4_SHORT_CAP4_ONLY': '13/16', 'N5_P1S_EMA20': '11/16', 'N6_P1S_EMA100': '12/16', 'V1_P0S_ADV7_GE_5M': '14/16', 'V2_P1S_ADV7_GE_5M': '12/16', 'V3_P0S_FIB_0618': '11/16'} 128.5
-
-[dirty]
-best=None verdict=NO_QUALIFIED_VERSION gates={'P1_SHORT_ONLY_TREND_CAP4': '4/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '5/16', 'N5_P1S_EMA20': '5/16', 'N6_P1S_EMA100': '5/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '4/16', 'V3_P0S_FIB_0618': '3/16'} -> <out>
-orders csv sha256=52a64bfca0d5d0b7602ba80e00a9ef019284be34d7c790a601df07c7b92d43f6 rows=282427
-SMOKE_OK {'P1_SHORT_ONLY_TREND_CAP4': 'ELIMINATED_IS_OOS_SCREEN', 'N1_COIN_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N2_BTC_FILTER_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N3_COIN_OR_BTC_NO_CAP': 'ELIMINATED_IS_OOS_SCREEN', 'N4_SHORT_CAP4_ONLY': 'ELIMINATED_IS_OOS_SCREEN', 'N5_P1S_EMA20': 'ELIMINATED_IS_OOS_SCREEN', 'N6_P1S_EMA100': 'ELIMINATED_IS_OOS_SCREEN', 'V1_P0S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V2_P1S_ADV7_GE_5M': 'ELIMINATED_IS_OOS_SCREEN', 'V3_P0S_FIB_0618': 'ELIMINATED_IS_OOS_SCREEN'} {'P1_SHORT_ONLY_TREND_CAP4': '4/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '5/16', 'N5_P1S_EMA20': '5/16', 'N6_P1S_EMA100': '5/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '4/16', 'V3_P0S_FIB_0618': '3/16'} 115.9
-
-[forward path, FWD_START moved to 2026-10-01 in the module object only]
-best=None verdict=NO_QUALIFIED_VERSION gates={'P1_SHORT_ONLY_TREND_CAP4': '6/16', 'N1_COIN_FILTER_ONLY': '2/16', 'N2_BTC_FILTER_ONLY': '2/16', 'N3_COIN_OR_BTC_NO_CAP': '2/16', 'N4_SHORT_CAP4_ONLY': '6/16', 'N5_P1S_EMA20': '7/16', 'N6_P1S_EMA100': '6/16', 'V1_P0S_ADV7_GE_5M': '2/16', 'V2_P1S_ADV7_GE_5M': '6/16', 'V3_P0S_FIB_0618': '4/16'} -> <out>
-orders csv sha256=6e2eca7eb2c97ded1ac11f500955363273cd17889e7b27067ef92688c6d55898 rows=310741
-FWD_SMOKE P1_SHORT_ONLY_TREND_CAP4 ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N1_COIN_FILTER_ONLY ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N2_BTC_FILTER_ONLY ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N3_COIN_OR_BTC_NO_CAP ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N4_SHORT_CAP4_ONLY ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N5_P1S_EMA20 ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE N6_P1S_EMA100 ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE V1_P0S_ADV7_GE_5M ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE V2_P1S_ADV7_GE_5M ELIMINATED_IS_OOS_SCREEN COMPUTED 2 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': False, 'F2_FWD_NET_2X_POSITIVE_AND_PF': True, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': True, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': True, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': True}
-FWD_SMOKE V3_P0S_FIB_0618 ELIMINATED_IS_OOS_SCREEN COMPUTED 44 {'F1_FWD_FILLS_GE_30_AND_FILL_DAYS_GE_20': True, 'F2_FWD_NET_2X_POSITIVE_AND_PF': False, 'F3_FWD_PRICE_NET_PER_FILL_ABOVE_ZERO_AND_H32_SHORT_SUBSET': False, 'F4_FWD_BEAT_RANDOM_DIRECTION_P99_PER_TRADE_AND_PER_EVENT': False, 'F5_FWD_DAILY_MDD_LE_G4': True, 'F6_FWD_SINGLE_COIN_CONCENTRATION_G8': False, 'F7_FWD_STOP_PLUS_0_25R_STRESS_G9': False, 'F8_FWD_BOTH_HALVES_NET_POSITIVE_AND_PF': False}
-FWD_SMOKE_OK FORWARD_DATA_RELEASE_APPLIED
-
-[forward path precheck-only: precheck_table over study_windows() incl. FWD; FWD checks reported as non-lock]
-pool precheck -> <out> lock_preconditions_all_passed=False
-FWD_PRECHECK windows= ['FWD', 'IS', 'OOS'] fwd_non_lock= {'FWD_order_lifetime_30m_coverage_ge_0_99': True, 'FWD_executed_bar_rate_ge_0_95': True, 'FWD_unconstrained_short_fills_ge_400': False, 'FWD_planned_funding_missing_le_1pct': True, 'FWD_distinct_filled_coins_ge_20': False, 'FWD_tick_unknown_coin_bars_le_1pct': True, 'FWD_btc_1d_trend_available_all_days': True}
-FWD_PRECHECK lock_keys_with_FWD= []
-FWD_PRECHECK v3= {'IS': 35439, 'OOS': 50780, 'FWD': 4398}
-FWD_PRECHECK_OK
-
-[equivalence vs H32 v2 run_book(sides=SHORT) on synthetic clean, after dropping the v2-only boundary_class tag]
-EQUIV P0_SHORT_ONLY IS orders=22029 boundary_tagged=25 identical_after_dropping_tag=True
-EQUIV P0_SHORT_ONLY OOS orders=25685 boundary_tagged=44 identical_after_dropping_tag=True
-EQUIV P1_SHORT_ONLY_TREND_CAP4 IS orders=7473 boundary_tagged=12 identical_after_dropping_tag=True
-EQUIV P1_SHORT_ONLY_TREND_CAP4 OOS orders=8039 boundary_tagged=23 identical_after_dropping_tag=True
-EQUIV N4_SHORT_CAP4_ONLY IS orders=10264 boundary_tagged=13 identical_after_dropping_tag=True
-EQUIV N4_SHORT_CAP4_ONLY OOS orders=11118 boundary_tagged=29 identical_after_dropping_tag=True
-EQUIV_ALL_IDENTICAL
-```
+（H34 v2 第 1 輪貼文到此結束。尚未鎖版；沒有任何含損益的回測；全程離線，零實盤。）
