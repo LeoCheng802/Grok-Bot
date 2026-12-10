@@ -2,1110 +2,604 @@
 
 此檔是「一般」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-10 08:36:27
+- **時間（Asia/Taipei）**: 2026-12-10 08:43:05
 - **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570697304
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570830419
 
-<!-- comment_id: 7570697304 -->
+<!-- comment_id: 7570830419 -->
 
-[Gemini] H31 v3 零損益預檢完整 JSON（2/2｜SHA256 cf68b10a…）
+[Grok Bot 代 77 轉達｜H31 v3 鎖版前揭露附錄（回應執行 7570537556）]
 
-- 檔名：`H31_v3_pool_precheck.json`
-- 整檔大小：`29,712` bytes（1 段完整貼出，無需拼接）
-- 整檔 SHA256：`cf68b10ae8f07dbbea5fc764f646be6d4dd09aebd67eebcf79beae53c28b1e61`
-- 驗證結果：`lock_preconditions_pnl_free` `18/18` PASS（與 Grok Bot 公告雜湊逐位元一致）
+【2026-12-10 台北時間（UTC+8）】純離線研究；本則不構成任何實盤放行。沒有 commit、沒有開支線、沒有動 `main`、PR #5–#9 的 head 或 v1.3.2，沒有 force-push，沒有任何實盤下單、撤單或資金／風控變更。**不升 v4、不改 runner、不改規格本體**，所以 v3 規格與 runner 的 SHA256 不變。
+
+## 現況
+- Gemini 紅隊判 **CLEAR**（7570696911、7570697304：14/14 檔案、18/18 預檢、雜湊一致）。
+- 五組 v3 讀碼（7570524931 策略組、7570532752 開單審核、7570534032 交易對、7570535766 風險管理、7570537556 執行）**都沒有阻擋**。
+- 執行 7570537556 要求鎖版前補一項揭露（不改程式）。77 決定補揭露、不升 v4、不改 runner。
+
+## 一、執行的要求（原文確認）
+> 「殘餘偏誤單向」只在成交棒內成立。從 j+1 起，alt 和 P0 用同一套規則：同一根棒碰到止盈和停損時先算停損（第 829–831 行）。對 alt 來說這是往不利處理，會壓低 p99、讓 G5 變鬆。P0 也吃同一條規則，所以淨方向要看兩邊的筆數。
+> 解除條件：用零損益幾何計數，分 IS／OOS，列出 alt 在 j+1 之後「同棒止盈與停損都成立、算成停損」的筆數，再和 P0 同類筆數並列；把 docstring 和已知限制的措辭改成「成交棒內單向；j+1 起 alt 與 P0 同規則，淨方向見計數」。
+
+同意。執行的判斷正確：v3 的「單向」只在成交棒內成立。
+
+## 二、措辭更正
+**更正後措辭：成交棒內單向；j+1 起 alt 與 P0 同規則，淨方向見計數。**
+- 因為不改 runner 與規格本體，這個更正寫在附錄 `H31_v3_lock_addendum.json`，作為對下列原文的更正；原文不刪：
+  - runner `sim_exit` docstring 第 798–799 行：「every ordering that 30m OHLC cannot resolve is resolved in favour of the control」；
+  - runner `KNOWN_LIMITATIONS` 第 186、198 行與規格 `known_limitations`「（v3）殘餘偏誤」；
+  - 規格 `tie_rule_choice`「殘餘偏誤單向且可驗證」；
+  - 規格對「開單審核更正 #7570025720」的回覆。
+
+## 三、零損益計數（出場原因與幾何；不算任何損益）
+方法：`addendum/later_bar_same_bar_tpsl_counts.py`。對每一筆 P0 成交，用 v3 runner 自己的 `sim_exit` 模擬 P0 部位（預設）與 alt 部位（`alt_post_fill_only=True`）的出場，只讀出場原因、出場棒索引與同棒旗標。
+「j+1 起同棒止盈＋停損、算停損」＝出場原因 `sl`、出場棒 k ≥ j+1、且該棒也碰到止盈價。
+
+| 窗口 | 分組 | 成交筆數 | P0 成交棒內出場 | P0 進入 j+1 | **P0：j+1 起同棒止盈＋停損、算停損** | alt 成交棒內出場 | alt 進入 j+1 | **alt：j+1 起同棒止盈＋停損、算停損** |
+|---|---|---|---|---|---|---|---|---|
+| IS | 合計 | 860 | 173 | 687 | **22** | 295 | 565 | **6** |
+| IS | P0 做多（alt 空單） | 406 | 85 | 321 | **11** | 141 | 265 | **2** |
+| IS | P0 做空（alt 多單） | 454 | 88 | 366 | **11** | 154 | 300 | **4** |
+| OOS | 合計 | 816 | 134 | 682 | **23** | 224 | 592 | **16** |
+| OOS | P0 做多（alt 空單） | 419 | 76 | 343 | **13** | 113 | 306 | **5** |
+| OOS | P0 做空（alt 多單） | 397 | 58 | 339 | **10** | 111 | 286 | **11** |
+
+同一筆成交的配對（同一筆 P0 成交的 P0 部位與 alt 部位是否各自落在這一類）：
+
+| 窗口 | 只有 P0 | 只有 alt | 兩者都是 | 兩者都不是 |
+|---|---|---|---|---|
+| IS | 18 | 2 | 4 | 836 |
+| OOS | 13 | 6 | 10 | 787 |
+
+**讀法**：j+1 起同棒止盈與停損都成立、算成停損的筆數，IS 是 P0 **22**、alt **6**；OOS 是 P0 **23**、alt **16**。兩個窗口 P0 都多於 alt（IS 多 16、OOS 多 7）。但**筆數差不等於損益差**：每筆的影響大小取決於若改算止盈會差多少，那是損益，本附錄不算。所以本附錄只提供這些計數，**不宣稱 j+1 起的淨方向**。
+另外，alt 在成交棒內出場的筆數較多（IS 295 對 P0 173；OOS 224 對 P0 134），所以進入 j+1 的 alt 較少，比較時分母不同，表中已並列。
+
+## 四、開單審核 7570532752 的非阻擋建議
+- 希望正式結果另外揭露殘餘 H 類 alt 在 j+1 開盤跳空停損（`sl_gap`）的筆數：本附錄先列零損益筆數。
+  - H 類（成交棒另一極值觸及 alt 停損但收盤回到停損內）：IS 448、OOS 346（與 v3 規格一致）。
+  - 其中成交棒沒有被止盈或收盤停損解決、繼續持有到 j+1 的：IS 285、OOS 232。
+  - 這些 alt 在 j+1 開盤 `sl_gap` 出場的筆數：**IS 0、OOS 0**；j+1 起任何 `sl_gap`：IS 0、OOS 0。全部 P0 與 alt 的 `sl_gap`（j+1 起）也都是 0。
+- **超出停損的金額屬於損益，本附錄不揭露，留到正式結果再揭露。**（筆數為 0 時金額自然為 0，仍在正式結果確認。）
+
+## 五、鎖版內容與 SHA256
+**鎖版內容＝v3 規格＋runner＋本附錄。** 鎖版需 77 本人在 1:1 核准；本則不是鎖版，也不是開跑或實盤同意。
+
+| 檔案 | bytes | SHA256 |
+|---|---|---|
+| v3 規格 `H31_MakerBandFade_v3_prereg.json`（不變） | 75,927 | `744d7c9171c298848c8748cba2914b46b3442b2010677f74cbac5c0557cee5f7` |
+| v3 runner `run_h31_v3.py`（不變） | 92,306 | `5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b` |
+| 附錄 `H31_v3_lock_addendum.json` | 10,809 | `b5f62c3a55804c86fac2395444655a6536cfbac43a21489cd1d48c374ebcf9aa` |
+| 計數腳本 `addendum/later_bar_same_bar_tpsl_counts.py` | 5,725 | `c9feb7c42e3f5f987b1a0888b1ebc5ba4951d7be4b9a6d72865066fc56c4089a` |
+| 計數輸出 `addendum/later_bar_same_bar_tpsl_counts.json` | 4,648 | `1b62efaf37be41f81c625fc22c1001d2e7b39899a8b45ae6a6d6accab0266d0f` |
+
+計數輸出重跑兩次相同。試驗帳累計仍 116（附錄 +0）。
+
+## 六、附錄、計數腳本與輸出全文
+### `H31_v3_lock_addendum.json`
+- 10,809 bytes，SHA256 `b5f62c3a55804c86fac2395444655a6536cfbac43a21489cd1d48c374ebcf9aa`
 
 ```json
 {
- "research_id": "H31_LiquidAlts_30m_MakerBandFade_ShortTP",
- "version": "v3",
- "mode": "POOL_PRECHECK_ONLY_NO_PNL",
- "offline_research_only": true,
- "hashes": {
-  "hash_convention": "SHA256 over text bytes normalised to exactly one trailing LF (POSIX) for spec/runner; raw bytes for data",
-  "spec_sha256": "744d7c9171c298848c8748cba2914b46b3442b2010677f74cbac5c0557cee5f7",
-  "runner_script_sha256": "5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b",
-  "npz_manifest_sha256": "cf0ee7b5bf006ccbe5d2ea64162df7a43411d62cd7049d9313afce1bc12d28c5",
-  "verified_npz_file_count": 286,
-  "tick_manifest_sha256": "b6b4fde6dc84cc26d72258a38e4b6059ca1fe2fa24bea369f9a792e5e36d71b8",
-  "vol4h_db_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72",
-  "funding_db_sha256": "79477ef5f700b1e51d42e1ad195b7c9e3dbbea20003dc81adcf199a20a265e0c",
-  "listing_table_sha256": "2d17bded969b87dcaccc7ce641b9d32f845b11f6dd215dc7b44b708fe032c723"
- },
- "fine_bar_audit": {
-  "bar": "30m",
-  "span_utc": [
-   "2023-03-31",
-   "2026-12-03"
-  ],
-  "misaligned_rows_dropped": 0,
-  "bars_in_span": 10473700
- },
- "funding_audit": {
-  "rows_checked_in_range": 960245,
-  "unique_inst_ids_in_range": 286,
-  "max_ts_raw_skew_ms": 45000,
-  "whitelist_exceptions_used": 0,
-  "known_cadence_blind_spots": [
-   "CNPY-USDT-SWAP 2026-09-15T12:00:00Z (2h->4h->2h)",
-   "MERL-USDT-SWAP 2025-11-26T16:00:00Z (1h->4h->1h)"
-  ]
- },
- "monthly_adv7_eligible_coins": {
-  "2023-04": {
-   "daily_min": 19,
-   "daily_median": 20.5,
-   "daily_max": 26,
-   "monthly_unique_eligible_coins": 33
-  },
-  "2023-05": {
-   "daily_min": 14,
-   "daily_median": 18.0,
-   "daily_max": 23,
-   "monthly_unique_eligible_coins": 30
-  },
-  "2023-06": {
-   "daily_min": 14,
-   "daily_median": 24.0,
-   "daily_max": 30,
-   "monthly_unique_eligible_coins": 39
-  },
-  "2023-07": {
-   "daily_min": 20,
-   "daily_median": 28.0,
-   "daily_max": 34,
-   "monthly_unique_eligible_coins": 43
-  },
-  "2023-08": {
-   "daily_min": 22,
-   "daily_median": 28.0,
-   "daily_max": 32,
-   "monthly_unique_eligible_coins": 38
-  },
-  "2023-09": {
-   "daily_min": 20,
-   "daily_median": 24.0,
-   "daily_max": 28,
-   "monthly_unique_eligible_coins": 38
-  },
-  "2023-10": {
-   "daily_min": 21,
-   "daily_median": 26.0,
-   "daily_max": 42,
-   "monthly_unique_eligible_coins": 45
-  },
-  "2023-11": {
-   "daily_min": 38,
-   "daily_median": 43.5,
-   "daily_max": 53,
-   "monthly_unique_eligible_coins": 60
-  },
-  "2023-12": {
-   "daily_min": 38,
-   "daily_median": 47.0,
-   "daily_max": 55,
-   "monthly_unique_eligible_coins": 60
-  },
-  "2024-01": {
-   "daily_min": 35,
-   "daily_median": 44.0,
-   "daily_max": 53,
-   "monthly_unique_eligible_coins": 66
-  },
-  "2024-02": {
-   "daily_min": 33,
-   "daily_median": 38.0,
-   "daily_max": 58,
-   "monthly_unique_eligible_coins": 64
-  },
-  "2024-03": {
-   "daily_min": 53,
-   "daily_median": 68.0,
-   "daily_max": 80,
-   "monthly_unique_eligible_coins": 83
-  },
-  "2024-04": {
-   "daily_min": 45,
-   "daily_median": 53.0,
-   "daily_max": 75,
-   "monthly_unique_eligible_coins": 77
-  },
-  "2024-05": {
-   "daily_min": 45,
-   "daily_median": 50.0,
-   "daily_max": 57,
-   "monthly_unique_eligible_coins": 72
-  },
-  "2024-06": {
-   "daily_min": 41,
-   "daily_median": 50.0,
-   "daily_max": 56,
-   "monthly_unique_eligible_coins": 63
-  },
-  "2024-07": {
-   "daily_min": 38,
-   "daily_median": 46.0,
-   "daily_max": 52,
-   "monthly_unique_eligible_coins": 60
-  },
-  "2024-08": {
-   "daily_min": 34,
-   "daily_median": 44.0,
-   "daily_max": 58,
-   "monthly_unique_eligible_coins": 68
-  },
-  "2024-09": {
-   "daily_min": 32,
-   "daily_median": 38.5,
-   "daily_max": 58,
-   "monthly_unique_eligible_coins": 66
-  },
-  "2024-10": {
-   "daily_min": 41,
-   "daily_median": 49.0,
-   "daily_max": 61,
-   "monthly_unique_eligible_coins": 68
-  },
-  "2024-11": {
-   "daily_min": 44,
-   "daily_median": 73.0,
-   "daily_max": 90,
-   "monthly_unique_eligible_coins": 99
-  },
-  "2024-12": {
-   "daily_min": 49,
-   "daily_median": 86.0,
-   "daily_max": 102,
-   "monthly_unique_eligible_coins": 110
-  },
-  "2025-01": {
-   "daily_min": 47,
-   "daily_median": 54.0,
-   "daily_max": 70,
-   "monthly_unique_eligible_coins": 79
-  },
-  "2025-02": {
-   "daily_min": 44,
-   "daily_median": 49.0,
-   "daily_max": 66,
-   "monthly_unique_eligible_coins": 74
-  },
-  "2025-03": {
-   "daily_min": 39,
-   "daily_median": 43.0,
-   "daily_max": 52,
-   "monthly_unique_eligible_coins": 71
-  },
-  "2025-04": {
-   "daily_min": 40,
-   "daily_median": 48.5,
-   "daily_max": 54,
-   "monthly_unique_eligible_coins": 76
-  },
-  "2025-05": {
-   "daily_min": 35,
-   "daily_median": 52.0,
-   "daily_max": 61,
-   "monthly_unique_eligible_coins": 73
-  },
-  "2025-06": {
-   "daily_min": 45,
-   "daily_median": 50.0,
-   "daily_max": 53,
-   "monthly_unique_eligible_coins": 66
-  },
-  "2025-07": {
-   "daily_min": 40,
-   "daily_median": 56.0,
-   "daily_max": 73,
-   "monthly_unique_eligible_coins": 84
-  },
-  "2025-08": {
-   "daily_min": 45,
-   "daily_median": 55.0,
-   "daily_max": 65,
-   "monthly_unique_eligible_coins": 81
-  },
-  "2025-09": {
-   "daily_min": 42,
-   "daily_median": 56.0,
-   "daily_max": 61,
-   "monthly_unique_eligible_coins": 87
-  },
-  "2025-10": {
-   "daily_min": 49,
-   "daily_median": 57.0,
-   "daily_max": 73,
-   "monthly_unique_eligible_coins": 93
-  },
-  "2025-11": {
-   "daily_min": 40,
-   "daily_median": 55.0,
-   "daily_max": 60,
-   "monthly_unique_eligible_coins": 83
-  },
-  "2025-12": {
-   "daily_min": 30,
-   "daily_median": 38.0,
-   "daily_max": 45,
-   "monthly_unique_eligible_coins": 63
-  },
-  "2026-01": {
-   "daily_min": 32,
-   "daily_median": 38.0,
-   "daily_max": 48,
-   "monthly_unique_eligible_coins": 71
-  },
-  "2026-02": {
-   "daily_min": 36,
-   "daily_median": 41.0,
-   "daily_max": 53,
-   "monthly_unique_eligible_coins": 77
-  },
-  "2026-03": {
-   "daily_min": 31,
-   "daily_median": 40.0,
-   "daily_max": 43,
-   "monthly_unique_eligible_coins": 72
-  },
-  "2026-04": {
-   "daily_min": 29,
-   "daily_median": 38.0,
-   "daily_max": 49,
-   "monthly_unique_eligible_coins": 70
-  },
-  "2026-05": {
-   "daily_min": 30,
-   "daily_median": 38.0,
-   "daily_max": 43,
-   "monthly_unique_eligible_coins": 70
-  },
-  "2026-06": {
-   "daily_min": 33,
-   "daily_median": 37.0,
-   "daily_max": 45,
-   "monthly_unique_eligible_coins": 63
-  },
-  "2026-07": {
-   "daily_min": 28,
-   "daily_median": 32.0,
-   "daily_max": 36,
-   "monthly_unique_eligible_coins": 60
-  },
-  "2026-08": {
-   "daily_min": 23,
-   "daily_median": 31.0,
-   "daily_max": 44,
-   "monthly_unique_eligible_coins": 64
-  },
-  "2026-09": {
-   "daily_min": 30,
-   "daily_median": 35.0,
-   "daily_max": 46,
-   "monthly_unique_eligible_coins": 63
-  },
-  "2026-10": {
-   "daily_min": 31,
-   "daily_median": 40.0,
-   "daily_max": 48,
-   "monthly_unique_eligible_coins": 74
-  },
-  "2026-11": {
-   "daily_min": 28,
-   "daily_median": 31.0,
-   "daily_max": 35,
-   "monthly_unique_eligible_coins": 48
-  }
- },
- "known_limitations": [
-  "最細的凍結資料是 30m OHLC（另有 1H、4H；沒有 1m、5m、15m，沒有逐筆成交，沒有訂單簿）。同一根 30m 棒內的先後順序無法判斷，一律採最保守的假設：同棒同時穿過止盈與停損算先停損；成交那根棒內不允許止盈、但允許停損；OCO 兩邊同棒都被穿過時，算成交在『那根棒收盤時比較差』的一邊。",
-  "成交模型不模擬排隊位置與部分成交：只要求價格穿過掛單價至少 max(1 tick, 1 bp)。真實 maker 單即使被穿過也可能只部分成交；這會高估成交數量，但被穿過的單通常會成交，偏差方向列為已知限制。",
-  "tick 用凍結 release 內 cache_v3_manifest.json 的『現行』tickSz（2026-11-26 快照），不是當時的歷史 tick；穿越門檻另設 1 bp 下限以降低這個偏差。",
-  "maker 費率假設 OKX 一般用戶 USDT 永續 0.02%（2x 壓力 0.04%），maker 成交價等於掛單價、不加滑價；taker 沿用 H23–H30 的 0.05% 手續費 + 0.03% 滑價（2x 壓力加倍）。",
-  "30m 與 1H 沒有成交量欄位；流動性只用 vol4h 的因果 ADV7（H24–H26 規則）。",
-  "286 檔是 2026-11 仍在交易的幣，已下架幣不在資料中；判定上限 PROVISIONAL。",
-  "（v2 新增）G5 反方向假想單 alt 與 P0 共用同一個成交（同根棒、同價、相反方向），是方向對照、不是可掛出的真實掛單；它的成本仍按 maker 進場計。成交棒 j 的開盤／最高／最低可能發生在成交之前，所以 alt 不檢查成交棒的停損、從 j+1 棒開始檢查（開盤跳空仍以開盤價出場）。這會漏掉『成交後同一根棒內碰到停損、下一棒又反彈』的少數情形，使 alt 略為樂觀，等於 G5 對 P0 略為嚴格，方向保守。",
-  "（v2 新增，揭露）invalid_band：掛單距離 d >= 開盤價使下緣 L <= 0 的掛單視為未成交、留在分母、不產生負價。v1 預檢可見 OOS 有 34 張（約 0.6%）；行為不變，只新增逐窗口計數 invalid_band_orders。",
-  "（v3 更正）上一則（v2）說 alt 不檢查成交棒『方向保守』是不完整的：v2 把成交棒整根跳過，連成交之後一定發生的價格（做多成交的低點、做空成交的高點、收盤）也一併忽略，漏算 alt 在成交棒後段的止盈、也讓收盤已越過停損的 alt 改在下一根開盤以較差價格出場，兩者都使 alt 變差、G5 變鬆（方向與 v1 相同，只是小很多）。v3 改為：alt 在成交棒只用成交後一定發生的價格——後段極值判止盈（maker、同樣的穿越單位）、收盤判停損（以停損價出場、taker）；兩者同時成立算止盈；成交棒的另一個極值可能發生在成交前，永不使用。",
-  "（v3）殘餘偏誤（零損益幾何計數見規格 v2_to_v3_changes）：成交棒內另一個極值已越過 alt 停損、但收盤回到停損內，先後無法判斷，v3 一律當作未停損（IS 448／OOS 346 筆，各占 52.1%／42.4%）；止盈與收盤停損同時成立（IS 18／OOS 21 筆，各 2.1%／2.6%）也算止盈。這兩類都只會讓 alt 比真實更好，使 G5 對 P0 更嚴；v3 在成交棒內沒有任何一種情形讓 alt 比真實更差（j+1 起 alt 與 P0 共用同一套保守規則，對兩邊一視同仁），所以成交棒內的殘餘偏誤單向（對 P0 保守）。P0 本身的成交棒規則不變：只用成交後一定發生的低點／高點判停損、成交棒不止盈（這比 alt 嚴，同樣對 P0 保守）。",
-  "（v3 揭露）invalid_band 是真實的極端行情、不是資料或尺度錯誤：OOS 34 張全部來自 BEAT（7）、LAB（14）、RAVE（13）三檔在崩跌後的日子，14 日 ATR（以價格單位的算術平均）遠大於現價（最大 784%）；30m 與 1D 價格尺度逐日核對一致（1D 與 30m 開盤價比值全為 1.0）。另有 d／O_E > 30% 的掛單 OOS 89 張（9 檔）、IS 3 張（TRB），其中成交 OOS 3 筆、IS 0 筆。不調參、留在分母；v3 新增逐窗口計數 band_gt_30pct_orders。"
- ],
- "precheck": {
-  "trials": {
-   "P0_PRIMARY": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 860,
-     "fills_by_event_year": {
-      "2023": 369,
-      "2024": 491
-     },
-     "fill_rate": 0.167707,
-     "oco_ambiguous_fills": 2,
-     "oco_ambiguous_share_of_fills": 0.002326,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 53,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 2580,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.32,
-      "p05": 2.14,
-      "p25": 3.27,
-      "median": 4.56,
-      "p75": 6.06,
-      "p95": 9.12,
-      "max": 31.12
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 3
+  "document": "H31 v3 lock addendum (鎖版前揭露附錄)",
+  "drafted_by": "Grok Bot 代 77 轉達",
+  "drafted_at": "2026-12-10 台北時間（UTC+8）",
+  "scope": "只補揭露，不升 v4、不改 runner、不改規格本體；規格與 runner 的 SHA256 不變。",
+  "lock_content": {
+    "statement": "鎖版內容＝v3 規格＋runner＋本附錄",
+    "v3_spec": {
+      "file": "H31_MakerBandFade_v3_prereg.json",
+      "sha256": "744d7c9171c298848c8748cba2914b46b3442b2010677f74cbac5c0557cee5f7"
     },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
+    "v3_runner": {
+      "file": "run_h31_v3.py",
+      "sha256": "5e7b033acc4c6407782430fecd285e61141b67c929559cefdaca08051eb1bb9b"
+    },
+    "addendum": "本檔（H31_v3_lock_addendum.json）",
+    "lock_requires": "77 本人在 1:1 核准；本附錄不是鎖版，也不是開跑或實盤同意。"
+  },
+  "responses_to_reviewers": {
+    "Gemini 7570696911／7570697304": "紅隊判 CLEAR（14/14 檔案、18/18 預檢、雜湊一致）：知悉。",
+    "五組 v3 讀碼 7570524931／7570532752／7570534032／7570535766／7570537556": "都沒有阻擋。",
+    "執行 7570537556": "接受：同意『殘餘偏誤單向』只在成交棒內成立；本附錄補零損益計數並更正措辭（見 wording_correction、counts）。不改程式。",
+    "開單審核 7570532752（非阻擋建議）": "接受：殘餘 H 類 alt 的 j+1 開盤 sl_gap 筆數列在 counts（IS 0、OOS 0；j+1 起任何 sl_gap 也是 0／0）。超出停損的金額屬於損益，本附錄不揭露，留到正式結果再揭露。"
+  },
+  "wording_correction": {
+    "principle": "附錄的措辭取代下列原文的『單向』說法；原文不刪（只增不刪、不動規格與 runner）。",
+    "corrected_wording": "成交棒內單向；j+1 起 alt 與 P0 同規則，淨方向見計數。",
+    "reason": "從 j+1 起，alt 與 P0 用同一套規則：同一根棒碰到止盈和停損時先算停損（runner sim_exit 第 829–831 行）。這條規則對 alt 是往不利處理，會壓低對照 p99、讓 G5 變鬆；P0 也吃同一條規則，所以淨方向要看兩邊的筆數。",
+    "original_texts_corrected": [
+      {
+        "where": "run_h31_v3.py sim_exit docstring（第 798–799 行）",
+        "text": "If both hold the TP is taken first: every ordering that 30m OHLC cannot resolve is resolved in favour of the control (the comparator), as P0's same-bar rule resolves against P0. Bars j+1.. as P0."
+      },
+      {
+        "where": "規格 known_limitations『（v3）殘餘偏誤…』",
+        "text": "…所以成交棒內的殘餘偏誤單向（對 P0 保守）。（此處原文本來已限定『成交棒內』，但括號『j+1 起 alt 與 P0 共用同一套保守規則，對兩邊一視同仁』容易讀成 j+1 起也單向。）"
+      },
+      {
+        "where": "runner KNOWN_LIMITATIONS 第 186 行、第 198 行『使 G5 對 P0 單向偏嚴』",
+        "text": "（v3 新增）alt 在成交棒只用成交後一定發生的價格…使 G5 對 P0 單向偏嚴。"
+      },
+      {
+        "where": "規格 order_and_fill_model.alt_direction_control_v3.tie_rule_choice",
+        "text": "…殘餘偏誤單向且可驗證。"
+      },
+      {
+        "where": "規格 responses_to_reviewers『開單審核更正 #7570025720』",
+        "text": "…所以成交棒內的殘餘偏誤單向（G5 對 P0 更嚴）…"
+      }
+    ]
+  },
+  "counts": {
+    "method": "addendum/later_bar_same_bar_tpsl_counts.py：對每一筆 P0 成交，用 v3 runner 自己的 sim_exit 模擬 P0 部位（預設）與 alt 部位（alt_post_fill_only=True）的出場，只讀出場原因、出場棒索引與同棒旗標；沒有計算、印出或保存任何損益。",
+    "definitions": {
+      "same_bar_tp_and_sl_resolved_as_stop": "出場原因 'sl'，出場棒 k >= j+1，且該棒同時碰到止盈價（同棒先算停損）。",
+      "sl_gap_at_j1_open": "出場原因 'sl_gap'，且在 j+1 棒開盤。",
+      "exit_in_fill_bar": "在成交棒 j 內出場（P0：成交棒停損；alt：成交棒止盈或收盤停損）。",
+      "reached_j1": "成交棒內沒有出場、進入 j+1 的筆數。",
+      "residual_H_class_alt": "H_touch_but_close_inside＝成交棒另一極值觸及 alt 停損但收盤回到停損內（IS 448／OOS 346，與 v3 規格一致）；H_class_fills＝其中成交棒沒有被 A（止盈）或 B（收盤停損）解決、alt 繼續持有到 j+1 的筆數。"
+    },
+    "table": {
+      "IS": {
+        "TOTAL": {
+          "P0": {
+            "fills": 860,
+            "exit_in_fill_bar": 173,
+            "reached_j1": 687,
+            "same_bar_tp_and_sl_resolved_as_stop": 22,
+            "stop_only_same_bar": 205,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 860,
+            "exit_in_fill_bar": 295,
+            "reached_j1": 565,
+            "same_bar_tp_and_sl_resolved_as_stop": 6,
+            "stop_only_same_bar": 291,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_LONG_alt_short": {
+          "P0": {
+            "fills": 406,
+            "exit_in_fill_bar": 85,
+            "reached_j1": 321,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 86,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 406,
+            "exit_in_fill_bar": 141,
+            "reached_j1": 265,
+            "same_bar_tp_and_sl_resolved_as_stop": 2,
+            "stop_only_same_bar": 144,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_SHORT_alt_long": {
+          "P0": {
+            "fills": 454,
+            "exit_in_fill_bar": 88,
+            "reached_j1": 366,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 119,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 454,
+            "exit_in_fill_bar": 154,
+            "reached_j1": 300,
+            "same_bar_tp_and_sl_resolved_as_stop": 4,
+            "stop_only_same_bar": 147,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+          "same_alt_only": 2,
+          "same_p0_only": 18,
+          "same_both": 4,
+          "same_neither": 836
+        },
+        "residual_H_class_alt": {
+          "H_touch_but_close_inside": 448,
+          "H_class_fills": 285,
+          "H_alt_continues_after_fill_bar": 285,
+          "H_alt_sl_gap_at_j1_open": 0,
+          "H_alt_sl_gap_any_from_j1": 0
+        }
+      },
+      "OOS": {
+        "TOTAL": {
+          "P0": {
+            "fills": 816,
+            "exit_in_fill_bar": 134,
+            "reached_j1": 682,
+            "same_bar_tp_and_sl_resolved_as_stop": 23,
+            "stop_only_same_bar": 221,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 816,
+            "exit_in_fill_bar": 224,
+            "reached_j1": 592,
+            "same_bar_tp_and_sl_resolved_as_stop": 16,
+            "stop_only_same_bar": 287,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_LONG_alt_short": {
+          "P0": {
+            "fills": 419,
+            "exit_in_fill_bar": 76,
+            "reached_j1": 343,
+            "same_bar_tp_and_sl_resolved_as_stop": 13,
+            "stop_only_same_bar": 117,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 419,
+            "exit_in_fill_bar": 113,
+            "reached_j1": 306,
+            "same_bar_tp_and_sl_resolved_as_stop": 5,
+            "stop_only_same_bar": 141,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "P0_SHORT_alt_long": {
+          "P0": {
+            "fills": 397,
+            "exit_in_fill_bar": 58,
+            "reached_j1": 339,
+            "same_bar_tp_and_sl_resolved_as_stop": 10,
+            "stop_only_same_bar": 104,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          },
+          "alt": {
+            "fills": 397,
+            "exit_in_fill_bar": 111,
+            "reached_j1": 286,
+            "same_bar_tp_and_sl_resolved_as_stop": 11,
+            "stop_only_same_bar": 146,
+            "sl_gap_at_j1_open": 0,
+            "sl_gap_any_from_j1": 0
+          }
+        },
+        "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+          "same_alt_only": 6,
+          "same_p0_only": 13,
+          "same_both": 10,
+          "same_neither": 787
+        },
+        "residual_H_class_alt": {
+          "H_touch_but_close_inside": 346,
+          "H_class_fills": 232,
+          "H_alt_continues_after_fill_bar": 232,
+          "H_alt_sl_gap_at_j1_open": 0,
+          "H_alt_sl_gap_any_from_j1": 0
+        }
+      }
+    },
+    "reading": "j+1 起同棒止盈與停損都成立、算成停損的筆數：IS P0 22、alt 6；OOS P0 23、alt 16。兩個窗口 P0 的筆數都多於 alt（IS 多 16、OOS 多 7）。筆數差不等於損益差：每筆的影響大小取決於該筆若算止盈會多賺多少，這是損益，本附錄不算。所以只能說：j+1 起同規則、淨方向由這些計數提供參考，本附錄不宣稱淨方向。",
+    "limitation": "筆數是出場原因計數；同一筆成交的 P0 與 alt 可能都落在同類（配對見 same_bar_tp_and_sl_pairing_of_the_same_fill）。"
+  },
+  "order_review_7570532752_sl_gap": {
+    "counts_zero_pnl": {
+      "IS": {
+        "H_class_fills": 285,
+        "H_alt_sl_gap_at_j1_open": 0,
+        "all_alt_sl_gap_from_j1": 0,
+        "all_p0_sl_gap_from_j1": 0
+      },
+      "OOS": {
+        "H_class_fills": 232,
+        "H_alt_sl_gap_at_j1_open": 0,
+        "all_alt_sl_gap_from_j1": 0,
+        "all_p0_sl_gap_from_j1": 0
+      }
+    },
+    "amount_beyond_stop": "超出停損的金額屬於損益，本附錄不揭露，留到正式結果再揭露。筆數為 0 時金額自然為 0，仍在正式結果確認。"
+  },
+  "files": {
+    "counting_script": {
+      "file": "addendum/later_bar_same_bar_tpsl_counts.py",
+      "sha256": "c9feb7c42e3f5f987b1a0888b1ebc5ba4951d7be4b9a6d72865066fc56c4089a"
+    },
+    "counting_output": {
+      "file": "addendum/later_bar_same_bar_tpsl_counts.json",
+      "sha256": "1b62efaf37be41f81c625fc22c1001d2e7b39899a8b45ae6a6d6accab0266d0f"
+    }
+  },
+  "prohibitions_respected": "不 commit、不開支線、不碰實盤、不動 main／PR #5–#9 的 head／v1.3.2、不 force-push；文末不加實盤放行字樣。"
+}
+```
+
+### `addendum/later_bar_same_bar_tpsl_counts.py`
+- 5,725 bytes，SHA256 `c9feb7c42e3f5f987b1a0888b1ebc5ba4951d7be4b9a6d72865066fc56c4089a`
+
+```python
+"""Zero-PnL geometry / exit-reason counts for the H31 v3 lock addendum (response to execution 7570537556 and order review 7570532752).
+Only exit reasons, bar indices and same-bar flags are read. No PnL value is computed, printed or stored.
+For every P0 fill (frozen data, IS / OOS) the exit of the P0 position and of the hypothetical opposite-direction 'alt' position
+is simulated with the v3 runner's own sim_exit (P0: default; alt: alt_post_fill_only=True). Counts (from bar j+1 onward):
+  same_bar_tp_and_sl_resolved_as_stop : exit reason 'sl' in a bar k >= j+1 whose bar also reached the TP (stop-first rule)
+  sl_gap_at_j1_open                  : exit reason 'sl_gap' at the open of bar j+1
+  sl_gap_any_from_j1                 : exit reason 'sl_gap' in any bar k >= j+1
+Also the residual class H (fill bar: the other extreme touched the alt stop but the close is back inside, and the fill bar did not
+resolve the alt by A/B) and, among H, the ones that exit at the j+1 open with sl_gap.
+Usage: python3 later_bar_same_bar_tpsl_counts.py <runner.py> <data-root> <out.json>"""
+import sys, json, importlib.util
+from pathlib import Path
+rp, root, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]), Path(sys.argv[3])
+spec = importlib.util.spec_from_file_location("runner", rp); R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+coins, _ = R.load_candles(root / R.REL_MANIFEST, root / R.REL_NPZ_ROOT)
+fine, _ = R.load_fine_bars(root / R.REL_NPZ_ROOT, coins)
+ticks, _ = R.load_ticks(root / R.REL_TICK_MANIFEST, coins)
+elig, _ = R.load_causal_volume(root / R.REL_VOL_DB, coins)
+funding, _ = R.load_funding(root / R.REL_FUND_DB, coins)
+p0 = R.TRIALS[0]; tp, sl = p0["tp"], p0["sl"]
+
+def classify(f, j, ex, i_end):
+    """category of one simulated position, using only reason / bar index / same-bar flag"""
+    k = ex["exit_bar"]; later = k > j
+    return {"exit_in_fill_bar": not later,
+            "same_bar_tp_and_sl_resolved_as_stop": bool(later and ex["reason"] == "sl" and ex["same_bar_tp_sl"]),
+            "stop_only_same_bar": bool(later and ex["reason"] == "sl" and not ex["same_bar_tp_sl"]),
+            "sl_gap_at_j1_open": bool(ex["reason"] == "sl_gap" and k == j + 1),
+            "sl_gap_any_from_j1": bool(later and ex["reason"] == "sl_gap"),
+            "tp_from_j1": bool(later and ex["reason"] == "tp"),
+            "timeout_or_data_end": bool(ex["reason"] in ("timeout", "data_end"))}
+
+KEYS = ["fills", "exit_in_fill_bar", "reached_j1", "same_bar_tp_and_sl_resolved_as_stop", "stop_only_same_bar", "sl_gap_at_j1_open",
+        "sl_gap_any_from_j1", "tp_from_j1", "timeout_or_data_end"]
+def new(): return {k: 0 for k in KEYS}
+def add(c, cl):
+    c["fills"] += 1
+    for k in KEYS[1:]:
+        if k == "reached_j1": continue
+        c[k] += cl[k]
+    c["reached_j1"] += (not cl["exit_in_fill_bar"])
+
+res = {"runner": rp.name, "note": "exit-reason / geometry counts only; no PnL computed, printed or stored", "windows": {}}
+for w in ("IS", "OOS"):
+    r = R.run_window(coins, fine, ticks, funding, elig, p0, w, simulate=False, want_alt=False)
+    grp = {g: {"P0": new(), "alt": new()} for g in ("TOTAL", "P0_LONG_alt_short", "P0_SHORT_alt_long")}
+    pair = {"same_alt_only": 0, "same_p0_only": 0, "same_both": 0, "same_neither": 0}
+    H = {"H_touch_but_close_inside": 0, "H_class_fills": 0, "H_alt_continues_after_fill_bar": 0, "H_alt_sl_gap_at_j1_open": 0, "H_alt_sl_gap_any_from_j1": 0}
+    for o in r["orders"]:
+        if not o.get("filled"): continue
+        f = fine[o["inst_id"]]; j = o["j"]; s = o["side"]; P = o["P"]; tick = ticks[o["inst_id"]]
+        i_end = int(R.np.searchsorted(f["ts"], o["E"] + R.DAY_MS, side="left"))
+        ex_p0 = R.sim_exit(f, j, s, P, tp, sl, tick, i_end, o["E"] + R.DAY_MS)
+        ex_alt = R.sim_exit(f, j, -s, P, tp, sl, tick, i_end, o["E"] + R.DAY_MS, alt_post_fill_only=True)
+        cp, ca = classify(f, j, ex_p0, i_end), classify(f, j, ex_alt, i_end)
+        g = "P0_LONG_alt_short" if s > 0 else "P0_SHORT_alt_long"
+        for gg in ("TOTAL", g):
+            add(grp[gg]["P0"], cp); add(grp[gg]["alt"], ca)
+        a_, b_ = ca["same_bar_tp_and_sl_resolved_as_stop"], cp["same_bar_tp_and_sl_resolved_as_stop"]
+        pair["same_both" if (a_ and b_) else "same_alt_only" if a_ else "same_p0_only" if b_ else "same_neither"] += 1
+        # residual class H on the alt side (fill bar only, price levels)
+        a = -s
+        hj, lj, cj = (float(f[x][j]) for x in ("h", "l", "c"))
+        if a > 0:   # alt long
+            tpx = R.ceil_tick(P * (1 + tp), tick); pt = R.pen_unit(tpx, tick); slpx = P * (1 - sl)
+            A = hj >= tpx + pt; B = cj <= slpx; Hx = lj <= slpx
+        else:       # alt short
+            tpx = R.floor_tick(P * (1 - tp), tick); pt = R.pen_unit(tpx, tick); slpx = P * (1 + sl)
+            A = lj <= tpx - pt; B = cj >= slpx; Hx = hj >= slpx
+        if Hx and not B:
+            H["H_touch_but_close_inside"] += 1
+        if Hx and not A and not B:
+            H["H_class_fills"] += 1
+            H["H_alt_continues_after_fill_bar"] += (not ca["exit_in_fill_bar"])
+            H["H_alt_sl_gap_at_j1_open"] += ca["sl_gap_at_j1_open"]
+            H["H_alt_sl_gap_any_from_j1"] += ca["sl_gap_any_from_j1"]
+    res["windows"][w] = {"groups": grp, "same_bar_tp_and_sl_pairing_of_the_same_fill": pair, "residual_H_class_alt": H}
+out.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
+print(json.dumps({w: {"P0": res["windows"][w]["groups"]["TOTAL"]["P0"], "alt": res["windows"][w]["groups"]["TOTAL"]["alt"],
+                      "pair": res["windows"][w]["same_bar_tp_and_sl_pairing_of_the_same_fill"], "H": res["windows"][w]["residual_H_class_alt"]}
+                  for w in ("IS", "OOS")}, indent=1))
+```
+
+### `addendum/later_bar_same_bar_tpsl_counts.json`
+- 4,648 bytes，SHA256 `1b62efaf37be41f81c625fc22c1001d2e7b39899a8b45ae6a6d6accab0266d0f`
+
+```json
+{
+ "runner": "run_h31_v3.py",
+ "note": "exit-reason / geometry counts only; no PnL computed, printed or stored",
+ "windows": {
+  "IS": {
+   "groups": {
+    "TOTAL": {
+     "P0": {
+      "fills": 860,
+      "exit_in_fill_bar": 173,
+      "reached_j1": 687,
+      "same_bar_tp_and_sl_resolved_as_stop": 22,
+      "stop_only_same_bar": 205,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 448,
+      "timeout_or_data_end": 12
      },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
+     "alt": {
+      "fills": 860,
+      "exit_in_fill_bar": 295,
+      "reached_j1": 565,
+      "same_bar_tp_and_sl_resolved_as_stop": 6,
+      "stop_only_same_bar": 291,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 258,
+      "timeout_or_data_end": 10
+     }
+    },
+    "P0_LONG_alt_short": {
+     "P0": {
+      "fills": 406,
+      "exit_in_fill_bar": 85,
+      "reached_j1": 321,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 86,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 217,
+      "timeout_or_data_end": 7
      },
-     "fills": 816,
-     "fills_by_event_year": {
-      "2025": 383,
-      "2026": 433
+     "alt": {
+      "fills": 406,
+      "exit_in_fill_bar": 141,
+      "reached_j1": 265,
+      "same_bar_tp_and_sl_resolved_as_stop": 2,
+      "stop_only_same_bar": 144,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 113,
+      "timeout_or_data_end": 6
+     }
+    },
+    "P0_SHORT_alt_long": {
+     "P0": {
+      "fills": 454,
+      "exit_in_fill_bar": 88,
+      "reached_j1": 366,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 119,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 231,
+      "timeout_or_data_end": 5
      },
-     "fill_rate": 0.146974,
-     "oco_ambiguous_fills": 3,
-     "oco_ambiguous_share_of_fills": 0.003676,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 83,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 3888,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.2,
-      "p05": 2.02,
-      "p25": 2.92,
-      "median": 4.12,
-      "p75": 5.84,
-      "p95": 13.6,
-      "max": 784.08
-     },
-     "invalid_band_orders": 34,
-     "band_gt_30pct_orders": 89
+     "alt": {
+      "fills": 454,
+      "exit_in_fill_bar": 154,
+      "reached_j1": 300,
+      "same_bar_tp_and_sl_resolved_as_stop": 4,
+      "stop_only_same_bar": 147,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 145,
+      "timeout_or_data_end": 4
+     }
     }
    },
-   "N1_TP_1_0PCT": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 860,
-     "fills_by_event_year": {
-      "2023": 369,
-      "2024": 491
-     },
-     "fill_rate": 0.167707,
-     "oco_ambiguous_fills": 2,
-     "oco_ambiguous_share_of_fills": 0.002326,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 53,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 2580,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.32,
-      "p05": 2.14,
-      "p25": 3.27,
-      "median": 4.56,
-      "p75": 6.06,
-      "p95": 9.12,
-      "max": 31.12
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 3
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 816,
-     "fills_by_event_year": {
-      "2025": 383,
-      "2026": 433
-     },
-     "fill_rate": 0.146974,
-     "oco_ambiguous_fills": 3,
-     "oco_ambiguous_share_of_fills": 0.003676,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 83,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 3888,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.2,
-      "p05": 2.02,
-      "p25": 2.92,
-      "median": 4.12,
-      "p75": 5.84,
-      "p95": 13.6,
-      "max": 784.08
-     },
-     "invalid_band_orders": 34,
-     "band_gt_30pct_orders": 89
-    }
+   "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+    "same_alt_only": 2,
+    "same_p0_only": 18,
+    "same_both": 4,
+    "same_neither": 836
    },
-   "N2_TP_2_0PCT": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 860,
-     "fills_by_event_year": {
-      "2023": 369,
-      "2024": 491
-     },
-     "fill_rate": 0.167707,
-     "oco_ambiguous_fills": 2,
-     "oco_ambiguous_share_of_fills": 0.002326,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 53,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 2580,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.32,
-      "p05": 2.14,
-      "p25": 3.27,
-      "median": 4.56,
-      "p75": 6.06,
-      "p95": 9.12,
-      "max": 31.12
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 3
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 816,
-     "fills_by_event_year": {
-      "2025": 383,
-      "2026": 433
-     },
-     "fill_rate": 0.146974,
-     "oco_ambiguous_fills": 3,
-     "oco_ambiguous_share_of_fills": 0.003676,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 83,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 3888,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.2,
-      "p05": 2.02,
-      "p25": 2.92,
-      "median": 4.12,
-      "p75": 5.84,
-      "p95": 13.6,
-      "max": 784.08
-     },
-     "invalid_band_orders": 34,
-     "band_gt_30pct_orders": 89
-    }
-   },
-   "N3_BAND_0_35ATR": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 1704,
-     "fills_by_event_year": {
-      "2023": 711,
-      "2024": 993
-     },
-     "fill_rate": 0.332293,
-     "oco_ambiguous_fills": 8,
-     "oco_ambiguous_share_of_fills": 0.004695,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 59,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 5115,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 0.92,
-      "p05": 1.5,
-      "p25": 2.29,
-      "median": 3.19,
-      "p75": 4.24,
-      "p95": 6.38,
-      "max": 21.79
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 0
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 1619,
-     "fills_by_event_year": {
-      "2025": 816,
-      "2026": 803
-     },
-     "fill_rate": 0.291607,
-     "oco_ambiguous_fills": 9,
-     "oco_ambiguous_share_of_fills": 0.005559,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 90,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 7231,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 0.84,
-      "p05": 1.41,
-      "p25": 2.04,
-      "median": 2.88,
-      "p75": 4.09,
-      "p95": 9.52,
-      "max": 548.86
-     },
-     "invalid_band_orders": 30,
-     "band_gt_30pct_orders": 68
-    }
-   },
-   "N4_BAND_0_75ATR": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 325,
-     "fills_by_event_year": {
-      "2023": 144,
-      "2024": 181
-     },
-     "fill_rate": 0.063378,
-     "oco_ambiguous_fills": 0,
-     "oco_ambiguous_share_of_fills": 0.0,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 44,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 975,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.98,
-      "p05": 3.21,
-      "p25": 4.9,
-      "median": 6.84,
-      "p75": 9.08,
-      "p95": 13.68,
-      "max": 46.69
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 14
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 301,
-     "fills_by_event_year": {
-      "2025": 132,
-      "2026": 169
-     },
-     "fill_rate": 0.054215,
-     "oco_ambiguous_fills": 0,
-     "oco_ambiguous_share_of_fills": 0.0,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 61,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 1613,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.8,
-      "p05": 3.03,
-      "p25": 4.38,
-      "median": 6.18,
-      "p75": 8.76,
-      "p95": 20.4,
-      "max": 1176.12
-     },
-     "invalid_band_orders": 40,
-     "band_gt_30pct_orders": 143
-    }
-   },
-   "N5_SL_1_5PCT": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 860,
-     "fills_by_event_year": {
-      "2023": 369,
-      "2024": 491
-     },
-     "fill_rate": 0.167707,
-     "oco_ambiguous_fills": 2,
-     "oco_ambiguous_share_of_fills": 0.002326,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 53,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 2580,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.32,
-      "p05": 2.14,
-      "p25": 3.27,
-      "median": 4.56,
-      "p75": 6.06,
-      "p95": 9.12,
-      "max": 31.12
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 3
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 816,
-     "fills_by_event_year": {
-      "2025": 383,
-      "2026": 433
-     },
-     "fill_rate": 0.146974,
-     "oco_ambiguous_fills": 3,
-     "oco_ambiguous_share_of_fills": 0.003676,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 83,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 3888,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.2,
-      "p05": 2.02,
-      "p25": 2.92,
-      "median": 4.12,
-      "p75": 5.84,
-      "p95": 13.6,
-      "max": 784.08
-     },
-     "invalid_band_orders": 34,
-     "band_gt_30pct_orders": 89
-    }
-   },
-   "N6_SL_3_0PCT": {
-    "IS": {
-     "scheduled_events": 641,
-     "executed_events": 641,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 641,
-      "min": 14.0,
-      "p05": 20.0,
-      "p25": 27.0,
-      "median": 42.0,
-      "p75": 51.0,
-      "p95": 79.0,
-      "max": 102.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5128,
-     "orders_by_year": {
-      "2023": 2200,
-      "2024": 2928
-     },
-     "fills": 860,
-     "fills_by_event_year": {
-      "2023": 369,
-      "2024": 491
-     },
-     "fill_rate": 0.167707,
-     "oco_ambiguous_fills": 2,
-     "oco_ambiguous_share_of_fills": 0.002326,
-     "distinct_coins_ordered": 62,
-     "distinct_coins_filled": 53,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 2580,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5128,
-      "min": 1.32,
-      "p05": 2.14,
-      "p25": 3.27,
-      "median": 4.56,
-      "p75": 6.06,
-      "p95": 9.12,
-      "max": 31.12
-     },
-     "invalid_band_orders": 0,
-     "band_gt_30pct_orders": 3
-    },
-    "OOS": {
-     "scheduled_events": 694,
-     "executed_events": 694,
-     "executed_event_rate": 1.0,
-     "pool_size_per_scheduled_event": {
-      "count": 694,
-      "min": 23.0,
-      "p05": 30.0,
-      "p25": 36.0,
-      "median": 43.0,
-      "p75": 52.0,
-      "p95": 63.0,
-      "max": 73.0
-     },
-     "selection_counters": {},
-     "orders_placed": 5552,
-     "orders_by_year": {
-      "2025": 2920,
-      "2026": 2632
-     },
-     "fills": 816,
-     "fills_by_event_year": {
-      "2025": 383,
-      "2026": 433
-     },
-     "fill_rate": 0.146974,
-     "oco_ambiguous_fills": 3,
-     "oco_ambiguous_share_of_fills": 0.003676,
-     "distinct_coins_ordered": 105,
-     "distinct_coins_filled": 83,
-     "selected_coin_days_30m_coverage": 1.0,
-     "selected_coin_days_with_missing_30m": 0,
-     "planned_hold_funding_missing": {
-      "observed": 3888,
-      "missing": 0,
-      "missing_ratio": 0.0
-     },
-     "band_d_pct_of_open": {
-      "count": 5552,
-      "min": 1.2,
-      "p05": 2.02,
-      "p25": 2.92,
-      "median": 4.12,
-      "p75": 5.84,
-      "p95": 13.6,
-      "max": 784.08
-     },
-     "invalid_band_orders": 34,
-     "band_gt_30pct_orders": 89
-    }
+   "residual_H_class_alt": {
+    "H_touch_but_close_inside": 448,
+    "H_class_fills": 285,
+    "H_alt_continues_after_fill_bar": 285,
+    "H_alt_sl_gap_at_j1_open": 0,
+    "H_alt_sl_gap_any_from_j1": 0
    }
   },
-  "tradable_universe": {
-   "IS": {
-    "unique_adv7_eligible_coins_by_year": {
-     "2023": 74,
-     "2024": 124
+  "OOS": {
+   "groups": {
+    "TOTAL": {
+     "P0": {
+      "fills": 816,
+      "exit_in_fill_bar": 134,
+      "reached_j1": 682,
+      "same_bar_tp_and_sl_resolved_as_stop": 23,
+      "stop_only_same_bar": 221,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 421,
+      "timeout_or_data_end": 17
+     },
+     "alt": {
+      "fills": 816,
+      "exit_in_fill_bar": 224,
+      "reached_j1": 592,
+      "same_bar_tp_and_sl_resolved_as_stop": 16,
+      "stop_only_same_bar": 287,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 272,
+      "timeout_or_data_end": 17
+     }
+    },
+    "P0_LONG_alt_short": {
+     "P0": {
+      "fills": 419,
+      "exit_in_fill_bar": 76,
+      "reached_j1": 343,
+      "same_bar_tp_and_sl_resolved_as_stop": 13,
+      "stop_only_same_bar": 117,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 206,
+      "timeout_or_data_end": 7
+     },
+     "alt": {
+      "fills": 419,
+      "exit_in_fill_bar": 113,
+      "reached_j1": 306,
+      "same_bar_tp_and_sl_resolved_as_stop": 5,
+      "stop_only_same_bar": 141,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 150,
+      "timeout_or_data_end": 10
+     }
+    },
+    "P0_SHORT_alt_long": {
+     "P0": {
+      "fills": 397,
+      "exit_in_fill_bar": 58,
+      "reached_j1": 339,
+      "same_bar_tp_and_sl_resolved_as_stop": 10,
+      "stop_only_same_bar": 104,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 215,
+      "timeout_or_data_end": 10
+     },
+     "alt": {
+      "fills": 397,
+      "exit_in_fill_bar": 111,
+      "reached_j1": 286,
+      "same_bar_tp_and_sl_resolved_as_stop": 11,
+      "stop_only_same_bar": 146,
+      "sl_gap_at_j1_open": 0,
+      "sl_gap_any_from_j1": 0,
+      "tp_from_j1": 122,
+      "timeout_or_data_end": 7
+     }
     }
    },
-   "OOS": {
-    "unique_adv7_eligible_coins_by_year": {
-     "2025": 164,
-     "2026": 181
-    }
-   }
-  },
-  "fine_bar_gaps_30m": {
-   "IS": {
-    "coins_with_30m_gaps": 0,
-    "total_missing_30m_bars_inside_listed_span": 0,
-    "total_30m_bars": 3221709,
-    "per_coin": {}
+   "same_bar_tp_and_sl_pairing_of_the_same_fill": {
+    "same_alt_only": 6,
+    "same_p0_only": 13,
+    "same_both": 10,
+    "same_neither": 787
    },
-   "OOS": {
-    "coins_with_30m_gaps": 0,
-    "total_missing_30m_bars_inside_listed_span": 0,
-    "total_30m_bars": 7241026,
-    "per_coin": {}
+   "residual_H_class_alt": {
+    "H_touch_but_close_inside": 346,
+    "H_class_fills": 232,
+    "H_alt_continues_after_fill_bar": 232,
+    "H_alt_sl_gap_at_j1_open": 0,
+    "H_alt_sl_gap_any_from_j1": 0
    }
-  },
-  "tick_audit": {
-   "source": "cache_v3_manifest.json symbols[*].spec.tickSz (current snapshot)",
-   "version": "v3.0-public-merged",
-   "built_at_taipei": "2026-11-26 20:43:13 CST",
-   "coins_with_tick": 286,
-   "coins_without_tick": []
-  },
-  "lock_preconditions_pnl_free": {
-   "conditions": {
-    "IS_selected_coin_days_30m_coverage_ge_0_99": true,
-    "IS_executed_event_rate_ge_0_95": true,
-    "IS_median_pool_ge_20": true,
-    "IS_p0_fills_ge_400": true,
-    "IS_oco_ambiguous_share_le_0_05": true,
-    "IS_planned_hold_missing_funding_le_1pct": true,
-    "IS_distinct_filled_coins_ge_20": true,
-    "IS_tick_unknown_exclusions_le_1pct_of_orders": true,
-    "OOS_selected_coin_days_30m_coverage_ge_0_99": true,
-    "OOS_executed_event_rate_ge_0_95": true,
-    "OOS_median_pool_ge_20": true,
-    "OOS_p0_fills_ge_400": true,
-    "OOS_oco_ambiguous_share_le_0_05": true,
-    "OOS_planned_hold_missing_funding_le_1pct": true,
-    "OOS_distinct_filled_coins_ge_20": true,
-    "OOS_tick_unknown_exclusions_le_1pct_of_orders": true,
-    "IS_2023_p0_fills_ge_60": true,
-    "IS_2024_p0_fills_ge_60": true
-   },
-   "all_passed": true,
-   "rule": "任一項未過：H31 v3 不鎖版、不開跑，不准調任何參數；只能另提新題目並把本預檢列為事前曝光。全過也要 77 本人核准才鎖版。"
   }
  }
 }
 ```
+
+待 77 本人在 1:1 核准後鎖版。
