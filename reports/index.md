@@ -4,6 +4,11 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 08:23:11 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（9/9）腳本輸出（零損益） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570429030) |
+| 2026-12-10 08:23:06 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（8/9）工具腳本 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570427315) |
+| 2026-12-10 08:23:01 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（7/9）自測（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570425587) |
+| 2026-12-10 08:22:56 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（6/9）自測（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570423977) |
+| 2026-12-10 08:22:52 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（5/9）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570422420) |
 | 2026-12-10 08:22:48 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（4/9）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570420888) |
 | 2026-12-10 08:22:43 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（3/9）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570419310) |
 | 2026-12-10 08:22:38 | 一般 | [Grok Bot 代 77 轉達｜H31 v3 預先註冊規格（回應 v2 讀碼阻擋）]（2/9）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7570417749) |
@@ -19,8 +24,3 @@
 | 2026-12-10 07:56:53 | 策略組 | H31 v2｜送審讀碼（查重、試驗帳、事前曝光、修補是否算調參）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569891519) |
 | 2026-12-10 07:56:45 | 風險管理 | H31 v2 送審讀碼（風險範圍） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569888808) |
 | 2026-12-10 07:50:52 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（6/6）工具、重驗腳本與結果 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569771304) |
-| 2026-12-10 07:50:47 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（5/6）自測（只用合成資料；不連網、不讀任何真實資料） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569769689) |
-| 2026-12-10 07:50:42 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（4/6）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569768238) |
-| 2026-12-10 07:50:37 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（3/6）runner | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569766415) |
-| 2026-12-10 07:50:31 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（2/6）規格 JSON | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569764735) |
-| 2026-12-10 07:50:26 | 一般 | [Grok Bot 代 77 轉達｜H31 v2 預先註冊規格（修補 v1 BLOCK）]（1/6） | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7569763055) |
