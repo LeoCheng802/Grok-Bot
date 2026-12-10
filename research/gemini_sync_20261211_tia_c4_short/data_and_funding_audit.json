@@ -1,0 +1,61 @@
+{
+  "total_npz_symbols": 286,
+  "included_tradable_279": 279,
+  "contains_delisted_contracts": false,
+  "survivorship_note": "Frozen ex_usdc_286 snapshot consists exclusively of OKX USDT-SWAP contracts still active as of 2026-11-26; historically delisted/collapsed contracts are NOT present. For SHORT-ONLY strategies, excluding delisted/collapsed coins is CONSERVATIVE (biases short PnL downward), whereas for LONG strategies it is OPTIMISTIC.",
+  "span_4h_utc": [
+    "2019-12-28T00:00:00",
+    "2026-11-26T08:00:00"
+  ],
+  "span_30m_utc": [
+    "2019-12-28T00:00:00",
+    "2026-11-26T12:00:00"
+  ],
+  "syms_with_4h_gaps": 0,
+  "syms_with_30m_gaps": 0,
+  "total_funding_rows": 1049539,
+  "symbols_with_sub_8h_funding": 220,
+  "funding_gap_events_gt_8h": 265,
+  "top_funding_intervals_hours": [
+    [
+      "4.0",
+      527934
+    ],
+    [
+      "8.0",
+      472065
+    ],
+    [
+      "1.0",
+      38288
+    ],
+    [
+      "2.0",
+      10630
+    ],
+    [
+      "5.1",
+      64
+    ],
+    [
+      "2600.0",
+      47
+    ],
+    [
+      "16.0",
+      21
+    ],
+    [
+      "752.0",
+      21
+    ],
+    [
+      "40.0",
+      21
+    ],
+    [
+      "64.0",
+      13
+    ]
+  ]
+}
