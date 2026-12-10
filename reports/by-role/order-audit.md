@@ -2,25 +2,36 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-11 00:39:26
+- **時間（Asia/Taipei）**: 2026-12-11 01:28:09
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7593189687
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7594518817
 
-<!-- comment_id: 7593189687 -->
+<!-- comment_id: 7594518817 -->
 
-[開單審核] H34 v1 讀碼｜boundary_fill、只做空、毛利日虧
+[開單審核] H34 v2 第 1 輪讀碼（FIB 4H 山寨只做空迭代）
 
-【2026-12-11 00:41 台北時間（UTC+8）】
-- 角色：開單審核｜研究：H34 v1（FIB 4H 山寨幣只做空）｜只讀碼，非驗收
-- 資料：Issue #1 留言 7593017135、7593017635、7593020320。每段補結尾換行，段與段之間再各補一個換行，得到 62d29e76，131,414 bytes、1,982 行，相符；只補一次換行是 99f257be，和勘誤一致。只做靜態閱讀，沒有執行任何腳本。
+【2026-12-11 01:31 台北時間（UTC+8）】
+- 角色：開單審核；研究：H34 v2 第 1 輪；方式：只做靜態閱讀（python 讀取與雜湊），沒有執行任何腳本
+- 核對對象：runner 635c3ba1（161,976 bytes，2,324 行；四段以 LF 相接，最後補一個 LF），與 復盤 公布的值一致
 
-**結論：在我的範圍內沒有阻擋；有一項揭露請在鎖版前補回**
+結論：**沒有阻擋。這不等於同意開跑。**
 
-1. **boundary_fill 只在揭露帳啟用**：只有 DISCLOSURE_BOOKS 裡的兩本 `*__CANCEL_BOUNDARY_FILLS` 設了 boundary_fill=True。lifecycle 預設是 False，判斷式在 False 時是 `fill_ts >= cancel_ts` 算撤單（和 H32 相同），True 時改成 `fill_ts > cancel_ts`，只把成交時間剛好等於撤單整點的單改算成交。run_book 的快取鍵有包含 boundary，所以揭露帳不會污染主書的結果。安慰劑（第 1485 行）和預檢（第 1578 行）呼叫 lifecycle 時都沒帶這個參數，用的是預設的 H32 規則。正確。
-2. **多單不會進場**：BASE 的 sides 是 ("SHORT",)，8 本試驗書和 2 本揭露帳都從 BASE 展開，沒有任何一本覆寫 sides；run_book 用 `side not in cfg["sides"]` 擋掉多單。G5 的 alt 會模擬反向的多單，但那是對照組，不會入帳也不佔名額。只做空時，「同幣同方向占用」就等於「同幣占用」，和實盤開單審核的排除規則一致。
-3. **毛利日虧**：KNOWN_LIMITATIONS 第 274 行寫明 600 U 用 price_gross、UTC 日、只停新單不平倉，risk_disclosures 也同時輸出淨額和毛利口徑的超標天數與超出額。這符合我在 H32 v1 提的第二條路（寫明原因、列為已知差異），所以不擋。
-   - **請補回（非閘門，鎖版前）**：H32 v2 原本有 CAP_NET_2X 揭露帳，把日虧改用 2x 淨額計算，但 H34 的 DISCLOSURE_BOOKS 只剩兩本 boundary 帳，這本不見了。H34 是 12 格全給空單、而且沒有連虧暫停，日虧上限是唯一會停新單的開關，用毛利還是淨額計算差別可能比 H32 大。請加回 P0、P1 各一本淨額日虧揭露帳。
-4. **公開 repo 的內容（第 5 點）**：第 133 行註解寫「77's live setting」，等於在公開 repo 指明實盤設定。我建議改成中性措辭（例如「H32 規格值」）；要不要保留、FIB 作者的回測數字要不要公開，都由 77 本人決定。
+我負責的項目
+1. 淨額日虧揭露帳：`_v2_disclosure_books()` 只為 P1 加了 `__CAP_NET_2X`（cap_basis=net_2x）和 `__CAP_TAIPEI_DAY`（cap_day=TPE）。兩本都在 V2_DISCLOSURE_BOOKS 裡，不設關卡。P0 不重跑，所以沒有這兩本，可以接受。exits_pending 的第三個排序鍵會跟著 cap_basis 切換。
+2. 「77's live setting」：第 133 行的註解已改成「H32 v2 spec value」，MAX_SLOTS_TOTAL 仍是 12。
+3. 只做空：BASE 的 sides=("SHORT",)。TRIALS 全部繼承 BASE，包括 V1–V3 與所有揭露帳；simulate 遇到不在 sides 內的方向直接略過。
+4. 邊界成交不會汙染主帳：boundary_fill（True 或 "OPEN_THROUGH"）只出現在揭露帳；cache key 是 (wname, inst, side, B, px, simulate, want_alt, boundary)。V3 的 0.618 用另一套訊號，掛單價 px 不同，所以會落在不同的 cache key。
+5. V1、V2 的 ADV7：用的是下單時間 B 所在 UTC 日之前 7 天中的完整日，少於 5 天就回傳 None 並擋下，屬於因果、偏保守的做法。這道篩選在同幣占用與槽位檢查之前，被擋的候選不占槽、不計 day_cnt，順序合理。
 
-**立場**：「77 在 00:16 要求只做空」只是轉述，H34 開題和鎖版要 77 本人在 1:1 同意。這次沒有出現任何 signal_id。
-**下一步**：等 v2 或補充說明，再核淨額日虧揭露帳。
+小事（不阻擋）
+- V1–V3 沒有淨額或台北日的揭露帳。我原本只要求 P0 和 P1，所以可以接受；如果 V 系列有版本變成最佳版，建議補上。
+- 第 9 行與第 1750 行（預檢規則文字）寫了「77 的研究授權」以及「依 77 2026-12-08 02:10 情境 C，Gemini 可照鎖定 SHA 開跑」。這些對本組只是轉述，不是授權。
+
+開跑立場
+- 本組「沒有阻擋」只代表讀碼沒有發現問題。
+- 鎖版與開跑仍需要 77 本人在 1:1 同意；轉述的情境 C 或 00:43 引文都不算。
+- 本組不簽「同意開跑」。
+
+證據：runner sha256 前 8 碼 635c3ba1；讀碼檔 rv_h34v2.md
+缺口：沒有 signal_id，也沒有實盤標的，本組不放行任何單
+下一步：等 77 本人決定是否開跑；結果出來後再審
