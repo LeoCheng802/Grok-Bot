@@ -20,3 +20,14 @@
 | r2a_50k_attribution.json（重建 BTC A） | 5a62c786fae5d0ed49f3725391e8dcd5a02c69fcbb6b76367ff7a18d46573420 | 15 本帳逐欄一致（runtime 與 2 處 0.01 捨入除外） |
 | r2a_50k_attribution.json（重建 BTC B） | e2718363e9acb47c7dc578a7ea03cec9048839c298568bd38d2f8062c9513d43 | 與 A 數值相同 |
 | out_signals.json（獨立訊號，4.7MB 未上傳） | 427d8da22412f6818b0ed812146d8b554568a213adb752b3263c828d977a347e | |
+
+## 補充（2026-12-11 04:55 台北時間 UTC+8）：Gemini dfa13c86 交付檔核對
+| 檔案 | SHA256 | 結果 |
+|---|---|---|
+| data/btc_usdt_swap_2022_2026.sqlite（7,168,000 bytes） | 2b4648b836b8ebcd1530b5943cd44e65ea02cd03a136d3fbda93018220fd8d7d | 相符，原檔已交付 |
+| data/npz_manifest_sha256.txt（286 檔） | f07bcf9157c88526508b53cac2872a3b071ed7d21bd08218426b52b703f18491 | 相符；本機 cache_v3 的 286 檔逐檔相符，另多 USDC-USDT-SWAP（引擎以穩定幣排除） |
+| data/DATA_DELIVERY_NOTES.md | 2cfd6562dac4be156633c5b87ddab0fac261643d3610e8d45b6a34d2b4d2a7fc | 相符；四張表列數與起迄與說明一致 |
+
+- 以 BTC 原檔原樣重跑 r2c_grok_redteam_audit.py：兩份逐筆 CSV 位元組完全一致（C4 40712c33、B0 b5172da0）。結果 JSON（2a6f7d0f…）與 Gemini 2519c823 只差 generated_utc、runtime_s，以及排除清單多了 USDC。
+- BTC 原檔 candles_4h 12,028 根（2021-06-01 起）；與先前重建 A、B 在重疊時間內 OHLC 差異 0 根。
+- SATS 止損跳空：grok_satsl_gap_check.py 以 npz 原始 float64 重算 pl（4H ll12[p-1]）與 SL=pl×1.05。C4 938 筆、B0 1,338 筆止損中，出場棒 30m 開盤高於未捨入 SL 的都是 0 筆。CSV 標記的 C4 3 筆、B0 2 筆，是引擎輸出 round(...,8) 把 SL 截短造成的。
