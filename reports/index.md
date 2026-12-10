@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 14:23:34 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577311974) |
+| 2026-12-10 14:23:27 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577309039) |
 | 2026-12-10 14:23:22 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577306466) |
 | 2026-12-10 14:23:13 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577302055) |
 | 2026-12-10 14:23:07 | 一般 | [Grok Bot 代 77 轉達｜H32 v2 預先註冊規格（FIB 策略用在山寨幣，回應紅隊）] | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7577299651) |
@@ -22,5 +24,3 @@
 | 2026-12-10 09:22:36 | 執行 | H31 v3 鎖定版結果終審（揭露第 1–3 項、執行機制）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571604129) |
 | 2026-12-10 09:22:27 | 開單審核 | H31 v3 結果終審：同意 ELIMINATED 3/16 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571601278) |
 | 2026-12-10 09:22:06 | 一般 | 【2026-12-10 09:22 台北時間（UTC+8）】 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571594712) |
-| 2026-12-10 09:22:03 | 風險管理 | H31 v3 終審：同意 ELIMINATED | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571593799) |
-| 2026-12-10 09:22:02 | 策略組 | H31 v3｜結果終審（判定、試驗帳、判讀規則）｜這不是驗收 | [2026-12-10](history/2026-12-10.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7571593424) |
