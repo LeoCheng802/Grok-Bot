@@ -1,0 +1,2198 @@
+{
+ "grok_limit": {
+  "HL33": {
+   "IS_2023_2024": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 999,
+      "trades": 885,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 37.74,
+      "pf": 1.31,
+      "net_u": 20889.2,
+      "mtm_mdd_u": 9301.7,
+      "mtm_mdd_r": 62.0,
+      "mtm_close_mdd_u": 9572.6,
+      "ret_to_mdd": 2.25,
+      "blocked": {
+       "dir_full": 36,
+       "daily_halt": 7
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 999,
+      "trades": 885,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 36.61,
+      "pf": 1.222,
+      "net_u": 15138.1,
+      "mtm_mdd_u": 9688.2,
+      "mtm_mdd_r": 64.6,
+      "mtm_close_mdd_u": 9981.2,
+      "ret_to_mdd": 1.56,
+      "blocked": {
+       "dir_full": 36,
+       "daily_halt": 7
+      },
+      "open_at_end": 5
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 843,
+      "trades": 735,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 37.01,
+      "pf": 1.284,
+      "net_u": 16197.1,
+      "mtm_mdd_u": 4803.8,
+      "mtm_mdd_r": 32.0,
+      "mtm_close_mdd_u": 4813.5,
+      "ret_to_mdd": 3.37,
+      "blocked": {
+       "dir_full": 326,
+       "daily_halt": 10
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 843,
+      "trades": 735,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 36.05,
+      "pf": 1.197,
+      "net_u": 11356.6,
+      "mtm_mdd_u": 5039.8,
+      "mtm_mdd_r": 33.6,
+      "mtm_close_mdd_u": 5050.3,
+      "ret_to_mdd": 2.25,
+      "blocked": {
+       "dir_full": 326,
+       "daily_halt": 10
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 669,
+      "trades": 581,
+      "fill_rate_pct": 87.3,
+      "wr_pct": 36.32,
+      "pf": 1.302,
+      "net_u": 13560.9,
+      "mtm_mdd_u": 3568.6,
+      "mtm_mdd_r": 23.8,
+      "mtm_close_mdd_u": 3544.6,
+      "ret_to_mdd": 3.8,
+      "blocked": {
+       "dir_full": 618,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 669,
+      "trades": 581,
+      "fill_rate_pct": 87.3,
+      "wr_pct": 35.11,
+      "pf": 1.213,
+      "net_u": 9680.8,
+      "mtm_mdd_u": 3896.0,
+      "mtm_mdd_r": 26.0,
+      "mtm_close_mdd_u": 3873.9,
+      "ret_to_mdd": 2.48,
+      "blocked": {
+       "dir_full": 618,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 564,
+      "trades": 491,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 36.46,
+      "pf": 1.321,
+      "net_u": 12171.6,
+      "mtm_mdd_u": 2931.8,
+      "mtm_mdd_r": 19.5,
+      "mtm_close_mdd_u": 3009.5,
+      "ret_to_mdd": 4.15,
+      "blocked": {
+       "dir_full": 818
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 564,
+      "trades": 491,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.03,
+      "pf": 1.231,
+      "net_u": 8864.3,
+      "mtm_mdd_u": 3161.5,
+      "mtm_mdd_r": 21.1,
+      "mtm_close_mdd_u": 3226.6,
+      "ret_to_mdd": 2.8,
+      "blocked": {
+       "dir_full": 818
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 405,
+      "trades": 357,
+      "fill_rate_pct": 88.6,
+      "wr_pct": 37.25,
+      "pf": 1.4,
+      "net_u": 10679.6,
+      "mtm_mdd_u": 1883.7,
+      "mtm_mdd_r": 12.6,
+      "mtm_close_mdd_u": 1885.2,
+      "ret_to_mdd": 5.67,
+      "blocked": {
+       "dir_full": 1069,
+       "daily_halt": 4
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 405,
+      "trades": 357,
+      "fill_rate_pct": 88.6,
+      "wr_pct": 35.29,
+      "pf": 1.304,
+      "net_u": 8207.2,
+      "mtm_mdd_u": 2301.4,
+      "mtm_mdd_r": 15.3,
+      "mtm_close_mdd_u": 2189.3,
+      "ret_to_mdd": 3.57,
+      "blocked": {
+       "dir_full": 1069,
+       "daily_halt": 4
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "OOS_2025_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1113,
+      "trades": 975,
+      "fill_rate_pct": 88.0,
+      "wr_pct": 40.0,
+      "pf": 1.771,
+      "net_u": 52512.3,
+      "mtm_mdd_u": 5472.0,
+      "mtm_mdd_r": 36.5,
+      "mtm_close_mdd_u": 5663.4,
+      "ret_to_mdd": 9.6,
+      "blocked": {
+       "dir_full": 223
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 1113,
+      "trades": 975,
+      "fill_rate_pct": 88.0,
+      "wr_pct": 38.97,
+      "pf": 1.658,
+      "net_u": 45334.3,
+      "mtm_mdd_u": 5883.9,
+      "mtm_mdd_r": 39.2,
+      "mtm_close_mdd_u": 6080.6,
+      "ret_to_mdd": 7.7,
+      "blocked": {
+       "dir_full": 223
+      },
+      "open_at_end": 4
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 800,
+      "trades": 696,
+      "fill_rate_pct": 87.5,
+      "wr_pct": 38.36,
+      "pf": 1.687,
+      "net_u": 33942.7,
+      "mtm_mdd_u": 4130.2,
+      "mtm_mdd_r": 27.5,
+      "mtm_close_mdd_u": 4125.0,
+      "ret_to_mdd": 8.22,
+      "blocked": {
+       "dir_full": 829,
+       "daily_halt": 11,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 800,
+      "trades": 696,
+      "fill_rate_pct": 87.5,
+      "wr_pct": 37.5,
+      "pf": 1.571,
+      "net_u": 28586.5,
+      "mtm_mdd_u": 4380.5,
+      "mtm_mdd_r": 29.2,
+      "mtm_close_mdd_u": 4435.1,
+      "ret_to_mdd": 6.53,
+      "blocked": {
+       "dir_full": 829,
+       "daily_halt": 11,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 596,
+      "trades": 527,
+      "fill_rate_pct": 88.9,
+      "wr_pct": 37.95,
+      "pf": 1.523,
+      "net_u": 19651.8,
+      "mtm_mdd_u": 4172.1,
+      "mtm_mdd_r": 27.8,
+      "mtm_close_mdd_u": 4198.0,
+      "ret_to_mdd": 4.71,
+      "blocked": {
+       "dir_full": 1157,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 596,
+      "trades": 527,
+      "fill_rate_pct": 88.9,
+      "wr_pct": 36.81,
+      "pf": 1.413,
+      "net_u": 15704.2,
+      "mtm_mdd_u": 4487.1,
+      "mtm_mdd_r": 29.9,
+      "mtm_close_mdd_u": 4528.6,
+      "ret_to_mdd": 3.5,
+      "blocked": {
+       "dir_full": 1157,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 496,
+      "trades": 439,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 37.59,
+      "pf": 1.511,
+      "net_u": 16351.3,
+      "mtm_mdd_u": 3417.0,
+      "mtm_mdd_r": 22.8,
+      "mtm_close_mdd_u": 3432.4,
+      "ret_to_mdd": 4.79,
+      "blocked": {
+       "dir_full": 1398,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 496,
+      "trades": 439,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 36.22,
+      "pf": 1.401,
+      "net_u": 12991.3,
+      "mtm_mdd_u": 3683.4,
+      "mtm_mdd_r": 24.6,
+      "mtm_close_mdd_u": 3695.5,
+      "ret_to_mdd": 3.53,
+      "blocked": {
+       "dir_full": 1398,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 369,
+      "trades": 323,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 38.39,
+      "pf": 1.474,
+      "net_u": 11170.9,
+      "mtm_mdd_u": 2591.0,
+      "mtm_mdd_r": 17.3,
+      "mtm_close_mdd_u": 2601.7,
+      "ret_to_mdd": 4.31,
+      "blocked": {
+       "dir_full": 1594,
+       "daily_halt": 45
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 369,
+      "trades": 323,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 36.84,
+      "pf": 1.367,
+      "net_u": 8744.1,
+      "mtm_mdd_u": 2812.6,
+      "mtm_mdd_r": 18.8,
+      "mtm_close_mdd_u": 2823.2,
+      "ret_to_mdd": 3.11,
+      "blocked": {
+       "dir_full": 1594,
+       "daily_halt": 45
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "FULL_2023_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 2110,
+      "trades": 1864,
+      "fill_rate_pct": 88.5,
+      "wr_pct": 38.95,
+      "pf": 1.541,
+      "net_u": 73427.1,
+      "mtm_mdd_u": 9301.7,
+      "mtm_mdd_r": 62.0,
+      "mtm_close_mdd_u": 9572.6,
+      "ret_to_mdd": 7.89,
+      "blocked": {
+       "dir_full": 259,
+       "daily_halt": 7
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 2110,
+      "trades": 1864,
+      "fill_rate_pct": 88.5,
+      "wr_pct": 37.88,
+      "pf": 1.441,
+      "net_u": 60484.9,
+      "mtm_mdd_u": 9688.2,
+      "mtm_mdd_r": 64.6,
+      "mtm_close_mdd_u": 9981.2,
+      "ret_to_mdd": 6.24,
+      "blocked": {
+       "dir_full": 259,
+       "daily_halt": 7
+      },
+      "open_at_end": 4
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1641,
+      "trades": 1434,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 37.8,
+      "pf": 1.473,
+      "net_u": 50344.0,
+      "mtm_mdd_u": 4803.8,
+      "mtm_mdd_r": 32.0,
+      "mtm_close_mdd_u": 4813.5,
+      "ret_to_mdd": 10.48,
+      "blocked": {
+       "dir_full": 1152,
+       "daily_halt": 21,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 1641,
+      "trades": 1434,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 36.89,
+      "pf": 1.373,
+      "net_u": 40131.8,
+      "mtm_mdd_u": 5039.8,
+      "mtm_mdd_r": 33.6,
+      "mtm_close_mdd_u": 5050.3,
+      "ret_to_mdd": 7.96,
+      "blocked": {
+       "dir_full": 1152,
+       "daily_halt": 21,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 1264,
+      "trades": 1110,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 37.21,
+      "pf": 1.405,
+      "net_u": 33409.5,
+      "mtm_mdd_u": 4172.1,
+      "mtm_mdd_r": 27.8,
+      "mtm_close_mdd_u": 4198.0,
+      "ret_to_mdd": 8.01,
+      "blocked": {
+       "dir_full": 1775,
+       "daily_halt": 25
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1264,
+      "trades": 1110,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 36.04,
+      "pf": 1.307,
+      "net_u": 25570.9,
+      "mtm_mdd_u": 4487.1,
+      "mtm_mdd_r": 29.9,
+      "mtm_close_mdd_u": 4528.6,
+      "ret_to_mdd": 5.7,
+      "blocked": {
+       "dir_full": 1775,
+       "daily_halt": 25
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 1059,
+      "trades": 932,
+      "fill_rate_pct": 88.3,
+      "wr_pct": 37.12,
+      "pf": 1.411,
+      "net_u": 28719.7,
+      "mtm_mdd_u": 3417.0,
+      "mtm_mdd_r": 22.8,
+      "mtm_close_mdd_u": 3432.4,
+      "ret_to_mdd": 8.4,
+      "blocked": {
+       "dir_full": 2216,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1059,
+      "trades": 932,
+      "fill_rate_pct": 88.3,
+      "wr_pct": 35.73,
+      "pf": 1.312,
+      "net_u": 22041.5,
+      "mtm_mdd_u": 3683.4,
+      "mtm_mdd_r": 24.6,
+      "mtm_close_mdd_u": 3695.5,
+      "ret_to_mdd": 5.98,
+      "blocked": {
+       "dir_full": 2216,
+       "daily_halt": 18
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 773,
+      "trades": 681,
+      "fill_rate_pct": 88.4,
+      "wr_pct": 38.03,
+      "pf": 1.443,
+      "net_u": 22196.8,
+      "mtm_mdd_u": 2591.0,
+      "mtm_mdd_r": 17.3,
+      "mtm_close_mdd_u": 2601.7,
+      "ret_to_mdd": 8.57,
+      "blocked": {
+       "dir_full": 2664,
+       "daily_halt": 49
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 773,
+      "trades": 681,
+      "fill_rate_pct": 88.4,
+      "wr_pct": 36.27,
+      "pf": 1.341,
+      "net_u": 17286.5,
+      "mtm_mdd_u": 2812.6,
+      "mtm_mdd_r": 18.8,
+      "mtm_close_mdd_u": 2823.2,
+      "ret_to_mdd": 6.15,
+      "blocked": {
+       "dir_full": 2664,
+       "daily_halt": 49
+      },
+      "open_at_end": 2
+     }
+    }
+   }
+  },
+  "EX65": {
+   "IS_2023_2024": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1573,
+      "trades": 1375,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 36.15,
+      "pf": 1.421,
+      "net_u": 49151.0,
+      "mtm_mdd_u": 9482.8,
+      "mtm_mdd_r": 63.2,
+      "mtm_close_mdd_u": 9527.7,
+      "ret_to_mdd": 5.18,
+      "blocked": {
+       "dir_full": 588
+      },
+      "open_at_end": 11
+     },
+     "2x": {
+      "placed": 1573,
+      "trades": 1375,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 35.64,
+      "pf": 1.327,
+      "net_u": 38402.1,
+      "mtm_mdd_u": 10212.6,
+      "mtm_mdd_r": 68.1,
+      "mtm_close_mdd_u": 10264.3,
+      "ret_to_mdd": 3.76,
+      "blocked": {
+       "dir_full": 588
+      },
+      "open_at_end": 11
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1127,
+      "trades": 1000,
+      "fill_rate_pct": 89.3,
+      "wr_pct": 34.6,
+      "pf": 1.335,
+      "net_u": 29199.6,
+      "mtm_mdd_u": 5277.0,
+      "mtm_mdd_r": 35.2,
+      "mtm_close_mdd_u": 5302.8,
+      "ret_to_mdd": 5.53,
+      "blocked": {
+       "daily_halt": 7,
+       "dir_full": 1268,
+       "slot_full": 5
+      },
+      "open_at_end": 6
+     },
+     "2x": {
+      "placed": 1127,
+      "trades": 1000,
+      "fill_rate_pct": 89.3,
+      "wr_pct": 34.2,
+      "pf": 1.246,
+      "net_u": 21519.8,
+      "mtm_mdd_u": 6186.6,
+      "mtm_mdd_r": 41.2,
+      "mtm_close_mdd_u": 6202.8,
+      "ret_to_mdd": 3.48,
+      "blocked": {
+       "daily_halt": 7,
+       "dir_full": 1268,
+       "slot_full": 5
+      },
+      "open_at_end": 6
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 861,
+      "trades": 768,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 35.03,
+      "pf": 1.353,
+      "net_u": 23492.7,
+      "mtm_mdd_u": 3425.1,
+      "mtm_mdd_r": 22.8,
+      "mtm_close_mdd_u": 3437.4,
+      "ret_to_mdd": 6.86,
+      "blocked": {
+       "dir_full": 1663,
+       "daily_halt": 30
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 861,
+      "trades": 768,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 34.51,
+      "pf": 1.261,
+      "net_u": 17468.0,
+      "mtm_mdd_u": 3820.2,
+      "mtm_mdd_r": 25.5,
+      "mtm_close_mdd_u": 3862.2,
+      "ret_to_mdd": 4.57,
+      "blocked": {
+       "dir_full": 1663,
+       "daily_halt": 30
+      },
+      "open_at_end": 4
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 682,
+      "trades": 609,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 33.83,
+      "pf": 1.294,
+      "net_u": 15891.3,
+      "mtm_mdd_u": 3277.2,
+      "mtm_mdd_r": 21.8,
+      "mtm_close_mdd_u": 3403.4,
+      "ret_to_mdd": 4.85,
+      "blocked": {
+       "dir_full": 1969,
+       "daily_halt": 10
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 682,
+      "trades": 609,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 33.66,
+      "pf": 1.206,
+      "net_u": 11204.4,
+      "mtm_mdd_u": 3650.3,
+      "mtm_mdd_r": 24.3,
+      "mtm_close_mdd_u": 3820.9,
+      "ret_to_mdd": 3.07,
+      "blocked": {
+       "dir_full": 1969,
+       "daily_halt": 10
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 462,
+      "trades": 414,
+      "fill_rate_pct": 90.0,
+      "wr_pct": 35.02,
+      "pf": 1.417,
+      "net_u": 14876.0,
+      "mtm_mdd_u": 2096.9,
+      "mtm_mdd_r": 14.0,
+      "mtm_close_mdd_u": 2229.3,
+      "ret_to_mdd": 7.09,
+      "blocked": {
+       "dir_full": 2280,
+       "daily_halt": 20
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 463,
+      "trades": 415,
+      "fill_rate_pct": 90.1,
+      "wr_pct": 34.7,
+      "pf": 1.317,
+      "net_u": 11398.7,
+      "mtm_mdd_u": 2732.4,
+      "mtm_mdd_r": 18.2,
+      "mtm_close_mdd_u": 2869.8,
+      "ret_to_mdd": 4.17,
+      "blocked": {
+       "dir_full": 2280,
+       "daily_halt": 19
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "OOS_2025_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1857,
+      "trades": 1566,
+      "fill_rate_pct": 84.8,
+      "wr_pct": 37.23,
+      "pf": 1.395,
+      "net_u": 52077.9,
+      "mtm_mdd_u": 8989.1,
+      "mtm_mdd_r": 59.9,
+      "mtm_close_mdd_u": 8962.0,
+      "ret_to_mdd": 5.79,
+      "blocked": {
+       "dir_full": 1641,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     },
+     "2x": {
+      "placed": 1857,
+      "trades": 1566,
+      "fill_rate_pct": 84.8,
+      "wr_pct": 36.59,
+      "pf": 1.292,
+      "net_u": 38690.6,
+      "mtm_mdd_u": 10084.3,
+      "mtm_mdd_r": 67.2,
+      "mtm_close_mdd_u": 10119.9,
+      "ret_to_mdd": 3.84,
+      "blocked": {
+       "dir_full": 1641,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1128,
+      "trades": 963,
+      "fill_rate_pct": 85.8,
+      "wr_pct": 36.76,
+      "pf": 1.314,
+      "net_u": 25924.1,
+      "mtm_mdd_u": 6082.9,
+      "mtm_mdd_r": 40.6,
+      "mtm_close_mdd_u": 5996.7,
+      "ret_to_mdd": 4.26,
+      "blocked": {
+       "dir_full": 2755,
+       "daily_halt": 21,
+       "slot_full": 23
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 1126,
+      "trades": 961,
+      "fill_rate_pct": 85.8,
+      "wr_pct": 36.11,
+      "pf": 1.212,
+      "net_u": 17563.4,
+      "mtm_mdd_u": 6473.4,
+      "mtm_mdd_r": 43.2,
+      "mtm_close_mdd_u": 6413.1,
+      "ret_to_mdd": 2.71,
+      "blocked": {
+       "dir_full": 2755,
+       "daily_halt": 23,
+       "slot_full": 23
+      },
+      "open_at_end": 5
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 821,
+      "trades": 700,
+      "fill_rate_pct": 85.6,
+      "wr_pct": 36.14,
+      "pf": 1.293,
+      "net_u": 17716.1,
+      "mtm_mdd_u": 4472.9,
+      "mtm_mdd_r": 29.8,
+      "mtm_close_mdd_u": 4411.9,
+      "ret_to_mdd": 3.96,
+      "blocked": {
+       "dir_full": 3311,
+       "daily_halt": 36
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 821,
+      "trades": 700,
+      "fill_rate_pct": 85.6,
+      "wr_pct": 35.43,
+      "pf": 1.195,
+      "net_u": 11859.6,
+      "mtm_mdd_u": 4807.5,
+      "mtm_mdd_r": 32.0,
+      "mtm_close_mdd_u": 4723.0,
+      "ret_to_mdd": 2.47,
+      "blocked": {
+       "dir_full": 3311,
+       "daily_halt": 36
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 660,
+      "trades": 562,
+      "fill_rate_pct": 85.6,
+      "wr_pct": 37.72,
+      "pf": 1.368,
+      "net_u": 17496.1,
+      "mtm_mdd_u": 3091.4,
+      "mtm_mdd_r": 20.6,
+      "mtm_close_mdd_u": 3167.4,
+      "ret_to_mdd": 5.66,
+      "blocked": {
+       "dir_full": 3600,
+       "daily_halt": 17
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 660,
+      "trades": 562,
+      "fill_rate_pct": 85.6,
+      "wr_pct": 36.83,
+      "pf": 1.262,
+      "net_u": 12554.8,
+      "mtm_mdd_u": 3253.9,
+      "mtm_mdd_r": 21.7,
+      "mtm_close_mdd_u": 3345.7,
+      "ret_to_mdd": 3.86,
+      "blocked": {
+       "dir_full": 3600,
+       "daily_halt": 17
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 508,
+      "trades": 435,
+      "fill_rate_pct": 86.0,
+      "wr_pct": 34.94,
+      "pf": 1.245,
+      "net_u": 9376.8,
+      "mtm_mdd_u": 3320.5,
+      "mtm_mdd_r": 22.1,
+      "mtm_close_mdd_u": 3317.2,
+      "ret_to_mdd": 2.82,
+      "blocked": {
+       "dir_full": 3879,
+       "daily_halt": 46
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 508,
+      "trades": 435,
+      "fill_rate_pct": 86.0,
+      "wr_pct": 34.02,
+      "pf": 1.151,
+      "net_u": 5826.2,
+      "mtm_mdd_u": 4111.7,
+      "mtm_mdd_r": 27.4,
+      "mtm_close_mdd_u": 4106.7,
+      "ret_to_mdd": 1.42,
+      "blocked": {
+       "dir_full": 3882,
+       "daily_halt": 43
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "FULL_2023_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 3440,
+      "trades": 2956,
+      "fill_rate_pct": 86.2,
+      "wr_pct": 36.71,
+      "pf": 1.406,
+      "net_u": 101355.6,
+      "mtm_mdd_u": 9482.8,
+      "mtm_mdd_r": 63.2,
+      "mtm_close_mdd_u": 9527.7,
+      "ret_to_mdd": 10.69,
+      "blocked": {
+       "dir_full": 2201,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     },
+     "2x": {
+      "placed": 3440,
+      "trades": 2956,
+      "fill_rate_pct": 86.2,
+      "wr_pct": 36.13,
+      "pf": 1.307,
+      "net_u": 77149.8,
+      "mtm_mdd_u": 10212.6,
+      "mtm_mdd_r": 68.1,
+      "mtm_close_mdd_u": 10264.3,
+      "ret_to_mdd": 7.55,
+      "blocked": {
+       "dir_full": 2201,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 2251,
+      "trades": 1966,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.66,
+      "pf": 1.324,
+      "net_u": 55075.4,
+      "mtm_mdd_u": 6082.9,
+      "mtm_mdd_r": 40.6,
+      "mtm_close_mdd_u": 5996.7,
+      "ret_to_mdd": 9.05,
+      "blocked": {
+       "daily_halt": 28,
+       "dir_full": 4035,
+       "slot_full": 28
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 2249,
+      "trades": 1964,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.13,
+      "pf": 1.229,
+      "net_u": 39045.9,
+      "mtm_mdd_u": 6473.4,
+      "mtm_mdd_r": 43.2,
+      "mtm_close_mdd_u": 6413.1,
+      "ret_to_mdd": 6.03,
+      "blocked": {
+       "daily_halt": 30,
+       "dir_full": 4035,
+       "slot_full": 28
+      },
+      "open_at_end": 5
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 1675,
+      "trades": 1465,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.49,
+      "pf": 1.322,
+      "net_u": 40943.6,
+      "mtm_mdd_u": 4472.9,
+      "mtm_mdd_r": 29.8,
+      "mtm_close_mdd_u": 4411.9,
+      "ret_to_mdd": 9.15,
+      "blocked": {
+       "dir_full": 4990,
+       "daily_halt": 66
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1675,
+      "trades": 1465,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 34.88,
+      "pf": 1.228,
+      "net_u": 29090.7,
+      "mtm_mdd_u": 4807.5,
+      "mtm_mdd_r": 32.0,
+      "mtm_close_mdd_u": 4723.0,
+      "ret_to_mdd": 6.05,
+      "blocked": {
+       "dir_full": 4990,
+       "daily_halt": 66
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 1334,
+      "trades": 1166,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.76,
+      "pf": 1.334,
+      "net_u": 33767.3,
+      "mtm_mdd_u": 3277.2,
+      "mtm_mdd_r": 21.8,
+      "mtm_close_mdd_u": 3403.4,
+      "ret_to_mdd": 10.3,
+      "blocked": {
+       "dir_full": 5577,
+       "daily_halt": 27
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1334,
+      "trades": 1166,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.25,
+      "pf": 1.238,
+      "net_u": 24172.4,
+      "mtm_mdd_u": 3650.3,
+      "mtm_mdd_r": 24.3,
+      "mtm_close_mdd_u": 3820.9,
+      "ret_to_mdd": 6.62,
+      "blocked": {
+       "dir_full": 5577,
+       "daily_halt": 27
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 963,
+      "trades": 844,
+      "fill_rate_pct": 87.9,
+      "wr_pct": 34.83,
+      "pf": 1.319,
+      "net_u": 23443.1,
+      "mtm_mdd_u": 3320.5,
+      "mtm_mdd_r": 22.1,
+      "mtm_close_mdd_u": 3317.2,
+      "ret_to_mdd": 7.06,
+      "blocked": {
+       "dir_full": 6165,
+       "daily_halt": 66
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 964,
+      "trades": 845,
+      "fill_rate_pct": 87.9,
+      "wr_pct": 34.2,
+      "pf": 1.223,
+      "net_u": 16489.1,
+      "mtm_mdd_u": 4111.7,
+      "mtm_mdd_r": 27.4,
+      "mtm_close_mdd_u": 4106.7,
+      "ret_to_mdd": 4.01,
+      "blocked": {
+       "dir_full": 6168,
+       "daily_halt": 62
+      },
+      "open_at_end": 2
+     }
+    }
+   }
+  }
+ },
+ "grok_limit_maker_entry": {
+  "HL33": {
+   "IS_2023_2024": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 999,
+      "trades": 885,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 37.97,
+      "pf": 1.347,
+      "net_u": 22989.2,
+      "mtm_mdd_u": 9053.6,
+      "mtm_mdd_r": 60.4,
+      "mtm_close_mdd_u": 9324.5,
+      "ret_to_mdd": 2.54,
+      "blocked": {
+       "dir_full": 36,
+       "daily_halt": 7
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 999,
+      "trades": 885,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 37.63,
+      "pf": 1.292,
+      "net_u": 19126.4,
+      "mtm_mdd_u": 9106.4,
+      "mtm_mdd_r": 60.7,
+      "mtm_close_mdd_u": 9379.5,
+      "ret_to_mdd": 2.1,
+      "blocked": {
+       "dir_full": 36,
+       "daily_halt": 7
+      },
+      "open_at_end": 5
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 843,
+      "trades": 735,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 37.14,
+      "pf": 1.321,
+      "net_u": 17965.3,
+      "mtm_mdd_u": 4629.5,
+      "mtm_mdd_r": 30.9,
+      "mtm_close_mdd_u": 4639.2,
+      "ret_to_mdd": 3.88,
+      "blocked": {
+       "dir_full": 326,
+       "daily_halt": 10
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 843,
+      "trades": 735,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 36.87,
+      "pf": 1.266,
+      "net_u": 14713.2,
+      "mtm_mdd_u": 4705.9,
+      "mtm_mdd_r": 31.4,
+      "mtm_close_mdd_u": 4716.5,
+      "ret_to_mdd": 3.13,
+      "blocked": {
+       "dir_full": 326,
+       "daily_halt": 10
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 669,
+      "trades": 581,
+      "fill_rate_pct": 87.3,
+      "wr_pct": 36.32,
+      "pf": 1.339,
+      "net_u": 14943.0,
+      "mtm_mdd_u": 3409.7,
+      "mtm_mdd_r": 22.7,
+      "mtm_close_mdd_u": 3398.6,
+      "ret_to_mdd": 4.38,
+      "blocked": {
+       "dir_full": 618,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 669,
+      "trades": 581,
+      "fill_rate_pct": 87.3,
+      "wr_pct": 36.14,
+      "pf": 1.282,
+      "net_u": 12307.0,
+      "mtm_mdd_u": 3499.9,
+      "mtm_mdd_r": 23.3,
+      "mtm_close_mdd_u": 3477.9,
+      "ret_to_mdd": 3.52,
+      "blocked": {
+       "dir_full": 618,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 564,
+      "trades": 491,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 36.46,
+      "pf": 1.359,
+      "net_u": 13342.9,
+      "mtm_mdd_u": 2842.6,
+      "mtm_mdd_r": 19.0,
+      "mtm_close_mdd_u": 2890.3,
+      "ret_to_mdd": 4.69,
+      "blocked": {
+       "dir_full": 818
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 564,
+      "trades": 491,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 36.25,
+      "pf": 1.301,
+      "net_u": 11089.3,
+      "mtm_mdd_u": 2918.7,
+      "mtm_mdd_r": 19.5,
+      "mtm_close_mdd_u": 2987.1,
+      "ret_to_mdd": 3.8,
+      "blocked": {
+       "dir_full": 818
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 405,
+      "trades": 357,
+      "fill_rate_pct": 88.6,
+      "wr_pct": 37.25,
+      "pf": 1.441,
+      "net_u": 11542.5,
+      "mtm_mdd_u": 1817.3,
+      "mtm_mdd_r": 12.1,
+      "mtm_close_mdd_u": 1836.9,
+      "ret_to_mdd": 6.35,
+      "blocked": {
+       "dir_full": 1073
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 405,
+      "trades": 357,
+      "fill_rate_pct": 88.6,
+      "wr_pct": 36.97,
+      "pf": 1.38,
+      "net_u": 9844.3,
+      "mtm_mdd_u": 1857.7,
+      "mtm_mdd_r": 12.4,
+      "mtm_close_mdd_u": 1826.4,
+      "ret_to_mdd": 5.3,
+      "blocked": {
+       "dir_full": 1073
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "OOS_2025_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1113,
+      "trades": 975,
+      "fill_rate_pct": 88.0,
+      "wr_pct": 40.21,
+      "pf": 1.82,
+      "net_u": 54749.7,
+      "mtm_mdd_u": 5226.6,
+      "mtm_mdd_r": 34.8,
+      "mtm_close_mdd_u": 5451.9,
+      "ret_to_mdd": 10.48,
+      "blocked": {
+       "dir_full": 223
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 1113,
+      "trades": 975,
+      "fill_rate_pct": 88.0,
+      "wr_pct": 39.79,
+      "pf": 1.749,
+      "net_u": 49599.3,
+      "mtm_mdd_u": 5417.4,
+      "mtm_mdd_r": 36.1,
+      "mtm_close_mdd_u": 5607.6,
+      "ret_to_mdd": 9.16,
+      "blocked": {
+       "dir_full": 223
+      },
+      "open_at_end": 4
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 796,
+      "trades": 692,
+      "fill_rate_pct": 87.4,
+      "wr_pct": 39.16,
+      "pf": 1.761,
+      "net_u": 36286.2,
+      "mtm_mdd_u": 3886.2,
+      "mtm_mdd_r": 25.9,
+      "mtm_close_mdd_u": 3939.1,
+      "ret_to_mdd": 9.34,
+      "blocked": {
+       "dir_full": 842,
+       "slot_full": 3,
+       "daily_halt": 4
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 796,
+      "trades": 692,
+      "fill_rate_pct": 87.4,
+      "wr_pct": 38.73,
+      "pf": 1.686,
+      "net_u": 32461.6,
+      "mtm_mdd_u": 4028.5,
+      "mtm_mdd_r": 26.9,
+      "mtm_close_mdd_u": 4083.1,
+      "ret_to_mdd": 8.06,
+      "blocked": {
+       "dir_full": 842,
+       "slot_full": 3,
+       "daily_halt": 4
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 600,
+      "trades": 529,
+      "fill_rate_pct": 88.7,
+      "wr_pct": 38.37,
+      "pf": 1.581,
+      "net_u": 21368.2,
+      "mtm_mdd_u": 3972.0,
+      "mtm_mdd_r": 26.5,
+      "mtm_close_mdd_u": 3990.2,
+      "ret_to_mdd": 5.38,
+      "blocked": {
+       "dir_full": 1172
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 600,
+      "trades": 529,
+      "fill_rate_pct": 88.7,
+      "wr_pct": 38.0,
+      "pf": 1.51,
+      "net_u": 18599.0,
+      "mtm_mdd_u": 4110.8,
+      "mtm_mdd_r": 27.4,
+      "mtm_close_mdd_u": 4137.6,
+      "ret_to_mdd": 4.52,
+      "blocked": {
+       "dir_full": 1172
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 495,
+      "trades": 438,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 38.13,
+      "pf": 1.576,
+      "net_u": 17878.3,
+      "mtm_mdd_u": 3245.6,
+      "mtm_mdd_r": 21.6,
+      "mtm_close_mdd_u": 3261.8,
+      "ret_to_mdd": 5.51,
+      "blocked": {
+       "dir_full": 1418
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 495,
+      "trades": 438,
+      "fill_rate_pct": 89.1,
+      "wr_pct": 37.67,
+      "pf": 1.504,
+      "net_u": 15513.3,
+      "mtm_mdd_u": 3361.9,
+      "mtm_mdd_r": 22.4,
+      "mtm_close_mdd_u": 3375.9,
+      "ret_to_mdd": 4.61,
+      "blocked": {
+       "dir_full": 1418
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 369,
+      "trades": 323,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 38.39,
+      "pf": 1.52,
+      "net_u": 11987.2,
+      "mtm_mdd_u": 2465.9,
+      "mtm_mdd_r": 16.4,
+      "mtm_close_mdd_u": 2476.6,
+      "ret_to_mdd": 4.86,
+      "blocked": {
+       "dir_full": 1633,
+       "daily_halt": 6
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 369,
+      "trades": 323,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 38.08,
+      "pf": 1.45,
+      "net_u": 10294.9,
+      "mtm_mdd_u": 2577.5,
+      "mtm_mdd_r": 17.2,
+      "mtm_close_mdd_u": 2588.1,
+      "ret_to_mdd": 3.99,
+      "blocked": {
+       "dir_full": 1633,
+       "daily_halt": 6
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "FULL_2023_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 2110,
+      "trades": 1864,
+      "fill_rate_pct": 88.5,
+      "wr_pct": 39.16,
+      "pf": 1.584,
+      "net_u": 77771.0,
+      "mtm_mdd_u": 9053.6,
+      "mtm_mdd_r": 60.4,
+      "mtm_close_mdd_u": 9324.5,
+      "ret_to_mdd": 8.59,
+      "blocked": {
+       "dir_full": 259,
+       "daily_halt": 7
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 2110,
+      "trades": 1864,
+      "fill_rate_pct": 88.5,
+      "wr_pct": 38.79,
+      "pf": 1.521,
+      "net_u": 68751.0,
+      "mtm_mdd_u": 9106.4,
+      "mtm_mdd_r": 60.7,
+      "mtm_close_mdd_u": 9379.5,
+      "ret_to_mdd": 7.55,
+      "blocked": {
+       "dir_full": 259,
+       "daily_halt": 7
+      },
+      "open_at_end": 4
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1637,
+      "trades": 1430,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 38.25,
+      "pf": 1.526,
+      "net_u": 54460.3,
+      "mtm_mdd_u": 4629.5,
+      "mtm_mdd_r": 30.9,
+      "mtm_close_mdd_u": 4639.2,
+      "ret_to_mdd": 11.76,
+      "blocked": {
+       "dir_full": 1165,
+       "daily_halt": 14,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 1637,
+      "trades": 1430,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 37.9,
+      "pf": 1.461,
+      "net_u": 47372.5,
+      "mtm_mdd_u": 4705.9,
+      "mtm_mdd_r": 31.4,
+      "mtm_close_mdd_u": 4716.5,
+      "ret_to_mdd": 10.07,
+      "blocked": {
+       "dir_full": 1165,
+       "daily_halt": 14,
+       "slot_full": 3
+      },
+      "open_at_end": 4
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 1268,
+      "trades": 1112,
+      "fill_rate_pct": 87.9,
+      "wr_pct": 37.41,
+      "pf": 1.452,
+      "net_u": 36511.6,
+      "mtm_mdd_u": 3972.0,
+      "mtm_mdd_r": 26.5,
+      "mtm_close_mdd_u": 3990.2,
+      "ret_to_mdd": 9.19,
+      "blocked": {
+       "dir_full": 1790,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1268,
+      "trades": 1112,
+      "fill_rate_pct": 87.9,
+      "wr_pct": 37.14,
+      "pf": 1.388,
+      "net_u": 31098.8,
+      "mtm_mdd_u": 4110.8,
+      "mtm_mdd_r": 27.4,
+      "mtm_close_mdd_u": 4137.6,
+      "ret_to_mdd": 7.57,
+      "blocked": {
+       "dir_full": 1790,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 1058,
+      "trades": 931,
+      "fill_rate_pct": 88.3,
+      "wr_pct": 37.38,
+      "pf": 1.46,
+      "net_u": 31421.6,
+      "mtm_mdd_u": 3245.6,
+      "mtm_mdd_r": 21.6,
+      "mtm_close_mdd_u": 3261.8,
+      "ret_to_mdd": 9.68,
+      "blocked": {
+       "dir_full": 2236
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1058,
+      "trades": 931,
+      "fill_rate_pct": 88.3,
+      "wr_pct": 37.06,
+      "pf": 1.396,
+      "net_u": 26795.4,
+      "mtm_mdd_u": 3361.9,
+      "mtm_mdd_r": 22.4,
+      "mtm_close_mdd_u": 3375.9,
+      "ret_to_mdd": 7.97,
+      "blocked": {
+       "dir_full": 2236
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 773,
+      "trades": 681,
+      "fill_rate_pct": 88.4,
+      "wr_pct": 38.03,
+      "pf": 1.486,
+      "net_u": 23878.4,
+      "mtm_mdd_u": 2465.9,
+      "mtm_mdd_r": 16.4,
+      "mtm_close_mdd_u": 2476.6,
+      "ret_to_mdd": 9.68,
+      "blocked": {
+       "dir_full": 2707,
+       "daily_halt": 6
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 773,
+      "trades": 681,
+      "fill_rate_pct": 88.4,
+      "wr_pct": 37.74,
+      "pf": 1.421,
+      "net_u": 20479.3,
+      "mtm_mdd_u": 2577.5,
+      "mtm_mdd_r": 17.2,
+      "mtm_close_mdd_u": 2588.1,
+      "ret_to_mdd": 7.95,
+      "blocked": {
+       "dir_full": 2707,
+       "daily_halt": 6
+      },
+      "open_at_end": 2
+     }
+    }
+   }
+  },
+  "EX65": {
+   "IS_2023_2024": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1573,
+      "trades": 1375,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 36.22,
+      "pf": 1.461,
+      "net_u": 52753.4,
+      "mtm_mdd_u": 9030.1,
+      "mtm_mdd_r": 60.2,
+      "mtm_close_mdd_u": 9075.0,
+      "ret_to_mdd": 5.84,
+      "blocked": {
+       "dir_full": 588
+      },
+      "open_at_end": 11
+     },
+     "2x": {
+      "placed": 1573,
+      "trades": 1375,
+      "fill_rate_pct": 88.1,
+      "wr_pct": 36.07,
+      "pf": 1.4,
+      "net_u": 45221.7,
+      "mtm_mdd_u": 9350.7,
+      "mtm_mdd_r": 62.3,
+      "mtm_close_mdd_u": 9402.4,
+      "ret_to_mdd": 4.84,
+      "blocked": {
+       "dir_full": 588
+      },
+      "open_at_end": 11
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1130,
+      "trades": 1003,
+      "fill_rate_pct": 89.3,
+      "wr_pct": 34.6,
+      "pf": 1.366,
+      "net_u": 31430.0,
+      "mtm_mdd_u": 4911.1,
+      "mtm_mdd_r": 32.7,
+      "mtm_close_mdd_u": 4936.9,
+      "ret_to_mdd": 6.4,
+      "blocked": {
+       "dir_full": 1268,
+       "slot_full": 5,
+       "daily_halt": 4
+      },
+      "open_at_end": 6
+     },
+     "2x": {
+      "placed": 1130,
+      "trades": 1003,
+      "fill_rate_pct": 89.3,
+      "wr_pct": 34.5,
+      "pf": 1.309,
+      "net_u": 26133.1,
+      "mtm_mdd_u": 5284.6,
+      "mtm_mdd_r": 35.2,
+      "mtm_close_mdd_u": 5314.7,
+      "ret_to_mdd": 4.95,
+      "blocked": {
+       "dir_full": 1268,
+       "slot_full": 5,
+       "daily_halt": 4
+      },
+      "open_at_end": 6
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 864,
+      "trades": 771,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 35.02,
+      "pf": 1.382,
+      "net_u": 25137.8,
+      "mtm_mdd_u": 3209.5,
+      "mtm_mdd_r": 21.4,
+      "mtm_close_mdd_u": 3232.7,
+      "ret_to_mdd": 7.83,
+      "blocked": {
+       "dir_full": 1664,
+       "daily_halt": 26
+      },
+      "open_at_end": 4
+     },
+     "2x": {
+      "placed": 865,
+      "trades": 772,
+      "fill_rate_pct": 89.7,
+      "wr_pct": 34.84,
+      "pf": 1.325,
+      "net_u": 21070.2,
+      "mtm_mdd_u": 3372.4,
+      "mtm_mdd_r": 22.5,
+      "mtm_close_mdd_u": 3392.8,
+      "ret_to_mdd": 6.25,
+      "blocked": {
+       "dir_full": 1668,
+       "daily_halt": 24
+      },
+      "open_at_end": 4
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 684,
+      "trades": 611,
+      "fill_rate_pct": 89.8,
+      "wr_pct": 33.72,
+      "pf": 1.323,
+      "net_u": 17217.6,
+      "mtm_mdd_u": 3112.2,
+      "mtm_mdd_r": 20.7,
+      "mtm_close_mdd_u": 3171.6,
+      "ret_to_mdd": 5.53,
+      "blocked": {
+       "dir_full": 1971,
+       "daily_halt": 6
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 684,
+      "trades": 611,
+      "fill_rate_pct": 89.8,
+      "wr_pct": 33.72,
+      "pf": 1.266,
+      "net_u": 13974.0,
+      "mtm_mdd_u": 3209.5,
+      "mtm_mdd_r": 21.4,
+      "mtm_close_mdd_u": 3380.1,
+      "ret_to_mdd": 4.35,
+      "blocked": {
+       "dir_full": 1973,
+       "daily_halt": 4
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 464,
+      "trades": 417,
+      "fill_rate_pct": 90.3,
+      "wr_pct": 35.01,
+      "pf": 1.458,
+      "net_u": 16119.5,
+      "mtm_mdd_u": 2012.0,
+      "mtm_mdd_r": 13.4,
+      "mtm_close_mdd_u": 2127.8,
+      "ret_to_mdd": 8.01,
+      "blocked": {
+       "dir_full": 2275,
+       "daily_halt": 15
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 466,
+      "trades": 419,
+      "fill_rate_pct": 90.3,
+      "wr_pct": 34.84,
+      "pf": 1.384,
+      "net_u": 13432.9,
+      "mtm_mdd_u": 2288.1,
+      "mtm_mdd_r": 15.3,
+      "mtm_close_mdd_u": 2458.7,
+      "ret_to_mdd": 5.87,
+      "blocked": {
+       "dir_full": 2282,
+       "daily_halt": 7
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "OOS_2025_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 1857,
+      "trades": 1566,
+      "fill_rate_pct": 84.8,
+      "wr_pct": 37.48,
+      "pf": 1.441,
+      "net_u": 56863.5,
+      "mtm_mdd_u": 8543.4,
+      "mtm_mdd_r": 57.0,
+      "mtm_close_mdd_u": 8375.8,
+      "ret_to_mdd": 6.66,
+      "blocked": {
+       "dir_full": 1641,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     },
+     "2x": {
+      "placed": 1857,
+      "trades": 1566,
+      "fill_rate_pct": 84.8,
+      "wr_pct": 37.04,
+      "pf": 1.376,
+      "net_u": 47670.9,
+      "mtm_mdd_u": 8861.6,
+      "mtm_mdd_r": 59.1,
+      "mtm_close_mdd_u": 8883.8,
+      "ret_to_mdd": 5.38,
+      "blocked": {
+       "dir_full": 1641,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 1125,
+      "trades": 961,
+      "fill_rate_pct": 85.9,
+      "wr_pct": 37.25,
+      "pf": 1.369,
+      "net_u": 29633.7,
+      "mtm_mdd_u": 5110.8,
+      "mtm_mdd_r": 34.1,
+      "mtm_close_mdd_u": 5438.4,
+      "ret_to_mdd": 5.8,
+      "blocked": {
+       "dir_full": 2767,
+       "daily_halt": 12,
+       "slot_full": 23
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 1125,
+      "trades": 961,
+      "fill_rate_pct": 85.9,
+      "wr_pct": 36.73,
+      "pf": 1.305,
+      "net_u": 24088.7,
+      "mtm_mdd_u": 5238.5,
+      "mtm_mdd_r": 34.9,
+      "mtm_close_mdd_u": 5461.5,
+      "ret_to_mdd": 4.6,
+      "blocked": {
+       "dir_full": 2767,
+       "daily_halt": 12,
+       "slot_full": 23
+      },
+      "open_at_end": 5
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 836,
+      "trades": 715,
+      "fill_rate_pct": 85.9,
+      "wr_pct": 36.78,
+      "pf": 1.354,
+      "net_u": 21311.3,
+      "mtm_mdd_u": 4460.1,
+      "mtm_mdd_r": 29.7,
+      "mtm_close_mdd_u": 4399.1,
+      "ret_to_mdd": 4.78,
+      "blocked": {
+       "dir_full": 3284,
+       "daily_halt": 27
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 836,
+      "trades": 715,
+      "fill_rate_pct": 85.9,
+      "wr_pct": 36.22,
+      "pf": 1.289,
+      "net_u": 17107.3,
+      "mtm_mdd_u": 4509.3,
+      "mtm_mdd_r": 30.1,
+      "mtm_close_mdd_u": 4451.1,
+      "ret_to_mdd": 3.79,
+      "blocked": {
+       "dir_full": 3284,
+       "daily_halt": 27
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 657,
+      "trades": 560,
+      "fill_rate_pct": 85.7,
+      "wr_pct": 38.21,
+      "pf": 1.434,
+      "net_u": 19980.5,
+      "mtm_mdd_u": 2982.6,
+      "mtm_mdd_r": 19.9,
+      "mtm_close_mdd_u": 3037.8,
+      "ret_to_mdd": 6.7,
+      "blocked": {
+       "dir_full": 3613,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 657,
+      "trades": 560,
+      "fill_rate_pct": 85.7,
+      "wr_pct": 37.86,
+      "pf": 1.366,
+      "net_u": 16562.5,
+      "mtm_mdd_u": 3000.6,
+      "mtm_mdd_r": 20.0,
+      "mtm_close_mdd_u": 3102.3,
+      "ret_to_mdd": 5.52,
+      "blocked": {
+       "dir_full": 3613,
+       "daily_halt": 7
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 513,
+      "trades": 439,
+      "fill_rate_pct": 86.0,
+      "wr_pct": 35.99,
+      "pf": 1.317,
+      "net_u": 11920.5,
+      "mtm_mdd_u": 2368.8,
+      "mtm_mdd_r": 15.8,
+      "mtm_close_mdd_u": 2443.1,
+      "ret_to_mdd": 5.03,
+      "blocked": {
+       "dir_full": 3880,
+       "daily_halt": 22
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 513,
+      "trades": 439,
+      "fill_rate_pct": 86.0,
+      "wr_pct": 35.31,
+      "pf": 1.255,
+      "net_u": 9447.3,
+      "mtm_mdd_u": 2799.1,
+      "mtm_mdd_r": 18.7,
+      "mtm_close_mdd_u": 2825.8,
+      "ret_to_mdd": 3.38,
+      "blocked": {
+       "dir_full": 3883,
+       "daily_halt": 19
+      },
+      "open_at_end": 2
+     }
+    }
+   },
+   "FULL_2023_2026": {
+    "D12_H900_DEFAULT": {
+     "1x": {
+      "placed": 3440,
+      "trades": 2956,
+      "fill_rate_pct": 86.2,
+      "wr_pct": 36.87,
+      "pf": 1.449,
+      "net_u": 109786.5,
+      "mtm_mdd_u": 9030.1,
+      "mtm_mdd_r": 60.2,
+      "mtm_close_mdd_u": 9075.0,
+      "ret_to_mdd": 12.16,
+      "blocked": {
+       "dir_full": 2201,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     },
+     "2x": {
+      "placed": 3440,
+      "trades": 2956,
+      "fill_rate_pct": 86.2,
+      "wr_pct": 36.57,
+      "pf": 1.386,
+      "net_u": 93029.6,
+      "mtm_mdd_u": 9350.7,
+      "mtm_mdd_r": 62.3,
+      "mtm_close_mdd_u": 9402.4,
+      "ret_to_mdd": 9.95,
+      "blocked": {
+       "dir_full": 2201,
+       "daily_halt": 5
+      },
+      "open_at_end": 8
+     }
+    },
+    "D6_H600_4R": {
+     "1x": {
+      "placed": 2251,
+      "trades": 1967,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.89,
+      "pf": 1.367,
+      "net_u": 61019.0,
+      "mtm_mdd_u": 5110.8,
+      "mtm_mdd_r": 34.1,
+      "mtm_close_mdd_u": 5438.4,
+      "ret_to_mdd": 11.94,
+      "blocked": {
+       "dir_full": 4047,
+       "slot_full": 28,
+       "daily_halt": 16
+      },
+      "open_at_end": 5
+     },
+     "2x": {
+      "placed": 2251,
+      "trades": 1967,
+      "fill_rate_pct": 87.6,
+      "wr_pct": 35.59,
+      "pf": 1.306,
+      "net_u": 50191.4,
+      "mtm_mdd_u": 5284.6,
+      "mtm_mdd_r": 35.2,
+      "mtm_close_mdd_u": 5461.5,
+      "ret_to_mdd": 9.5,
+      "blocked": {
+       "dir_full": 4047,
+       "slot_full": 28,
+       "daily_halt": 16
+      },
+      "open_at_end": 5
+     }
+    },
+    "D4_H450_3R": {
+     "1x": {
+      "placed": 1693,
+      "trades": 1483,
+      "fill_rate_pct": 87.8,
+      "wr_pct": 35.81,
+      "pf": 1.367,
+      "net_u": 46176.1,
+      "mtm_mdd_u": 4460.1,
+      "mtm_mdd_r": 29.7,
+      "mtm_close_mdd_u": 4399.1,
+      "ret_to_mdd": 10.35,
+      "blocked": {
+       "dir_full": 4964,
+       "daily_halt": 53
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1694,
+      "trades": 1484,
+      "fill_rate_pct": 87.8,
+      "wr_pct": 35.44,
+      "pf": 1.306,
+      "net_u": 37925.9,
+      "mtm_mdd_u": 4509.3,
+      "mtm_mdd_r": 30.1,
+      "mtm_close_mdd_u": 4451.1,
+      "ret_to_mdd": 8.41,
+      "blocked": {
+       "dir_full": 4968,
+       "daily_halt": 51
+      },
+      "open_at_end": 3
+     }
+    },
+    "D3_H450_3R": {
+     "1x": {
+      "placed": 1333,
+      "trades": 1166,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 35.93,
+      "pf": 1.38,
+      "net_u": 37564.0,
+      "mtm_mdd_u": 3112.2,
+      "mtm_mdd_r": 20.7,
+      "mtm_close_mdd_u": 3171.6,
+      "ret_to_mdd": 12.07,
+      "blocked": {
+       "dir_full": 5592,
+       "daily_halt": 13
+      },
+      "open_at_end": 3
+     },
+     "2x": {
+      "placed": 1333,
+      "trades": 1166,
+      "fill_rate_pct": 87.7,
+      "wr_pct": 35.76,
+      "pf": 1.318,
+      "net_u": 30923.4,
+      "mtm_mdd_u": 3209.5,
+      "mtm_mdd_r": 21.4,
+      "mtm_close_mdd_u": 3380.1,
+      "ret_to_mdd": 9.63,
+      "blocked": {
+       "dir_full": 5594,
+       "daily_halt": 11
+      },
+      "open_at_end": 3
+     }
+    },
+    "D2_H300_2R": {
+     "1x": {
+      "placed": 970,
+      "trades": 851,
+      "fill_rate_pct": 87.9,
+      "wr_pct": 35.37,
+      "pf": 1.376,
+      "net_u": 27218.1,
+      "mtm_mdd_u": 2368.8,
+      "mtm_mdd_r": 15.8,
+      "mtm_close_mdd_u": 2443.1,
+      "ret_to_mdd": 11.49,
+      "blocked": {
+       "dir_full": 6161,
+       "daily_halt": 37
+      },
+      "open_at_end": 2
+     },
+     "2x": {
+      "placed": 972,
+      "trades": 853,
+      "fill_rate_pct": 88.0,
+      "wr_pct": 34.94,
+      "pf": 1.309,
+      "net_u": 22121.1,
+      "mtm_mdd_u": 2799.1,
+      "mtm_mdd_r": 18.7,
+      "mtm_close_mdd_u": 2825.8,
+      "ret_to_mdd": 7.9,
+      "blocked": {
+       "dir_full": 6171,
+       "daily_halt": 26
+      },
+      "open_at_end": 2
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "HL33": {
+  "config": "D2_H300_2R",
+  "full_2x": {
+   "placed": 773,
+   "trades": 681,
+   "fill_rate_pct": 88.4,
+   "wr_pct": 36.27,
+   "pf": 1.341,
+   "net_u": 17286.5,
+   "mtm_mdd_u": 2812.6,
+   "mtm_mdd_r": 18.8,
+   "mtm_close_mdd_u": 2823.2,
+   "ret_to_mdd": 6.15,
+   "blocked": {
+    "dir_full": 2664,
+    "daily_halt": 49
+   },
+   "open_at_end": 2
+  },
+  "monthly_n": 47,
+  "monthly_t": 3.107,
+  "neg_months": 13,
+  "by_year": {
+   "2023": 3447.8,
+   "2024": 4759.3,
+   "2025": 4839.6,
+   "2026": 4239.8
+  },
+  "top5_coins": [
+   [
+    "SOL",
+    4009.3,
+    23.2
+   ],
+   [
+    "BNB",
+    2236.8,
+    12.9
+   ],
+   [
+    "TRX",
+    1766.8,
+    10.2
+   ],
+   [
+    "LINK",
+    1593.9,
+    9.2
+   ],
+   [
+    "ETC",
+    1490.2,
+    8.6
+   ]
+  ],
+  "top3_months": [
+   [
+    "2023-11",
+    2255.2,
+    13.0
+   ],
+   [
+    "2026-05",
+    2034.7,
+    11.8
+   ],
+   [
+    "2026-09",
+    1600.1,
+    9.3
+   ]
+  ],
+  "sensitivity_2x_full": {
+   "pen_0bp": {
+    "trades": 691,
+    "fill_rate_pct": 91.7,
+    "net_u": 19172.5,
+    "mtm_mdd_u": 1974.1,
+    "pf": 1.378
+   },
+   "pen_5bp": {
+    "trades": 681,
+    "fill_rate_pct": 88.4,
+    "net_u": 17286.5,
+    "mtm_mdd_u": 2812.6,
+    "pf": 1.341
+   },
+   "pen_10bp": {
+    "trades": 655,
+    "fill_rate_pct": 84.6,
+    "net_u": 16155.1,
+    "mtm_mdd_u": 2812.6,
+    "pf": 1.33
+   },
+   "pen_20bp": {
+    "trades": 648,
+    "fill_rate_pct": 77.9,
+    "net_u": 10191.7,
+    "mtm_mdd_u": 3835.9,
+    "pf": 1.199
+   },
+   "pull_0.05pct": {
+    "trades": 688,
+    "fill_rate_pct": 91.5,
+    "net_u": 17716.0,
+    "mtm_mdd_u": 2255.9,
+    "pf": 1.347
+   },
+   "pull_0.20pct": {
+    "trades": 653,
+    "fill_rate_pct": 81.5,
+    "net_u": 14621.1,
+    "mtm_mdd_u": 3479.2,
+    "pf": 1.297
+   }
+  },
+  "random_priority_100": {
+   "net_p1": 12521.3,
+   "net_p50": 16363.1,
+   "net_p99": 18670.7,
+   "net_max": 19591.2,
+   "mdd_p1": 2684.2,
+   "mdd_p50": 2996.9,
+   "mdd_p99": 3473.7,
+   "list_order_net_percentile": 70.0,
+   "secs": 19.5
+  }
+ },
+ "EX65": {
+  "config": "D3_H450_3R",
+  "full_2x": {
+   "placed": 1334,
+   "trades": 1166,
+   "fill_rate_pct": 87.6,
+   "wr_pct": 35.25,
+   "pf": 1.238,
+   "net_u": 24172.4,
+   "mtm_mdd_u": 3650.3,
+   "mtm_mdd_r": 24.3,
+   "mtm_close_mdd_u": 3820.9,
+   "ret_to_mdd": 6.62,
+   "blocked": {
+    "dir_full": 5577,
+    "daily_halt": 27
+   },
+   "open_at_end": 3
+  },
+  "monthly_n": 47,
+  "monthly_t": 3.086,
+  "neg_months": 15,
+  "by_year": {
+   "2023": 7037.6,
+   "2024": 4166.8,
+   "2025": 8578.4,
+   "2026": 4389.6
+  },
+  "top5_coins": [
+   [
+    "CELO",
+    3494.0,
+    14.5
+   ],
+   [
+    "IMX",
+    3135.2,
+    13.0
+   ],
+   [
+    "DYDX",
+    1936.8,
+    8.0
+   ],
+   [
+    "BONK",
+    1760.6,
+    7.3
+   ],
+   [
+    "AR",
+    1619.8,
+    6.7
+   ]
+  ],
+  "top3_months": [
+   [
+    "2023-11",
+    3187.5,
+    13.2
+   ],
+   [
+    "2025-02",
+    2332.1,
+    9.6
+   ],
+   [
+    "2023-12",
+    2180.6,
+    9.0
+   ]
+  ],
+  "sensitivity_2x_full": {
+   "pen_0bp": {
+    "trades": 1182,
+    "fill_rate_pct": 91.4,
+    "net_u": 31501.4,
+    "mtm_mdd_u": 4035.1,
+    "pf": 1.305
+   },
+   "pen_5bp": {
+    "trades": 1166,
+    "fill_rate_pct": 87.6,
+    "net_u": 24172.4,
+    "mtm_mdd_u": 3650.3,
+    "pf": 1.238
+   },
+   "pen_10bp": {
+    "trades": 1163,
+    "fill_rate_pct": 84.8,
+    "net_u": 26229.4,
+    "mtm_mdd_u": 3655.3,
+    "pf": 1.259
+   },
+   "pen_20bp": {
+    "trades": 1120,
+    "fill_rate_pct": 77.3,
+    "net_u": 19518.8,
+    "mtm_mdd_u": 3523.8,
+    "pf": 1.198
+   },
+   "pull_0.05pct": {
+    "trades": 1165,
+    "fill_rate_pct": 91.1,
+    "net_u": 30393.8,
+    "mtm_mdd_u": 4918.2,
+    "pf": 1.297
+   },
+   "pull_0.20pct": {
+    "trades": 1133,
+    "fill_rate_pct": 81.5,
+    "net_u": 22838.8,
+    "mtm_mdd_u": 3358.5,
+    "pf": 1.233
+   }
+  },
+  "random_priority_100": {
+   "net_p1": 18135.2,
+   "net_p50": 22421.4,
+   "net_p99": 27604.3,
+   "net_max": 28217.6,
+   "mdd_p1": 3307.8,
+   "mdd_p50": 4182.9,
+   "mdd_p99": 5343.1,
+   "list_order_net_percentile": 77.0,
+   "secs": 35.7
+  }
+ }
+}
