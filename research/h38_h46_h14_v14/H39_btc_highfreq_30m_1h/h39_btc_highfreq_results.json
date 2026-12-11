@@ -1,0 +1,604 @@
+{
+  "generated_utc": "2026-12-11T17:26:01.357946+00:00",
+  "configs": {
+    "1H_BBRSI_MKT": {
+      "cfg": {
+        "id": "1H_BBRSI_MKT",
+        "tf": "1H",
+        "arch": "BBRSI",
+        "bb_k": 2.0,
+        "os": 35,
+        "ob": 65,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "MARKET",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 102,
+          "wr_pct": 47.06,
+          "pf": 0.866,
+          "net_u": -1166.21,
+          "mdd_pct": 3.99
+        },
+        "OOS": {
+          "trades": 44,
+          "wr_pct": 50.0,
+          "pf": 0.934,
+          "net_u": -236.1,
+          "mdd_pct": 3.06
+        },
+        "FWD": {
+          "trades": 43,
+          "wr_pct": 39.53,
+          "pf": 0.676,
+          "net_u": -1129.0,
+          "mdd_pct": 3.21
+        },
+        "OOS_FWD": {
+          "trades": 87,
+          "wr_pct": 44.83,
+          "pf": 0.807,
+          "net_u": -1365.1,
+          "mdd_pct": 4.26
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 102,
+          "wr_pct": 45.1,
+          "pf": 0.681,
+          "net_u": -3097.16,
+          "mdd_pct": 7.2
+        },
+        "OOS": {
+          "trades": 46,
+          "wr_pct": 47.83,
+          "pf": 0.681,
+          "net_u": -1387.97,
+          "mdd_pct": 3.99
+        },
+        "FWD": {
+          "trades": 44,
+          "wr_pct": 38.64,
+          "pf": 0.516,
+          "net_u": -1973.35,
+          "mdd_pct": 4.54
+        },
+        "OOS_FWD": {
+          "trades": 90,
+          "wr_pct": 43.33,
+          "pf": 0.601,
+          "net_u": -3361.32,
+          "mdd_pct": 7.82
+        }
+      }
+    },
+    "1H_BBRSI_LIM": {
+      "cfg": {
+        "id": "1H_BBRSI_LIM",
+        "tf": "1H",
+        "arch": "BBRSI",
+        "bb_k": 2.0,
+        "os": 35,
+        "ob": 65,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 81,
+          "wr_pct": 40.74,
+          "pf": 0.707,
+          "net_u": -2216.9,
+          "mdd_pct": 5.68
+        },
+        "OOS": {
+          "trades": 32,
+          "wr_pct": 43.75,
+          "pf": 0.854,
+          "net_u": -393.81,
+          "mdd_pct": 2.72
+        },
+        "FWD": {
+          "trades": 30,
+          "wr_pct": 46.67,
+          "pf": 0.853,
+          "net_u": -365.92,
+          "mdd_pct": 2.19
+        },
+        "OOS_FWD": {
+          "trades": 62,
+          "wr_pct": 45.16,
+          "pf": 0.854,
+          "net_u": -759.73,
+          "mdd_pct": 2.72
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 81,
+          "wr_pct": 40.74,
+          "pf": 0.609,
+          "net_u": -3191.67,
+          "mdd_pct": 7.41
+        },
+        "OOS": {
+          "trades": 32,
+          "wr_pct": 43.75,
+          "pf": 0.716,
+          "net_u": -842.62,
+          "mdd_pct": 3.03
+        },
+        "FWD": {
+          "trades": 30,
+          "wr_pct": 46.67,
+          "pf": 0.731,
+          "net_u": -724.47,
+          "mdd_pct": 2.43
+        },
+        "OOS_FWD": {
+          "trades": 62,
+          "wr_pct": 45.16,
+          "pf": 0.723,
+          "net_u": -1567.09,
+          "mdd_pct": 3.3
+        }
+      }
+    },
+    "1H_BBRSI_RELAX_LIM": {
+      "cfg": {
+        "id": "1H_BBRSI_RELAX_LIM",
+        "tf": "1H",
+        "arch": "BBRSI",
+        "bb_k": 1.8,
+        "os": 40,
+        "ob": 60,
+        "sl": 2.5,
+        "tp_rr": 1.0,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 166,
+          "wr_pct": 48.8,
+          "pf": 0.8,
+          "net_u": -2590.66,
+          "mdd_pct": 6.64
+        },
+        "OOS": {
+          "trades": 73,
+          "wr_pct": 52.05,
+          "pf": 0.904,
+          "net_u": -527.81,
+          "mdd_pct": 2.42
+        },
+        "FWD": {
+          "trades": 81,
+          "wr_pct": 50.62,
+          "pf": 0.865,
+          "net_u": -800.79,
+          "mdd_pct": 2.33
+        },
+        "OOS_FWD": {
+          "trades": 154,
+          "wr_pct": 51.3,
+          "pf": 0.884,
+          "net_u": -1328.6,
+          "mdd_pct": 3.53
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 166,
+          "wr_pct": 48.8,
+          "pf": 0.668,
+          "net_u": -4637.24,
+          "mdd_pct": 9.84
+        },
+        "OOS": {
+          "trades": 73,
+          "wr_pct": 52.05,
+          "pf": 0.743,
+          "net_u": -1550.38,
+          "mdd_pct": 3.57
+        },
+        "FWD": {
+          "trades": 81,
+          "wr_pct": 50.62,
+          "pf": 0.704,
+          "net_u": -1911.39,
+          "mdd_pct": 4.11
+        },
+        "OOS_FWD": {
+          "trades": 154,
+          "wr_pct": 51.3,
+          "pf": 0.723,
+          "net_u": -3461.76,
+          "mdd_pct": 7.52
+        }
+      }
+    },
+    "1H_RSI5_PB_LIM": {
+      "cfg": {
+        "id": "1H_RSI5_PB_LIM",
+        "tf": "1H",
+        "arch": "RSI5",
+        "os": 25,
+        "ob": 75,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 235,
+          "wr_pct": 45.96,
+          "pf": 0.834,
+          "net_u": -3165.25,
+          "mdd_pct": 6.91
+        },
+        "OOS": {
+          "trades": 112,
+          "wr_pct": 38.39,
+          "pf": 0.605,
+          "net_u": -4265.47,
+          "mdd_pct": 9.4
+        },
+        "FWD": {
+          "trades": 116,
+          "wr_pct": 47.41,
+          "pf": 0.889,
+          "net_u": -1032.78,
+          "mdd_pct": 4.1
+        },
+        "OOS_FWD": {
+          "trades": 228,
+          "wr_pct": 42.98,
+          "pf": 0.737,
+          "net_u": -5298.25,
+          "mdd_pct": 10.95
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 235,
+          "wr_pct": 45.96,
+          "pf": 0.707,
+          "net_u": -6055.77,
+          "mdd_pct": 12.46
+        },
+        "OOS": {
+          "trades": 112,
+          "wr_pct": 38.39,
+          "pf": 0.509,
+          "net_u": -5768.22,
+          "mdd_pct": 12.32
+        },
+        "FWD": {
+          "trades": 116,
+          "wr_pct": 47.41,
+          "pf": 0.743,
+          "net_u": -2609.14,
+          "mdd_pct": 6.9
+        },
+        "OOS_FWD": {
+          "trades": 228,
+          "wr_pct": 42.98,
+          "pf": 0.618,
+          "net_u": -8377.36,
+          "mdd_pct": 17.05
+        }
+      }
+    },
+    "30M_BBRSI_MKT": {
+      "cfg": {
+        "id": "30M_BBRSI_MKT",
+        "tf": "30m",
+        "arch": "BBRSI",
+        "bb_k": 2.0,
+        "os": 35,
+        "ob": 65,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "MARKET",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 181,
+          "wr_pct": 41.99,
+          "pf": 0.625,
+          "net_u": -6720.87,
+          "mdd_pct": 14.9
+        },
+        "OOS": {
+          "trades": 81,
+          "wr_pct": 35.8,
+          "pf": 0.463,
+          "net_u": -4928.31,
+          "mdd_pct": 10.71
+        },
+        "FWD": {
+          "trades": 86,
+          "wr_pct": 45.35,
+          "pf": 0.706,
+          "net_u": -2360.47,
+          "mdd_pct": 5.03
+        },
+        "OOS_FWD": {
+          "trades": 167,
+          "wr_pct": 40.72,
+          "pf": 0.577,
+          "net_u": -7288.78,
+          "mdd_pct": 15.15
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 183,
+          "wr_pct": 37.7,
+          "pf": 0.395,
+          "net_u": -13209.03,
+          "mdd_pct": 27.48
+        },
+        "OOS": {
+          "trades": 82,
+          "wr_pct": 36.59,
+          "pf": 0.326,
+          "net_u": -7106.09,
+          "mdd_pct": 14.89
+        },
+        "FWD": {
+          "trades": 88,
+          "wr_pct": 40.91,
+          "pf": 0.451,
+          "net_u": -5461.96,
+          "mdd_pct": 10.97
+        },
+        "OOS_FWD": {
+          "trades": 170,
+          "wr_pct": 38.82,
+          "pf": 0.387,
+          "net_u": -12568.05,
+          "mdd_pct": 25.54
+        }
+      }
+    },
+    "30M_BBRSI_LIM": {
+      "cfg": {
+        "id": "30M_BBRSI_LIM",
+        "tf": "30m",
+        "arch": "BBRSI",
+        "bb_k": 2.0,
+        "os": 35,
+        "ob": 65,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 137,
+          "wr_pct": 44.53,
+          "pf": 0.756,
+          "net_u": -3088.56,
+          "mdd_pct": 8.34
+        },
+        "OOS": {
+          "trades": 52,
+          "wr_pct": 28.85,
+          "pf": 0.375,
+          "net_u": -3950.65,
+          "mdd_pct": 8.81
+        },
+        "FWD": {
+          "trades": 49,
+          "wr_pct": 46.94,
+          "pf": 0.814,
+          "net_u": -809.34,
+          "mdd_pct": 3.54
+        },
+        "OOS_FWD": {
+          "trades": 101,
+          "wr_pct": 37.62,
+          "pf": 0.554,
+          "net_u": -4759.99,
+          "mdd_pct": 11.85
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 137,
+          "wr_pct": 44.53,
+          "pf": 0.608,
+          "net_u": -5463.91,
+          "mdd_pct": 12.76
+        },
+        "OOS": {
+          "trades": 52,
+          "wr_pct": 28.85,
+          "pf": 0.289,
+          "net_u": -5032.39,
+          "mdd_pct": 10.8
+        },
+        "FWD": {
+          "trades": 49,
+          "wr_pct": 46.94,
+          "pf": 0.638,
+          "net_u": -1736.25,
+          "mdd_pct": 4.5
+        },
+        "OOS_FWD": {
+          "trades": 101,
+          "wr_pct": 37.62,
+          "pf": 0.43,
+          "net_u": -6768.64,
+          "mdd_pct": 14.87
+        }
+      }
+    },
+    "30M_RSI5_PB_LIM": {
+      "cfg": {
+        "id": "30M_RSI5_PB_LIM",
+        "tf": "30m",
+        "arch": "RSI5",
+        "os": 25,
+        "ob": 75,
+        "sl": 2.5,
+        "tp_rr": 1.2,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 423,
+          "wr_pct": 43.5,
+          "pf": 0.736,
+          "net_u": -10390.57,
+          "mdd_pct": 21.9
+        },
+        "OOS": {
+          "trades": 196,
+          "wr_pct": 43.88,
+          "pf": 0.724,
+          "net_u": -5134.83,
+          "mdd_pct": 13.96
+        },
+        "FWD": {
+          "trades": 192,
+          "wr_pct": 41.67,
+          "pf": 0.668,
+          "net_u": -6151.37,
+          "mdd_pct": 13.64
+        },
+        "OOS_FWD": {
+          "trades": 388,
+          "wr_pct": 42.78,
+          "pf": 0.696,
+          "net_u": -11286.2,
+          "mdd_pct": 25.76
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 423,
+          "wr_pct": 43.26,
+          "pf": 0.593,
+          "net_u": -17716.33,
+          "mdd_pct": 36.2
+        },
+        "OOS": {
+          "trades": 196,
+          "wr_pct": 43.37,
+          "pf": 0.569,
+          "net_u": -8956.62,
+          "mdd_pct": 20.24
+        },
+        "FWD": {
+          "trades": 192,
+          "wr_pct": 41.67,
+          "pf": 0.518,
+          "net_u": -9985.44,
+          "mdd_pct": 20.88
+        },
+        "OOS_FWD": {
+          "trades": 388,
+          "wr_pct": 42.53,
+          "pf": 0.544,
+          "net_u": -18942.06,
+          "mdd_pct": 39.52
+        }
+      }
+    },
+    "30M_RSI5_WR_LIM": {
+      "cfg": {
+        "id": "30M_RSI5_WR_LIM",
+        "tf": "30m",
+        "arch": "RSI5",
+        "os": 20,
+        "ob": 80,
+        "sl": 3.5,
+        "tp_rr": 0.5,
+        "mode": "LIMIT",
+        "hold": 96
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 249,
+          "wr_pct": 63.86,
+          "pf": 0.701,
+          "net_u": -4202.16,
+          "mdd_pct": 8.76
+        },
+        "OOS": {
+          "trades": 111,
+          "wr_pct": 60.36,
+          "pf": 0.551,
+          "net_u": -3255.15,
+          "mdd_pct": 6.96
+        },
+        "FWD": {
+          "trades": 118,
+          "wr_pct": 68.64,
+          "pf": 0.823,
+          "net_u": -1043.65,
+          "mdd_pct": 2.77
+        },
+        "OOS_FWD": {
+          "trades": 229,
+          "wr_pct": 64.63,
+          "pf": 0.673,
+          "net_u": -4298.8,
+          "mdd_pct": 9.31
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 249,
+          "wr_pct": 62.65,
+          "pf": 0.518,
+          "net_u": -7306.77,
+          "mdd_pct": 14.81
+        },
+        "OOS": {
+          "trades": 111,
+          "wr_pct": 60.36,
+          "pf": 0.379,
+          "net_u": -4906.67,
+          "mdd_pct": 10.18
+        },
+        "FWD": {
+          "trades": 118,
+          "wr_pct": 66.95,
+          "pf": 0.568,
+          "net_u": -2798.49,
+          "mdd_pct": 5.91
+        },
+        "OOS_FWD": {
+          "trades": 229,
+          "wr_pct": 63.76,
+          "pf": 0.464,
+          "net_u": -7705.17,
+          "mdd_pct": 15.79
+        }
+      }
+    }
+  },
+  "rc_100": {
+    "target_id": "1H_BBRSI_LIM",
+    "n_target": 62,
+    "real_net_u": -759.73,
+    "real_wr_pct": 45.16,
+    "rc_net_med": -1247.72,
+    "rc_net_p95": 1185.03,
+    "rc_net_pct": 67.0,
+    "rc_wr_med": 42.74
+  }
+}

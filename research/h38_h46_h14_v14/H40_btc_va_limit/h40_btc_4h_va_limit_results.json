@@ -1,0 +1,705 @@
+{
+  "generated_utc": "2026-12-11T17:35:15.843974+00:00",
+  "configs": {
+    "VA7D_PURE_POC": {
+      "cfg": {
+        "id": "VA7D_PURE_POC",
+        "lb": "7d",
+        "flt": "PURE",
+        "sl": 3.0,
+        "tp_mode": "POC",
+        "tp_rr": 0.0
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 385,
+          "wr_pct": 62.08,
+          "pf": 0.67,
+          "net_u": -5161.12,
+          "mdd_pct": 10.82
+        },
+        "OOS": {
+          "trades": 191,
+          "wr_pct": 69.11,
+          "pf": 1.02,
+          "net_u": 126.33,
+          "mdd_pct": 1.64
+        },
+        "FWD": {
+          "trades": 177,
+          "wr_pct": 61.02,
+          "pf": 0.792,
+          "net_u": -1571.31,
+          "mdd_pct": 3.66
+        },
+        "OOS_FWD": {
+          "trades": 368,
+          "wr_pct": 65.22,
+          "pf": 0.895,
+          "net_u": -1444.98,
+          "mdd_pct": 5.02
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 385,
+          "wr_pct": 58.44,
+          "pf": 0.571,
+          "net_u": -7048.67,
+          "mdd_pct": 14.56
+        },
+        "OOS": {
+          "trades": 191,
+          "wr_pct": 67.54,
+          "pf": 0.872,
+          "net_u": -837.83,
+          "mdd_pct": 2.06
+        },
+        "FWD": {
+          "trades": 177,
+          "wr_pct": 59.32,
+          "pf": 0.685,
+          "net_u": -2493.72,
+          "mdd_pct": 5.4
+        },
+        "OOS_FWD": {
+          "trades": 368,
+          "wr_pct": 63.59,
+          "pf": 0.77,
+          "net_u": -3331.54,
+          "mdd_pct": 7.31
+        }
+      }
+    },
+    "VA14D_PURE_POC": {
+      "cfg": {
+        "id": "VA14D_PURE_POC",
+        "lb": "14d",
+        "flt": "PURE",
+        "sl": 3.0,
+        "tp_mode": "POC",
+        "tp_rr": 0.0
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 258,
+          "wr_pct": 60.08,
+          "pf": 0.919,
+          "net_u": -852.44,
+          "mdd_pct": 3.25
+        },
+        "OOS": {
+          "trades": 117,
+          "wr_pct": 58.97,
+          "pf": 0.803,
+          "net_u": -1025.37,
+          "mdd_pct": 2.67
+        },
+        "FWD": {
+          "trades": 111,
+          "wr_pct": 51.35,
+          "pf": 0.709,
+          "net_u": -1597.36,
+          "mdd_pct": 3.43
+        },
+        "OOS_FWD": {
+          "trades": 228,
+          "wr_pct": 55.26,
+          "pf": 0.754,
+          "net_u": -2622.73,
+          "mdd_pct": 5.67
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 258,
+          "wr_pct": 57.75,
+          "pf": 0.806,
+          "net_u": -2146.59,
+          "mdd_pct": 4.96
+        },
+        "OOS": {
+          "trades": 117,
+          "wr_pct": 58.97,
+          "pf": 0.702,
+          "net_u": -1623.22,
+          "mdd_pct": 3.74
+        },
+        "FWD": {
+          "trades": 111,
+          "wr_pct": 49.55,
+          "pf": 0.618,
+          "net_u": -2207.67,
+          "mdd_pct": 4.65
+        },
+        "OOS_FWD": {
+          "trades": 228,
+          "wr_pct": 54.39,
+          "pf": 0.659,
+          "net_u": -3830.89,
+          "mdd_pct": 8.07
+        }
+      }
+    },
+    "VA30D_PURE_POC": {
+      "cfg": {
+        "id": "VA30D_PURE_POC",
+        "lb": "30d",
+        "flt": "PURE",
+        "sl": 3.0,
+        "tp_mode": "POC",
+        "tp_rr": 0.0
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 158,
+          "wr_pct": 54.43,
+          "pf": 0.915,
+          "net_u": -656.46,
+          "mdd_pct": 4.51
+        },
+        "OOS": {
+          "trades": 73,
+          "wr_pct": 45.21,
+          "pf": 0.568,
+          "net_u": -1770.33,
+          "mdd_pct": 4.13
+        },
+        "FWD": {
+          "trades": 74,
+          "wr_pct": 50.0,
+          "pf": 1.065,
+          "net_u": 185.63,
+          "mdd_pct": 1.14
+        },
+        "OOS_FWD": {
+          "trades": 147,
+          "wr_pct": 47.62,
+          "pf": 0.771,
+          "net_u": -1584.7,
+          "mdd_pct": 4.69
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 158,
+          "wr_pct": 53.16,
+          "pf": 0.825,
+          "net_u": -1422.73,
+          "mdd_pct": 5.69
+        },
+        "OOS": {
+          "trades": 73,
+          "wr_pct": 43.84,
+          "pf": 0.503,
+          "net_u": -2141.66,
+          "mdd_pct": 4.66
+        },
+        "FWD": {
+          "trades": 74,
+          "wr_pct": 47.3,
+          "pf": 0.927,
+          "net_u": -221.51,
+          "mdd_pct": 1.45
+        },
+        "OOS_FWD": {
+          "trades": 147,
+          "wr_pct": 45.58,
+          "pf": 0.678,
+          "net_u": -2363.17,
+          "mdd_pct": 5.6
+        }
+      }
+    },
+    "VA14D_PURE_RR05": {
+      "cfg": {
+        "id": "VA14D_PURE_RR05",
+        "lb": "14d",
+        "flt": "PURE",
+        "sl": 3.0,
+        "tp_mode": "RR",
+        "tp_rr": 0.5
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 245,
+          "wr_pct": 57.96,
+          "pf": 0.818,
+          "net_u": -1949.22,
+          "mdd_pct": 4.39
+        },
+        "OOS": {
+          "trades": 117,
+          "wr_pct": 60.68,
+          "pf": 0.91,
+          "net_u": -451.26,
+          "mdd_pct": 1.95
+        },
+        "FWD": {
+          "trades": 117,
+          "wr_pct": 51.28,
+          "pf": 0.642,
+          "net_u": -2058.13,
+          "mdd_pct": 4.38
+        },
+        "OOS_FWD": {
+          "trades": 234,
+          "wr_pct": 55.98,
+          "pf": 0.768,
+          "net_u": -2509.4,
+          "mdd_pct": 6.04
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 245,
+          "wr_pct": 55.92,
+          "pf": 0.719,
+          "net_u": -3160.95,
+          "mdd_pct": 6.76
+        },
+        "OOS": {
+          "trades": 117,
+          "wr_pct": 60.68,
+          "pf": 0.805,
+          "net_u": -1028.17,
+          "mdd_pct": 2.62
+        },
+        "FWD": {
+          "trades": 117,
+          "wr_pct": 50.43,
+          "pf": 0.555,
+          "net_u": -2697.55,
+          "mdd_pct": 5.65
+        },
+        "OOS_FWD": {
+          "trades": 234,
+          "wr_pct": 55.56,
+          "pf": 0.671,
+          "net_u": -3725.72,
+          "mdd_pct": 8.02
+        }
+      }
+    },
+    "VA14D_PURE_RR08": {
+      "cfg": {
+        "id": "VA14D_PURE_RR08",
+        "lb": "14d",
+        "flt": "PURE",
+        "sl": 2.5,
+        "tp_mode": "RR",
+        "tp_rr": 0.8
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 234,
+          "wr_pct": 52.99,
+          "pf": 0.879,
+          "net_u": -1513.96,
+          "mdd_pct": 3.73
+        },
+        "OOS": {
+          "trades": 109,
+          "wr_pct": 55.05,
+          "pf": 0.921,
+          "net_u": -464.15,
+          "mdd_pct": 2.24
+        },
+        "FWD": {
+          "trades": 109,
+          "wr_pct": 44.95,
+          "pf": 0.713,
+          "net_u": -1896.89,
+          "mdd_pct": 4.17
+        },
+        "OOS_FWD": {
+          "trades": 218,
+          "wr_pct": 50.0,
+          "pf": 0.811,
+          "net_u": -2361.04,
+          "mdd_pct": 5.86
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 234,
+          "wr_pct": 51.28,
+          "pf": 0.78,
+          "net_u": -2901.48,
+          "mdd_pct": 6.46
+        },
+        "OOS": {
+          "trades": 109,
+          "wr_pct": 55.05,
+          "pf": 0.82,
+          "net_u": -1114.14,
+          "mdd_pct": 2.94
+        },
+        "FWD": {
+          "trades": 109,
+          "wr_pct": 44.04,
+          "pf": 0.628,
+          "net_u": -2606.66,
+          "mdd_pct": 5.58
+        },
+        "OOS_FWD": {
+          "trades": 218,
+          "wr_pct": 49.54,
+          "pf": 0.718,
+          "net_u": -3720.8,
+          "mdd_pct": 8.09
+        }
+      }
+    },
+    "VA14D_EMA200_POC": {
+      "cfg": {
+        "id": "VA14D_EMA200_POC",
+        "lb": "14d",
+        "flt": "EMA200",
+        "sl": 3.0,
+        "tp_mode": "POC",
+        "tp_rr": 0.0
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 97,
+          "wr_pct": 63.92,
+          "pf": 1.018,
+          "net_u": 69.66,
+          "mdd_pct": 1.72
+        },
+        "OOS": {
+          "trades": 39,
+          "wr_pct": 61.54,
+          "pf": 0.694,
+          "net_u": -523.26,
+          "mdd_pct": 1.16
+        },
+        "FWD": {
+          "trades": 39,
+          "wr_pct": 56.41,
+          "pf": 0.842,
+          "net_u": -264.49,
+          "mdd_pct": 1.81
+        },
+        "OOS_FWD": {
+          "trades": 78,
+          "wr_pct": 58.97,
+          "pf": 0.767,
+          "net_u": -787.75,
+          "mdd_pct": 2.95
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 97,
+          "wr_pct": 61.86,
+          "pf": 0.889,
+          "net_u": -441.69,
+          "mdd_pct": 1.98
+        },
+        "OOS": {
+          "trades": 39,
+          "wr_pct": 61.54,
+          "pf": 0.591,
+          "net_u": -731.47,
+          "mdd_pct": 1.48
+        },
+        "FWD": {
+          "trades": 39,
+          "wr_pct": 53.85,
+          "pf": 0.727,
+          "net_u": -484.28,
+          "mdd_pct": 2.04
+        },
+        "OOS_FWD": {
+          "trades": 78,
+          "wr_pct": 57.69,
+          "pf": 0.659,
+          "net_u": -1215.75,
+          "mdd_pct": 3.5
+        }
+      }
+    },
+    "VA14D_EMA200_RR05": {
+      "cfg": {
+        "id": "VA14D_EMA200_RR05",
+        "lb": "14d",
+        "flt": "EMA200",
+        "sl": 3.0,
+        "tp_mode": "RR",
+        "tp_rr": 0.5
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 86,
+          "wr_pct": 56.98,
+          "pf": 0.733,
+          "net_u": -1061.69,
+          "mdd_pct": 2.42
+        },
+        "OOS": {
+          "trades": 37,
+          "wr_pct": 62.16,
+          "pf": 0.911,
+          "net_u": -144.29,
+          "mdd_pct": 1.33
+        },
+        "FWD": {
+          "trades": 39,
+          "wr_pct": 56.41,
+          "pf": 0.802,
+          "net_u": -331.11,
+          "mdd_pct": 1.86
+        },
+        "OOS_FWD": {
+          "trades": 76,
+          "wr_pct": 59.21,
+          "pf": 0.856,
+          "net_u": -475.39,
+          "mdd_pct": 3.0
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 86,
+          "wr_pct": 55.81,
+          "pf": 0.642,
+          "net_u": -1492.38,
+          "mdd_pct": 3.24
+        },
+        "OOS": {
+          "trades": 37,
+          "wr_pct": 62.16,
+          "pf": 0.806,
+          "net_u": -329.98,
+          "mdd_pct": 1.57
+        },
+        "FWD": {
+          "trades": 39,
+          "wr_pct": 53.85,
+          "pf": 0.69,
+          "net_u": -548.06,
+          "mdd_pct": 2.02
+        },
+        "OOS_FWD": {
+          "trades": 76,
+          "wr_pct": 57.89,
+          "pf": 0.747,
+          "net_u": -878.04,
+          "mdd_pct": 3.49
+        }
+      }
+    },
+    "VA14D_EMA200_RR08": {
+      "cfg": {
+        "id": "VA14D_EMA200_RR08",
+        "lb": "14d",
+        "flt": "EMA200",
+        "sl": 2.5,
+        "tp_mode": "RR",
+        "tp_rr": 0.8
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 82,
+          "wr_pct": 53.66,
+          "pf": 0.872,
+          "net_u": -553.96,
+          "mdd_pct": 1.9
+        },
+        "OOS": {
+          "trades": 35,
+          "wr_pct": 57.14,
+          "pf": 0.937,
+          "net_u": -118.25,
+          "mdd_pct": 1.08
+        },
+        "FWD": {
+          "trades": 38,
+          "wr_pct": 50.0,
+          "pf": 0.855,
+          "net_u": -298.19,
+          "mdd_pct": 2.02
+        },
+        "OOS_FWD": {
+          "trades": 73,
+          "wr_pct": 53.42,
+          "pf": 0.894,
+          "net_u": -416.44,
+          "mdd_pct": 2.87
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 82,
+          "wr_pct": 52.44,
+          "pf": 0.769,
+          "net_u": -1052.63,
+          "mdd_pct": 2.29
+        },
+        "OOS": {
+          "trades": 35,
+          "wr_pct": 57.14,
+          "pf": 0.833,
+          "net_u": -328.56,
+          "mdd_pct": 1.35
+        },
+        "FWD": {
+          "trades": 38,
+          "wr_pct": 47.37,
+          "pf": 0.746,
+          "net_u": -555.43,
+          "mdd_pct": 2.23
+        },
+        "OOS_FWD": {
+          "trades": 73,
+          "wr_pct": 52.05,
+          "pf": 0.787,
+          "net_u": -884.0,
+          "mdd_pct": 3.42
+        }
+      }
+    },
+    "VA14D_RSI_POC": {
+      "cfg": {
+        "id": "VA14D_RSI_POC",
+        "lb": "14d",
+        "flt": "RSI_RELAX",
+        "sl": 3.0,
+        "tp_mode": "POC",
+        "tp_rr": 0.0
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 208,
+          "wr_pct": 59.13,
+          "pf": 0.824,
+          "net_u": -1553.96,
+          "mdd_pct": 3.5
+        },
+        "OOS": {
+          "trades": 94,
+          "wr_pct": 60.64,
+          "pf": 0.813,
+          "net_u": -779.95,
+          "mdd_pct": 1.79
+        },
+        "FWD": {
+          "trades": 89,
+          "wr_pct": 56.18,
+          "pf": 0.879,
+          "net_u": -499.36,
+          "mdd_pct": 1.95
+        },
+        "OOS_FWD": {
+          "trades": 183,
+          "wr_pct": 58.47,
+          "pf": 0.846,
+          "net_u": -1279.31,
+          "mdd_pct": 3.69
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 208,
+          "wr_pct": 57.69,
+          "pf": 0.721,
+          "net_u": -2581.64,
+          "mdd_pct": 5.38
+        },
+        "OOS": {
+          "trades": 94,
+          "wr_pct": 60.64,
+          "pf": 0.71,
+          "net_u": -1261.54,
+          "mdd_pct": 2.75
+        },
+        "FWD": {
+          "trades": 89,
+          "wr_pct": 52.81,
+          "pf": 0.772,
+          "net_u": -990.76,
+          "mdd_pct": 2.28
+        },
+        "OOS_FWD": {
+          "trades": 183,
+          "wr_pct": 56.83,
+          "pf": 0.741,
+          "net_u": -2252.31,
+          "mdd_pct": 4.98
+        }
+      }
+    },
+    "VA14D_EMARSI_RR05": {
+      "cfg": {
+        "id": "VA14D_EMARSI_RR05",
+        "lb": "14d",
+        "flt": "EMA200_RSI",
+        "sl": 3.5,
+        "tp_mode": "RR",
+        "tp_rr": 0.5
+      },
+      "cost_1x": {
+        "IS": {
+          "trades": 52,
+          "wr_pct": 51.92,
+          "pf": 0.597,
+          "net_u": -980.64,
+          "mdd_pct": 2.59
+        },
+        "OOS": {
+          "trades": 21,
+          "wr_pct": 61.9,
+          "pf": 0.957,
+          "net_u": -36.22,
+          "mdd_pct": 0.72
+        },
+        "FWD": {
+          "trades": 22,
+          "wr_pct": 59.09,
+          "pf": 0.854,
+          "net_u": -132.52,
+          "mdd_pct": 1.13
+        },
+        "OOS_FWD": {
+          "trades": 43,
+          "wr_pct": 60.47,
+          "pf": 0.904,
+          "net_u": -168.74,
+          "mdd_pct": 1.83
+        }
+      },
+      "cost_2x": {
+        "IS": {
+          "trades": 52,
+          "wr_pct": 50.0,
+          "pf": 0.533,
+          "net_u": -1186.39,
+          "mdd_pct": 2.8
+        },
+        "OOS": {
+          "trades": 21,
+          "wr_pct": 61.9,
+          "pf": 0.854,
+          "net_u": -129.75,
+          "mdd_pct": 0.8
+        },
+        "FWD": {
+          "trades": 22,
+          "wr_pct": 50.0,
+          "pf": 0.752,
+          "net_u": -235.07,
+          "mdd_pct": 1.23
+        },
+        "OOS_FWD": {
+          "trades": 43,
+          "wr_pct": 55.81,
+          "pf": 0.801,
+          "net_u": -364.83,
+          "mdd_pct": 2.01
+        }
+      }
+    }
+  }
+}

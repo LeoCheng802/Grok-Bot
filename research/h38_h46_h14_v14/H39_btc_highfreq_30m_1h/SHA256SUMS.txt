@@ -1,0 +1,2 @@
+bcbcaafb76acded39bb95b5e09eb931150e04418934a9a8d8c5728c51fa4efe8  h39_btc_highfreq.py
+64e9ca64ed16f47bfcfb82df8228aafaa3f23b01c4874fd042e158bcdb8249b1  h39_btc_highfreq_results.json

@@ -1,0 +1,2 @@
+629f55ad64a22a9dff243a9f944ba7ae2de381bd457ba2cbc0fec5ad6100c12c  h41_btc_4h_va_trend.py
+002f102d4215f8541ed4045ea938b974c81da56f760a6f5ca4c1f824428d315f  h41_btc_4h_va_trend_results.json
