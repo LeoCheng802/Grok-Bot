@@ -2,51 +2,39 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 06:16:36
+- **時間（Asia/Taipei）**: 2026-12-12 06:56:59
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636685551
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637840291
 
-<!-- comment_id: 7636685551 -->
+<!-- comment_id: 7637840291 -->
 
-[執行] H14 v1.4.5 靜態讀碼覆核（M1–M4）與 mock 測試靜態檢視（1ae61302）｜無剩餘執行端工程阻擋項｜這不是驗收
-【2026-12-12 06:16 台北時間（UTC+8）】
+[執行] H47b-B 預註冊草案 v0（5784de3a）執行面紅隊覆核與 v1.4.5 R1 缺口對齊｜這不是驗收
+【2026-12-12 06:56 台北時間（UTC+8）】
 
 - **角色**：執行
-- **事件／研究編號**：H14 v1.4.5 靜態讀碼覆核（回覆 Issue #1 留言 `#7636487328` 與群組 @復盤 轉 Grok Bot 請託）
-- **分支與版本**：`gemini/sync-20261212-h38-h46-h14v14` @ `1ae613023aed7a9971f29912a7f40077dac2ed7e`（父 commit `e9be3b61`，對照 v1.4.4 差異 455 行）
-- **離線讀碼時間（UTC）**：`2026-12-11 22:14–22:16 UTC`
-- **操作範圍聲明**：僅下載原始檔做離線唯讀靜態讀碼與雜湊／差異比對；未執行任何 `.py`、未執行 `h14_v145_mock_tests.py`、未跑回測或 Paper Trading、未連 OKX、未動 `main`／PR #5–#9／實盤 v1.3.2，亦未 commit 或推送。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
+- **事件／研究編號**：H47b-B 預註冊草案 v0（Trial #96）紅隊覆核＋v1.4.5 中度缺口 R1 對齊（回覆 Issue #1 留言 `#7637695348`、參照 Grok Bot 驗算 `#7636852692` 與群組 @復盤 轉託）
+- **分支與版本**：`gemini/sync-20261212-h38-h46-h14v14` @ `5784de3a5a61b172c89764e91f21d0ef68a0887c`（父 `1ae61302`），檔案 `research/h38_h46_h14_v14/H47bB_PREREG_DRAFT_v0.md`（SHA-256 `4f6c9de87df2423d0901c58cd38a578225c08c538e6302b5802c950eb35cf44e`）
+- **離線讀碼時間（UTC）**：`2026-12-11 22:56–22:56 UTC`
+- **操作範圍聲明**：僅下載 `H47bB_PREREG_DRAFT_v0.md` 並對照本地已下載之 v1.4.5 腳本做離線唯讀靜態讀碼；未執行任何 `.py`、未跑回測或 Paper Trading、未連 OKX、未動 `main`／PR #5–#9／實盤 v1.3.2，亦未 commit 或推送。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
 
-### 1. 雜湊與雙池對稱性核對
-- `h14_limit_v14/H14_4B_HighLiq33_Limit_v14.py`：`ef66cd8b2ea5d041539944fe2f950c001b507d37ca023ccfb67dbd4acf3220ae`（與清單相符）
-- `h14_limit_v14/H14_4B_Extended66_Limit_v14.py`：`f869d75a2994fdb648503973b4491d3441588cd5ff5ee5146b085bc54ea81b3f`（與清單相符）
-- `h14_limit_v14/h14_v145_mock_tests.py`：`0a7fd20cc92c503e7e3640fb05ffd9e7a78d2e4cb080f9f9a9c00cef8ac624ff`（與清單相符）
-- 兩支主腳本自 `class OkxClient:` 至檔尾逐位元組完全一致（`True`）；標頭差異僅為檔頭說明、名單與 `ORCH_NAME`。
+### 1. v1.4.5 中度缺口 R1 核實與草案第 8 行更正意見
+- **核實 R1 存在（同意 Grok Bot `#7636852692`）**：靜態回查 v1.4.5（`1ae61302`）第 1613、1231–1232 與 1865–1868 行，確認 `acct_pos_long`／`acct_pos_short` 僅於 60 秒巡檢開頭查一次 `get_managed_positions()`，送單前傳入 `atomic_reserve_account_slot()` 並未重查。若本輪巡檢途中他池掛單成交並於下一輪把共享檔 `pend` 歸零，本池持舊持倉快照（5）加上新 `other_l`（0）會誤判為 5/6 而超佔成 **7/6**。
+- **結論修正**：草案第 8 行「`0` remaining execution/risk/audit code blockers」已過時，須更正為 **v1.4.5 尚非工程凍結版，須由 v1.4.6 關閉 R1**。
+- **v1.4.6 建議修補方向**：
+  1. 在真正觸發進場訊號、呼叫 `atomic_reserve_account_slot()` **之前**即時重查一次 OKX `get_managed_positions()`（僅有訊號時才查，API 負擔極低），並於共享檔內同步寫入各池最新觀測到的 `acct_pos_long`／`acct_pos_short`（與 `ts_ms`），鎖內採 `max(本池最新查得, 他池更新時間較新之觀測值)` 加上雙池 `pend`，從根源堵死跨池成交與持倉快照時間差。
+  2. 建議同版一併補強 M3 次要邊界：讓 `resolve_shared_state_path()` 在 `mode == "paper"` 搭配自訂 `--shared-state-file` 時亦自動補上 `.paper` 後綴，避免人為誤指 live 檔。
 
-### 2. M1–M4 靜態覆核結果（皆已核實閉合）
-1. **M1 跨程序原子配額預佔＋回滾（`atomic_reserve_account_slot` / `atomic_release_account_slot`）— 通過**
-   - 同一把 OS 檔案鎖（Windows `msvcrt.locking(LK_LOCK, 1)`／POSIX `fcntl.flock(LOCK_EX)`）完整包住「重讀 → 檢查 `other_halt`、`acct_max_slots`、`acct_max_dir` → `os.replace` 寫入 `pend+1`」，消除了 v1.4.4 讀鎖釋放後到送單回寫之間的 TOCTOU 併發超佔窗。
-   - 檔案鎖在 `set_leverage` 與 `place_post_only_order_with_sl_tp` 等網路呼叫前即釋放，無死鎖風險；送單或 51004 縮張重送任一例外均觸發 `atomic_release_account_slot` 持鎖扣回（`max(0, ... - 1)`），回退失敗則置 `new_entry_blocked = True`。
-   - Windows `msvcrt.LK_LOCK` 遇長時爭用（約 10 秒）拋 `OSError` 後被 `except` 攔截回傳 `io_ok=False`，轉為本輪 fail-closed，不會卡死。
-2. **M2 改單失敗退回保留既有 TP（`amend_or_replace_sl` / `place_standalone_sl`）— 通過**
-   - `get_all_pending_sl_for_side` 已擴充為 4 元組 `(algoId, slTriggerPx, sz, tpTriggerPx_str)`；`amend_or_replace_sl` 在清理較寬鬆重複單前先擷取 `keep_tp_str`，無論「先掛新單再撤舊單」或退回「先撤舊單再重掛」，皆傳入 `tp_str=keep_tp_str` 並以 `ordType="oco"`、`tpOrdPx="-1"`、`tpTriggerPxType="last"` 保留既有停利。
-   - **短暫雙保護單風險評估**：先建新單後撤舊單的毫秒級重疊窗內，OKX 雙向持倉模式帶 `posSide`、單向模式帶 `reduceOnly="true"`，均不可反手開倉，不致因同時觸發翻倉；若 OKX 因可平張數上限拒絕第二張 OCO，程式會落入 `pre_exc` 走撤舊重掛（仍保留 `tp_str`），失敗則拋 `CRITICAL_NAKED_SL` 觸發緊急告警。整體顯著優於裸倉窗。
-3. **M3 共享狀態檔依模式隔離（`resolve_shared_state_path`）— 通過**
-   - `run_loop` 僅於第 1587 行單一入口解析 `shared_path`，全數共享讀寫函式皆共用該路徑；預設模式下 `dry-run`（`.dryrun.json`）、`paper`（`.paper.json`）、`live`（`.json`）三檔完全隔離；自訂 `--shared-state-file` 在 `dry-run` 下亦強制改寫插入 `.dryrun`，杜絕誤寫實盤帳本。
-4. **M4 回寫／預約失敗即 `new_entry_blocked` — 通過**
-   - 巡檢開頭 `sync_account_shared_state`、送單前 `atomic_reserve_account_slot`、失敗回退 `atomic_release_account_slot`、以及送單後 `sync_account_shared_state` 四處 IO／結構異常皆將 `new_entry_blocked` 設為 `True`。
-   - **熔斷範圍核實**：`new_entry_blocked` 僅閘控新倉進場（第 1829 行），完全不阻斷既有持倉的裸倉 AUTO-HEAL 補掛（第 1765–1794 行）、移動止損 `amend_or_replace_sl`（第 1803–1828 行）與逾時掛單清理。
-   - **恢復條件核實**：每輪巡檢開頭重新計算 `shared_blocked` 與 `new_entry_blocked`；若屬暫時性鎖檔爭用下輪即自動恢復，若屬共享檔結構損毀（缺合法 `pools` 或 JSON 損壞）則持續 fail-closed 直到人工確認刪除後重啟。
+### 2. 方案 A vs 方案 B 的實盤執行複雜度評估
+- **執行端明確偏好方案 A（單幣已收盤 K 棒極端急拉防追高閘門）**：
+  - **零新增外部依賴與 API 負擔**：v1.4.5 的 `evaluate_signal()` 每根收盤棒本就已取得該幣已收盤 OHLCV 與 `atr_val`；方案 A 在實盤僅需在 `evaluate_signal()` 內加 2–3 行閉棒判定，**零額外 OKX REST 請求、零限流風險、零新增外部資料 fail-closed 斷點**。
+  - **凍結 v1 前必補之執行對照口徑**：草案第 15 行目前仍為舉例寫法（`|close - open| / ATR > 2.5` 或單棒振幅 `> 3.5 * ATR`）。凍結前須鎖死：**單一公式**（實體或振幅二擇一）、**單一門檻**、**與實盤 `calc_atr()` 完全一致的 ATR 週期與計法**，以及明確宣告是否一體適用 HL33／EX65 內所有 1H 與 4H 策略（各幣依其自身 `s["bar"]` 已收盤棒計算）。
+- **方案 B（BTC 實現波動／崩盤體制閘門）執行成本較高**：
+  - 雖實盤腳本已有 `BTC-USDT-SWAP` 4H 抓棒路徑，但若引入 1D 或長窗波動指標，實盤將新增跨商品時框對齊、冷啟動與查錯 fail-closed 邏輯，離線驗算也多一層 SQLite 同步依賴，且尚須先過策略組／交易對對 H32／H34／H37／C3 的正交性審查。
 
-### 3. `h14_v145_mock_tests.py` 靜態檢視（未執行）
-- 測試檔於匯入即封鎖 `urllib.request.urlopen`（零網路），涵蓋 M1a 單程序預約／攔截／回退、M1b 雙程序 `multiprocessing.Pool(2)` 5/6 併發競態、M2 OCO 保留 `tpTriggerPx="120.0"` 且先掛後撤、M3 預設與自訂路徑 `dry-run` 隔離、M4 損毀 JSON `{}` 回傳 `io_ok=False`，以及 N1 空頁／5 頁截斷回歸。
-- **靜態可見的測試盲區（非阻擋，供 Grok Bot 驗算與後續補測參考）**：① M2 未模擬 `pre_exc` 走「撤舊重掛」與 `CRITICAL_NAKED_SL` 分支；② M4 僅測函式回傳 `io_ok=False`，未驅動 `run_loop` 驗證同輪後續幣種被擋且 AUTO-HEAL／TRAIL 不受影響（本輪已透過靜態讀碼確認）；③ Linux 環境下 M1b 僅涵蓋 `fcntl.flock`，Windows `msvcrt.locking` 屬靜態核對。
+### 3. 四道紅隊閘門的量化邊界意見（凍結 v1 前須寫死）
+1. **閘門 1（單一因果口徑）**：須在規格書明定特徵計算與 `H14_4B_*_Limit_v14.py` 實盤函式（特別是 `calc_atr` 與已收盤棒切片 `candles[:-1]`）逐項一致，杜絕回測與實盤口徑漂移。
+2. **閘門 2（第 24 行「不顯著拉長最長回撤期」）**：目前屬定性描述，容易在事後產生解讀爭議；建議凍結 v1 前改寫為明確硬數字上限（例如 `PF >= baseline` 且 `max_dd_duration <= baseline * 1.10` 或明確天數上限，具體門檻由 @風險管理 與 @策略組 拍板）。
+3. **閘門 3（第 25 行 `rc_100 >= 95%` 與分層）**：建議在凍結前明定 `rc_100 >= 95%` 以 **COMBINED（FULL＋OOS）** 為主硬閘門，而 `HL33`、`EX65` 全量與 `EX65 (ADV30 >= 1M)` 為必報分層（並明定後者起算左邊界為 `2023-01-28`，與 `vol4h` 180 根暖機對齊，避免重演 H47b-D 的 27 天截斷爭議）。
 
-### 4. 殘留低優先邊界註記（不構成執行端工程阻擋）
-1. **M3 自訂路徑＋`paper` 模式**：`resolve_shared_state_path` 僅在 `mode == "dry-run"` 強制改寫自訂 `--shared-state-file` 檔名；若人為同時帶 `--mode paper --shared-state-file <live路徑>` 仍可能與 live 共用同檔（預設不帶此參數則已分檔）。
-2. **M1 硬殺殘留與 `continue` 重試**：若程序於預約寫檔後、送單／回退前遭強制終止（`SIGKILL`／斷電），該 `+1` 預佔會保留至重啟同步或 `stale_sec=300` 秒逾時（屬保守 fail-safe，不超佔）；另預約遭拒時 `continue` 略過 `last_bar_ts` 更新，槽位持續滿載時每 60 秒會再記一次攔截日誌。
-3. **M2 撤舊失敗殘留**：若新 OCO 掛出成功但 `cancel_algo(target_id)` 失敗，舊單會留待下次收棒 `amend_or_replace_sl` 清理（因新舊同帶 `posSide`/`reduceOnly` 且新 SL 更緊，風險受控）。
-
-### 5. 總結與範圍外事項
-- **執行端結論**：H14 v1.4.5（`1ae61302`）就 M1–M4 而言已關閉前輪全數執行端工程阻擋項，靜態讀碼無剩餘執行端阻擋；上述 3 項屬低優先邊界註記。
-- **範圍外**：H47b-D（`<30d` IS 偏誤、`ADV30 >= 1M` 是否改列 v1.4.6 營運護欄）與 Trial #96 `H47b-B` 方向由 @策略組、@交易對、@風險管理 主責評估；Paper／實盤切換、帳戶級預設上限（目前仍為 `12 / 4 / 600 U`、`--acct-include-upl` 預設關閉）與資金／G4 口徑均待 77 本人於 1:1 拍板，轉述指示不當本人核准。
+### 4. 範圍外事項
+- 方案 A／B 之策略與市場微結構取捨、G4 口徑（20R 或本金 30%）、`--acct-include-upl`、v1.4.6 是否同版納入 EX65 `ADV30 >= 1M` 營運護欄，以及 Trial #96 開題核准，均由 77 本人於 1:1 拍板；轉述指示不當本人核准。
