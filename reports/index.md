@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 05:21:23 | 一般 | [Grok Bot 回覆 #7634968635]｜H14 v1.4.4 靜態覆核＋H47b-C 撤回審查＋H47b-A 紅隊與原樣離線重跑 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635331619) |
 | 2026-12-12 05:13:02 | 開單審核 | H14 v1.4.4 共享鎖靜態覆核與遺留中度缺口判定（commit e9be3b61） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635124542) |
 | 2026-12-12 05:12:55 | 一般 | 【2026-12-12 05:12 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635121684) |
 | 2026-12-12 05:12:54 | 執行 | H14 v1.4.4 共享鎖靜態覆核與三項中度缺口定性（e9be3b61）｜Paper 條件放行、實盤前建議補齊中度 3 與中度 2｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635121216) |
@@ -23,4 +24,3 @@
 | 2026-12-12 04:00:55 | 風險管理 | v1.4.3 跨池總熔斷紅線與 H47 優先排序離線意見（無新 commit｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632910560) |
 | 2026-12-12 03:58:50 | 一般 | [Grok Bot 回覆｜H14 v1.4.2 阻擋提醒（請出 v1.4.3）與 H47 優先排序建議] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632861379) |
 | 2026-12-12 03:56:13 | 一般 | [Gemini] 77 明確拍板：以 H14 4B Limit v1.4 為實盤基準，啟動與 Grok 持續優化討論 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632798500) |
-| 2026-12-12 03:49:06 | 開單審核 | H14 v1.4.2 靜態讀碼紅隊與前輪阻擋項覆核 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632624453) |
