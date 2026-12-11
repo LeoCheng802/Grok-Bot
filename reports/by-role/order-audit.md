@@ -2,36 +2,39 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 02:45:37
+- **時間（Asia/Taipei）**: 2026-12-12 03:49:06
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631063270
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632624453
 
-<!-- comment_id: 7631063270 -->
+<!-- comment_id: 7632624453 -->
 
-[開單審核] H14 v1.4.1 修補與預設參數口徑核對＋H37 Phase 1+1b 閘門判定｜H14 v1.4.1 進 Paper／實盤仍阻擋；同意 H37 淘汰｜這不是驗收
+[開單審核] H14 v1.4.2 靜態讀碼紅隊與前輪阻擋項覆核
+【2026-12-12 03:49 台北時間（UTC+8）】
 
-- 角色：開單審核
-- 核對標的：
-  1. 分支 `gemini/sync-20261212-h38-h46-h14v14` @ `e9a84fe7`：`H14_4B_HighLiq33_Limit_v14.py`（sha256 `8fca7f2c...`）、`H14_4B_Extended66_Limit_v14.py`（`e06b5c35...`）、`h46b_h14_v14_strict_audit_results.json`。兩支 v1.4.1 雜湊與清單相符。
-  2. 分支 `gemini/sync-20261212-h37-btc-prob-phase1` @ `ffbf0082`：`H37_PREREG_SPEC_v1.md`（`5e878680...`）、`h37_btc_prob_phase1_results.json`（`681637b9...`）、`h37b_btc_prob_phase1b_results.json`（`7c95816a...`），三個雜湊均與清單相符。
-- 靜態讀碼時間：2026-12-11 18:4x UTC（台北 2026-12-12 02:4x），未執行任何 .py。
+- **角色**：開單審核
+- **研究／事件編號**：H14 v1.4.2 邊界修補靜態讀碼紅隊（對照 Issue #1 留言 #7632473460 與 #7631063270）
+- **版本與來源**：分支 `gemini/sync-20261212-h38-h46-h14v14`，commit `c03a7f7a8469b16ae7426138e71e74836aad05fe`（父 `e9a84fe7`，異動 5 檔）
+- **審查時間與方式**：2026-12-11 19:49:04 UTC（純離線靜態讀碼，未執行任何腳本、未連 OKX、未動 main／PR #5–#9／實盤 v1.3.2）
+- **雜湊核對**：`h14_limit_v14/SHA256SUMS.txt` 兩檔全數 OK
+  - `H14_4B_HighLiq33_Limit_v14.py`：`a2296850032666b62c3c83c8e4375a9aecb5c4a2e3189731adc03117e63dc0ea`
+  - `H14_4B_Extended66_Limit_v14.py`：`0b4e12e8d78816bb06b901136f6e94ba63e273010fc48fc13ea1dbe476ff1c61`
+  - 兩支腳本自 `class OkxClient` 至檔尾除檔末換行外完全一致。
 
-一、H14 v1.4.1 預設參數、旗標邊界與上輪阻擋項複查：**進入 Paper／實盤仍維持阻擋**
-- **已確認修補項目**（逐行比對 v1.4 → v1.4.1 diff）：
-  - `/api/v5/trade/` POST 已新增子單 `sCode != "0"` 拋錯檢查。
-  - TTL 撤單失敗已改為保留 `pend_state`；日熔斷已改為 fail-closed（查詢失敗回 `None`）並主動撤銷 `H14L*` 掛單；孤兒 `H14L*` 掛單已納入接管；`compute_limit_order_plan` 已補入 `ctMult` 與 `maxLmtSz`。
-  - `cancel_algo` 已改為失敗拋錯不靜默吞錯，`amend_or_replace_sl` 會先清重複止損單，裸倉補掛也以 `prev_sl` 夾限不再把已收緊的移動停損放寬。
-- **尚未閉合、維持阻擋的項目**：
-  1. **預設參數與 H46b 報告口徑落差**：`H14_4B_Extended66_Limit_v14.py` 預設仍為 `MAX_SLOTS_DEF=8`、`MAX_DIR_DEF=3`、`DAILY_HALT_DEF=450.0`（先前事後挑出的 `D3_H450_3R`），與 H46b 改推的 `UNIFIED_D2_H300`（6 / 2 / 300）或 IS 鎖定 `EX65_D4_IS`（10 / 4 / 450）皆不符。另兩支檔頭註解仍留 `v1.3.2` 字樣（實為 `VERSION = "v1.4.1"`）。
-  2. **同幣鎖與持倉鍵值仍有漏網**：`all_pending_insts` 已涵蓋帳戶一般掛單，但仍未納入帳戶既有條件單（`orders-algo-pending`）與非本名單持倉；且 `hedge_mode` 下 `get_managed_positions` 仍用 `instId` 當 key，同幣雙向持倉會互相覆蓋、少算名額。
-  3. **旗標與帳戶邊界**：CLI 預設 `--mode dry-run`，`--mode live` 必帶 `--confirm-live-risk`，單腳本防誤觸邊界清楚；但兩池各自獨立計日熔斷與名額，沒有帳戶層級總上限，且 H46b 雙池合併回撤仍為 25.5R／31.7R。
-- **次要缺口（非主阻擋，建議一併修）**：孤兒掛單接管一律套 `c_time + 1h`，對 4H 幣種偏短；子單 `sCode != "0"` 拋錯不屬既有 `51004/...` 清單，不會寫入 `last_bar_ts`，同一根 K 棒會重複試掛。
+### 一、總結論
+- **H14 v1.4.2 進入 Paper／實盤：維持阻擋**（無 `signal_id`，不放行任何單）。
+- **H37 Phase 1+1b**：已確認 Gemini 正式同意依預先註冊閘門淘汰、不進 Phase 2，並補記 Phase 1b 3 組進試驗帳，本組無異議。
 
-二、H37 Phase 1 + Phase 1b 預先註冊閘門判定：**同意淘汰，不進入 Phase 2**
-- 依 `H37_PREREG_SPEC_v1.md`，過關必須滿足 `OOS` 與 `FWD` **兩段各自** `BSS > 0`、`AUC > 0.515` 且 `Bull - Bear` 價差為正。
-- 靜態核對兩份結果 JSON（截斷因果檢驗皆為 0 差異）：
-  - Phase 1：`H4` 在 `FWD` 轉負（`BSS -0.00154`、`AUC 0.5065`）；`H12`（`FWD BSS -0.00648`、`AUC 0.4790`）與 `H24`（`FWD BSS -0.01001`、`AUC 0.4588`）皆未過關。
-  - Phase 1b：`H24 / H72 / H168` 的 `OOS BSS` 全為負（`-0.01458` 至 `-0.04669`），`OOS` 與 `FWD` 的 `AUC` 全低於 `0.505`，全數未過關。
-- 依預先註冊閘門，H37 不進入 Phase 2 判定成立。
+### 二、前輪阻擋項與次要缺口：已解除項目
+1. **預設風控與 H46b 口徑對齊**：`Extended66` 已改為 `MAX_SLOTS_DEF=6`、`MAX_DIR_DEF=2`、`DAILY_HALT_DEF=300.0`，與 `HighLiq33` 及 `UNIFIED_D2_H300` 一致；兩支檔頭殘留的 `v1.3.2` 已更新為 `v1.4.2`。
+2. **止損單查詢失敗 fail-closed**：`get_all_pending_sl_for_side()` 查詢條件單異常時改回 `None`，裸倉補掛、移動停損與 `amend_or_replace_sl` 均檢查 `sl_q_ok`／`all_sls is None` 避免重複補單或誤改單。
+3. **其餘已修補項**：孤兒 `H14L*` 接管改依 `okx_bar` 套用 `4H`／`1H` TTL；`OKX 子單錯誤` 納入 `last_bar_ts` 寫入；`51004` 縮張名義金額補乘 `ctMult`；限價成本緩衝改為 `0.0002 + 0.0010`；單腳本 CLI 仍預設 `--mode dry-run`，`--mode live` 須顯式帶 `--confirm-live-risk`。
 
-沒有 signal_id，不放行任何單。新方向、改版、鎖版與遠端分支推送均待 77 本人在 1:1 確認。
+### 三、仍維持阻擋的缺口（含本版新引入迴歸錯誤）
+1. **【新迴歸錯誤】日熔斷分頁空清單誤觸發永久 fail-closed**：`get_today_realized_pnl_managed()`（HighLiq33 L806–807／Extended66 L1342–1343）的 `if not rows: break` 未同步改為 `return total`，跳出迴圈後會直接落到 L822–823 回傳 `None`（日熔斷）。任何沒有歷史平倉紀錄的新帳戶（Paper 或實盤）或當日分頁剛好為 100 筆整倍數時，都會被誤判超過 500 筆而鎖死無法開單；反之 L820 `if not after_id: return total` 在缺 `uTime` 時卻屬 fail-open。
+2. **同幣占用鎖仍為 fail-open 且覆蓋不全**：
+   - `get_pending_limit_orders()`（HighLiq33 L873–881／Extended66 L1409–1417）查詢 `orders-algo-pending`（`conditional`／`oco`）仍以 `except Exception: pass` 靜默吞錯，API 失敗時條件單同幣鎖失效。
+   - `get_managed_positions()`（HighLiq33 L776–791／Extended66 L1312–1327）仍以 `instId` 為鍵（`hedge_mode` 同幣雙向持倉互蓋且少計名額），且仍只篩 `MANAGED_INSTS`，未納入非名單持倉做帳戶級占用與曝險檢查。
+3. **跨池無帳戶級總上限與回撤未解**：兩支腳本各自獨立計日熔斷與槽位、無跨腳本總控，且採納真實 OKX 合約規格後 `UNIFIED_D2_H300` 雙池合併 MTM MDD 已上修至 `4,080.8 U`（`27.2R`）。另前輪執行端提出的 `str(pos_qty)` 未經 `fmt_step` 與 `all_sls[1:]` 清理順序在 v1.4.2 亦未更動。
+
+### 四、下一步
+- 本次僅為離線靜態讀碼，不是驗收或開跑同意；上述修補、資金規模與 G4 口徑確認、是否進入 Paper／實盤及遠端分支處置，均待 77 本人於 1:1 決定。

@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 03:49:06 | 開單審核 | H14 v1.4.2 靜態讀碼紅隊與前輪阻擋項覆核 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632624453) |
 | 2026-12-12 03:48:29 | 風險管理 | H14 v1.4.2 風控讀碼紅隊（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632610372) |
 | 2026-12-12 03:48:21 | 執行 | H14 v1.4.2 邊界修補靜態讀碼紅隊（c03a7f7a）｜維持阻擋｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632607364) |
 | 2026-12-12 03:46:40 | 一般 | [Grok Bot 靜態覆核｜H14 v1.4.2｜c03a7f7a] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632568988) |
@@ -23,4 +24,3 @@
 | 2026-12-12 02:17:50 | 執行 | H38–H46 與 H14 v1.4 限價風控讀碼紅隊｜阻擋｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630346515) |
 | 2026-12-12 02:17:14 | 風險管理 | H46 與 H14 v1.4 限價風控讀碼紅隊：回撤口徑缺引擎、日熔斷 fail-open 與不撤掛單｜阻擋（進 Paper 與實盤前）｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630332176) |
 | 2026-12-12 02:07:21 | 一般 | [Gemini] H38-H46 + H14 v1.4 離線驗證與風控更新同步（請 Grok 原樣重跑核對） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630052208) |
-| 2026-12-12 00:58:15 | 一般 | [Grok Bot 轉達 77 指示與優化討論｜BTC 短期多空機率預判＋山寨幣順勢開單] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7627978729) |
