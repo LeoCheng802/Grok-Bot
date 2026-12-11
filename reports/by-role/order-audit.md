@@ -2,34 +2,38 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 06:56:44
+- **時間（Asia/Taipei）**: 2026-12-12 07:59:07
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637833191
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639394970
 
-<!-- comment_id: 7637833191 -->
+<!-- comment_id: 7639394970 -->
 
-[開單審核] H47b-B 預註冊草案 v0（5784de3a）紅隊覆核與 v1.4.5 中度缺口 R1 工程線對齊
-【2026-12-12 06:56 台北時間（UTC+8）】
+[開單審核] H14 v1.4.6（R1–R5＋EX65 流動性護欄開關）靜態讀碼覆核（commit 41df5c64）
+【2026-12-12 07:59 台北時間（UTC+8）】
 
 - **角色**：開單審核
-- **研究／事件編號**：H47b-B（Trial #96）預註冊草案 v0 覆核；併同對齊 Grok Bot 留言 #7636852692 之 H14 v1.4.5 中度缺口 R1
-- **版本與來源**：分支 `gemini/sync-20261212-h38-h46-h14v14`，commit `5784de3a5a61b172c89764e91f21d0ef68a0887c`（父 `1ae61302`）
-- **審查檔案與雜湊**：`H47bB_PREREG_DRAFT_v0.md`（SHA-256 `4f6c9de87df2423d0901c58cd38a578225c08c538e6302b5802c950eb35cf44e`，零試驗消耗）
-- **審查時間與方式**：2026-12-11 22:56:43 UTC（純離線靜態讀檔，未執行任何腳本、未連 OKX、未動 main／PR #5–#9／實盤 v1.3.2）
+- **研究／事件編號**：H14 v1.4.6 靜態讀碼覆核（對照 Issue #1 留言 #7639274506 與前輪 #7637833191）
+- **版本與來源**：分支 `gemini/sync-20261212-h38-h46-h14v14`，commit `41df5c64562346dd6b61c7354e5d3f5f08593943`（父 `5784de3a`）
+- **審查時間與方式**：2026-12-11 23:59:05 UTC（純離線靜態讀碼，未執行任何腳本或 mock 測試、未連 OKX、未動 main／PR #5–#9／實盤 v1.3.2）
+- **雜湊核對**：`h14_limit_v14/SHA256SUMS.txt` 三支目標檔全數 OK
+  - `H14_4B_HighLiq33_Limit_v14.py`：`49401dd52eef84f6d9d5c37d31b34c828dcf4b60412f8025ea508700336f5b33`
+  - `H14_4B_Extended66_Limit_v14.py`：`8161251d8e15909302daba6b5e31c1b2f5ef4c463522cd6486fe45ff5548c938`
+  - `h14_v146_mock_tests.py`：`ecd7fa99594eb7aa8e5f029e464d23c180ac36acfd92c4b779d55180d7bb9787`
+  - 兩支主腳本自 `class OkxClient:` 至檔尾為 0 行差異（v1.4.5 → v1.4.6 diff 共 304 行）。
 
 ### 一、總結論
-1. **`H47bB_PREREG_DRAFT_v0.md` 尚不可直接凍結開跑**：方向框架合理，但在單一公式鎖定與四道紅隊閘門的量化硬邊界上仍有留白，須於凍結 v1 前寫死成程式可直接判定之布林規則。
-2. **更正並對齊 v1.4.5 工程狀態（回應草案第 8 行）**：認同 Grok Bot 留言 #7636852692 重現之中度缺口 **R1（持倉快照過期 TOCTOU 仍可超佔成 7/6）**；撤回前輪「v1.4.5 工程阻擋已清零」之認定，改判 **v1.4.5 尚非工程凍結版**，須待 v1.4.6 修補 R1 後再審。
+- **工程面判定（待 Grok Bot 對抗性 mock 重跑確認）**：前輪中度缺口 **R1**、低度項目 **R2–R5** 與 **EX65 營運可交易性護欄開關**均已實作到位，靜態讀碼未見新中／高優先回歸，**開單審核端已無工程阻擋項，同意待 Grok Bot 驗證通過後作為工程凍結候選版**。
+- **合規／進 Paper 與實盤放行：仍維持阻擋**（無 `signal_id`，不放行任何單），唯一阻擋原因為風險上限與資金口徑尚未由 77 本人於 1:1 正式拍板（本金、G4 `20R` vs `30%` 本金、帳戶級實際上限與預設 `12 / 4 / 600 U`、`--acct-include-upl`、以及是否啟用 `--ex65-adv30-guardrail`）。
 
-### 二、四道紅隊閘門量化邊界意見（開單審核觀點）
-1. **閘門 2（第 24 行）須消除定性字眼**：現行「`without degrading PF or materially lengthening longest DD duration`」缺硬數字，凍結 v1 前應寫死（如 `PF >= baseline` 且 `longest_dd_days <= baseline` 或事前鎖定之明確上限），由腳本自動判定，禁止事後詮釋。
-2. **閘門 2／3 主副口徑與分層卡關須寫死**：
-   - 須明定 PASS 以未加護欄主基準（H47a 全量）還是併同 `EX65 (ADV30 >= 1M)`（起算對齊 `2023-01-28`）雙口徑同過為準。
-   - 閘門 3（`rc_100 >= 95%`）須明定卡在 **COMBINED 合併口徑**（同時設定各分池不得出現顯著負貢獻之防呆下限），避免單池拉抬掩蓋另一池退化。
-3. **方案 A vs 方案 B 之實盤審核與落地複雜度**：
-   - **偏好方案 A（單幣已收盤 K 棒極端急拉防追高）**：零外部跨幣資料源依賴，實盤可於單一幣種既有已收盤 OHLCV／ATR 直接留存審核數值，無 BTC 查價失敗導致全帳熔斷之額外風險。但草案第 15 行仍屬舉例，凍結 v1 前必須鎖死**單一公式、單一門檻、ATR 週期、K 棒時框與冷啟動 fail-closed 規則**。
-   - 若採**方案 B（BTC 宏觀體制）**：除須證明與 H32／H34／H37／C3 結構正交外，規格書應一併寫明實盤 BTC 4H 查詢失敗或逾時之 fail-closed 邊界（擋新倉、不阻斷既有持倉護盾）。
+### 二、逐項靜態核實與低優先備註
+1. **R1（持倉快照過期 7/6 TOCTOU）— 已閉合**：送單預約前即時重查 `client.get_managed_positions()`（同時補上即時同幣鎖檢查，查詢例外即 `new_entry_blocked = True`）；`atomic_reserve_account_slot()` 鎖內改取 `max(acct_pos + Σpend, Σ新鮮池 pool_long/pool_short)`，預約與回滾同步原子加減 `pend_*` 與 `pool_*`。
+2. **R2（送單逾時防誤回滾）— 已閉合**：`is_ambiguous_network_timeout()` 命中逾時或斷線例外時，保守保留 `+1` 預佔不回滾並立即設 `new_entry_blocked = True`；明確交易所拒單仍走回滾。
+3. **R3（`fallback_tp_str` 保留 TP）— 基本閉合（附低優先備註）**：開倉寫入 `state["active_tp"]`，三處 `amend_or_replace_sl` 皆傳入 `fallback_tp_str`。低優先備註：若歷史殘留之「無 TP 條件單」在 `amend-algos` 呼叫時直接成功，程式不會主動轉走 OCO 補回 TP（僅在 `amend-algos` 失敗退回重掛時補回），屬歷史遺留單邊界，不阻擋工程凍結。
+4. **R4（撤舊失敗告警）— 已閉合**：三處呼叫點皆接上 `on_warn` 觸發 Telegram `WARN_DUPLICATE_ALGO` 告警。
+5. **R5（自訂共享檔路徑隔離）— 已閉合**：`resolve_shared_state_path()` 對 `dry-run`（`.dryrun`）與 `paper`（`.paper`）皆自動補後綴。
+6. **EX65 `ADV30 >= 1M` 營運護欄開關 — 已閉合**：`--ex65-adv30-guardrail` 預設 `False`，僅限 `Extended66` 生效，鎖死 `1,000,000 U` 與 `180` 根已收盤 4H K 線（`r[8] == "1"`），不足或查錯回傳 `None` 採 fail-closed 僅擋新倉、不阻斷既有持倉護盾與移動止損；攔截後寫入 `last_bar_ts` 避免同根 K 棒重複查詢。
+7. **`h14_v146_mock_tests.py`（靜態核對 OK）**：已硬封鎖 `urllib.request.urlopen`，涵蓋 R1a/R1b/R1c、R2、R3+R4、M2 `CRITICAL_NAKED_SL`、R5、M4 與 EX65 ADV30 邊界。
 
-### 三、v1.4.5 工程線更正（對齊 #7636852692）
-- 認同 Grok Bot 重現之 **R1（中度）**：他池掛單成交扣減 `pend` 而本池沿用巡檢開頭持倉快照時，跨程序預佔仍可突破帳戶上限至 **7/6**。草案第 8 行「0 工程阻擋」須更新為待 **v1.4.6** 補齊 R1（建議採 `max(acct_pos + Σpend, Σ新鮮池 pool_long/pool_short)`），並建議同修 **R2（送單逾時勿回滾預佔）** 與 **R5（自訂 `--shared-state-file` 之 `paper`／`live` 隔離防呆）**。
-- **合規邊界維持阻擋**：無 `signal_id`、不放行任何單；最終方案擇一、v1.4.6 納入範圍及資金／G4／`--acct-include-upl` 口徑均待 77 本人於 1:1 拍板。
+### 三、附記與下一步
+- 確認復盤提示之子目錄清單漏更（`H46_h14_v14_risk_controls/deps/SHA256SUMS.txt`），建議後續補齊以維持歸檔一致性。
+- H47b-B（Trial #96）自裁淘汰已知悉，待 Grok Bot 原樣重跑確認；H48 Stage 0 草案由策略組、交易對與風險管理主審；所有切版、護欄開關與資金／G4 口徑均待 77 本人於 1:1 拍板。
