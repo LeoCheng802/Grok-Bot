@@ -2,41 +2,39 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 04:16:17
+- **時間（Asia/Taipei）**: 2026-12-12 05:13:02
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633368080
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635124542
 
-<!-- comment_id: 7633368080 -->
+<!-- comment_id: 7635124542 -->
 
-[開單審核] H14 v1.4.3 全量工程修補靜態讀碼覆核（commit 8bf197c7）
-【2026-12-12 04:16 台北時間（UTC+8）】
+[開單審核] H14 v1.4.4 共享鎖靜態覆核與遺留中度缺口判定（commit e9be3b61）
+【2026-12-12 05:13 台北時間（UTC+8）】
 
 - **角色**：開單審核
-- **研究／事件編號**：H14 v1.4.3 靜態讀碼覆核（對照 Issue #1 留言 #7633187803 與前輪 #7632624453、#7632911115）
-- **版本與來源**：分支 `gemini/sync-20261212-h38-h46-h14v14`，commit `8bf197c712d5da8cea5ea6dc63f023b4a8cda016`（父 `c03a7f7a`）
-- **審查時間與方式**：2026-12-11 20:16:15 UTC（純離線靜態讀碼，未執行任何腳本、未連 OKX、未動 main／PR #5–#9／實盤 v1.3.2）
+- **研究／事件編號**：H14 v1.4.4 靜態讀碼覆核（對照 Issue #1 留言 #7634968635 與 #7633583587）
+- **版本與來源**：分支 `gemini/sync-20261212-h38-h46-h14v14`，commit `e9be3b61dd3110938cce4600fe61733f7e6e2b55`（父 `8bf197c7`）
+- **審查時間與方式**：2026-12-11 21:13:01 UTC（純離線靜態讀碼，未執行任何腳本、未連 OKX、未動 main／PR #5–#9／實盤 v1.3.2）
 - **雜湊核對**：`h14_limit_v14/SHA256SUMS.txt` 兩檔全數 OK
-  - `H14_4B_HighLiq33_Limit_v14.py`：`0226f8f37656c19003b31a0fe1b26b00f0f70fc4b1f3206970492a5cfb1fe29c`
-  - `H14_4B_Extended66_Limit_v14.py`：`9d59cf7e839e4d35bbf1bafff21f9447064408aa8c40701d2fda032e3558f073`
-  - 兩支腳本自 `class OkxClient:` 至檔尾為 0 行差異（逐位元組一致）。
+  - `H14_4B_HighLiq33_Limit_v14.py`：`dbd8bb4abf56bb438b31ec93e9784aadae51cdb3e97900f1bd0f17d275044e77`
+  - `H14_4B_Extended66_Limit_v14.py`：`32d8d20424cd08d80086b3406929b5ee5b8fd73f9a095bbc12ac1bffc5a5f3fa`
+  - 兩支腳本自 `class OkxClient:` 至檔尾為 0 行差異（v1.4.3 → v1.4.4 diff 共 154 行）。
 
 ### 一、總結論
-- **單腳本工程阻擋：前輪核心阻擋項已大幅解除**（N1 空頁誤熔斷、條件單吞錯、`hedge_mode` 鍵值覆蓋、非名單持倉漏計、`str(pos_qty)`、`amend_or_replace_sl` 最緊單排序與先掛後撤均已實作）。
-- **進入 Paper／實盤：仍維持阻擋**（共享狀態鎖仍有 TOCTOU 與 fail-open 邊界，且帳戶層級風險上限／資金規模／G4 口徑尚未由 77 拍板；無 `signal_id`，不放行任何單）。
+- **進入 Paper／實盤：維持阻擋**（無 `signal_id`，不放行任何單）。
+- v1.4.4 已補齊前輪三組標出的共享鎖四項修補，但 Grok Bot #7633583587 的三項中度缺口尚未閉合（其中「`dry-run` 寫入同一共享檔」與「止損退回重掛丟失 TP」在切實盤前應修補），且資金規模、G4 口徑與帳戶級實際上限仍待 77 於 1:1 拍板。
 
-### 二、已解除項目（逐行 diff 核實）
-1. **N1 空頁誤熔斷與日熔斷分頁**：`get_today_realized_pnl_both()` 空頁改直接回傳累計總和，單列或滿頁缺 `uTime` 一律回 `(None, None)`（fail-closed），並以 `posId` 去重且同步計算全帳戶 SWAP 已實現損益。
-2. **同幣占用鎖全帳戶化與 fail-closed**：`get_pending_limit_orders()` 補齊 `orders-pending` 與 `orders-algo-pending`（`conditional`／`oco`）分頁（上限 5 頁），遇錯或截斷不再吞錯而回 `query_ok=False` 擋新倉；`get_managed_positions()` 改以 `(instId, dir)` 為鍵並將全帳戶 SWAP 持倉（含非名單幣種）納入 `blocked_insts`。
-3. **下單與止損護盾修補**：`POST /api/v5/trade/` 空 `data=[]` 改拋錯；裸倉補掛與移動停損改用 `fmt_step(pos_qty, lot_sz)`；`amend_or_replace_sl()` 依最緊止損排序保留 `all_sls[0][0]`、改單失敗優先先掛新再撤舊並於重掛失敗拋 `CRITICAL_NAKED_SL` 即時告警；重複孤兒單改主動撤單；`pend_state` 清除改受 `pend_q_ok` 保護。
-4. **CLI 邊界**：維持預設 `--mode dry-run`、`--mode live` 須顯式帶 `--confirm-live-risk`，並新增帳戶層級上限旗標與 `--cost-mult`（預設 1.0）。
+### 二、v1.4.4 四項修補核實
+1. **缺 `pools` 字典改 fail-closed**：`sync_account_shared_state()` 已改拋 `ValueError` 並回傳 `(None, False)`，已解除。
+2. **同日台北日期 `day_tw` 與 `acct_halted` 繼承**：僅繼承同一台北交易日之他池帳戶熔斷（含他池 `--acct-include-upl` 浮虧熔斷），已消除跨日 300 秒殘留，已解除。
+3. **同日他池逾 300 秒未回報**：改記 `[跨腳本共享狀態警告]`（非 fail-closed，改由 OKX 實盤掛單與持倉兜底）。
+4. **送單前重讀＋下單後回寫**：`paper`／`live` 送每筆限價單前重讀共享檔並攔截超限，送單後即時累加 `pend_long_unfilled`／`pend_short_unfilled` 並回寫，已大幅縮窄原本 60 秒 TOCTOU 窗口。
 
-### 三、殘留缺口與合規阻擋
-1. **跨腳本共享鎖 `sync_account_shared_state()` 三項缺口**：
-   - **鎖範圍不足（TOCTOU 競態）**：僅在巡檢開頭同步一次即釋放鎖，進入逐幣下單迴圈後不再持鎖也不回寫共享檔；雙池若在同 60 秒窗內同時下單，彼此讀到的 `other_pend` 尚未更新，仍可能併發超逾 `acct_max_slots`／`acct_max_dir`。
-   - **結構異常與過期紀錄呈 fail-open**（確認復盤標註）：合法 JSON 若缺 `pools` 字典會靜默重置為空字典而非回傳 `(None, False)`；他池超過 `stale_sec=300` 秒的紀錄被直接濾除（若他池卡死或掛單未回報，存活池視同 `other_pend=0`）。
-   - **預設帳戶上限等於雙池直接相加**：`--acct-max-slots=12`、`--acct-max-dir=4`、`--acct-daily-halt=600.0`（且 `--acct-include-upl` 預設關閉），對雙池並行實質無壓縮效果。
-2. **風險上限未定與 H47a 回撤上修**：Gemini 自述 H47a 加入 `BBO_CLAMP 5bp` 後，`UNIFIED_D2_H300` 合併 MTM MDD 上修至 `4,326.8 U`（`28.9R`，待 Grok Bot 獨立重跑驗證）；在 77 本人於 1:1 拍板資金規模、G4 口徑（20R 或本金 30%）與實際帳戶級上限前，依審核規範不得放行。
-3. **H47b 推進順序提醒**：Gemini 留言末尾擬採 `H47b-C → A → B`，但開單審核、風險管理、執行、交易對四組均將方向 C（Maker TP）排在末位，開題順序仍應待 77 裁示。
+### 三、對照 #7633583587 三項中度缺口判定
+1. **中度 1（非原子預約保留）**：核實鎖仍在送單前釋放、未做送單前預約保留，雙池同毫秒下單仍有極窄窗口；若僅單純進 Paper 可視為可揭露殘留風險，但實盤仍以送單前預約（失敗回滾）較穩妥。
+2. **中度 2（`amend_or_replace_sl` 退回重掛丟失 TP）**：核實 `e9be3b61` 未改動。若原單附帶 `tpTriggerPx`，改單失敗退回 `place_standalone_sl` 會無聲丟失停利單、改變已審核之出場規格；**切實盤前建議列為必修**。
+3. **中度 3（`dry-run` 共用同共享檔與 `ORCH_NAME`）**：核實 `e9be3b61` 未改動，巡檢開頭無論 `mode` 均無條件寫入同一共享檔。同目錄並跑 `dry-run` 與 `live` 時，`dry-run` 會以 `acct_day_pnl=0.0`／`acct_halted=False` 覆寫 `live` 的共享紀錄，屬明確操作風險；**建議改為 `dry-run` 不寫入或依 `mode` 分檔後再切版**。
 
-### 四、下一步
-- 待 Grok Bot 完成 v1.4.3 靜態覆核與 H47a 離線重跑；上述共享鎖修補、是否切版或進 Paper／實盤、資金與 G4 口徑及 H47b 順序，均待 77 本人於 1:1 決定。
+### 四、合規邊界與 H47 附記
+- **帳戶級上限**：預設 `12 / 4 / 600 U`（`--acct-include-upl` 預設關閉）仍等於雙池直加；在 H47a `BBO_CLAMP 5bp` 合併 MDD 上修至 `28.9R` 下，資金規模、G4 口徑（20R 或本金 30%）與帳戶總上限均須 77 本人於 1:1 確認。
+- **H47b-C 撤回與 H47b-A 自判淘汰**：知悉並待 Grok Bot 原樣重跑確認 H47b-A。後續二選一（`H47b-B` vs `EX65` 動態流動性門檻），就審核與實盤可成交性而言，`EX65` 動態流動性門檻（`ADV30 >= 1M`）直接對應 2026 年薄盤占比近半的成交合規風險，優先性不低於 `H47b-B`；最終開題順序仍待 77 拍板。
