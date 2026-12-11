@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.3.2 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.4.2 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 33 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-HighLiq33"
-VERSION         = "v1.4.1"
+VERSION         = "v1.4.2"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 6
@@ -815,11 +815,12 @@ class OkxClient:
                     if u_ms >= start_ms:
                         total += float(p.get("realizedPnl") or 0.0)
                 if oldest_u is None or oldest_u < start_ms or len(rows) < 100:
-                    break
+                    return total
                 after_id = str(rows[-1].get("uTime") or "")
                 if not after_id:
-                    break
-            return total
+                    return total
+            log("[日熔斷分頁截斷 FAIL-CLOSED] positions-history 超過 500 筆仍未達今日起點，暫停開新倉")
+            return None
         except Exception as exc:
             log(f"[日熔斷查詢失敗 FAIL-CLOSED] positions-history 異常，暫停開新倉: {exc}")
             return None
@@ -869,6 +870,15 @@ class OkxClient:
             cid = str(o.get("clOrdId") or "")
             if cid.startswith("H14L"):
                 out[cid] = o
+        for otype in ("conditional", "oco"):
+            try:
+                ares = self.request("GET", "/api/v5/trade/orders-algo-pending", {"instType": "SWAP", "ordType": otype}, private=True)
+                for a in ares.get("data", []):
+                    aiid = str(a.get("instId") or "")
+                    if aiid:
+                        all_insts.add(aiid)
+            except Exception:
+                pass
         return out, all_insts
 
     def cancel_order_by_cl_id(self, inst_id: str, cl_ord_id: str) -> None:
@@ -894,15 +904,16 @@ class OkxClient:
             body["clOrdId"] = cl_ord_id[:32]
         return self.request("POST", "/api/v5/trade/order", body=body, private=True)
 
-    def get_all_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> List[Tuple[str, Optional[float], Optional[float]]]:
-        """檢查所有 conditional 與 oco 止損單，回傳 [(algoId, slTriggerPx, sz), ...]。"""
+    def get_all_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Optional[List[Tuple[str, Optional[float], Optional[float]]]]:
+        """檢查所有 conditional 與 oco 止損單，回傳 [(algoId, slTriggerPx, sz), ...]。查詢失敗回傳 None 避免誤判裸倉。"""
         want_ps = "long" if pos_side_str == "LONG" else "short"
         found: List[Tuple[str, Optional[float], Optional[float]]] = []
         for otype in ("conditional", "oco"):
             try:
                 res = self.request("GET", "/api/v5/trade/orders-algo-pending", {"instType": "SWAP", "instId": inst_id, "ordType": otype}, private=True)
-            except Exception:
-                continue
+            except Exception as exc:
+                log(f"{inst_id} 查詢條件單 ({otype}) 失敗，略過本輪補掛以免重複: {exc}")
+                return None
             for a in res.get("data", []):
                 a_ps = str(a.get("posSide") or "").lower()
                 if self.hedge_mode and a_ps and a_ps != want_ps:
@@ -920,11 +931,15 @@ class OkxClient:
                     found.append((str(a.get("algoId")), sl_v, sz_v))
         return found
 
-    def get_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Tuple[Optional[str], Optional[float], Optional[float]]:
+    def get_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Tuple[Optional[str], Optional[float], Optional[float], bool]:
+        """回傳 (algoId, slTriggerPx, sz, query_ok)。"""
         rows = self.get_all_pending_sl_for_side(inst_id, pos_side_str)
+        if rows is None:
+            return None, None, None, False
         if not rows:
-            return None, None, None
-        return rows[0]
+            return None, None, None, True
+        a_id, sl_v, sz_v = rows[0]
+        return a_id, sl_v, sz_v, True
 
     def cancel_algo(self, inst_id: str, algo_id: str) -> None:
         """撤銷舊條件單；失敗時拋出例外，嚴禁靜默吞錯導致雙止損單。"""
@@ -944,6 +959,8 @@ class OkxClient:
 
     def amend_or_replace_sl(self, inst_id: str, pos_side_str: str, sz_str: str, new_sl_str: str, existing_algo_id: Optional[str] = None) -> None:
         all_sls = self.get_all_pending_sl_for_side(inst_id, pos_side_str)
+        if all_sls is None:
+            raise RuntimeError(f"{inst_id} 查詢條件單失敗，拒絕改單以免重複止損")
         if len(all_sls) > 1:
             for extra_id, _, _ in all_sls[1:]:
                 self.cancel_algo(inst_id, extra_id)
@@ -1118,7 +1135,7 @@ def compute_limit_order_plan(
         if float(s["tp_rr"]) > 0 and tp_px <= 0:
             return None
 
-    rpc = eff_dist + lim_px * 2.0 * (0.0002 + 0.0005)
+    rpc = eff_dist + lim_px * (0.0002 + 0.0010)
     raw_coins = min(risk_u / rpc, MAX_NOTIONAL_U / lim_px)
     cts = math.floor((raw_coins / coin_per_ct) / lot_sz) * lot_sz
     if max_lmt_sz > 0 and cts > max_lmt_sz:
@@ -1242,7 +1259,9 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         if o_iid in MANAGED_INSTS:
                             o_dir = "LONG" if str(o_row.get("side") or "").lower() == "buy" else "SHORT"
                             c_time = int(o_row.get("cTime") or now_ms)
-                            pend_state[o_iid] = {"cl_id": o_cid, "dir": o_dir, "expire_ms": c_time + 3600_000}
+                            o_bar = next((x["okx_bar"] for x in STRATEGIES if x["inst_id"] == o_iid), "1H")
+                            o_ttl = (4 * 3600_000) if o_bar == "4H" else 3600_000
+                            pend_state[o_iid] = {"cl_id": o_cid, "dir": o_dir, "expire_ms": c_time + o_ttl}
                             log(f"[接管孤兒掛單] {o_iid} ({o_dir}) clOrdId={o_cid}")
 
             for p_iid, p_meta in list(pend_state.items()):
@@ -1305,9 +1324,9 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                     if pos is not None:
                         pos_side = pos["_dir"]
                         pos_qty = abs(float(pos["pos"]))
-                        algo_id, live_sl, live_sz = client.get_pending_sl_for_side(iid, pos_side)
+                        algo_id, live_sl, live_sz, sl_q_ok = client.get_pending_sl_for_side(iid, pos_side)
                         sz_mismatch = (live_sl is not None and live_sz is not None and abs(live_sz - pos_qty) > 1e-8)
-                        if live_sl is None or sz_mismatch:
+                        if sl_q_ok and (live_sl is None or sz_mismatch):
                             _, ref_px_now, atr_now = evaluate_signal(s, candles, btc_bull_4h)
                             if atr_now > 0:
                                 dist_h = float(s["sl_atr"]) * atr_now
@@ -1350,11 +1369,11 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         if trail_atr > 0 and atr_val > 0:
                             pos_side = pos["_dir"]
                             pos_qty = abs(float(pos["pos"]))
-                            algo_id, live_sl, _ = client.get_pending_sl_for_side(iid, pos_side)
+                            algo_id, live_sl, _, sl_q_ok_t = client.get_pending_sl_for_side(iid, pos_side)
                             cur_sl = state["active_sl"].get(iid)
                             if live_sl is not None:
                                 cur_sl = live_sl if cur_sl is None else (max(cur_sl, live_sl) if pos_side == "LONG" else min(cur_sl, live_sl))
-                            if cur_sl is not None:
+                            if sl_q_ok_t and cur_sl is not None:
                                 if pos_side == "LONG":
                                     cand = round_tick(last_h - trail_atr * atr_val, tick_sz, "floor")
                                     if cand > cur_sl:
@@ -1415,7 +1434,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                                             capped_ct = math.floor((max_tier_ct * 0.95) / lot_sz) * lot_sz
                                             if capped_ct >= min_sz:
                                                 used_cts_str = fmt_step(capped_ct, lot_sz)
-                                                used_notional = capped_ct * ct_val * plan["lim_px"]
+                                                used_notional = capped_ct * ct_val * float(spec.get("ctMult") or 1.0) * plan["lim_px"]
                                                 cl_id = f"{cl_id[:-1]}C" if len(cl_id) >= 32 else f"{cl_id}C"
                                                 cap_note = f" [51004縮張:{plan['cts_str']}->{used_cts_str}]"
                                                 log(f"[51004 自動縮張] {iid} 原 {plan['cts_str']}張 > 10x上限 {max_tier_ct:g}張，改掛 {used_cts_str}張")
@@ -1439,7 +1458,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                 except Exception as coin_exc:
                     err_s = str(coin_exc)
                     log(f"[單幣例外] {iid} ({bar}): {err_s}")
-                    if any(code in err_s for code in ("51004", "51008", "51006", "51001", "51119")):
+                    if ("OKX 子單錯誤" in err_s) or any(code in err_s for code in ("51004", "51008", "51006", "51001", "51119")):
                         if "last_ts" in locals() and last_ts:
                             state["last_bar_ts"][iid] = last_ts
                             save_state(state)
