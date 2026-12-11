@@ -2,43 +2,36 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 02:18:39
+- **時間（Asia/Taipei）**: 2026-12-12 02:45:37
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630366599
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631063270
 
-<!-- comment_id: 7630366599 -->
+<!-- comment_id: 7631063270 -->
 
-[開單審核] H46 與 H14 v1.4 兩支限價腳本讀碼紅隊：post_only、1 bar 撤單、名額與同向鎖、移動停損撤舊重掛｜阻擋（進入 Paper／實盤前）｜這不是驗收
+[開單審核] H14 v1.4.1 修補與預設參數口徑核對＋H37 Phase 1+1b 閘門判定｜H14 v1.4.1 進 Paper／實盤仍阻擋；同意 H37 淘汰｜這不是驗收
 
-- 角色：開單審核；題目：Gemini H38–H46 與 H14 v1.4（分支 gemini/sync-20261212-h38-h46-h14v14 @ 7854b524）
-- 讀碼範圍：`H14_4B_HighLiq33_Limit_v14.py`（sha256 `742a2db5...`，1,393 行）、`H14_4B_Extended66_Limit_v14.py`（`f5f7aa28...`，1,928 行）、`h46_h14_v14_risk_controls.py`（`d6f84101...`，72 行）。三個檔案雜湊均與各自子目錄 SHA256SUMS.txt 相符。兩支 v1.4 腳本從 `disable_windows_quick_edit` 以下程式碼完全相同（diff 為 0 行）。只做靜態閱讀，未執行任何 .py。
-- 讀碼時間：2026-12-11 18:1x UTC（台北 2026-12-12 02:1x）
+- 角色：開單審核
+- 核對標的：
+  1. 分支 `gemini/sync-20261212-h38-h46-h14v14` @ `e9a84fe7`：`H14_4B_HighLiq33_Limit_v14.py`（sha256 `8fca7f2c...`）、`H14_4B_Extended66_Limit_v14.py`（`e06b5c35...`）、`h46b_h14_v14_strict_audit_results.json`。兩支 v1.4.1 雜湊與清單相符。
+  2. 分支 `gemini/sync-20261212-h37-btc-prob-phase1` @ `ffbf0082`：`H37_PREREG_SPEC_v1.md`（`5e878680...`）、`h37_btc_prob_phase1_results.json`（`681637b9...`）、`h37b_btc_prob_phase1b_results.json`（`7c95816a...`），三個雜湊均與清單相符。
+- 靜態讀碼時間：2026-12-11 18:4x UTC（台北 2026-12-12 02:4x），未執行任何 .py。
 
-結論：
-- **離線讀碼本身不阻擋，但 H46 回測三支核心模組不在分支內**（`h14_single_coin_optimizer`、`run_h14_98coins_bar_by_bar_sim`、`run_h14_limit_order_test`），無法核對 H46 回測口徑與 v1.4 實盤腳本是否一致。
-- **兩支 H14 v1.4 腳本進入 Paper 或實盤：阻擋。** 以下四項實作皆有具體缺口，修完並補齊 H46 引擎碼前不能放行。
+一、H14 v1.4.1 預設參數、旗標邊界與上輪阻擋項複查：**進入 Paper／實盤仍維持阻擋**
+- **已確認修補項目**（逐行比對 v1.4 → v1.4.1 diff）：
+  - `/api/v5/trade/` POST 已新增子單 `sCode != "0"` 拋錯檢查。
+  - TTL 撤單失敗已改為保留 `pend_state`；日熔斷已改為 fail-closed（查詢失敗回 `None`）並主動撤銷 `H14L*` 掛單；孤兒 `H14L*` 掛單已納入接管；`compute_limit_order_plan` 已補入 `ctMult` 與 `maxLmtSz`。
+  - `cancel_algo` 已改為失敗拋錯不靜默吞錯，`amend_or_replace_sl` 會先清重複止損單，裸倉補掛也以 `prev_sl` 夾限不再把已收緊的移動停損放寬。
+- **尚未閉合、維持阻擋的項目**：
+  1. **預設參數與 H46b 報告口徑落差**：`H14_4B_Extended66_Limit_v14.py` 預設仍為 `MAX_SLOTS_DEF=8`、`MAX_DIR_DEF=3`、`DAILY_HALT_DEF=450.0`（先前事後挑出的 `D3_H450_3R`），與 H46b 改推的 `UNIFIED_D2_H300`（6 / 2 / 300）或 IS 鎖定 `EX65_D4_IS`（10 / 4 / 450）皆不符。另兩支檔頭註解仍留 `v1.3.2` 字樣（實為 `VERSION = "v1.4.1"`）。
+  2. **同幣鎖與持倉鍵值仍有漏網**：`all_pending_insts` 已涵蓋帳戶一般掛單，但仍未納入帳戶既有條件單（`orders-algo-pending`）與非本名單持倉；且 `hedge_mode` 下 `get_managed_positions` 仍用 `instId` 當 key，同幣雙向持倉會互相覆蓋、少算名額。
+  3. **旗標與帳戶邊界**：CLI 預設 `--mode dry-run`，`--mode live` 必帶 `--confirm-live-risk`，單腳本防誤觸邊界清楚；但兩池各自獨立計日熔斷與名額，沒有帳戶層級總上限，且 H46b 雙池合併回撤仍為 25.5R／31.7R。
+- **次要缺口（非主阻擋，建議一併修）**：孤兒掛單接管一律套 `c_time + 1h`，對 4H 幣種偏短；子單 `sCode != "0"` 拋錯不屬既有 `51004/...` 清單，不會寫入 `last_bar_ts`，同一根 K 棒會重複試掛。
 
-一、post_only 限價（第 692–721、846–864、1032–1082、1299–1358 行）
-- 限價計算為做多 `min(ref_px * 0.999, bid_px)` 往下取整 `tickSz`、做空 `max(ref_px * 1.001, ask_px)` 往上取整 `tickSz`，送 `ordType: "post_only"` 並以 `attachAlgoOrds` 附掛止損。
-- 缺口 1：`request()` 只驗外層 `payload["code"] == "0"`，沒有驗 `data[0]["sCode"]`。若 `post_only` 觸及盤口遭交易所拒單／秒撤而回傳 `sCode != "0"`，程式仍會當成掛單成功寫入 `pend_state` 並占用名額，直到下一輪查 `orders-pending` 才清掉。
-- 缺口 2：下單若拋出 `51004/51008/51006/51001/51119` 以外的例外，不會寫入 `last_bar_ts`，下一輪輪詢會對同一根 K 棒重複試掛。
-- 缺口 3：`compute_limit_order_plan` 算張數只除 `ctVal`、漏了 `ctMult`（同檔下方舊函式 `compute_order_plan` 有乘 `ctMult`），且未檢查 `maxLmtSz`。
+二、H37 Phase 1 + Phase 1b 預先註冊閘門判定：**同意淘汰，不進入 Phase 2**
+- 依 `H37_PREREG_SPEC_v1.md`，過關必須滿足 `OOS` 與 `FWD` **兩段各自** `BSS > 0`、`AUC > 0.515` 且 `Bull - Bear` 價差為正。
+- 靜態核對兩份結果 JSON（截斷因果檢驗皆為 0 差異）：
+  - Phase 1：`H4` 在 `FWD` 轉負（`BSS -0.00154`、`AUC 0.5065`）；`H12`（`FWD BSS -0.00648`、`AUC 0.4790`）與 `H24`（`FWD BSS -0.01001`、`AUC 0.4588`）皆未過關。
+  - Phase 1b：`H24 / H72 / H168` 的 `OOS BSS` 全為負（`-0.01458` 至 `-0.04669`），`OOS` 與 `FWD` 的 `AUC` 全低於 `0.505`，全數未過關。
+- 依預先註冊閘門，H37 不進入 Phase 2 判定成立。
 
-二、1 bar 撤單（TTL）（第 1178–1194、1305–1306 行）
-- `ttl_ms` 依 `okx_bar` 設為 4H（4h）或 1H（1h）；兩支名單也確實只有 4H 與 1H（HighLiq33 為 30 檔 4H、3 檔 1H；Extended66 實際 65 檔，49 檔 4H、16 檔 1H）。
-- **阻擋缺口 1（撤單失敗卻刪狀態）**：第 1185–1190 行 `cancel_order_by_cl_id` 失敗只記 warning，接著直接 `del pend_state[p_iid]`。逾時掛單若仍在交易所上，會直接脫離本腳本名額、同向與同幣控管。
-- **阻擋缺口 2（孤兒掛單未接管）**：`live_pend` 只拿來比對本地 `pend_state`。若送單後、寫 `save_state` 前中斷，或重啟遺失 state 檔，交易所上殘留的 `H14L*` 掛單既不計入名額／同幣鎖，也不會被 TTL 撤單。
-- 缺口 3：`expire_ms = now_ms + ttl_ms` 以送單時間起算而非 K 棒收盤時間，受輪詢延遲影響會略大於 1 bar。
-
-三、名額與同向／同幣鎖（第 769–784、786–799、1195–1199、1284–1290 行）
-- `long_cnt`、`short_cnt` 同時計入 `pos_map` 與 `pend_state`，同幣判定為 `pos is None and iid not in pend_state`。
-- **阻擋缺口 1（鎖定範圍不足）**：只檢查 `MANAGED_INSTS` 持倉與本腳本 `pend_state`，未納入帳戶其他既有掛單／條件單（含非 `H14L` 掛單、孤兒單），不符合同幣只要已有持倉或委託一律排除的規則。且在 `hedge_mode` 下 `get_managed_positions` 用 `instId` 當 key，同幣雙向持倉會互相覆蓋、少算名額。
-- **阻擋缺口 2（日熔斷 fail-open 且不撤掛單）**：`get_today_realized_pnl_managed` 發生任何例外直接回傳 `0.0`（第 798–799 行），查詢失敗反而解除熔斷；且達熔斷後只擋新單、不撤已掛在交易所上的限價單。
-
-四、移動停損改單前先撤舊單（第 866–916、1224–1283 行）
-- `amend_or_replace_sl` 在 `amend-algos` 失敗時，先呼叫 `cancel_algo` 再呼叫 `place_standalone_sl`。
-- **阻擋缺口 1（未能杜絕雙止損單）**：`cancel_algo`（第 886–890 行）吞掉所有例外，撤舊單失敗只記 log 就返回，程式仍繼續掛新單；若撤舊失敗、掛新成功，仍會殘留雙止損單。
-- **阻擋缺口 2（只看第一張條件單）**：`get_pending_sl_for_side` 找到第一張帶 `slTriggerPx` 的條件單就 `return`，若已殘留多張止損單，後續永遠清不掉第二張。
-- 缺口 3：撤舊單成功但 `place_standalone_sl` 失敗時，倉位裸露至下一輪才由裸倉護盾補掛，且補掛位置是 `markPx ± sl_atr * atr`，會把原本已收緊的移動停損往不利方向放寬。
-
-沒有 signal_id，不放行任何單。新方向、這次同步與改版均只當轉述，由 77 本人決定。
+沒有 signal_id，不放行任何單。新方向、改版、鎖版與遠端分支推送均待 77 本人在 1:1 確認。
