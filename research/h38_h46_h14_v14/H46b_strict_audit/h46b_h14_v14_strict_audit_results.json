@@ -1,0 +1,1368 @@
+{
+  "generated_utc": "2026-12-11T18:31:16.323878+00:00",
+  "engine_rules": {
+    "entry": "LIM_0.10PCT_1BAR + 5bp pen, strict lim_px fill (no gap-better-fill)",
+    "entry_cost_main": "maker 0.02% * fee_mult (0 slip)",
+    "tp_exit_cost": "taker (0.05% + 0.05% slip) * fee_mult (matches live tpOrdPx=-1)",
+    "sl_exit_cost": "taker (0.05% + 0.05% slip) * fee_mult",
+    "halt_cancel_pending": true
+  },
+  "universe_counts": {
+    "HL33": 33,
+    "EX65": 65
+  },
+  "single_pool": {
+    "HL33": {
+      "IS_2023_2024": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1014,
+            "trades": 895,
+            "fill_rate_pct": 88.8,
+            "halt_canceled": 0,
+            "wr_pct": 37.21,
+            "pf": 1.305,
+            "net_u": 20793.4,
+            "mtm_mdd_u": 9687.1,
+            "mtm_mdd_r": 64.6,
+            "ret_to_mdd": 2.15,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-18",
+            "longest_dd_days": 148.5,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2025-01-01",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-09-19",
+            "worst_day_u": -1138.3,
+            "days_exceed_halt": 2,
+            "max_simul_pos": 17
+          },
+          "2x_full_taker_stress": {
+            "trades": 895,
+            "net_u": 16261.9,
+            "mtm_mdd_u": 9860.7,
+            "mtm_mdd_r": 65.7,
+            "ret_to_mdd": 1.65
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 857,
+            "trades": 745,
+            "fill_rate_pct": 87.4,
+            "halt_canceled": 0,
+            "wr_pct": 36.78,
+            "pf": 1.273,
+            "net_u": 15635.4,
+            "mtm_mdd_u": 5352.0,
+            "mtm_mdd_r": 35.7,
+            "ret_to_mdd": 2.92,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-18",
+            "longest_dd_days": 146.9,
+            "longest_dd_start": "2023-01-14",
+            "longest_dd_end": "2023-06-10",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-09-19",
+            "worst_day_u": -785.7,
+            "days_exceed_halt": 1,
+            "max_simul_pos": 11
+          },
+          "2x_full_taker_stress": {
+            "trades": 745,
+            "net_u": 11856.3,
+            "mtm_mdd_u": 5512.4,
+            "mtm_mdd_r": 36.7,
+            "ret_to_mdd": 2.15
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 682,
+            "trades": 588,
+            "fill_rate_pct": 86.7,
+            "halt_canceled": 0,
+            "wr_pct": 36.22,
+            "pf": 1.308,
+            "net_u": 13841.1,
+            "mtm_mdd_u": 4201.2,
+            "mtm_mdd_r": 28.0,
+            "ret_to_mdd": 3.29,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-15",
+            "longest_dd_days": 146.9,
+            "longest_dd_start": "2023-01-14",
+            "longest_dd_end": "2023-06-10",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-09-19",
+            "worst_day_u": -485.8,
+            "days_exceed_halt": 2,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 588,
+            "net_u": 10818.4,
+            "mtm_mdd_u": 4322.7,
+            "mtm_mdd_r": 28.8,
+            "ret_to_mdd": 2.5
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 581,
+            "trades": 497,
+            "fill_rate_pct": 86.1,
+            "halt_canceled": 0,
+            "wr_pct": 36.62,
+            "pf": 1.256,
+            "net_u": 9812.0,
+            "mtm_mdd_u": 2787.0,
+            "mtm_mdd_r": 18.6,
+            "ret_to_mdd": 3.52,
+            "mdd_peak_date": "2023-03-12",
+            "mdd_trough_date": "2023-04-12",
+            "longest_dd_days": 102.7,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2024-11-16",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-06-08",
+            "worst_day_u": -458.7,
+            "days_exceed_halt": 2,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 497,
+            "net_u": 7381.9,
+            "mtm_mdd_u": 2891.9,
+            "mtm_mdd_r": 19.3,
+            "ret_to_mdd": 2.55
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 414,
+            "trades": 355,
+            "fill_rate_pct": 86.2,
+            "halt_canceled": 0,
+            "wr_pct": 36.62,
+            "pf": 1.326,
+            "net_u": 8706.4,
+            "mtm_mdd_u": 1889.6,
+            "mtm_mdd_r": 12.6,
+            "ret_to_mdd": 4.61,
+            "mdd_peak_date": "2024-08-20",
+            "mdd_trough_date": "2024-10-15",
+            "longest_dd_days": 122.0,
+            "longest_dd_start": "2023-06-30",
+            "longest_dd_end": "2023-10-30",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-01-10",
+            "worst_day_u": -455.2,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 355,
+            "net_u": 6992.2,
+            "mtm_mdd_u": 2105.3,
+            "mtm_mdd_r": 14.0,
+            "ret_to_mdd": 3.32
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1144,
+            "trades": 973,
+            "fill_rate_pct": 85.4,
+            "halt_canceled": 0,
+            "wr_pct": 40.39,
+            "pf": 1.771,
+            "net_u": 51909.9,
+            "mtm_mdd_u": 5951.6,
+            "mtm_mdd_r": 39.7,
+            "ret_to_mdd": 8.72,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-15",
+            "longest_dd_days": 115.5,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-06-01",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-01-19",
+            "worst_day_u": -926.7,
+            "days_exceed_halt": 1,
+            "max_simul_pos": 14
+          },
+          "2x_full_taker_stress": {
+            "trades": 973,
+            "net_u": 46371.0,
+            "mtm_mdd_u": 6245.6,
+            "mtm_mdd_r": 41.6,
+            "ret_to_mdd": 7.42
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 813,
+            "trades": 693,
+            "fill_rate_pct": 85.7,
+            "halt_canceled": 0,
+            "wr_pct": 39.68,
+            "pf": 1.692,
+            "net_u": 33756.2,
+            "mtm_mdd_u": 4464.3,
+            "mtm_mdd_r": 29.8,
+            "ret_to_mdd": 7.56,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-15",
+            "longest_dd_days": 69.5,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-04-16",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-05-30",
+            "worst_day_u": -745.9,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 12
+          },
+          "2x_full_taker_stress": {
+            "trades": 689,
+            "net_u": 30651.7,
+            "mtm_mdd_u": 4668.8,
+            "mtm_mdd_r": 31.1,
+            "ret_to_mdd": 6.57
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 603,
+            "trades": 519,
+            "fill_rate_pct": 86.6,
+            "halt_canceled": 0,
+            "wr_pct": 38.54,
+            "pf": 1.522,
+            "net_u": 19380.2,
+            "mtm_mdd_u": 5413.1,
+            "mtm_mdd_r": 36.1,
+            "ret_to_mdd": 3.58,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-27",
+            "longest_dd_days": 119.7,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-06-06",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2026-02-21",
+            "worst_day_u": -542.8,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 520,
+            "net_u": 16217.1,
+            "mtm_mdd_u": 5613.8,
+            "mtm_mdd_r": 37.4,
+            "ret_to_mdd": 2.89
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 503,
+            "trades": 431,
+            "fill_rate_pct": 86.3,
+            "halt_canceled": 0,
+            "wr_pct": 37.35,
+            "pf": 1.425,
+            "net_u": 13400.6,
+            "mtm_mdd_u": 4801.0,
+            "mtm_mdd_r": 32.0,
+            "ret_to_mdd": 2.79,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-27",
+            "longest_dd_days": 119.1,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-06-05",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-08-25",
+            "worst_day_u": -451.9,
+            "days_exceed_halt": 1,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 430,
+            "net_u": 11308.0,
+            "mtm_mdd_u": 4971.3,
+            "mtm_mdd_r": 33.1,
+            "ret_to_mdd": 2.27
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 346,
+            "trades": 292,
+            "fill_rate_pct": 85.0,
+            "halt_canceled": 0,
+            "wr_pct": 38.7,
+            "pf": 1.502,
+            "net_u": 10539.9,
+            "mtm_mdd_u": 2356.8,
+            "mtm_mdd_r": 15.7,
+            "ret_to_mdd": 4.47,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-05-01",
+            "longest_dd_days": 112.8,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-05-30",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2026-08-11",
+            "worst_day_u": -304.8,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 293,
+            "net_u": 8578.1,
+            "mtm_mdd_u": 2518.1,
+            "mtm_mdd_r": 16.8,
+            "ret_to_mdd": 3.41
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 2156,
+            "trades": 1872,
+            "fill_rate_pct": 87.0,
+            "halt_canceled": 0,
+            "wr_pct": 38.89,
+            "pf": 1.536,
+            "net_u": 72732.4,
+            "mtm_mdd_u": 9687.1,
+            "mtm_mdd_r": 64.6,
+            "ret_to_mdd": 7.51,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-18",
+            "longest_dd_days": 217.6,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2025-03-11",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-09-19",
+            "worst_day_u": -1138.3,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 17
+          },
+          "2x_full_taker_stress": {
+            "trades": 1872,
+            "net_u": 62645.0,
+            "mtm_mdd_u": 9860.7,
+            "mtm_mdd_r": 65.7,
+            "ret_to_mdd": 6.35
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1669,
+            "trades": 1442,
+            "fill_rate_pct": 86.6,
+            "halt_canceled": 0,
+            "wr_pct": 38.21,
+            "pf": 1.464,
+            "net_u": 49299.4,
+            "mtm_mdd_u": 5352.0,
+            "mtm_mdd_r": 35.7,
+            "ret_to_mdd": 9.21,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-18",
+            "longest_dd_days": 146.9,
+            "longest_dd_start": "2023-01-14",
+            "longest_dd_end": "2023-06-10",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-09-19",
+            "worst_day_u": -785.7,
+            "days_exceed_halt": 4,
+            "max_simul_pos": 12
+          },
+          "2x_full_taker_stress": {
+            "trades": 1438,
+            "net_u": 42399.9,
+            "mtm_mdd_u": 5512.4,
+            "mtm_mdd_r": 36.7,
+            "ret_to_mdd": 7.69
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1284,
+            "trades": 1109,
+            "fill_rate_pct": 86.6,
+            "halt_canceled": 0,
+            "wr_pct": 37.42,
+            "pf": 1.407,
+            "net_u": 33414.8,
+            "mtm_mdd_u": 5413.1,
+            "mtm_mdd_r": 36.1,
+            "ret_to_mdd": 6.17,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-27",
+            "longest_dd_days": 146.9,
+            "longest_dd_start": "2023-01-14",
+            "longest_dd_end": "2023-06-10",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2026-02-21",
+            "worst_day_u": -542.8,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 1110,
+            "net_u": 27220.0,
+            "mtm_mdd_u": 5613.8,
+            "mtm_mdd_r": 37.4,
+            "ret_to_mdd": 4.85
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1083,
+            "trades": 930,
+            "fill_rate_pct": 86.1,
+            "halt_canceled": 0,
+            "wr_pct": 37.1,
+            "pf": 1.335,
+            "net_u": 23406.2,
+            "mtm_mdd_u": 4801.0,
+            "mtm_mdd_r": 32.0,
+            "ret_to_mdd": 4.88,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-04-27",
+            "longest_dd_days": 119.1,
+            "longest_dd_start": "2026-02-06",
+            "longest_dd_end": "2026-06-05",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-06-08",
+            "worst_day_u": -458.7,
+            "days_exceed_halt": 3,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 929,
+            "net_u": 18874.4,
+            "mtm_mdd_u": 4971.3,
+            "mtm_mdd_r": 33.1,
+            "ret_to_mdd": 3.8
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 759,
+            "trades": 648,
+            "fill_rate_pct": 85.6,
+            "halt_canceled": 0,
+            "wr_pct": 37.81,
+            "pf": 1.412,
+            "net_u": 19589.4,
+            "mtm_mdd_u": 2356.8,
+            "mtm_mdd_r": 15.7,
+            "ret_to_mdd": 8.31,
+            "mdd_peak_date": "2026-02-06",
+            "mdd_trough_date": "2026-05-01",
+            "longest_dd_days": 122.0,
+            "longest_dd_start": "2023-06-30",
+            "longest_dd_end": "2023-10-30",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-01-10",
+            "worst_day_u": -455.2,
+            "days_exceed_halt": 6,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 649,
+            "net_u": 15904.1,
+            "mtm_mdd_u": 2518.1,
+            "mtm_mdd_r": 16.8,
+            "ret_to_mdd": 6.32
+          }
+        }
+      }
+    },
+    "EX65": {
+      "IS_2023_2024": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1589,
+            "trades": 1393,
+            "fill_rate_pct": 88.4,
+            "halt_canceled": 0,
+            "wr_pct": 35.82,
+            "pf": 1.407,
+            "net_u": 48415.3,
+            "mtm_mdd_u": 10428.6,
+            "mtm_mdd_r": 69.5,
+            "ret_to_mdd": 4.64,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-20",
+            "longest_dd_days": 114.5,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2024-11-28",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-08-14",
+            "worst_day_u": -882.0,
+            "days_exceed_halt": 0,
+            "max_simul_pos": 19
+          },
+          "2x_full_taker_stress": {
+            "trades": 1393,
+            "net_u": 39874.8,
+            "mtm_mdd_u": 10996.2,
+            "mtm_mdd_r": 73.3,
+            "ret_to_mdd": 3.63
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1137,
+            "trades": 1006,
+            "fill_rate_pct": 88.9,
+            "halt_canceled": 0,
+            "wr_pct": 34.79,
+            "pf": 1.325,
+            "net_u": 28433.2,
+            "mtm_mdd_u": 4729.0,
+            "mtm_mdd_r": 31.5,
+            "ret_to_mdd": 6.01,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-09-18",
+            "longest_dd_days": 110.0,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2024-11-23",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -767.9,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 12
+          },
+          "2x_full_taker_stress": {
+            "trades": 1006,
+            "net_u": 22399.5,
+            "mtm_mdd_u": 4965.6,
+            "mtm_mdd_r": 33.1,
+            "ret_to_mdd": 4.51
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 865,
+            "trades": 759,
+            "fill_rate_pct": 88.1,
+            "halt_canceled": 0,
+            "wr_pct": 35.31,
+            "pf": 1.321,
+            "net_u": 21248.7,
+            "mtm_mdd_u": 3525.8,
+            "mtm_mdd_r": 23.5,
+            "ret_to_mdd": 6.03,
+            "mdd_peak_date": "2023-03-12",
+            "mdd_trough_date": "2023-05-06",
+            "longest_dd_days": 138.5,
+            "longest_dd_start": "2024-07-08",
+            "longest_dd_end": "2024-11-23",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -761.7,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 759,
+            "net_u": 16658.2,
+            "mtm_mdd_u": 3764.8,
+            "mtm_mdd_r": 25.1,
+            "ret_to_mdd": 4.42
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 695,
+            "trades": 610,
+            "fill_rate_pct": 88.2,
+            "halt_canceled": 0,
+            "wr_pct": 33.93,
+            "pf": 1.257,
+            "net_u": 13927.5,
+            "mtm_mdd_u": 3256.4,
+            "mtm_mdd_r": 21.7,
+            "ret_to_mdd": 4.28,
+            "mdd_peak_date": "2024-07-05",
+            "mdd_trough_date": "2024-09-18",
+            "longest_dd_days": 179.6,
+            "longest_dd_start": "2024-07-05",
+            "longest_dd_end": "2025-01-01",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -610.0,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 610,
+            "net_u": 10293.5,
+            "mtm_mdd_u": 3453.5,
+            "mtm_mdd_r": 23.0,
+            "ret_to_mdd": 2.98
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 473,
+            "trades": 411,
+            "fill_rate_pct": 87.3,
+            "halt_canceled": 0,
+            "wr_pct": 34.31,
+            "pf": 1.359,
+            "net_u": 12996.6,
+            "mtm_mdd_u": 2366.2,
+            "mtm_mdd_r": 15.8,
+            "ret_to_mdd": 5.49,
+            "mdd_peak_date": "2023-06-11",
+            "mdd_trough_date": "2023-07-23",
+            "longest_dd_days": 142.0,
+            "longest_dd_start": "2023-06-11",
+            "longest_dd_end": "2023-10-31",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -459.7,
+            "days_exceed_halt": 13,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 411,
+            "net_u": 10459.6,
+            "mtm_mdd_u": 2713.9,
+            "mtm_mdd_r": 18.1,
+            "ret_to_mdd": 3.85
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1888,
+            "trades": 1587,
+            "fill_rate_pct": 84.5,
+            "halt_canceled": 2,
+            "wr_pct": 37.68,
+            "pf": 1.46,
+            "net_u": 61080.8,
+            "mtm_mdd_u": 8922.0,
+            "mtm_mdd_r": 59.5,
+            "ret_to_mdd": 6.85,
+            "mdd_peak_date": "2025-08-03",
+            "mdd_trough_date": "2025-09-18",
+            "longest_dd_days": 89.0,
+            "longest_dd_start": "2025-08-03",
+            "longest_dd_end": "2025-10-31",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-06-12",
+            "worst_day_u": -1352.3,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 18
+          },
+          "2x_full_taker_stress": {
+            "trades": 1587,
+            "net_u": 49590.9,
+            "mtm_mdd_u": 9241.9,
+            "mtm_mdd_r": 61.6,
+            "ret_to_mdd": 5.37
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1155,
+            "trades": 968,
+            "fill_rate_pct": 84.2,
+            "halt_canceled": 2,
+            "wr_pct": 36.16,
+            "pf": 1.306,
+            "net_u": 25364.7,
+            "mtm_mdd_u": 6299.3,
+            "mtm_mdd_r": 42.0,
+            "ret_to_mdd": 4.03,
+            "mdd_peak_date": "2025-07-21",
+            "mdd_trough_date": "2025-09-15",
+            "longest_dd_days": 199.7,
+            "longest_dd_start": "2025-07-21",
+            "longest_dd_end": "2026-02-06",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-05-29",
+            "worst_day_u": -980.8,
+            "days_exceed_halt": 12,
+            "max_simul_pos": 12
+          },
+          "2x_full_taker_stress": {
+            "trades": 968,
+            "net_u": 18825.1,
+            "mtm_mdd_u": 6697.0,
+            "mtm_mdd_r": 44.6,
+            "ret_to_mdd": 2.81
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 810,
+            "trades": 675,
+            "fill_rate_pct": 83.8,
+            "halt_canceled": 0,
+            "wr_pct": 34.96,
+            "pf": 1.315,
+            "net_u": 18726.7,
+            "mtm_mdd_u": 4043.6,
+            "mtm_mdd_r": 27.0,
+            "ret_to_mdd": 4.63,
+            "mdd_peak_date": "2026-08-22",
+            "mdd_trough_date": "2026-09-18",
+            "longest_dd_days": 166.6,
+            "longest_dd_start": "2025-07-21",
+            "longest_dd_end": "2026-01-04",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-04-28",
+            "worst_day_u": -709.0,
+            "days_exceed_halt": 14,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 675,
+            "net_u": 14038.3,
+            "mtm_mdd_u": 4200.1,
+            "mtm_mdd_r": 28.0,
+            "ret_to_mdd": 3.34
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 686,
+            "trades": 574,
+            "fill_rate_pct": 84.1,
+            "halt_canceled": 0,
+            "wr_pct": 35.19,
+            "pf": 1.352,
+            "net_u": 17670.5,
+            "mtm_mdd_u": 2873.9,
+            "mtm_mdd_r": 19.2,
+            "ret_to_mdd": 6.15,
+            "mdd_peak_date": "2026-08-22",
+            "mdd_trough_date": "2026-09-14",
+            "longest_dd_days": 151.3,
+            "longest_dd_start": "2025-07-17",
+            "longest_dd_end": "2025-12-15",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-06-12",
+            "worst_day_u": -604.6,
+            "days_exceed_halt": 6,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 574,
+            "net_u": 13510.2,
+            "mtm_mdd_u": 3102.8,
+            "mtm_mdd_r": 20.7,
+            "ret_to_mdd": 4.35
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 436,
+            "trades": 364,
+            "fill_rate_pct": 83.9,
+            "halt_canceled": 0,
+            "wr_pct": 35.44,
+            "pf": 1.45,
+            "net_u": 14297.5,
+            "mtm_mdd_u": 3337.4,
+            "mtm_mdd_r": 22.2,
+            "ret_to_mdd": 4.28,
+            "mdd_peak_date": "2026-05-09",
+            "mdd_trough_date": "2026-08-19",
+            "longest_dd_days": 105.0,
+            "longest_dd_start": "2026-05-09",
+            "longest_dd_end": "2026-08-22",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-06-12",
+            "worst_day_u": -453.7,
+            "days_exceed_halt": 11,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 366,
+            "net_u": 11757.5,
+            "mtm_mdd_u": 3521.0,
+            "mtm_mdd_r": 23.5,
+            "ret_to_mdd": 3.34
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "D12_H900_DEFAULT": {
+          "2x_maker_in_taker_tp": {
+            "placed": 3463,
+            "trades": 2975,
+            "fill_rate_pct": 86.2,
+            "halt_canceled": 2,
+            "wr_pct": 36.81,
+            "pf": 1.437,
+            "net_u": 109670.1,
+            "mtm_mdd_u": 10428.6,
+            "mtm_mdd_r": 69.5,
+            "ret_to_mdd": 10.52,
+            "mdd_peak_date": "2024-08-05",
+            "mdd_trough_date": "2024-10-20",
+            "longest_dd_days": 114.5,
+            "longest_dd_start": "2024-08-05",
+            "longest_dd_end": "2024-11-28",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-06-12",
+            "worst_day_u": -1352.3,
+            "days_exceed_halt": 5,
+            "max_simul_pos": 19
+          },
+          "2x_full_taker_stress": {
+            "trades": 2975,
+            "net_u": 89687.4,
+            "mtm_mdd_u": 10996.2,
+            "mtm_mdd_r": 73.3,
+            "ret_to_mdd": 8.16
+          }
+        },
+        "D6_H600_4R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 2288,
+            "trades": 1976,
+            "fill_rate_pct": 86.6,
+            "halt_canceled": 2,
+            "wr_pct": 35.32,
+            "pf": 1.309,
+            "net_u": 52772.6,
+            "mtm_mdd_u": 6299.3,
+            "mtm_mdd_r": 42.0,
+            "ret_to_mdd": 8.38,
+            "mdd_peak_date": "2025-07-21",
+            "mdd_trough_date": "2025-09-15",
+            "longest_dd_days": 199.7,
+            "longest_dd_start": "2025-07-21",
+            "longest_dd_end": "2026-02-06",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2025-05-29",
+            "worst_day_u": -980.8,
+            "days_exceed_halt": 17,
+            "max_simul_pos": 12
+          },
+          "2x_full_taker_stress": {
+            "trades": 1976,
+            "net_u": 40253.8,
+            "mtm_mdd_u": 6697.0,
+            "mtm_mdd_r": 44.6,
+            "ret_to_mdd": 6.01
+          }
+        },
+        "D4_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1669,
+            "trades": 1432,
+            "fill_rate_pct": 86.0,
+            "halt_canceled": 0,
+            "wr_pct": 35.06,
+            "pf": 1.315,
+            "net_u": 39549.9,
+            "mtm_mdd_u": 4043.6,
+            "mtm_mdd_r": 27.0,
+            "ret_to_mdd": 9.78,
+            "mdd_peak_date": "2026-08-22",
+            "mdd_trough_date": "2026-09-18",
+            "longest_dd_days": 166.6,
+            "longest_dd_start": "2025-07-21",
+            "longest_dd_end": "2026-01-04",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -761.7,
+            "days_exceed_halt": 19,
+            "max_simul_pos": 8
+          },
+          "2x_full_taker_stress": {
+            "trades": 1432,
+            "net_u": 30294.4,
+            "mtm_mdd_u": 4200.1,
+            "mtm_mdd_r": 28.0,
+            "ret_to_mdd": 7.21
+          }
+        },
+        "D3_H450_3R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 1376,
+            "trades": 1182,
+            "fill_rate_pct": 86.1,
+            "halt_canceled": 0,
+            "wr_pct": 34.43,
+            "pf": 1.302,
+            "net_u": 31500.9,
+            "mtm_mdd_u": 3256.4,
+            "mtm_mdd_r": 21.7,
+            "ret_to_mdd": 9.67,
+            "mdd_peak_date": "2024-07-05",
+            "mdd_trough_date": "2024-09-18",
+            "longest_dd_days": 212.4,
+            "longest_dd_start": "2024-07-05",
+            "longest_dd_end": "2025-02-03",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -610.0,
+            "days_exceed_halt": 11,
+            "max_simul_pos": 6
+          },
+          "2x_full_taker_stress": {
+            "trades": 1182,
+            "net_u": 23733.3,
+            "mtm_mdd_u": 3453.5,
+            "mtm_mdd_r": 23.0,
+            "ret_to_mdd": 6.87
+          }
+        },
+        "D2_H300_2R": {
+          "2x_maker_in_taker_tp": {
+            "placed": 902,
+            "trades": 770,
+            "fill_rate_pct": 85.6,
+            "halt_canceled": 0,
+            "wr_pct": 34.68,
+            "pf": 1.392,
+            "net_u": 26498.5,
+            "mtm_mdd_u": 3337.4,
+            "mtm_mdd_r": 22.2,
+            "ret_to_mdd": 7.94,
+            "mdd_peak_date": "2026-05-09",
+            "mdd_trough_date": "2026-08-19",
+            "longest_dd_days": 142.0,
+            "longest_dd_start": "2023-06-11",
+            "longest_dd_end": "2023-10-31",
+            "still_in_dd_at_end": true,
+            "worst_day_date": "2024-11-13",
+            "worst_day_u": -459.7,
+            "days_exceed_halt": 24,
+            "max_simul_pos": 4
+          },
+          "2x_full_taker_stress": {
+            "trades": 772,
+            "net_u": 21481.3,
+            "mtm_mdd_u": 3521.0,
+            "mtm_mdd_r": 23.5,
+            "ret_to_mdd": 6.1
+          }
+        }
+      }
+    }
+  },
+  "combined_account": {
+    "UNIFIED_D2_H300": {
+      "IS_2023_2024": {
+        "placed": 887,
+        "trades": 766,
+        "fill_rate_pct": 86.8,
+        "halt_canceled": 0,
+        "wr_pct": 35.38,
+        "pf": 1.345,
+        "net_u": 21703.0,
+        "mtm_mdd_u": 3679.2,
+        "mtm_mdd_r": 24.5,
+        "ret_to_mdd": 5.9,
+        "mdd_peak_date": "2023-06-11",
+        "mdd_trough_date": "2023-10-19",
+        "longest_dd_days": 141.7,
+        "longest_dd_start": "2023-06-11",
+        "longest_dd_end": "2023-10-30",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-12-19",
+        "worst_day_u": -676.0,
+        "days_exceed_halt": 1,
+        "max_simul_pos": 8
+      },
+      "OOS_2025_2026": {
+        "placed": 782,
+        "trades": 656,
+        "fill_rate_pct": 84.4,
+        "halt_canceled": 0,
+        "wr_pct": 36.89,
+        "pf": 1.471,
+        "net_u": 24837.5,
+        "mtm_mdd_u": 3818.2,
+        "mtm_mdd_r": 25.5,
+        "ret_to_mdd": 6.51,
+        "mdd_peak_date": "2026-06-26",
+        "mdd_trough_date": "2026-08-19",
+        "longest_dd_days": 70.1,
+        "longest_dd_start": "2025-07-17",
+        "longest_dd_end": "2025-09-25",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2025-06-12",
+        "worst_day_u": -666.7,
+        "days_exceed_halt": 1,
+        "max_simul_pos": 8
+      },
+      "FULL_2023_2026": {
+        "placed": 1661,
+        "trades": 1418,
+        "fill_rate_pct": 85.6,
+        "halt_canceled": 0,
+        "wr_pct": 36.11,
+        "pf": 1.4,
+        "net_u": 46087.9,
+        "mtm_mdd_u": 3818.2,
+        "mtm_mdd_r": 25.5,
+        "ret_to_mdd": 12.07,
+        "mdd_peak_date": "2026-06-26",
+        "mdd_trough_date": "2026-08-19",
+        "longest_dd_days": 141.7,
+        "longest_dd_start": "2023-06-11",
+        "longest_dd_end": "2023-10-30",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-12-19",
+        "worst_day_u": -676.0,
+        "days_exceed_halt": 2,
+        "max_simul_pos": 8
+      }
+    },
+    "HL33_D2__EX65_D3": {
+      "IS_2023_2024": {
+        "placed": 1109,
+        "trades": 965,
+        "fill_rate_pct": 87.5,
+        "halt_canceled": 0,
+        "wr_pct": 34.92,
+        "pf": 1.279,
+        "net_u": 22633.9,
+        "mtm_mdd_u": 4451.1,
+        "mtm_mdd_r": 29.7,
+        "ret_to_mdd": 5.08,
+        "mdd_peak_date": "2024-07-05",
+        "mdd_trough_date": "2024-09-18",
+        "longest_dd_days": 179.8,
+        "longest_dd_start": "2024-07-05",
+        "longest_dd_end": "2025-01-01",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-11-13",
+        "worst_day_u": -747.9,
+        "days_exceed_halt": 0,
+        "max_simul_pos": 10
+      },
+      "OOS_2025_2026": {
+        "placed": 1032,
+        "trades": 866,
+        "fill_rate_pct": 84.4,
+        "halt_canceled": 0,
+        "wr_pct": 36.37,
+        "pf": 1.396,
+        "net_u": 28210.4,
+        "mtm_mdd_u": 3657.1,
+        "mtm_mdd_r": 24.4,
+        "ret_to_mdd": 7.71,
+        "mdd_peak_date": "2026-08-22",
+        "mdd_trough_date": "2026-09-14",
+        "longest_dd_days": 85.6,
+        "longest_dd_start": "2025-07-17",
+        "longest_dd_end": "2025-10-11",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2025-06-12",
+        "worst_day_u": -817.7,
+        "days_exceed_halt": 3,
+        "max_simul_pos": 10
+      },
+      "FULL_2023_2026": {
+        "placed": 2135,
+        "trades": 1830,
+        "fill_rate_pct": 85.9,
+        "halt_canceled": 0,
+        "wr_pct": 35.63,
+        "pf": 1.336,
+        "net_u": 51090.3,
+        "mtm_mdd_u": 4451.1,
+        "mtm_mdd_r": 29.7,
+        "ret_to_mdd": 11.48,
+        "mdd_peak_date": "2024-07-05",
+        "mdd_trough_date": "2024-09-18",
+        "longest_dd_days": 207.7,
+        "longest_dd_start": "2024-07-05",
+        "longest_dd_end": "2025-01-29",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2025-06-12",
+        "worst_day_u": -817.7,
+        "days_exceed_halt": 3,
+        "max_simul_pos": 10
+      }
+    },
+    "HL33_D2__EX65_D4_IS": {
+      "IS_2023_2024": {
+        "placed": 1279,
+        "trades": 1114,
+        "fill_rate_pct": 87.5,
+        "halt_canceled": 0,
+        "wr_pct": 35.73,
+        "pf": 1.322,
+        "net_u": 29955.1,
+        "mtm_mdd_u": 4758.6,
+        "mtm_mdd_r": 31.7,
+        "ret_to_mdd": 6.3,
+        "mdd_peak_date": "2023-03-12",
+        "mdd_trough_date": "2023-04-12",
+        "longest_dd_days": 138.5,
+        "longest_dd_start": "2024-07-08",
+        "longest_dd_end": "2024-11-23",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-11-13",
+        "worst_day_u": -899.7,
+        "days_exceed_halt": 1,
+        "max_simul_pos": 12
+      },
+      "OOS_2025_2026": {
+        "placed": 1156,
+        "trades": 967,
+        "fill_rate_pct": 84.2,
+        "halt_canceled": 0,
+        "wr_pct": 36.09,
+        "pf": 1.364,
+        "net_u": 29266.7,
+        "mtm_mdd_u": 4760.1,
+        "mtm_mdd_r": 31.7,
+        "ret_to_mdd": 6.15,
+        "mdd_peak_date": "2026-08-22",
+        "mdd_trough_date": "2026-09-14",
+        "longest_dd_days": 82.0,
+        "longest_dd_start": "2026-08-22",
+        "longest_dd_end": "2026-11-12",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2026-08-11",
+        "worst_day_u": -843.0,
+        "days_exceed_halt": 4,
+        "max_simul_pos": 12
+      },
+      "FULL_2023_2026": {
+        "placed": 2428,
+        "trades": 2080,
+        "fill_rate_pct": 85.9,
+        "halt_canceled": 0,
+        "wr_pct": 35.91,
+        "pf": 1.342,
+        "net_u": 59139.3,
+        "mtm_mdd_u": 4760.1,
+        "mtm_mdd_r": 31.7,
+        "ret_to_mdd": 12.42,
+        "mdd_peak_date": "2026-08-22",
+        "mdd_trough_date": "2026-09-14",
+        "longest_dd_days": 138.5,
+        "longest_dd_start": "2024-07-08",
+        "longest_dd_end": "2024-11-23",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-11-13",
+        "worst_day_u": -899.7,
+        "days_exceed_halt": 5,
+        "max_simul_pos": 12
+      }
+    },
+    "UNIFIED_D12_H900_REF": {
+      "IS_2023_2024": {
+        "placed": 2603,
+        "trades": 2288,
+        "fill_rate_pct": 88.5,
+        "halt_canceled": 0,
+        "wr_pct": 36.36,
+        "pf": 1.37,
+        "net_u": 69208.7,
+        "mtm_mdd_u": 19736.3,
+        "mtm_mdd_r": 131.6,
+        "ret_to_mdd": 3.51,
+        "mdd_peak_date": "2024-08-05",
+        "mdd_trough_date": "2024-10-20",
+        "longest_dd_days": 117.7,
+        "longest_dd_start": "2024-08-05",
+        "longest_dd_end": "2024-12-01",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2024-09-19",
+        "worst_day_u": -1332.8,
+        "days_exceed_halt": 0,
+        "max_simul_pos": 33
+      },
+      "OOS_2025_2026": {
+        "placed": 3032,
+        "trades": 2560,
+        "fill_rate_pct": 84.9,
+        "halt_canceled": 2,
+        "wr_pct": 38.71,
+        "pf": 1.565,
+        "net_u": 112990.7,
+        "mtm_mdd_u": 13019.5,
+        "mtm_mdd_r": 86.8,
+        "ret_to_mdd": 8.68,
+        "mdd_peak_date": "2025-08-03",
+        "mdd_trough_date": "2025-09-18",
+        "longest_dd_days": 69.2,
+        "longest_dd_start": "2025-08-03",
+        "longest_dd_end": "2025-10-11",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2025-06-12",
+        "worst_day_u": -1945.9,
+        "days_exceed_halt": 1,
+        "max_simul_pos": 29
+      },
+      "FULL_2023_2026": {
+        "placed": 5619,
+        "trades": 4847,
+        "fill_rate_pct": 86.5,
+        "halt_canceled": 2,
+        "wr_pct": 37.61,
+        "pf": 1.472,
+        "net_u": 182402.5,
+        "mtm_mdd_u": 19736.3,
+        "mtm_mdd_r": 131.6,
+        "ret_to_mdd": 9.24,
+        "mdd_peak_date": "2024-08-05",
+        "mdd_trough_date": "2024-10-20",
+        "longest_dd_days": 117.7,
+        "longest_dd_start": "2024-08-05",
+        "longest_dd_end": "2024-12-01",
+        "still_in_dd_at_end": true,
+        "worst_day_date": "2025-06-12",
+        "worst_day_u": -1945.9,
+        "days_exceed_halt": 1,
+        "max_simul_pos": 33
+      }
+    }
+  },
+  "ex65_liquidity_tiers_2x": {
+    "OOS_D4_H450_3R": {
+      "<0.5M": {
+        "trades": 57,
+        "wr_pct": 36.84,
+        "net_u": 2363.7,
+        "avg_u": 41.47
+      },
+      "0.5M-1M": {
+        "trades": 73,
+        "wr_pct": 35.62,
+        "net_u": 17.0,
+        "avg_u": 0.23
+      },
+      "1M-5M": {
+        "trades": 268,
+        "wr_pct": 30.6,
+        "net_u": 9118.8,
+        "avg_u": 34.03
+      },
+      ">=5M": {
+        "trades": 277,
+        "wr_pct": 38.63,
+        "net_u": 7227.2,
+        "avg_u": 26.09
+      }
+    },
+    "OOS_D3_H450_3R": {
+      "<0.5M": {
+        "trades": 44,
+        "wr_pct": 34.09,
+        "net_u": 1623.0,
+        "avg_u": 36.89
+      },
+      "0.5M-1M": {
+        "trades": 66,
+        "wr_pct": 36.36,
+        "net_u": 75.3,
+        "avg_u": 1.14
+      },
+      "1M-5M": {
+        "trades": 228,
+        "wr_pct": 31.58,
+        "net_u": 10375.8,
+        "avg_u": 45.51
+      },
+      ">=5M": {
+        "trades": 236,
+        "wr_pct": 38.56,
+        "net_u": 5596.4,
+        "avg_u": 23.71
+      }
+    },
+    "FULL_D4_H450_3R": {
+      "<0.5M": {
+        "trades": 62,
+        "wr_pct": 35.48,
+        "net_u": 2125.7,
+        "avg_u": 34.29
+      },
+      "0.5M-1M": {
+        "trades": 82,
+        "wr_pct": 34.15,
+        "net_u": -655.5,
+        "avg_u": -7.99
+      },
+      "1M-5M": {
+        "trades": 456,
+        "wr_pct": 34.21,
+        "net_u": 23030.2,
+        "avg_u": 50.5
+      },
+      ">=5M": {
+        "trades": 832,
+        "wr_pct": 35.58,
+        "net_u": 15049.5,
+        "avg_u": 18.09
+      }
+    },
+    "FULL_D3_H450_3R": {
+      "<0.5M": {
+        "trades": 48,
+        "wr_pct": 33.33,
+        "net_u": 1532.3,
+        "avg_u": 31.92
+      },
+      "0.5M-1M": {
+        "trades": 72,
+        "wr_pct": 34.72,
+        "net_u": -639.6,
+        "avg_u": -8.88
+      },
+      "1M-5M": {
+        "trades": 380,
+        "wr_pct": 34.21,
+        "net_u": 19569.5,
+        "avg_u": 51.5
+      },
+      ">=5M": {
+        "trades": 682,
+        "wr_pct": 34.6,
+        "net_u": 11038.7,
+        "avg_u": 16.19
+      }
+    },
+    "FULL_D2_H300_2R": {
+      "<0.5M": {
+        "trades": 37,
+        "wr_pct": 29.73,
+        "net_u": 57.2,
+        "avg_u": 1.55
+      },
+      "0.5M-1M": {
+        "trades": 40,
+        "wr_pct": 37.5,
+        "net_u": -39.5,
+        "avg_u": -0.99
+      },
+      "1M-5M": {
+        "trades": 243,
+        "wr_pct": 33.74,
+        "net_u": 15838.2,
+        "avg_u": 65.18
+      },
+      ">=5M": {
+        "trades": 450,
+        "wr_pct": 35.33,
+        "net_u": 10642.6,
+        "avg_u": 23.65
+      }
+    }
+  }
+}

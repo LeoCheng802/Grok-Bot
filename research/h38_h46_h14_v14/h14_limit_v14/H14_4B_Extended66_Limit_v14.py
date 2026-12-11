@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 擴展池 65 檔 (已移除下架 RVN｜10x 直接實盤) (v1.3.2 Clean Console + Full 51004/LiveCheck — 12多/12空 + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 擴展池 65 檔 (已移除下架 RVN｜10x 直接實盤) (v1.3.2 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 65 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-Extended66"
-VERSION         = "v1.3.2"
+VERSION         = "v1.4.1"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 8
@@ -1254,6 +1254,13 @@ class OkxClient:
             payload = json.loads(resp.read().decode("utf-8"))
         if str(payload.get("code", "")) != "0":
             raise RuntimeError(f"OKX API 錯誤: code={payload.get('code')} msg={payload.get('msg')} data={payload.get('data')}")
+        if method.upper() == "POST" and path.startswith("/api/v5/trade/"):
+            rows = payload.get("data")
+            if isinstance(rows, list) and rows:
+                for row in rows:
+                    sc = str(row.get("sCode") or "0")
+                    if sc != "0":
+                        raise RuntimeError(f"OKX 子單錯誤 {path}: sCode={sc} sMsg={row.get('sMsg')} data={rows}")
         return payload
 
     def detect_pos_mode(self) -> str:
@@ -1319,20 +1326,39 @@ class OkxClient:
                 out[iid] = p
         return out
 
-    def get_today_realized_pnl_managed(self) -> float:
+    def get_today_realized_pnl_managed(self) -> Optional[float]:
+        """查詢今日已實現損益（台北時間 UTC+8，分頁最多 5 頁）。API 異常時回傳 None 以 fail-closed 熔斷。"""
         day_start = now_taipei().replace(hour=0, minute=0, second=0, microsecond=0)
         start_ms = int(day_start.timestamp() * 1000)
         try:
-            res = self.request("GET", "/api/v5/account/positions-history", {"instType": "SWAP", "limit": "100"}, private=True)
             total = 0.0
-            for p in res.get("data", []):
-                if p.get("instId") not in MANAGED_INSTS:
-                    continue
-                if int(p.get("uTime") or 0) >= start_ms:
-                    total += float(p.get("realizedPnl") or 0.0)
+            after_id = ""
+            for _ in range(5):
+                params: Dict[str, Any] = {"instType": "SWAP", "limit": "100"}
+                if after_id:
+                    params["after"] = after_id
+                res = self.request("GET", "/api/v5/account/positions-history", params, private=True)
+                rows = res.get("data", [])
+                if not rows:
+                    break
+                oldest_u = None
+                for p in rows:
+                    u_ms = int(p.get("uTime") or 0)
+                    if oldest_u is None or u_ms < oldest_u:
+                        oldest_u = u_ms
+                    if p.get("instId") not in MANAGED_INSTS:
+                        continue
+                    if u_ms >= start_ms:
+                        total += float(p.get("realizedPnl") or 0.0)
+                if oldest_u is None or oldest_u < start_ms or len(rows) < 100:
+                    break
+                after_id = str(rows[-1].get("uTime") or "")
+                if not after_id:
+                    break
             return total
-        except Exception:
-            return 0.0
+        except Exception as exc:
+            log(f"[日熔斷查詢失敗 FAIL-CLOSED] positions-history 異常，暫停開新倉: {exc}")
+            return None
 
     def set_leverage(self, inst_id: str, lever: int) -> None:
         self.request("POST", "/api/v5/account/set-leverage", body={"instId": inst_id, "lever": str(lever), "mgnMode": TD_MODE}, private=True)
@@ -1367,14 +1393,19 @@ class OkxClient:
             pass
         return None, None
 
-    def get_pending_limit_orders(self) -> Dict[str, Dict[str, Any]]:
+    def get_pending_limit_orders(self) -> Tuple[Dict[str, Dict[str, Any]], set]:
+        """回傳 (本腳本 H14L 掛單 dict, 帳戶所有掛單 instId 集合)。"""
         res = self.request("GET", "/api/v5/trade/orders-pending", {"instType": "SWAP"}, private=True)
         out: Dict[str, Dict[str, Any]] = {}
+        all_insts: set = set()
         for o in res.get("data", []):
+            iid = str(o.get("instId") or "")
+            if iid:
+                all_insts.add(iid)
             cid = str(o.get("clOrdId") or "")
             if cid.startswith("H14L"):
                 out[cid] = o
-        return out
+        return out, all_insts
 
     def cancel_order_by_cl_id(self, inst_id: str, cl_ord_id: str) -> None:
         self.request("POST", "/api/v5/trade/cancel-order", body={"instId": inst_id, "clOrdId": cl_ord_id}, private=True)
@@ -1399,9 +1430,10 @@ class OkxClient:
             body["clOrdId"] = cl_ord_id[:32]
         return self.request("POST", "/api/v5/trade/order", body=body, private=True)
 
-    def get_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Tuple[Optional[str], Optional[float]]:
-        """檢查 conditional 與 oco 條件單，回傳 (algoId, slTriggerPx)。"""
+    def get_all_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> List[Tuple[str, Optional[float], Optional[float]]]:
+        """檢查所有 conditional 與 oco 止損單，回傳 [(algoId, slTriggerPx, sz), ...]。"""
         want_ps = "long" if pos_side_str == "LONG" else "short"
+        found: List[Tuple[str, Optional[float], Optional[float]]] = []
         for otype in ("conditional", "oco"):
             try:
                 res = self.request("GET", "/api/v5/trade/orders-algo-pending", {"instType": "SWAP", "instId": inst_id, "ordType": otype}, private=True)
@@ -1414,16 +1446,25 @@ class OkxClient:
                 sl_raw = a.get("slTriggerPx")
                 if sl_raw:
                     try:
-                        return str(a.get("algoId")), float(sl_raw)
+                        sl_v: Optional[float] = float(sl_raw)
                     except Exception:
-                        return str(a.get("algoId")), None
-        return None, None
+                        sl_v = None
+                    try:
+                        sz_v: Optional[float] = float(a.get("sz")) if a.get("sz") else None
+                    except Exception:
+                        sz_v = None
+                    found.append((str(a.get("algoId")), sl_v, sz_v))
+        return found
+
+    def get_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Tuple[Optional[str], Optional[float], Optional[float]]:
+        rows = self.get_all_pending_sl_for_side(inst_id, pos_side_str)
+        if not rows:
+            return None, None, None
+        return rows[0]
 
     def cancel_algo(self, inst_id: str, algo_id: str) -> None:
-        try:
-            self.request("POST", "/api/v5/trade/cancel-algos", body=[{"instId": inst_id, "algoId": algo_id}], private=True)
-        except Exception as exc:
-            log(f"{inst_id} 撤銷舊條件單 {algo_id} 警告: {exc}")
+        """撤銷舊條件單；失敗時拋出例外，嚴禁靜默吞錯導致雙止損單。"""
+        self.request("POST", "/api/v5/trade/cancel-algos", body=[{"instId": inst_id, "algoId": algo_id}], private=True)
 
     def place_standalone_sl(self, inst_id: str, pos_side_str: str, sz_str: str, sl_str: str) -> None:
         close_side = "sell" if pos_side_str == "LONG" else "buy"
@@ -1438,16 +1479,22 @@ class OkxClient:
         self.request("POST", "/api/v5/trade/order-algo", body=body, private=True)
 
     def amend_or_replace_sl(self, inst_id: str, pos_side_str: str, sz_str: str, new_sl_str: str, existing_algo_id: Optional[str] = None) -> None:
-        if existing_algo_id:
+        all_sls = self.get_all_pending_sl_for_side(inst_id, pos_side_str)
+        if len(all_sls) > 1:
+            for extra_id, _, _ in all_sls[1:]:
+                self.cancel_algo(inst_id, extra_id)
+                log(f"{inst_id} 已清理重複止損單 {extra_id}")
+        target_id = existing_algo_id or (all_sls[0][0] if all_sls else None)
+        if target_id:
             try:
                 self.request("POST", "/api/v5/trade/amend-algos", body={
-                    "instId": inst_id, "algoId": existing_algo_id,
-                    "newSlTriggerPx": new_sl_str, "newSlOrdPx": "-1",
+                    "instId": inst_id, "algoId": target_id,
+                    "newSlTriggerPx": new_sl_str, "newSlOrdPx": "-1", "newSz": sz_str,
                 }, private=True)
                 return
             except Exception as exc:
-                log(f"{inst_id} 改單 SL 失敗，先撤舊單 {existing_algo_id} 再重掛: {exc}")
-                self.cancel_algo(inst_id, existing_algo_id)
+                log(f"{inst_id} 改單 SL 失敗，先撤舊單 {target_id} 再重掛: {exc}")
+                self.cancel_algo(inst_id, target_id)
         self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str)
 
 
@@ -1575,6 +1622,9 @@ def compute_limit_order_plan(
     lot_sz = float(spec["lotSz"])
     min_sz = float(spec["minSz"])
     ct_val = float(spec["ctVal"])
+    ct_mult = float(spec.get("ctMult") or 1.0)
+    coin_per_ct = ct_val * ct_mult
+    max_lmt_sz = float(spec.get("maxLmtSz") or 0.0)
     dist = float(s["sl_atr"]) * atr_val
     if dist <= 0 or (dist / ref_px) > 0.25:
         return None
@@ -1606,7 +1656,9 @@ def compute_limit_order_plan(
 
     rpc = eff_dist + lim_px * 2.0 * (0.0002 + 0.0005)
     raw_coins = min(risk_u / rpc, MAX_NOTIONAL_U / lim_px)
-    cts = math.floor((raw_coins / ct_val) / lot_sz) * lot_sz
+    cts = math.floor((raw_coins / coin_per_ct) / lot_sz) * lot_sz
+    if max_lmt_sz > 0 and cts > max_lmt_sz:
+        cts = math.floor(max_lmt_sz / lot_sz) * lot_sz
     if cts < min_sz:
         return None
     return {
@@ -1614,7 +1666,7 @@ def compute_limit_order_plan(
         "sl_px": sl_px, "sl_str": fmt_step(sl_px, tick_sz),
         "tp_px": tp_px, "tp_str": fmt_step(tp_px, tick_sz) if tp_px > 0 else "",
         "cts": cts, "cts_str": fmt_step(cts, lot_sz),
-        "notional_u": cts * ct_val * lim_px,
+        "notional_u": cts * coin_per_ct * lim_px,
     }
 
 
@@ -1695,7 +1747,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
     log(f"啟動成功 | 帳戶模式={pos_mode} | 名單 {len(STRATEGIES)} 檔 (OKX instruments 列出 {len(specs)} 檔 live) | 槓桿={lever}x | R={risk_u}U | 總槽位={max_slots} | 同向={max_dir_slots} | 日熔斷=-{daily_halt_u}U | 700根暖機快取 | 畫面有變動才更新")
     if missing_specs:
         log(f"[警告] 以下名單幣種目前不在 OKX live instruments 清單（將跳過）: {', '.join(missing_specs)}")
-    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 實盤總管已啟動（{pos_mode}｜名單 {len(STRATEGIES)} 檔 / OKX live {len(specs)} 檔｜700根暖機＋裸倉護盾）")
+    send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME} {VERSION}] 10x 限價總管已啟動 (mode={mode})（{pos_mode}｜名單 {len(STRATEGIES)} 檔 / OKX live {len(specs)} 檔｜700根暖機＋裸倉護盾）")
 
     state = load_state()
     lever_done = set(state.get("lever_set", []))
@@ -1711,9 +1763,24 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
 
             # 2) 查詢本總管轄下持倉、掛單與今日損益
             pos_map = client.get_managed_positions() if mode in ("paper", "live") else {}
-            live_pend = client.get_pending_limit_orders() if mode in ("paper", "live") else {}
+            if mode in ("paper", "live"):
+                live_pend, all_pending_insts = client.get_pending_limit_orders()
+            else:
+                live_pend, all_pending_insts = {}, set()
             now_ms = int(time.time() * 1000)
             pend_state = state.setdefault("pending_orders", {})
+
+            if mode in ("paper", "live"):
+                tracked_cids = {m.get("cl_id") for m in pend_state.values()}
+                for o_cid, o_row in live_pend.items():
+                    if o_cid not in tracked_cids:
+                        o_iid = str(o_row.get("instId") or "")
+                        if o_iid in MANAGED_INSTS:
+                            o_dir = "LONG" if str(o_row.get("side") or "").lower() == "buy" else "SHORT"
+                            c_time = int(o_row.get("cTime") or now_ms)
+                            pend_state[o_iid] = {"cl_id": o_cid, "dir": o_dir, "expire_ms": c_time + 3600_000}
+                            log(f"[接管孤兒掛單] {o_iid} ({o_dir}) clOrdId={o_cid}")
+
             for p_iid, p_meta in list(pend_state.items()):
                 cid = p_meta["cl_id"]
                 if mode in ("paper", "live"):
@@ -1721,24 +1788,38 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         try:
                             client.cancel_order_by_cl_id(p_iid, cid)
                             log(f"[TTL 撤單] {p_iid} 限價掛單逾時未成交，已撤單 (clOrdId={cid})")
+                            del pend_state[p_iid]
                         except Exception as ce:
-                            log(f"[TTL 撤單警告] {p_iid} {cid}: {ce}")
-                        del pend_state[p_iid]
+                            log(f"[TTL 撤單失敗保留追蹤] {p_iid} {cid}: {ce}")
                     elif cid not in live_pend:
                         del pend_state[p_iid]
                 elif now_ms >= p_meta["expire_ms"]:
                     del pend_state[p_iid]
+
             day_pnl = client.get_today_realized_pnl_managed() if mode in ("paper", "live") else 0.0
-            halted = day_pnl <= -abs(daily_halt_u)
-            long_cnt  = sum(1 for p in pos_map.values() if p["_dir"] == "LONG") + sum(1 for m in pend_state.values() if m["dir"] == "LONG")
-            short_cnt = sum(1 for p in pos_map.values() if p["_dir"] == "SHORT") + sum(1 for m in pend_state.values() if m["dir"] == "SHORT")
+            halted = (day_pnl is None) or (day_pnl <= -abs(daily_halt_u))
+
+            if halted and mode in ("paper", "live") and pend_state:
+                for p_iid, p_meta in list(pend_state.items()):
+                    cid = p_meta["cl_id"]
+                    if cid in live_pend:
+                        try:
+                            client.cancel_order_by_cl_id(p_iid, cid)
+                            log(f"[熔斷主動撤單] {p_iid} clOrdId={cid}")
+                            del pend_state[p_iid]
+                        except Exception as hce:
+                            log(f"[熔斷撤單失敗保留追蹤] {p_iid} {cid}: {hce}")
+
+            long_cnt  = sum(1 for p in pos_map.values() if p["_dir"] == "LONG") + sum(1 for k, m in pend_state.items() if k not in pos_map and m["dir"] == "LONG")
+            short_cnt = sum(1 for p in pos_map.values() if p["_dir"] == "SHORT") + sum(1 for k, m in pend_state.items() if k not in pos_map and m["dir"] == "SHORT")
 
             for old_iid in list(state["active_sl"].keys()):
                 if old_iid not in pos_map:
                     state["active_sl"].pop(old_iid, None)
 
             if halted:
-                log(f"[每日熔斷中] 今日已實現損益 {day_pnl:+.2f} U <= -{daily_halt_u} U，暫停開新倉")
+                pnl_txt = "API查詢失敗(FAIL-CLOSED)" if day_pnl is None else f"{day_pnl:+.2f} U <= -{daily_halt_u} U"
+                log(f"[每日熔斷中] 今日已實現損益 {pnl_txt}，暫停開新倉並撤未成交掛單")
 
             # 3) 逐檔巡檢
             for s in STRATEGIES:
@@ -1760,17 +1841,24 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                     if pos is not None:
                         pos_side = pos["_dir"]
                         pos_qty = abs(float(pos["pos"]))
-                        algo_id, live_sl = client.get_pending_sl_for_side(iid, pos_side)
-                        if live_sl is None:
+                        algo_id, live_sl, live_sz = client.get_pending_sl_for_side(iid, pos_side)
+                        sz_mismatch = (live_sl is not None and live_sz is not None and abs(live_sz - pos_qty) > 1e-8)
+                        if live_sl is None or sz_mismatch:
                             _, ref_px_now, atr_now = evaluate_signal(s, candles, btc_bull_4h)
                             if atr_now > 0:
                                 dist_h = float(s["sl_atr"]) * atr_now
                                 base_px = float(pos.get("markPx") or ref_px_now)
                                 heal_sl = round_tick(base_px - dist_h, tick_sz, "floor") if pos_side == "LONG" else round_tick(base_px + dist_h, tick_sz, "ceil")
+                                prev_sl = state["active_sl"].get(iid) or live_sl
+                                if prev_sl is not None and prev_sl > 0:
+                                    heal_sl = max(heal_sl, prev_sl) if pos_side == "LONG" else min(heal_sl, prev_sl)
                                 if heal_sl > 0:
                                     sl_str = fmt_step(heal_sl, tick_sz)
                                     try:
-                                        client.place_standalone_sl(iid, pos_side, str(pos_qty), sl_str)
+                                        if sz_mismatch and algo_id:
+                                            client.amend_or_replace_sl(iid, pos_side, str(pos_qty), sl_str, algo_id)
+                                        else:
+                                            client.place_standalone_sl(iid, pos_side, str(pos_qty), sl_str)
                                         state["active_sl"][iid] = heal_sl
                                         save_state(state)
                                         msg = f"[AUTO-HEAL 裸倉補掛止損] {iid} ({pos_side}) 雲端缺少止損，已自動補掛 SL={sl_str}"
@@ -1798,7 +1886,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         if trail_atr > 0 and atr_val > 0:
                             pos_side = pos["_dir"]
                             pos_qty = abs(float(pos["pos"]))
-                            algo_id, live_sl = client.get_pending_sl_for_side(iid, pos_side)
+                            algo_id, live_sl, _ = client.get_pending_sl_for_side(iid, pos_side)
                             cur_sl = state["active_sl"].get(iid)
                             if live_sl is not None:
                                 cur_sl = live_sl if cur_sl is None else (max(cur_sl, live_sl) if pos_side == "LONG" else min(cur_sl, live_sl))
@@ -1817,7 +1905,7 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                                         client.amend_or_replace_sl(iid, pos_side, str(pos_qty), sl_str, algo_id)
                                         state["active_sl"][iid] = cand
                                         log(f"[TRAIL] {iid} ({bar}) 空單移動止損下移 {cur_sl} -> {sl_str}")
-                    elif sig in ("LONG", "SHORT") and not halted and iid not in pend_state:
+                    elif sig in ("LONG", "SHORT") and not halted and iid not in pend_state and iid not in all_pending_insts:
                         total_open = long_cnt + short_cnt
                         dir_open = long_cnt if sig == "LONG" else short_cnt
                         if total_open >= max_slots:
@@ -1894,9 +1982,9 @@ def run_loop(risk_u: float, lever: int, max_slots: int, max_dir_slots: int, dail
                         send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] [下單拒單略過本根K棒] {iid} ({bar}): {err_s[:180]}")
                 time.sleep(0.08)
 
-            cur_summary_sig = (long_cnt, short_cnt, round(day_pnl, 2), btc_bull_4h, halted)
+            cur_summary_sig = (long_cnt, short_cnt, None if day_pnl is None else round(day_pnl, 2), btc_bull_4h, halted)
             if cur_summary_sig != last_summary_sig:
-                log(f"狀態更新 | 持倉={long_cnt}多/{short_cnt}空 (單向各上限 {max_dir_slots} / 總上限 {max_slots}) | 今日已實現={day_pnl:+.2f}U | BTC_4H_Bull={btc_bull_4h}")
+                log(f"狀態更新 | 持倉={long_cnt}多/{short_cnt}空 (單向各上限 {max_dir_slots} / 總上限 {max_slots}) | 今日已實現={'FAIL-CLOSED' if day_pnl is None else f'{day_pnl:+.2f}U'} | BTC_4H_Bull={btc_bull_4h}")
                 last_summary_sig = cur_summary_sig
             if once:
                 break
