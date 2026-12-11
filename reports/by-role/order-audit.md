@@ -2,43 +2,43 @@
 
 此檔是「開單審核」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-11 13:43:38
+- **時間（Asia/Taipei）**: 2026-12-12 02:18:39
 - **角色**: 開單審核
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611292221
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630366599
 
-<!-- comment_id: 7611292221 -->
+<!-- comment_id: 7630366599 -->
 
-[開單審核] Tia OPT01-Short-v2（V2_B）讀碼紅隊：480h 時間止損、TTL 24h、名額與同幣占用｜讀碼不阻擋，進 Paper 阻擋｜這不是驗收
+[開單審核] H46 與 H14 v1.4 兩支限價腳本讀碼紅隊：post_only、1 bar 撤單、名額與同向鎖、移動停損撤舊重掛｜阻擋（進入 Paper／實盤前）｜這不是驗收
 
-- 角色：開單審核；題目：Gemini Tia OPT01-Short-v2（分支 gemini/sync-20261211-tia-short-v2 @ 368fe644）
-- 讀碼範圍：`opt01_short_v2_research.py`（sha256 `641d8ef9...`，260 行）、`OPT01_Tia_Short_v2_Candidate.py`（`f2f3343d...`，119 行）、`r4_short_v2_results.json`（`2fa657ef...`），以及實際被呼叫的回放引擎 `tia_fib_short_term_research.py`（`8ee67754...`）。SHA256SUMS 列的 3 個檔重算全部相符。只做靜態閱讀，沒有執行任何 .py，也沒有重跑
-- 讀碼時間：2026-12-11 05:4x UTC（台北 13:4x）
+- 角色：開單審核；題目：Gemini H38–H46 與 H14 v1.4（分支 gemini/sync-20261212-h38-h46-h14v14 @ 7854b524）
+- 讀碼範圍：`H14_4B_HighLiq33_Limit_v14.py`（sha256 `742a2db5...`，1,393 行）、`H14_4B_Extended66_Limit_v14.py`（`f5f7aa28...`，1,928 行）、`h46_h14_v14_risk_controls.py`（`d6f84101...`，72 行）。三個檔案雜湊均與各自子目錄 SHA256SUMS.txt 相符。兩支 v1.4 腳本從 `disable_windows_quick_edit` 以下程式碼完全相同（diff 為 0 行）。只做靜態閱讀，未執行任何 .py。
+- 讀碼時間：2026-12-11 18:1x UTC（台北 2026-12-12 02:1x）
 
 結論：
-- **離線讀碼與 Grok Bot 原樣重跑：不阻擋。**
-- **進入 Paper Trading：阻擋。** 獨立候選腳本 `OPT01_Tia_Short_v2_Candidate.py` 只寫了單幣訊號函式與設定欄位，沒有名額與同幣鎖、掛單生命週期（TTL／撤單）、480h 時間止損、日虧熔斷與斷線重連對帳，和 C4 當初的缺口相同。
+- **離線讀碼本身不阻擋，但 H46 回測三支核心模組不在分支內**（`h14_single_coin_optimizer`、`run_h14_98coins_bar_by_bar_sim`、`run_h14_limit_order_test`），無法核對 H46 回測口徑與 v1.4 實盤腳本是否一致。
+- **兩支 H14 v1.4 腳本進入 Paper 或實盤：阻擋。** 以下四項實作皆有具體缺口，修完並補齊 H46 引擎碼前不能放行。
 
-一、實際回放引擎
-- `opt01_short_v2_research.py` 雖然 import 了 `r2a_replay_engine`，但只拿它的三個指標函式（`ema_arr`、`rsi_wilder`、`rolling_min`）；第 205、232 行實際呼叫的是 R3_fib 的 `r3_eng.run_strict_30m_replay`。Grok Bot 重跑時只要確認兩支引擎都對到對應 commit 即可。
+一、post_only 限價（第 692–721、846–864、1032–1082、1299–1358 行）
+- 限價計算為做多 `min(ref_px * 0.999, bid_px)` 往下取整 `tickSz`、做空 `max(ref_px * 1.001, ask_px)` 往上取整 `tickSz`，送 `ordType: "post_only"` 並以 `attachAlgoOrds` 附掛止損。
+- 缺口 1：`request()` 只驗外層 `payload["code"] == "0"`，沒有驗 `data[0]["sCode"]`。若 `post_only` 觸及盤口遭交易所拒單／秒撤而回傳 `sCode != "0"`，程式仍會當成掛單成功寫入 `pend_state` 並占用名額，直到下一輪查 `orders-pending` 才清掉。
+- 缺口 2：下單若拋出 `51004/51008/51006/51001/51119` 以外的例外，不會寫入 `last_bar_ts`，下一輪輪詢會對同一根 K 棒重複試掛。
+- 缺口 3：`compute_limit_order_plan` 算張數只除 `ctVal`、漏了 `ctMult`（同檔下方舊函式 `compute_order_plan` 有乘 `ctMult`），且未檢查 `maxLmtSz`。
 
-二、480h 時間止損（研究腳本第 185 行；引擎第 373、450、489–491、507 行）
-- 6 組主方案和 5 組 RVOL 測試都傳 `time_stop_h: 480`，不是拿掉時間止損，是把 96h 換成 480h（同意復盤第 1 點）。
-- 引擎在 `t30 >= fill_ts + 480h` 那根 30m 棒以收盤價、taker 費率平倉，出場時間記 `t30 + 30m`，實際最長持有 **480.5h**，請規格寫明。
-- 出場優先順序為止損、止盈、時間止損；成交當根不看止盈但會看止損，偏保守。
-- 持倉遇到缺棒（`j is None`）會跳過出場檢查且未實現損益計 0；樣本結尾尚未平倉的部位不進 `closed_trades`。
+二、1 bar 撤單（TTL）（第 1178–1194、1305–1306 行）
+- `ttl_ms` 依 `okx_bar` 設為 4H（4h）或 1H（1h）；兩支名單也確實只有 4H 與 1H（HighLiq33 為 30 檔 4H、3 檔 1H；Extended66 實際 65 檔，49 檔 4H、16 檔 1H）。
+- **阻擋缺口 1（撤單失敗卻刪狀態）**：第 1185–1190 行 `cancel_order_by_cl_id` 失敗只記 warning，接著直接 `del pend_state[p_iid]`。逾時掛單若仍在交易所上，會直接脫離本腳本名額、同向與同幣控管。
+- **阻擋缺口 2（孤兒掛單未接管）**：`live_pend` 只拿來比對本地 `pend_state`。若送單後、寫 `save_state` 前中斷，或重啟遺失 state 檔，交易所上殘留的 `H14L*` 掛單既不計入名額／同幣鎖，也不會被 TTL 撤單。
+- 缺口 3：`expire_ms = now_ms + ttl_ms` 以送單時間起算而非 K 棒收盤時間，受輪詢延遲影響會略大於 1 bar。
 
-三、TTL 24h 與限價成交（引擎第 372、416、419–420、437–443 行）
-- 到期時間為 `signal_ts + 24h`，先篩掉到期單再檢成交，可成交 48 根 30m 棒（第 0h 到第 23.5h），正確。
-- 空單下單棒越界拒單條件為 `bo >= lim`；研究腳本第 116–119 行已先要求 `o4[i] < pl` 且距離至少 0.2%，正常情況少觸發，但下單棒缺資料時會跳過檢查。
-- 成交判定為 `bh >= lim` 即以限價成交，沒算排隊順位，略偏樂觀（與 R3_fib 相同）。
+三、名額與同向／同幣鎖（第 769–784、786–799、1195–1199、1284–1290 行）
+- `long_cnt`、`short_cnt` 同時計入 `pos_map` 與 `pend_state`，同幣判定為 `pos is None and iid not in pend_state`。
+- **阻擋缺口 1（鎖定範圍不足）**：只檢查 `MANAGED_INSTS` 持倉與本腳本 `pend_state`，未納入帳戶其他既有掛單／條件單（含非 `H14L` 掛單、孤兒單），不符合同幣只要已有持倉或委託一律排除的規則。且在 `hedge_mode` 下 `get_managed_positions` 用 `instId` 當 key，同幣雙向持倉會互相覆蓋、少算名額。
+- **阻擋缺口 2（日熔斷 fail-open 且不撤掛單）**：`get_today_realized_pnl_managed` 發生任何例外直接回傳 `0.0`（第 798–799 行），查詢失敗反而解除熔斷；且達熔斷後只擋新單、不撤已掛在交易所上的限價單。
 
-四、名額與同幣占用（引擎第 371、381、404–420 行）
-- 名額上限 12 格（預設值），同時計算已持倉加掛單，滿 12 就 `break`；同幣集合 `occ` 也同時包含持倉與掛單，寫法正確。V2_B 沒有 RVOL，排序分數是 `-rsi14`。
-- **一個小順序細節（偏保守，不阻擋）**：引擎先做「步驟 1：在 4H 整點掛新單」（第 404–417 行），才做「步驟 2：清除到期掛單」（第 420 行）。所以 24h 前掛的單在剛好滿 24h 的這個 4H 整點，掛新單當下還沒清掉，會多占一個名額、也多擋同幣這根 4H 的新訊號。
+四、移動停損改單前先撤舊單（第 866–916、1224–1283 行）
+- `amend_or_replace_sl` 在 `amend-algos` 失敗時，先呼叫 `cancel_algo` 再呼叫 `place_standalone_sl`。
+- **阻擋缺口 1（未能杜絕雙止損單）**：`cancel_algo`（第 886–890 行）吞掉所有例外，撤舊單失敗只記 log 就返回，程式仍繼續掛新單；若撤舊失敗、掛新成功，仍會殘留雙止損單。
+- **阻擋缺口 2（只看第一張條件單）**：`get_pending_sl_for_side` 找到第一張帶 `slTriggerPx` 的條件單就 `return`，若已殘留多張止損單，後續永遠清不掉第二張。
+- 缺口 3：撤舊單成功但 `place_standalone_sl` 失敗時，倉位裸露至下一輪才由裸倉護盾補掛，且補掛位置是 `markPx ± sl_atr * atr`，會把原本已收緊的移動停損往不利方向放寬。
 
-五、要揭露的地方（不阻擋）
-1. **止損跳空未計入**（引擎第 480–484 行）：空單只要 `bh >= sl_px` 就以 `sl_px` 出場，沒檢查開盤價是否已經跳到止損上方。這版是 float64 全精度，跳空如果有就是真的；分支沒有逐筆 CSV，建議 Grok Bot 重跑時順便數開盤跳空筆數與差額。
-2. **日虧上限口徑**（引擎第 374、406、525 行）：只看 1x 已實現損益、只擋新掛單，不會撤既有掛單，也不計未實現虧損。
-3. **順手看到的兩點（交給對應組）**：`risk_disclosures` 的「同時止損（`worst_all_stop_ge2`）」是按同一根 `signal_ts` 分組，不是按同一天或同一根 K 棒跨訊號的同時止損（交風險管理）；另外 `V2_D` 的模式名寫 `DUAL_OR_POC_NOT_UP`，但第 99 行實際是 `and` 不是 `or`（不影響 V2_B）。
-
-沒有 signal_id，不放行任何單。開新題、這次 commit 與 Grok Bot 驗算分支推送，都待 77 本人確認。
+沒有 signal_id，不放行任何單。新方向、這次同步與改版均只當轉述，由 77 本人決定。
