@@ -1,0 +1,43 @@
+== H14_4B_HighLiq33_Limit_v14.py | VERSION=v1.4.3
+PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100) | (-100.0, -100.0)
+PASS T3 今日 200 筆整倍數 -> (-400, -400) | (-400.0, -400.0)
+PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+PASS T5 缺 uTime -> (None, None)
+PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+PASS T7 posId 去重 -> (-7, -7)
+PASS T8 orders-algo-pending 失敗 -> query_ok=False
+PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+PASS T10a fmt_step(10.0, 1) == '10'
+PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+PASS T11a LONG 最緊=最高 SL (L2)
+PASS T11b SHORT 最緊=最低 SL (S2)
+PASS T12 amend 失敗 -> order-algo 先於 cancel-algos | ['amend-algos', 'order-algo', 'cancel-algos']
+PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失） | 觀察：place_standalone_sl 只帶 slTriggerPx；被撤的 OCO1 帶 tpTriggerPx=15
+PASS T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在 | fail=0 0.06s
+PASS T14 共享檔損毀 -> fail-closed (ok=False)
+PASS T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）
+PASS T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）
+== H14_4B_Extended66_Limit_v14.py | VERSION=v1.4.3
+PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100) | (-100.0, -100.0)
+PASS T3 今日 200 筆整倍數 -> (-400, -400) | (-400.0, -400.0)
+PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+PASS T5 缺 uTime -> (None, None)
+PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+PASS T7 posId 去重 -> (-7, -7)
+PASS T8 orders-algo-pending 失敗 -> query_ok=False
+PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+PASS T10a fmt_step(10.0, 1) == '10'
+PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+PASS T11a LONG 最緊=最高 SL (L2)
+PASS T11b SHORT 最緊=最低 SL (S2)
+PASS T12 amend 失敗 -> order-algo 先於 cancel-algos | ['amend-algos', 'order-algo', 'cancel-algos']
+PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失） | 觀察：place_standalone_sl 只帶 slTriggerPx；被撤的 OCO1 帶 tpTriggerPx=15
+PASS T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在 | fail=0 0.05s
+PASS T14 共享檔損毀 -> fail-closed (ok=False)
+PASS T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）
+PASS T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）
+ALL_PASS

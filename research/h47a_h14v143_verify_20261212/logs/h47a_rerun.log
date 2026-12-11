@@ -1,0 +1,19 @@
+SRC_SHA h47a_clean_baseline.py ce72af479f3aa14e28f2294d5438bbdd275b3ad962b19ef775512e9af1ccbc9c
+[H47a] Loading 98 coins with REAL OKX contract specs...
+Prepared 98 coins across 34212 synchronized 1H bars (2023-01-01 ~ 2026-11-26).
+[H47a] Loaded 98 coins, 34212 master 1H bars in 12.5s
+
+=== H47a CLEAN BASELINE SUMMARY (COMBINED UNIFIED_D2_H300, 2x MakerIn+TakerTP) ===
+  NO_CLAMP  pen_5bp  | FULL: 1433 tr, +45225.5U, MDD 4080.8U (27.2R), R/M 11.08, fill 86.5% | OOS:  667 tr, +24100.1U, MDD 4080.8U (27.2R)
+  NO_CLAMP  pen_10bp | FULL: 1422 tr, +41347.0U, MDD 3930.9U (26.2R), R/M 10.52, fill 83.7% | OOS:  666 tr, +19342.7U, MDD 3600.3U (24.0R)
+  NO_CLAMP  pen_20bp | FULL: 1421 tr, +31509.4U, MDD 3826.7U (25.5R), R/M  8.23, fill 76.5% | OOS:  672 tr, +15998.4U, MDD 3698.1U (24.6R)
+  BBO_CLAMP pen_5bp  | FULL: 1455 tr, +41711.7U, MDD 4326.8U (28.9R), R/M  9.64, fill 86.7% | OOS:  689 tr, +17876.1U, MDD 4326.8U (28.9R)
+  BBO_CLAMP pen_10bp | FULL: 1443 tr, +42151.5U, MDD 4067.6U (27.1R), R/M 10.36, fill 83.2% | OOS:  675 tr, +20547.8U, MDD 3584.6U (23.9R)
+  BBO_CLAMP pen_20bp | FULL: 1416 tr, +30906.8U, MDD 4731.2U (31.5R), R/M  6.53, fill 75.9% | OOS:  670 tr, +16553.0U, MDD 3764.9U (25.1R)
+
+=== v1.4.3 ACCOUNT-LEVEL DAILY HALT DIAGNOSTIC (BBO_CLAMP, 2x, 5bp) ===
+  acct_halt_600  | FULL: 1455 tr, +41711.7U, MDD 4326.8U (28.9R), R/M  9.64, worst_day -676.3U | OOS:  689 tr, +17876.1U, MDD 4326.8U (28.9R)
+  acct_halt_450  | FULL: 1449 tr, +42761.3U, MDD 4326.8U (28.9R), R/M  9.88, worst_day -676.3U | OOS:  688 tr, +18030.0U, MDD 4326.8U (28.9R)
+  acct_halt_300  | FULL: 1433 tr, +43321.4U, MDD 4000.7U (26.7R), R/M 10.83, worst_day -676.3U | OOS:  683 tr, +19842.4U, MDD 4000.7U (26.7R)
+
+[H47a] Done in 31.2s -> h47a_clean_baseline_results.json
