@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.4.4 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.4.5 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 33 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-HighLiq33"
-VERSION         = "v1.4.4"
+VERSION         = "v1.4.5"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 6
@@ -695,7 +695,7 @@ class OkxClient:
         body_str = json.dumps(body, separators=(",", ":")) if body is not None else ""
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.4.4)",
+            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.4.5)",
         }
         if self.simulated:
             headers["x-simulated-trading"] = "1"
@@ -979,10 +979,10 @@ class OkxClient:
             body["clOrdId"] = cl_ord_id[:32]
         return self.request("POST", "/api/v5/trade/order", body=body, private=True)
 
-    def get_all_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Optional[List[Tuple[str, Optional[float], Optional[float]]]]:
-        """檢查所有 conditional 與 oco 止損單，回傳 [(algoId, slTriggerPx, sz), ...]（依最緊止損排序）。查詢失敗回傳 None 避免誤判裸倉。"""
+    def get_all_pending_sl_for_side(self, inst_id: str, pos_side_str: str) -> Optional[List[Tuple[str, Optional[float], Optional[float], Optional[str]]]]:
+        """檢查所有 conditional 與 oco 止損單，回傳 [(algoId, slTriggerPx, sz, tpTriggerPx_str), ...]（依最緊止損排序）。查詢失敗回傳 None 避免誤判裸倉。"""
         want_ps = "long" if pos_side_str == "LONG" else "short"
-        found: List[Tuple[str, Optional[float], Optional[float]]] = []
+        found: List[Tuple[str, Optional[float], Optional[float], Optional[str]]] = []
         for otype in ("conditional", "oco"):
             try:
                 res = self.request("GET", "/api/v5/trade/orders-algo-pending", {"instType": "SWAP", "instId": inst_id, "ordType": otype, "limit": "100"}, private=True)
@@ -1003,7 +1003,8 @@ class OkxClient:
                         sz_v: Optional[float] = float(a.get("sz")) if a.get("sz") else None
                     except Exception:
                         sz_v = None
-                    found.append((str(a.get("algoId")), sl_v, sz_v))
+                    tp_raw = str(a.get("tpTriggerPx") or "").strip() or None
+                    found.append((str(a.get("algoId")), sl_v, sz_v, tp_raw))
         if pos_side_str == "LONG":
             found.sort(key=lambda x: (x[1] is not None, x[1] if x[1] is not None else -1e18), reverse=True)
         else:
@@ -1017,19 +1018,26 @@ class OkxClient:
             return None, None, None, False
         if not rows:
             return None, None, None, True
-        a_id, sl_v, sz_v = rows[0]
+        a_id, sl_v, sz_v, _ = rows[0]
         return a_id, sl_v, sz_v, True
 
     def cancel_algo(self, inst_id: str, algo_id: str) -> None:
         """撤銷舊條件單；失敗時拋出例外，嚴禁靜默吞錯導致雙止損單。"""
         self.request("POST", "/api/v5/trade/cancel-algos", body=[{"instId": inst_id, "algoId": algo_id}], private=True)
 
-    def place_standalone_sl(self, inst_id: str, pos_side_str: str, sz_str: str, sl_str: str) -> None:
+    def place_standalone_sl(self, inst_id: str, pos_side_str: str, sz_str: str, sl_str: str, tp_str: Optional[str] = None) -> None:
+        """掛出獨立止損條件單；若帶入 tp_str 則以 oco 同時保留停利與止損，避免改單退回時丟失 TP。"""
         close_side = "sell" if pos_side_str == "LONG" else "buy"
+        use_oco = bool(tp_str and str(tp_str).strip())
         body: Dict[str, Any] = {
-            "instId": inst_id, "tdMode": TD_MODE, "side": close_side, "ordType": "conditional",
+            "instId": inst_id, "tdMode": TD_MODE, "side": close_side,
+            "ordType": "oco" if use_oco else "conditional",
             "sz": sz_str, "slTriggerPx": sl_str, "slOrdPx": "-1", "slTriggerPxType": "last",
         }
+        if use_oco:
+            body["tpTriggerPx"] = str(tp_str).strip()
+            body["tpOrdPx"] = "-1"
+            body["tpTriggerPxType"] = "last"
         if self.hedge_mode:
             body["posSide"] = "long" if pos_side_str == "LONG" else "short"
         else:
@@ -1037,15 +1045,17 @@ class OkxClient:
         self.request("POST", "/api/v5/trade/order-algo", body=body, private=True)
 
     def amend_or_replace_sl(self, inst_id: str, pos_side_str: str, sz_str: str, new_sl_str: str, existing_algo_id: Optional[str] = None) -> None:
-        """保留最緊止損單並清理其餘重複單；改單失敗時優先「先掛新單再撤舊單」以消除裸倉窗。"""
+        """保留最緊止損單並清理其餘重複單；改單失敗時優先「先掛新單（保留原 TP）再撤舊單」以消除裸倉窗與 TP 遺失。"""
         all_sls = self.get_all_pending_sl_for_side(inst_id, pos_side_str)
         if all_sls is None:
             raise RuntimeError(f"{inst_id} 查詢條件單失敗，拒絕改單以免重複止損")
         target_id: Optional[str] = None
+        keep_tp_str: Optional[str] = None
         if all_sls:
-            target_id = all_sls[0][0]  # 已按最緊止損排序，固定保留最緊單
+            target_id = all_sls[0][0]
+            keep_tp_str = all_sls[0][3] or next((r[3] for r in all_sls if r[3]), None)
             if len(all_sls) > 1:
-                for extra_id, _, _ in all_sls[1:]:
+                for extra_id, _, _, _ in all_sls[1:]:
                     self.cancel_algo(inst_id, extra_id)
                     log(f"{inst_id} 已清理較寬鬆重複止損單 {extra_id}（保留最緊單 {target_id}）")
         if target_id:
@@ -1056,14 +1066,14 @@ class OkxClient:
                 }, private=True)
                 return
             except Exception as exc:
-                log(f"{inst_id} 改單 SL 失敗，嘗試先掛新單再撤舊單 {target_id}（無裸倉窗）: {exc}")
+                log(f"{inst_id} 改單 SL 失敗，嘗試先掛新單（保留 TP={keep_tp_str or 'NONE'}）再撤舊單 {target_id}: {exc}")
                 try:
-                    self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str)
+                    self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str, tp_str=keep_tp_str)
                 except Exception as pre_exc:
                     log(f"{inst_id} 先掛新單失敗，改採撤舊單 {target_id} 後重掛: {pre_exc}")
                     self.cancel_algo(inst_id, target_id)
                     try:
-                        self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str)
+                        self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str, tp_str=keep_tp_str)
                     except Exception as naked_exc:
                         raise RuntimeError(f"CRITICAL_NAKED_SL {inst_id} ({pos_side_str}) 舊單已撤且重掛失敗 SL={new_sl_str}: {naked_exc}") from naked_exc
                     return
@@ -1072,7 +1082,7 @@ class OkxClient:
                 except Exception as post_c_exc:
                     log(f"{inst_id} 新止損已生效，但撤銷舊單 {target_id} 失敗（下輪自動清理）: {post_c_exc}")
                 return
-        self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str)
+        self.place_standalone_sl(inst_id, pos_side_str, sz_str, new_sl_str, tp_str=keep_tp_str)
 
 
 def sync_account_shared_state(
@@ -1127,8 +1137,173 @@ def sync_account_shared_state(
         os.replace(tmp_path, shared_path)
         return {"pools": active_pools, "day_tw": today_tw, "updated_ms": now_ms}, True
     except Exception as exc:
-        log(f"[跨腳本共享狀態失敗 FAIL-CLOSED] 無法鎖定或讀寫 {shared_path}，本輪不開新倉: {exc}")
+        log(f"[跨腳本共享狀態失敗 FAIL-CLOSED] 無法鎖定或讀寫 {shared_path}，本輪不開新倉（若共享檔已損毀，請確認無誤後人工刪除再重啟）: {exc}")
         return None, False
+    finally:
+        if lock_fh is not None:
+            try:
+                if os.name == "nt":
+                    import msvcrt  # type: ignore
+                    lock_fh.seek(0)
+                    msvcrt.locking(lock_fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl  # type: ignore
+                    fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+            except Exception:
+                pass
+            try:
+                lock_fh.close()
+            except Exception:
+                pass
+
+
+def resolve_shared_state_path(shared_state_file: Optional[str], mode: str) -> Path:
+    """依執行模式隔離共享狀態檔：dry-run 強制獨立檔名，絕不覆寫 paper/live 共享狀態。"""
+    if shared_state_file:
+        base = Path(shared_state_file)
+        if mode == "dry-run" and ".dryrun" not in base.name:
+            return base.with_name(f"{base.stem}.dryrun{base.suffix or '.json'}")
+        return base
+    if mode == "dry-run":
+        return Path(__file__).with_name("h14_v14_account_shared_state.dryrun.json")
+    if mode == "paper":
+        return Path(__file__).with_name("h14_v14_account_shared_state.paper.json")
+    return Path(__file__).with_name("h14_v14_account_shared_state.json")
+
+
+def atomic_reserve_account_slot(
+    shared_path: Path,
+    pool_name: str,
+    sig_dir: str,
+    pool_payload: Dict[str, Any],
+    acct_pos_long: int,
+    acct_pos_short: int,
+    acct_max_slots: int,
+    acct_max_dir: int,
+    acct_daily_halt_u: float,
+    stale_sec: int = 300,
+) -> Tuple[bool, str, bool]:
+    """在同一把 OS 檔案鎖內原子完成：重讀 → 檢查總槽位／同向上限／他池熔斷 → 立即寫入 pend+1 預約。
+    回傳 (reserved_ok, reason, io_ok)。io_ok=False 代表鎖或檔異常（呼叫端須立即停止本輪所有新掛單）。"""
+    lock_path = shared_path.with_suffix(shared_path.suffix + ".lock")
+    lock_fh = None
+    try:
+        shared_path.parent.mkdir(parents=True, exist_ok=True)
+        lock_fh = open(lock_path, "a+", encoding="utf-8")
+        if os.name == "nt":
+            import msvcrt  # type: ignore
+            lock_fh.seek(0)
+            msvcrt.locking(lock_fh.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl  # type: ignore
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+
+        data: Dict[str, Any] = {"pools": {}}
+        if shared_path.exists():
+            raw = shared_path.read_text(encoding="utf-8").strip()
+            if raw:
+                loaded = json.loads(raw)
+                if not isinstance(loaded, dict) or not isinstance(loaded.get("pools"), dict):
+                    raise ValueError("shared state JSON 缺少合法 pools 字典")
+                data = loaded
+
+        now_ms = int(time.time() * 1000)
+        today_tw = now_taipei().strftime("%Y-%m-%d")
+        pools = data["pools"]
+
+        other_l, other_s, other_halt = 0, 0, False
+        for pname, pinfo in pools.items():
+            if pname == pool_name or not isinstance(pinfo, dict):
+                continue
+            age_ms = now_ms - int(pinfo.get("ts_ms") or 0)
+            if age_ms > stale_sec * 1000:
+                continue
+            other_l += int(pinfo.get("pend_long") or 0)
+            other_s += int(pinfo.get("pend_short") or 0)
+            if pinfo.get("day_tw") == today_tw:
+                if bool(pinfo.get("acct_halted")) or (pinfo.get("acct_day_pnl") is None):
+                    other_halt = True
+                elif float(pinfo.get("acct_day_pnl") or 0.0) <= -abs(acct_daily_halt_u):
+                    other_halt = True
+
+        cur_pl = int(pool_payload.get("pend_long") or 0)
+        cur_ps = int(pool_payload.get("pend_short") or 0)
+        tot_l = acct_pos_long + cur_pl + other_l
+        tot_s = acct_pos_short + cur_ps + other_s
+        if other_halt:
+            return False, "other_pool_halted", True
+        if (tot_l + tot_s) >= acct_max_slots:
+            return False, f"acct_max_slots({tot_l + tot_s}/{acct_max_slots})", True
+        dir_now = tot_l if sig_dir == "LONG" else tot_s
+        if dir_now >= acct_max_dir:
+            return False, f"acct_max_dir({dir_now}/{acct_max_dir})", True
+
+        new_pl = cur_pl + (1 if sig_dir == "LONG" else 0)
+        new_ps = cur_ps + (1 if sig_dir == "SHORT" else 0)
+        pools[pool_name] = {
+            **pool_payload,
+            "pend_long": new_pl,
+            "pend_short": new_ps,
+            "day_tw": today_tw,
+            "ts_ms": now_ms,
+        }
+        tmp_path = shared_path.with_suffix(shared_path.suffix + f".tmp.{os.getpid()}")
+        tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp_path, shared_path)
+        return True, "reserved", True
+    except Exception as exc:
+        log(f"[原子槽位預約失敗 FAIL-CLOSED] 無法鎖定或讀寫 {shared_path}，立即停止本輪開新倉: {exc}")
+        return False, f"io_error:{exc}", False
+    finally:
+        if lock_fh is not None:
+            try:
+                if os.name == "nt":
+                    import msvcrt  # type: ignore
+                    lock_fh.seek(0)
+                    msvcrt.locking(lock_fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl  # type: ignore
+                    fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+            except Exception:
+                pass
+            try:
+                lock_fh.close()
+            except Exception:
+                pass
+
+
+def atomic_release_account_slot(shared_path: Path, pool_name: str, sig_dir: str) -> bool:
+    """下單失敗時持鎖回退已預約的 pend_long / pend_short 計數。回傳 io_ok。"""
+    lock_path = shared_path.with_suffix(shared_path.suffix + ".lock")
+    lock_fh = None
+    try:
+        lock_fh = open(lock_path, "a+", encoding="utf-8")
+        if os.name == "nt":
+            import msvcrt  # type: ignore
+            lock_fh.seek(0)
+            msvcrt.locking(lock_fh.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl  # type: ignore
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+
+        if not shared_path.exists():
+            return False
+        raw = shared_path.read_text(encoding="utf-8").strip()
+        loaded = json.loads(raw)
+        if not isinstance(loaded, dict) or not isinstance(loaded.get("pools"), dict):
+            raise ValueError("shared state JSON 缺少合法 pools 字典")
+        pinfo = loaded["pools"].get(pool_name)
+        if isinstance(pinfo, dict):
+            key = "pend_long" if sig_dir == "LONG" else "pend_short"
+            pinfo[key] = max(0, int(pinfo.get(key) or 0) - 1)
+            pinfo["ts_ms"] = int(time.time() * 1000)
+        tmp_path = shared_path.with_suffix(shared_path.suffix + f".tmp.{os.getpid()}")
+        tmp_path.write_text(json.dumps(loaded, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp_path, shared_path)
+        return True
+    except Exception as exc:
+        log(f"[原子槽位回退失敗 FAIL-CLOSED] 無法回退 {shared_path}，本輪停止再掛新單: {exc}")
+        return False
     finally:
         if lock_fh is not None:
             try:
@@ -1409,7 +1584,7 @@ def run_loop(
     client = OkxClient(api_key, secret_key, passphrase, simulated=(mode == "paper"))
     pos_mode = client.detect_pos_mode() if mode in ("paper", "live") else "dry-run"
     specs = client.get_all_swap_instruments()
-    shared_path = Path(shared_state_file) if shared_state_file else Path(__file__).with_name("h14_v14_account_shared_state.json")
+    shared_path = resolve_shared_state_path(shared_state_file, mode)
     missing_specs = sorted(MANAGED_INSTS - set(specs.keys()))
     log(
         f"啟動成功 | 帳戶模式={pos_mode} | 名單 {len(STRATEGIES)} 檔 (OKX live {len(specs)} 檔) | 槓桿={lever}x | R={risk_u}U | "
@@ -1665,36 +1840,6 @@ def run_loop(
                         elif acct_dir_open >= acct_max_dir:
                             log(f"[帳戶同向已滿] {iid} ({bar}) {sig} 跳過 ({acct_dir_open}/{acct_max_dir})")
                         else:
-                            # 送單前重讀跨腳本共享鎖，防雙池同秒併發超佔最後一格（收斂 TOCTOU 競態）
-                            if mode in ("paper", "live"):
-                                re_st, re_ok = sync_account_shared_state(shared_path, ORCH_NAME, {
-                                    **shared_payload,
-                                    "pend_long": pend_long_unfilled,
-                                    "pend_short": pend_short_unfilled,
-                                })
-                                if not re_ok or not re_st:
-                                    log(f"[送單前共享鎖失敗 FAIL-CLOSED] {iid} ({bar}) {sig} 跳過")
-                                    continue
-                                re_o_l, re_o_s, re_o_halt = 0, 0, False
-                                for pname, pinfo in re_st.get("pools", {}).items():
-                                    if pname == ORCH_NAME or not isinstance(pinfo, dict):
-                                        continue
-                                    re_o_l += int(pinfo.get("pend_long") or 0)
-                                    re_o_s += int(pinfo.get("pend_short") or 0)
-                                    if pinfo.get("day_tw") == today_tw and (bool(pinfo.get("acct_halted")) or pinfo.get("acct_day_pnl") is None):
-                                        re_o_halt = True
-                                re_tot_l = acct_pos_long + pend_long_unfilled + re_o_l
-                                re_tot_s = acct_pos_short + pend_short_unfilled + re_o_s
-                                if re_o_halt or (re_tot_l + re_tot_s) >= acct_max_slots or ((re_tot_l if sig == "LONG" else re_tot_s) >= acct_max_dir):
-                                    log(f"[送單前共享鎖攔截] {iid} ({bar}) {sig} 併發後達上限 ({re_tot_l}多/{re_tot_s}空, halt={re_o_halt})")
-                                    continue
-                            if mode in ("paper", "live") and iid not in lever_done:
-                                try:
-                                    client.set_leverage(iid, lever)
-                                    lever_done.add(iid)
-                                    state["lever_set"] = sorted(lever_done)
-                                except Exception as exc:
-                                    log(f"{iid} 設定 {lever}x 槓桿警告: {exc}")
                             bid_px, ask_px = client.get_bbo(iid)
                             plan = compute_limit_order_plan(s, sig, ref_px, atr_val, risk_u, spec, bid_px=bid_px, ask_px=ask_px, cost_mult=cost_mult)
                             if plan:
@@ -1709,33 +1854,60 @@ def run_loop(
                                     pend_state[iid] = {"cl_id": cl_id, "dir": sig, "expire_ms": expire_ms}
                                     if sig == "LONG":
                                         long_cnt += 1
+                                        pend_long_unfilled += 1
                                         acct_total_long += 1
                                     else:
                                         short_cnt += 1
+                                        pend_short_unfilled += 1
                                         acct_total_short += 1
                                 else:
-                                    cap_note = ""
+                                    # 同一把鎖內原子預約槽位（先寫 pend+1，送單失敗則回退 pend-1；IO 失敗立即停止本輪開新倉）
+                                    reserved, res_reason, io_ok = atomic_reserve_account_slot(
+                                        shared_path, ORCH_NAME, sig,
+                                        {**shared_payload, "pend_long": pend_long_unfilled, "pend_short": pend_short_unfilled, "pool_long": long_cnt, "pool_short": short_cnt},
+                                        acct_pos_long, acct_pos_short, acct_max_slots, acct_max_dir, acct_daily_halt_u,
+                                    )
+                                    if not io_ok:
+                                        new_entry_blocked = True
+                                        continue
+                                    if not reserved:
+                                        log(f"[原子共享鎖攔截] {iid} ({bar}) {sig} 跳過: {res_reason}")
+                                        continue
                                     try:
-                                        res = client.place_post_only_order_with_sl_tp(iid, sig, used_cts_str, plan["lim_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
-                                    except Exception as ord_exc:
-                                        err_txt = str(ord_exc)
-                                        m51004 = re.search(r"(?:can['’]t\s+be\s+more\s+than\s+|(?:不能[超超過]+|最大[開开][倉仓])[^\d]{0,30})([\d,\.]+)\s*(?:\(\s*(?:contracts|张|張)\s*\)|contracts|张|張)", err_txt, re.IGNORECASE)
-                                        if "51004" in err_txt and m51004:
-                                            max_tier_ct = float(m51004.group(1).replace(",", ""))
-                                            min_sz = float(spec["minSz"])
-                                            ct_val = float(spec["ctVal"])
-                                            capped_ct = math.floor((max_tier_ct * 0.95) / lot_sz) * lot_sz
-                                            if capped_ct >= min_sz:
-                                                used_cts_str = fmt_step(capped_ct, lot_sz)
-                                                used_notional = capped_ct * ct_val * float(spec.get("ctMult") or 1.0) * plan["lim_px"]
-                                                cl_id = f"{cl_id[:-1]}C" if len(cl_id) >= 32 else f"{cl_id}C"
-                                                cap_note = f" [51004縮張:{plan['cts_str']}->{used_cts_str}]"
-                                                log(f"[51004 自動縮張] {iid} 原 {plan['cts_str']}張 > 10x上限 {max_tier_ct:g}張，改掛 {used_cts_str}張")
-                                                res = client.place_post_only_order_with_sl_tp(iid, sig, used_cts_str, plan["lim_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                        if iid not in lever_done:
+                                            try:
+                                                client.set_leverage(iid, lever)
+                                                lever_done.add(iid)
+                                                state["lever_set"] = sorted(lever_done)
+                                            except Exception as exc:
+                                                log(f"{iid} 設定 {lever}x 槓桿警告: {exc}")
+                                        cap_note = ""
+                                        try:
+                                            res = client.place_post_only_order_with_sl_tp(iid, sig, used_cts_str, plan["lim_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                        except Exception as ord_exc:
+                                            err_txt = str(ord_exc)
+                                            m51004 = re.search(r"(?:can['’]t\s+be\s+more\s+than\s+|(?:不能[超超過]+|最大[開开][倉仓])[^\d]{0,30})([\d,\.]+)\s*(?:\(\s*(?:contracts|张|張)\s*\)|contracts|张|張)", err_txt, re.IGNORECASE)
+                                            if "51004" in err_txt and m51004:
+                                                max_tier_ct = float(m51004.group(1).replace(",", ""))
+                                                min_sz = float(spec["minSz"])
+                                                ct_val = float(spec["ctVal"])
+                                                capped_ct = math.floor((max_tier_ct * 0.95) / lot_sz) * lot_sz
+                                                if capped_ct >= min_sz:
+                                                    used_cts_str = fmt_step(capped_ct, lot_sz)
+                                                    used_notional = capped_ct * ct_val * float(spec.get("ctMult") or 1.0) * plan["lim_px"]
+                                                    cl_id = f"{cl_id[:-1]}C" if len(cl_id) >= 32 else f"{cl_id}C"
+                                                    cap_note = f" [51004縮張:{plan['cts_str']}->{used_cts_str}]"
+                                                    log(f"[51004 自動縮張] {iid} 原 {plan['cts_str']}張 > 10x上限 {max_tier_ct:g}張，改掛 {used_cts_str}張")
+                                                    res = client.place_post_only_order_with_sl_tp(iid, sig, used_cts_str, plan["lim_str"], plan["sl_str"], plan["tp_str"], cl_ord_id=cl_id)
+                                                else:
+                                                    raise
                                             else:
                                                 raise
-                                        else:
-                                            raise
+                                    except Exception:
+                                        rel_ok = atomic_release_account_slot(shared_path, ORCH_NAME, sig)
+                                        if not rel_ok:
+                                            new_entry_blocked = True
+                                        raise
                                     state["active_sl"][f"{iid}|{sig}"] = plan["sl_px"]
                                     pend_state[iid] = {"cl_id": cl_id, "dir": sig, "expire_ms": expire_ms}
                                     if sig == "LONG":
@@ -1746,13 +1918,15 @@ def run_loop(
                                         short_cnt += 1
                                         pend_short_unfilled += 1
                                         acct_total_short += 1
-                                    sync_account_shared_state(shared_path, ORCH_NAME, {
+                                    _, wb_ok = sync_account_shared_state(shared_path, ORCH_NAME, {
                                         **shared_payload,
                                         "pend_long": pend_long_unfilled,
                                         "pend_short": pend_short_unfilled,
                                         "pool_long": long_cnt,
                                         "pool_short": short_cnt,
                                     })
+                                    if not wb_ok:
+                                        new_entry_blocked = True
                                     msg = f"[{mode.upper()} 限價掛單] {s['coin_code']} {iid} ({bar}) {sig} post_only px={plan['lim_str']} {used_cts_str}張 (名目 {used_notional:.0f}U){cap_note} | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'} | clOrdId={cl_id}"
                                     log(msg + f" | ord={res.get('data')}")
                                     send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
