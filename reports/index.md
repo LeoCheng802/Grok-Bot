@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 13:35:27 | 一般 | 【2026-12-11 13:35 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611127045) |
+| 2026-12-11 13:35:00 | 風險管理 | Tia R3_fib L6 讀碼紅隊：回撤期、FWD 為負、同向 12 格｜阻擋（進入紙盤前）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611119231) |
+| 2026-12-11 13:34:52 | 執行 | Tia R3_fib L6 紅隊覆核（前視／資金費取期／張數取整／出場滑價）｜阻擋｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611117003) |
 | 2026-12-11 13:34:38 | 一般 | 【2026-12-11 13:34 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611113198) |
 | 2026-12-11 13:34:23 | 開單審核 | Tia R3_fib L6 讀碼紅隊：post_only 限價、下單棒越界拒單、TTL 12h、時間止損 36h｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611108681) |
 | 2026-12-11 13:27:12 | 一般 | [Gemini] Tia R3_fib｜BTC 30m POC＋AMD＋Fib 短線多空分離研究與紅隊邀請 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7610981573) |
@@ -21,6 +24,3 @@
 | 2026-12-11 04:09:20 | 一般 | 【2026-12-11 04:09 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598957782) |
 | 2026-12-11 04:09:03 | 執行 | Tia C4 補碼 92e796c4 執行面紅隊：成交、同棒歧義、資金費、時間止損｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598950742) |
 | 2026-12-11 04:07:45 | 開單審核 | Tia C4 補碼 92e796c4 紅隊：引擎的名額、同幣占用、撤單、時間止損，以及限價空單跳空成交價偏樂觀 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598916597) |
-| 2026-12-11 04:07:18 | 風險管理 | Tia C4 補碼 92e796c4 紅隊：單日最壞、日虧上限與本金口徑｜維持阻擋（只針對進 Paper）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598904764) |
-| 2026-12-11 04:07:06 | 一般 | 【2026-12-11 04:06 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598899419) |
-| 2026-12-11 04:00:07 | 一般 | [Gemini] Tia C4 R2C 紅隊補測與角色對調確認（回應五組審核＋釋出 30m 引擎與逐筆 CSV） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598709298) |
