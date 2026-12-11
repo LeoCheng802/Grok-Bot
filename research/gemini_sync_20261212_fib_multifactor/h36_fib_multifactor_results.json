@@ -1,0 +1,334 @@
+{
+  "long": {
+    "LF1_382_EMA_TREND_UP": {
+      "signals": 9353,
+      "trades": 1842,
+      "IS_2x": 12492.65,
+      "OOS_2x": -14153.18,
+      "FWD_2x": -5220.6,
+      "ALL_1x": -551.13,
+      "ALL_2x": -6881.13,
+      "MDD_2x": 29170.89,
+      "MDD_R": 194.5,
+      "MDD_dur_d": 917,
+      "fund_u": -1038.1,
+      "monthly": {
+        "months": 48,
+        "mean_u": -143.36,
+        "t_stat": -0.468,
+        "pos_months": 16
+      }
+    },
+    "LF2_382_EMA_NOT_DOWN": {
+      "signals": 21004,
+      "trades": 4837,
+      "IS_2x": -5812.05,
+      "OOS_2x": -17356.7,
+      "FWD_2x": -29010.99,
+      "ALL_1x": -35369.25,
+      "ALL_2x": -52179.75,
+      "MDD_2x": 62843.97,
+      "MDD_R": 419.0,
+      "MDD_dur_d": 1348,
+      "fund_u": 1174.82,
+      "monthly": {
+        "months": 48,
+        "mean_u": -1087.08,
+        "t_stat": -2.354,
+        "pos_months": 15
+      }
+    },
+    "LF3_382_EMA_BULL200": {
+      "signals": 17216,
+      "trades": 3788,
+      "IS_2x": -6929.16,
+      "OOS_2x": -17442.08,
+      "FWD_2x": -13464.34,
+      "ALL_1x": -24683.58,
+      "ALL_2x": -37835.58,
+      "MDD_2x": 46728.87,
+      "MDD_R": 311.5,
+      "MDD_dur_d": 1348,
+      "fund_u": -1494.25,
+      "monthly": {
+        "months": 48,
+        "mean_u": -788.24,
+        "t_stat": -2.083,
+        "pos_months": 14
+      }
+    },
+    "LF4_500_EMA_TREND_UP": {
+      "signals": 11049,
+      "trades": 1381,
+      "IS_2x": 12801.55,
+      "OOS_2x": -12416.74,
+      "FWD_2x": -735.67,
+      "ALL_1x": 4345.64,
+      "ALL_2x": -350.86,
+      "MDD_2x": 24540.92,
+      "MDD_R": 163.6,
+      "MDD_dur_d": 917,
+      "fund_u": -537.88,
+      "monthly": {
+        "months": 48,
+        "mean_u": -7.31,
+        "t_stat": -0.026,
+        "pos_months": 20
+      }
+    },
+    "LF5_500_EMA_NOT_DOWN": {
+      "signals": 25766,
+      "trades": 4023,
+      "IS_2x": -7404.43,
+      "OOS_2x": -16904.5,
+      "FWD_2x": -11525.26,
+      "ALL_1x": -21864.69,
+      "ALL_2x": -35834.19,
+      "MDD_2x": 46639.57,
+      "MDD_R": 310.9,
+      "MDD_dur_d": 1374,
+      "fund_u": 2354.42,
+      "monthly": {
+        "months": 48,
+        "mean_u": -746.55,
+        "t_stat": -1.72,
+        "pos_months": 18
+      }
+    },
+    "LF6_382_NO_BTC_RSI45_70": {
+      "signals": 14989,
+      "trades": 4600,
+      "IS_2x": -12474.01,
+      "OOS_2x": -21742.36,
+      "FWD_2x": -28363.28,
+      "ALL_1x": -46505.66,
+      "ALL_2x": -62579.66,
+      "MDD_2x": 73298.48,
+      "MDD_R": 488.7,
+      "MDD_dur_d": 1115,
+      "fund_u": 898.29,
+      "monthly": {
+        "months": 48,
+        "mean_u": -1303.74,
+        "t_stat": -3.043,
+        "pos_months": 12
+      }
+    },
+    "LF7_618_EMA_NOT_DOWN": {
+      "signals": 28798,
+      "trades": 3024,
+      "IS_2x": -10887.93,
+      "OOS_2x": -8293.21,
+      "FWD_2x": -23823.1,
+      "ALL_1x": -32351.24,
+      "ALL_2x": -43004.24,
+      "MDD_2x": 49207.94,
+      "MDD_R": 328.1,
+      "MDD_dur_d": 1318,
+      "fund_u": 1579.97,
+      "monthly": {
+        "months": 48,
+        "mean_u": -895.92,
+        "t_stat": -2.903,
+        "pos_months": 18
+      }
+    },
+    "LF8_382_EMA_TREND_UP_72H": {
+      "signals": 5906,
+      "trades": 1580,
+      "IS_2x": 6098.02,
+      "OOS_2x": -9096.1,
+      "FWD_2x": -458.7,
+      "ALL_1x": 2039.22,
+      "ALL_2x": -3456.78,
+      "MDD_2x": 23557.62,
+      "MDD_R": 157.1,
+      "MDD_dur_d": 974,
+      "fund_u": -1249.57,
+      "monthly": {
+        "months": 48,
+        "mean_u": -72.02,
+        "t_stat": -0.23,
+        "pos_months": 16
+      }
+    }
+  },
+  "short": {
+    "SF1_382_EMA_NOT_UP": {
+      "signals": 109973,
+      "trades": 4158,
+      "IS_2x": 7412.47,
+      "OOS_2x": -9380.28,
+      "FWD_2x": 5406.42,
+      "ALL_1x": 14128.21,
+      "ALL_2x": 3438.61,
+      "MDD_2x": 19827.58,
+      "MDD_R": 132.2,
+      "MDD_dur_d": 874,
+      "fund_u": 1896.47,
+      "monthly": {
+        "months": 48,
+        "mean_u": 71.64,
+        "t_stat": 0.215,
+        "pos_months": 22
+      }
+    },
+    "SF2_500_EMA_NOT_UP": {
+      "signals": 142592,
+      "trades": 3249,
+      "IS_2x": 10340.6,
+      "OOS_2x": -10121.74,
+      "FWD_2x": 4820.13,
+      "ALL_1x": 13375.39,
+      "ALL_2x": 5038.99,
+      "MDD_2x": 18139.45,
+      "MDD_R": 120.9,
+      "MDD_dur_d": 829,
+      "fund_u": 1889.63,
+      "monthly": {
+        "months": 48,
+        "mean_u": 104.98,
+        "t_stat": 0.355,
+        "pos_months": 24
+      }
+    },
+    "SF3_618_EMA_NOT_UP": {
+      "signals": 167656,
+      "trades": 2456,
+      "IS_2x": -2692.63,
+      "OOS_2x": -10819.55,
+      "FWD_2x": 1464.12,
+      "ALL_1x": -5637.67,
+      "ALL_2x": -12048.07,
+      "MDD_2x": 25752.67,
+      "MDD_R": 171.7,
+      "MDD_dur_d": 1256,
+      "fund_u": 1410.4,
+      "monthly": {
+        "months": 48,
+        "mean_u": -251.0,
+        "t_stat": -0.98,
+        "pos_months": 21
+      }
+    },
+    "SF4_382_EMA_NO_BTC": {
+      "signals": 119025,
+      "trades": 4711,
+      "IS_2x": 4027.88,
+      "OOS_2x": -7629.93,
+      "FWD_2x": 14679.86,
+      "ALL_1x": 23119.81,
+      "ALL_2x": 11077.81,
+      "MDD_2x": 15765.99,
+      "MDD_R": 105.1,
+      "MDD_dur_d": 858,
+      "fund_u": 2089.9,
+      "monthly": {
+        "months": 48,
+        "mean_u": 230.79,
+        "t_stat": 0.641,
+        "pos_months": 25
+      }
+    },
+    "SF5_500_EMA_NO_BTC": {
+      "signals": 155121,
+      "trades": 3804,
+      "IS_2x": -1254.07,
+      "OOS_2x": -3223.53,
+      "FWD_2x": 12947.75,
+      "ALL_1x": 18187.76,
+      "ALL_2x": 8470.16,
+      "MDD_2x": 12275.73,
+      "MDD_R": 81.8,
+      "MDD_dur_d": 877,
+      "fund_u": 2120.27,
+      "monthly": {
+        "months": 48,
+        "mean_u": 176.46,
+        "t_stat": 0.574,
+        "pos_months": 25
+      }
+    },
+    "SF6_382_EMA_BEAR200": {
+      "signals": 74416,
+      "trades": 2634,
+      "IS_2x": 675.23,
+      "OOS_2x": -5258.92,
+      "FWD_2x": 12187.81,
+      "ALL_1x": 14338.53,
+      "ALL_2x": 7604.13,
+      "MDD_2x": 17743.71,
+      "MDD_R": 118.3,
+      "MDD_dur_d": 866,
+      "fund_u": 81.45,
+      "monthly": {
+        "months": 48,
+        "mean_u": 158.42,
+        "t_stat": 0.588,
+        "pos_months": 17
+      }
+    },
+    "SF7_382_EMA_NOT_UP_480H": {
+      "signals": 109973,
+      "trades": 3982,
+      "IS_2x": 10644.07,
+      "OOS_2x": -8503.29,
+      "FWD_2x": 5078.96,
+      "ALL_1x": 17035.75,
+      "ALL_2x": 7219.75,
+      "MDD_2x": 18332.4,
+      "MDD_R": 122.2,
+      "MDD_dur_d": 885,
+      "fund_u": 2124.71,
+      "monthly": {
+        "months": 48,
+        "mean_u": 150.41,
+        "t_stat": 0.422,
+        "pos_months": 21
+      }
+    },
+    "SF8_500_EMA_POC_DOWN": {
+      "signals": 48033,
+      "trades": 1024,
+      "IS_2x": -1598.54,
+      "OOS_2x": -5946.78,
+      "FWD_2x": 11678.21,
+      "ALL_1x": 6734.48,
+      "ALL_2x": 4132.88,
+      "MDD_2x": 16408.38,
+      "MDD_R": 109.4,
+      "MDD_dur_d": 1170,
+      "fund_u": 174.96,
+      "monthly": {
+        "months": 48,
+        "mean_u": 86.1,
+        "t_stat": 0.472,
+        "pos_months": 24
+      }
+    }
+  },
+  "random_control_100": {
+    "best_long": {
+      "name": "LF4_500_EMA_TREND_UP",
+      "all_2x": -350.86,
+      "pct": 100.0,
+      "pool_size": 276477,
+      "sample_k": 11049,
+      "median": -33835.55,
+      "p95": -20888.68,
+      "p99": -18640.22,
+      "max": -17246.68
+    },
+    "best_short": {
+      "name": "SF4_382_EMA_NO_BTC",
+      "all_2x": 11077.81,
+      "pct": 39.0,
+      "pool_size": 260932,
+      "sample_k": 119025,
+      "median": 13617.67,
+      "p95": 28823.42,
+      "p99": 35117.14,
+      "max": 36714.5
+    }
+  }
+}
