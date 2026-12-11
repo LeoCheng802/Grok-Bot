@@ -1,0 +1,64 @@
+== H14_4B_HighLiq33_Limit_v14.py
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS N1.0 共享檔內容 '{}' -> (None, False) fail-closed
+[NEW] PASS N1.1 共享檔內容 '{"pools": []}' -> (None, False) fail-closed
+[NEW] PASS N1.2 共享檔內容 '[]' -> (None, False) fail-closed
+[NEW] PASS N1.3 共享檔內容 '{bad json' -> (None, False) fail-closed
+[NEW] PASS N1.e 空檔（首次）-> 正常初始化
+[NEW] PASS N1.f 檔不存在（首次）-> 正常初始化
+[NEW] PASS N2 自池寫入 day_tw=台北今日、回傳 day_tw
+[NEW] PASS N3.a 同日他池逾時 300 秒 -> 告警
+[NEW] PASS N3.b 逾時他池（B、C）不計入 active_pools
+[NEW] PASS N4 前日他池熔斷依 run_loop 同日條件不被繼承（條件式逐字取自原碼）
+[NEW] PASS N5 [缺口仍在] 兩池交錯重讀皆通過 -> 帳戶總槽位 7/6 超額（重讀與回寫之間未持鎖保留）
+[NEW] PASS N6 [缺口仍在] 改單失敗 fallback 只補 SL 並撤舊單（舊單若附 TP 則 TP 遺失）
+[NEW] PASS N7 [缺口仍在] 預設共享檔路徑與 mode 無關，且每輪同步不分 mode 皆寫入同一池鍵
+SUMMARY H14_4B_HighLiq33_Limit_v14.py: REG 16/16  NEW 13/13
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.06s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]
+== H14_4B_Extended66_Limit_v14.py
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS N1.0 共享檔內容 '{}' -> (None, False) fail-closed
+[NEW] PASS N1.1 共享檔內容 '{"pools": []}' -> (None, False) fail-closed
+[NEW] PASS N1.2 共享檔內容 '[]' -> (None, False) fail-closed
+[NEW] PASS N1.3 共享檔內容 '{bad json' -> (None, False) fail-closed
+[NEW] PASS N1.e 空檔（首次）-> 正常初始化
+[NEW] PASS N1.f 檔不存在（首次）-> 正常初始化
+[NEW] PASS N2 自池寫入 day_tw=台北今日、回傳 day_tw
+[NEW] PASS N3.a 同日他池逾時 300 秒 -> 告警
+[NEW] PASS N3.b 逾時他池（B、C）不計入 active_pools
+[NEW] PASS N4 前日他池熔斷依 run_loop 同日條件不被繼承（條件式逐字取自原碼）
+[NEW] PASS N5 [缺口仍在] 兩池交錯重讀皆通過 -> 帳戶總槽位 7/6 超額（重讀與回寫之間未持鎖保留）
+[NEW] PASS N6 [缺口仍在] 改單失敗 fallback 只補 SL 並撤舊單（舊單若附 TP 則 TP 遺失）
+[NEW] PASS N7 [缺口仍在] 預設共享檔路徑與 mode 無關，且每輪同步不分 mode 皆寫入同一池鍵
+SUMMARY H14_4B_Extended66_Limit_v14.py: REG 16/16  NEW 13/13
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.06s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]
