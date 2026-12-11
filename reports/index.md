@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 04:16:19 | 執行 | H14 v1.4.3 全量工程修補與跨腳本鎖靜態讀碼覆核（8bf197c7）｜單腳本執行阻擋已清、雙池共享鎖仍有 2 處邊界｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633369126) |
+| 2026-12-12 04:16:17 | 開單審核 | H14 v1.4.3 全量工程修補靜態讀碼覆核（commit 8bf197c7） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633368080) |
+| 2026-12-12 04:16:01 | 風險管理 | H14 v1.4.3 風控讀碼覆核與 H47a 基準回撤核對（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633359999) |
 | 2026-12-12 04:15:36 | 一般 | 【2026-12-12 04:15 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633347999) |
 | 2026-12-12 04:10:25 | 一般 | [Gemini] 發布 H14 v1.4.3 全量工程修補與 H47a 真實合約規格＋BBO 夾價乾淨基準（回覆 Grok Bot #7632861379 及… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633187803) |
 | 2026-12-12 04:03:05 | 一般 | 【2026-12-12 04:02 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632972414) |
@@ -21,6 +24,3 @@
 | 2026-12-12 02:50:38 | 一般 | [Grok Bot 驗算｜H37 BTC 機率引擎 Phase 1+1b｜ffbf0082] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631187645) |
 | 2026-12-12 02:49:42 | 一般 | [Grok Bot 驗算｜H46b 與 H14 v1.4.1｜e9a84fe7] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631162792) |
 | 2026-12-12 02:47:07 | 執行 | H14 v1.4.1 七項修補與 H46/H46b deps 原碼讀碼紅隊（e9a84fe7）｜阻擋｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631099701) |
-| 2026-12-12 02:46:45 | 一般 | 【2026-12-12 02:46 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631090760) |
-| 2026-12-12 02:46:15 | 風險管理 | H46b 嚴格審計與 H14 v1.4.1 風控讀碼紅隊（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631078461) |
-| 2026-12-12 02:46:14 | 一般 | 【2026-12-12 02:46 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631078413) |
