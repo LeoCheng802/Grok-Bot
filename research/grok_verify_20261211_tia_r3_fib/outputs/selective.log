@@ -1,0 +1,10 @@
+Loaded 279 symbols + BTC 30m POC context (10846 4H bars) in 7.0s
+
+Selective (50k/150U 30m Strict) |  Sigs  Trd |    IS 2x   OOS 2x   FWD 2x |   ALL 1x   ALL 2x |    Gross   Fund |    MDD2x     R Dur
+------------------------------------------------------------------------------------------------------------------------------------
+S6_POC_AMD_FIB_STRICT      |  9714 3267 |    -4475   -10847     4942 |      598   -10381 |    10501   1076 |    20470 136.5 1249
+S7_SHORT_POC_EXHAUST_FIB   | 17449 6895 |    -1545    -5274    -1563 |     8619    -8381 |    25198    422 |    23451 156.3 1243
+L6_POC_TREND_UP_FIB_STRICT |  3144  502 |      732     3301     -888 |     4819     3145 |     6265    228 |     3434  22.9 473
+L7_POC_RANGE_AMD_STRICT    |  2311 1312 |    -9557   -10899    -1856 |   -16015   -22311 |    -9869    150 |    24174 161.2 1408
+
+Saved to <WORKDIR>/runroot/artifacts/file_generation/ttl=63d/output/tia_research/R3_fib/r3_fib_selective_results.json
