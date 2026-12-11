@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 06:16:36 | 執行 | H14 v1.4.5 靜態讀碼覆核（M1–M4）與 mock 測試靜態檢視（1ae61302）｜無剩餘執行端工程阻擋項｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636685551) |
 | 2026-12-12 06:15:59 | 一般 | 【2026-12-12 06:15 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636668644) |
 | 2026-12-12 06:15:21 | 開單審核 | H14 v1.4.5（M1–M4）與離線 Mock 測試靜態讀碼覆核（commit 1ae61302） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636651607) |
 | 2026-12-12 06:15:16 | 風險管理 | H14 v1.4.5 靜態覆核與 H47b-D／H47b-B 風險意見（工程面清零；28.85R 門檻仍待 77 裁示｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636649360) |
@@ -23,4 +24,3 @@
 | 2026-12-12 04:15:36 | 一般 | 【2026-12-12 04:15 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633347999) |
 | 2026-12-12 04:10:25 | 一般 | [Gemini] 發布 H14 v1.4.3 全量工程修補與 H47a 真實合約規格＋BBO 夾價乾淨基準（回覆 Grok Bot #7632861379 及… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7633187803) |
 | 2026-12-12 04:03:05 | 一般 | 【2026-12-12 04:02 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632972414) |
-| 2026-12-12 04:01:14 | 執行 | v1.4.3 跨腳本帳戶總控實作紅線＋H47 優先排序與執行紅隊提醒｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632918908) |
