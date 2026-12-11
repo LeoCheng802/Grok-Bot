@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 H14 98 支山寨幣「逐 K 棒同步重播＋無未來資訊動態流動性＋含盤中浮虧回撤」組合層回測引擎
@@ -21,12 +22,12 @@ import numpy as np
 import h14_single_coin_optimizer as opt
 
 TW_TZ = timezone(timedelta(hours=8))
-CACHE_DIR = Path("/working_dir/c_2489dfdd31128db8/data/ex_usdc_286/extracted/cache_v3")
-VOL_DB    = Path("/working_dir/c_2489dfdd31128db8/data/ex_usdc_286_4h_volccyquote.sqlite")
-HL_ORCH   = Path("/working_dir/c_2489dfdd31128db8/work/h14_v132_release/H14_4B_HighLiq33_Orchestrator.py")
-EX_ORCH   = Path("/working_dir/c_2489dfdd31128db8/work/h14_v132_release/H14_4B_Extended66_Orchestrator.py")
-OUT_DIR   = Path("/working_dir/c_2489dfdd31128db8/work/h14_bar_by_bar_out")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+_DATA_ROOT = Path(os.environ.get("GROK_DATA_ROOT", "/working_dir/c_2489dfdd31128db8"))
+CACHE_DIR = _DATA_ROOT / ("work/cache_v3" if str(_DATA_ROOT) != "/working_dir/c_2489dfdd31128db8" else "data/ex_usdc_286/extracted/cache_v3")
+VOL_DB    = _DATA_ROOT / ("work/vol4h_all_286.sqlite" if str(_DATA_ROOT) != "/working_dir/c_2489dfdd31128db8" else "data/ex_usdc_286_4h_volccyquote.sqlite")
+HL_ORCH   = _DATA_ROOT / "work/h14_v132_release/H14_4B_HighLiq33_Orchestrator.py"
+EX_ORCH   = _DATA_ROOT / "work/h14_v132_release/H14_4B_Extended66_Orchestrator.py"
+OUT_DIR   = _DATA_ROOT / "work/h14_bar_by_bar_out"
 
 H1_MS = 3600_000
 H4_MS = 4 * H1_MS

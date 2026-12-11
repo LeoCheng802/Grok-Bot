@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 H14 Single-Coin Deep Optimizer & TV-Parity Verification Engine v1.0
@@ -25,7 +26,7 @@ from h14_per_coin_backtest_engine import (
     rolling_min_prev,
 )
 
-WORKSPACE = Path("/working_dir/c_2489dfdd31128db8")
+WORKSPACE = Path(os.environ.get("GROK_DATA_ROOT", "/working_dir/c_2489dfdd31128db8"))
 NPZ_DIR = WORKSPACE / "data/ex_usdc_286/extracted/cache_v3"
 FUNDING_DB = WORKSPACE / "data/funding_db/funding_archive_full_1049539_v1_11_r5.sqlite"
 BTC_DB = WORKSPACE / "data/btc_ls_2022_2026/btc_usdt_swap_2022_2026.sqlite"
