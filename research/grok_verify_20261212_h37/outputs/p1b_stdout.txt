@@ -1,0 +1,21 @@
+Built cross-market panel in 10.58s
+Built cross-market panel in 3.61s
+Built cross-market panel in 6.03s
+Phase 1b causality truncation check: {'2024-09-01': {'checked_bars': 3642, 'diffs': 0}, '2025-10-01': {'checked_bars': 6012, 'diffs': 0}}
+
+[H24] OOS_FWD (n=4894): BSS=-0.01309 (RC p99=-0.00036, pct=40.0%) | AUC=0.4867 (pct=8.0%) | ECE=0.0522 | Bull(n=908,hr=49.56%,ret=-0.5bp) vs Bear(n=572,hr=46.85%,ret=+16.9bp) | Spread=-17.4bp (pct=15.0%)
+    IS : n=3237 BSS=-0.01617 AUC=0.5228 Bull_ret= +40.2bp Bear_ret= +34.7bp Spread=  +5.5bp
+    OOS: n=2370 BSS=-0.01458 AUC=0.5043 Bull_ret= +34.2bp Bear_ret= +12.1bp Spread= +22.1bp
+    FWD: n=2524 BSS=-0.01170 AUC=0.4763 Bull_ret= -30.8bp Bear_ret= +61.9bp Spread= -92.7bp
+
+[H72] OOS_FWD (n=4882): BSS=-0.02095 (RC p99=+0.00710, pct=13.0%) | AUC=0.4721 (pct=10.0%) | ECE=0.0696 | Bull(n=1153,hr=49.18%,ret=-0.8bp) vs Bear(n=623,hr=39.65%,ret=+61.3bp) | Spread=-62.1bp (pct=7.0%)
+    IS : n=3225 BSS=-0.04185 AUC=0.4893 Bull_ret= +58.3bp Bear_ret= +99.6bp Spread= -41.3bp
+    OOS: n=2370 BSS=-0.03930 AUC=0.4670 Bull_ret= +65.4bp Bear_ret= +91.9bp Spread= -26.5bp
+    FWD: n=2512 BSS=-0.00414 AUC=0.4883 Bull_ret= -66.0bp Bear_ret= -15.8bp Spread= -50.1bp
+
+[H168] OOS_FWD (n=4858): BSS=-0.02192 (RC p99=+0.02285, pct=18.0%) | AUC=0.4665 (pct=16.0%) | ECE=0.0768 | Bull(n=1448,hr=48.27%,ret=-55.0bp) vs Bear(n=586,hr=40.96%,ret=+148.3bp) | Spread=-203.3bp (pct=4.0%)
+    IS : n=3201 BSS=-0.07522 AUC=0.4554 Bull_ret= +60.7bp Bear_ret=+200.5bp Spread=-139.8bp
+    OOS: n=2370 BSS=-0.04669 AUC=0.4685 Bull_ret= +69.4bp Bear_ret=+189.7bp Spread=-120.3bp
+    FWD: n=2488 BSS=+0.00020 AUC=0.4650 Bull_ret=-183.3bp Bear_ret= +97.1bp Spread=-280.4bp
+
+Phase 1b completed in 23.98s

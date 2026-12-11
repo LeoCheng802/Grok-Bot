@@ -1,0 +1,669 @@
+{
+  "A_candles4h": {
+    "n": 12028,
+    "gaps_non4h": 0,
+    "first": 1622505600000,
+    "last": 1795694400000,
+    "ts_not_multiple_of_4h": 0
+  },
+  "A_candles30m": {
+    "n": 87433,
+    "gaps_non30m": 0
+  },
+  "A_feature_independent_recompute": {
+    "bars_checked": 400,
+    "max_abs_diff_per_feature": {
+      "ret_12h": 0.0,
+      "ret_24h": 0.0,
+      "ret_72h": 0.0,
+      "ret_168h": 0.0,
+      "dist_ema55": 0.0,
+      "dist_ema200": 0.0,
+      "rsi14_norm": 0.0,
+      "atr14_pct": 0.0,
+      "rvol20_log": 4.440892098500626e-16,
+      "poc_pos": 0.0,
+      "fr_last_bps": 0.0,
+      "fr_7d_z": 0.0
+    }
+  },
+  "B_label_alignment": {
+    "phase1_csv": {
+      "rows": 25720,
+      "y_mismatch": 0,
+      "fwd_ret_mismatch": 0,
+      "open_px_mismatch": 0
+    },
+    "phase1b_csv": {
+      "rows": 24297,
+      "y_mismatch": 0,
+      "fwd_ret_mismatch": 0,
+      "open_px_mismatch": 0
+    }
+  },
+  "C_independent_walkforward_phase1": {
+    "phase1_H4": {
+      "rows": 8574,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999834025687377e-07,
+      "max_kkt_grad": 1.1899509155810506e-13
+    },
+    "phase1_H12": {
+      "rows": 8574,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999421955309558e-07,
+      "max_kkt_grad": 4.296563105299356e-13
+    },
+    "phase1_H24": {
+      "rows": 8572,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999492114743376e-07,
+      "max_kkt_grad": 3.863576125695545e-13
+    }
+  },
+  "C_independent_walkforward_phase1b": {
+    "phase1b_H24": {
+      "rows": 8131,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999567882468803e-07,
+      "max_kkt_grad": 4.4009240696141205e-13
+    },
+    "phase1b_H72": {
+      "rows": 8107,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999922634252307e-07,
+      "max_kkt_grad": 5.453415496958769e-13
+    },
+    "phase1b_H168": {
+      "rows": 8059,
+      "missing_in_indep": 0,
+      "max_abs_p_diff": 4.999763769664156e-07,
+      "max_kkt_grad": 7.167599846980011e-13
+    }
+  },
+  "D_controls": {
+    "D1_in_sample_direction_sanity": {
+      "H24": {
+        "n_train": 3636,
+        "in_sample_auc": 0.5804,
+        "in_sample_bss": 0.02303
+      },
+      "H72": {
+        "n_train": 3624,
+        "in_sample_auc": 0.6088,
+        "in_sample_bss": 0.03941
+      },
+      "H168": {
+        "n_train": 3600,
+        "in_sample_auc": 0.6104,
+        "in_sample_bss": 0.03728
+      }
+    },
+    "D2_pure_noise_features_30seeds": {
+      "H24": {
+        "OOS_FWD_bss": {
+          "mean": -0.00314,
+          "p05": -0.00542,
+          "p95": -0.00157
+        },
+        "OOS_FWD_auc": {
+          "mean": 0.49695,
+          "p05": 0.48918,
+          "p95": 0.5087
+        },
+        "FWD_bss": {
+          "mean": -0.00245,
+          "p05": -0.00565,
+          "p95": 0.00065
+        },
+        "OOS_bss": {
+          "mean": -0.00389,
+          "p05": -0.00656,
+          "p95": -0.00028
+        }
+      },
+      "H72": {
+        "OOS_FWD_bss": {
+          "mean": -0.00342,
+          "p05": -0.00579,
+          "p95": -0.00137
+        },
+        "OOS_FWD_auc": {
+          "mean": 0.49639,
+          "p05": 0.48473,
+          "p95": 0.50851
+        },
+        "FWD_bss": {
+          "mean": -0.00281,
+          "p05": -0.00515,
+          "p95": 0.0001
+        },
+        "OOS_bss": {
+          "mean": -0.00408,
+          "p05": -0.0071,
+          "p95": -0.00042
+        }
+      },
+      "H168": {
+        "OOS_FWD_bss": {
+          "mean": -0.0031,
+          "p05": -0.00503,
+          "p95": -0.00139
+        },
+        "OOS_FWD_auc": {
+          "mean": 0.4963,
+          "p05": 0.48628,
+          "p95": 0.50553
+        },
+        "FWD_bss": {
+          "mean": -0.00254,
+          "p05": -0.00502,
+          "p95": -0.00024
+        },
+        "OOS_bss": {
+          "mean": -0.00372,
+          "p05": -0.00609,
+          "p95": -0.00088
+        }
+      }
+    },
+    "D3_planted_signal_positive_control": {
+      "H24_k0.05": {
+        "IS": {
+          "bss": -0.01497,
+          "auc": 0.5267
+        },
+        "OOS": {
+          "bss": -0.01541,
+          "auc": 0.5058
+        },
+        "FWD": {
+          "bss": -0.01175,
+          "auc": 0.4795
+        },
+        "OOS_FWD": {
+          "bss": -0.01352,
+          "auc": 0.4892
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5066
+      },
+      "H24_k0.10": {
+        "IS": {
+          "bss": -0.01107,
+          "auc": 0.5351
+        },
+        "OOS": {
+          "bss": -0.01385,
+          "auc": 0.5153
+        },
+        "FWD": {
+          "bss": -0.00984,
+          "auc": 0.4944
+        },
+        "OOS_FWD": {
+          "bss": -0.01177,
+          "auc": 0.5015
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5235
+      },
+      "H24_k0.20": {
+        "IS": {
+          "bss": 0.00214,
+          "auc": 0.5596
+        },
+        "OOS": {
+          "bss": -0.0056,
+          "auc": 0.543
+        },
+        "FWD": {
+          "bss": -0.00048,
+          "auc": 0.5331
+        },
+        "OOS_FWD": {
+          "bss": -0.00295,
+          "auc": 0.5351
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5569
+      },
+      "H72_k0.05": {
+        "IS": {
+          "bss": -0.04193,
+          "auc": 0.4916
+        },
+        "OOS": {
+          "bss": -0.03785,
+          "auc": 0.4765
+        },
+        "FWD": {
+          "bss": -0.00402,
+          "auc": 0.4906
+        },
+        "OOS_FWD": {
+          "bss": -0.02019,
+          "auc": 0.4785
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.517
+      },
+      "H72_k0.10": {
+        "IS": {
+          "bss": -0.03904,
+          "auc": 0.4988
+        },
+        "OOS": {
+          "bss": -0.03421,
+          "auc": 0.4943
+        },
+        "FWD": {
+          "bss": -0.00178,
+          "auc": 0.5031
+        },
+        "OOS_FWD": {
+          "bss": -0.01728,
+          "auc": 0.4939
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5342
+      },
+      "H72_k0.20": {
+        "IS": {
+          "bss": -0.02695,
+          "auc": 0.5229
+        },
+        "OOS": {
+          "bss": -0.02151,
+          "auc": 0.5352
+        },
+        "FWD": {
+          "bss": 0.00841,
+          "auc": 0.5392
+        },
+        "OOS_FWD": {
+          "bss": -0.00589,
+          "auc": 0.5329
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5682
+      },
+      "H168_k0.05": {
+        "IS": {
+          "bss": -0.07339,
+          "auc": 0.4597
+        },
+        "OOS": {
+          "bss": -0.04386,
+          "auc": 0.4805
+        },
+        "FWD": {
+          "bss": -0.00029,
+          "auc": 0.4693
+        },
+        "OOS_FWD": {
+          "bss": -0.02084,
+          "auc": 0.474
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5171
+      },
+      "H168_k0.10": {
+        "IS": {
+          "bss": -0.06877,
+          "auc": 0.4686
+        },
+        "OOS": {
+          "bss": -0.03932,
+          "auc": 0.4988
+        },
+        "FWD": {
+          "bss": 0.00182,
+          "auc": 0.4835
+        },
+        "OOS_FWD": {
+          "bss": -0.01759,
+          "auc": 0.4897
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.5339
+      },
+      "H168_k0.20": {
+        "IS": {
+          "bss": -0.05274,
+          "auc": 0.4977
+        },
+        "OOS": {
+          "bss": -0.02499,
+          "auc": 0.5418
+        },
+        "FWD": {
+          "bss": 0.01171,
+          "auc": 0.5206
+        },
+        "OOS_FWD": {
+          "bss": -0.0056,
+          "auc": 0.5296
+        },
+        "planted_feature_univariate_auc_OOS_FWD": 0.567
+      }
+    },
+    "D4_block_bootstrap_phase1b": {
+      "H24": {
+        "n": 4894,
+        "block_bars": 18,
+        "eff_independent_obs_approx": 815,
+        "auc_point": 0.4867,
+        "auc_ci95": [
+          0.4587,
+          0.5168
+        ],
+        "frac_boot_auc_lt_0.5": 0.79,
+        "bss_ci95": [
+          -0.02611,
+          3e-05
+        ]
+      },
+      "H72": {
+        "n": 4882,
+        "block_bars": 54,
+        "eff_independent_obs_approx": 271,
+        "auc_point": 0.4721,
+        "auc_ci95": [
+          0.4348,
+          0.5095
+        ],
+        "frac_boot_auc_lt_0.5": 0.926,
+        "bss_ci95": [
+          -0.03948,
+          -0.00346
+        ]
+      },
+      "H168": {
+        "n": 4858,
+        "block_bars": 126,
+        "eff_independent_obs_approx": 115,
+        "auc_point": 0.4665,
+        "auc_ci95": [
+          0.4104,
+          0.526
+        ],
+        "frac_boot_auc_lt_0.5": 0.849,
+        "bss_ci95": [
+          -0.05673,
+          0.0078
+        ]
+      }
+    },
+    "D5_univariate_auc_descriptive_only": {
+      "H24": {
+        "ret_12h": {
+          "IS": 0.464,
+          "OOS": 0.48,
+          "FWD": 0.5
+        },
+        "ret_24h": {
+          "IS": 0.448,
+          "OOS": 0.475,
+          "FWD": 0.498
+        },
+        "ret_72h": {
+          "IS": 0.484,
+          "OOS": 0.48,
+          "FWD": 0.464
+        },
+        "ret_168h": {
+          "IS": 0.484,
+          "OOS": 0.484,
+          "FWD": 0.503
+        },
+        "dist_ema55": {
+          "IS": 0.479,
+          "OOS": 0.487,
+          "FWD": 0.489
+        },
+        "dist_ema200": {
+          "IS": 0.487,
+          "OOS": 0.492,
+          "FWD": 0.505
+        },
+        "rsi14_norm": {
+          "IS": 0.472,
+          "OOS": 0.484,
+          "FWD": 0.482
+        },
+        "atr14_pct": {
+          "IS": 0.53,
+          "OOS": 0.523,
+          "FWD": 0.485
+        },
+        "rvol20_log": {
+          "IS": 0.494,
+          "OOS": 0.516,
+          "FWD": 0.475
+        },
+        "poc_pos": {
+          "IS": 0.47,
+          "OOS": 0.485,
+          "FWD": 0.484
+        },
+        "fr_last_bps": {
+          "IS": 0.488,
+          "OOS": 0.506,
+          "FWD": 0.488
+        },
+        "fr_7d_z": {
+          "IS": 0.482,
+          "OOS": 0.504,
+          "FWD": 0.495
+        },
+        "mkt_breadth_ema55": {
+          "IS": 0.474,
+          "OOS": 0.485,
+          "FWD": 0.489
+        },
+        "mkt_breadth_ema21": {
+          "IS": 0.473,
+          "OOS": 0.478,
+          "FWD": 0.482
+        },
+        "mkt_ret_24h_med": {
+          "IS": 0.453,
+          "OOS": 0.476,
+          "FWD": 0.501
+        },
+        "alt_btc_ret_72h_med": {
+          "IS": 0.496,
+          "OOS": 0.47,
+          "FWD": 0.463
+        },
+        "mkt_fr_med_bps": {
+          "IS": 0.494,
+          "OOS": 0.501,
+          "FWD": 0.498
+        },
+        "mkt_fr_spread_bps": {
+          "IS": 0.517,
+          "OOS": 0.523,
+          "FWD": 0.494
+        }
+      },
+      "H72": {
+        "ret_12h": {
+          "IS": 0.505,
+          "OOS": 0.476,
+          "FWD": 0.477
+        },
+        "ret_24h": {
+          "IS": 0.503,
+          "OOS": 0.463,
+          "FWD": 0.471
+        },
+        "ret_72h": {
+          "IS": 0.519,
+          "OOS": 0.46,
+          "FWD": 0.479
+        },
+        "ret_168h": {
+          "IS": 0.487,
+          "OOS": 0.476,
+          "FWD": 0.51
+        },
+        "dist_ema55": {
+          "IS": 0.508,
+          "OOS": 0.468,
+          "FWD": 0.487
+        },
+        "dist_ema200": {
+          "IS": 0.504,
+          "OOS": 0.479,
+          "FWD": 0.488
+        },
+        "rsi14_norm": {
+          "IS": 0.516,
+          "OOS": 0.459,
+          "FWD": 0.479
+        },
+        "atr14_pct": {
+          "IS": 0.534,
+          "OOS": 0.523,
+          "FWD": 0.515
+        },
+        "rvol20_log": {
+          "IS": 0.508,
+          "OOS": 0.531,
+          "FWD": 0.481
+        },
+        "poc_pos": {
+          "IS": 0.496,
+          "OOS": 0.46,
+          "FWD": 0.5
+        },
+        "fr_last_bps": {
+          "IS": 0.468,
+          "OOS": 0.504,
+          "FWD": 0.468
+        },
+        "fr_7d_z": {
+          "IS": 0.465,
+          "OOS": 0.512,
+          "FWD": 0.484
+        },
+        "mkt_breadth_ema55": {
+          "IS": 0.489,
+          "OOS": 0.488,
+          "FWD": 0.49
+        },
+        "mkt_breadth_ema21": {
+          "IS": 0.497,
+          "OOS": 0.477,
+          "FWD": 0.462
+        },
+        "mkt_ret_24h_med": {
+          "IS": 0.498,
+          "OOS": 0.463,
+          "FWD": 0.46
+        },
+        "alt_btc_ret_72h_med": {
+          "IS": 0.491,
+          "OOS": 0.496,
+          "FWD": 0.461
+        },
+        "mkt_fr_med_bps": {
+          "IS": 0.489,
+          "OOS": 0.486,
+          "FWD": 0.47
+        },
+        "mkt_fr_spread_bps": {
+          "IS": 0.536,
+          "OOS": 0.537,
+          "FWD": 0.532
+        }
+      },
+      "H168": {
+        "ret_12h": {
+          "IS": 0.498,
+          "OOS": 0.481,
+          "FWD": 0.505
+        },
+        "ret_24h": {
+          "IS": 0.493,
+          "OOS": 0.483,
+          "FWD": 0.498
+        },
+        "ret_72h": {
+          "IS": 0.48,
+          "OOS": 0.488,
+          "FWD": 0.508
+        },
+        "ret_168h": {
+          "IS": 0.454,
+          "OOS": 0.49,
+          "FWD": 0.528
+        },
+        "dist_ema55": {
+          "IS": 0.484,
+          "OOS": 0.487,
+          "FWD": 0.537
+        },
+        "dist_ema200": {
+          "IS": 0.489,
+          "OOS": 0.494,
+          "FWD": 0.521
+        },
+        "rsi14_norm": {
+          "IS": 0.49,
+          "OOS": 0.479,
+          "FWD": 0.517
+        },
+        "atr14_pct": {
+          "IS": 0.511,
+          "OOS": 0.528,
+          "FWD": 0.53
+        },
+        "rvol20_log": {
+          "IS": 0.526,
+          "OOS": 0.503,
+          "FWD": 0.5
+        },
+        "poc_pos": {
+          "IS": 0.458,
+          "OOS": 0.451,
+          "FWD": 0.538
+        },
+        "fr_last_bps": {
+          "IS": 0.487,
+          "OOS": 0.498,
+          "FWD": 0.468
+        },
+        "fr_7d_z": {
+          "IS": 0.475,
+          "OOS": 0.499,
+          "FWD": 0.473
+        },
+        "mkt_breadth_ema55": {
+          "IS": 0.481,
+          "OOS": 0.508,
+          "FWD": 0.536
+        },
+        "mkt_breadth_ema21": {
+          "IS": 0.483,
+          "OOS": 0.515,
+          "FWD": 0.504
+        },
+        "mkt_ret_24h_med": {
+          "IS": 0.494,
+          "OOS": 0.495,
+          "FWD": 0.492
+        },
+        "alt_btc_ret_72h_med": {
+          "IS": 0.478,
+          "OOS": 0.536,
+          "FWD": 0.498
+        },
+        "mkt_fr_med_bps": {
+          "IS": 0.485,
+          "OOS": 0.515,
+          "FWD": 0.491
+        },
+        "mkt_fr_spread_bps": {
+          "IS": 0.549,
+          "OOS": 0.545,
+          "FWD": 0.537
+        }
+      }
+    }
+  }
+}

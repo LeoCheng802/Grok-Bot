@@ -1,0 +1,20 @@
+{
+  "h37_btc_prob_phase1_predictions.csv": {
+    "byte_identical": true,
+    "sha256_rerun": "5e2c92dc057d5bd2d8ff553279cfecf029bddb69850d07925e5ff60ba8f25459"
+  },
+  "h37_btc_prob_phase1_results.json": {
+    "identical_except_generated_utc": true,
+    "sha256_rerun": "4e6f71020ba685cacf1de95be6772b9471939292db89ea976ac3254e11c1e655",
+    "sha256_submitted": "681637b9a0274577aa6d50df1051de43413fc94de27d8f0453ae1fd3504cef24"
+  },
+  "h37b_btc_prob_phase1b_predictions.csv": {
+    "byte_identical": true,
+    "sha256_rerun": "2aa8e1f7816ac38ce6d7285a578b1322839f2cbe4c32d6ec46850ccb6eb012d2"
+  },
+  "h37b_btc_prob_phase1b_results.json": {
+    "identical_except_generated_utc": true,
+    "sha256_rerun": "a39d00ab666172280cb77d48ac0215fb9ff2488baea10328f61df82674611ab8",
+    "sha256_submitted": "7c95816a3136e9ec0d26a1723ddd49ad2e254fce98391e35ecbd2307e47c8b29"
+  }
+}
