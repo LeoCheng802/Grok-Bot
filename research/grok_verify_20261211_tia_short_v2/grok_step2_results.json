@@ -1,0 +1,579 @@
+{
+ "gemini_engine": {
+  "V2_B": {
+   "splits": {
+    "IS": {
+     "n": 1198,
+     "wr_2x": 48.25,
+     "net_1x": 9091.78,
+     "net_2x": 6163.78,
+     "gross": 10870.16,
+     "fund": 1149.62,
+     "exp_2x": 5.15
+    },
+    "OOS": {
+     "n": 1031,
+     "wr_2x": 46.46,
+     "net_1x": 1033.6,
+     "net_2x": -1530.8,
+     "gross": 3280.5,
+     "fund": 317.5,
+     "exp_2x": -1.48
+    },
+    "FWD": {
+     "n": 1439,
+     "wr_2x": 50.59,
+     "net_1x": 20733.75,
+     "net_2x": 17298.15,
+     "gross": 24717.19,
+     "fund": -547.84,
+     "exp_2x": 12.02
+    },
+    "ALL": {
+     "n": 3668,
+     "wr_2x": 48.66,
+     "net_1x": 30859.13,
+     "net_2x": 21931.13,
+     "gross": 38867.86,
+     "fund": 919.27,
+     "exp_2x": 5.98
+    }
+   },
+   "mdd_1x_30m": 9170.05,
+   "mdd_2x_30m": 9976.63,
+   "mdd_2x_r": 66.5,
+   "mdd_dur_d": 470
+  },
+  "B0_ADV5M": {
+   "splits": {
+    "IS": {
+     "n": 677,
+     "wr_2x": 50.22,
+     "net_1x": 8850.32,
+     "net_2x": 7226.72,
+     "gross": 10480.16,
+     "fund": -6.24,
+     "exp_2x": 10.67
+    },
+    "OOS": {
+     "n": 615,
+     "wr_2x": 41.46,
+     "net_1x": -9830.08,
+     "net_2x": -11432.08,
+     "gross": -7971.92,
+     "fund": -256.16,
+     "exp_2x": -18.59
+    },
+    "FWD": {
+     "n": 1258,
+     "wr_2x": 53.5,
+     "net_1x": 28561.29,
+     "net_2x": 25650.09,
+     "gross": 34215.14,
+     "fund": -2742.65,
+     "exp_2x": 20.39
+    },
+    "ALL": {
+     "n": 2550,
+     "wr_2x": 49.73,
+     "net_1x": 27581.54,
+     "net_2x": 21444.74,
+     "gross": 36723.39,
+     "fund": -3005.05,
+     "exp_2x": 8.41
+    }
+   },
+   "mdd_1x_30m": 14227.62,
+   "mdd_2x_30m": 14896.02,
+   "mdd_2x_r": 99.3,
+   "mdd_dur_d": 545
+  },
+  "n_sig_v2b": 20826,
+  "n_sig_b0": 15353
+ },
+ "indep_replay": {
+  "n_gemini": 3668,
+  "n_indep": 3668,
+  "same_trade_keys": true,
+  "max_abs_net2x_diff": 0.0,
+  "splits_indep": {
+   "IS": {
+    "n": 1198,
+    "net_1x": 9091.78,
+    "net_2x": 6163.78,
+    "fund": 1149.62,
+    "gross": 10870.16
+   },
+   "OOS": {
+    "n": 1031,
+    "net_1x": 1033.6,
+    "net_2x": -1530.8,
+    "fund": 317.5,
+    "gross": 3280.5
+   },
+   "FWD": {
+    "n": 1439,
+    "net_1x": 20733.75,
+    "net_2x": 17298.15,
+    "fund": -547.84,
+    "gross": 24717.19
+   },
+   "ALL": {
+    "n": 3668,
+    "net_1x": 30859.13,
+    "net_2x": 21931.13,
+    "fund": 919.27,
+    "gross": 38867.86
+   }
+  },
+  "mdd2x_gemini_rule": 9976.63,
+  "mdd2x_carry_forward": 9976.63,
+  "open_at_end": [
+   {
+    "symbol": "TRX-USDT-SWAP",
+    "fill_ts": 1794758400000,
+    "fill_px": 0.3046,
+    "last_close": 0.30329,
+    "unreal": 12.902166776099586
+   },
+   {
+    "symbol": "AAVE-USDT-SWAP",
+    "fill_ts": 1795539600000,
+    "fill_px": 94.2,
+    "last_close": 95.94,
+    "unreal": -55.41401273885334
+   },
+   {
+    "symbol": "ASTER-USDT-SWAP",
+    "fill_ts": 1795618800000,
+    "fill_px": 0.4849,
+    "last_close": 0.4983,
+    "unreal": -82.9036914827801
+   },
+   {
+    "symbol": "BEAT-USDT-SWAP",
+    "fill_ts": 1795633200000,
+    "fill_px": 0.06401,
+    "last_close": 0.06344,
+    "unreal": 26.71457584752387
+   }
+  ]
+ },
+ "fill_realism": {
+  "n": 3668,
+  "fill_on_signal_bar": 952,
+  "sl_fill_bar": 30,
+  "sl_fill_bar_net2x": -4739.68,
+  "touch_le_1bp": 192,
+  "touch_le_1bp_net2x": 7449.09,
+  "touch_le_5bp": 434,
+  "touch_le_5bp_net2x": 18205.65,
+  "sl_gap_open_count": 1,
+  "sl_gap_extra_loss_u": 0.41,
+  "tp_gap_count": 3,
+  "exit_reasons": {
+   "sl": 1850,
+   "tp": 1782,
+   "sl_fill_bar": 30,
+   "time_stop": 6
+  },
+  "fill_bar_gap_above_lim": 1
+ },
+ "fill_stress": {
+  "through_5bp": {
+   "splits": {
+    "IS": {
+     "n": 1181,
+     "net_1x": 5383.66,
+     "net_2x": 2471.26,
+     "fund": 1145.9,
+     "gross": 7150.16
+    },
+    "OOS": {
+     "n": 1019,
+     "net_1x": -127.69,
+     "net_2x": -2670.49,
+     "fund": 304.61,
+     "gross": 2110.5
+    },
+    "FWD": {
+     "n": 1408,
+     "net_1x": 18178.99,
+     "net_2x": 14802.19,
+     "fund": -554.36,
+     "gross": 22110.15
+    },
+    "ALL": {
+     "n": 3608,
+     "net_1x": 23434.96,
+     "net_2x": 14602.96,
+     "fund": 896.14,
+     "gross": 31370.82
+    }
+   },
+   "mdd2x_carry": 11214.86
+  },
+  "sl_gap_open": {
+   "splits": {
+    "IS": {
+     "n": 1198,
+     "net_1x": 9091.78,
+     "net_2x": 6163.78,
+     "fund": 1149.62,
+     "gross": 10870.16
+    },
+    "OOS": {
+     "n": 1031,
+     "net_1x": 1033.6,
+     "net_2x": -1530.8,
+     "fund": 317.5,
+     "gross": 3280.5
+    },
+    "FWD": {
+     "n": 1439,
+     "net_1x": 20733.33,
+     "net_2x": 17297.73,
+     "fund": -547.84,
+     "gross": 24716.77
+    },
+    "ALL": {
+     "n": 3668,
+     "net_1x": 30858.72,
+     "net_2x": 21930.72,
+     "fund": 919.27,
+     "gross": 38867.44
+    }
+   },
+   "mdd2x_carry": 9976.63
+  },
+  "through_5bp_and_gap": {
+   "splits": {
+    "IS": {
+     "n": 1181,
+     "net_1x": 5383.66,
+     "net_2x": 2471.26,
+     "fund": 1145.9,
+     "gross": 7150.16
+    },
+    "OOS": {
+     "n": 1019,
+     "net_1x": -127.69,
+     "net_2x": -2670.49,
+     "fund": 304.61,
+     "gross": 2110.5
+    },
+    "FWD": {
+     "n": 1408,
+     "net_1x": 18178.58,
+     "net_2x": 14801.78,
+     "fund": -554.36,
+     "gross": 22109.74
+    },
+    "ALL": {
+     "n": 3608,
+     "net_1x": 23434.55,
+     "net_2x": 14602.55,
+     "fund": 896.14,
+     "gross": 31370.41
+    }
+   },
+   "mdd2x_carry": 11214.86
+  }
+ },
+ "monthly": {
+  "n_months_v2b": 47,
+  "t_v2b_vs_0": 1.288,
+  "mean_v2b": 466.62,
+  "pos_months": 25,
+  "neg_months": 22,
+  "t_v2b_minus_b0": 0.048,
+  "n_months_union": 47,
+  "mean_diff": 10.35,
+  "better": 23,
+  "worse": 24,
+  "gemini_fn": {
+   "n_months": 47,
+   "mean_diff_u": 10.35,
+   "std_u": 1486.43,
+   "t_stat": 0.048,
+   "months_better": 23,
+   "months_worse": 24
+  },
+  "t_vs_0_IS": 0.659,
+  "t_vs_0_OOS": -0.186,
+  "t_vs_0_FWD": 1.493
+ },
+ "concentration": {
+  "FWD": {
+   "total": 17298.15,
+   "n": 1439,
+   "n_months": 14,
+   "n_coins": 232,
+   "top5_months": [
+    [
+     "2026-11",
+     5181.64
+    ],
+    [
+     "2025-11",
+     5098.69
+    ],
+    [
+     "2025-10",
+     4713.37
+    ],
+    [
+     "2026-02",
+     3092.13
+    ],
+    [
+     "2026-10",
+     2756.97
+    ]
+   ],
+   "worst3_months": [
+    [
+     "2026-09",
+     -2336.77
+    ],
+    [
+     "2026-07",
+     -2344.12
+    ],
+    [
+     "2026-04",
+     -5180.71
+    ]
+   ],
+   "top5_coins": [
+    [
+     "BCH-USDT-SWAP",
+     1281.68
+    ],
+    [
+     "USELESS-USDT-SWAP",
+     1176.94
+    ],
+    [
+     "OKB-USDT-SWAP",
+     1170.29
+    ],
+    [
+     "HBAR-USDT-SWAP",
+     1126.33
+    ],
+    [
+     "BERA-USDT-SWAP",
+     1062.79
+    ]
+   ],
+   "worst3_coins": [
+    [
+     "LIT-USDT-SWAP",
+     -971.55
+    ],
+    [
+     "RAVE-USDT-SWAP",
+     -1006.12
+    ],
+    [
+     "JUP-USDT-SWAP",
+     -1080.17
+    ]
+   ],
+   "ex_top1_month": 12116.5,
+   "ex_top3_months": 2304.45,
+   "ex_top1_coin": 16016.46,
+   "ex_top5_coins": 11480.11,
+   "ex_top10_coins": 6547.72,
+   "pos_months": 10
+  },
+  "ALL": {
+   "total": 21931.13,
+   "n": 3668,
+   "n_months": 47,
+   "n_coins": 267,
+   "top5_months": [
+    [
+     "2026-11",
+     5181.64
+    ],
+    [
+     "2025-11",
+     5098.69
+    ],
+    [
+     "2025-10",
+     4713.37
+    ],
+    [
+     "2025-02",
+     4220.06
+    ],
+    [
+     "2024-06",
+     4181.74
+    ]
+   ],
+   "worst3_months": [
+    [
+     "2024-02",
+     -2682.66
+    ],
+    [
+     "2024-12",
+     -3847.6
+    ],
+    [
+     "2026-04",
+     -5180.71
+    ]
+   ],
+   "top5_coins": [
+    [
+     "BIO-USDT-SWAP",
+     2013.69
+    ],
+    [
+     "CORE-USDT-SWAP",
+     1947.24
+    ],
+    [
+     "S-USDT-SWAP",
+     1606.23
+    ],
+    [
+     "BERA-USDT-SWAP",
+     1600.94
+    ],
+    [
+     "POL-USDT-SWAP",
+     1520.0
+    ]
+   ],
+   "worst3_coins": [
+    [
+     "GRASS-USDT-SWAP",
+     -1416.81
+    ],
+    [
+     "NEAR-USDT-SWAP",
+     -1528.41
+    ],
+    [
+     "AAVE-USDT-SWAP",
+     -1701.9
+    ]
+   ],
+   "ex_top1_month": 16749.49,
+   "ex_top3_months": 6937.43,
+   "ex_top1_coin": 19917.44,
+   "ex_top5_coins": 13243.02,
+   "ex_top10_coins": 6100.3,
+   "pos_months": 25
+  },
+  "FWD_by_month": {
+   "2025-10": 4713.37,
+   "2025-11": 5098.69,
+   "2025-12": 912.87,
+   "2026-01": 1358.14,
+   "2026-02": 3092.13,
+   "2026-03": -1373.55,
+   "2026-04": -5180.71,
+   "2026-05": 2558.04,
+   "2026-06": 2036.62,
+   "2026-07": -2344.12,
+   "2026-08": 824.84,
+   "2026-09": -2336.77,
+   "2026-10": 2756.97,
+   "2026-11": 5181.64
+  }
+ },
+ "by_btc_regime": {
+  "RANGE": [
+   2500,
+   19372.02
+  ],
+  "TREND_DOWN": [
+   1168,
+   2559.11
+  ]
+ },
+ "lookahead_trunc": [
+  {
+   "T_utc": "2024-09-01T00:00:00+00:00",
+   "n_sig_full_beforeT": 5303,
+   "n_sig_trunc": 5299,
+   "only_in_full": 4,
+   "only_in_trunc": 0,
+   "only_in_full_examples": [
+    [
+     "BOME-USDT-SWAP",
+     1724803200000,
+     0.006837
+    ],
+    [
+     "BOME-USDT-SWAP",
+     1724832000000,
+     0.006311
+    ],
+    [
+     "ONDO-USDT-SWAP",
+     1725033600000,
+     0.6407
+    ],
+    [
+     "RENDER-USDT-SWAP",
+     1724961600000,
+     5.34
+    ]
+   ],
+   "btc_regime_diff_beforeT": 0,
+   "symbols_full": 279,
+   "symbols_trunc": 120,
+   "closed_before_T_full": 1187,
+   "closed_before_T_trunc": 1187,
+   "closed_identical": false
+  },
+  {
+   "T_utc": "2025-10-01T00:00:00+00:00",
+   "n_sig_full_beforeT": 12851,
+   "n_sig_trunc": 12839,
+   "only_in_full": 12,
+   "only_in_trunc": 0,
+   "only_in_full_examples": [
+    [
+     "BARD-USDT-SWAP",
+     1759147200000,
+     0.9401
+    ],
+    [
+     "BARD-USDT-SWAP",
+     1759161600000,
+     0.9094
+    ],
+    [
+     "ENA-USDT-SWAP",
+     1759219200000,
+     0.5553
+    ],
+    [
+     "LINEA-USDT-SWAP",
+     1758787200000,
+     0.02659
+    ],
+    [
+     "LINEA-USDT-SWAP",
+     1759204800000,
+     0.02633
+    ]
+   ],
+   "btc_regime_diff_beforeT": 0,
+   "symbols_full": 279,
+   "symbols_trunc": 180,
+   "closed_before_T_full": 2221,
+   "closed_before_T_trunc": 2223,
+   "closed_identical": false
+  }
+ ]
+}

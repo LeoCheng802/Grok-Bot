@@ -1,0 +1,23 @@
+Loaded 279 symbols + BTC 30m POC context (10846 4H bars) in 6.0s
+
+OPT01-Short-v2 (50k/150U Strict) |  Sigs  Trd |   IS 2x  OOS 2x  FWD 2x |   ALL 1x   ALL 2x |    Gross   Fund |   MDD2x     R Dur
+--------------------------------------------------------------------------------------------------------------------------------
+B0_STRICT_50k            | 25124 2762 |    2220   -9828   18466 |    17595    10858 |    27121  -2789 |   13045  87.0 829
+B0_ADV5M_STRICT          | 15353 2550 |    7227  -11432   25650 |    27582    21445 |    36723  -3005 |   14896  99.3 545
+V2_A_ADV5M_FUND          | 13838 2364 |    8504   -8903   18773 |    24092    18375 |    30231   -423 |   13583  90.6 505
+V2_B_ADV5M_FUND_POC      | 20826 3668 |    6164   -1531   17298 |    30859    21931 |    38868    919 |    9977  66.5 470
+V2_C_ADV5M_FUND_DUAL     | 14918 2601 |    8840   -9649   16396 |    21912    15587 |    28341   -104 |   15576 103.8 548
+V2_D_ADV5M_FUND_DUALP    | 14808 2564 |    8444  -11964   15616 |    18356    12097 |    24651    -36 |   15576 103.8 553
+V2_A_RVOL_1.05           |  9168 1752 |    9745   -8339   16180 |    21800    17586 |    25900    115 |   10501  70.0 468
+V2_A_RVOL_1.10           |  8761 1705 |    8995   -9158   16772 |    20715    16609 |    24700    120 |   11293  75.3 555
+V2_A_RVOL_1.15           |  8343 1649 |    8132   -8817   16196 |    19484    15511 |    23304    153 |   11538  76.9 567
+V2_A_RVOL_1.20           |  7915 1596 |    6473   -8511   16918 |    18728    14881 |    22410    166 |   11477  76.5 549
+V2_A_RVOL_1.25           |  7517 1536 |    5100   -8924   13660 |    13570     9836 |    17084    220 |   11444  76.3 667
+Monthly t-test (V2_A_ADV5M_FUND vs B0_ADV5M_STRICT): {'n_months': 41, 'mean_diff_u': -74.87, 'std_u': 594.16, 't_stat': -0.807, 'months_better': 16, 'months_worse': 23}
+Monthly t-test (V2_B_ADV5M_FUND_POC vs B0_ADV5M_STRICT): {'n_months': 47, 'mean_diff_u': 10.35, 'std_u': 1486.43, 't_stat': 0.048, 'months_better': 23, 'months_worse': 24}
+Monthly t-test (V2_C_ADV5M_FUND_DUAL vs B0_ADV5M_STRICT): {'n_months': 46, 'mean_diff_u': -127.35, 'std_u': 967.86, 't_stat': -0.892, 'months_better': 19, 'months_worse': 25}
+Monthly t-test (V2_D_ADV5M_FUND_DUALP vs B0_ADV5M_STRICT): {'n_months': 46, 'mean_diff_u': -203.22, 'std_u': 936.71, 't_stat': -1.471, 'months_better': 19, 'months_worse': 25}
+
+30-seed Random Control (V2_B_ADV5M_FUND_POC): {'candidate': 'V2_B_ADV5M_FUND_POC', 'pool': 'B0_ADV5M_STRICT', 'pool_n_sigs': 15353, 'sample_k_sigs': 15353, 'n_iter': 30, 'min': 21444.74, 'median': 21444.74, 'p95': 21444.74, 'max': 21444.74, 'candidate_net_2x': 21931.13, 'percentile': 100.0}
+Saved results to <HERE>/runroot/artifacts/file_generation/ttl=63d/output/tia_research/R4_short_v2/r4_short_v2_results.json
+runtime_s 204.5

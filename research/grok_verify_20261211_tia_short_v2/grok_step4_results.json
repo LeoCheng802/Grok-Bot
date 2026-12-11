@@ -1,0 +1,78 @@
+{
+ "n_sig": 20826,
+ "n_sig_noncausal_universe": 1749,
+ "trades_from_noncausal_sigs_in_original": 473,
+ "their_net2x": 5786.0,
+ "causal_universe_rerun": {
+  "splits": {
+   "IS": {
+    "n": 1157,
+    "wr_2x": 47.8,
+    "net_1x": 7057.29,
+    "net_2x": 4216.89,
+    "gross": 8770.16,
+    "fund": 1127.53,
+    "exp_2x": 3.64
+   },
+   "OOS": {
+    "n": 961,
+    "wr_2x": 45.99,
+    "net_1x": -570.61,
+    "net_2x": -2971.81,
+    "gross": 1570.5,
+    "fund": 260.09,
+    "exp_2x": -3.09
+   },
+   "FWD": {
+    "n": 1304,
+    "wr_2x": 51.15,
+    "net_1x": 21292.36,
+    "net_2x": 18196.36,
+    "gross": 24867.71,
+    "fund": -479.35,
+    "exp_2x": 13.95
+   },
+   "ALL": {
+    "n": 3422,
+    "wr_2x": 48.57,
+    "net_1x": 27779.05,
+    "net_2x": 19441.45,
+    "gross": 35208.38,
+    "fund": 908.27,
+    "exp_2x": 5.68
+   }
+  },
+  "mdd_2x_30m": 11000.39,
+  "mdd_dur_d": 512
+ },
+ "lookahead_trunc_causal_universe": [
+  {
+   "T_utc": "2024-09-01T00:00:00+00:00",
+   "n_sig_full_beforeT": 4991,
+   "n_sig_trunc": 4991,
+   "only_in_full": 0,
+   "only_in_trunc": 0,
+   "only_in_full_examples": [],
+   "btc_regime_diff_beforeT": 0,
+   "symbols_full": 279,
+   "symbols_trunc": 120,
+   "closed_before_T_full": 1146,
+   "closed_before_T_trunc": 1146,
+   "closed_identical": true
+  },
+  {
+   "T_utc": "2025-10-01T00:00:00+00:00",
+   "n_sig_full_beforeT": 11892,
+   "n_sig_trunc": 11892,
+   "only_in_full": 0,
+   "only_in_trunc": 0,
+   "only_in_full_examples": [],
+   "btc_regime_diff_beforeT": 0,
+   "symbols_full": 279,
+   "symbols_trunc": 180,
+   "closed_before_T_full": 2111,
+   "closed_before_T_trunc": 2111,
+   "closed_identical": true
+  }
+ ]
+}

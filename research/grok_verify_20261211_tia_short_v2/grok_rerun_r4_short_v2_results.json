@@ -1,0 +1,788 @@
+{
+  "experiments": {
+    "B0_STRICT_50k": {
+      "config": {
+        "name": "B0_STRICT_50k",
+        "min_adv7": 1000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": false,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 25124,
+      "splits": {
+        "IS": {
+          "n": 708,
+          "wr_2x": 47.88,
+          "net_1x": 3955.6,
+          "net_2x": 2220.4,
+          "gross": 5670.0,
+          "fund": 20.8,
+          "exp_2x": 3.14
+        },
+        "OOS": {
+          "n": 636,
+          "wr_2x": 42.45,
+          "net_1x": -8186.78,
+          "net_2x": -9828.38,
+          "gross": -6300.0,
+          "fund": -245.18,
+          "exp_2x": -15.45
+        },
+        "FWD": {
+          "n": 1418,
+          "wr_2x": 51.2,
+          "net_1x": 21826.3,
+          "net_2x": 18466.3,
+          "gross": 27751.04,
+          "fund": -2564.74,
+          "exp_2x": 13.02
+        },
+        "ALL": {
+          "n": 2762,
+          "wr_2x": 48.33,
+          "net_1x": 17595.13,
+          "net_2x": 10858.33,
+          "gross": 27121.04,
+          "fund": -2789.11,
+          "exp_2x": 3.93
+        }
+      },
+      "mdd_1x_30m": 11758.45,
+      "mdd_2x_30m": 13045.1,
+      "mdd_2x_r": 87.0,
+      "mdd_dur_d": 829,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1887.89
+        },
+        "days_exceeding_600_loss_2x": 91,
+        "all_stop_ge2_count": 162,
+        "worst_all_stop_ge2": [
+          -1887.886504995223,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "B0_ADV5M_STRICT": {
+      "config": {
+        "name": "B0_ADV5M_STRICT",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": false,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 15353,
+      "splits": {
+        "IS": {
+          "n": 677,
+          "wr_2x": 50.22,
+          "net_1x": 8850.32,
+          "net_2x": 7226.72,
+          "gross": 10480.16,
+          "fund": -6.24,
+          "exp_2x": 10.67
+        },
+        "OOS": {
+          "n": 615,
+          "wr_2x": 41.46,
+          "net_1x": -9830.08,
+          "net_2x": -11432.08,
+          "gross": -7971.92,
+          "fund": -256.16,
+          "exp_2x": -18.59
+        },
+        "FWD": {
+          "n": 1258,
+          "wr_2x": 53.5,
+          "net_1x": 28561.29,
+          "net_2x": 25650.09,
+          "gross": 34215.14,
+          "fund": -2742.65,
+          "exp_2x": 20.39
+        },
+        "ALL": {
+          "n": 2550,
+          "wr_2x": 49.73,
+          "net_1x": 27581.54,
+          "net_2x": 21444.74,
+          "gross": 36723.39,
+          "fund": -3005.05,
+          "exp_2x": 8.41
+        }
+      },
+      "mdd_1x_30m": 14227.62,
+      "mdd_2x_30m": 14896.02,
+      "mdd_2x_r": 99.3,
+      "mdd_dur_d": 545,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1887.89
+        },
+        "days_exceeding_600_loss_2x": 72,
+        "all_stop_ge2_count": 136,
+        "worst_all_stop_ge2": [
+          -1887.886504995223,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_ADV5M_FUND": {
+      "config": {
+        "name": "V2_A_ADV5M_FUND",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 13838,
+      "splits": {
+        "IS": {
+          "n": 623,
+          "wr_2x": 51.04,
+          "net_1x": 9986.46,
+          "net_2x": 8504.46,
+          "gross": 11320.16,
+          "fund": 148.3,
+          "exp_2x": 13.65
+        },
+        "OOS": {
+          "n": 582,
+          "wr_2x": 42.44,
+          "net_1x": -7398.09,
+          "net_2x": -8902.89,
+          "gross": -5929.5,
+          "fund": 36.2,
+          "exp_2x": -15.3
+        },
+        "FWD": {
+          "n": 1159,
+          "wr_2x": 51.94,
+          "net_1x": 21503.3,
+          "net_2x": 18773.3,
+          "gross": 24840.64,
+          "fund": -607.34,
+          "exp_2x": 16.2
+        },
+        "ALL": {
+          "n": 2364,
+          "wr_2x": 49.37,
+          "net_1x": 24091.67,
+          "net_2x": 18374.87,
+          "gross": 30231.31,
+          "fund": -422.84,
+          "exp_2x": 7.77
+        }
+      },
+      "mdd_1x_30m": 12951.54,
+      "mdd_2x_30m": 13582.74,
+      "mdd_2x_r": 90.6,
+      "mdd_dur_d": 505,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1887.89
+        },
+        "days_exceeding_600_loss_2x": 80,
+        "all_stop_ge2_count": 133,
+        "worst_all_stop_ge2": [
+          -1887.886504995223,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_B_ADV5M_FUND_POC": {
+      "config": {
+        "name": "V2_B_ADV5M_FUND_POC",
+        "min_adv7": 5000000.0,
+        "btc_mode": "POC_NOT_UP",
+        "fund_veto": true,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 20826,
+      "splits": {
+        "IS": {
+          "n": 1198,
+          "wr_2x": 48.25,
+          "net_1x": 9091.78,
+          "net_2x": 6163.78,
+          "gross": 10870.16,
+          "fund": 1149.62,
+          "exp_2x": 5.15
+        },
+        "OOS": {
+          "n": 1031,
+          "wr_2x": 46.46,
+          "net_1x": 1033.6,
+          "net_2x": -1530.8,
+          "gross": 3280.5,
+          "fund": 317.5,
+          "exp_2x": -1.48
+        },
+        "FWD": {
+          "n": 1439,
+          "wr_2x": 50.59,
+          "net_1x": 20733.75,
+          "net_2x": 17298.15,
+          "gross": 24717.19,
+          "fund": -547.84,
+          "exp_2x": 12.02
+        },
+        "ALL": {
+          "n": 3668,
+          "wr_2x": 48.66,
+          "net_1x": 30859.13,
+          "net_2x": 21931.13,
+          "gross": 38867.86,
+          "fund": 919.27,
+          "exp_2x": 5.98
+        }
+      },
+      "mdd_1x_30m": 9170.05,
+      "mdd_2x_30m": 9976.63,
+      "mdd_2x_r": 66.5,
+      "mdd_dur_d": 470,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2023-07-13",
+          "net_2x": -1718.67
+        },
+        "days_exceeding_600_loss_2x": 115,
+        "all_stop_ge2_count": 222,
+        "worst_all_stop_ge2": [
+          -1730.686504995223,
+          11,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_C_ADV5M_FUND_DUAL": {
+      "config": {
+        "name": "V2_C_ADV5M_FUND_DUAL",
+        "min_adv7": 5000000.0,
+        "btc_mode": "DUAL",
+        "fund_veto": true,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 14918,
+      "splits": {
+        "IS": {
+          "n": 729,
+          "wr_2x": 50.48,
+          "net_1x": 10583.25,
+          "net_2x": 8839.65,
+          "gross": 11920.16,
+          "fund": 406.68,
+          "exp_2x": 12.13
+        },
+        "OOS": {
+          "n": 653,
+          "wr_2x": 42.57,
+          "net_1x": -7963.34,
+          "net_2x": -9649.34,
+          "gross": -6349.5,
+          "fund": 72.16,
+          "exp_2x": -14.78
+        },
+        "FWD": {
+          "n": 1219,
+          "wr_2x": 51.11,
+          "net_1x": 19291.82,
+          "net_2x": 16396.22,
+          "gross": 22770.64,
+          "fund": -583.22,
+          "exp_2x": 13.45
+        },
+        "ALL": {
+          "n": 2601,
+          "wr_2x": 48.79,
+          "net_1x": 21911.73,
+          "net_2x": 15586.53,
+          "gross": 28341.31,
+          "fund": -104.38,
+          "exp_2x": 5.99
+        }
+      },
+      "mdd_1x_30m": 14843.23,
+      "mdd_2x_30m": 15576.43,
+      "mdd_2x_r": 103.8,
+      "mdd_dur_d": 548,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1887.89
+        },
+        "days_exceeding_600_loss_2x": 90,
+        "all_stop_ge2_count": 149,
+        "worst_all_stop_ge2": [
+          -1887.886504995223,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_D_ADV5M_FUND_DUALP": {
+      "config": {
+        "name": "V2_D_ADV5M_FUND_DUALP",
+        "min_adv7": 5000000.0,
+        "btc_mode": "DUAL_OR_POC_NOT_UP",
+        "fund_veto": true,
+        "rvol_min": 0.0,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 14808,
+      "splits": {
+        "IS": {
+          "n": 723,
+          "wr_2x": 50.35,
+          "net_1x": 10176.04,
+          "net_2x": 8444.44,
+          "gross": 11500.16,
+          "fund": 407.48,
+          "exp_2x": 11.68
+        },
+        "OOS": {
+          "n": 638,
+          "wr_2x": 41.38,
+          "net_1x": -10298.43,
+          "net_2x": -11964.03,
+          "gross": -8719.5,
+          "fund": 86.67,
+          "exp_2x": -18.75
+        },
+        "FWD": {
+          "n": 1203,
+          "wr_2x": 50.96,
+          "net_1x": 18478.42,
+          "net_2x": 15616.42,
+          "gross": 21870.64,
+          "fund": -530.22,
+          "exp_2x": 12.98
+        },
+        "ALL": {
+          "n": 2564,
+          "wr_2x": 48.4,
+          "net_1x": 18356.04,
+          "net_2x": 12096.84,
+          "gross": 24651.31,
+          "fund": -36.07,
+          "exp_2x": 4.72
+        }
+      },
+      "mdd_1x_30m": 14843.23,
+      "mdd_2x_30m": 15576.43,
+      "mdd_2x_r": 103.8,
+      "mdd_dur_d": 553,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1887.89
+        },
+        "days_exceeding_600_loss_2x": 90,
+        "all_stop_ge2_count": 146,
+        "worst_all_stop_ge2": [
+          -1887.886504995223,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_RVOL_1.05": {
+      "config": {
+        "name": "V2_A_RVOL_1.05",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 1.05,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 9168,
+      "splits": {
+        "IS": {
+          "n": 474,
+          "wr_2x": 53.16,
+          "net_1x": 10848.86,
+          "net_2x": 9744.86,
+          "gross": 11890.16,
+          "fund": 62.69,
+          "exp_2x": 20.56
+        },
+        "OOS": {
+          "n": 472,
+          "wr_2x": 41.53,
+          "net_1x": -7110.31,
+          "net_2x": -8339.11,
+          "gross": -5973.76,
+          "fund": 92.25,
+          "exp_2x": -17.67
+        },
+        "FWD": {
+          "n": 806,
+          "wr_2x": 53.1,
+          "net_1x": 18061.9,
+          "net_2x": 16180.3,
+          "gross": 19983.36,
+          "fund": -39.87,
+          "exp_2x": 20.07
+        },
+        "ALL": {
+          "n": 1752,
+          "wr_2x": 50.0,
+          "net_1x": 21800.44,
+          "net_2x": 17586.04,
+          "gross": 25899.77,
+          "fund": 115.07,
+          "exp_2x": 10.04
+        }
+      },
+      "mdd_1x_30m": 9835.84,
+      "mdd_2x_30m": 10500.71,
+      "mdd_2x_r": 70.0,
+      "mdd_dur_d": 468,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1730.42
+        },
+        "days_exceeding_600_loss_2x": 56,
+        "all_stop_ge2_count": 87,
+        "worst_all_stop_ge2": [
+          -1887.8559464993737,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_RVOL_1.10": {
+      "config": {
+        "name": "V2_A_RVOL_1.10",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 1.1,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 8761,
+      "splits": {
+        "IS": {
+          "n": 466,
+          "wr_2x": 52.79,
+          "net_1x": 10084.56,
+          "net_2x": 8994.96,
+          "gross": 11110.16,
+          "fund": 64.0,
+          "exp_2x": 19.3
+        },
+        "OOS": {
+          "n": 458,
+          "wr_2x": 40.83,
+          "net_1x": -7957.91,
+          "net_2x": -9157.91,
+          "gross": -6843.76,
+          "fund": 85.85,
+          "exp_2x": -20.0
+        },
+        "FWD": {
+          "n": 781,
+          "wr_2x": 53.52,
+          "net_1x": 18588.02,
+          "net_2x": 16772.42,
+          "gross": 20433.36,
+          "fund": -29.74,
+          "exp_2x": 21.48
+        },
+        "ALL": {
+          "n": 1705,
+          "wr_2x": 49.91,
+          "net_1x": 20714.67,
+          "net_2x": 16609.47,
+          "gross": 24699.77,
+          "fund": 120.11,
+          "exp_2x": 9.74
+        }
+      },
+      "mdd_1x_30m": 10452.58,
+      "mdd_2x_30m": 11292.83,
+      "mdd_2x_r": 75.3,
+      "mdd_dur_d": 555,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1730.42
+        },
+        "days_exceeding_600_loss_2x": 53,
+        "all_stop_ge2_count": 87,
+        "worst_all_stop_ge2": [
+          -1887.8559464993737,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_RVOL_1.15": {
+      "config": {
+        "name": "V2_A_RVOL_1.15",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 1.15,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 8343,
+      "splits": {
+        "IS": {
+          "n": 460,
+          "wr_2x": 52.17,
+          "net_1x": 9212.39,
+          "net_2x": 8132.39,
+          "gross": 10200.0,
+          "fund": 92.39,
+          "exp_2x": 17.68
+        },
+        "OOS": {
+          "n": 443,
+          "wr_2x": 40.86,
+          "net_1x": -7656.53,
+          "net_2x": -8816.93,
+          "gross": -6573.76,
+          "fund": 77.63,
+          "exp_2x": -19.9
+        },
+        "FWD": {
+          "n": 746,
+          "wr_2x": 53.49,
+          "net_1x": 17928.39,
+          "net_2x": 16195.59,
+          "gross": 19678.23,
+          "fund": -17.04,
+          "exp_2x": 21.71
+        },
+        "ALL": {
+          "n": 1649,
+          "wr_2x": 49.73,
+          "net_1x": 19484.24,
+          "net_2x": 15511.04,
+          "gross": 23304.47,
+          "fund": 152.97,
+          "exp_2x": 9.41
+        }
+      },
+      "mdd_1x_30m": 10866.16,
+      "mdd_2x_30m": 11538.48,
+      "mdd_2x_r": 76.9,
+      "mdd_dur_d": 567,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1730.42
+        },
+        "days_exceeding_600_loss_2x": 53,
+        "all_stop_ge2_count": 87,
+        "worst_all_stop_ge2": [
+          -1887.8559464993737,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_RVOL_1.20": {
+      "config": {
+        "name": "V2_A_RVOL_1.20",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 1.2,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 7915,
+      "splits": {
+        "IS": {
+          "n": 445,
+          "wr_2x": 51.24,
+          "net_1x": 7528.19,
+          "net_2x": 6473.39,
+          "gross": 8490.0,
+          "fund": 92.99,
+          "exp_2x": 14.55
+        },
+        "OOS": {
+          "n": 424,
+          "wr_2x": 40.8,
+          "net_1x": -7399.7,
+          "net_2x": -8510.9,
+          "gross": -6363.76,
+          "fund": 75.26,
+          "exp_2x": -20.07
+        },
+        "FWD": {
+          "n": 727,
+          "wr_2x": 54.06,
+          "net_1x": 18599.51,
+          "net_2x": 16918.31,
+          "gross": 20283.36,
+          "fund": -2.66,
+          "exp_2x": 23.27
+        },
+        "ALL": {
+          "n": 1596,
+          "wr_2x": 49.75,
+          "net_1x": 18727.99,
+          "net_2x": 14880.79,
+          "gross": 22409.6,
+          "fund": 165.59,
+          "exp_2x": 9.32
+        }
+      },
+      "mdd_1x_30m": 11018.15,
+      "mdd_2x_30m": 11477.23,
+      "mdd_2x_r": 76.5,
+      "mdd_dur_d": 549,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2024-12-20",
+          "net_2x": -1730.42
+        },
+        "days_exceeding_600_loss_2x": 54,
+        "all_stop_ge2_count": 83,
+        "worst_all_stop_ge2": [
+          -1887.8559464993737,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    },
+    "V2_A_RVOL_1.25": {
+      "config": {
+        "name": "V2_A_RVOL_1.25",
+        "min_adv7": 5000000.0,
+        "btc_mode": "EMA200",
+        "fund_veto": true,
+        "rvol_min": 1.25,
+        "ttl_h": 24,
+        "time_stop_h": 480
+      },
+      "n_signals": 7517,
+      "splits": {
+        "IS": {
+          "n": 424,
+          "wr_2x": 50.47,
+          "net_1x": 6112.83,
+          "net_2x": 5100.03,
+          "gross": 7020.0,
+          "fund": 105.63,
+          "exp_2x": 12.03
+        },
+        "OOS": {
+          "n": 407,
+          "wr_2x": 40.29,
+          "net_1x": -7852.37,
+          "net_2x": -8923.97,
+          "gross": -6879.68,
+          "fund": 98.92,
+          "exp_2x": -21.93
+        },
+        "FWD": {
+          "n": 705,
+          "wr_2x": 52.77,
+          "net_1x": 15309.77,
+          "net_2x": 13659.77,
+          "gross": 16944.05,
+          "fund": 15.72,
+          "exp_2x": 19.38
+        },
+        "ALL": {
+          "n": 1536,
+          "wr_2x": 48.83,
+          "net_1x": 13570.24,
+          "net_2x": 9835.84,
+          "gross": 17084.36,
+          "fund": 220.27,
+          "exp_2x": 6.4
+        }
+      },
+      "mdd_1x_30m": 10584.21,
+      "mdd_2x_30m": 11444.0,
+      "mdd_2x_r": 76.3,
+      "mdd_dur_d": 667,
+      "risk_disclosures": {
+        "worst_utc_day_2x": {
+          "date": "2023-08-29",
+          "net_2x": -1747.01
+        },
+        "days_exceeding_600_loss_2x": 52,
+        "all_stop_ge2_count": 82,
+        "worst_all_stop_ge2": [
+          -1887.8559464993737,
+          12,
+          "2024-12-20 12:00 UTC"
+        ]
+      }
+    }
+  },
+  "monthly_t_tests_vs_B0_ADV5M": {
+    "V2_A_ADV5M_FUND": {
+      "n_months": 41,
+      "mean_diff_u": -74.87,
+      "std_u": 594.16,
+      "t_stat": -0.807,
+      "months_better": 16,
+      "months_worse": 23
+    },
+    "V2_B_ADV5M_FUND_POC": {
+      "n_months": 47,
+      "mean_diff_u": 10.35,
+      "std_u": 1486.43,
+      "t_stat": 0.048,
+      "months_better": 23,
+      "months_worse": 24
+    },
+    "V2_C_ADV5M_FUND_DUAL": {
+      "n_months": 46,
+      "mean_diff_u": -127.35,
+      "std_u": 967.86,
+      "t_stat": -0.892,
+      "months_better": 19,
+      "months_worse": 25
+    },
+    "V2_D_ADV5M_FUND_DUALP": {
+      "n_months": 46,
+      "mean_diff_u": -203.22,
+      "std_u": 936.71,
+      "t_stat": -1.471,
+      "months_better": 19,
+      "months_worse": 25
+    }
+  },
+  "random_control": {
+    "candidate": "V2_B_ADV5M_FUND_POC",
+    "pool": "B0_ADV5M_STRICT",
+    "pool_n_sigs": 15353,
+    "sample_k_sigs": 15353,
+    "n_iter": 30,
+    "min": 21444.74,
+    "median": 21444.74,
+    "p95": 21444.74,
+    "max": 21444.74,
+    "candidate_net_2x": 21931.13,
+    "percentile": 100.0
+  }
+}
