@@ -1,0 +1,4082 @@
+{
+  "experiment": "H47bD_ex65_dynamic_liq_gate",
+  "generated_utc": "2026-12-11T22:16:46Z",
+  "trial_accounting": {
+    "global_trial_number": 95,
+    "family_h38_h47_trial_number": 17,
+    "family_h38_h47_incl_baselines": 20
+  },
+  "rule": {
+    "scope": "EX65_ONLY (HL33 untouched)",
+    "adv30_threshold_u": 1000000.0,
+    "min_closed_4h_bars": 180,
+    "missing_history_policy": "STRICT_EXCLUDE_COUNT_SEPARATELY (NO 1e9 sentinel)",
+    "vol4h_db_sha256": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72"
+  },
+  "hl33_untouched": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 357,
+        "wr_pct": 36.7,
+        "pf": 1.373,
+        "net_u": 10061.7,
+        "mtm_mdd_u": 2168.0,
+        "mtm_mdd_r": 14.45,
+        "ret_mdd": 4.64,
+        "longest_dd_days": 122.7,
+        "worst_day_u": -471.3,
+        "concentration": {
+          "active_coins": 32,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3630.9,
+          "top1_share_of_net_pct": 36.1,
+          "top3_share_of_net_pct": 66.7,
+          "top1_share_of_pos_pct": 26.1,
+          "top3_share_of_pos_pct": 48.3
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 312,
+        "wr_pct": 38.1,
+        "pf": 1.452,
+        "net_u": 10210.9,
+        "mtm_mdd_u": 2507.6,
+        "mtm_mdd_r": 16.72,
+        "ret_mdd": 4.07,
+        "longest_dd_days": 113.0,
+        "worst_day_u": -305.0,
+        "concentration": {
+          "active_coins": 32,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2328.3,
+          "top1_share_of_net_pct": 22.8,
+          "top3_share_of_net_pct": 49.4,
+          "top1_share_of_pos_pct": 17.7,
+          "top3_share_of_pos_pct": 38.3
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 670,
+        "wr_pct": 37.6,
+        "pf": 1.417,
+        "net_u": 20617.2,
+        "mtm_mdd_u": 2507.6,
+        "mtm_mdd_r": 16.72,
+        "ret_mdd": 8.22,
+        "longest_dd_days": 122.7,
+        "worst_day_u": -471.3,
+        "concentration": {
+          "active_coins": 33,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4581.4,
+          "top1_share_of_net_pct": 22.2,
+          "top3_share_of_net_pct": 46.7,
+          "top1_share_of_pos_pct": 19.0,
+          "top3_share_of_pos_pct": 39.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 357,
+        "wr_pct": 37.0,
+        "pf": 1.434,
+        "net_u": 11637.8,
+        "mtm_mdd_u": 2119.0,
+        "mtm_mdd_r": 14.13,
+        "ret_mdd": 5.49,
+        "longest_dd_days": 116.8,
+        "worst_day_u": -469.8,
+        "concentration": {
+          "active_coins": 32,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3784.4,
+          "top1_share_of_net_pct": 32.5,
+          "top3_share_of_net_pct": 60.7,
+          "top1_share_of_pos_pct": 24.8,
+          "top3_share_of_pos_pct": 46.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 312,
+        "wr_pct": 38.5,
+        "pf": 1.523,
+        "net_u": 11734.5,
+        "mtm_mdd_u": 2351.9,
+        "mtm_mdd_r": 15.68,
+        "ret_mdd": 4.99,
+        "longest_dd_days": 112.8,
+        "worst_day_u": -305.4,
+        "concentration": {
+          "active_coins": 32,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2430.6,
+          "top1_share_of_net_pct": 20.7,
+          "top3_share_of_net_pct": 47.6,
+          "top1_share_of_pos_pct": 16.6,
+          "top3_share_of_pos_pct": 38.2
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 670,
+        "wr_pct": 37.9,
+        "pf": 1.483,
+        "net_u": 23724.2,
+        "mtm_mdd_u": 2351.9,
+        "mtm_mdd_r": 15.68,
+        "ret_mdd": 10.09,
+        "longest_dd_days": 116.8,
+        "worst_day_u": -469.8,
+        "concentration": {
+          "active_coins": 33,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4841.6,
+          "top1_share_of_net_pct": 20.4,
+          "top3_share_of_net_pct": 43.8,
+          "top1_share_of_pos_pct": 18.0,
+          "top3_share_of_pos_pct": 38.6
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 343,
+        "wr_pct": 33.5,
+        "pf": 1.123,
+        "net_u": 3477.6,
+        "mtm_mdd_u": 3022.0,
+        "mtm_mdd_r": 20.15,
+        "ret_mdd": 1.15,
+        "longest_dd_days": 244.5,
+        "worst_day_u": -471.3,
+        "concentration": {
+          "active_coins": 33,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 2582.9,
+          "top1_share_of_net_pct": 74.3,
+          "top3_share_of_net_pct": 158.4,
+          "top1_share_of_pos_pct": 25.3,
+          "top3_share_of_pos_pct": 53.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 301,
+        "wr_pct": 33.9,
+        "pf": 1.304,
+        "net_u": 7123.3,
+        "mtm_mdd_u": 3366.6,
+        "mtm_mdd_r": 22.44,
+        "ret_mdd": 2.12,
+        "longest_dd_days": 120.1,
+        "worst_day_u": -305.0,
+        "concentration": {
+          "active_coins": 32,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2322.8,
+          "top1_share_of_net_pct": 32.6,
+          "top3_share_of_net_pct": 61.7,
+          "top1_share_of_pos_pct": 22.7,
+          "top3_share_of_pos_pct": 43.0
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 645,
+        "wr_pct": 34.0,
+        "pf": 1.212,
+        "net_u": 10945.5,
+        "mtm_mdd_u": 3366.6,
+        "mtm_mdd_r": 22.44,
+        "ret_mdd": 3.25,
+        "longest_dd_days": 262.4,
+        "worst_day_u": -471.3,
+        "concentration": {
+          "active_coins": 33,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3263.3,
+          "top1_share_of_net_pct": 29.8,
+          "top3_share_of_net_pct": 62.4,
+          "top1_share_of_pos_pct": 19.6,
+          "top3_share_of_pos_pct": 41.0
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 0,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {},
+          "top_excluded_coins": []
+        }
+      }
+    }
+  },
+  "ex65_baseline": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 413,
+        "wr_pct": 34.9,
+        "pf": 1.396,
+        "net_u": 14225.8,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 6.03,
+        "longest_dd_days": 140.9,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 57,
+          "top1_coin": "CELO-USDT-SWAP",
+          "top1_net_u": 3286.1,
+          "top1_share_of_net_pct": 23.1,
+          "top3_share_of_net_pct": 60.9,
+          "top1_share_of_pos_pct": 15.4,
+          "top3_share_of_pos_pct": 40.5
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 471,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 257,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 377,
+        "wr_pct": 34.5,
+        "pf": 1.23,
+        "net_u": 7665.2,
+        "mtm_mdd_u": 3868.7,
+        "mtm_mdd_r": 25.79,
+        "ret_mdd": 1.98,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -453.7,
+        "concentration": {
+          "active_coins": 52,
+          "top1_coin": "DYDX-USDT-SWAP",
+          "top1_net_u": 1648.6,
+          "top1_share_of_net_pct": 21.5,
+          "top3_share_of_net_pct": 57.3,
+          "top1_share_of_pos_pct": 11.2,
+          "top3_share_of_pos_pct": 29.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 448,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 785,
+        "wr_pct": 34.5,
+        "pf": 1.306,
+        "net_u": 21094.5,
+        "mtm_mdd_u": 3868.7,
+        "mtm_mdd_r": 25.79,
+        "ret_mdd": 5.45,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 59,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3771.8,
+          "top1_share_of_net_pct": 17.9,
+          "top3_share_of_net_pct": 37.7,
+          "top1_share_of_pos_pct": 12.8,
+          "top3_share_of_pos_pct": 26.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 912,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 257,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 412,
+        "wr_pct": 35.0,
+        "pf": 1.463,
+        "net_u": 16505.2,
+        "mtm_mdd_u": 2153.0,
+        "mtm_mdd_r": 14.35,
+        "ret_mdd": 7.67,
+        "longest_dd_days": 135.1,
+        "worst_day_u": -460.2,
+        "concentration": {
+          "active_coins": 57,
+          "top1_coin": "CELO-USDT-SWAP",
+          "top1_net_u": 3570.3,
+          "top1_share_of_net_pct": 21.6,
+          "top3_share_of_net_pct": 55.3,
+          "top1_share_of_pos_pct": 15.3,
+          "top3_share_of_pos_pct": 39.2
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 470,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 256,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 377,
+        "wr_pct": 35.0,
+        "pf": 1.29,
+        "net_u": 9643.8,
+        "mtm_mdd_u": 3666.6,
+        "mtm_mdd_r": 24.44,
+        "ret_mdd": 2.63,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -453.7,
+        "concentration": {
+          "active_coins": 52,
+          "top1_coin": "DYDX-USDT-SWAP",
+          "top1_net_u": 1827.2,
+          "top1_share_of_net_pct": 18.9,
+          "top3_share_of_net_pct": 50.5,
+          "top1_share_of_pos_pct": 11.3,
+          "top3_share_of_pos_pct": 30.0
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 448,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 784,
+        "wr_pct": 34.8,
+        "pf": 1.369,
+        "net_u": 25307.6,
+        "mtm_mdd_u": 3666.6,
+        "mtm_mdd_r": 24.44,
+        "ret_mdd": 6.9,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -460.2,
+        "concentration": {
+          "active_coins": 59,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3895.0,
+          "top1_share_of_net_pct": 15.4,
+          "top3_share_of_net_pct": 35.0,
+          "top1_share_of_pos_pct": 11.8,
+          "top3_share_of_pos_pct": 26.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 911,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 256,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 407,
+        "wr_pct": 34.4,
+        "pf": 1.314,
+        "net_u": 11328.2,
+        "mtm_mdd_u": 2674.4,
+        "mtm_mdd_r": 17.83,
+        "ret_mdd": 4.24,
+        "longest_dd_days": 265.0,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 57,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3130.2,
+          "top1_share_of_net_pct": 27.6,
+          "top3_share_of_net_pct": 63.2,
+          "top1_share_of_pos_pct": 16.3,
+          "top3_share_of_pos_pct": 37.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 513,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 260,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 253,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 369,
+        "wr_pct": 36.0,
+        "pf": 1.294,
+        "net_u": 9429.7,
+        "mtm_mdd_u": 3523.7,
+        "mtm_mdd_r": 23.49,
+        "ret_mdd": 2.68,
+        "longest_dd_days": 153.7,
+        "worst_day_u": -454.3,
+        "concentration": {
+          "active_coins": 51,
+          "top1_coin": "ACH-USDT-SWAP",
+          "top1_net_u": 1442.0,
+          "top1_share_of_net_pct": 15.3,
+          "top3_share_of_net_pct": 40.4,
+          "top1_share_of_pos_pct": 9.6,
+          "top3_share_of_pos_pct": 25.2
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 518,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 239,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 279,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 771,
+        "wr_pct": 35.0,
+        "pf": 1.294,
+        "net_u": 19961.4,
+        "mtm_mdd_u": 3523.7,
+        "mtm_mdd_r": 23.49,
+        "ret_mdd": 5.66,
+        "longest_dd_days": 272.3,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 60,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3280.0,
+          "top1_share_of_net_pct": 16.4,
+          "top3_share_of_net_pct": 43.7,
+          "top1_share_of_pos_pct": 11.5,
+          "top3_share_of_pos_pct": 30.5
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1024,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 260,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 253,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 232,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 279,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    }
+  },
+  "ex65_gated": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 390,
+        "wr_pct": 34.6,
+        "pf": 1.303,
+        "net_u": 10346.7,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 4.39,
+        "longest_dd_days": 163.5,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 55,
+          "top1_coin": "CELO-USDT-SWAP",
+          "top1_net_u": 3187.8,
+          "top1_share_of_net_pct": 30.8,
+          "top3_share_of_net_pct": 64.1,
+          "top1_share_of_pos_pct": 17.6,
+          "top3_share_of_pos_pct": 36.6
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 520,
+          "excl_lt30d": 68,
+          "excl_lt1m": 3,
+          "excl_rand": 0,
+          "excl_total": 71,
+          "excl_rate_pct": 13.65,
+          "by_year": {
+            "2023": {
+              "eligible": 305,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 20.98
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 27,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 10,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MINA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "THETA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 350,
+        "wr_pct": 36.9,
+        "pf": 1.395,
+        "net_u": 11919.6,
+        "mtm_mdd_u": 1830.5,
+        "mtm_mdd_r": 12.2,
+        "ret_mdd": 6.51,
+        "longest_dd_days": 104.7,
+        "worst_day_u": -453.7,
+        "concentration": {
+          "active_coins": 57,
+          "top1_coin": "CHZ-USDT-SWAP",
+          "top1_net_u": 2151.7,
+          "top1_share_of_net_pct": 18.1,
+          "top3_share_of_net_pct": 44.6,
+          "top1_share_of_pos_pct": 12.0,
+          "top3_share_of_pos_pct": 29.6
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 572,
+          "excl_lt30d": 0,
+          "excl_lt1m": 163,
+          "excl_rand": 0,
+          "excl_total": 163,
+          "excl_rate_pct": 28.5,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.45
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            },
+            {
+              "symbol": "GMT-USDT-SWAP",
+              "eligible": 5,
+              "excl_lt30d": 0,
+              "excl_lt1m": 3,
+              "excl_total": 3
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 735,
+        "wr_pct": 35.5,
+        "pf": 1.336,
+        "net_u": 21469.7,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 9.11,
+        "longest_dd_days": 163.5,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 61,
+          "top1_coin": "CHZ-USDT-SWAP",
+          "top1_net_u": 2943.4,
+          "top1_share_of_net_pct": 13.7,
+          "top3_share_of_net_pct": 33.8,
+          "top1_share_of_pos_pct": 9.9,
+          "top3_share_of_pos_pct": 24.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1085,
+          "excl_lt30d": 68,
+          "excl_lt1m": 166,
+          "excl_rand": 0,
+          "excl_total": 234,
+          "excl_rate_pct": 21.57,
+          "by_year": {
+            "2023": {
+              "eligible": 305,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 20.98
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.47
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 45,
+              "excl_lt30d": 3,
+              "excl_lt1m": 20,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 61,
+              "excl_lt30d": 1,
+              "excl_lt1m": 19,
+              "excl_total": 20
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 40,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 21,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 52,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 4,
+              "excl_lt1m": 5,
+              "excl_total": 9
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 35,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 389,
+        "wr_pct": 34.7,
+        "pf": 1.366,
+        "net_u": 12416.7,
+        "mtm_mdd_u": 2153.0,
+        "mtm_mdd_r": 14.35,
+        "ret_mdd": 5.77,
+        "longest_dd_days": 147.9,
+        "worst_day_u": -460.2,
+        "concentration": {
+          "active_coins": 55,
+          "top1_coin": "CELO-USDT-SWAP",
+          "top1_net_u": 3449.3,
+          "top1_share_of_net_pct": 27.8,
+          "top3_share_of_net_pct": 56.7,
+          "top1_share_of_pos_pct": 17.3,
+          "top3_share_of_pos_pct": 35.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 519,
+          "excl_lt30d": 68,
+          "excl_lt1m": 3,
+          "excl_rand": 0,
+          "excl_total": 71,
+          "excl_rate_pct": 13.68,
+          "by_year": {
+            "2023": {
+              "eligible": 304,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 21.05
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 27,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 10,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MINA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "THETA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 350,
+        "wr_pct": 37.4,
+        "pf": 1.46,
+        "net_u": 13841.7,
+        "mtm_mdd_u": 1804.2,
+        "mtm_mdd_r": 12.03,
+        "ret_mdd": 7.67,
+        "longest_dd_days": 60.0,
+        "worst_day_u": -453.7,
+        "concentration": {
+          "active_coins": 57,
+          "top1_coin": "CHZ-USDT-SWAP",
+          "top1_net_u": 2349.4,
+          "top1_share_of_net_pct": 17.0,
+          "top3_share_of_net_pct": 42.2,
+          "top1_share_of_pos_pct": 12.0,
+          "top3_share_of_pos_pct": 29.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 572,
+          "excl_lt30d": 0,
+          "excl_lt1m": 163,
+          "excl_rand": 0,
+          "excl_total": 163,
+          "excl_rate_pct": 28.5,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.45
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            },
+            {
+              "symbol": "GMT-USDT-SWAP",
+              "eligible": 5,
+              "excl_lt30d": 0,
+              "excl_lt1m": 3,
+              "excl_total": 3
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 734,
+        "wr_pct": 35.8,
+        "pf": 1.399,
+        "net_u": 25417.0,
+        "mtm_mdd_u": 2153.0,
+        "mtm_mdd_r": 14.35,
+        "ret_mdd": 11.81,
+        "longest_dd_days": 147.9,
+        "worst_day_u": -460.2,
+        "concentration": {
+          "active_coins": 61,
+          "top1_coin": "CHZ-USDT-SWAP",
+          "top1_net_u": 3375.2,
+          "top1_share_of_net_pct": 13.3,
+          "top3_share_of_net_pct": 33.1,
+          "top1_share_of_pos_pct": 10.2,
+          "top3_share_of_pos_pct": 25.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1084,
+          "excl_lt30d": 68,
+          "excl_lt1m": 166,
+          "excl_rand": 0,
+          "excl_total": 234,
+          "excl_rate_pct": 21.59,
+          "by_year": {
+            "2023": {
+              "eligible": 304,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 21.05
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.47
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 45,
+              "excl_lt30d": 3,
+              "excl_lt1m": 20,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 61,
+              "excl_lt30d": 1,
+              "excl_lt1m": 19,
+              "excl_total": 20
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 40,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 21,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 52,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 4,
+              "excl_lt1m": 5,
+              "excl_total": 9
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 35,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 383,
+        "wr_pct": 33.7,
+        "pf": 1.225,
+        "net_u": 7733.4,
+        "mtm_mdd_u": 2845.1,
+        "mtm_mdd_r": 18.97,
+        "ret_mdd": 2.72,
+        "longest_dd_days": 176.9,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 56,
+          "top1_coin": "CELO-USDT-SWAP",
+          "top1_net_u": 2395.1,
+          "top1_share_of_net_pct": 31.0,
+          "top3_share_of_net_pct": 73.8,
+          "top1_share_of_pos_pct": 15.2,
+          "top3_share_of_pos_pct": 36.1
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 558,
+          "excl_lt30d": 73,
+          "excl_lt1m": 5,
+          "excl_rand": 0,
+          "excl_total": 78,
+          "excl_rate_pct": 13.98,
+          "by_year": {
+            "2023": {
+              "eligible": 316,
+              "excl_lt30d": 62,
+              "excl_lt1m": 4,
+              "excl_total": 66,
+              "excl_rate_pct": 20.89
+            },
+            "2024": {
+              "eligible": 242,
+              "excl_lt30d": 11,
+              "excl_lt1m": 1,
+              "excl_total": 12,
+              "excl_rate_pct": 4.96
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 4,
+              "excl_lt1m": 1,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 31,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 7,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "IOST-USDT-SWAP",
+              "eligible": 2,
+              "excl_lt30d": 0,
+              "excl_lt1m": 2,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MERL-USDT-SWAP",
+              "eligible": 4,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 340,
+        "wr_pct": 36.8,
+        "pf": 1.355,
+        "net_u": 10621.2,
+        "mtm_mdd_u": 2243.1,
+        "mtm_mdd_r": 14.95,
+        "ret_mdd": 4.74,
+        "longest_dd_days": 128.7,
+        "worst_day_u": -454.3,
+        "concentration": {
+          "active_coins": 55,
+          "top1_coin": "CHZ-USDT-SWAP",
+          "top1_net_u": 1912.5,
+          "top1_share_of_net_pct": 18.0,
+          "top3_share_of_net_pct": 47.0,
+          "top1_share_of_pos_pct": 11.8,
+          "top3_share_of_pos_pct": 30.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 632,
+          "excl_lt30d": 0,
+          "excl_lt1m": 178,
+          "excl_rand": 0,
+          "excl_total": 178,
+          "excl_rate_pct": 28.16,
+          "by_year": {
+            "2025": {
+              "eligible": 239,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.42
+            },
+            "2026": {
+              "eligible": 393,
+              "excl_lt30d": 0,
+              "excl_lt1m": 177,
+              "excl_total": 177,
+              "excl_rate_pct": 45.04
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 36,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 0,
+              "excl_lt1m": 12,
+              "excl_total": 12
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 25,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 20,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "IOTA-USDT-SWAP",
+              "eligible": 8,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 718,
+        "wr_pct": 35.0,
+        "pf": 1.274,
+        "net_u": 17558.1,
+        "mtm_mdd_u": 3117.0,
+        "mtm_mdd_r": 20.78,
+        "ret_mdd": 5.63,
+        "longest_dd_days": 272.7,
+        "worst_day_u": -459.7,
+        "concentration": {
+          "active_coins": 59,
+          "top1_coin": "AR-USDT-SWAP",
+          "top1_net_u": 3039.1,
+          "top1_share_of_net_pct": 17.3,
+          "top3_share_of_net_pct": 45.6,
+          "top1_share_of_pos_pct": 11.9,
+          "top3_share_of_pos_pct": 31.3
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1183,
+          "excl_lt30d": 73,
+          "excl_lt1m": 183,
+          "excl_rand": 0,
+          "excl_total": 256,
+          "excl_rate_pct": 21.64,
+          "by_year": {
+            "2023": {
+              "eligible": 316,
+              "excl_lt30d": 62,
+              "excl_lt1m": 4,
+              "excl_total": 66,
+              "excl_rate_pct": 20.89
+            },
+            "2024": {
+              "eligible": 242,
+              "excl_lt30d": 11,
+              "excl_lt1m": 1,
+              "excl_total": 12,
+              "excl_rate_pct": 4.96
+            },
+            "2025": {
+              "eligible": 232,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.43
+            },
+            "2026": {
+              "eligible": 393,
+              "excl_lt30d": 0,
+              "excl_lt1m": 177,
+              "excl_total": 177,
+              "excl_rate_pct": 45.04
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 46,
+              "excl_lt30d": 4,
+              "excl_lt1m": 19,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 66,
+              "excl_lt30d": 1,
+              "excl_lt1m": 20,
+              "excl_total": 21
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 25,
+              "excl_lt30d": 3,
+              "excl_lt1m": 10,
+              "excl_total": 13
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 12,
+              "excl_total": 12
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 56,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 46,
+              "excl_lt30d": 4,
+              "excl_lt1m": 7,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 31,
+              "excl_lt30d": 1,
+              "excl_lt1m": 7,
+              "excl_total": 8
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 20,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    }
+  },
+  "combined_baseline": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 770,
+        "wr_pct": 35.7,
+        "pf": 1.386,
+        "net_u": 24287.5,
+        "mtm_mdd_u": 3830.9,
+        "mtm_mdd_r": 25.54,
+        "ret_mdd": 6.34,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 89,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3630.9,
+          "top1_share_of_net_pct": 14.9,
+          "top3_share_of_net_pct": 42.0,
+          "top1_share_of_pos_pct": 10.3,
+          "top3_share_of_pos_pct": 28.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 471,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 257,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 689,
+        "wr_pct": 36.1,
+        "pf": 1.32,
+        "net_u": 17876.1,
+        "mtm_mdd_u": 4326.8,
+        "mtm_mdd_r": 28.85,
+        "ret_mdd": 4.13,
+        "longest_dd_days": 113.0,
+        "worst_day_u": -674.9,
+        "concentration": {
+          "active_coins": 84,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2328.3,
+          "top1_share_of_net_pct": 13.0,
+          "top3_share_of_net_pct": 30.2,
+          "top1_share_of_pos_pct": 8.4,
+          "top3_share_of_pos_pct": 19.4
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 448,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1455,
+        "wr_pct": 35.9,
+        "pf": 1.352,
+        "net_u": 41711.7,
+        "mtm_mdd_u": 4326.8,
+        "mtm_mdd_r": 28.85,
+        "ret_mdd": 9.64,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 92,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4581.4,
+          "top1_share_of_net_pct": 11.0,
+          "top3_share_of_net_pct": 27.0,
+          "top1_share_of_pos_pct": 8.5,
+          "top3_share_of_pos_pct": 20.9
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 912,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 257,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 769,
+        "wr_pct": 35.9,
+        "pf": 1.45,
+        "net_u": 28143.0,
+        "mtm_mdd_u": 3704.1,
+        "mtm_mdd_r": 24.69,
+        "ret_mdd": 7.6,
+        "longest_dd_days": 135.2,
+        "worst_day_u": -674.6,
+        "concentration": {
+          "active_coins": 89,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3784.4,
+          "top1_share_of_net_pct": 13.4,
+          "top3_share_of_net_pct": 38.1,
+          "top1_share_of_pos_pct": 9.8,
+          "top3_share_of_pos_pct": 27.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 470,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 256,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 689,
+        "wr_pct": 36.6,
+        "pf": 1.384,
+        "net_u": 21378.3,
+        "mtm_mdd_u": 4192.3,
+        "mtm_mdd_r": 27.95,
+        "ret_mdd": 5.1,
+        "longest_dd_days": 61.6,
+        "worst_day_u": -672.0,
+        "concentration": {
+          "active_coins": 84,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2430.6,
+          "top1_share_of_net_pct": 11.4,
+          "top3_share_of_net_pct": 27.5,
+          "top1_share_of_pos_pct": 7.9,
+          "top3_share_of_pos_pct": 19.1
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 448,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1454,
+        "wr_pct": 36.2,
+        "pf": 1.417,
+        "net_u": 49031.8,
+        "mtm_mdd_u": 4192.3,
+        "mtm_mdd_r": 27.95,
+        "ret_mdd": 11.7,
+        "longest_dd_days": 135.2,
+        "worst_day_u": -674.6,
+        "concentration": {
+          "active_coins": 92,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4841.6,
+          "top1_share_of_net_pct": 9.9,
+          "top3_share_of_net_pct": 24.4,
+          "top1_share_of_pos_pct": 8.1,
+          "top3_share_of_pos_pct": 20.0
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 911,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 256,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 214,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 226,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 750,
+        "wr_pct": 34.0,
+        "pf": 1.23,
+        "net_u": 14805.8,
+        "mtm_mdd_u": 4731.2,
+        "mtm_mdd_r": 31.54,
+        "ret_mdd": 3.13,
+        "longest_dd_days": 179.8,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 90,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3130.2,
+          "top1_share_of_net_pct": 21.1,
+          "top3_share_of_net_pct": 52.7,
+          "top1_share_of_pos_pct": 10.6,
+          "top3_share_of_pos_pct": 26.5
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 513,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 260,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 253,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 670,
+        "wr_pct": 35.1,
+        "pf": 1.298,
+        "net_u": 16553.0,
+        "mtm_mdd_u": 3764.9,
+        "mtm_mdd_r": 25.1,
+        "ret_mdd": 4.4,
+        "longest_dd_days": 116.6,
+        "worst_day_u": -674.9,
+        "concentration": {
+          "active_coins": 83,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2322.8,
+          "top1_share_of_net_pct": 14.0,
+          "top3_share_of_net_pct": 29.9,
+          "top1_share_of_pos_pct": 9.2,
+          "top3_share_of_pos_pct": 19.6
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 518,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2025": {
+              "eligible": 239,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 279,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1416,
+        "wr_pct": 34.5,
+        "pf": 1.259,
+        "net_u": 30906.8,
+        "mtm_mdd_u": 4731.2,
+        "mtm_mdd_r": 31.54,
+        "ret_mdd": 6.53,
+        "longest_dd_days": 241.9,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 93,
+          "top1_coin": "IMX-USDT-SWAP",
+          "top1_net_u": 3280.0,
+          "top1_share_of_net_pct": 10.6,
+          "top3_share_of_net_pct": 30.5,
+          "top1_share_of_pos_pct": 7.2,
+          "top3_share_of_pos_pct": 20.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1024,
+          "excl_lt30d": 0,
+          "excl_lt1m": 0,
+          "excl_rand": 0,
+          "excl_total": 0,
+          "excl_rate_pct": 0.0,
+          "by_year": {
+            "2023": {
+              "eligible": 260,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2024": {
+              "eligible": 253,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2025": {
+              "eligible": 232,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            },
+            "2026": {
+              "eligible": 279,
+              "excl_lt30d": 0,
+              "excl_lt1m": 0,
+              "excl_total": 0,
+              "excl_rate_pct": 0.0
+            }
+          },
+          "top_excluded_coins": []
+        }
+      }
+    }
+  },
+  "combined_gated": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 747,
+        "wr_pct": 35.6,
+        "pf": 1.334,
+        "net_u": 20408.4,
+        "mtm_mdd_u": 3830.9,
+        "mtm_mdd_r": 25.54,
+        "ret_mdd": 5.33,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 87,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3630.9,
+          "top1_share_of_net_pct": 17.8,
+          "top3_share_of_net_pct": 43.7,
+          "top1_share_of_pos_pct": 11.3,
+          "top3_share_of_pos_pct": 27.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 520,
+          "excl_lt30d": 68,
+          "excl_lt1m": 3,
+          "excl_rand": 0,
+          "excl_total": 71,
+          "excl_rate_pct": 13.65,
+          "by_year": {
+            "2023": {
+              "eligible": 305,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 20.98
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 27,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 10,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MINA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "THETA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 662,
+        "wr_pct": 37.5,
+        "pf": 1.419,
+        "net_u": 22130.5,
+        "mtm_mdd_u": 2599.3,
+        "mtm_mdd_r": 17.33,
+        "ret_mdd": 8.51,
+        "longest_dd_days": 65.9,
+        "worst_day_u": -692.9,
+        "concentration": {
+          "active_coins": 89,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2328.3,
+          "top1_share_of_net_pct": 10.5,
+          "top3_share_of_net_pct": 27.5,
+          "top1_share_of_pos_pct": 7.5,
+          "top3_share_of_pos_pct": 19.5
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 572,
+          "excl_lt30d": 0,
+          "excl_lt1m": 163,
+          "excl_rand": 0,
+          "excl_total": 163,
+          "excl_rate_pct": 28.5,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.45
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            },
+            {
+              "symbol": "GMT-USDT-SWAP",
+              "eligible": 5,
+              "excl_lt30d": 0,
+              "excl_lt1m": 3,
+              "excl_total": 3
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1405,
+        "wr_pct": 36.5,
+        "pf": 1.371,
+        "net_u": 42086.9,
+        "mtm_mdd_u": 3830.9,
+        "mtm_mdd_r": 25.54,
+        "ret_mdd": 10.99,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -692.9,
+        "concentration": {
+          "active_coins": 94,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4581.4,
+          "top1_share_of_net_pct": 10.9,
+          "top3_share_of_net_pct": 24.7,
+          "top1_share_of_pos_pct": 8.5,
+          "top3_share_of_pos_pct": 19.3
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1085,
+          "excl_lt30d": 68,
+          "excl_lt1m": 166,
+          "excl_rand": 0,
+          "excl_total": 234,
+          "excl_rate_pct": 21.57,
+          "by_year": {
+            "2023": {
+              "eligible": 305,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 20.98
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.47
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 45,
+              "excl_lt30d": 3,
+              "excl_lt1m": 20,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 61,
+              "excl_lt30d": 1,
+              "excl_lt1m": 19,
+              "excl_total": 20
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 40,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 21,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 52,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 4,
+              "excl_lt1m": 5,
+              "excl_total": 9
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 35,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 746,
+        "wr_pct": 35.8,
+        "pf": 1.396,
+        "net_u": 24054.5,
+        "mtm_mdd_u": 3704.1,
+        "mtm_mdd_r": 24.69,
+        "ret_mdd": 6.49,
+        "longest_dd_days": 93.2,
+        "worst_day_u": -674.6,
+        "concentration": {
+          "active_coins": 87,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3784.4,
+          "top1_share_of_net_pct": 15.7,
+          "top3_share_of_net_pct": 39.1,
+          "top1_share_of_pos_pct": 10.8,
+          "top3_share_of_pos_pct": 26.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 519,
+          "excl_lt30d": 68,
+          "excl_lt1m": 3,
+          "excl_rand": 0,
+          "excl_total": 71,
+          "excl_rate_pct": 13.68,
+          "by_year": {
+            "2023": {
+              "eligible": 304,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 21.05
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 27,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 28,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 10,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MINA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            },
+            {
+              "symbol": "THETA-USDT-SWAP",
+              "eligible": 1,
+              "excl_lt30d": 1,
+              "excl_lt1m": 0,
+              "excl_total": 1
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 662,
+        "wr_pct": 37.9,
+        "pf": 1.487,
+        "net_u": 25576.2,
+        "mtm_mdd_u": 2546.8,
+        "mtm_mdd_r": 16.98,
+        "ret_mdd": 10.04,
+        "longest_dd_days": 53.2,
+        "worst_day_u": -689.7,
+        "concentration": {
+          "active_coins": 89,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2430.6,
+          "top1_share_of_net_pct": 9.5,
+          "top3_share_of_net_pct": 25.7,
+          "top1_share_of_pos_pct": 7.1,
+          "top3_share_of_pos_pct": 19.3
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 572,
+          "excl_lt30d": 0,
+          "excl_lt1m": 163,
+          "excl_rand": 0,
+          "excl_total": 163,
+          "excl_rate_pct": 28.5,
+          "by_year": {
+            "2025": {
+              "eligible": 222,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.45
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            },
+            {
+              "symbol": "GMT-USDT-SWAP",
+              "eligible": 5,
+              "excl_lt30d": 0,
+              "excl_lt1m": 3,
+              "excl_total": 3
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1404,
+        "wr_pct": 36.8,
+        "pf": 1.436,
+        "net_u": 49141.2,
+        "mtm_mdd_u": 3704.1,
+        "mtm_mdd_r": 24.69,
+        "ret_mdd": 13.27,
+        "longest_dd_days": 93.2,
+        "worst_day_u": -689.7,
+        "concentration": {
+          "active_coins": 94,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 4841.6,
+          "top1_share_of_net_pct": 9.9,
+          "top3_share_of_net_pct": 23.3,
+          "top1_share_of_pos_pct": 8.1,
+          "top3_share_of_pos_pct": 19.1
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1084,
+          "excl_lt30d": 68,
+          "excl_lt1m": 166,
+          "excl_rand": 0,
+          "excl_total": 234,
+          "excl_rate_pct": 21.59,
+          "by_year": {
+            "2023": {
+              "eligible": 304,
+              "excl_lt30d": 62,
+              "excl_lt1m": 2,
+              "excl_total": 64,
+              "excl_rate_pct": 21.05
+            },
+            "2024": {
+              "eligible": 215,
+              "excl_lt30d": 6,
+              "excl_lt1m": 1,
+              "excl_total": 7,
+              "excl_rate_pct": 3.26
+            },
+            "2025": {
+              "eligible": 215,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.47
+            },
+            "2026": {
+              "eligible": 350,
+              "excl_lt30d": 0,
+              "excl_lt1m": 162,
+              "excl_total": 162,
+              "excl_rate_pct": 46.29
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 45,
+              "excl_lt30d": 3,
+              "excl_lt1m": 20,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 61,
+              "excl_lt30d": 1,
+              "excl_lt1m": 19,
+              "excl_total": 20
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 40,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 21,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 52,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 30,
+              "excl_lt30d": 0,
+              "excl_lt1m": 11,
+              "excl_total": 11
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 23,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 4,
+              "excl_lt1m": 5,
+              "excl_total": 9
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 35,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 18,
+              "excl_lt30d": 1,
+              "excl_lt1m": 6,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 726,
+        "wr_pct": 33.6,
+        "pf": 1.179,
+        "net_u": 11211.0,
+        "mtm_mdd_u": 4890.0,
+        "mtm_mdd_r": 32.6,
+        "ret_mdd": 2.29,
+        "longest_dd_days": 176.9,
+        "worst_day_u": -676.3,
+        "concentration": {
+          "active_coins": 89,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 2582.9,
+          "top1_share_of_net_pct": 23.0,
+          "top3_share_of_net_pct": 63.0,
+          "top1_share_of_pos_pct": 9.9,
+          "top3_share_of_pos_pct": 27.2
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 558,
+          "excl_lt30d": 73,
+          "excl_lt1m": 5,
+          "excl_rand": 0,
+          "excl_total": 78,
+          "excl_rate_pct": 13.98,
+          "by_year": {
+            "2023": {
+              "eligible": 316,
+              "excl_lt30d": 62,
+              "excl_lt1m": 4,
+              "excl_total": 66,
+              "excl_rate_pct": 20.89
+            },
+            "2024": {
+              "eligible": 242,
+              "excl_lt30d": 11,
+              "excl_lt1m": 1,
+              "excl_total": 12,
+              "excl_rate_pct": 4.96
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 13,
+              "excl_lt1m": 0,
+              "excl_total": 13
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 10,
+              "excl_lt1m": 0,
+              "excl_total": 10
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 7,
+              "excl_lt1m": 0,
+              "excl_total": 7
+            },
+            {
+              "symbol": "TRB-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 5,
+              "excl_lt1m": 0,
+              "excl_total": 5
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 29,
+              "excl_lt30d": 4,
+              "excl_lt1m": 1,
+              "excl_total": 5
+            },
+            {
+              "symbol": "GALA-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 12,
+              "excl_lt30d": 4,
+              "excl_lt1m": 0,
+              "excl_total": 4
+            },
+            {
+              "symbol": "BICO-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CHZ-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "DYDX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 31,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 7,
+              "excl_lt30d": 3,
+              "excl_lt1m": 0,
+              "excl_total": 3
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            },
+            {
+              "symbol": "IOST-USDT-SWAP",
+              "eligible": 2,
+              "excl_lt30d": 0,
+              "excl_lt1m": 2,
+              "excl_total": 2
+            },
+            {
+              "symbol": "MERL-USDT-SWAP",
+              "eligible": 4,
+              "excl_lt30d": 2,
+              "excl_lt1m": 0,
+              "excl_total": 2
+            }
+          ]
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 641,
+        "wr_pct": 35.4,
+        "pf": 1.333,
+        "net_u": 17744.5,
+        "mtm_mdd_u": 3124.9,
+        "mtm_mdd_r": 20.83,
+        "ret_mdd": 5.68,
+        "longest_dd_days": 116.8,
+        "worst_day_u": -692.9,
+        "concentration": {
+          "active_coins": 87,
+          "top1_coin": "AAVE-USDT-SWAP",
+          "top1_net_u": 2322.8,
+          "top1_share_of_net_pct": 13.1,
+          "top3_share_of_net_pct": 32.8,
+          "top1_share_of_pos_pct": 8.8,
+          "top3_share_of_pos_pct": 22.0
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 632,
+          "excl_lt30d": 0,
+          "excl_lt1m": 178,
+          "excl_rand": 0,
+          "excl_total": 178,
+          "excl_rate_pct": 28.16,
+          "by_year": {
+            "2025": {
+              "eligible": 239,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.42
+            },
+            "2026": {
+              "eligible": 393,
+              "excl_lt30d": 0,
+              "excl_lt1m": 177,
+              "excl_total": 177,
+              "excl_rate_pct": 45.04
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 36,
+              "excl_lt30d": 0,
+              "excl_lt1m": 20,
+              "excl_total": 20
+            },
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 19,
+              "excl_total": 19
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 0,
+              "excl_lt1m": 12,
+              "excl_total": 12
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 19,
+              "excl_lt30d": 0,
+              "excl_lt1m": 10,
+              "excl_total": 10
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 11,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 25,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 20,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 16,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            },
+            {
+              "symbol": "1INCH-USDT-SWAP",
+              "eligible": 13,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 17,
+              "excl_lt30d": 0,
+              "excl_lt1m": 6,
+              "excl_total": 6
+            },
+            {
+              "symbol": "IOTA-USDT-SWAP",
+              "eligible": 8,
+              "excl_lt30d": 0,
+              "excl_lt1m": 5,
+              "excl_total": 5
+            },
+            {
+              "symbol": "ETHW-USDT-SWAP",
+              "eligible": 14,
+              "excl_lt30d": 0,
+              "excl_lt1m": 4,
+              "excl_total": 4
+            }
+          ]
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1363,
+        "wr_pct": 34.5,
+        "pf": 1.247,
+        "net_u": 28503.5,
+        "mtm_mdd_u": 4890.0,
+        "mtm_mdd_r": 32.6,
+        "ret_mdd": 5.83,
+        "longest_dd_days": 239.0,
+        "worst_day_u": -692.9,
+        "concentration": {
+          "active_coins": 92,
+          "top1_coin": "SOL-USDT-SWAP",
+          "top1_net_u": 3263.3,
+          "top1_share_of_net_pct": 11.4,
+          "top3_share_of_net_pct": 30.9,
+          "top1_share_of_pos_pct": 7.7,
+          "top3_share_of_pos_pct": 20.8
+        },
+        "ex65_gate_stats": {
+          "sig_eligible": 1183,
+          "excl_lt30d": 73,
+          "excl_lt1m": 183,
+          "excl_rand": 0,
+          "excl_total": 256,
+          "excl_rate_pct": 21.64,
+          "by_year": {
+            "2023": {
+              "eligible": 316,
+              "excl_lt30d": 62,
+              "excl_lt1m": 4,
+              "excl_total": 66,
+              "excl_rate_pct": 20.89
+            },
+            "2024": {
+              "eligible": 242,
+              "excl_lt30d": 11,
+              "excl_lt1m": 1,
+              "excl_total": 12,
+              "excl_rate_pct": 4.96
+            },
+            "2025": {
+              "eligible": 232,
+              "excl_lt30d": 0,
+              "excl_lt1m": 1,
+              "excl_total": 1,
+              "excl_rate_pct": 0.43
+            },
+            "2026": {
+              "eligible": 393,
+              "excl_lt30d": 0,
+              "excl_lt1m": 177,
+              "excl_total": 177,
+              "excl_rate_pct": 45.04
+            }
+          },
+          "top_excluded_coins": [
+            {
+              "symbol": "CVX-USDT-SWAP",
+              "eligible": 46,
+              "excl_lt30d": 4,
+              "excl_lt1m": 19,
+              "excl_total": 23
+            },
+            {
+              "symbol": "ZRX-USDT-SWAP",
+              "eligible": 66,
+              "excl_lt30d": 1,
+              "excl_lt1m": 20,
+              "excl_total": 21
+            },
+            {
+              "symbol": "IMX-USDT-SWAP",
+              "eligible": 42,
+              "excl_lt30d": 13,
+              "excl_lt1m": 4,
+              "excl_total": 17
+            },
+            {
+              "symbol": "KSM-USDT-SWAP",
+              "eligible": 22,
+              "excl_lt30d": 10,
+              "excl_lt1m": 3,
+              "excl_total": 13
+            },
+            {
+              "symbol": "GLM-USDT-SWAP",
+              "eligible": 25,
+              "excl_lt30d": 3,
+              "excl_lt1m": 10,
+              "excl_total": 13
+            },
+            {
+              "symbol": "MEW-USDT-SWAP",
+              "eligible": 33,
+              "excl_lt30d": 0,
+              "excl_lt1m": 12,
+              "excl_total": 12
+            },
+            {
+              "symbol": "CELO-USDT-SWAP",
+              "eligible": 56,
+              "excl_lt30d": 3,
+              "excl_lt1m": 8,
+              "excl_total": 11
+            },
+            {
+              "symbol": "API3-USDT-SWAP",
+              "eligible": 46,
+              "excl_lt30d": 4,
+              "excl_lt1m": 7,
+              "excl_total": 11
+            },
+            {
+              "symbol": "GAS-USDT-SWAP",
+              "eligible": 32,
+              "excl_lt30d": 1,
+              "excl_lt1m": 10,
+              "excl_total": 11
+            },
+            {
+              "symbol": "BIGTIME-USDT-SWAP",
+              "eligible": 15,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENJ-USDT-SWAP",
+              "eligible": 24,
+              "excl_lt30d": 0,
+              "excl_lt1m": 9,
+              "excl_total": 9
+            },
+            {
+              "symbol": "ENS-USDT-SWAP",
+              "eligible": 34,
+              "excl_lt30d": 7,
+              "excl_lt1m": 1,
+              "excl_total": 8
+            },
+            {
+              "symbol": "NMR-USDT-SWAP",
+              "eligible": 31,
+              "excl_lt30d": 1,
+              "excl_lt1m": 7,
+              "excl_total": 8
+            },
+            {
+              "symbol": "SATS-USDT-SWAP",
+              "eligible": 43,
+              "excl_lt30d": 0,
+              "excl_lt1m": 8,
+              "excl_total": 8
+            },
+            {
+              "symbol": "AGLD-USDT-SWAP",
+              "eligible": 20,
+              "excl_lt30d": 0,
+              "excl_lt1m": 7,
+              "excl_total": 7
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rc_100_combined": {
+    "OOS_2025_2026": {
+      "matched_ex65_excl_prob": 0.28497,
+      "actual_net_u": 22130.5,
+      "actual_mdd_u": 2599.3,
+      "actual_ret_mdd": 8.51,
+      "rc_median_net_u": 18772.8,
+      "rc_median_mdd_u": 3511.7,
+      "rc_median_ret_mdd": 5.45,
+      "pct_beats_rc_net": 92.0,
+      "pct_beats_rc_mdd": 98.0,
+      "pct_beats_rc_ret_mdd": 99.0
+    },
+    "FULL_2023_2026": {
+      "matched_ex65_excl_prob": 0.21567,
+      "actual_net_u": 42086.9,
+      "actual_mdd_u": 3830.9,
+      "actual_ret_mdd": 10.99,
+      "rc_median_net_u": 39506.0,
+      "rc_median_mdd_u": 4029.9,
+      "rc_median_ret_mdd": 9.7,
+      "pct_beats_rc_net": 74.0,
+      "pct_beats_rc_mdd": 70.0,
+      "pct_beats_rc_ret_mdd": 73.0
+    }
+  },
+  "rc_100_ex65": {
+    "OOS_2025_2026": {
+      "matched_ex65_excl_prob": 0.28497,
+      "actual_net_u": 11919.6,
+      "actual_mdd_u": 1830.5,
+      "actual_ret_mdd": 6.51,
+      "rc_median_net_u": 8561.9,
+      "rc_median_mdd_u": 2967.8,
+      "rc_median_ret_mdd": 2.78,
+      "pct_beats_rc_net": 92.0,
+      "pct_beats_rc_mdd": 99.0,
+      "pct_beats_rc_ret_mdd": 99.0
+    },
+    "FULL_2023_2026": {
+      "matched_ex65_excl_prob": 0.21567,
+      "actual_net_u": 21469.7,
+      "actual_mdd_u": 2357.3,
+      "actual_ret_mdd": 9.11,
+      "rc_median_net_u": 18888.9,
+      "rc_median_mdd_u": 3214.3,
+      "rc_median_ret_mdd": 5.95,
+      "pct_beats_rc_net": 74.0,
+      "pct_beats_rc_mdd": 98.0,
+      "pct_beats_rc_ret_mdd": 94.0
+    }
+  },
+  "verdict": {
+    "G1_oos_mdd_and_ret_mdd_improve": true,
+    "G1_is_non_degrade_ge_95pct": false,
+    "G1_pass": false,
+    "G2_rc100_combined_oos_mdd_and_ret_mdd_ge_95pct": true,
+    "G3_cost_stress_1x_2x_20bp_oos_ret_mdd_improve": true,
+    "status": "ELIMINATED_AS_ALPHA_GATE"
+  }
+}

@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/working_dir/c_2489dfdd31128db8/work/h14_bar_by_bar_out'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/working_dir/c_2489dfdd31128db8/work'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/working_dir/c_2489dfdd31128db8'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/gb22_h47bd_h14v145_verify/runcopy_pure/h38_h46_h14_v14/H47bD_ex65_liq_gate/h47bd_ex65_liq_gate.py", line 37, in <module>
+    import h47a_clean_baseline as h47a
+  File "/workspace/gb22_h47bd_h14v145_verify/runcopy_pure/h38_h46_h14_v14/H47a_clean_baseline/h47a_clean_baseline.py", line 37, in <module>
+    import run_h14_98coins_bar_by_bar_sim as sim
+  File "/workspace/gb22_h47bd_h14v145_verify/runcopy_pure/h38_h46_h14_v14/H46_h14_v14_risk_controls/deps/run_h14_98coins_bar_by_bar_sim.py", line 29, in <module>
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 728, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 728, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 728, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/working_dir'

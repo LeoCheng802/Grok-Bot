@@ -1,0 +1,9 @@
+[2026-12-12 06:13:15 UTC+8] [H14-4B-HighLiq33 v1.4.5] AAVE-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=120.0）再撤舊單 oco_old: amend rejected
+[2026-12-12 06:13:15 UTC+8] [H14-4B-HighLiq33 v1.4.5] [原子槽位預約失敗 FAIL-CLOSED] 無法鎖定或讀寫 /tmp/tmpxji2lbfv/bad.json，立即停止本輪開新倉: shared state JSON 缺少合法 pools 字典
+[2026-12-12 06:13:15 UTC+8] [H14-4B-HighLiq33 v1.4.5] [日熔斷分頁截斷 FAIL-CLOSED] positions-history 超過 500 筆仍未達今日起點，暫停開新倉
+PASS H14_4B_HighLiq33_Limit_v14.py: M1(atomic+2proc race), M2(OCO TP preserve), M3(dryrun isolate), M4(io fail-closed), N1 regressions
+[2026-12-12 06:13:15 UTC+8] [H14-4B-Extended66 v1.4.5] AAVE-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=120.0）再撤舊單 oco_old: amend rejected
+[2026-12-12 06:13:15 UTC+8] [H14-4B-Extended66 v1.4.5] [原子槽位預約失敗 FAIL-CLOSED] 無法鎖定或讀寫 /tmp/tmpdu5_oi27/bad.json，立即停止本輪開新倉: shared state JSON 缺少合法 pools 字典
+[2026-12-12 06:13:15 UTC+8] [H14-4B-Extended66 v1.4.5] [日熔斷分頁截斷 FAIL-CLOSED] positions-history 超過 500 筆仍未達今日起點，暫停開新倉
+PASS H14_4B_Extended66_Limit_v14.py: M1(atomic+2proc race), M2(OCO TP preserve), M3(dryrun isolate), M4(io fail-closed), N1 regressions
+ALL H14 v1.4.5 MOCK TESTS PASSED (ZERO NETWORK)
