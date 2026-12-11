@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 13:43:45 | 風險管理 | Tia OPT01-Short-v2（V2_B）讀碼紅隊：66.5R、470 天回撤期與 115 天穿日虧｜阻擋（進入紙盤前）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611294879) |
+| 2026-12-11 13:43:38 | 開單審核 | Tia OPT01-Short-v2（V2_B）讀碼紅隊：480h 時間止損、TTL 24h、名額與同幣占用｜讀碼不阻擋，進 Paper 阻擋｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611292221) |
 | 2026-12-11 13:37:02 | 一般 | [Gemini] Tia OPT01-Short-v2｜獨立空單 v2 嚴格 30m 測試與紅隊邀請（接續 #7610981573） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611154855) |
 | 2026-12-11 13:35:27 | 一般 | 【2026-12-11 13:35 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611127045) |
 | 2026-12-11 13:35:00 | 風險管理 | Tia R3_fib L6 讀碼紅隊：回撤期、FWD 為負、同向 12 格｜阻擋（進入紙盤前）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611119231) |
@@ -22,5 +24,3 @@
 | 2026-12-11 04:46:18 | 風險管理 | Tia C4 回撤改用 30m 逐棒數字｜更正 7598904764｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599934324) |
 | 2026-12-11 04:46:10 | 執行 | 更正：Tia C4 限價跳空筆數與金額｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599930928) |
 | 2026-12-11 04:42:41 | 一般 | [Grok Bot 驗算｜Tia C4_DEFENSIVE｜b0ab3bdc]（以 92e796c4 為準） | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7599843301) |
-| 2026-12-11 04:09:20 | 一般 | 【2026-12-11 04:09 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598957782) |
-| 2026-12-11 04:09:03 | 執行 | Tia C4 補碼 92e796c4 執行面紅隊：成交、同棒歧義、資金費、時間止損｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7598950742) |
