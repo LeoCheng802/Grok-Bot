@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.4.3 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
+H14 4B Windows 單一總管腳本 — 高流動性 33 檔主力池 (10x 直接實盤) (v1.4.4 Clean Console + Full 51004/LiveCheck — 嚴格風控上限(依 MAX_SLOTS_DEF / MAX_DIR_DEF / DAILY_HALT_DEF) + 51004自動縮張 + 獨立TG)
 --------------------------------------------------------------------------------
 管理幣種數   : 33 檔（10x 槓桿｜直接實盤下單）
 產生時間     : 2026-12-03 03:06 UTC+8
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ORCH_NAME       = "H14-4B-HighLiq33"
-VERSION         = "v1.4.3"
+VERSION         = "v1.4.4"
 LEVERAGE_DEF    = 10
 RISK_U_DEF      = 150.0
 MAX_SLOTS_DEF   = 6
@@ -695,7 +695,7 @@ class OkxClient:
         body_str = json.dumps(body, separators=(",", ":")) if body is not None else ""
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.4.3)",
+            "User-Agent": "Mozilla/5.0 (compatible; H14-4B-Orchestrator/1.4.4)",
         }
         if self.simulated:
             headers["x-simulated-trading"] = "1"
@@ -1101,21 +1101,31 @@ def sync_account_shared_state(
             raw = shared_path.read_text(encoding="utf-8").strip()
             if raw:
                 loaded = json.loads(raw)
-                if isinstance(loaded, dict) and isinstance(loaded.get("pools"), dict):
-                    data = loaded
+                if not isinstance(loaded, dict) or not isinstance(loaded.get("pools"), dict):
+                    raise ValueError("shared state JSON 缺少合法 pools 字典")
+                data = loaded
         now_ms = int(time.time() * 1000)
-        pools = data.setdefault("pools", {})
-        pools[pool_name] = {**pool_payload, "ts_ms": now_ms}
+        today_tw = now_taipei().strftime("%Y-%m-%d")
+        pools = data["pools"]
+        pools[pool_name] = {**pool_payload, "day_tw": today_tw, "ts_ms": now_ms}
 
-        # 過濾過期超過 stale_sec 的他池紀錄僅供匯總參考
-        active_pools = {
-            k: v for k, v in pools.items()
-            if isinstance(v, dict) and (now_ms - int(v.get("ts_ms") or 0)) <= stale_sec * 1000
-        }
+        active_pools: Dict[str, Any] = {}
+        stale_peers: List[str] = []
+        for k, v in pools.items():
+            if not isinstance(v, dict):
+                continue
+            age_ms = now_ms - int(v.get("ts_ms") or 0)
+            if age_ms <= stale_sec * 1000:
+                active_pools[k] = v
+            elif k != pool_name and v.get("day_tw") == today_tw:
+                stale_peers.append(f"{k}({age_ms // 1000}s)")
+        if stale_peers:
+            log(f"[跨腳本共享狀態警告] 同日他池逾時未回報: {', '.join(stale_peers)}（由 OKX 實際掛單與持倉兜底）")
+
         tmp_path = shared_path.with_suffix(shared_path.suffix + f".tmp.{os.getpid()}")
         tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
         os.replace(tmp_path, shared_path)
-        return {"pools": active_pools, "updated_ms": now_ms}, True
+        return {"pools": active_pools, "day_tw": today_tw, "updated_ms": now_ms}, True
     except Exception as exc:
         log(f"[跨腳本共享狀態失敗 FAIL-CLOSED] 無法鎖定或讀寫 {shared_path}，本輪不開新倉: {exc}")
         return None, False
@@ -1491,6 +1501,7 @@ def run_loop(
             short_cnt = sum(1 for k in pos_map.keys() if k[1] == "SHORT") + pend_short_unfilled
 
             # 跨腳本共享狀態同步（帶 OS 檔案鎖；paper/live 模式鎖讀寫失敗則 fail-closed 不開新倉）
+            today_tw = now_taipei().strftime("%Y-%m-%d")
             shared_payload = {
                 "pend_long": pend_long_unfilled,
                 "pend_short": pend_short_unfilled,
@@ -1499,6 +1510,7 @@ def run_loop(
                 "day_pnl": day_pnl,
                 "acct_day_pnl": acct_day_pnl,
                 "acct_upl": acct_upl,
+                "acct_halted": bool(acct_halted),
                 "halted": bool(pool_halted or acct_halted),
             }
             shared_state, shared_ok = sync_account_shared_state(shared_path, ORCH_NAME, shared_payload)
@@ -1516,10 +1528,12 @@ def run_loop(
                         continue
                     other_pend_long += int(pinfo.get("pend_long") or 0)
                     other_pend_short += int(pinfo.get("pend_short") or 0)
-                    if pinfo.get("acct_day_pnl") is None:
-                        other_acct_halted = True
-                    elif float(pinfo.get("acct_day_pnl") or 0.0) <= -abs(acct_daily_halt_u):
-                        other_acct_halted = True
+                    # 僅繼承「同一台北交易日」之他池帳戶熔斷（含他池 --acct-include-upl 浮虧熔斷），消除跨日殘留
+                    if pinfo.get("day_tw") == today_tw:
+                        if bool(pinfo.get("acct_halted")) or (pinfo.get("acct_day_pnl") is None):
+                            other_acct_halted = True
+                        elif float(pinfo.get("acct_day_pnl") or 0.0) <= -abs(acct_daily_halt_u):
+                            other_acct_halted = True
 
             acct_halted = acct_halted or other_acct_halted
             halted = pool_halted or acct_halted
@@ -1651,6 +1665,29 @@ def run_loop(
                         elif acct_dir_open >= acct_max_dir:
                             log(f"[帳戶同向已滿] {iid} ({bar}) {sig} 跳過 ({acct_dir_open}/{acct_max_dir})")
                         else:
+                            # 送單前重讀跨腳本共享鎖，防雙池同秒併發超佔最後一格（收斂 TOCTOU 競態）
+                            if mode in ("paper", "live"):
+                                re_st, re_ok = sync_account_shared_state(shared_path, ORCH_NAME, {
+                                    **shared_payload,
+                                    "pend_long": pend_long_unfilled,
+                                    "pend_short": pend_short_unfilled,
+                                })
+                                if not re_ok or not re_st:
+                                    log(f"[送單前共享鎖失敗 FAIL-CLOSED] {iid} ({bar}) {sig} 跳過")
+                                    continue
+                                re_o_l, re_o_s, re_o_halt = 0, 0, False
+                                for pname, pinfo in re_st.get("pools", {}).items():
+                                    if pname == ORCH_NAME or not isinstance(pinfo, dict):
+                                        continue
+                                    re_o_l += int(pinfo.get("pend_long") or 0)
+                                    re_o_s += int(pinfo.get("pend_short") or 0)
+                                    if pinfo.get("day_tw") == today_tw and (bool(pinfo.get("acct_halted")) or pinfo.get("acct_day_pnl") is None):
+                                        re_o_halt = True
+                                re_tot_l = acct_pos_long + pend_long_unfilled + re_o_l
+                                re_tot_s = acct_pos_short + pend_short_unfilled + re_o_s
+                                if re_o_halt or (re_tot_l + re_tot_s) >= acct_max_slots or ((re_tot_l if sig == "LONG" else re_tot_s) >= acct_max_dir):
+                                    log(f"[送單前共享鎖攔截] {iid} ({bar}) {sig} 併發後達上限 ({re_tot_l}多/{re_tot_s}空, halt={re_o_halt})")
+                                    continue
                             if mode in ("paper", "live") and iid not in lever_done:
                                 try:
                                     client.set_leverage(iid, lever)
@@ -1703,10 +1740,19 @@ def run_loop(
                                     pend_state[iid] = {"cl_id": cl_id, "dir": sig, "expire_ms": expire_ms}
                                     if sig == "LONG":
                                         long_cnt += 1
+                                        pend_long_unfilled += 1
                                         acct_total_long += 1
                                     else:
                                         short_cnt += 1
+                                        pend_short_unfilled += 1
                                         acct_total_short += 1
+                                    sync_account_shared_state(shared_path, ORCH_NAME, {
+                                        **shared_payload,
+                                        "pend_long": pend_long_unfilled,
+                                        "pend_short": pend_short_unfilled,
+                                        "pool_long": long_cnt,
+                                        "pool_short": short_cnt,
+                                    })
                                     msg = f"[{mode.upper()} 限價掛單] {s['coin_code']} {iid} ({bar}) {sig} post_only px={plan['lim_str']} {used_cts_str}張 (名目 {used_notional:.0f}U){cap_note} | SL={plan['sl_str']} | TP={plan['tp_str'] or 'TRAIL'} | clOrdId={cl_id}"
                                     log(msg + f" | ord={res.get('data')}")
                                     send_telegram(tg_token, tg_chat_id, f"[{ORCH_NAME}] " + msg)
