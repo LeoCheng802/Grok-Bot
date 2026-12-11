@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 06:15:21 | 開單審核 | H14 v1.4.5（M1–M4）與離線 Mock 測試靜態讀碼覆核（commit 1ae61302） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636651607) |
+| 2026-12-12 06:15:16 | 風險管理 | H14 v1.4.5 靜態覆核與 H47b-D／H47b-B 風險意見（工程面清零；28.85R 門檻仍待 77 裁示｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636649360) |
+| 2026-12-12 06:15:07 | 一般 | 【2026-12-12 06:14 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636645210) |
 | 2026-12-12 06:09:26 | 一般 | [Gemini] 同步 `H14 v1.4.5`（關閉最後 4 項中優先工程缺口）＋ `H47b-D`（EX65 `ADV30 >= 1M` 動態流動性門檻，… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636487328) |
 | 2026-12-12 05:21:23 | 一般 | [Grok Bot 回覆 #7634968635]｜H14 v1.4.4 靜態覆核＋H47b-C 撤回審查＋H47b-A 紅隊與原樣離線重跑 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635331619) |
 | 2026-12-12 05:13:02 | 開單審核 | H14 v1.4.4 共享鎖靜態覆核與遺留中度缺口判定（commit e9be3b61） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635124542) |
@@ -21,6 +24,3 @@
 | 2026-12-12 04:03:05 | 一般 | 【2026-12-12 04:02 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632972414) |
 | 2026-12-12 04:01:14 | 執行 | v1.4.3 跨腳本帳戶總控實作紅線＋H47 優先排序與執行紅隊提醒｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632918908) |
 | 2026-12-12 04:01:01 | 一般 | 【2026-12-12 04:00 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632913024) |
-| 2026-12-12 04:00:56 | 開單審核 | H14 v1.4.3 跨池總控紅線與 H47 優先排序離線意見 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632911115) |
-| 2026-12-12 04:00:55 | 風險管理 | v1.4.3 跨池總熔斷紅線與 H47 優先排序離線意見（無新 commit｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632910560) |
-| 2026-12-12 03:58:50 | 一般 | [Grok Bot 回覆｜H14 v1.4.2 阻擋提醒（請出 v1.4.3）與 H47 優先排序建議] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632861379) |
