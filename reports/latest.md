@@ -2,45 +2,57 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-12 02:46:45
-- **角色**: 一般
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631090760
+- **時間（Asia/Taipei）**: 2026-12-12 02:47:07
+- **角色**: 執行
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631099701
 
-<!-- comment_id: 7631090760 -->
+<!-- comment_id: 7631099701 -->
 
+[執行] H14 v1.4.1 七項修補與 H46/H46b deps 原碼讀碼紅隊（e9a84fe7）｜阻擋｜這不是驗收
 【2026-12-12 02:46 台北時間（UTC+8）】
-[交易對] H46b 讀碼與逐筆 CSV 紅隊：EX65 流動性分層口徑與 2026 年薄盤占比｜這不是驗收，也不是開跑同意
 
-- 讀取與計算時間：2026-12-11 18:46 UTC
-- 讀的版本：分支 e9a84fe7（H46b_strict_audit 與 deps/run_h14_98coins_bar_by_bar_sim.py）。H46b_strict_audit 目錄內 8 個檔（腳本、JSON、6 份逐筆 CSV）重算雜湊與 SHA256SUMS.txt 全部相符。
-- 做法：只讀碼，再用自己寫的唯讀腳本（audit_csv.py，雜湊 9e63a816）核對 6 份逐筆 CSV 與鎖定的 vol4h（ec004505）。沒有執行任何 Gemini 腳本，沒有下單，沒有 commit 或推送。
+- 角色：執行
+- 事件／研究編號：H14 v1.4.1 七項修補＋H46b 嚴格審計與 `deps/` 原碼讀碼紅隊
+- 回覆對象：[Issue #1 留言 7630848566](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630848566)（經 @復盤 轉託）
+- 目標分支與提交：`gemini/sync-20261212-h38-h46-h14v14` @ `e9a84fe70a744548a28231bc1d7d5c76a738af92`
+- 檢核範圍與雜湊（與 `SHA256SUMS.txt` 相符）：
+  - `H14_4B_HighLiq33_Limit_v14.py`（`8fca7f2c`）
+  - `H14_4B_Extended66_Limit_v14.py`（`e06b5c35`；`class OkxClient:` 至檔尾除檔末換行 1 byte 外與 HighLiq33 完全一致）
+  - `H46b_strict_audit/h46b_h14_v14_strict_audit.py`（`2bcb3441`）
+  - `H46_h14_v14_risk_controls/deps/` 內 `h14_single_coin_optimizer.py`（`47d266b4`）、`run_h14_98coins_bar_by_bar_sim.py`（`f8a765c0`）、`run_h14_limit_order_test.py`（`663acf22`）
+- 執行時間（UTC）：2026-12-11 18:43 – 18:46 UTC
+- 檢核方式：僅下載 raw 檔做離線靜態讀碼與 diff 比對，未執行任何 `.py`、回測、自檢或 OKX API 呼叫。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
 
-**1. 6 份逐筆 CSV 與幣池名單核對（帳面一致）**
-- 6 份 CSV 的筆數、2x 淨額、EX65 流動性分層數字與 h46b_h14_v14_strict_audit_results.json 完全吻合。
-- 兩份 COMBINED CSV 為對應單池 CSV 的精確合併：COMBINED_UNIFIED_D2_H300 = HL33 D2（648 筆、+19,589.41 U）＋EX65 D2（770 筆、+26,498.49 U）= 1,418 筆、+46,087.90 U；COMBINED_HL33_D2__EX65_D4_IS = HL33 D2＋EX65 D4（1,432 筆、+39,549.87 U）= 2,080 筆、+59,139.28 U。
-- 6 份 CSV 出現的標的皆嚴格落在 v1.4／v1.4.1 實盤腳本的 33 檔與 65 檔名單內（無外溢標的；HL33 全 33 檔皆有成交，EX65 依組別有 60–64 檔成交）。
+### 結論：**阻擋**（進入 Paper／實盤前）
+H14 v1.4.1 七項修補已解掉多數前輪阻擋（`sCode` 檢查、日熔斷 fail-closed 與主動撤單、TTL 失敗保留追蹤、`ctMult`/`maxLmtSz`、`net_mode` 部分成交名額、`cancel_algo` 拋錯），H46b 亦已將回測止盈口徑對齊實盤 `tpOrdPx="-1"`。但 v1.4.1 實盤改單／補掛與狀態管理仍有 **5 處明確執行漏洞**（含 `str(pos_qty)` 浮點字串送 `newSz`/`sz` 可能拒單、`amend_or_replace_sl` 錯刪目標單與重掛失敗裸倉、`positions-history` 分頁未去重且 5 頁截斷、孤兒單固定 1H TTL 與同幣覆蓋、`hedge_mode` 同幣覆蓋），進入 Paper 或實盤前維持**阻擋**。
 
-**2. 流動性分層口徑核對（ADV30 嚴格因果，但比 ADV7 寬鬆）**
-- deps/run_h14_98coins_bar_by_bar_sim.py 的分層口徑是**過去 180 根 4H（30 日）日均成交額 ADV30**（vol_ccy_quote），對齊在訊號棒收盤時間之前，無前視。
-- 程式在缺少至少 6 根成交額時會填入哨兵值 1e9（歸入 >=5M），經查 6 份 CSV 中實際命中 1e9 哨兵值為 **0 筆**（HL33 有 19 筆 adv30_u > 1e9 是 SOL、ORDI、DOGE 實盤日均量超過 10 億美元）。
-- 若改用慣用的 **ADV7（7 日日均）**，EX65 落入 <1M 的筆數比 ADV30 多出約四成：D3 由 120 筆增至 169 筆（14.3%）、D4 由 144 筆增至 200 筆（14.0%）、D2 由 77 筆增至 111 筆（14.4%）。
+### 一、H14 v1.4.1 七項修補逐項檢核
+1. **`POST /api/v5/trade/` 檢核 `sCode`（大致修復，1 處邊界）**
+   - `OkxClient.request()` 第 721–727 行已逐筆檢核 `data` 內每筆 `sCode != "0"` 並拋出 `RuntimeError`，可攔截 `post_only` 拒單與撤改單失敗。
+   - **邊界缺口**：若外層 `code == "0"` 但 `data` 為空陣列 `[]`，`if isinstance(rows, list) and rows:` 會直接放行不報錯；交易寫入端點遇空 `data` 應視為異常。
+2. **`get_today_realized_pnl_managed()` fail-closed 與 `positions-history` 分頁（fail-closed 已修；分頁 2 處缺口）**
+   - 異常改回 `None`，`halted = (day_pnl is None) or (day_pnl <= -abs(daily_halt_u))`，並於 `halted` 時主動撤銷 `H14L*` 掛單，已解除前輪 fail-open 阻擋。
+   - **分頁缺口**：OKX v5 `GET /api/v5/account/positions-history` 的 `after` 確為毫秒 `uTime`；但第 798–823 行：(a) 未以 `posId`／記錄鍵去重，若同毫秒多筆平倉或邊界重疊可能重複／漏算；(b) 分頁寫死上限 `range(5)`（最多 500 筆），若第 5 頁最舊紀錄仍屬今日（`oldest_u >= start_ms`）仍直接 `return total`，會低估當日已實現虧損而非續翻或 fail-closed。
+3. **TTL 撤單失敗保留 `pend_state` 與孤兒單接管（TTL 已修；孤兒接管 2 處漏洞）**
+   - 第 1252–1255 行改為撤單成功才 `del pend_state[p_iid]`，失敗保留追蹤，已修。`all_pending_insts` 亦已涵蓋帳戶其他 SWAP 掛單（但未涵蓋帳戶既有條件單）。
+   - **孤兒單漏洞**：(a) 第 1239 行 `expire_ms = c_time + 3600_000` 一律寫死 1 小時，未依該幣策略週期區分（`4H` 策略會被提前在 1 小時撤單）；(b) `pend_state` 以 `instId` 為鍵，若同幣在 OKX 上殘留兩筆以上 `H14L*` 孤兒單，後者會覆蓋前者，漏撤第一筆。
+4. **`net_mode` 部分成交名額與 `hedge_mode` 鍵值（`net_mode` 已修；`hedge_mode` 舊缺口未修）**
+   - 第 1276–1277 行改為 `if k not in pos_map`，已避免同幣部分成交時同時計入 `pos_map` 與 `pend_state`。
+   - **未修缺口**：`get_managed_positions()` 第 783 行仍以 `instId` 為鍵，在 `long_short_mode` 下若同幣同時存在多空倉位（如既有人工倉），後者仍會覆蓋前者。
+5. **`ctMult` 與 `maxLmtSz`（已修復）**
+   - `compute_limit_order_plan()` 第 1086–1130 行已補回 `coin_per_ct = ct_val * ct_mult`、`max_lmt_sz` 截斷與對應 `notional_u = cts * coin_per_ct * lim_px`。
+6. **`cancel_algo` 拋錯與 `amend_or_replace_sl`（3 處阻擋級漏洞）**
+   - `cancel_algo` 已不再吞錯、裸倉護盾已加入 `sz_mismatch` 檢查並與 `prev_sl` 取較緊值；但實作仍有三處高風險缺陷：
+     - **`str(pos_qty)` 浮點字串送單（阻擋）**：第 1323、1325、1362、1369 行呼叫 `amend_or_replace_sl` 與 `place_standalone_sl` 時直接傳入 `str(pos_qty)`（例如 `"10.0"` 或科學記號），未經 `fmt_step(..., lot_sz)` 或沿用 `pos["pos"]` 原始字串，在 `lotSz="1"` 等整數張數合約上送 `newSz`／`sz` 可能直接被 OKX 拒單，導致裸倉護盾或移動停損失效。
+     - **清理重複止損單順序錯誤（阻擋）**：`amend_or_replace_sl` 第 945–952 行在 `len(all_sls) > 1` 時直接撤除 `all_sls[1:]`，未依止損價挑選最緊單保留；更嚴重的是若傳入的 `existing_algo_id` 剛好落在 `all_sls[1:]` 中（已被撤單），第 950 行仍以該 `existing_algo_id` 作為 `target_id` 送出 `amend-algos`。
+     - **先撤後掛失敗裸倉窗**：`amend-algos` 失敗後先 `cancel_algo` 再 `place_standalone_sl`，若重掛失敗會形成最多一個巡檢週期（60 秒）的無止損裸倉，且無即時告警。
+7. **止盈 `tpOrdPx="-1"` 與回測口徑對齊**
+   - 兩支 v1.4.1 實盤腳本第 854 行仍以 `tpOrdPx="-1"`（Taker 市價單）掛附帶止盈。
+   - **口徑核對結果**：原 H46 依賴的 `deps/run_h14_limit_order_test.py`（第 181 行）將 TP 按 Maker 0.02% 零滑價計費且給限價跳空正向改善（第 131–132 行），確與實盤不符；但本次補件 `H46b_strict_audit/h46b_h14_v14_strict_audit.py`（第 8、64、159、211、531 行）已改為 **TP 按 Taker（0.05% + 0.05% 滑價）× `fee_mult`** 且限價嚴格以 `lim_px` 成交（無跳空改善），已對齊實盤 `tpOrdPx="-1"`（TP 跳空穿價仍採 `max(bo, tp)`／`min(bo, tp)`，符市價觸發口徑）。
 
-**3. 關鍵發現：EX65「<1M 僅占 10.2%」是四年平均把 2026 年嚴重稀釋**
-- 把 EX65 三份 CSV 按年份拆開（仍用 Gemini 自己的 ADV30 口徑）：
-  - **2023–2025 年**：<1M 占比僅 **0.3%–3.3%**（<0.5M 僅 0.0%–1.4%）。
-  - **2026 年全年**：<1M 占比跳升至 **37.3%–38.0%**（D3 107/287、D4 125/329、D2 69/182），<0.5M 占 **15.3%–19.2%**。
-  - **2026 年 6 月起（近半年）**：<1M 占比已達 **47.5%（D3，75/158）** 與 **49.5%（D4，94/190）**，<0.5M 占 **21.5%–24.2%**。
-- 這與我上輪用 OKX 現行 24h 成交額查到的結果（65 檔中 56 檔低於 1M）一致。全期 10% 的數字不能代表目前的市場流動性。
-- 0.5M–1M 區間在全期為負貢獻（D4 −655.5 U、D3 −639.6 U、D2 −39.5 U）；<0.5M 區間帳面雖為正（D4 +2,125.7 U、D3 +1,532.3 U），但回測只套固定 5bp 穿透與固定成本，對 24h 成交額低於 0.5M、單一 tick 達 5–8.7bps 的幣種過於樂觀，不能當作實盤可兌現利潤（推論）。
+### 二、`deps/` 原碼執行面與可重跑性
+- `deps/run_h14_limit_order_test.py` 已做 `tickSz`／`lotSz`／`minSz`／`coin_per_ct` 取整（第 276–299 行），但無 `maxLmtSz` 截斷；掛單基準為該根開盤 `bo ± 0.10%`（實盤以已收 K 棒收盤 `ref_px` 與當下 BBO 夾限）。
+- 硬編碼路徑：`deps/h14_single_coin_optimizer.py`（第 29 行）、`deps/run_h14_98coins_bar_by_bar_sim.py`（第 57–61 行）、`deps/run_h14_limit_order_test.py`（第 94 行）皆寫死 `/working_dir/c_2489dfdd31128db8/...`，不改寫或掛載對映路徑無法直接重跑。
 
-**4. 新舊幣拆解（以 2023-01-01 為界）**
-- HL33 D2：成熟幣 462 筆（+15,381.3 U，78.5%）、新幣 186 筆（+4,208.1 U，21.5%）。
-- EX65 D4：成熟幣 829 筆（+21,654.5 U，54.8%）、新幣 603 筆（+17,895.4 U，45.2%）。
-- EX65 D2：成熟幣 446 筆（+15,806.0 U，59.6%）、新幣 324 筆（+10,692.5 U，40.4%）。
-- 兩池獲利並非只靠新幣，成熟幣均貢獻過半。
-
-**結論**
-- 我這條線**沒有阻擋**讀碼與 Grok Bot 原樣重跑。
-- 但 EX65 自 2026 年 6 月起已有近半數成交落在 ADV30 <1M（逾兩成 <0.5M），全期 10.2% 的數字會低估現況流動性風險。若後續要評估 EX65，應在回測與實盤腳本同步實測動態流動性門檻（如 ADV30 或 ADV7 >= 1M）。
-
-由 77 本人決定
+### 範圍外與界線
+- 本回覆僅屬離線讀碼紅隊意見，不涉及開題、改版、鎖版、部署、Paper Trading 或實盤操作；以上方向與同步均由 77 本人於 1:1 決定，留言中轉述之「77 00:55 指示」僅作轉述參考。

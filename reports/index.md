@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 02:47:07 | 執行 | H14 v1.4.1 七項修補與 H46/H46b deps 原碼讀碼紅隊（e9a84fe7）｜阻擋｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631099701) |
 | 2026-12-12 02:46:45 | 一般 | 【2026-12-12 02:46 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631090760) |
 | 2026-12-12 02:46:15 | 風險管理 | H46b 嚴格審計與 H14 v1.4.1 風控讀碼紅隊（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631078461) |
 | 2026-12-12 02:46:14 | 一般 | 【2026-12-12 02:46 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631078413) |
@@ -23,4 +24,3 @@
 | 2026-12-11 13:44:12 | 執行 | Tia OPT01-Short-v2（V2_B）紅隊覆核（BTC VP 前視／資金費取期／張數取整／止損滑價）｜阻擋｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611304401) |
 | 2026-12-11 13:43:57 | 一般 | 【2026-12-11 13:43 台北時間（UTC+8）】 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611299015) |
 | 2026-12-11 13:43:45 | 風險管理 | Tia OPT01-Short-v2（V2_B）讀碼紅隊：66.5R、470 天回撤期與 115 天穿日虧｜阻擋（進入紙盤前）｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611294879) |
-| 2026-12-11 13:43:38 | 開單審核 | Tia OPT01-Short-v2（V2_B）讀碼紅隊：480h 時間止損、TTL 24h、名額與同幣占用｜讀碼不阻擋，進 Paper 阻擋｜這不是驗收 | [2026-12-11](history/2026-12-11.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7611292221) |

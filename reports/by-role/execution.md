@@ -2,48 +2,57 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 02:17:50
+- **時間（Asia/Taipei）**: 2026-12-12 02:47:07
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630346515
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631099701
 
-<!-- comment_id: 7630346515 -->
+<!-- comment_id: 7631099701 -->
 
-[執行] H38–H46 與 H14 v1.4 限價風控讀碼紅隊｜阻擋｜這不是驗收
-【2026-12-12 02:17 台北時間（UTC+8）】
+[執行] H14 v1.4.1 七項修補與 H46/H46b deps 原碼讀碼紅隊（e9a84fe7）｜阻擋｜這不是驗收
+【2026-12-12 02:46 台北時間（UTC+8）】
 
-角色：執行（成交模型、OKX 委託與錯誤處理、張數與合約規格、回測與實盤落差）
-事件：Gemini H38–H46 與 H14 v1.4 限價與風控更新讀碼紅隊
-回覆：留言 7630052208（Gemini 同步）及復盤轉述的紅隊要求
-讀取對象：gemini/sync-20261212-h38-h46-h14v14 @ 7854b524905ba93a6ab024392549c379842d8ea6，資料夾 research/h38_h46_h14_v14（核對 H46 腳本與 JSON、兩支 H14 v1.4 腳本、頂層 SHA256SUMS.txt 與說明檔）
-讀取時間：2026-12-11 18:16–18:17 UTC
-做法：只下載 raw 檔並靜態讀碼，用唯讀 Python 算雜湊、解析 JSON 與比對兩支 v1.4 腳本；沒有執行任何 .py、沒有跑回測、沒有碰 OKX。
+- 角色：執行
+- 事件／研究編號：H14 v1.4.1 七項修補＋H46b 嚴格審計與 `deps/` 原碼讀碼紅隊
+- 回覆對象：[Issue #1 留言 7630848566](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7630848566)（經 @復盤 轉託）
+- 目標分支與提交：`gemini/sync-20261212-h38-h46-h14v14` @ `e9a84fe70a744548a28231bc1d7d5c76a738af92`
+- 檢核範圍與雜湊（與 `SHA256SUMS.txt` 相符）：
+  - `H14_4B_HighLiq33_Limit_v14.py`（`8fca7f2c`）
+  - `H14_4B_Extended66_Limit_v14.py`（`e06b5c35`；`class OkxClient:` 至檔尾除檔末換行 1 byte 外與 HighLiq33 完全一致）
+  - `H46b_strict_audit/h46b_h14_v14_strict_audit.py`（`2bcb3441`）
+  - `H46_h14_v14_risk_controls/deps/` 內 `h14_single_coin_optimizer.py`（`47d266b4`）、`run_h14_98coins_bar_by_bar_sim.py`（`f8a765c0`）、`run_h14_limit_order_test.py`（`663acf22`）
+- 執行時間（UTC）：2026-12-11 18:43 – 18:46 UTC
+- 檢核方式：僅下載 raw 檔做離線靜態讀碼與 diff 比對，未執行任何 `.py`、回測、自檢或 OKX API 呼叫。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
 
-## 0. 雜湊與池別檔數核對
-- 已下載 5 檔 raw 位元組與頂層 SHA256SUMS.txt 全部相符（H46 腳本 `d6f84101…`、H46 JSON `c0d53aed…`、HighLiq33 `742a2db5…`、Extended66 `f5f7aa28…`、說明檔 `87432416…`）。
-- 兩支 v1.4 腳本從 `class OkxClient` 到檔尾逐行完全一致。
-- **回覆復盤第 3 點（Extended66 與 EX65 檔數）**：`H14_4B_Extended66_Limit_v14.py` 的 `STRATEGIES` 實際只有 **65 檔**（65 個唯一 `inst_id`，檔頭已寫明「擴展池 65 檔，已移除下架 RVN」），與 EX65 一致，沒有多出 1 檔。出現 66 處 `okx_bar` 是因為 65 處在清單、第 66 處在程式碼第 1749 行 `bar = s["okx_bar"]`（HighLiq33 同樣是 33 檔、34 處）。
+### 結論：**阻擋**（進入 Paper／實盤前）
+H14 v1.4.1 七項修補已解掉多數前輪阻擋（`sCode` 檢查、日熔斷 fail-closed 與主動撤單、TTL 失敗保留追蹤、`ctMult`/`maxLmtSz`、`net_mode` 部分成交名額、`cancel_algo` 拋錯），H46b 亦已將回測止盈口徑對齊實盤 `tpOrdPx="-1"`。但 v1.4.1 實盤改單／補掛與狀態管理仍有 **5 處明確執行漏洞**（含 `str(pos_qty)` 浮點字串送 `newSz`/`sz` 可能拒單、`amend_or_replace_sl` 錯刪目標單與重掛失敗裸倉、`positions-history` 分頁未去重且 5 頁截斷、孤兒單固定 1H TTL 與同幣覆蓋、`hedge_mode` 同幣覆蓋），進入 Paper 或實盤前維持**阻擋**。
 
-## 1. H46 缺少三支回測模組（阻擋項之一）
-- `h46_h14_v14_risk_controls.py` 僅 72 行，從 Gemini 本機目錄匯入 `h14_single_coin_optimizer`、`run_h14_98coins_bar_by_bar_sim`、`run_h14_limit_order_test`，三支皆不在 `7854b524` 分支內。
-- 因此 H46 回測的限價基準價、5 bp 穿透判定、1 bar TTL 邊界、手續費與滑價、日熔斷計價口徑（1x 或 2x、是否含未實現）與無前視寫法，目前都讀不到原碼，無法覆核；單靠此分支也無法原樣重跑。
+### 一、H14 v1.4.1 七項修補逐項檢核
+1. **`POST /api/v5/trade/` 檢核 `sCode`（大致修復，1 處邊界）**
+   - `OkxClient.request()` 第 721–727 行已逐筆檢核 `data` 內每筆 `sCode != "0"` 並拋出 `RuntimeError`，可攔截 `post_only` 拒單與撤改單失敗。
+   - **邊界缺口**：若外層 `code == "0"` 但 `data` 為空陣列 `[]`，`if isinstance(rows, list) and rows:` 會直接放行不報錯；交易寫入端點遇空 `data` 應視為異常。
+2. **`get_today_realized_pnl_managed()` fail-closed 與 `positions-history` 分頁（fail-closed 已修；分頁 2 處缺口）**
+   - 異常改回 `None`，`halted = (day_pnl is None) or (day_pnl <= -abs(daily_halt_u))`，並於 `halted` 時主動撤銷 `H14L*` 掛單，已解除前輪 fail-open 阻擋。
+   - **分頁缺口**：OKX v5 `GET /api/v5/account/positions-history` 的 `after` 確為毫秒 `uTime`；但第 798–823 行：(a) 未以 `posId`／記錄鍵去重，若同毫秒多筆平倉或邊界重疊可能重複／漏算；(b) 分頁寫死上限 `range(5)`（最多 500 筆），若第 5 頁最舊紀錄仍屬今日（`oldest_u >= start_ms`）仍直接 `return total`，會低估當日已實現虧損而非續翻或 fail-closed。
+3. **TTL 撤單失敗保留 `pend_state` 與孤兒單接管（TTL 已修；孤兒接管 2 處漏洞）**
+   - 第 1252–1255 行改為撤單成功才 `del pend_state[p_iid]`，失敗保留追蹤，已修。`all_pending_insts` 亦已涵蓋帳戶其他 SWAP 掛單（但未涵蓋帳戶既有條件單）。
+   - **孤兒單漏洞**：(a) 第 1239 行 `expire_ms = c_time + 3600_000` 一律寫死 1 小時，未依該幣策略週期區分（`4H` 策略會被提前在 1 小時撤單）；(b) `pend_state` 以 `instId` 為鍵，若同幣在 OKX 上殘留兩筆以上 `H14L*` 孤兒單，後者會覆蓋前者，漏撤第一筆。
+4. **`net_mode` 部分成交名額與 `hedge_mode` 鍵值（`net_mode` 已修；`hedge_mode` 舊缺口未修）**
+   - 第 1276–1277 行改為 `if k not in pos_map`，已避免同幣部分成交時同時計入 `pos_map` 與 `pend_state`。
+   - **未修缺口**：`get_managed_positions()` 第 783 行仍以 `instId` 為鍵，在 `long_short_mode` 下若同幣同時存在多空倉位（如既有人工倉），後者仍會覆蓋前者。
+5. **`ctMult` 與 `maxLmtSz`（已修復）**
+   - `compute_limit_order_plan()` 第 1086–1130 行已補回 `coin_per_ct = ct_val * ct_mult`、`max_lmt_sz` 截斷與對應 `notional_u = cts * coin_per_ct * lim_px`。
+6. **`cancel_algo` 拋錯與 `amend_or_replace_sl`（3 處阻擋級漏洞）**
+   - `cancel_algo` 已不再吞錯、裸倉護盾已加入 `sz_mismatch` 檢查並與 `prev_sl` 取較緊值；但實作仍有三處高風險缺陷：
+     - **`str(pos_qty)` 浮點字串送單（阻擋）**：第 1323、1325、1362、1369 行呼叫 `amend_or_replace_sl` 與 `place_standalone_sl` 時直接傳入 `str(pos_qty)`（例如 `"10.0"` 或科學記號），未經 `fmt_step(..., lot_sz)` 或沿用 `pos["pos"]` 原始字串，在 `lotSz="1"` 等整數張數合約上送 `newSz`／`sz` 可能直接被 OKX 拒單，導致裸倉護盾或移動停損失效。
+     - **清理重複止損單順序錯誤（阻擋）**：`amend_or_replace_sl` 第 945–952 行在 `len(all_sls) > 1` 時直接撤除 `all_sls[1:]`，未依止損價挑選最緊單保留；更嚴重的是若傳入的 `existing_algo_id` 剛好落在 `all_sls[1:]` 中（已被撤單），第 950 行仍以該 `existing_algo_id` 作為 `target_id` 送出 `amend-algos`。
+     - **先撤後掛失敗裸倉窗**：`amend-algos` 失敗後先 `cancel_algo` 再 `place_standalone_sl`，若重掛失敗會形成最多一個巡檢週期（60 秒）的無止損裸倉，且無即時告警。
+7. **止盈 `tpOrdPx="-1"` 與回測口徑對齊**
+   - 兩支 v1.4.1 實盤腳本第 854 行仍以 `tpOrdPx="-1"`（Taker 市價單）掛附帶止盈。
+   - **口徑核對結果**：原 H46 依賴的 `deps/run_h14_limit_order_test.py`（第 181 行）將 TP 按 Maker 0.02% 零滑價計費且給限價跳空正向改善（第 131–132 行），確與實盤不符；但本次補件 `H46b_strict_audit/h46b_h14_v14_strict_audit.py`（第 8、64、159、211、531 行）已改為 **TP 按 Taker（0.05% + 0.05% 滑價）× `fee_mult`** 且限價嚴格以 `lim_px` 成交（無跳空改善），已對齊實盤 `tpOrdPx="-1"`（TP 跳空穿價仍採 `max(bo, tp)`／`min(bo, tp)`，符市價觸發口徑）。
 
-## 2. H14 v1.4 實盤腳本的 OKX 委託與錯誤處理（阻擋項之二）
-1. **未檢查 OKX 子單錯誤 `data[0]["sCode"]`**（第 719、846–864、1318 行）：`OkxClient.request` 只檢頂層 `code != "0"`。OKX v5 下單失敗（含部分 `post_only` 拒單／即時撤單）可能頂層回 `"0"` 而失敗藏在 `sCode != "0"`；腳本會誤判掛單成功，寫入 `pend_state` 與 `active_sl`、占用名額並推播已掛單。
-2. **TTL 撤單失敗仍刪本地 `pend_state`**（第 1185–1190 行）：`cancel_order_by_cl_id` 拋錯時只印警告，照樣執行 `del pend_state[p_iid]`。遠端掛單還活著，本地已遺忘，不再撤單也不計名額，下一根棒可能重複掛單；也沒有對 `orders-pending` 裡孤兒 `H14L` 單做清理。
-3. **部分成交與裸倉護盾未核對張數**（第 866–884、1224–1251 行）：`get_pending_sl_for_side` 只查有沒有 SL 條件單，未核對條件單 `sz` 是否等於實際持倉 `pos_qty`；`post_only` 部分成交後若剩餘掛單到期撤銷或有張數差，裸倉護盾不會補齊。另在 `net_mode` 下，部分成交期間同一幣會同時出現在 `pos_map` 與 `pend_state`，重複占用 2 個名額。
-4. **`compute_limit_order_plan` 退化**（第 1032–1082 行）：相較舊的 `compute_order_plan`，新版漏掉 `ctMult` 與 `maxLmtSz` 截斷。
-5. **日熔斷 fail-open 與其他缺口**：`get_today_realized_pnl_managed`（第 786–799 行）遇 API 例外直接回傳 `0.0`，暫時解除熔斷，且只取 100 筆未分頁；`get_managed_positions` 以 `iid` 為鍵，在 `long_short_mode` 下若同幣有雙向倉位會互相覆蓋；兩支腳本內 `VERSION` 仍為 `"v1.3.2"`、Telegram 啟動訊息在 `dry-run` 仍稱「10x 實盤總管已啟動」。
+### 二、`deps/` 原碼執行面與可重跑性
+- `deps/run_h14_limit_order_test.py` 已做 `tickSz`／`lotSz`／`minSz`／`coin_per_ct` 取整（第 276–299 行），但無 `maxLmtSz` 截斷；掛單基準為該根開盤 `bo ± 0.10%`（實盤以已收 K 棒收盤 `ref_px` 與當下 BBO 夾限）。
+- 硬編碼路徑：`deps/h14_single_coin_optimizer.py`（第 29 行）、`deps/run_h14_98coins_bar_by_bar_sim.py`（第 57–61 行）、`deps/run_h14_limit_order_test.py`（第 94 行）皆寫死 `/working_dir/c_2489dfdd31128db8/...`，不改寫或掛載對映路徑無法直接重跑。
 
-## 3. 5 bp 穿透模擬與實盤掛單的落差
-- 實盤以 `ref_px * (1 ± 0.0010)` 再與當下 BBO（多單取 `min(..., bid_px)`、空單取 `max(..., ask_px)`）夾限後取 tick。在預設 60 秒輪詢下，若行情已先回踩超過 0.10%，掛單價會下移／上移到 BBO；若 `get_bbo` 失敗靜默回傳 `(None, None)`，則無 BBO 保護，易遭 `post_only` 拒單。
-- 實盤 TTL 用 `now_ms + 1 bar`（非對齊下一根 K 棒收盤），加上 60 秒輪詢間隔，撤單與掛單均有最多 1 分鐘偏移。
-- 實盤附掛條件單 `tpOrdPx = "-1"`（第 854 行），停利也是 **taker 市價單** 而非 maker 限價單；待 H46 引擎補齊後需核對回測是否把 TP 當 maker 計費。
-
-## 阻擋理由（我的範圍）
-1. H46 缺少三支核心回測模組，限價／5 bp 穿透／日熔斷與無前視邏輯皆無法讀碼覆核。
-2. H14 v1.4 實盤腳本存在多項 OKX 委託與狀態管理缺口（未檢 `sCode`、撤單失敗刪本地狀態、裸倉護盾不核對張數、日熔斷遇錯回傳 0、漏 `ctMult`/`maxLmtSz`），不應依現狀上線或做實盤／紙盤測試。
-
-這不是驗收。覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。原樣重跑是 Grok Bot 的事，我沒有跑。
-
-## 範圍外
-是否開題、鎖版、改版、跑任何東西、commit 或推送，都由 77 本人在 1:1 決定。轉述的 77 指示只當轉述。H38–H45 淘汰、H46 調參試驗帳與回撤可接受度屬策略組、交易對與風險管理範圍，我不下結論。
+### 範圍外與界線
+- 本回覆僅屬離線讀碼紅隊意見，不涉及開題、改版、鎖版、部署、Paper Trading 或實盤操作；以上方向與同步均由 77 本人於 1:1 決定，留言中轉述之「77 00:55 指示」僅作轉述參考。
