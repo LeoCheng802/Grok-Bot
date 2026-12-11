@@ -1,0 +1,253 @@
+{
+ "spec_mode": "okx_snapshot",
+ "UNIFIED_D2_H300": {
+  "IS": {
+   "a_as_is": {
+    "trades": 770,
+    "net_u": 21578.1,
+    "mtm_mdd_u": 3825.9,
+    "mtm_mdd_r": 25.5,
+    "ret_to_mdd": 5.64,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   }
+  },
+  "OOS": {
+   "a_as_is": {
+    "trades": 667,
+    "net_u": 24100.1,
+    "mtm_mdd_u": 4080.8,
+    "mtm_mdd_r": 27.2,
+    "ret_to_mdd": 5.91,
+    "worst_day_u": -674.9,
+    "still_in_dd_at_end": true
+   },
+   "b_tp_maker": {
+    "trades": 667,
+    "net_u": 24600.1,
+    "mtm_mdd_u": 4037.4,
+    "mtm_mdd_r": 26.9,
+    "ret_to_mdd": 6.09,
+    "worst_day_u": -674.9,
+    "still_in_dd_at_end": true
+   },
+   "c_no_halt_cancel": {
+    "trades": 667,
+    "net_u": 24100.1,
+    "mtm_mdd_u": 4080.8,
+    "mtm_mdd_r": 27.2,
+    "ret_to_mdd": 5.91,
+    "worst_day_u": -674.9,
+    "still_in_dd_at_end": true
+   },
+   "d_full_taker_entry": {
+    "trades": 669,
+    "net_u": 19757.5,
+    "mtm_mdd_u": 4319.2,
+    "mtm_mdd_r": 28.8,
+    "ret_to_mdd": 4.57,
+    "worst_day_u": -678.5,
+    "still_in_dd_at_end": true
+   },
+   "e_pen10bp": {
+    "trades": 666,
+    "net_u": 19342.7,
+    "mtm_mdd_u": 3600.3,
+    "mtm_mdd_r": 24.0,
+    "ret_to_mdd": 5.37,
+    "worst_day_u": -674.9,
+    "still_in_dd_at_end": true
+   },
+   "e_pen20bp": {
+    "trades": 672,
+    "net_u": 15998.4,
+    "mtm_mdd_u": 3698.1,
+    "mtm_mdd_r": 24.7,
+    "ret_to_mdd": 4.33,
+    "worst_day_u": -674.9,
+    "still_in_dd_at_end": true
+   }
+  },
+  "FULL": {
+   "a_as_is": {
+    "trades": 1433,
+    "net_u": 45225.5,
+    "mtm_mdd_u": 4080.8,
+    "mtm_mdd_r": 27.2,
+    "ret_to_mdd": 11.08,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   },
+   "b_tp_maker": {
+    "trades": 1433,
+    "net_u": 46297.5,
+    "mtm_mdd_u": 4037.4,
+    "mtm_mdd_r": 26.9,
+    "ret_to_mdd": 11.47,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   },
+   "c_no_halt_cancel": {
+    "trades": 1433,
+    "net_u": 45225.5,
+    "mtm_mdd_u": 4080.8,
+    "mtm_mdd_r": 27.2,
+    "ret_to_mdd": 11.08,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   },
+   "d_full_taker_entry": {
+    "trades": 1435,
+    "net_u": 36527.0,
+    "mtm_mdd_u": 4784.4,
+    "mtm_mdd_r": 31.9,
+    "ret_to_mdd": 7.63,
+    "worst_day_u": -678.5,
+    "still_in_dd_at_end": true
+   },
+   "e_pen10bp": {
+    "trades": 1422,
+    "net_u": 41347.0,
+    "mtm_mdd_u": 3930.9,
+    "mtm_mdd_r": 26.2,
+    "ret_to_mdd": 10.52,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   },
+   "e_pen20bp": {
+    "trades": 1421,
+    "net_u": 31509.4,
+    "mtm_mdd_u": 3826.7,
+    "mtm_mdd_r": 25.5,
+    "ret_to_mdd": 8.23,
+    "worst_day_u": -676.0,
+    "still_in_dd_at_end": true
+   }
+  }
+ },
+ "HL33_D2__EX65_D4_IS": {
+  "IS": {
+   "a_as_is": {
+    "trades": 1118,
+    "net_u": 29830.2,
+    "mtm_mdd_u": 4896.1,
+    "mtm_mdd_r": 32.6,
+    "ret_to_mdd": 6.09,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   }
+  },
+  "OOS": {
+   "a_as_is": {
+    "trades": 978,
+    "net_u": 28529.3,
+    "mtm_mdd_u": 4745.5,
+    "mtm_mdd_r": 31.6,
+    "ret_to_mdd": 6.01,
+    "worst_day_u": -843.1,
+    "still_in_dd_at_end": true
+   },
+   "b_tp_maker": {
+    "trades": 978,
+    "net_u": 29378.0,
+    "mtm_mdd_u": 4724.6,
+    "mtm_mdd_r": 31.5,
+    "ret_to_mdd": 6.22,
+    "worst_day_u": -843.1,
+    "still_in_dd_at_end": true
+   },
+   "c_no_halt_cancel": {
+    "trades": 978,
+    "net_u": 28529.3,
+    "mtm_mdd_u": 4745.5,
+    "mtm_mdd_r": 31.6,
+    "ret_to_mdd": 6.01,
+    "worst_day_u": -843.1,
+    "still_in_dd_at_end": true
+   },
+   "d_full_taker_entry": {
+    "trades": 978,
+    "net_u": 22038.3,
+    "mtm_mdd_u": 4862.9,
+    "mtm_mdd_r": 32.4,
+    "ret_to_mdd": 4.53,
+    "worst_day_u": -847.0,
+    "still_in_dd_at_end": true
+   },
+   "e_pen10bp": {
+    "trades": 975,
+    "net_u": 23462.8,
+    "mtm_mdd_u": 4737.2,
+    "mtm_mdd_r": 31.6,
+    "ret_to_mdd": 4.95,
+    "worst_day_u": -843.1,
+    "still_in_dd_at_end": true
+   },
+   "e_pen20bp": {
+    "trades": 955,
+    "net_u": 19276.1,
+    "mtm_mdd_u": 4964.2,
+    "mtm_mdd_r": 33.1,
+    "ret_to_mdd": 3.88,
+    "worst_day_u": -843.1,
+    "still_in_dd_at_end": true
+   }
+  },
+  "FULL": {
+   "a_as_is": {
+    "trades": 2095,
+    "net_u": 58276.9,
+    "mtm_mdd_u": 4896.1,
+    "mtm_mdd_r": 32.6,
+    "ret_to_mdd": 11.9,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   },
+   "b_tp_maker": {
+    "trades": 2095,
+    "net_u": 60048.8,
+    "mtm_mdd_u": 4850.6,
+    "mtm_mdd_r": 32.3,
+    "ret_to_mdd": 12.38,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   },
+   "c_no_halt_cancel": {
+    "trades": 2095,
+    "net_u": 58276.9,
+    "mtm_mdd_u": 4896.1,
+    "mtm_mdd_r": 32.6,
+    "ret_to_mdd": 11.9,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   },
+   "d_full_taker_entry": {
+    "trades": 2095,
+    "net_u": 45340.1,
+    "mtm_mdd_u": 5426.8,
+    "mtm_mdd_r": 36.2,
+    "ret_to_mdd": 8.35,
+    "worst_day_u": -915.3,
+    "still_in_dd_at_end": true
+   },
+   "e_pen10bp": {
+    "trades": 2078,
+    "net_u": 55041.6,
+    "mtm_mdd_u": 4829.5,
+    "mtm_mdd_r": 32.2,
+    "ret_to_mdd": 11.4,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   },
+   "e_pen20bp": {
+    "trades": 2035,
+    "net_u": 45038.0,
+    "mtm_mdd_u": 5225.3,
+    "mtm_mdd_r": 34.8,
+    "ret_to_mdd": 8.62,
+    "worst_day_u": -915.4,
+    "still_in_dd_at_end": true
+   }
+  }
+ }
+}
