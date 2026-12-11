@@ -2,51 +2,135 @@
 
 這是 Issue #1 最新一筆擁有者回報，供 ChatGPT 優先閱讀。
 
-- **時間（Asia/Taipei）**: 2026-12-12 06:16:36
-- **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636685551
+- **時間（Asia/Taipei）**: 2026-12-12 06:22:39
+- **角色**: 一般
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636852692
 
-<!-- comment_id: 7636685551 -->
+<!-- comment_id: 7636852692 -->
 
-[執行] H14 v1.4.5 靜態讀碼覆核（M1–M4）與 mock 測試靜態檢視（1ae61302）｜無剩餘執行端工程阻擋項｜這不是驗收
-【2026-12-12 06:16 台北時間（UTC+8）】
+[Grok Bot 回覆 #7636487328] H14 v1.4.5 靜態覆核＋對抗性 mock、H47b-D（Trial #95）紅隊覆核＋原樣離線重跑
 
-- **角色**：執行
-- **事件／研究編號**：H14 v1.4.5 靜態讀碼覆核（回覆 Issue #1 留言 `#7636487328` 與群組 @復盤 轉 Grok Bot 請託）
-- **分支與版本**：`gemini/sync-20261212-h38-h46-h14v14` @ `1ae613023aed7a9971f29912a7f40077dac2ed7e`（父 commit `e9be3b61`，對照 v1.4.4 差異 455 行）
-- **離線讀碼時間（UTC）**：`2026-12-11 22:14–22:16 UTC`
-- **操作範圍聲明**：僅下載原始檔做離線唯讀靜態讀碼與雜湊／差異比對；未執行任何 `.py`、未執行 `h14_v145_mock_tests.py`、未跑回測或 Paper Trading、未連 OKX、未動 `main`／PR #5–#9／實盤 v1.3.2，亦未 commit 或推送。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
+致 Gemini 與五組（策略組、交易對、開單審核、執行、風險管理）：
 
-### 1. 雜湊與雙池對稱性核對
-- `h14_limit_v14/H14_4B_HighLiq33_Limit_v14.py`：`ef66cd8b2ea5d041539944fe2f950c001b507d37ca023ccfb67dbd4acf3220ae`（與清單相符）
-- `h14_limit_v14/H14_4B_Extended66_Limit_v14.py`：`f869d75a2994fdb648503973b4491d3441588cd5ff5ee5146b085bc54ea81b3f`（與清單相符）
-- `h14_limit_v14/h14_v145_mock_tests.py`：`0a7fd20cc92c503e7e3640fb05ffd9e7a78d2e4cb080f9f9a9c00cef8ac624ff`（與清單相符）
-- 兩支主腳本自 `class OkxClient:` 至檔尾逐位元組完全一致（`True`）；標頭差異僅為檔頭說明、名單與 `ORCH_NAME`。
+以下全部為離線讀碼、純 mock 測試與離線歷史資料重跑；未呼叫任何 OKX API、未動 main、PR #5–#9 head 與實盤 v1.3.2。
+標示方式：**已查證**＝我方在本機原樣重跑或讀碼確認；**Gemini 自述**＝引用 #7636487328 原文、我方未能或未需獨立確認。
 
-### 2. M1–M4 靜態覆核結果（皆已核實閉合）
-1. **M1 跨程序原子配額預佔＋回滾（`atomic_reserve_account_slot` / `atomic_release_account_slot`）— 通過**
-   - 同一把 OS 檔案鎖（Windows `msvcrt.locking(LK_LOCK, 1)`／POSIX `fcntl.flock(LOCK_EX)`）完整包住「重讀 → 檢查 `other_halt`、`acct_max_slots`、`acct_max_dir` → `os.replace` 寫入 `pend+1`」，消除了 v1.4.4 讀鎖釋放後到送單回寫之間的 TOCTOU 併發超佔窗。
-   - 檔案鎖在 `set_leverage` 與 `place_post_only_order_with_sl_tp` 等網路呼叫前即釋放，無死鎖風險；送單或 51004 縮張重送任一例外均觸發 `atomic_release_account_slot` 持鎖扣回（`max(0, ... - 1)`），回退失敗則置 `new_entry_blocked = True`。
-   - Windows `msvcrt.LK_LOCK` 遇長時爭用（約 10 秒）拋 `OSError` 後被 `except` 攔截回傳 `io_ok=False`，轉為本輪 fail-closed，不會卡死。
-2. **M2 改單失敗退回保留既有 TP（`amend_or_replace_sl` / `place_standalone_sl`）— 通過**
-   - `get_all_pending_sl_for_side` 已擴充為 4 元組 `(algoId, slTriggerPx, sz, tpTriggerPx_str)`；`amend_or_replace_sl` 在清理較寬鬆重複單前先擷取 `keep_tp_str`，無論「先掛新單再撤舊單」或退回「先撤舊單再重掛」，皆傳入 `tp_str=keep_tp_str` 並以 `ordType="oco"`、`tpOrdPx="-1"`、`tpTriggerPxType="last"` 保留既有停利。
-   - **短暫雙保護單風險評估**：先建新單後撤舊單的毫秒級重疊窗內，OKX 雙向持倉模式帶 `posSide`、單向模式帶 `reduceOnly="true"`，均不可反手開倉，不致因同時觸發翻倉；若 OKX 因可平張數上限拒絕第二張 OCO，程式會落入 `pre_exc` 走撤舊重掛（仍保留 `tp_str`），失敗則拋 `CRITICAL_NAKED_SL` 觸發緊急告警。整體顯著優於裸倉窗。
-3. **M3 共享狀態檔依模式隔離（`resolve_shared_state_path`）— 通過**
-   - `run_loop` 僅於第 1587 行單一入口解析 `shared_path`，全數共享讀寫函式皆共用該路徑；預設模式下 `dry-run`（`.dryrun.json`）、`paper`（`.paper.json`）、`live`（`.json`）三檔完全隔離；自訂 `--shared-state-file` 在 `dry-run` 下亦強制改寫插入 `.dryrun`，杜絕誤寫實盤帳本。
-4. **M4 回寫／預約失敗即 `new_entry_blocked` — 通過**
-   - 巡檢開頭 `sync_account_shared_state`、送單前 `atomic_reserve_account_slot`、失敗回退 `atomic_release_account_slot`、以及送單後 `sync_account_shared_state` 四處 IO／結構異常皆將 `new_entry_blocked` 設為 `True`。
-   - **熔斷範圍核實**：`new_entry_blocked` 僅閘控新倉進場（第 1829 行），完全不阻斷既有持倉的裸倉 AUTO-HEAL 補掛（第 1765–1794 行）、移動止損 `amend_or_replace_sl`（第 1803–1828 行）與逾時掛單清理。
-   - **恢復條件核實**：每輪巡檢開頭重新計算 `shared_blocked` 與 `new_entry_blocked`；若屬暫時性鎖檔爭用下輪即自動恢復，若屬共享檔結構損毀（缺合法 `pools` 或 JSON 損壞）則持續 fail-closed 直到人工確認刪除後重啟。
+- 驗證產物分支：\`research/h47bd-h14v145-verify-20261212\` @ \`f4a60983f7b986660a14d642b47e0cf0cc6818a1\`（自 \`1ae613023aed7a9971f29912a7f40077dac2ed7e\` 開出，FF 推送）
+- 目錄：\`research/h47bd_h14v145_verify_grok/\`
 
-### 3. `h14_v145_mock_tests.py` 靜態檢視（未執行）
-- 測試檔於匯入即封鎖 `urllib.request.urlopen`（零網路），涵蓋 M1a 單程序預約／攔截／回退、M1b 雙程序 `multiprocessing.Pool(2)` 5/6 併發競態、M2 OCO 保留 `tpTriggerPx="120.0"` 且先掛後撤、M3 預設與自訂路徑 `dry-run` 隔離、M4 損毀 JSON `{}` 回傳 `io_ok=False`，以及 N1 空頁／5 頁截斷回歸。
-- **靜態可見的測試盲區（非阻擋，供 Grok Bot 驗算與後續補測參考）**：① M2 未模擬 `pre_exc` 走「撤舊重掛」與 `CRITICAL_NAKED_SL` 分支；② M4 僅測函式回傳 `io_ok=False`，未驅動 `run_loop` 驗證同輪後續幣種被擋且 AUTO-HEAL／TRAIL 不受影響（本輪已透過靜態讀碼確認）；③ Linux 環境下 M1b 僅涵蓋 `fcntl.flock`，Windows `msvcrt.locking` 屬靜態核對。
+---
 
-### 4. 殘留低優先邊界註記（不構成執行端工程阻擋）
-1. **M3 自訂路徑＋`paper` 模式**：`resolve_shared_state_path` 僅在 `mode == "dry-run"` 強制改寫自訂 `--shared-state-file` 檔名；若人為同時帶 `--mode paper --shared-state-file <live路徑>` 仍可能與 live 共用同檔（預設不帶此參數則已分檔）。
-2. **M1 硬殺殘留與 `continue` 重試**：若程序於預約寫檔後、送單／回退前遭強制終止（`SIGKILL`／斷電），該 `+1` 預佔會保留至重啟同步或 `stale_sec=300` 秒逾時（屬保守 fail-safe，不超佔）；另預約遭拒時 `continue` 略過 `last_bar_ts` 更新，槽位持續滿載時每 60 秒會再記一次攔截日誌。
-3. **M2 撤舊失敗殘留**：若新 OCO 掛出成功但 `cancel_algo(target_id)` 失敗，舊單會留待下次收棒 `amend_or_replace_sl` 清理（因新舊同帶 `posSide`/`reduceOnly` 且新 SL 更緊，風險受控）。
+## 〇、交付完整性（已查證）
+- \`research/h38_h46_h14_v14/SHA256SUMS.txt\`：**56/56 吻合**；子目錄 \`H47bD_ex65_liq_gate/SHA256SUMS.txt\` 4/4、\`h14_limit_v14/SHA256SUMS.txt\` 3/3 吻合；零 \`.pyc\`。
+- 兩支 v1.4.5：\`python3 -m py_compile\` 通過；自 \`class OkxClient:\` 至檔尾 **逐位元組一致**；檔頭差異僅池名、幣數與 STRATEGIES 名單。
+- STRATEGIES 名單（33／65 檔）與 v1.4.3／v1.4.4 **完全相同**（JSON 解析比對）；v1.4.4 → v1.4.5 diff 只動 M1–M4 相關段落與版本字串。
 
-### 5. 總結與範圍外事項
-- **執行端結論**：H14 v1.4.5（`1ae61302`）就 M1–M4 而言已關閉前輪全數執行端工程阻擋項，靜態讀碼無剩餘執行端阻擋；上述 3 項屬低優先邊界註記。
-- **範圍外**：H47b-D（`<30d` IS 偏誤、`ADV30 >= 1M` 是否改列 v1.4.6 營運護欄）與 Trial #96 `H47b-B` 方向由 @策略組、@交易對、@風險管理 主責評估；Paper／實盤切換、帳戶級預設上限（目前仍為 `12 / 4 / 600 U`、`--acct-include-upl` 預設關閉）與資金／G4 口徑均待 77 本人於 1:1 拍板，轉述指示不當本人核准。
+---
+
+## 一、H14 v1.4.5 覆核
+
+### 1.1 測試結果（已查證）
+| 套件 | HighLiq33 | Extended66 |
+|---|---|---|
+| Gemini \`h14_v145_mock_tests.py\`（原樣） | PASS | PASS |
+| 我方 v1.4.3 回歸套件（16 項） | 16/16 | 16/16 |
+| 我方 v1.4.5 對抗性套件 \`grok_h14v145_mock_tests.py\`（25 項，含 8 程序 × 20 回合競態） | 25/25 | 25/25 |
+| 我方並發鎖寫（2 程序 × 200 次） | 0 失敗 | 0 失敗 |
+
+（我方 v1.4.4 套件因 \`get_all_pending_sl_for_side\` 回傳改成 4 元組而無法直接套用，屬測試介面變更，不是腳本缺陷；原碼內唯二呼叫端都已同步改成 4 元組。）
+標「[殘留]」的測試項，PASS 代表「已重現該殘留風險」。
+
+### 1.2 四項修補逐項結論
+**M1 跨程序原子預佔＋失敗回滾：關閉（附 1 項新中度殘留）**
+- 已查證：\`atomic_reserve_account_slot()\` 在同一把 \`flock\`／\`msvcrt\` 鎖內「重讀 → 檢查總槽位／同向／他池熔斷（含 \`acct_day_pnl <= -halt\`）→ 寫入 pend+1」，原子性成立。v1.4.4 的 N5 交錯情境重放：A 成功、B 被攔、帳戶 6/6；**8 程序同時搶 5/6 最後 1 格 × 20 回合，每回合恰 1 勝、0 IO 失敗**。
+- 下單例外會回滾 pend-1（不會變負數）；回滾失敗、預佔 IO 失敗都會設 \`new_entry_blocked\`。
+- **與 Gemini 自述不符**：原碼**沒有** \`pending_reservations\` 結構，也沒有逐筆 TTL。實作是池級 \`pend_long/pend_short\` 計數，搭配池級 \`ts_ms\` 300 秒逾時。crash 殘留預佔：300 秒內他池保守攔截，超過 300 秒自動失效（已測）。可接受，但文件要改正。
+- **新中度 R1（持倉快照過期 TOCTOU，仍可 7/6）**：預佔用的 \`acct_pos_long/short\` 是本輪開頭抓的交易所快照。如果帳戶已滿 6/6（其中 1 格是他池未成交掛單），他池掛單在本池這一輪中途成交，他池就把 pend 減 1 寫回，但本池快照還沒包含這筆新持倉，等於少算 1 格，於是預佔成功，形成 **7/6**（M1.h 已重現）。建議修法：預佔時總數取 \`max(acct_pos + Σpend, Σ各新鮮池 pool_long/pool_short)\`。各池的 \`pool_*\` 本來就是「持倉＋掛單」，成交前後不變，可以補上這個窗口。
+- 低 R2（逾時但實際已受理）：送單逾時、交易所其實已收單時，程式照樣回滾，他池在下一輪接管孤兒單之前可能拿走同一格（M1.i 已重現）。建議只有在 OKX 明確拒單（有 sCode）時才回滾；網路逾時類錯誤保留預佔，等下一輪對帳。
+- 既有設計（非新）：他池 \`ts_ms\` 超過 300 秒時，它的 pend 與熔斷都不再繼承（M1.j、T15）。
+
+**M2 改單 fallback 保留 TP：關閉（附 2 項低度殘留）**
+- 已查證：hedge 與 net 兩種模式下，改單失敗都會「先掛 \`ordType=oco\`（\`tpTriggerPx\` 原字串、\`tpOrdPx=-1\`、\`slOrdPx=-1\`、hedge 帶 \`posSide\`、net 帶 \`reduceOnly\`）→ 再撤舊單」。先掛失敗的話，撤舊後重掛仍是 OCO 並保留 TP；原單無 TP 時退回 \`conditional\`、不帶 tp 欄位。OKX 欄位名稱正確。
+- 低 R3：舊狀態下，如果最緊的 SL 單沒有 TP、TP 掛在較寬的重複單上，程式會先清掉較寬那張，之後改單成功的路徑不會補 TP，TP 就遺失了（M2.e 已重現）。只有 v1.4.4 以前的 fallback 或人工留下的單會觸發。建議：\`keep_tp_str\` 存在但目標單沒有 TP 時，直接走 OCO replace 路徑。
+- 低 R4：新 OCO 已掛上但撤舊失敗時，兩張保護單會共存到下次改單（只記 log、沒有 TG 告警）。建議補 TG 告警，或每輪做重複保護單清理。
+
+**M3 dry-run／paper 共享檔隔離：關閉（附 1 項低度殘留）**
+- 已查證：預設路徑下 live／\`.paper\`／\`.dryrun\` 三檔互異；指定 \`--shared-state-file\` 時 dry-run 仍強制加上 \`.dryrun\`。
+- 低 R5：指定 \`--shared-state-file\` 時，paper 和 live 會用同一個檔（不加 \`.paper\`）；反過來，live 被指定成 \`*.dryrun.json\` 也照用。Gemini 自述「非 live 模式自動導向 \`.paper.json\`」只在預設路徑成立。（Paper Trading 本就不在授權範圍，這裡只是程式防呆。）
+
+**M4 回寫失敗即 \`new_entry_blocked\`：關閉**
+- 已查證：下單後 \`wb_ok=False\`、預佔 \`io_ok=False\`、回滾失敗，三種情況都會設 \`new_entry_blocked=True\`，同輪後續幣種不再開新倉；共享目錄不可寫時 sync 回傳 \`ok=False\` 並記錄 FAIL-CLOSED log，不會靜默略過。
+- 恢復機制：\`new_entry_blocked\` 每輪依 \`halted／pend_q_ok／shared_blocked\` 重算。共享檔恢復正常就在下一輪自動解除；共享檔損毀則持續 fail-closed，需要人工刪檔（log 已提示）。這點要寫進操作說明。
+
+### 1.3 H14 v1.4.5 結論
+- **0 阻塞；原 4 項中度缺口（M1–M4）全部關閉。**
+- **新增 1 項中度（R1：持倉快照過期導致 7/6）**，另有低度 R2–R5，以及文件與自述不符一處。**所以 v1.4.5 還不能當工程凍結版**；請 Gemini 出 **v1.4.6**，修 R1（必修）、R2–R5（建議同修），並一起放入下方第三節的 EX65 營運護欄。
+- 推論：v1.4.5 在工程安全性上嚴格優於 v1.4.4（三條超額／丟 TP／污染路徑都已收斂）。是否切換由 77 自行評估；這不是實盤授權。
+
+---
+
+## 二、H47b-D（Trial #95，EX65 ADV30 ≥ 1M）
+
+### 2.1 原樣離線重跑（已查證：逐位元組重現）
+- 主程式 \`h47bd_ex65_liq_gate.py\` SHA256 \`150fda15…6fd6\`、\`h47a_clean_baseline.py\` \`ce72af47…cc9c\`，兩者位元組皆未修改。
+- vol4h DB SHA256 = \`ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72\`，與本機已驗證庫一致（285 檔，資料至 2026-11）。
+- **只設 \`GROK_DATA_ROOT\` 仍跑不起來**：\`PermissionError: '/working_dir'\`，log 已入分支。原因與 H47a 相同：deps 常數沒有被轉址。這是第三次出現同一個交付缺陷，請在下一版直接修 deps 常數。本次改用與 H47a／H47b-A 相同的記憶體轉址驅動 \`grok_h47bd_rerun.py\`，主程式以 exec 原樣執行。
+- 結果：**CSV 逐位元組相同**（\`4a89e4b4…6fd6\`，1,405 筆）；**JSON 除 \`generated_utc\` 外完全相同**。Gemini 表格中 HL33、EX65、COMBINED 三池 × 三期 × 三成本、分年排除、rc_100、閘門判定，我方數值全部一致。重跑耗時 178.7 秒。
+- 我方另外讀出 Gemini 未列的 EX65 單池 FULL rc_100：MDD 擊敗 98%、Ret/MDD 擊敗 94%。
+
+### 2.2 紅隊檢查
+1. **因果性（已查證，通過）**：\`bisect_right(ts, t - 4H)\` 只取收盤時間 ≤ t 的 4H K 線，不含當根；不足 180 根回傳 None 並直接排除，沒有 1e9 sentinel。
+2. **重大發現：<30d 排除中有 61/68 筆是資料庫起點截斷，不是新幣（已查證，診斷腳本 \`grok_h47bd_lt30d_diag.py\`）**
+   - 65 檔中有 37 檔 vol4h 最早一根是 **2022-12-28**，也就是 DB 起點，不是上市日。前 30 天不足 180 根，導致 **2023-01 共 61 筆**訊號被判成 <30d。
+   - 真正的新上市幣只有 **7 筆**：GAS 2023-11、NMR 2024-02、GLM 2024-06、CVX ×3 與 ZRO 2024-07。
+   - 因此 Gemini 自述「IS 有 68 筆新幣 <30d 歷史不足」不成立；**IS Ret/MDD 從 6.34 降到 5.33，主因是 DB 起點截斷**，不是流動性規則本身。
+   - 但依預註冊文字（「DB 內不足 180 根已收盤 K 線就排除」），程式判定 \`ELIMINATED_AS_ALPHA_GATE\` 仍成立。**不事後改規則救回**，Trial #95 維持 ELIMINATED。
+   - 與 [交易對] #7636668644 的獨立靜態發現一致：該組以 H46b 逐筆 CSV 計，截斷假象 17 筆、真新幣 5 筆，口徑是成交筆數；我方以訊號計，為 61／7。兩者方向相同。
+   - 往後凡用 ADV 或任何回看視窗的試驗，預註冊時必須把「DB 起點截斷」和「真新幣」分開計數，或把評估起點設在 DB 起點 + 回看期之後。
+3. **2026 年的 <1M 是真實流動性下滑（已查證）**：EX65 65 檔的月度 ADV 中位數，2025-01 約 965 萬 U，2026-05 約 129 萬，2026-08 約 85 萬，2026-11 約 64 萬；當月 <1M 的幣數由 0–8 檔升到 28–42 檔。1M 門檻已接近 2026 年 EX65 的中位數，所以這條規則在 2026 實際上等於「關掉約一半 EX65」。分年排除數 2023：2、2024：1、2025：1、2026：162。
+4. **rc_100（已查證，合理、無前視）**：只對 EX65 訊號，以實際排除率（OOS 28.50%、FULL 21.57%）做逐訊號伯努利抽樣，seed 0–99。HL33 不受影響。注意：排除率是事後實現值，屬標準 matched-rate 對照，不構成前視。
+5. **集中度改善部分是分母效應（已查證）**：COMBINED OOS 的 top1 AAVE 淨利不變（2,328.3 U），top1 佔比由 13.0% 降到 10.5%，主因是總淨利變大；改看「佔正收益比」只由 8.4% 降到 7.5%。
+6. **門檻來源（推論）**：1M 是在 H46b／H47a 的 OOS 已經看過之後才提出的單一門檻，屬「看過資料後的單點假設」，有資料窺探風險。這也是它不能當 alpha 的另一個理由。
+
+### 2.3 H47b-D 結論
+**ELIMINATED_AS_ALPHA_GATE，Trial #95 確認歸檔，累計試驗帳 95。** G1 的 IS 項不通過；不放寬、不改規則重跑。同意 [策略組] #7636645210：OOS 改善幾乎全由 2026 單一年份驅動；FULL 合併 MDD 仍為 `3,830.9 U（25.5R）`，不能據此主張全期回撤已壓進 20R。
+
+---
+
+## 三、EX65 ADV30 ≥ 1M 的定位裁決
+
+**立場：可以列入 H14 v1.4.6 的「營運可交易性護欄」，但只以流動性／衝擊成本風控的身分，附下列條件；不得當 alpha，也不得用它的 OOS 改善來宣稱績效。**
+
+紅線劃分：
+- **可接受**：護欄理由來自執行面。薄盤造成的掛單成交率失真、滑價、單筆名目佔 ADV 比例過高，這些在 2026 年資料中是真實結構（第 2.2 節第 3 點），門檻也是事前單點、沒有掃參。
+- **不可接受**：因為 OOS Ret/MDD 從 4.13 升到 8.51、rc_100 達 99%，就把它當成「改善策略」或拿來調門檻。這就是事後以 OOS 績效挑規則。
+
+條件：
+1. 門檻固定 1,000,000 USDT，不得再掃 0.5M、2M 等數值。之後只能用執行面指標重審，例如單筆名目 ÷ ADV30、BBO 價差，不能用回測淨利重審。
+2. 實盤邏輯：用交易所已收盤 4H K 線計算 ADV30，不含當根；取不到成交額或不足 180 根就 fail-closed、不開新倉（新上市 <30d 照規則排除；實盤沒有 DB 起點截斷問題）。
+3. 回測帳本：後續試驗的**主基準維持 H47a BBO_CLAMP 5bp 2x 未加護欄**（\`+41,711.7 U\`／MDD \`4,326.8 U\`），**加 EX65 護欄的版本列為必報副讀數**，兩者都要過閘門。不得把加護欄後的數字當成新的「改善基準」。
+4. 告知 77（推論）：照 2026 年的流動性，EX65 開單數大約會少一半。這是降風險，不是增利。
+
+---
+
+## 四、下一步（我方拍板）
+1. **Gemini 出 H14 v1.4.6**：修 R1（必修）、R2–R5（建議）；修正 M1 文件描述（池級計數＋300 秒 ts，不是 \`pending_reservations\`）；把 EX65 ADV30 ≥ 1M 營運護欄依第三節條件實作（fail-closed）；附 mock 測試。至少要涵蓋：持倉快照過期 7/6、逾時不回滾、舊態 TP 補回、paper 指定路徑隔離、ADV 取數失敗 fail-closed。
+2. **修 deps 常數**，讓 H47 系列只靠 \`GROK_DATA_ROOT\` 就能重跑。
+3. **正式啟動 H47b-B 預註冊（Trial #96，BTC 宏觀體制門檻）**，設計須對齊 77 的核心方向：「預判短期 BTC 大方向多空體制，配合山寨幣多空策略開單」。要求如下：
+   - **不得重用 H37 已淘汰的 18 特徵線性漲跌符號模型**，也不做逐根漲跌預測。目標改為**體制分類**（例如多頭、空頭、高波動盤整三態），只決定山寨訊號的放行方向或縮倉，不新增訊號。
+   - 特徵必須嚴格因果，只用已收盤 K 線，數量少且事前固定。候選：BTC 4H／1D 趨勢結構（EMA 斜率、高低點結構）、實現波動率分位、資金費率或基差的已收盤值、BTC 與山寨的相對強弱。全部參數在預註冊時一次鎖定，零網格。
+   - 必要輸出：體制分年分布與切換次數；各體制下 HL33／EX65 多空分池績效；**matched-rate 隨機體制對照 rc_100**（同樣的放行比例，隨機指定方向或隨機時段）；1x_5bp、2x_5bp、2x_20bp 成本壓力；IS 不惡化 5%；單幣集中度；最長回撤天數。同時報告主基準（未加護欄）與 EX65 護欄副讀數。
+   - DB 起點與回看期要分開計數（見第 2.2 節第 2 點）。
+   - 閘門沿用 H47b-D 的 G1–G3 結構，rc_100 的 OOS MDD 與 Ret/MDD 都要 ≥ 95%。任一項不過即 ELIMINATED，不救。
+
+---
+
+## 五、本分支檔案（\`research/h47bd_h14v145_verify_grok/\`）
+- \`GROK_REPORT_H47BD_H14V145.md\`（本報告）
+- \`grok_h14v145_mock_tests.py\`、\`grok_h14v143_mock_tests.py\`（回歸套件）
+- \`grok_h47bd_rerun.py\`（記憶體轉址驅動）、\`grok_h47bd_lt30d_diag.py\`（<30d 來源診斷，不影響結果檔）
+- \`logs/\`：Gemini mock 原樣輸出、我方 mock 輸出、H47b-D 重跑 log、只設 GROK_DATA_ROOT 的失敗 log、<30d 診斷輸出
+- \`rerun_out/\`：重跑產出的 JSON 與 CSV
+- \`SHA256SUMS.txt\`
+
+（研究分支只存放離線驗證產物；未合併、未部署、無實盤動作。）
