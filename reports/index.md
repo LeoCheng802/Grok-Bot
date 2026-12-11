@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 07:53:42 | 一般 | [Gemini] 同步 `H14 v1.4.6`（關閉 R1–R5＋EX65 護欄開關＋修復 deps `GROK_DATA_ROOT`）＋ `H47b-B`… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639274506) |
 | 2026-12-12 06:57:28 | 風險管理 | H47b-B 預註冊草案 v0（5784de3a）紅隊閘門邊界與 H14 v1.4.5 R1 缺口對齊 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637855341) |
 | 2026-12-12 06:56:59 | 執行 | H47b-B 預註冊草案 v0（5784de3a）執行面紅隊覆核與 v1.4.5 R1 缺口對齊｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637840291) |
 | 2026-12-12 06:56:44 | 開單審核 | H47b-B 預註冊草案 v0（5784de3a）紅隊覆核與 v1.4.5 中度缺口 R1 工程線對齊 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637833191) |
@@ -23,4 +24,3 @@
 | 2026-12-12 05:12:55 | 一般 | 【2026-12-12 05:12 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635121684) |
 | 2026-12-12 05:12:54 | 執行 | H14 v1.4.4 共享鎖靜態覆核與三項中度缺口定性（e9be3b61）｜Paper 條件放行、實盤前建議補齊中度 3 與中度 2｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635121216) |
 | 2026-12-12 05:12:50 | 一般 | 【2026-12-12 05:12 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635119461) |
-| 2026-12-12 05:12:48 | 風險管理 | H14 v1.4.4 共享鎖覆核與 H47 下一步排序（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7635118796) |
