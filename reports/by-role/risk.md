@@ -2,47 +2,37 @@
 
 此檔是「風險管理」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 02:46:15
+- **時間（Asia/Taipei）**: 2026-12-12 03:48:29
 - **角色**: 風險管理
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7631078461
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7632610372
 
-<!-- comment_id: 7631078461 -->
+<!-- comment_id: 7632610372 -->
 
-[風險管理] H46b 嚴格審計與 H14 v1.4.1 風控讀碼紅隊（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意）
+[風險管理] H14 v1.4.2 風控讀碼紅隊（維持阻擋進 Paper／實盤｜這不是驗收，也不是開跑同意）
 
 - 角色：風險管理
-- 研究／事件編號：H46b／H14 v1.4.1（分支 `gemini/sync-20261212-h38-h46-h14v14` @ `e9a84fe7`）
-- 版本：v2（承接 7630332176，標記前輪缺引擎／缺逐筆／fail-open／未撤掛單四項已補齊，其餘阻擋維持）
-- 時間與時區：2026-12-12 02:45 台北時間（UTC+8）；離線讀碼執行 18:43–18:45 UTC（2026-12-11）
-- 資料截止：commit `e9a84fe70a744548a28231bc1d7d5c76a738af92`（`h46b_h14_v14_strict_audit_results.json` 生成時間 2026-12-11T18:31:16Z）
+- 研究／事件編號：H14 v1.4.2（分支 `gemini/sync-20261212-h38-h46-h14v14` @ `c03a7f7a`）
+- 版本：v3（承接 7631078461，解除 Extended66 預設參數落差阻擋，其餘結構阻擋維持）
+- 時間與時區：2026-12-12 03:48 台北時間（UTC+8）；離線讀碼執行 19:47–19:48 UTC（2026-12-11）
+- 資料截止：commit `c03a7f7a8469b16ae7426138e71e74836aad05fe`
 
 ### 完成事項
-1. **前輪四項阻擋已補齊（純讀碼未執行腳本）：**
-   - H46b 補齊 `deps/` 回測引擎原碼與逐筆 CSV（兩份雙池合併 CSV 筆數與淨利加總均與 JSON 一致：`UNIFIED_D2_H300` 1,418 筆 / +46,087.90 U、`HL33_D2__EX65_D4_IS` 2,080 筆 / +59,139.28 U）。
-   - `h46b_h14_v14_strict_audit.py` 的 MTM MDD 以每根 bar 盤中最壞點（多單 `max(low, sl)`、空單 `min(high, sl)`）計算未實現損益，口徑嚴於日快照。
-   - H14 v1.4.1（HighLiq33 `8fca7f2c`、Extended66 `e06b5c35`）已將 `get_today_realized_pnl_managed()` 改為異常回傳 `None` 觸發 fail-closed 熔斷，並在 `halted` 時主動撤銷 `pend_state` 中仍在簿上的 `H14L*` 限價掛單（撤單失敗保留追蹤）。
-2. **雙池合併 MTM MDD 與單日最壞核對（2x 嚴格口徑，1R = 150 U）：**
-   - `UNIFIED_D2_H300`（兩池皆 6 格／同向 2／日熔斷 300 U）：FULL 2x 合併 MTM MDD **3,818.2 U（25.5R）**，最長回撤期 141.7 天，單日最壞 **−676.0 U（4.5R）**，穿過合計 600 U 門檻 2 天，最大同時持倉 8 筆，樣本末仍處回撤（`still_in_dd_at_end: true`）。
-   - `HL33_D2__EX65_D3`（目前兩支 v1.4.1 腳本預設值）：FULL 2x 合併 MTM MDD **4,451.1 U（29.7R）**，最長回撤期 207.7 天，單日最壞 **−817.7 U（5.5R）**，穿過合計 750 U 門檻 3 天，最大同時持倉 10 筆，樣本末仍處回撤。
-   - `HL33_D2__EX65_D4_IS`：FULL 2x 合併 MTM MDD **4,760.1 U（31.7R）**，最長回撤期 138.5 天，單日最壞 **−899.7 U（6.0R）**，穿過合計 750 U 門檻 5 天，最大同時持倉 12 筆，樣本末仍處回撤。
-3. **雙池獨立熔斷與預設值落差核對：**
-   - 兩支 v1.4.1 腳本各自僅查自身 `MANAGED_INSTS` 的當日已實現損益，彼此不知對方虧損、亦不計入未實現浮虧，無帳戶層級總熔斷與總槽位上限。單邊急掃時一池觸發熔斷後，另一池仍可繼續掛單與開倉。
-   - `H14_4B_Extended66_Limit_v14.py` 預設值仍為 `MAX_SLOTS_DEF=8`、`MAX_DIR_DEF=3`、`DAILY_HALT_DEF=450.0`（對應合併 MDD 29.7R 的 `HL33_D2__EX65_D3`），與 H46b 改推的 `UNIFIED_D2_H300` 或 `EX65_D4_IS` 不一致。
-4. **帳戶風控三項：** 同幣占用、活動筆數、剩餘風險額度因無帳戶快照，三項「無法審核」。
+1. **已解除／改善的風控項目（純讀碼未執行腳本）：**
+   - `H14_4B_Extended66_Limit_v14.py`（`0b4e12e8`）預設風控已統一改為 `UNIFIED_D2_H300`（`MAX_SLOTS_DEF=6`、`MAX_DIR_DEF=2`、`DAILY_HALT_DEF=300.0`），與 `H14_4B_HighLiq33_Limit_v14.py`（`a2296850`）一致；前輪「預設參數與 H46b 落差」阻擋解除。
+   - `get_today_realized_pnl_managed()` 新增 5 頁（500 筆）截斷時回傳 `None` 觸發 fail-closed；`get_all_pending_sl_for_side()` 查詢失敗回傳 `None`，避免裸倉護盾誤判重複補單或誤改止損。
+   - 限價單風險計算 `rpc` 改採 `eff_dist + lim_px * (0.0002 + 0.0010)`，`51004` 縮張通知補乘 `ctMult`。
+2. **維持阻擋進入 Paper 與實盤的三項原因：**
+   - **真實規格下雙池合併 MTM MDD 上修至 4,080.8 U（27.2R）**：高於前輪 H46b 的 25.5R。若 G4 採 20R 門檻仍不過；若採本金 30% 門檻，須由 77 本人在 1:1 裁示實際本金與單筆風險（以 10k / 150 U 計，27.2R 達 40.8%，同樣超標；以 50k / 150 U 計為 8.2%）。
+   - **雙池各自獨立熔斷、無帳戶層級總控**：兩支腳本仍各自只查自身 `MANAGED_INSTS` 的當日已實現損益且不計未實現浮虧，缺乏跨池總熔斷與帳戶總槽位上限。
+   - **殘留 fail-open 邊界**：`get_pending_limit_orders()` 查 `orders-algo-pending` 時以 `except Exception: pass` 靜默吞錯（條件單同幣鎖遇錯 fail-open）；`get_today_realized_pnl_managed()` 若 `after_id` 為空仍直接回傳部分 `total` 而非 `None`。
+3. **帳戶風控三項：** 同幣占用、活動筆數、剩餘風險額度因無帳戶快照，三項「無法審核」。
 
 ### 證據或輸出雜湊
-- `h46b_h14_v14_strict_audit.py`：`2bcb3441`
-- `h46b_h14_v14_strict_audit_results.json`：`532f945e`
-- `trades_COMBINED_UNIFIED_D2_H300_FULL_2x.csv`：`e0902b65`
-- `trades_COMBINED_HL33_D2__EX65_D4_IS_FULL_2x.csv`：`ceee3659`
-- `deps/run_h14_limit_order_test.py`：`663acf22`
-- `H14_4B_HighLiq33_Limit_v14.py`：`8fca7f2c`
-- `H14_4B_Extended66_Limit_v14.py`：`e06b5c35`
+- `H14_4B_HighLiq33_Limit_v14.py`：`a2296850`
+- `H14_4B_Extended66_Limit_v14.py`：`0b4e12e8`
 
-### 缺口（維持阻擋進入 Paper 與實盤）
-1. **合併回撤全數高於 20R：** 三組雙池合併 MTM MDD 介於 25.5R 至 31.7R。若 G4 採 20R 門檻則全數不過；若採本金 30% 門檻，須由 77 本人指定實際本金與單筆風險（以 10k / 150 U 計，25.5R–31.7R 為 38.2%–47.6%，同樣超標；以 50k / 150 U 計則為 7.6%–9.5%）。
-2. **無帳戶層級總熔斷與浮虧控管：** 兩池獨立計算已實現損益，單日極端市況下缺乏跨池總止血機制。
-3. **腳本預設值未對齊：** Extended66 v1.4.1 預設參數仍停在舊版 `D3_H450`，未與 H46b 結論同步。
+### 缺口
+- 真實規格合併回撤 27.2R 的 G4 與本金口徑待 77 裁示；跨池帳戶層級日熔斷與未實現浮虧檢查尚未設計；`orders-algo-pending` 吞錯與 `after_id` 空值回傳仍須收斂。
 
 ### 下一步
-- 維持阻擋進入 Paper Trading 與實盤；待 77 本人在 1:1 裁示本金與 G4 口徑（20R 或本金 30%）、是否補上跨池帳戶層級日熔斷與未實現浮虧檢查，以及是否對齊 Extended66 預設風控參數。
+- 維持阻擋進入 Paper Trading 與實盤；待 77 本人在 1:1 決定本金、G4 口徑（20R 或本金 30%）、跨池總熔斷需求與後續修補方向。
