@@ -1,0 +1,109 @@
+{
+ "A": {
+  "IS_2023_2024": {
+   "ret_pct": 48.58,
+   "sharpe": 0.72,
+   "mdd_pct": -32.0
+  },
+  "OOS_2025_2026": {
+   "ret_pct": 156.82,
+   "sharpe": 1.36,
+   "mdd_pct": -26.18
+  },
+  "MTM_2026": {
+   "ret_pct": 52.33,
+   "sharpe": 1.36,
+   "mdd_pct": -26.18
+  },
+  "FULL_2023_2026": {
+   "ret_pct": 280.29,
+   "sharpe": 1.05,
+   "mdd_pct": -38.69
+  }
+ },
+ "B": {
+  "IS_2023_2024": {
+   "ret_pct": 49.56,
+   "sharpe": 0.92,
+   "mdd_pct": -17.32
+  },
+  "OOS_2025_2026": {
+   "ret_pct": 106.15,
+   "sharpe": 1.45,
+   "mdd_pct": -21.57
+  },
+  "MTM_2026": {
+   "ret_pct": 75.38,
+   "sharpe": 2.43,
+   "mdd_pct": -16.19
+  },
+  "FULL_2023_2026": {
+   "ret_pct": 206.87,
+   "sharpe": 1.19,
+   "mdd_pct": -21.57
+  }
+ },
+ "50/50 buy&hold": {
+  "IS_2023_2024": {
+   "ret_pct": 49.07,
+   "sharpe": 0.83,
+   "mdd_pct": -23.91
+  },
+  "OOS_2025_2026": {
+   "ret_pct": 131.41,
+   "sharpe": 1.49,
+   "mdd_pct": -19.05
+  },
+  "MTM_2026": {
+   "ret_pct": 61.83,
+   "sharpe": 1.87,
+   "mdd_pct": -19.05
+  },
+  "FULL_2023_2026": {
+   "ret_pct": 243.58,
+   "sharpe": 1.16,
+   "mdd_pct": -26.24
+  }
+ },
+ "50/50 每根再平衡": {
+  "IS_2023_2024": {
+   "ret_pct": 52.08,
+   "sharpe": 0.87,
+   "mdd_pct": -23.01
+  },
+  "OOS_2025_2026": {
+   "ret_pct": 136.66,
+   "sharpe": 1.54,
+   "mdd_pct": -18.27
+  },
+  "MTM_2026": {
+   "ret_pct": 65.6,
+   "sharpe": 2.02,
+   "mdd_pct": -17.19
+  },
+  "FULL_2023_2026": {
+   "ret_pct": 258.47,
+   "sharpe": 1.22,
+   "mdd_pct": -25.41
+  }
+ },
+ "corr_daily_A_B": 0.656,
+ "ts1_median_spacing_ms_first40": [
+  3600000
+ ],
+ "btc_candles_30m": {
+  "rows": 87433,
+  "min_ts": 1638316800000,
+  "max_ts": 1795694400000
+ },
+ "btc_candles_4h": {
+  "rows": 12028,
+  "min_ts": 1622505600000,
+  "max_ts": 1795694400000
+ },
+ "cache_v3": {
+  "n_npz": 287,
+  "with_30m": 287,
+  "with_1h": 287
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "H53-A": {
+  "IS_2023_2024": {
+   "long": {
+    "n": 766,
+    "sum_net_pnl_pct_of_initial": -67.92,
+    "wr_pct": 44.52
+   },
+   "short": {
+    "n": 350,
+    "sum_net_pnl_pct_of_initial": 14.94,
+    "wr_pct": 54.29
+   },
+   "pooled_net_ret_pct": -52.67
+  },
+  "OOS_2025_2026": {
+   "long": {
+    "n": 563,
+    "sum_net_pnl_pct_of_initial": -22.6,
+    "wr_pct": 46.54
+   },
+   "short": {
+    "n": 507,
+    "sum_net_pnl_pct_of_initial": 29.3,
+    "wr_pct": 56.8
+   },
+   "pooled_net_ret_pct": 12.03
+  },
+  "MTM_2026": {
+   "long": {
+    "n": 290,
+    "sum_net_pnl_pct_of_initial": -10.06,
+    "wr_pct": 47.24
+   },
+   "short": {
+    "n": 261,
+    "sum_net_pnl_pct_of_initial": 6.23,
+    "wr_pct": 53.26
+   },
+   "pooled_net_ret_pct": -9.44
+  },
+  "FULL_2023_2026": {
+   "long": {
+    "n": 1329,
+    "sum_net_pnl_pct_of_initial": -90.52,
+    "wr_pct": 45.37
+   },
+   "short": {
+    "n": 857,
+    "sum_net_pnl_pct_of_initial": 44.23,
+    "wr_pct": 55.78
+   },
+   "pooled_net_ret_pct": -46.91
+  }
+ },
+ "H53-B": {
+  "IS_2023_2024": {
+   "long": {
+    "n": 424,
+    "sum_net_pnl_pct_of_initial": -32.35,
+    "wr_pct": 45.28
+   },
+   "short": {
+    "n": 246,
+    "sum_net_pnl_pct_of_initial": 18.3,
+    "wr_pct": 51.63
+   },
+   "pooled_net_ret_pct": -12.91
+  },
+  "OOS_2025_2026": {
+   "long": {
+    "n": 355,
+    "sum_net_pnl_pct_of_initial": -17.12,
+    "wr_pct": 45.35
+   },
+   "short": {
+    "n": 369,
+    "sum_net_pnl_pct_of_initial": 36.35,
+    "wr_pct": 54.2
+   },
+   "pooled_net_ret_pct": 21.75
+  },
+  "MTM_2026": {
+   "long": {
+    "n": 199,
+    "sum_net_pnl_pct_of_initial": -2.83,
+    "wr_pct": 47.24
+   },
+   "short": {
+    "n": 196,
+    "sum_net_pnl_pct_of_initial": 26.19,
+    "wr_pct": 55.61
+   },
+   "pooled_net_ret_pct": 28.75
+  },
+  "FULL_2023_2026": {
+   "long": {
+    "n": 779,
+    "sum_net_pnl_pct_of_initial": -49.47,
+    "wr_pct": 45.31
+   },
+   "short": {
+    "n": 615,
+    "sum_net_pnl_pct_of_initial": 54.65,
+    "wr_pct": 53.17
+   },
+   "pooled_net_ret_pct": 6.06
+  }
+ },
+ "H53-C": {
+  "IS_2023_2024": {
+   "long": {
+    "n": 475,
+    "sum_net_pnl_pct_of_initial": -16.03,
+    "wr_pct": 43.79
+   },
+   "short": {
+    "n": 247,
+    "sum_net_pnl_pct_of_initial": -11.68,
+    "wr_pct": 42.91
+   },
+   "pooled_net_ret_pct": -26.97
+  },
+  "OOS_2025_2026": {
+   "long": {
+    "n": 367,
+    "sum_net_pnl_pct_of_initial": -4.12,
+    "wr_pct": 44.14
+   },
+   "short": {
+    "n": 391,
+    "sum_net_pnl_pct_of_initial": 11.31,
+    "wr_pct": 47.31
+   },
+   "pooled_net_ret_pct": 8.3
+  },
+  "MTM_2026": {
+   "long": {
+    "n": 176,
+    "sum_net_pnl_pct_of_initial": -4.35,
+    "wr_pct": 43.18
+   },
+   "short": {
+    "n": 188,
+    "sum_net_pnl_pct_of_initial": 5.08,
+    "wr_pct": 47.34
+   },
+   "pooled_net_ret_pct": -0.6
+  },
+  "FULL_2023_2026": {
+   "long": {
+    "n": 842,
+    "sum_net_pnl_pct_of_initial": -20.15,
+    "wr_pct": 43.94
+   },
+   "short": {
+    "n": 638,
+    "sum_net_pnl_pct_of_initial": -0.36,
+    "wr_pct": 45.61
+   },
+   "pooled_net_ret_pct": -21.11
+  }
+ }
+}

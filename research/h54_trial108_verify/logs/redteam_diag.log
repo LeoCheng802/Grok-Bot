@@ -1,0 +1,6 @@
+baseline reproduce H54-A True
+baseline reproduce H54-B True
+baseline reproduce H54-AB True
+stress done 25 s
+exclusions done
+saved <WORK>/logs/redteam_diag.json

@@ -1,0 +1,15 @@
+== H54-A 4H trades 1628 30m trades 1483 matched entry-bar 1018
+  4H/30m reason ('TP', 'TP') n 556 sum(ret4H-ret30m)% = -0.39
+  4H/30m reason ('SL', 'SL') n 439 sum(ret4H-ret30m)% = 0.0
+  4H/30m reason ('SL_FILLBAR', 'SL') n 17 sum(ret4H-ret30m)% = 0.0
+  4H/30m reason ('SL_FILLBAR', 'SL_FILLBAR') n 4 sum(ret4H-ret30m)% = -0.0
+  4H/30m reason ('SL', 'TP') n 2 sum(ret4H-ret30m)% = -4.02
+  only-4H trades 610 sum ret_on_eq% = 75.14 | only-30m trades 465 sum ret_on_eq% = -18.1
+  all trades sum ret_on_eq%: 4H 159.59 30m 70.75
+== H54-B 4H trades 1136 30m trades 1064 matched entry-bar 840
+  4H/30m reason ('TP', 'TP') n 447 sum(ret4H-ret30m)% = 0.0
+  4H/30m reason ('SL', 'SL') n 365 sum(ret4H-ret30m)% = 0.0
+  4H/30m reason ('SL_FILLBAR', 'SL') n 26 sum(ret4H-ret30m)% = 0.0
+  4H/30m reason ('SL', 'TP') n 2 sum(ret4H-ret30m)% = -4.21
+  only-4H trades 296 sum ret_on_eq% = 39.66 | only-30m trades 224 sum ret_on_eq% = 27.37
+  all trades sum ret_on_eq%: 4H 124.86 30m 116.78

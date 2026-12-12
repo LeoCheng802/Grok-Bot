@@ -1,0 +1,5282 @@
+{
+ "meta": {
+  "data_load_secs": 11.5,
+  "n_symbols": 282,
+  "baseline_equal_H54-A": true,
+  "baseline_equal_H54-B": true,
+  "baseline_equal_H54-AB": true,
+  "btc_bear_regime_pct_of_4h_bars": {
+   "Y2023": 34.2,
+   "Y2024": 35.5,
+   "Y2025": 53.7,
+   "MTM_2026": 53.9
+  },
+  "btc_bear_regime_pct_IS": 34.9,
+  "btc_bear_regime_pct_OOS": 53.8
+ },
+ "stress": {
+  "H54-A|base": {
+   "IS_2023_2024": {
+    "net_ret_pct": 48.58,
+    "sharpe": 0.72,
+    "mdd_pct": -32.0,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 49.89,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": 0.0132
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 156.82,
+    "sharpe": 1.36,
+    "mdd_pct": -26.18,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.24,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 172.78,
+    "btc_corr": -0.612,
+    "funding_pnl_unit": -0.0744
+   },
+   "Y2023": {
+    "net_ret_pct": 45.34,
+    "sharpe": 1.16,
+    "mdd_pct": -22.6,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 42.74,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": 0.0091
+   },
+   "Y2024": {
+    "net_ret_pct": 2.22,
+    "sharpe": 0.25,
+    "mdd_pct": -32.0,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -0.21,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": 0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 67.89,
+    "sharpe": 1.26,
+    "mdd_pct": -16.85,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.26,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 66.81,
+    "btc_corr": -0.632,
+    "funding_pnl_unit": -0.0437
+   },
+   "MTM_2026": {
+    "net_ret_pct": 52.33,
+    "sharpe": 1.36,
+    "mdd_pct": -26.18,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 55.36,
+    "btc_corr": -0.593,
+    "funding_pnl_unit": -0.0307
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 280.29,
+    "sharpe": 1.05,
+    "mdd_pct": -38.69,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 330.88,
+    "btc_corr": -0.5,
+    "funding_pnl_unit": -0.0613
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.7
+  },
+  "H54-A|fill_buf0.02": {
+   "IS_2023_2024": {
+    "net_ret_pct": 46.09,
+    "sharpe": 0.7,
+    "mdd_pct": -32.01,
+    "n_trades": 599,
+    "win_rate_pct": 54.26,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 47.21,
+    "btc_corr": -0.392,
+    "funding_pnl_unit": 0.0151
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 86.65,
+    "sharpe": 0.98,
+    "mdd_pct": -28.31,
+    "n_trades": 1025,
+    "win_rate_pct": 54.34,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.63,
+    "ex_top5_pct": 99.11,
+    "btc_corr": -0.622,
+    "funding_pnl_unit": -0.0556
+   },
+   "Y2023": {
+    "net_ret_pct": 38.52,
+    "sharpe": 1.04,
+    "mdd_pct": -22.03,
+    "n_trades": 314,
+    "win_rate_pct": 56.37,
+    "pf": 1.27,
+    "fillbar_sl_pct": 3.5,
+    "ex_top5_pct": 36.03,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": 0.0114
+   },
+   "Y2024": {
+    "net_ret_pct": 5.46,
+    "sharpe": 0.34,
+    "mdd_pct": -32.01,
+    "n_trades": 285,
+    "win_rate_pct": 51.93,
+    "pf": 1.07,
+    "fillbar_sl_pct": 1.4,
+    "ex_top5_pct": 2.84,
+    "btc_corr": -0.432,
+    "funding_pnl_unit": 0.0036
+   },
+   "Y2025": {
+    "net_ret_pct": 48.1,
+    "sharpe": 1.0,
+    "mdd_pct": -16.85,
+    "n_trades": 504,
+    "win_rate_pct": 55.16,
+    "pf": 1.21,
+    "fillbar_sl_pct": 3.37,
+    "ex_top5_pct": 48.06,
+    "btc_corr": -0.635,
+    "funding_pnl_unit": -0.0382
+   },
+   "MTM_2026": {
+    "net_ret_pct": 25.66,
+    "sharpe": 0.83,
+    "mdd_pct": -28.31,
+    "n_trades": 521,
+    "win_rate_pct": 53.55,
+    "pf": 1.13,
+    "fillbar_sl_pct": 1.92,
+    "ex_top5_pct": 27.76,
+    "btc_corr": -0.612,
+    "funding_pnl_unit": -0.0174
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 171.76,
+    "sharpe": 0.84,
+    "mdd_pct": -38.69,
+    "n_trades": 1624,
+    "win_rate_pct": 54.31,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.59,
+    "ex_top5_pct": 208.88,
+    "btc_corr": -0.501,
+    "funding_pnl_unit": -0.0406
+   },
+   "reasons": {
+    "TP": 882,
+    "SL": 700,
+    "SL_FILLBAR": 42
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352310,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1624,
+   "secs": 3.6
+  },
+  "H54-A|fill_buf0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 34.62,
+    "sharpe": 0.59,
+    "mdd_pct": -33.84,
+    "n_trades": 597,
+    "win_rate_pct": 53.6,
+    "pf": 1.14,
+    "fillbar_sl_pct": 2.51,
+    "ex_top5_pct": 35.84,
+    "btc_corr": -0.39,
+    "funding_pnl_unit": 0.0136
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 8.55,
+    "sharpe": 0.33,
+    "mdd_pct": -30.42,
+    "n_trades": 999,
+    "win_rate_pct": 51.75,
+    "pf": 1.05,
+    "fillbar_sl_pct": 3.3,
+    "ex_top5_pct": 14.82,
+    "btc_corr": -0.611,
+    "funding_pnl_unit": -0.0566
+   },
+   "Y2023": {
+    "net_ret_pct": 34.39,
+    "sharpe": 0.99,
+    "mdd_pct": -22.0,
+    "n_trades": 309,
+    "win_rate_pct": 55.99,
+    "pf": 1.25,
+    "fillbar_sl_pct": 3.24,
+    "ex_top5_pct": 32.08,
+    "btc_corr": -0.365,
+    "funding_pnl_unit": 0.0106
+   },
+   "Y2024": {
+    "net_ret_pct": 0.17,
+    "sharpe": 0.19,
+    "mdd_pct": -33.84,
+    "n_trades": 288,
+    "win_rate_pct": 51.04,
+    "pf": 1.03,
+    "fillbar_sl_pct": 1.74,
+    "ex_top5_pct": -2.26,
+    "btc_corr": -0.415,
+    "funding_pnl_unit": 0.003
+   },
+   "Y2025": {
+    "net_ret_pct": 9.77,
+    "sharpe": 0.32,
+    "mdd_pct": -20.06,
+    "n_trades": 492,
+    "win_rate_pct": 52.24,
+    "pf": 1.07,
+    "fillbar_sl_pct": 3.66,
+    "ex_top5_pct": 8.92,
+    "btc_corr": -0.611,
+    "funding_pnl_unit": -0.0398
+   },
+   "MTM_2026": {
+    "net_ret_pct": -1.46,
+    "sharpe": 0.21,
+    "mdd_pct": -28.94,
+    "n_trades": 507,
+    "win_rate_pct": 51.28,
+    "pf": 1.03,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 0.15,
+    "btc_corr": -0.615,
+    "funding_pnl_unit": -0.0168
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 45.64,
+    "sharpe": 0.45,
+    "mdd_pct": -43.42,
+    "n_trades": 1596,
+    "win_rate_pct": 52.44,
+    "pf": 1.08,
+    "fillbar_sl_pct": 3.01,
+    "ex_top5_pct": 64.36,
+    "btc_corr": -0.493,
+    "funding_pnl_unit": -0.0431
+   },
+   "reasons": {
+    "TP": 837,
+    "SL": 711,
+    "SL_FILLBAR": 48
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352011,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1596,
+   "secs": 3.5
+  },
+  "H54-A|fill_buf0.10": {
+   "IS_2023_2024": {
+    "net_ret_pct": 19.89,
+    "sharpe": 0.44,
+    "mdd_pct": -32.61,
+    "n_trades": 579,
+    "win_rate_pct": 52.68,
+    "pf": 1.1,
+    "fillbar_sl_pct": 2.25,
+    "ex_top5_pct": 20.45,
+    "btc_corr": -0.391,
+    "funding_pnl_unit": 0.0103
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": -10.82,
+    "sharpe": 0.08,
+    "mdd_pct": -40.27,
+    "n_trades": 986,
+    "win_rate_pct": 50.71,
+    "pf": 1.01,
+    "fillbar_sl_pct": 3.14,
+    "ex_top5_pct": -5.87,
+    "btc_corr": -0.605,
+    "funding_pnl_unit": -0.0361
+   },
+   "Y2023": {
+    "net_ret_pct": 27.97,
+    "sharpe": 0.86,
+    "mdd_pct": -21.3,
+    "n_trades": 304,
+    "win_rate_pct": 55.26,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.63,
+    "ex_top5_pct": 25.66,
+    "btc_corr": -0.365,
+    "funding_pnl_unit": 0.01
+   },
+   "Y2024": {
+    "net_ret_pct": -6.32,
+    "sharpe": 0.01,
+    "mdd_pct": -32.61,
+    "n_trades": 275,
+    "win_rate_pct": 49.82,
+    "pf": 0.98,
+    "fillbar_sl_pct": 1.82,
+    "ex_top5_pct": -8.9,
+    "btc_corr": -0.416,
+    "funding_pnl_unit": 0.0003
+   },
+   "Y2025": {
+    "net_ret_pct": -0.22,
+    "sharpe": 0.12,
+    "mdd_pct": -23.83,
+    "n_trades": 499,
+    "win_rate_pct": 51.3,
+    "pf": 1.03,
+    "fillbar_sl_pct": 3.41,
+    "ex_top5_pct": -0.33,
+    "btc_corr": -0.613,
+    "funding_pnl_unit": -0.0296
+   },
+   "MTM_2026": {
+    "net_ret_pct": -10.82,
+    "sharpe": -0.07,
+    "mdd_pct": -37.62,
+    "n_trades": 487,
+    "win_rate_pct": 50.1,
+    "pf": 0.99,
+    "fillbar_sl_pct": 2.87,
+    "ex_top5_pct": -10.3,
+    "btc_corr": -0.601,
+    "funding_pnl_unit": -0.0065
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 6.55,
+    "sharpe": 0.25,
+    "mdd_pct": -53.06,
+    "n_trades": 1565,
+    "win_rate_pct": 51.44,
+    "pf": 1.04,
+    "fillbar_sl_pct": 2.81,
+    "ex_top5_pct": 19.45,
+    "btc_corr": -0.49,
+    "funding_pnl_unit": -0.0259
+   },
+   "reasons": {
+    "TP": 805,
+    "SL": 716,
+    "SL_FILLBAR": 44
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 351599,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1565,
+   "secs": 3.4
+  },
+  "H54-A|tp_buf0.02": {
+   "IS_2023_2024": {
+    "net_ret_pct": 49.55,
+    "sharpe": 0.73,
+    "mdd_pct": -32.0,
+    "n_trades": 606,
+    "win_rate_pct": 54.46,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.48,
+    "ex_top5_pct": 51.25,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": 0.0128
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 100.89,
+    "sharpe": 1.07,
+    "mdd_pct": -31.35,
+    "n_trades": 1008,
+    "win_rate_pct": 54.76,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.68,
+    "ex_top5_pct": 112.93,
+    "btc_corr": -0.615,
+    "funding_pnl_unit": -0.0733
+   },
+   "Y2023": {
+    "net_ret_pct": 47.82,
+    "sharpe": 1.2,
+    "mdd_pct": -22.6,
+    "n_trades": 317,
+    "win_rate_pct": 57.41,
+    "pf": 1.32,
+    "fillbar_sl_pct": 3.47,
+    "ex_top5_pct": 45.49,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": 0.0087
+   },
+   "Y2024": {
+    "net_ret_pct": 1.17,
+    "sharpe": 0.22,
+    "mdd_pct": -32.0,
+    "n_trades": 289,
+    "win_rate_pct": 51.21,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.38,
+    "ex_top5_pct": -1.21,
+    "btc_corr": -0.445,
+    "funding_pnl_unit": 0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 56.72,
+    "sharpe": 1.11,
+    "mdd_pct": -19.21,
+    "n_trades": 499,
+    "win_rate_pct": 55.71,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.21,
+    "ex_top5_pct": 55.57,
+    "btc_corr": -0.628,
+    "funding_pnl_unit": -0.0425
+   },
+   "MTM_2026": {
+    "net_ret_pct": 27.66,
+    "sharpe": 0.89,
+    "mdd_pct": -31.35,
+    "n_trades": 509,
+    "win_rate_pct": 53.83,
+    "pf": 1.14,
+    "fillbar_sl_pct": 2.16,
+    "ex_top5_pct": 30.03,
+    "btc_corr": -0.606,
+    "funding_pnl_unit": -0.0307
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 199.43,
+    "sharpe": 0.9,
+    "mdd_pct": -38.68,
+    "n_trades": 1614,
+    "win_rate_pct": 54.65,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.6,
+    "ex_top5_pct": 239.38,
+    "btc_corr": -0.501,
+    "funding_pnl_unit": -0.0605
+   },
+   "reasons": {
+    "TP": 882,
+    "SL": 690,
+    "SL_FILLBAR": 42
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352508,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1614,
+   "secs": 3.4
+  },
+  "H54-A|tp_buf0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 37.52,
+    "sharpe": 0.63,
+    "mdd_pct": -31.78,
+    "n_trades": 595,
+    "win_rate_pct": 53.78,
+    "pf": 1.15,
+    "fillbar_sl_pct": 2.35,
+    "ex_top5_pct": 38.61,
+    "btc_corr": -0.403,
+    "funding_pnl_unit": 0.0136
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 111.47,
+    "sharpe": 1.14,
+    "mdd_pct": -30.48,
+    "n_trades": 989,
+    "win_rate_pct": 55.11,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.63,
+    "ex_top5_pct": 124.19,
+    "btc_corr": -0.623,
+    "funding_pnl_unit": -0.073
+   },
+   "Y2023": {
+    "net_ret_pct": 43.67,
+    "sharpe": 1.14,
+    "mdd_pct": -22.6,
+    "n_trades": 310,
+    "win_rate_pct": 57.1,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.55,
+    "ex_top5_pct": 41.41,
+    "btc_corr": -0.359,
+    "funding_pnl_unit": 0.0087
+   },
+   "Y2024": {
+    "net_ret_pct": -4.28,
+    "sharpe": 0.05,
+    "mdd_pct": -31.78,
+    "n_trades": 285,
+    "win_rate_pct": 50.18,
+    "pf": 1.0,
+    "fillbar_sl_pct": 1.05,
+    "ex_top5_pct": -6.86,
+    "btc_corr": -0.453,
+    "funding_pnl_unit": 0.0049
+   },
+   "Y2025": {
+    "net_ret_pct": 67.96,
+    "sharpe": 1.26,
+    "mdd_pct": -16.79,
+    "n_trades": 494,
+    "win_rate_pct": 56.48,
+    "pf": 1.27,
+    "fillbar_sl_pct": 3.24,
+    "ex_top5_pct": 66.75,
+    "btc_corr": -0.637,
+    "funding_pnl_unit": -0.0432
+   },
+   "MTM_2026": {
+    "net_ret_pct": 25.39,
+    "sharpe": 0.85,
+    "mdd_pct": -30.48,
+    "n_trades": 495,
+    "win_rate_pct": 53.74,
+    "pf": 1.14,
+    "fillbar_sl_pct": 2.02,
+    "ex_top5_pct": 27.71,
+    "btc_corr": -0.614,
+    "funding_pnl_unit": -0.0298
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 189.85,
+    "sharpe": 0.89,
+    "mdd_pct": -38.51,
+    "n_trades": 1584,
+    "win_rate_pct": 54.61,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 227.4,
+    "btc_corr": -0.507,
+    "funding_pnl_unit": -0.0594
+   },
+   "reasons": {
+    "TP": 865,
+    "SL": 679,
+    "SL_FILLBAR": 40
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352491,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1584,
+   "secs": 3.4
+  },
+  "H54-A|fill0.05+tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 29.16,
+    "sharpe": 0.54,
+    "mdd_pct": -33.05,
+    "n_trades": 586,
+    "win_rate_pct": 53.24,
+    "pf": 1.12,
+    "fillbar_sl_pct": 2.56,
+    "ex_top5_pct": 29.51,
+    "btc_corr": -0.397,
+    "funding_pnl_unit": 0.0142
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": -5.51,
+    "sharpe": 0.15,
+    "mdd_pct": -41.09,
+    "n_trades": 958,
+    "win_rate_pct": 51.04,
+    "pf": 1.02,
+    "fillbar_sl_pct": 3.55,
+    "ex_top5_pct": -0.65,
+    "btc_corr": -0.604,
+    "funding_pnl_unit": -0.0569
+   },
+   "Y2023": {
+    "net_ret_pct": 30.74,
+    "sharpe": 0.92,
+    "mdd_pct": -22.0,
+    "n_trades": 306,
+    "win_rate_pct": 55.56,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.27,
+    "ex_top5_pct": 28.26,
+    "btc_corr": -0.367,
+    "funding_pnl_unit": 0.0107
+   },
+   "Y2024": {
+    "net_ret_pct": -1.21,
+    "sharpe": 0.15,
+    "mdd_pct": -33.05,
+    "n_trades": 280,
+    "win_rate_pct": 50.71,
+    "pf": 1.02,
+    "fillbar_sl_pct": 1.79,
+    "ex_top5_pct": -4.05,
+    "btc_corr": -0.429,
+    "funding_pnl_unit": 0.0035
+   },
+   "Y2025": {
+    "net_ret_pct": 10.83,
+    "sharpe": 0.35,
+    "mdd_pct": -19.62,
+    "n_trades": 478,
+    "win_rate_pct": 52.3,
+    "pf": 1.07,
+    "fillbar_sl_pct": 3.77,
+    "ex_top5_pct": 9.02,
+    "btc_corr": -0.614,
+    "funding_pnl_unit": -0.0412
+   },
+   "MTM_2026": {
+    "net_ret_pct": -15.02,
+    "sharpe": -0.22,
+    "mdd_pct": -35.75,
+    "n_trades": 480,
+    "win_rate_pct": 49.79,
+    "pf": 0.97,
+    "fillbar_sl_pct": 3.33,
+    "ex_top5_pct": -13.44,
+    "btc_corr": -0.598,
+    "funding_pnl_unit": -0.0157
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 21.64,
+    "sharpe": 0.33,
+    "mdd_pct": -49.28,
+    "n_trades": 1544,
+    "win_rate_pct": 51.88,
+    "pf": 1.06,
+    "fillbar_sl_pct": 3.17,
+    "ex_top5_pct": 35.59,
+    "btc_corr": -0.493,
+    "funding_pnl_unit": -0.0427
+   },
+   "reasons": {
+    "TP": 801,
+    "SL": 694,
+    "SL_FILLBAR": 49
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 351974,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1544,
+   "secs": 3.5
+  },
+  "H54-A|sl_slip5bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 43.67,
+    "sharpe": 0.68,
+    "mdd_pct": -32.42,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 45.03,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": 0.013
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 146.38,
+    "sharpe": 1.31,
+    "mdd_pct": -26.54,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.23,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 161.84,
+    "btc_corr": -0.611,
+    "funding_pnl_unit": -0.0711
+   },
+   "Y2023": {
+    "net_ret_pct": 42.43,
+    "sharpe": 1.1,
+    "mdd_pct": -22.99,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.29,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 39.91,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": 0.0091
+   },
+   "Y2024": {
+    "net_ret_pct": 0.87,
+    "sharpe": 0.21,
+    "mdd_pct": -32.42,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -1.49,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": 0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 64.74,
+    "sharpe": 1.22,
+    "mdd_pct": -17.06,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.25,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 63.73,
+    "btc_corr": -0.632,
+    "funding_pnl_unit": -0.0417
+   },
+   "MTM_2026": {
+    "net_ret_pct": 48.94,
+    "sharpe": 1.3,
+    "mdd_pct": -26.54,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 51.93,
+    "btc_corr": -0.593,
+    "funding_pnl_unit": -0.0294
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 252.8,
+    "sharpe": 1.0,
+    "mdd_pct": -39.14,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 300.2,
+    "btc_corr": -0.499,
+    "funding_pnl_unit": -0.0581
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.5
+  },
+  "H54-A|sl_slip10bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 38.93,
+    "sharpe": 0.63,
+    "mdd_pct": -32.83,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.15,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 40.33,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": 0.0129
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 136.37,
+    "sharpe": 1.26,
+    "mdd_pct": -26.9,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 151.34,
+    "btc_corr": -0.611,
+    "funding_pnl_unit": -0.0678
+   },
+   "Y2023": {
+    "net_ret_pct": 39.57,
+    "sharpe": 1.05,
+    "mdd_pct": -23.38,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.28,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 37.14,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": 0.009
+   },
+   "Y2024": {
+    "net_ret_pct": -0.46,
+    "sharpe": 0.18,
+    "mdd_pct": -32.83,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.03,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -2.76,
+    "btc_corr": -0.443,
+    "funding_pnl_unit": 0.0039
+   },
+   "Y2025": {
+    "net_ret_pct": 61.65,
+    "sharpe": 1.17,
+    "mdd_pct": -17.26,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.24,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 60.71,
+    "btc_corr": -0.632,
+    "funding_pnl_unit": -0.0397
+   },
+   "MTM_2026": {
+    "net_ret_pct": 45.62,
+    "sharpe": 1.24,
+    "mdd_pct": -26.9,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 48.58,
+    "btc_corr": -0.592,
+    "funding_pnl_unit": -0.0281
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 227.29,
+    "sharpe": 0.95,
+    "mdd_pct": -39.6,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 271.7,
+    "btc_corr": -0.499,
+    "funding_pnl_unit": -0.055
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.6
+  },
+  "H54-A|sl_slip20bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 29.9,
+    "sharpe": 0.54,
+    "mdd_pct": -33.64,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.12,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 31.38,
+    "btc_corr": -0.397,
+    "funding_pnl_unit": 0.0126
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 117.53,
+    "sharpe": 1.16,
+    "mdd_pct": -27.61,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 131.58,
+    "btc_corr": -0.61,
+    "funding_pnl_unit": -0.0618
+   },
+   "Y2023": {
+    "net_ret_pct": 34.02,
+    "sharpe": 0.94,
+    "mdd_pct": -24.15,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.24,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 31.76,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": 0.0089
+   },
+   "Y2024": {
+    "net_ret_pct": -3.08,
+    "sharpe": 0.1,
+    "mdd_pct": -33.64,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.01,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -5.24,
+    "btc_corr": -0.443,
+    "funding_pnl_unit": 0.0037
+   },
+   "Y2025": {
+    "net_ret_pct": 55.63,
+    "sharpe": 1.09,
+    "mdd_pct": -17.67,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 54.83,
+    "btc_corr": -0.631,
+    "funding_pnl_unit": -0.0361
+   },
+   "MTM_2026": {
+    "net_ret_pct": 39.19,
+    "sharpe": 1.11,
+    "mdd_pct": -27.61,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 42.1,
+    "btc_corr": -0.591,
+    "funding_pnl_unit": -0.0257
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 181.62,
+    "sharpe": 0.86,
+    "mdd_pct": -40.49,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 220.63,
+    "btc_corr": -0.498,
+    "funding_pnl_unit": -0.0493
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.5
+  },
+  "H54-A|fund0": {
+   "IS_2023_2024": {
+    "net_ret_pct": 46.77,
+    "sharpe": 0.71,
+    "mdd_pct": -32.15,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 48.63,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": 0.0
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 165.98,
+    "sharpe": 1.4,
+    "mdd_pct": -25.71,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.25,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 183.25,
+    "btc_corr": -0.613,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2023": {
+    "net_ret_pct": 44.13,
+    "sharpe": 1.14,
+    "mdd_pct": -22.68,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 41.96,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2024": {
+    "net_ret_pct": 1.83,
+    "sharpe": 0.24,
+    "mdd_pct": -32.15,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -0.37,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2025": {
+    "net_ret_pct": 71.34,
+    "sharpe": 1.3,
+    "mdd_pct": -17.1,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.27,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 70.63,
+    "btc_corr": -0.633,
+    "funding_pnl_unit": 0.0
+   },
+   "MTM_2026": {
+    "net_ret_pct": 54.58,
+    "sharpe": 1.4,
+    "mdd_pct": -25.71,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.23,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 57.95,
+    "btc_corr": -0.594,
+    "funding_pnl_unit": 0.0
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 289.06,
+    "sharpe": 1.07,
+    "mdd_pct": -38.84,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 342.43,
+    "btc_corr": -0.5,
+    "funding_pnl_unit": 0.0
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.5
+  },
+  "H54-A|fund_flip": {
+   "IS_2023_2024": {
+    "net_ret_pct": 44.98,
+    "sharpe": 0.69,
+    "mdd_pct": -32.3,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 46.14,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": -0.0131
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 175.41,
+    "sharpe": 1.44,
+    "mdd_pct": -25.24,
+    "n_trades": 1027,
+    "win_rate_pct": 55.89,
+    "pf": 1.26,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 188.34,
+    "btc_corr": -0.613,
+    "funding_pnl_unit": 0.0748
+   },
+   "Y2023": {
+    "net_ret_pct": 42.93,
+    "sharpe": 1.12,
+    "mdd_pct": -22.75,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.3,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 40.26,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": -0.0091
+   },
+   "Y2024": {
+    "net_ret_pct": 1.44,
+    "sharpe": 0.23,
+    "mdd_pct": -32.3,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -1.03,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": -0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 74.85,
+    "sharpe": 1.35,
+    "mdd_pct": -17.35,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.28,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 72.1,
+    "btc_corr": -0.634,
+    "funding_pnl_unit": 0.0434
+   },
+   "MTM_2026": {
+    "net_ret_pct": 56.84,
+    "sharpe": 1.44,
+    "mdd_pct": -25.24,
+    "n_trades": 521,
+    "win_rate_pct": 55.47,
+    "pf": 1.23,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 58.31,
+    "btc_corr": -0.595,
+    "funding_pnl_unit": 0.0314
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 297.93,
+    "sharpe": 1.08,
+    "mdd_pct": -38.98,
+    "n_trades": 1628,
+    "win_rate_pct": 55.34,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 345.32,
+    "btc_corr": -0.5,
+    "funding_pnl_unit": 0.0617
+   },
+   "reasons": {
+    "TP": 901,
+    "SL": 686,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352510,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.5
+  },
+  "H54-A|combo_fill0.05_tp0.05_slip10_2xfee": {
+   "IS_2023_2024": {
+    "net_ret_pct": 14.7,
+    "sharpe": 0.38,
+    "mdd_pct": -34.41,
+    "n_trades": 586,
+    "win_rate_pct": 53.24,
+    "pf": 1.08,
+    "fillbar_sl_pct": 2.56,
+    "ex_top5_pct": 15.16,
+    "btc_corr": -0.397,
+    "funding_pnl_unit": 0.0137
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": -19.21,
+    "sharpe": -0.05,
+    "mdd_pct": -48.14,
+    "n_trades": 958,
+    "win_rate_pct": 51.04,
+    "pf": 0.99,
+    "fillbar_sl_pct": 3.55,
+    "ex_top5_pct": -14.91,
+    "btc_corr": -0.603,
+    "funding_pnl_unit": -0.0482
+   },
+   "Y2023": {
+    "net_ret_pct": 21.47,
+    "sharpe": 0.71,
+    "mdd_pct": -23.3,
+    "n_trades": 306,
+    "win_rate_pct": 55.56,
+    "pf": 1.17,
+    "fillbar_sl_pct": 3.27,
+    "ex_top5_pct": 19.22,
+    "btc_corr": -0.367,
+    "funding_pnl_unit": 0.0105
+   },
+   "Y2024": {
+    "net_ret_pct": -5.58,
+    "sharpe": 0.02,
+    "mdd_pct": -34.41,
+    "n_trades": 280,
+    "win_rate_pct": 50.71,
+    "pf": 0.99,
+    "fillbar_sl_pct": 1.79,
+    "ex_top5_pct": -8.19,
+    "btc_corr": -0.428,
+    "funding_pnl_unit": 0.0032
+   },
+   "Y2025": {
+    "net_ret_pct": 3.41,
+    "sharpe": 0.19,
+    "mdd_pct": -22.63,
+    "n_trades": 478,
+    "win_rate_pct": 52.3,
+    "pf": 1.04,
+    "fillbar_sl_pct": 3.77,
+    "ex_top5_pct": 1.83,
+    "btc_corr": -0.613,
+    "funding_pnl_unit": -0.035
+   },
+   "MTM_2026": {
+    "net_ret_pct": -22.13,
+    "sharpe": -0.46,
+    "mdd_pct": -40.03,
+    "n_trades": 480,
+    "win_rate_pct": 49.79,
+    "pf": 0.94,
+    "fillbar_sl_pct": 3.33,
+    "ex_top5_pct": -20.61,
+    "btc_corr": -0.595,
+    "funding_pnl_unit": -0.0132
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": -7.64,
+    "sharpe": 0.15,
+    "mdd_pct": -57.16,
+    "n_trades": 1544,
+    "win_rate_pct": 51.88,
+    "pf": 1.02,
+    "fillbar_sl_pct": 3.17,
+    "ex_top5_pct": 3.24,
+    "btc_corr": -0.492,
+    "funding_pnl_unit": -0.0345
+   },
+   "reasons": {
+    "TP": 801,
+    "SL": 694,
+    "SL_FILLBAR": 49
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 351974,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1544,
+   "secs": 3.6
+  },
+  "H54-A|fine30m": {
+   "IS_2023_2024": {
+    "net_ret_pct": 1.92,
+    "sharpe": 0.22,
+    "mdd_pct": -35.35,
+    "n_trades": 559,
+    "win_rate_pct": 51.34,
+    "pf": 1.04,
+    "fillbar_sl_pct": 0.54,
+    "ex_top5_pct": 3.24,
+    "btc_corr": -0.416,
+    "funding_pnl_unit": 0.0138
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 55.6,
+    "sharpe": 0.79,
+    "mdd_pct": -24.49,
+    "n_trades": 924,
+    "win_rate_pct": 53.79,
+    "pf": 1.14,
+    "fillbar_sl_pct": 0.32,
+    "ex_top5_pct": 64.05,
+    "btc_corr": -0.618,
+    "funding_pnl_unit": -0.0557
+   },
+   "Y2023": {
+    "net_ret_pct": 19.98,
+    "sharpe": 0.71,
+    "mdd_pct": -23.89,
+    "n_trades": 283,
+    "win_rate_pct": 54.42,
+    "pf": 1.18,
+    "fillbar_sl_pct": 1.06,
+    "ex_top5_pct": 17.65,
+    "btc_corr": -0.376,
+    "funding_pnl_unit": 0.0118
+   },
+   "Y2024": {
+    "net_ret_pct": -15.06,
+    "sharpe": -0.3,
+    "mdd_pct": -35.35,
+    "n_trades": 276,
+    "win_rate_pct": 48.19,
+    "pf": 0.92,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -16.59,
+    "btc_corr": -0.457,
+    "funding_pnl_unit": 0.002
+   },
+   "Y2025": {
+    "net_ret_pct": 40.18,
+    "sharpe": 0.99,
+    "mdd_pct": -20.54,
+    "n_trades": 453,
+    "win_rate_pct": 55.19,
+    "pf": 1.2,
+    "fillbar_sl_pct": 0.22,
+    "ex_top5_pct": 41.05,
+    "btc_corr": -0.619,
+    "funding_pnl_unit": -0.0303
+   },
+   "MTM_2026": {
+    "net_ret_pct": 10.78,
+    "sharpe": 0.5,
+    "mdd_pct": -23.23,
+    "n_trades": 471,
+    "win_rate_pct": 52.44,
+    "pf": 1.08,
+    "fillbar_sl_pct": 0.42,
+    "ex_top5_pct": 10.53,
+    "btc_corr": -0.621,
+    "funding_pnl_unit": -0.0254
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 57.82,
+    "sharpe": 0.5,
+    "mdd_pct": -41.33,
+    "n_trades": 1483,
+    "win_rate_pct": 52.87,
+    "pf": 1.1,
+    "fillbar_sl_pct": 0.4,
+    "ex_top5_pct": 78.46,
+    "btc_corr": -0.511,
+    "funding_pnl_unit": -0.0419
+   },
+   "reasons": {
+    "TP": 784,
+    "SL": 693,
+    "SL_FILLBAR": 6
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352981,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1483,
+   "secs": 6.6
+  },
+  "H54-A|fine30m_fill0.05_tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 3.59,
+    "sharpe": 0.21,
+    "mdd_pct": -32.66,
+    "n_trades": 525,
+    "win_rate_pct": 51.43,
+    "pf": 1.04,
+    "fillbar_sl_pct": 0.38,
+    "ex_top5_pct": 3.66,
+    "btc_corr": -0.422,
+    "funding_pnl_unit": 0.0115
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 19.93,
+    "sharpe": 0.46,
+    "mdd_pct": -25.31,
+    "n_trades": 887,
+    "win_rate_pct": 52.54,
+    "pf": 1.08,
+    "fillbar_sl_pct": 0.23,
+    "ex_top5_pct": 28.11,
+    "btc_corr": -0.616,
+    "funding_pnl_unit": -0.0469
+   },
+   "Y2023": {
+    "net_ret_pct": 10.99,
+    "sharpe": 0.49,
+    "mdd_pct": -24.27,
+    "n_trades": 271,
+    "win_rate_pct": 53.14,
+    "pf": 1.12,
+    "fillbar_sl_pct": 0.74,
+    "ex_top5_pct": 8.81,
+    "btc_corr": -0.382,
+    "funding_pnl_unit": 0.0101
+   },
+   "Y2024": {
+    "net_ret_pct": -6.67,
+    "sharpe": -0.07,
+    "mdd_pct": -32.66,
+    "n_trades": 254,
+    "win_rate_pct": 49.61,
+    "pf": 0.97,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -9.48,
+    "btc_corr": -0.462,
+    "funding_pnl_unit": 0.0014
+   },
+   "Y2025": {
+    "net_ret_pct": 11.54,
+    "sharpe": 0.42,
+    "mdd_pct": -25.31,
+    "n_trades": 440,
+    "win_rate_pct": 52.73,
+    "pf": 1.09,
+    "fillbar_sl_pct": 0.23,
+    "ex_top5_pct": 12.1,
+    "btc_corr": -0.627,
+    "funding_pnl_unit": -0.0271
+   },
+   "MTM_2026": {
+    "net_ret_pct": 7.39,
+    "sharpe": 0.44,
+    "mdd_pct": -24.41,
+    "n_trades": 447,
+    "win_rate_pct": 52.35,
+    "pf": 1.07,
+    "fillbar_sl_pct": 0.22,
+    "ex_top5_pct": 8.57,
+    "btc_corr": -0.606,
+    "funding_pnl_unit": -0.0198
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 24.1,
+    "sharpe": 0.34,
+    "mdd_pct": -39.4,
+    "n_trades": 1412,
+    "win_rate_pct": 52.12,
+    "pf": 1.07,
+    "fillbar_sl_pct": 0.28,
+    "ex_top5_pct": 39.96,
+    "btc_corr": -0.513,
+    "funding_pnl_unit": -0.0354
+   },
+   "reasons": {
+    "TP": 736,
+    "SL": 672,
+    "SL_FILLBAR": 4
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352329,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1412,
+   "secs": 6.4
+  },
+  "H54-A|fine30m_slip10": {
+   "IS_2023_2024": {
+    "net_ret_pct": -4.55,
+    "sharpe": 0.12,
+    "mdd_pct": -37.45,
+    "n_trades": 559,
+    "win_rate_pct": 51.34,
+    "pf": 1.02,
+    "fillbar_sl_pct": 0.54,
+    "ex_top5_pct": -3.17,
+    "btc_corr": -0.415,
+    "funding_pnl_unit": 0.0136
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 43.45,
+    "sharpe": 0.68,
+    "mdd_pct": -26.1,
+    "n_trades": 924,
+    "win_rate_pct": 53.79,
+    "pf": 1.12,
+    "fillbar_sl_pct": 0.32,
+    "ex_top5_pct": 51.45,
+    "btc_corr": -0.617,
+    "funding_pnl_unit": -0.0507
+   },
+   "Y2023": {
+    "net_ret_pct": 15.41,
+    "sharpe": 0.59,
+    "mdd_pct": -24.59,
+    "n_trades": 283,
+    "win_rate_pct": 54.42,
+    "pf": 1.14,
+    "fillbar_sl_pct": 1.06,
+    "ex_top5_pct": 13.23,
+    "btc_corr": -0.376,
+    "funding_pnl_unit": 0.0116
+   },
+   "Y2024": {
+    "net_ret_pct": -17.29,
+    "sharpe": -0.38,
+    "mdd_pct": -36.22,
+    "n_trades": 276,
+    "win_rate_pct": 48.19,
+    "pf": 0.9,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -18.72,
+    "btc_corr": -0.456,
+    "funding_pnl_unit": 0.002
+   },
+   "Y2025": {
+    "net_ret_pct": 35.24,
+    "sharpe": 0.9,
+    "mdd_pct": -21.63,
+    "n_trades": 453,
+    "win_rate_pct": 55.19,
+    "pf": 1.18,
+    "fillbar_sl_pct": 0.22,
+    "ex_top5_pct": 36.19,
+    "btc_corr": -0.619,
+    "funding_pnl_unit": -0.0278
+   },
+   "MTM_2026": {
+    "net_ret_pct": 5.86,
+    "sharpe": 0.36,
+    "mdd_pct": -24.36,
+    "n_trades": 471,
+    "win_rate_pct": 52.44,
+    "pf": 1.06,
+    "fillbar_sl_pct": 0.42,
+    "ex_top5_pct": 5.69,
+    "btc_corr": -0.621,
+    "funding_pnl_unit": -0.023
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 36.28,
+    "sharpe": 0.4,
+    "mdd_pct": -43.41,
+    "n_trades": 1483,
+    "win_rate_pct": 52.87,
+    "pf": 1.08,
+    "fillbar_sl_pct": 0.4,
+    "ex_top5_pct": 54.53,
+    "btc_corr": -0.51,
+    "funding_pnl_unit": -0.0371
+   },
+   "reasons": {
+    "TP": 784,
+    "SL": 693,
+    "SL_FILLBAR": 6
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352981,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1483,
+   "secs": 6.4
+  },
+  "H54-A|fills_first": {
+   "IS_2023_2024": {
+    "net_ret_pct": 28.01,
+    "sharpe": 0.59,
+    "mdd_pct": -32.65,
+    "n_trades": 545,
+    "win_rate_pct": 53.39,
+    "pf": 1.13,
+    "fillbar_sl_pct": 0.92,
+    "ex_top5_pct": 29.19,
+    "btc_corr": -0.422,
+    "funding_pnl_unit": 0.0144
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 96.32,
+    "sharpe": 1.11,
+    "mdd_pct": -20.68,
+    "n_trades": 944,
+    "win_rate_pct": 54.87,
+    "pf": 1.19,
+    "fillbar_sl_pct": 1.48,
+    "ex_top5_pct": 107.65,
+    "btc_corr": -0.62,
+    "funding_pnl_unit": -0.0839
+   },
+   "Y2023": {
+    "net_ret_pct": 37.14,
+    "sharpe": 1.13,
+    "mdd_pct": -22.53,
+    "n_trades": 280,
+    "win_rate_pct": 56.79,
+    "pf": 1.3,
+    "fillbar_sl_pct": 0.71,
+    "ex_top5_pct": 34.46,
+    "btc_corr": -0.37,
+    "funding_pnl_unit": 0.0142
+   },
+   "Y2024": {
+    "net_ret_pct": -6.66,
+    "sharpe": 0.03,
+    "mdd_pct": -32.65,
+    "n_trades": 265,
+    "win_rate_pct": 49.81,
+    "pf": 0.98,
+    "fillbar_sl_pct": 1.13,
+    "ex_top5_pct": -8.68,
+    "btc_corr": -0.473,
+    "funding_pnl_unit": 0.0002
+   },
+   "Y2025": {
+    "net_ret_pct": 61.21,
+    "sharpe": 1.34,
+    "mdd_pct": -18.26,
+    "n_trades": 467,
+    "win_rate_pct": 56.53,
+    "pf": 1.27,
+    "fillbar_sl_pct": 1.71,
+    "ex_top5_pct": 61.8,
+    "btc_corr": -0.62,
+    "funding_pnl_unit": -0.0425
+   },
+   "MTM_2026": {
+    "net_ret_pct": 21.44,
+    "sharpe": 0.77,
+    "mdd_pct": -20.68,
+    "n_trades": 477,
+    "win_rate_pct": 53.25,
+    "pf": 1.12,
+    "fillbar_sl_pct": 1.26,
+    "ex_top5_pct": 21.97,
+    "btc_corr": -0.624,
+    "funding_pnl_unit": -0.0414
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 149.78,
+    "sharpe": 0.84,
+    "mdd_pct": -38.87,
+    "n_trades": 1489,
+    "win_rate_pct": 54.33,
+    "pf": 1.17,
+    "fillbar_sl_pct": 1.28,
+    "ex_top5_pct": 182.74,
+    "btc_corr": -0.515,
+    "funding_pnl_unit": -0.0695
+   },
+   "reasons": {
+    "TP": 810,
+    "SL": 660,
+    "SL_FILLBAR": 19
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 353321,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1489,
+   "secs": 3.4
+  },
+  "H54-A|fills_first_fill0.05_tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 3.68,
+    "sharpe": 0.26,
+    "mdd_pct": -34.06,
+    "n_trades": 526,
+    "win_rate_pct": 51.52,
+    "pf": 1.05,
+    "fillbar_sl_pct": 0.76,
+    "ex_top5_pct": 4.61,
+    "btc_corr": -0.416,
+    "funding_pnl_unit": 0.0087
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 35.22,
+    "sharpe": 0.61,
+    "mdd_pct": -24.97,
+    "n_trades": 891,
+    "win_rate_pct": 52.97,
+    "pf": 1.1,
+    "fillbar_sl_pct": 1.23,
+    "ex_top5_pct": 40.85,
+    "btc_corr": -0.614,
+    "funding_pnl_unit": -0.0605
+   },
+   "Y2023": {
+    "net_ret_pct": 10.13,
+    "sharpe": 0.46,
+    "mdd_pct": -24.34,
+    "n_trades": 266,
+    "win_rate_pct": 53.01,
+    "pf": 1.11,
+    "fillbar_sl_pct": 0.75,
+    "ex_top5_pct": 7.79,
+    "btc_corr": -0.373,
+    "funding_pnl_unit": 0.0088
+   },
+   "Y2024": {
+    "net_ret_pct": -5.85,
+    "sharpe": 0.05,
+    "mdd_pct": -34.06,
+    "n_trades": 260,
+    "win_rate_pct": 50.0,
+    "pf": 0.99,
+    "fillbar_sl_pct": 0.77,
+    "ex_top5_pct": -7.77,
+    "btc_corr": -0.459,
+    "funding_pnl_unit": -0.0001
+   },
+   "Y2025": {
+    "net_ret_pct": 25.39,
+    "sharpe": 0.75,
+    "mdd_pct": -17.57,
+    "n_trades": 442,
+    "win_rate_pct": 53.85,
+    "pf": 1.14,
+    "fillbar_sl_pct": 1.36,
+    "ex_top5_pct": 23.73,
+    "btc_corr": -0.626,
+    "funding_pnl_unit": -0.0318
+   },
+   "MTM_2026": {
+    "net_ret_pct": 8.21,
+    "sharpe": 0.42,
+    "mdd_pct": -22.76,
+    "n_trades": 449,
+    "win_rate_pct": 52.12,
+    "pf": 1.07,
+    "fillbar_sl_pct": 1.11,
+    "ex_top5_pct": 8.18,
+    "btc_corr": -0.603,
+    "funding_pnl_unit": -0.0286
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 39.34,
+    "sharpe": 0.42,
+    "mdd_pct": -39.49,
+    "n_trades": 1417,
+    "win_rate_pct": 52.43,
+    "pf": 1.08,
+    "fillbar_sl_pct": 1.06,
+    "ex_top5_pct": 55.27,
+    "btc_corr": -0.509,
+    "funding_pnl_unit": -0.0517
+   },
+   "reasons": {
+    "TP": 744,
+    "SL": 658,
+    "SL_FILLBAR": 15
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352692,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1417,
+   "secs": 3.5
+  },
+  "H54-A|slots4": {
+   "IS_2023_2024": {
+    "net_ret_pct": 24.42,
+    "sharpe": 0.53,
+    "mdd_pct": -27.71,
+    "n_trades": 443,
+    "win_rate_pct": 53.27,
+    "pf": 1.12,
+    "fillbar_sl_pct": 2.71,
+    "ex_top5_pct": 20.48,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": 0.0127
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 102.64,
+    "sharpe": 1.39,
+    "mdd_pct": -18.99,
+    "n_trades": 670,
+    "win_rate_pct": 56.57,
+    "pf": 1.27,
+    "fillbar_sl_pct": 2.54,
+    "ex_top5_pct": 104.22,
+    "btc_corr": -0.586,
+    "funding_pnl_unit": -0.0677
+   },
+   "Y2023": {
+    "net_ret_pct": 34.76,
+    "sharpe": 1.2,
+    "mdd_pct": -15.35,
+    "n_trades": 226,
+    "win_rate_pct": 57.52,
+    "pf": 1.33,
+    "fillbar_sl_pct": 3.98,
+    "ex_top5_pct": 29.83,
+    "btc_corr": -0.351,
+    "funding_pnl_unit": 0.0116
+   },
+   "Y2024": {
+    "net_ret_pct": -7.67,
+    "sharpe": -0.19,
+    "mdd_pct": -27.71,
+    "n_trades": 217,
+    "win_rate_pct": 48.85,
+    "pf": 0.94,
+    "fillbar_sl_pct": 1.38,
+    "ex_top5_pct": -11.8,
+    "btc_corr": -0.449,
+    "funding_pnl_unit": 0.0012
+   },
+   "Y2025": {
+    "net_ret_pct": 71.97,
+    "sharpe": 1.81,
+    "mdd_pct": -11.06,
+    "n_trades": 320,
+    "win_rate_pct": 59.69,
+    "pf": 1.45,
+    "fillbar_sl_pct": 3.44,
+    "ex_top5_pct": 67.13,
+    "btc_corr": -0.611,
+    "funding_pnl_unit": -0.037
+   },
+   "MTM_2026": {
+    "net_ret_pct": 17.35,
+    "sharpe": 0.78,
+    "mdd_pct": -18.99,
+    "n_trades": 350,
+    "win_rate_pct": 53.71,
+    "pf": 1.13,
+    "fillbar_sl_pct": 1.71,
+    "ex_top5_pct": 16.14,
+    "btc_corr": -0.564,
+    "funding_pnl_unit": -0.0308
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 151.77,
+    "sharpe": 0.97,
+    "mdd_pct": -31.4,
+    "n_trades": 1113,
+    "win_rate_pct": 55.26,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.61,
+    "ex_top5_pct": 159.22,
+    "btc_corr": -0.486,
+    "funding_pnl_unit": -0.055
+   },
+   "reasons": {
+    "TP": 615,
+    "SL": 469,
+    "SL_FILLBAR": 29
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358694,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1113,
+   "secs": 3.4
+  },
+  "H54-A|slots5": {
+   "IS_2023_2024": {
+    "net_ret_pct": 38.12,
+    "sharpe": 0.66,
+    "mdd_pct": -28.78,
+    "n_trades": 522,
+    "win_rate_pct": 54.02,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.3,
+    "ex_top5_pct": 35.91,
+    "btc_corr": -0.4,
+    "funding_pnl_unit": 0.0145
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 173.78,
+    "sharpe": 1.6,
+    "mdd_pct": -22.9,
+    "n_trades": 857,
+    "win_rate_pct": 57.18,
+    "pf": 1.31,
+    "fillbar_sl_pct": 2.8,
+    "ex_top5_pct": 183.71,
+    "btc_corr": -0.608,
+    "funding_pnl_unit": -0.0766
+   },
+   "Y2023": {
+    "net_ret_pct": 38.39,
+    "sharpe": 1.13,
+    "mdd_pct": -19.13,
+    "n_trades": 266,
+    "win_rate_pct": 57.14,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.38,
+    "ex_top5_pct": 34.21,
+    "btc_corr": -0.356,
+    "funding_pnl_unit": 0.0104
+   },
+   "Y2024": {
+    "net_ret_pct": -0.19,
+    "sharpe": 0.15,
+    "mdd_pct": -28.78,
+    "n_trades": 256,
+    "win_rate_pct": 50.78,
+    "pf": 1.02,
+    "fillbar_sl_pct": 1.17,
+    "ex_top5_pct": -3.77,
+    "btc_corr": -0.448,
+    "funding_pnl_unit": 0.0041
+   },
+   "Y2025": {
+    "net_ret_pct": 82.89,
+    "sharpe": 1.64,
+    "mdd_pct": -13.43,
+    "n_trades": 416,
+    "win_rate_pct": 58.41,
+    "pf": 1.38,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 79.19,
+    "btc_corr": -0.626,
+    "funding_pnl_unit": -0.0414
+   },
+   "MTM_2026": {
+    "net_ret_pct": 48.81,
+    "sharpe": 1.42,
+    "mdd_pct": -22.9,
+    "n_trades": 441,
+    "win_rate_pct": 56.01,
+    "pf": 1.25,
+    "fillbar_sl_pct": 2.04,
+    "ex_top5_pct": 50.43,
+    "btc_corr": -0.594,
+    "funding_pnl_unit": -0.0352
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 277.26,
+    "sharpe": 1.15,
+    "mdd_pct": -33.05,
+    "n_trades": 1379,
+    "win_rate_pct": 55.98,
+    "pf": 1.25,
+    "fillbar_sl_pct": 2.61,
+    "ex_top5_pct": 306.33,
+    "btc_corr": -0.499,
+    "funding_pnl_unit": -0.0621
+   },
+   "reasons": {
+    "TP": 772,
+    "SL": 571,
+    "SL_FILLBAR": 36
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 355561,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1379,
+   "secs": 3.5
+  },
+  "H54-A|slots7": {
+   "IS_2023_2024": {
+    "net_ret_pct": 54.57,
+    "sharpe": 0.73,
+    "mdd_pct": -33.24,
+    "n_trades": 685,
+    "win_rate_pct": 54.45,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.48,
+    "ex_top5_pct": 60.69,
+    "btc_corr": -0.396,
+    "funding_pnl_unit": 0.015
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 121.17,
+    "sharpe": 1.11,
+    "mdd_pct": -27.11,
+    "n_trades": 1188,
+    "win_rate_pct": 54.8,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.86,
+    "ex_top5_pct": 147.46,
+    "btc_corr": -0.62,
+    "funding_pnl_unit": -0.0837
+   },
+   "Y2023": {
+    "net_ret_pct": 46.6,
+    "sharpe": 1.1,
+    "mdd_pct": -26.04,
+    "n_trades": 360,
+    "win_rate_pct": 56.67,
+    "pf": 1.28,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 46.07,
+    "btc_corr": -0.36,
+    "funding_pnl_unit": 0.0098
+   },
+   "Y2024": {
+    "net_ret_pct": 5.44,
+    "sharpe": 0.34,
+    "mdd_pct": -33.24,
+    "n_trades": 325,
+    "win_rate_pct": 52.0,
+    "pf": 1.07,
+    "fillbar_sl_pct": 1.23,
+    "ex_top5_pct": 4.54,
+    "btc_corr": -0.433,
+    "funding_pnl_unit": 0.0052
+   },
+   "Y2025": {
+    "net_ret_pct": 48.24,
+    "sharpe": 0.92,
+    "mdd_pct": -20.08,
+    "n_trades": 588,
+    "win_rate_pct": 54.76,
+    "pf": 1.18,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 51.3,
+    "btc_corr": -0.635,
+    "funding_pnl_unit": -0.0562
+   },
+   "MTM_2026": {
+    "net_ret_pct": 48.58,
+    "sharpe": 1.23,
+    "mdd_pct": -27.11,
+    "n_trades": 600,
+    "win_rate_pct": 54.83,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.67,
+    "ex_top5_pct": 55.39,
+    "btc_corr": -0.607,
+    "funding_pnl_unit": -0.0275
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 241.2,
+    "sharpe": 0.92,
+    "mdd_pct": -39.53,
+    "n_trades": 1873,
+    "win_rate_pct": 54.67,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.72,
+    "ex_top5_pct": 319.06,
+    "btc_corr": -0.502,
+    "funding_pnl_unit": -0.0687
+   },
+   "reasons": {
+    "TP": 1024,
+    "SL": 798,
+    "SL_FILLBAR": 51
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 349713,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1873,
+   "secs": 3.4
+  },
+  "H54-A|slots8": {
+   "IS_2023_2024": {
+    "net_ret_pct": 30.54,
+    "sharpe": 0.53,
+    "mdd_pct": -39.99,
+    "n_trades": 765,
+    "win_rate_pct": 53.2,
+    "pf": 1.12,
+    "fillbar_sl_pct": 2.09,
+    "ex_top5_pct": 41.24,
+    "btc_corr": -0.398,
+    "funding_pnl_unit": 0.0181
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 133.58,
+    "sharpe": 1.11,
+    "mdd_pct": -25.55,
+    "n_trades": 1290,
+    "win_rate_pct": 54.81,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.64,
+    "ex_top5_pct": 168.5,
+    "btc_corr": -0.629,
+    "funding_pnl_unit": -0.0801
+   },
+   "Y2023": {
+    "net_ret_pct": 35.93,
+    "sharpe": 0.88,
+    "mdd_pct": -30.11,
+    "n_trades": 403,
+    "win_rate_pct": 55.33,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.23,
+    "ex_top5_pct": 38.23,
+    "btc_corr": -0.365,
+    "funding_pnl_unit": 0.0127
+   },
+   "Y2024": {
+    "net_ret_pct": -3.96,
+    "sharpe": 0.16,
+    "mdd_pct": -39.99,
+    "n_trades": 362,
+    "win_rate_pct": 50.83,
+    "pf": 1.02,
+    "fillbar_sl_pct": 0.83,
+    "ex_top5_pct": -2.9,
+    "btc_corr": -0.431,
+    "funding_pnl_unit": 0.0055
+   },
+   "Y2025": {
+    "net_ret_pct": 48.25,
+    "sharpe": 0.87,
+    "mdd_pct": -24.66,
+    "n_trades": 628,
+    "win_rate_pct": 54.62,
+    "pf": 1.18,
+    "fillbar_sl_pct": 3.03,
+    "ex_top5_pct": 52.76,
+    "btc_corr": -0.637,
+    "funding_pnl_unit": -0.0573
+   },
+   "MTM_2026": {
+    "net_ret_pct": 56.72,
+    "sharpe": 1.27,
+    "mdd_pct": -25.55,
+    "n_trades": 662,
+    "win_rate_pct": 54.98,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.27,
+    "ex_top5_pct": 66.99,
+    "btc_corr": -0.624,
+    "funding_pnl_unit": -0.0228
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 203.91,
+    "sharpe": 0.82,
+    "mdd_pct": -46.27,
+    "n_trades": 2055,
+    "win_rate_pct": 54.21,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.43,
+    "ex_top5_pct": 299.69,
+    "btc_corr": -0.508,
+    "funding_pnl_unit": -0.0619
+   },
+   "reasons": {
+    "TP": 1114,
+    "SL": 891,
+    "SL_FILLBAR": 50
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 346964,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 2055,
+   "secs": 3.3
+  },
+  "H54-B|base": {
+   "IS_2023_2024": {
+    "net_ret_pct": 49.56,
+    "sharpe": 0.92,
+    "mdd_pct": -17.32,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 41.91,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0189
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 106.15,
+    "sharpe": 1.45,
+    "mdd_pct": -21.57,
+    "n_trades": 726,
+    "win_rate_pct": 53.86,
+    "pf": 1.24,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 105.5,
+    "btc_corr": -0.45,
+    "funding_pnl_unit": -0.1865
+   },
+   "Y2023": {
+    "net_ret_pct": 5.57,
+    "sharpe": 0.34,
+    "mdd_pct": -15.3,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.08,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": 1.11,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0109
+   },
+   "Y2024": {
+    "net_ret_pct": 41.67,
+    "sharpe": 1.46,
+    "mdd_pct": -17.32,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.37,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 32.75,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": -0.008
+   },
+   "Y2025": {
+    "net_ret_pct": 18.37,
+    "sharpe": 0.69,
+    "mdd_pct": -21.57,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 13.59,
+    "btc_corr": -0.463,
+    "funding_pnl_unit": -0.0933
+   },
+   "MTM_2026": {
+    "net_ret_pct": 75.38,
+    "sharpe": 2.43,
+    "mdd_pct": -16.19,
+    "n_trades": 399,
+    "win_rate_pct": 55.64,
+    "pf": 1.34,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 70.98,
+    "btc_corr": -0.436,
+    "funding_pnl_unit": -0.0933
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 206.87,
+    "sharpe": 1.19,
+    "mdd_pct": -21.57,
+    "n_trades": 1136,
+    "win_rate_pct": 53.61,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 208.71,
+    "btc_corr": -0.388,
+    "funding_pnl_unit": -0.2054
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.3
+  },
+  "H54-B|fill_buf0.02": {
+   "IS_2023_2024": {
+    "net_ret_pct": 25.07,
+    "sharpe": 0.58,
+    "mdd_pct": -21.36,
+    "n_trades": 403,
+    "win_rate_pct": 51.12,
+    "pf": 1.12,
+    "fillbar_sl_pct": 3.23,
+    "ex_top5_pct": 18.41,
+    "btc_corr": -0.332,
+    "funding_pnl_unit": -0.0173
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 120.43,
+    "sharpe": 1.6,
+    "mdd_pct": -19.81,
+    "n_trades": 723,
+    "win_rate_pct": 54.36,
+    "pf": 1.26,
+    "fillbar_sl_pct": 3.73,
+    "ex_top5_pct": 119.19,
+    "btc_corr": -0.447,
+    "funding_pnl_unit": -0.1757
+   },
+   "Y2023": {
+    "net_ret_pct": 0.27,
+    "sharpe": 0.13,
+    "mdd_pct": -17.01,
+    "n_trades": 196,
+    "win_rate_pct": 48.98,
+    "pf": 1.03,
+    "fillbar_sl_pct": 4.59,
+    "ex_top5_pct": -4.01,
+    "btc_corr": -0.301,
+    "funding_pnl_unit": -0.0101
+   },
+   "Y2024": {
+    "net_ret_pct": 24.73,
+    "sharpe": 1.0,
+    "mdd_pct": -21.36,
+    "n_trades": 207,
+    "win_rate_pct": 53.14,
+    "pf": 1.23,
+    "fillbar_sl_pct": 1.93,
+    "ex_top5_pct": 16.67,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": -0.0072
+   },
+   "Y2025": {
+    "net_ret_pct": 26.42,
+    "sharpe": 0.88,
+    "mdd_pct": -19.81,
+    "n_trades": 325,
+    "win_rate_pct": 52.92,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.46,
+    "ex_top5_pct": 22.4,
+    "btc_corr": -0.458,
+    "funding_pnl_unit": -0.0915
+   },
+   "MTM_2026": {
+    "net_ret_pct": 76.3,
+    "sharpe": 2.47,
+    "mdd_pct": -15.17,
+    "n_trades": 398,
+    "win_rate_pct": 55.53,
+    "pf": 1.34,
+    "fillbar_sl_pct": 4.77,
+    "ex_top5_pct": 69.19,
+    "btc_corr": -0.434,
+    "funding_pnl_unit": -0.0841
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 175.14,
+    "sharpe": 1.1,
+    "mdd_pct": -22.42,
+    "n_trades": 1126,
+    "win_rate_pct": 53.2,
+    "pf": 1.21,
+    "fillbar_sl_pct": 3.55,
+    "ex_top5_pct": 174.78,
+    "btc_corr": -0.386,
+    "funding_pnl_unit": -0.1929
+   },
+   "reasons": {
+    "TP": 600,
+    "SL": 486,
+    "SL_FILLBAR": 40
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358796,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1126,
+   "secs": 3.2
+  },
+  "H54-B|fill_buf0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 16.29,
+    "sharpe": 0.44,
+    "mdd_pct": -20.83,
+    "n_trades": 402,
+    "win_rate_pct": 50.25,
+    "pf": 1.09,
+    "fillbar_sl_pct": 3.48,
+    "ex_top5_pct": 9.9,
+    "btc_corr": -0.33,
+    "funding_pnl_unit": -0.017
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 106.26,
+    "sharpe": 1.43,
+    "mdd_pct": -19.44,
+    "n_trades": 737,
+    "win_rate_pct": 53.87,
+    "pf": 1.24,
+    "fillbar_sl_pct": 3.53,
+    "ex_top5_pct": 105.47,
+    "btc_corr": -0.467,
+    "funding_pnl_unit": -0.1718
+   },
+   "Y2023": {
+    "net_ret_pct": -2.91,
+    "sharpe": -0.0,
+    "mdd_pct": -17.58,
+    "n_trades": 195,
+    "win_rate_pct": 48.21,
+    "pf": 0.99,
+    "fillbar_sl_pct": 5.13,
+    "ex_top5_pct": -7.05,
+    "btc_corr": -0.301,
+    "funding_pnl_unit": -0.0102
+   },
+   "Y2024": {
+    "net_ret_pct": 19.77,
+    "sharpe": 0.84,
+    "mdd_pct": -20.83,
+    "n_trades": 207,
+    "win_rate_pct": 52.17,
+    "pf": 1.18,
+    "fillbar_sl_pct": 1.93,
+    "ex_top5_pct": 11.83,
+    "btc_corr": -0.353,
+    "funding_pnl_unit": -0.0068
+   },
+   "Y2025": {
+    "net_ret_pct": 29.21,
+    "sharpe": 0.91,
+    "mdd_pct": -19.44,
+    "n_trades": 351,
+    "win_rate_pct": 52.99,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.85,
+    "ex_top5_pct": 25.51,
+    "btc_corr": -0.489,
+    "funding_pnl_unit": -0.0922
+   },
+   "MTM_2026": {
+    "net_ret_pct": 61.09,
+    "sharpe": 2.09,
+    "mdd_pct": -13.46,
+    "n_trades": 386,
+    "win_rate_pct": 54.66,
+    "pf": 1.29,
+    "fillbar_sl_pct": 4.15,
+    "ex_top5_pct": 54.69,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": -0.0796
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 139.37,
+    "sharpe": 0.95,
+    "mdd_pct": -21.69,
+    "n_trades": 1139,
+    "win_rate_pct": 52.59,
+    "pf": 1.18,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 139.05,
+    "btc_corr": -0.395,
+    "funding_pnl_unit": -0.1889
+   },
+   "reasons": {
+    "TP": 600,
+    "SL": 499,
+    "SL_FILLBAR": 40
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359001,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1139,
+   "secs": 3.4
+  },
+  "H54-B|fill_buf0.10": {
+   "IS_2023_2024": {
+    "net_ret_pct": 3.95,
+    "sharpe": 0.21,
+    "mdd_pct": -24.61,
+    "n_trades": 409,
+    "win_rate_pct": 48.9,
+    "pf": 1.03,
+    "fillbar_sl_pct": 3.91,
+    "ex_top5_pct": -1.65,
+    "btc_corr": -0.326,
+    "funding_pnl_unit": -0.0137
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 49.04,
+    "sharpe": 0.86,
+    "mdd_pct": -19.81,
+    "n_trades": 742,
+    "win_rate_pct": 51.62,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.64,
+    "ex_top5_pct": 47.01,
+    "btc_corr": -0.45,
+    "funding_pnl_unit": -0.1038
+   },
+   "Y2023": {
+    "net_ret_pct": -5.57,
+    "sharpe": -0.13,
+    "mdd_pct": -17.43,
+    "n_trades": 194,
+    "win_rate_pct": 47.42,
+    "pf": 0.96,
+    "fillbar_sl_pct": 6.19,
+    "ex_top5_pct": -9.98,
+    "btc_corr": -0.304,
+    "funding_pnl_unit": -0.0098
+   },
+   "Y2024": {
+    "net_ret_pct": 10.08,
+    "sharpe": 0.51,
+    "mdd_pct": -24.61,
+    "n_trades": 215,
+    "win_rate_pct": 50.23,
+    "pf": 1.09,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 3.33,
+    "btc_corr": -0.343,
+    "funding_pnl_unit": -0.0039
+   },
+   "Y2025": {
+    "net_ret_pct": 12.77,
+    "sharpe": 0.47,
+    "mdd_pct": -18.38,
+    "n_trades": 346,
+    "win_rate_pct": 50.87,
+    "pf": 1.09,
+    "fillbar_sl_pct": 3.18,
+    "ex_top5_pct": 7.74,
+    "btc_corr": -0.477,
+    "funding_pnl_unit": -0.0716
+   },
+   "MTM_2026": {
+    "net_ret_pct": 32.2,
+    "sharpe": 1.29,
+    "mdd_pct": -18.84,
+    "n_trades": 396,
+    "win_rate_pct": 52.27,
+    "pf": 1.17,
+    "fillbar_sl_pct": 4.04,
+    "ex_top5_pct": 28.93,
+    "btc_corr": -0.421,
+    "funding_pnl_unit": -0.0322
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 54.85,
+    "sharpe": 0.55,
+    "mdd_pct": -26.91,
+    "n_trades": 1151,
+    "win_rate_pct": 50.65,
+    "pf": 1.09,
+    "fillbar_sl_pct": 3.74,
+    "ex_top5_pct": 53.06,
+    "btc_corr": -0.384,
+    "funding_pnl_unit": -0.1175
+   },
+   "reasons": {
+    "TP": 583,
+    "SL": 525,
+    "SL_FILLBAR": 43
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359215,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1151,
+   "secs": 3.3
+  },
+  "H54-B|tp_buf0.02": {
+   "IS_2023_2024": {
+    "net_ret_pct": 47.95,
+    "sharpe": 0.89,
+    "mdd_pct": -17.32,
+    "n_trades": 411,
+    "win_rate_pct": 53.04,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.92,
+    "ex_top5_pct": 40.45,
+    "btc_corr": -0.335,
+    "funding_pnl_unit": -0.019
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 109.81,
+    "sharpe": 1.47,
+    "mdd_pct": -21.57,
+    "n_trades": 720,
+    "win_rate_pct": 54.03,
+    "pf": 1.25,
+    "fillbar_sl_pct": 3.33,
+    "ex_top5_pct": 108.96,
+    "btc_corr": -0.448,
+    "funding_pnl_unit": -0.1857
+   },
+   "Y2023": {
+    "net_ret_pct": 4.51,
+    "sharpe": 0.3,
+    "mdd_pct": -15.3,
+    "n_trades": 196,
+    "win_rate_pct": 50.0,
+    "pf": 1.07,
+    "fillbar_sl_pct": 4.08,
+    "ex_top5_pct": 0.08,
+    "btc_corr": -0.297,
+    "funding_pnl_unit": -0.0109
+   },
+   "Y2024": {
+    "net_ret_pct": 41.57,
+    "sharpe": 1.44,
+    "mdd_pct": -17.32,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.37,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 32.72,
+    "btc_corr": -0.365,
+    "funding_pnl_unit": -0.0081
+   },
+   "Y2025": {
+    "net_ret_pct": 19.67,
+    "sharpe": 0.69,
+    "mdd_pct": -21.57,
+    "n_trades": 330,
+    "win_rate_pct": 51.82,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.03,
+    "ex_top5_pct": 14.84,
+    "btc_corr": -0.459,
+    "funding_pnl_unit": -0.0929
+   },
+   "MTM_2026": {
+    "net_ret_pct": 76.95,
+    "sharpe": 2.43,
+    "mdd_pct": -16.52,
+    "n_trades": 390,
+    "win_rate_pct": 55.9,
+    "pf": 1.36,
+    "fillbar_sl_pct": 3.59,
+    "ex_top5_pct": 71.92,
+    "btc_corr": -0.435,
+    "funding_pnl_unit": -0.0929
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 208.97,
+    "sharpe": 1.19,
+    "mdd_pct": -21.57,
+    "n_trades": 1131,
+    "win_rate_pct": 53.67,
+    "pf": 1.24,
+    "fillbar_sl_pct": 3.18,
+    "ex_top5_pct": 210.68,
+    "btc_corr": -0.387,
+    "funding_pnl_unit": -0.2047
+   },
+   "reasons": {
+    "TP": 608,
+    "SL": 487,
+    "SL_FILLBAR": 36
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358861,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1131,
+   "secs": 3.3
+  },
+  "H54-B|tp_buf0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 32.53,
+    "sharpe": 0.71,
+    "mdd_pct": -21.17,
+    "n_trades": 403,
+    "win_rate_pct": 51.86,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.98,
+    "ex_top5_pct": 26.0,
+    "btc_corr": -0.338,
+    "funding_pnl_unit": -0.0192
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 86.59,
+    "sharpe": 1.27,
+    "mdd_pct": -23.43,
+    "n_trades": 706,
+    "win_rate_pct": 53.4,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.12,
+    "ex_top5_pct": 87.48,
+    "btc_corr": -0.453,
+    "funding_pnl_unit": -0.1522
+   },
+   "Y2023": {
+    "net_ret_pct": 5.39,
+    "sharpe": 0.34,
+    "mdd_pct": -15.3,
+    "n_trades": 193,
+    "win_rate_pct": 50.26,
+    "pf": 1.08,
+    "fillbar_sl_pct": 4.15,
+    "ex_top5_pct": 0.97,
+    "btc_corr": -0.299,
+    "funding_pnl_unit": -0.0115
+   },
+   "Y2024": {
+    "net_ret_pct": 25.75,
+    "sharpe": 1.07,
+    "mdd_pct": -21.17,
+    "n_trades": 210,
+    "win_rate_pct": 53.33,
+    "pf": 1.24,
+    "fillbar_sl_pct": 1.9,
+    "ex_top5_pct": 18.02,
+    "btc_corr": -0.37,
+    "funding_pnl_unit": -0.0077
+   },
+   "Y2025": {
+    "net_ret_pct": 7.15,
+    "sharpe": 0.36,
+    "mdd_pct": -21.57,
+    "n_trades": 325,
+    "win_rate_pct": 50.46,
+    "pf": 1.07,
+    "fillbar_sl_pct": 2.77,
+    "ex_top5_pct": 4.2,
+    "btc_corr": -0.465,
+    "funding_pnl_unit": -0.0814
+   },
+   "MTM_2026": {
+    "net_ret_pct": 75.73,
+    "sharpe": 2.45,
+    "mdd_pct": -15.32,
+    "n_trades": 381,
+    "win_rate_pct": 55.91,
+    "pf": 1.36,
+    "fillbar_sl_pct": 3.41,
+    "ex_top5_pct": 70.04,
+    "btc_corr": -0.442,
+    "funding_pnl_unit": -0.0708
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 147.66,
+    "sharpe": 0.99,
+    "mdd_pct": -25.87,
+    "n_trades": 1109,
+    "win_rate_pct": 52.84,
+    "pf": 1.2,
+    "fillbar_sl_pct": 3.07,
+    "ex_top5_pct": 150.08,
+    "btc_corr": -0.391,
+    "funding_pnl_unit": -0.1714
+   },
+   "reasons": {
+    "TP": 587,
+    "SL": 488,
+    "SL_FILLBAR": 34
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358768,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1109,
+   "secs": 3.5
+  },
+  "H54-B|fill0.05+tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 9.32,
+    "sharpe": 0.32,
+    "mdd_pct": -22.37,
+    "n_trades": 398,
+    "win_rate_pct": 49.5,
+    "pf": 1.05,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": 3.11,
+    "btc_corr": -0.33,
+    "funding_pnl_unit": -0.0155
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 60.83,
+    "sharpe": 0.99,
+    "mdd_pct": -19.44,
+    "n_trades": 739,
+    "win_rate_pct": 52.23,
+    "pf": 1.16,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": 60.05,
+    "btc_corr": -0.47,
+    "funding_pnl_unit": -0.1447
+   },
+   "Y2023": {
+    "net_ret_pct": -4.98,
+    "sharpe": -0.09,
+    "mdd_pct": -18.46,
+    "n_trades": 193,
+    "win_rate_pct": 47.67,
+    "pf": 0.97,
+    "fillbar_sl_pct": 5.18,
+    "ex_top5_pct": -9.07,
+    "btc_corr": -0.299,
+    "funding_pnl_unit": -0.0102
+   },
+   "Y2024": {
+    "net_ret_pct": 15.05,
+    "sharpe": 0.69,
+    "mdd_pct": -22.37,
+    "n_trades": 205,
+    "win_rate_pct": 51.22,
+    "pf": 1.14,
+    "fillbar_sl_pct": 1.95,
+    "ex_top5_pct": 7.25,
+    "btc_corr": -0.354,
+    "funding_pnl_unit": -0.0052
+   },
+   "Y2025": {
+    "net_ret_pct": 15.16,
+    "sharpe": 0.54,
+    "mdd_pct": -19.44,
+    "n_trades": 351,
+    "win_rate_pct": 51.28,
+    "pf": 1.1,
+    "fillbar_sl_pct": 2.85,
+    "ex_top5_pct": 10.96,
+    "btc_corr": -0.492,
+    "funding_pnl_unit": -0.0797
+   },
+   "MTM_2026": {
+    "net_ret_pct": 40.54,
+    "sharpe": 1.53,
+    "mdd_pct": -17.08,
+    "n_trades": 388,
+    "win_rate_pct": 53.09,
+    "pf": 1.21,
+    "fillbar_sl_pct": 4.12,
+    "ex_top5_pct": 36.3,
+    "btc_corr": -0.445,
+    "funding_pnl_unit": -0.065
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 75.46,
+    "sharpe": 0.66,
+    "mdd_pct": -23.81,
+    "n_trades": 1137,
+    "win_rate_pct": 51.28,
+    "pf": 1.12,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": 74.7,
+    "btc_corr": -0.396,
+    "funding_pnl_unit": -0.1602
+   },
+   "reasons": {
+    "TP": 584,
+    "SL": 513,
+    "SL_FILLBAR": 40
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358971,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1137,
+   "secs": 3.5
+  },
+  "H54-B|sl_slip5bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 46.36,
+    "sharpe": 0.87,
+    "mdd_pct": -17.69,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 38.89,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0186
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 101.03,
+    "sharpe": 1.4,
+    "mdd_pct": -21.79,
+    "n_trades": 726,
+    "win_rate_pct": 53.86,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 100.39,
+    "btc_corr": -0.449,
+    "funding_pnl_unit": -0.1808
+   },
+   "Y2023": {
+    "net_ret_pct": 4.19,
+    "sharpe": 0.29,
+    "mdd_pct": -15.59,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.07,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": -0.2,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0108
+   },
+   "Y2024": {
+    "net_ret_pct": 40.47,
+    "sharpe": 1.42,
+    "mdd_pct": -17.69,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.35,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 31.62,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": -0.0078
+   },
+   "Y2025": {
+    "net_ret_pct": 17.0,
+    "sharpe": 0.65,
+    "mdd_pct": -21.79,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.12,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 12.29,
+    "btc_corr": -0.463,
+    "funding_pnl_unit": -0.0909
+   },
+   "MTM_2026": {
+    "net_ret_pct": 73.02,
+    "sharpe": 2.37,
+    "mdd_pct": -16.33,
+    "n_trades": 399,
+    "win_rate_pct": 55.64,
+    "pf": 1.33,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 68.66,
+    "btc_corr": -0.435,
+    "funding_pnl_unit": -0.0899
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 192.85,
+    "sharpe": 1.15,
+    "mdd_pct": -21.79,
+    "n_trades": 1136,
+    "win_rate_pct": 53.61,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 194.62,
+    "btc_corr": -0.388,
+    "funding_pnl_unit": -0.1994
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.5
+  },
+  "H54-B|sl_slip10bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 43.22,
+    "sharpe": 0.83,
+    "mdd_pct": -18.07,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.19,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 35.93,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0184
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 96.04,
+    "sharpe": 1.36,
+    "mdd_pct": -22.01,
+    "n_trades": 726,
+    "win_rate_pct": 53.86,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 95.4,
+    "btc_corr": -0.449,
+    "funding_pnl_unit": -0.1752
+   },
+   "Y2023": {
+    "net_ret_pct": 2.84,
+    "sharpe": 0.24,
+    "mdd_pct": -15.88,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.05,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": -1.48,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0107
+   },
+   "Y2024": {
+    "net_ret_pct": 39.27,
+    "sharpe": 1.39,
+    "mdd_pct": -18.07,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.34,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 30.49,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": -0.0077
+   },
+   "Y2025": {
+    "net_ret_pct": 15.66,
+    "sharpe": 0.61,
+    "mdd_pct": -22.01,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.11,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 11.01,
+    "btc_corr": -0.462,
+    "funding_pnl_unit": -0.0885
+   },
+   "MTM_2026": {
+    "net_ret_pct": 70.69,
+    "sharpe": 2.31,
+    "mdd_pct": -16.47,
+    "n_trades": 399,
+    "win_rate_pct": 55.64,
+    "pf": 1.32,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 66.37,
+    "btc_corr": -0.435,
+    "funding_pnl_unit": -0.0867
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 179.46,
+    "sharpe": 1.1,
+    "mdd_pct": -22.01,
+    "n_trades": 1136,
+    "win_rate_pct": 53.61,
+    "pf": 1.21,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 181.16,
+    "btc_corr": -0.387,
+    "funding_pnl_unit": -0.1936
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.5
+  },
+  "H54-B|sl_slip20bp": {
+   "IS_2023_2024": {
+    "net_ret_pct": 37.15,
+    "sharpe": 0.74,
+    "mdd_pct": -18.8,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 30.19,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0179
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 86.42,
+    "sharpe": 1.26,
+    "mdd_pct": -22.46,
+    "n_trades": 726,
+    "win_rate_pct": 53.86,
+    "pf": 1.21,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 85.8,
+    "btc_corr": -0.448,
+    "funding_pnl_unit": -0.1646
+   },
+   "Y2023": {
+    "net_ret_pct": 0.18,
+    "sharpe": 0.13,
+    "mdd_pct": -16.46,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.03,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": -4.01,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0105
+   },
+   "Y2024": {
+    "net_ret_pct": 36.91,
+    "sharpe": 1.31,
+    "mdd_pct": -18.8,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.32,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 28.27,
+    "btc_corr": -0.361,
+    "funding_pnl_unit": -0.0074
+   },
+   "Y2025": {
+    "net_ret_pct": 13.01,
+    "sharpe": 0.54,
+    "mdd_pct": -22.46,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.09,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 8.48,
+    "btc_corr": -0.462,
+    "funding_pnl_unit": -0.0841
+   },
+   "MTM_2026": {
+    "net_ret_pct": 66.11,
+    "sharpe": 2.19,
+    "mdd_pct": -16.75,
+    "n_trades": 399,
+    "win_rate_pct": 55.64,
+    "pf": 1.31,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 61.87,
+    "btc_corr": -0.433,
+    "funding_pnl_unit": -0.0806
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 154.49,
+    "sharpe": 1.01,
+    "mdd_pct": -22.46,
+    "n_trades": 1136,
+    "win_rate_pct": 53.61,
+    "pf": 1.19,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 156.07,
+    "btc_corr": -0.387,
+    "funding_pnl_unit": -0.1825
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.4
+  },
+  "H54-B|fund0": {
+   "IS_2023_2024": {
+    "net_ret_pct": 51.66,
+    "sharpe": 0.94,
+    "mdd_pct": -16.91,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.23,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 44.3,
+    "btc_corr": -0.333,
+    "funding_pnl_unit": 0.0
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 130.75,
+    "sharpe": 1.65,
+    "mdd_pct": -21.45,
+    "n_trades": 726,
+    "win_rate_pct": 53.99,
+    "pf": 1.28,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 130.84,
+    "btc_corr": -0.452,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2023": {
+    "net_ret_pct": 6.55,
+    "sharpe": 0.38,
+    "mdd_pct": -14.96,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.09,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": 2.28,
+    "btc_corr": -0.299,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2024": {
+    "net_ret_pct": 42.34,
+    "sharpe": 1.48,
+    "mdd_pct": -16.91,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.37,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 33.59,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": 0.0
+   },
+   "Y2025": {
+    "net_ret_pct": 25.28,
+    "sharpe": 0.87,
+    "mdd_pct": -21.45,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.16,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 20.75,
+    "btc_corr": -0.462,
+    "funding_pnl_unit": 0.0
+   },
+   "MTM_2026": {
+    "net_ret_pct": 85.53,
+    "sharpe": 2.65,
+    "mdd_pct": -15.93,
+    "n_trades": 399,
+    "win_rate_pct": 55.89,
+    "pf": 1.38,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 81.01,
+    "btc_corr": -0.441,
+    "funding_pnl_unit": 0.0
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 248.3,
+    "sharpe": 1.31,
+    "mdd_pct": -21.45,
+    "n_trades": 1136,
+    "win_rate_pct": 53.7,
+    "pf": 1.26,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 251.81,
+    "btc_corr": -0.389,
+    "funding_pnl_unit": 0.0
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.3
+  },
+  "H54-B|fund_flip": {
+   "IS_2023_2024": {
+    "net_ret_pct": 53.79,
+    "sharpe": 0.97,
+    "mdd_pct": -16.74,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.24,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 45.19,
+    "btc_corr": -0.332,
+    "funding_pnl_unit": 0.0191
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 158.04,
+    "sharpe": 1.85,
+    "mdd_pct": -21.32,
+    "n_trades": 726,
+    "win_rate_pct": 53.99,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.99,
+    "ex_top5_pct": 148.91,
+    "btc_corr": -0.453,
+    "funding_pnl_unit": 0.2138
+   },
+   "Y2023": {
+    "net_ret_pct": 7.54,
+    "sharpe": 0.42,
+    "mdd_pct": -14.77,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.1,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": 2.7,
+    "btc_corr": -0.297,
+    "funding_pnl_unit": 0.011
+   },
+   "Y2024": {
+    "net_ret_pct": 43.0,
+    "sharpe": 1.5,
+    "mdd_pct": -16.74,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.38,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 33.49,
+    "btc_corr": -0.361,
+    "funding_pnl_unit": 0.0081
+   },
+   "Y2025": {
+    "net_ret_pct": 32.57,
+    "sharpe": 1.05,
+    "mdd_pct": -21.32,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.2,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 25.91,
+    "btc_corr": -0.461,
+    "funding_pnl_unit": 0.1015
+   },
+   "MTM_2026": {
+    "net_ret_pct": 96.11,
+    "sharpe": 2.87,
+    "mdd_pct": -15.67,
+    "n_trades": 399,
+    "win_rate_pct": 55.89,
+    "pf": 1.41,
+    "fillbar_sl_pct": 4.76,
+    "ex_top5_pct": 85.15,
+    "btc_corr": -0.445,
+    "funding_pnl_unit": 0.1122
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 294.92,
+    "sharpe": 1.43,
+    "mdd_pct": -21.32,
+    "n_trades": 1136,
+    "win_rate_pct": 53.7,
+    "pf": 1.29,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 284.5,
+    "btc_corr": -0.389,
+    "funding_pnl_unit": 0.2329
+   },
+   "reasons": {
+    "TP": 610,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358802,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1136,
+   "secs": 3.3
+  },
+  "H54-B|combo_fill0.05_tp0.05_slip10_2xfee": {
+   "IS_2023_2024": {
+    "net_ret_pct": 1.04,
+    "sharpe": 0.16,
+    "mdd_pct": -23.55,
+    "n_trades": 398,
+    "win_rate_pct": 49.5,
+    "pf": 1.02,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": -4.62,
+    "btc_corr": -0.329,
+    "funding_pnl_unit": -0.0148
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 46.41,
+    "sharpe": 0.82,
+    "mdd_pct": -20.11,
+    "n_trades": 739,
+    "win_rate_pct": 52.23,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": 45.65,
+    "btc_corr": -0.468,
+    "funding_pnl_unit": -0.1296
+   },
+   "Y2023": {
+    "net_ret_pct": -9.37,
+    "sharpe": -0.28,
+    "mdd_pct": -19.96,
+    "n_trades": 193,
+    "win_rate_pct": 47.67,
+    "pf": 0.93,
+    "fillbar_sl_pct": 5.18,
+    "ex_top5_pct": -13.2,
+    "btc_corr": -0.298,
+    "funding_pnl_unit": -0.0099
+   },
+   "Y2024": {
+    "net_ret_pct": 11.49,
+    "sharpe": 0.57,
+    "mdd_pct": -23.55,
+    "n_trades": 205,
+    "win_rate_pct": 51.22,
+    "pf": 1.1,
+    "fillbar_sl_pct": 1.95,
+    "ex_top5_pct": 3.95,
+    "btc_corr": -0.354,
+    "funding_pnl_unit": -0.0049
+   },
+   "Y2025": {
+    "net_ret_pct": 10.14,
+    "sharpe": 0.4,
+    "mdd_pct": -20.1,
+    "n_trades": 351,
+    "win_rate_pct": 51.28,
+    "pf": 1.08,
+    "fillbar_sl_pct": 2.85,
+    "ex_top5_pct": 6.13,
+    "btc_corr": -0.491,
+    "funding_pnl_unit": -0.0727
+   },
+   "MTM_2026": {
+    "net_ret_pct": 33.78,
+    "sharpe": 1.32,
+    "mdd_pct": -17.55,
+    "n_trades": 388,
+    "win_rate_pct": 53.09,
+    "pf": 1.18,
+    "fillbar_sl_pct": 4.12,
+    "ex_top5_pct": 29.7,
+    "btc_corr": -0.443,
+    "funding_pnl_unit": -0.0569
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 47.63,
+    "sharpe": 0.5,
+    "mdd_pct": -27.11,
+    "n_trades": 1137,
+    "win_rate_pct": 51.28,
+    "pf": 1.09,
+    "fillbar_sl_pct": 3.52,
+    "ex_top5_pct": 46.99,
+    "btc_corr": -0.395,
+    "funding_pnl_unit": -0.1443
+   },
+   "reasons": {
+    "TP": 584,
+    "SL": 513,
+    "SL_FILLBAR": 40
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358971,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1137,
+   "secs": 3.4
+  },
+  "H54-B|fine30m": {
+   "IS_2023_2024": {
+    "net_ret_pct": 43.83,
+    "sharpe": 0.84,
+    "mdd_pct": -18.96,
+    "n_trades": 396,
+    "win_rate_pct": 52.78,
+    "pf": 1.2,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 35.88,
+    "btc_corr": -0.33,
+    "funding_pnl_unit": -0.0148
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 98.87,
+    "sharpe": 1.49,
+    "mdd_pct": -17.2,
+    "n_trades": 668,
+    "win_rate_pct": 54.04,
+    "pf": 1.25,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 98.14,
+    "btc_corr": -0.468,
+    "funding_pnl_unit": -0.1437
+   },
+   "Y2023": {
+    "net_ret_pct": 6.97,
+    "sharpe": 0.4,
+    "mdd_pct": -15.18,
+    "n_trades": 194,
+    "win_rate_pct": 50.52,
+    "pf": 1.09,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 2.48,
+    "btc_corr": -0.296,
+    "funding_pnl_unit": -0.0072
+   },
+   "Y2024": {
+    "net_ret_pct": 34.47,
+    "sharpe": 1.27,
+    "mdd_pct": -18.96,
+    "n_trades": 202,
+    "win_rate_pct": 54.95,
+    "pf": 1.32,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 25.4,
+    "btc_corr": -0.361,
+    "funding_pnl_unit": -0.0076
+   },
+   "Y2025": {
+    "net_ret_pct": 45.75,
+    "sharpe": 1.41,
+    "mdd_pct": -12.41,
+    "n_trades": 306,
+    "win_rate_pct": 55.23,
+    "pf": 1.3,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 40.79,
+    "btc_corr": -0.459,
+    "funding_pnl_unit": -0.0931
+   },
+   "MTM_2026": {
+    "net_ret_pct": 36.89,
+    "sharpe": 1.52,
+    "mdd_pct": -16.13,
+    "n_trades": 362,
+    "win_rate_pct": 53.04,
+    "pf": 1.21,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 32.97,
+    "btc_corr": -0.48,
+    "funding_pnl_unit": -0.0506
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 185.94,
+    "sharpe": 1.18,
+    "mdd_pct": -19.24,
+    "n_trades": 1064,
+    "win_rate_pct": 53.57,
+    "pf": 1.23,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 185.02,
+    "btc_corr": -0.394,
+    "funding_pnl_unit": -0.1585
+   },
+   "reasons": {
+    "TP": 570,
+    "SL": 494,
+    "SL_FILLBAR": 0
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359305,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1064,
+   "secs": 4.0
+  },
+  "H54-B|fine30m_fill0.05_tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 5.43,
+    "sharpe": 0.24,
+    "mdd_pct": -27.75,
+    "n_trades": 383,
+    "win_rate_pct": 49.09,
+    "pf": 1.04,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -0.31,
+    "btc_corr": -0.331,
+    "funding_pnl_unit": -0.0128
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 23.77,
+    "sharpe": 0.53,
+    "mdd_pct": -29.59,
+    "n_trades": 678,
+    "win_rate_pct": 50.59,
+    "pf": 1.09,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 22.31,
+    "btc_corr": -0.472,
+    "funding_pnl_unit": -0.0994
+   },
+   "Y2023": {
+    "net_ret_pct": -2.68,
+    "sharpe": -0.0,
+    "mdd_pct": -16.91,
+    "n_trades": 187,
+    "win_rate_pct": 48.13,
+    "pf": 0.99,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -7.12,
+    "btc_corr": -0.295,
+    "funding_pnl_unit": -0.0081
+   },
+   "Y2024": {
+    "net_ret_pct": 8.33,
+    "sharpe": 0.47,
+    "mdd_pct": -27.75,
+    "n_trades": 196,
+    "win_rate_pct": 50.0,
+    "pf": 1.08,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 1.51,
+    "btc_corr": -0.36,
+    "funding_pnl_unit": -0.0048
+   },
+   "Y2025": {
+    "net_ret_pct": 21.78,
+    "sharpe": 0.74,
+    "mdd_pct": -15.39,
+    "n_trades": 320,
+    "win_rate_pct": 52.19,
+    "pf": 1.15,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 16.43,
+    "btc_corr": -0.486,
+    "funding_pnl_unit": -0.0743
+   },
+   "MTM_2026": {
+    "net_ret_pct": 1.59,
+    "sharpe": 0.17,
+    "mdd_pct": -27.64,
+    "n_trades": 358,
+    "win_rate_pct": 49.16,
+    "pf": 1.04,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -0.71,
+    "btc_corr": -0.461,
+    "funding_pnl_unit": -0.0251
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 31.22,
+    "sharpe": 0.39,
+    "mdd_pct": -33.47,
+    "n_trades": 1061,
+    "win_rate_pct": 50.05,
+    "pf": 1.07,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 29.08,
+    "btc_corr": -0.397,
+    "funding_pnl_unit": -0.1122
+   },
+   "reasons": {
+    "TP": 531,
+    "SL": 530,
+    "SL_FILLBAR": 0
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359235,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1061,
+   "secs": 5.9
+  },
+  "H54-B|fine30m_slip10": {
+   "IS_2023_2024": {
+    "net_ret_pct": 37.96,
+    "sharpe": 0.75,
+    "mdd_pct": -19.67,
+    "n_trades": 396,
+    "win_rate_pct": 52.78,
+    "pf": 1.18,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 30.37,
+    "btc_corr": -0.33,
+    "funding_pnl_unit": -0.0144
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 90.15,
+    "sharpe": 1.4,
+    "mdd_pct": -17.72,
+    "n_trades": 668,
+    "win_rate_pct": 54.04,
+    "pf": 1.23,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 89.39,
+    "btc_corr": -0.467,
+    "funding_pnl_unit": -0.1358
+   },
+   "Y2023": {
+    "net_ret_pct": 4.25,
+    "sharpe": 0.29,
+    "mdd_pct": -15.75,
+    "n_trades": 194,
+    "win_rate_pct": 50.52,
+    "pf": 1.07,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": -0.09,
+    "btc_corr": -0.296,
+    "funding_pnl_unit": -0.0071
+   },
+   "Y2024": {
+    "net_ret_pct": 32.33,
+    "sharpe": 1.2,
+    "mdd_pct": -19.67,
+    "n_trades": 202,
+    "win_rate_pct": 54.95,
+    "pf": 1.3,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 23.42,
+    "btc_corr": -0.361,
+    "funding_pnl_unit": -0.0073
+   },
+   "Y2025": {
+    "net_ret_pct": 42.99,
+    "sharpe": 1.34,
+    "mdd_pct": -12.72,
+    "n_trades": 306,
+    "win_rate_pct": 55.23,
+    "pf": 1.28,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 38.12,
+    "btc_corr": -0.459,
+    "funding_pnl_unit": -0.0885
+   },
+   "MTM_2026": {
+    "net_ret_pct": 33.42,
+    "sharpe": 1.41,
+    "mdd_pct": -16.63,
+    "n_trades": 362,
+    "win_rate_pct": 53.04,
+    "pf": 1.2,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 29.56,
+    "btc_corr": -0.479,
+    "funding_pnl_unit": -0.0473
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 162.24,
+    "sharpe": 1.09,
+    "mdd_pct": -20.04,
+    "n_trades": 1064,
+    "win_rate_pct": 53.57,
+    "pf": 1.21,
+    "fillbar_sl_pct": 0.0,
+    "ex_top5_pct": 161.38,
+    "btc_corr": -0.393,
+    "funding_pnl_unit": -0.1501
+   },
+   "reasons": {
+    "TP": 570,
+    "SL": 494,
+    "SL_FILLBAR": 0
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359305,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1064,
+   "secs": 5.9
+  },
+  "H54-B|fills_first": {
+   "IS_2023_2024": {
+    "net_ret_pct": 40.85,
+    "sharpe": 0.82,
+    "mdd_pct": -18.8,
+    "n_trades": 383,
+    "win_rate_pct": 52.74,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.35,
+    "ex_top5_pct": 34.02,
+    "btc_corr": -0.329,
+    "funding_pnl_unit": -0.0115
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 88.37,
+    "sharpe": 1.38,
+    "mdd_pct": -16.54,
+    "n_trades": 663,
+    "win_rate_pct": 53.7,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.02,
+    "ex_top5_pct": 86.39,
+    "btc_corr": -0.468,
+    "funding_pnl_unit": -0.1427
+   },
+   "Y2023": {
+    "net_ret_pct": -0.05,
+    "sharpe": 0.12,
+    "mdd_pct": -15.3,
+    "n_trades": 188,
+    "win_rate_pct": 48.94,
+    "pf": 1.02,
+    "fillbar_sl_pct": 4.26,
+    "ex_top5_pct": -4.22,
+    "btc_corr": -0.299,
+    "funding_pnl_unit": -0.0097
+   },
+   "Y2024": {
+    "net_ret_pct": 40.93,
+    "sharpe": 1.47,
+    "mdd_pct": -18.8,
+    "n_trades": 195,
+    "win_rate_pct": 56.41,
+    "pf": 1.4,
+    "fillbar_sl_pct": 0.51,
+    "ex_top5_pct": 32.35,
+    "btc_corr": -0.353,
+    "funding_pnl_unit": -0.0019
+   },
+   "Y2025": {
+    "net_ret_pct": 18.82,
+    "sharpe": 0.67,
+    "mdd_pct": -16.54,
+    "n_trades": 298,
+    "win_rate_pct": 52.01,
+    "pf": 1.14,
+    "fillbar_sl_pct": 2.01,
+    "ex_top5_pct": 13.26,
+    "btc_corr": -0.474,
+    "funding_pnl_unit": -0.0919
+   },
+   "MTM_2026": {
+    "net_ret_pct": 58.68,
+    "sharpe": 2.22,
+    "mdd_pct": -15.74,
+    "n_trades": 365,
+    "win_rate_pct": 55.07,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.84,
+    "ex_top5_pct": 55.52,
+    "btc_corr": -0.464,
+    "funding_pnl_unit": -0.0508
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 164.09,
+    "sharpe": 1.11,
+    "mdd_pct": -20.71,
+    "n_trades": 1046,
+    "win_rate_pct": 53.35,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.77,
+    "ex_top5_pct": 164.41,
+    "btc_corr": -0.394,
+    "funding_pnl_unit": -0.1542
+   },
+   "reasons": {
+    "TP": 558,
+    "SL": 459,
+    "SL_FILLBAR": 29
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359304,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1046,
+   "secs": 3.6
+  },
+  "H54-B|fills_first_fill0.05_tp0.05": {
+   "IS_2023_2024": {
+    "net_ret_pct": 17.29,
+    "sharpe": 0.47,
+    "mdd_pct": -20.63,
+    "n_trades": 379,
+    "win_rate_pct": 50.4,
+    "pf": 1.09,
+    "fillbar_sl_pct": 2.37,
+    "ex_top5_pct": 10.49,
+    "btc_corr": -0.333,
+    "funding_pnl_unit": -0.0137
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 61.95,
+    "sharpe": 1.03,
+    "mdd_pct": -24.95,
+    "n_trades": 677,
+    "win_rate_pct": 52.58,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.95,
+    "ex_top5_pct": 62.2,
+    "btc_corr": -0.473,
+    "funding_pnl_unit": -0.1141
+   },
+   "Y2023": {
+    "net_ret_pct": -3.86,
+    "sharpe": -0.06,
+    "mdd_pct": -16.15,
+    "n_trades": 186,
+    "win_rate_pct": 47.85,
+    "pf": 0.98,
+    "fillbar_sl_pct": 4.3,
+    "ex_top5_pct": -8.13,
+    "btc_corr": -0.301,
+    "funding_pnl_unit": -0.008
+   },
+   "Y2024": {
+    "net_ret_pct": 21.99,
+    "sharpe": 0.95,
+    "mdd_pct": -20.63,
+    "n_trades": 193,
+    "win_rate_pct": 52.85,
+    "pf": 1.21,
+    "fillbar_sl_pct": 0.52,
+    "ex_top5_pct": 13.75,
+    "btc_corr": -0.359,
+    "funding_pnl_unit": -0.0057
+   },
+   "Y2025": {
+    "net_ret_pct": 21.88,
+    "sharpe": 0.75,
+    "mdd_pct": -16.7,
+    "n_trades": 317,
+    "win_rate_pct": 52.37,
+    "pf": 1.15,
+    "fillbar_sl_pct": 2.21,
+    "ex_top5_pct": 17.07,
+    "btc_corr": -0.485,
+    "funding_pnl_unit": -0.085
+   },
+   "MTM_2026": {
+    "net_ret_pct": 33.12,
+    "sharpe": 1.35,
+    "mdd_pct": -24.09,
+    "n_trades": 360,
+    "win_rate_pct": 52.78,
+    "pf": 1.2,
+    "fillbar_sl_pct": 3.61,
+    "ex_top5_pct": 30.96,
+    "btc_corr": -0.462,
+    "funding_pnl_unit": -0.0291
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 89.56,
+    "sharpe": 0.76,
+    "mdd_pct": -24.95,
+    "n_trades": 1056,
+    "win_rate_pct": 51.8,
+    "pf": 1.15,
+    "fillbar_sl_pct": 2.75,
+    "ex_top5_pct": 89.71,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": -0.1278
+   },
+   "reasons": {
+    "TP": 547,
+    "SL": 480,
+    "SL_FILLBAR": 29
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359218,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1056,
+   "secs": 3.4
+  },
+  "H54-B|slots4": {
+   "IS_2023_2024": {
+    "net_ret_pct": 19.69,
+    "sharpe": 0.57,
+    "mdd_pct": -14.93,
+    "n_trades": 299,
+    "win_rate_pct": 51.17,
+    "pf": 1.13,
+    "fillbar_sl_pct": 4.35,
+    "ex_top5_pct": 11.88,
+    "btc_corr": -0.333,
+    "funding_pnl_unit": -0.0152
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 78.25,
+    "sharpe": 1.5,
+    "mdd_pct": -16.97,
+    "n_trades": 487,
+    "win_rate_pct": 54.83,
+    "pf": 1.29,
+    "fillbar_sl_pct": 3.49,
+    "ex_top5_pct": 74.19,
+    "btc_corr": -0.422,
+    "funding_pnl_unit": -0.0888
+   },
+   "Y2023": {
+    "net_ret_pct": -1.6,
+    "sharpe": 0.01,
+    "mdd_pct": -13.05,
+    "n_trades": 151,
+    "win_rate_pct": 48.34,
+    "pf": 1.0,
+    "fillbar_sl_pct": 5.96,
+    "ex_top5_pct": -6.32,
+    "btc_corr": -0.318,
+    "funding_pnl_unit": -0.0092
+   },
+   "Y2024": {
+    "net_ret_pct": 21.63,
+    "sharpe": 1.13,
+    "mdd_pct": -12.52,
+    "n_trades": 148,
+    "win_rate_pct": 54.05,
+    "pf": 1.27,
+    "fillbar_sl_pct": 2.7,
+    "ex_top5_pct": 12.99,
+    "btc_corr": -0.349,
+    "funding_pnl_unit": -0.006
+   },
+   "Y2025": {
+    "net_ret_pct": 16.9,
+    "sharpe": 0.78,
+    "mdd_pct": -16.97,
+    "n_trades": 223,
+    "win_rate_pct": 52.91,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.24,
+    "ex_top5_pct": 12.55,
+    "btc_corr": -0.423,
+    "funding_pnl_unit": -0.0577
+   },
+   "MTM_2026": {
+    "net_ret_pct": 53.25,
+    "sharpe": 2.37,
+    "mdd_pct": -10.83,
+    "n_trades": 264,
+    "win_rate_pct": 56.44,
+    "pf": 1.39,
+    "fillbar_sl_pct": 4.55,
+    "ex_top5_pct": 46.26,
+    "btc_corr": -0.422,
+    "funding_pnl_unit": -0.0311
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 113.6,
+    "sharpe": 1.05,
+    "mdd_pct": -16.97,
+    "n_trades": 786,
+    "win_rate_pct": 53.44,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.82,
+    "ex_top5_pct": 106.2,
+    "btc_corr": -0.375,
+    "funding_pnl_unit": -0.104
+   },
+   "reasons": {
+    "TP": 420,
+    "SL": 336,
+    "SL_FILLBAR": 30
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 362914,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 786,
+   "secs": 3.4
+  },
+  "H54-B|slots5": {
+   "IS_2023_2024": {
+    "net_ret_pct": 33.96,
+    "sharpe": 0.78,
+    "mdd_pct": -15.93,
+    "n_trades": 356,
+    "win_rate_pct": 52.25,
+    "pf": 1.18,
+    "fillbar_sl_pct": 3.37,
+    "ex_top5_pct": 25.94,
+    "btc_corr": -0.336,
+    "funding_pnl_unit": -0.0112
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 98.97,
+    "sharpe": 1.5,
+    "mdd_pct": -19.54,
+    "n_trades": 624,
+    "win_rate_pct": 54.33,
+    "pf": 1.26,
+    "fillbar_sl_pct": 3.21,
+    "ex_top5_pct": 95.02,
+    "btc_corr": -0.438,
+    "funding_pnl_unit": -0.1567
+   },
+   "Y2023": {
+    "net_ret_pct": 4.08,
+    "sharpe": 0.29,
+    "mdd_pct": -12.56,
+    "n_trades": 172,
+    "win_rate_pct": 50.0,
+    "pf": 1.07,
+    "fillbar_sl_pct": 4.65,
+    "ex_top5_pct": -0.62,
+    "btc_corr": -0.319,
+    "funding_pnl_unit": -0.0097
+   },
+   "Y2024": {
+    "net_ret_pct": 28.71,
+    "sharpe": 1.24,
+    "mdd_pct": -14.52,
+    "n_trades": 184,
+    "win_rate_pct": 54.35,
+    "pf": 1.29,
+    "fillbar_sl_pct": 2.17,
+    "ex_top5_pct": 19.87,
+    "btc_corr": -0.351,
+    "funding_pnl_unit": -0.0015
+   },
+   "Y2025": {
+    "net_ret_pct": 19.52,
+    "sharpe": 0.75,
+    "mdd_pct": -19.54,
+    "n_trades": 278,
+    "win_rate_pct": 52.52,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.16,
+    "ex_top5_pct": 15.14,
+    "btc_corr": -0.441,
+    "funding_pnl_unit": -0.0807
+   },
+   "MTM_2026": {
+    "net_ret_pct": 67.53,
+    "sharpe": 2.43,
+    "mdd_pct": -11.39,
+    "n_trades": 346,
+    "win_rate_pct": 55.78,
+    "pf": 1.35,
+    "fillbar_sl_pct": 4.05,
+    "ex_top5_pct": 60.07,
+    "btc_corr": -0.436,
+    "funding_pnl_unit": -0.076
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 165.89,
+    "sharpe": 1.15,
+    "mdd_pct": -19.54,
+    "n_trades": 980,
+    "win_rate_pct": 53.57,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.27,
+    "ex_top5_pct": 159.96,
+    "btc_corr": -0.384,
+    "funding_pnl_unit": -0.1679
+   },
+   "reasons": {
+    "TP": 526,
+    "SL": 422,
+    "SL_FILLBAR": 32
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 360814,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 980,
+   "secs": 3.4
+  },
+  "H54-B|slots7": {
+   "IS_2023_2024": {
+    "net_ret_pct": 34.72,
+    "sharpe": 0.67,
+    "mdd_pct": -24.63,
+    "n_trades": 459,
+    "win_rate_pct": 51.63,
+    "pf": 1.15,
+    "fillbar_sl_pct": 2.83,
+    "ex_top5_pct": 28.79,
+    "btc_corr": -0.336,
+    "funding_pnl_unit": -0.0173
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 150.71,
+    "sharpe": 1.61,
+    "mdd_pct": -23.61,
+    "n_trades": 842,
+    "win_rate_pct": 54.39,
+    "pf": 1.27,
+    "fillbar_sl_pct": 3.8,
+    "ex_top5_pct": 156.44,
+    "btc_corr": -0.469,
+    "funding_pnl_unit": -0.2096
+   },
+   "Y2023": {
+    "net_ret_pct": 1.44,
+    "sharpe": 0.19,
+    "mdd_pct": -17.08,
+    "n_trades": 215,
+    "win_rate_pct": 49.3,
+    "pf": 1.04,
+    "fillbar_sl_pct": 3.72,
+    "ex_top5_pct": -2.35,
+    "btc_corr": -0.295,
+    "funding_pnl_unit": -0.0104
+   },
+   "Y2024": {
+    "net_ret_pct": 32.81,
+    "sharpe": 1.14,
+    "mdd_pct": -24.63,
+    "n_trades": 244,
+    "win_rate_pct": 53.69,
+    "pf": 1.25,
+    "fillbar_sl_pct": 2.05,
+    "ex_top5_pct": 24.75,
+    "btc_corr": -0.369,
+    "funding_pnl_unit": -0.0069
+   },
+   "Y2025": {
+    "net_ret_pct": 43.42,
+    "sharpe": 1.18,
+    "mdd_pct": -23.61,
+    "n_trades": 377,
+    "win_rate_pct": 53.85,
+    "pf": 1.23,
+    "fillbar_sl_pct": 3.18,
+    "ex_top5_pct": 38.63,
+    "btc_corr": -0.49,
+    "funding_pnl_unit": -0.1058
+   },
+   "MTM_2026": {
+    "net_ret_pct": 76.08,
+    "sharpe": 2.14,
+    "mdd_pct": -18.64,
+    "n_trades": 465,
+    "win_rate_pct": 54.84,
+    "pf": 1.3,
+    "fillbar_sl_pct": 4.3,
+    "ex_top5_pct": 74.79,
+    "btc_corr": -0.446,
+    "funding_pnl_unit": -0.1038
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 236.31,
+    "sharpe": 1.17,
+    "mdd_pct": -24.63,
+    "n_trades": 1301,
+    "win_rate_pct": 53.42,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.46,
+    "ex_top5_pct": 249.63,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": -0.2269
+   },
+   "reasons": {
+    "TP": 696,
+    "SL": 560,
+    "SL_FILLBAR": 45
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 357151,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1301,
+   "secs": 3.4
+  },
+  "H54-B|slots8": {
+   "IS_2023_2024": {
+    "net_ret_pct": 41.22,
+    "sharpe": 0.71,
+    "mdd_pct": -26.34,
+    "n_trades": 492,
+    "win_rate_pct": 51.83,
+    "pf": 1.16,
+    "fillbar_sl_pct": 2.64,
+    "ex_top5_pct": 34.73,
+    "btc_corr": -0.333,
+    "funding_pnl_unit": -0.0161
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 188.04,
+    "sharpe": 1.69,
+    "mdd_pct": -23.46,
+    "n_trades": 928,
+    "win_rate_pct": 54.74,
+    "pf": 1.29,
+    "fillbar_sl_pct": 3.56,
+    "ex_top5_pct": 203.85,
+    "btc_corr": -0.476,
+    "funding_pnl_unit": -0.2521
+   },
+   "Y2023": {
+    "net_ret_pct": 3.91,
+    "sharpe": 0.28,
+    "mdd_pct": -17.75,
+    "n_trades": 231,
+    "win_rate_pct": 49.78,
+    "pf": 1.06,
+    "fillbar_sl_pct": 3.46,
+    "ex_top5_pct": 0.37,
+    "btc_corr": -0.294,
+    "funding_pnl_unit": -0.0095
+   },
+   "Y2024": {
+    "net_ret_pct": 35.91,
+    "sharpe": 1.13,
+    "mdd_pct": -26.34,
+    "n_trades": 261,
+    "win_rate_pct": 53.64,
+    "pf": 1.25,
+    "fillbar_sl_pct": 1.92,
+    "ex_top5_pct": 26.95,
+    "btc_corr": -0.366,
+    "funding_pnl_unit": -0.0066
+   },
+   "Y2025": {
+    "net_ret_pct": 56.95,
+    "sharpe": 1.32,
+    "mdd_pct": -23.46,
+    "n_trades": 418,
+    "win_rate_pct": 54.55,
+    "pf": 1.26,
+    "fillbar_sl_pct": 2.87,
+    "ex_top5_pct": 53.38,
+    "btc_corr": -0.505,
+    "funding_pnl_unit": -0.132
+   },
+   "MTM_2026": {
+    "net_ret_pct": 84.76,
+    "sharpe": 2.13,
+    "mdd_pct": -19.33,
+    "n_trades": 510,
+    "win_rate_pct": 54.9,
+    "pf": 1.31,
+    "fillbar_sl_pct": 4.12,
+    "ex_top5_pct": 87.16,
+    "btc_corr": -0.443,
+    "funding_pnl_unit": -0.1201
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 305.31,
+    "sharpe": 1.24,
+    "mdd_pct": -26.34,
+    "n_trades": 1420,
+    "win_rate_pct": 53.73,
+    "pf": 1.24,
+    "fillbar_sl_pct": 3.24,
+    "ex_top5_pct": 333.38,
+    "btc_corr": -0.401,
+    "funding_pnl_unit": -0.2682
+   },
+   "reasons": {
+    "TP": 764,
+    "SL": 610,
+    "SL_FILLBAR": 46
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 355818,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1420,
+   "secs": 3.6
+  }
+ },
+ "trades_by_sig": {
+  "H54-A": {
+   "n": 1628,
+   "wr_pct": 55.34
+  },
+  "H54-B": {
+   "n": 1136,
+   "wr_pct": 53.61
+  }
+ },
+ "conc": {
+  "H54-A": {
+   "drawdown_episodes": [
+    {
+     "peak_ts": 1723809600000,
+     "trough_ts": 1738008000000,
+     "recover_ts": 1763294400000,
+     "dd_pct": -38.69,
+     "peak": "2024-08-16",
+     "trough": "2025-01-27",
+     "recover": "2025-11-16",
+     "btc_move_pct_peak_to_trough": 75.8,
+     "n_trades": 111,
+     "sl_share_pct": 69.4
+    },
+    {
+     "peak_ts": 1694563200000,
+     "trough_ts": 1712952000000,
+     "recover_ts": 1720022400000,
+     "dd_pct": -26.43,
+     "peak": "2023-09-13",
+     "trough": "2024-04-12",
+     "recover": "2024-07-03",
+     "btc_move_pct_peak_to_trough": 159.3,
+     "n_trades": 93,
+     "sl_share_pct": 64.5
+    },
+    {
+     "peak_ts": 1771804800000,
+     "trough_ts": 1774425600000,
+     "recover_ts": 1780704000000,
+     "dd_pct": -26.18,
+     "peak": "2026-02-23",
+     "trough": "2026-03-25",
+     "recover": "2026-06-06",
+     "btc_move_pct_peak_to_trough": 10.4,
+     "n_trades": 83,
+     "sl_share_pct": 62.7
+    }
+   ],
+   "worst_day_pct": -12.04,
+   "worst_4h_trade_ret_on_eq_pct": -1.5,
+   "mean_gross_expo_x": 0.406,
+   "max_gross_expo_x": 3.621,
+   "max_open_positions": 6,
+   "mean_open_positions": 2.64,
+   "longest_underwater_days": 457.0,
+   "top5_symbols_pnl_share_pct": 37.8,
+   "top5_symbols": [
+    [
+     "PEPE-USDT-SWAP",
+     43.82
+    ],
+    [
+     "TRUMP-USDT-SWAP",
+     18.32
+    ],
+    [
+     "FIL-USDT-SWAP",
+     17.42
+    ],
+    [
+     "ASTER-USDT-SWAP",
+     14.45
+    ],
+    [
+     "BNB-USDT-SWAP",
+     13.43
+    ]
+   ],
+   "n_symbols_traded": 244,
+   "max_sl_events_same_4h_bar": 9,
+   "bars_with_ge3_sl_events": 35,
+   "top5_trades_net_pnl_pct_of_initial": [
+    3.99,
+    3.94,
+    3.84,
+    3.76,
+    3.72
+   ],
+   "sum_net_pnl_pct_of_initial": 283.9,
+   "pnl_additive_ex_top5_pct": 264.6,
+   "trades_by_year": {
+    "2023": 313,
+    "2024": 288,
+    "2025": 506,
+    "2026": 521
+   }
+  },
+  "H54-B": {
+   "drawdown_episodes": [
+    {
+     "peak_ts": 1756756800000,
+     "trough_ts": 1759766400000,
+     "recover_ts": 1772251200000,
+     "dd_pct": -21.57,
+     "peak": "2025-09-01",
+     "trough": "2025-10-06",
+     "recover": "2026-02-28",
+     "btc_move_pct_peak_to_trough": 14.8,
+     "n_trades": 37,
+     "sl_share_pct": 78.4
+    },
+    {
+     "peak_ts": 1720382400000,
+     "trough_ts": 1726272000000,
+     "recover_ts": 1743955200000,
+     "dd_pct": -17.32,
+     "peak": "2024-07-07",
+     "trough": "2024-09-14",
+     "recover": "2025-04-06",
+     "btc_move_pct_peak_to_trough": 8.0,
+     "n_trades": 73,
+     "sl_share_pct": 61.6
+    },
+    {
+     "peak_ts": 1694534400000,
+     "trough_ts": 1705233600000,
+     "recover_ts": 1715356800000,
+     "dd_pct": -17.05,
+     "peak": "2023-09-12",
+     "trough": "2024-01-14",
+     "recover": "2024-05-10",
+     "btc_move_pct_peak_to_trough": 64.6,
+     "n_trades": 33,
+     "sl_share_pct": 75.8
+    }
+   ],
+   "worst_day_pct": -8.04,
+   "worst_4h_trade_ret_on_eq_pct": -1.67,
+   "mean_gross_expo_x": 0.274,
+   "max_gross_expo_x": 2.596,
+   "max_open_positions": 6,
+   "mean_open_positions": 2.06,
+   "longest_underwater_days": 273.0,
+   "top5_symbols_pnl_share_pct": 30.7,
+   "top5_symbols": [
+    [
+     "XRP-USDT-SWAP",
+     16.93
+    ],
+    [
+     "STX-USDT-SWAP",
+     14.37
+    ],
+    [
+     "TRX-USDT-SWAP",
+     11.39
+    ],
+    [
+     "WLFI-USDT-SWAP",
+     10.06
+    ],
+    [
+     "INJ-USDT-SWAP",
+     10.01
+    ]
+   ],
+   "n_symbols_traded": 234,
+   "max_sl_events_same_4h_bar": 7,
+   "bars_with_ge3_sl_events": 8,
+   "top5_trades_net_pnl_pct_of_initial": [
+    3.35,
+    3.34,
+    3.32,
+    3.3,
+    3.29
+   ],
+   "sum_net_pnl_pct_of_initial": 204.5,
+   "pnl_additive_ex_top5_pct": 187.9,
+   "trades_by_year": {
+    "2023": 195,
+    "2024": 215,
+    "2025": 327,
+    "2026": 399
+   }
+  }
+ },
+ "rerun_exclusions": {
+  "H54-A|skip_top5_trades": {
+   "IS_2023_2024": {
+    "net_ret_pct": 48.58,
+    "sharpe": 0.72,
+    "mdd_pct": -32.0,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 49.89,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": 0.0132
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 148.58,
+    "sharpe": 1.33,
+    "mdd_pct": -26.18,
+    "n_trades": 1026,
+    "win_rate_pct": 55.75,
+    "pf": 1.24,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 164.61,
+    "btc_corr": -0.608,
+    "funding_pnl_unit": -0.0754
+   },
+   "Y2023": {
+    "net_ret_pct": 45.34,
+    "sharpe": 1.16,
+    "mdd_pct": -22.6,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 42.74,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": 0.0091
+   },
+   "Y2024": {
+    "net_ret_pct": 2.22,
+    "sharpe": 0.25,
+    "mdd_pct": -32.0,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -0.21,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": 0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 67.89,
+    "sharpe": 1.26,
+    "mdd_pct": -16.85,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.26,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 66.81,
+    "btc_corr": -0.632,
+    "funding_pnl_unit": -0.0437
+   },
+   "MTM_2026": {
+    "net_ret_pct": 47.44,
+    "sharpe": 1.3,
+    "mdd_pct": -26.18,
+    "n_trades": 520,
+    "win_rate_pct": 55.19,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.12,
+    "ex_top5_pct": 50.7,
+    "btc_corr": -0.585,
+    "funding_pnl_unit": -0.0318
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 268.09,
+    "sharpe": 1.04,
+    "mdd_pct": -38.69,
+    "n_trades": 1627,
+    "win_rate_pct": 55.26,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 317.97,
+    "btc_corr": -0.498,
+    "funding_pnl_unit": -0.0623
+   },
+   "reasons": {
+    "TP": 899,
+    "SL": 687,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352515,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1627,
+   "secs": 3.4
+  },
+  "H54-A|skip_top10_trades": {
+   "IS_2023_2024": {
+    "net_ret_pct": 48.58,
+    "sharpe": 0.72,
+    "mdd_pct": -32.0,
+    "n_trades": 601,
+    "win_rate_pct": 54.41,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.5,
+    "ex_top5_pct": 49.89,
+    "btc_corr": -0.399,
+    "funding_pnl_unit": 0.0132
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 146.4,
+    "sharpe": 1.33,
+    "mdd_pct": -26.18,
+    "n_trades": 1027,
+    "win_rate_pct": 55.7,
+    "pf": 1.23,
+    "fillbar_sl_pct": 2.53,
+    "ex_top5_pct": 161.95,
+    "btc_corr": -0.61,
+    "funding_pnl_unit": -0.0753
+   },
+   "Y2023": {
+    "net_ret_pct": 45.34,
+    "sharpe": 1.16,
+    "mdd_pct": -22.6,
+    "n_trades": 313,
+    "win_rate_pct": 57.19,
+    "pf": 1.31,
+    "fillbar_sl_pct": 3.51,
+    "ex_top5_pct": 42.74,
+    "btc_corr": -0.357,
+    "funding_pnl_unit": 0.0091
+   },
+   "Y2024": {
+    "net_ret_pct": 2.22,
+    "sharpe": 0.25,
+    "mdd_pct": -32.0,
+    "n_trades": 288,
+    "win_rate_pct": 51.39,
+    "pf": 1.04,
+    "fillbar_sl_pct": 1.39,
+    "ex_top5_pct": -0.21,
+    "btc_corr": -0.444,
+    "funding_pnl_unit": 0.004
+   },
+   "Y2025": {
+    "net_ret_pct": 67.89,
+    "sharpe": 1.26,
+    "mdd_pct": -16.85,
+    "n_trades": 506,
+    "win_rate_pct": 56.32,
+    "pf": 1.26,
+    "fillbar_sl_pct": 2.96,
+    "ex_top5_pct": 66.81,
+    "btc_corr": -0.632,
+    "funding_pnl_unit": -0.0437
+   },
+   "MTM_2026": {
+    "net_ret_pct": 46.15,
+    "sharpe": 1.29,
+    "mdd_pct": -26.18,
+    "n_trades": 521,
+    "win_rate_pct": 55.09,
+    "pf": 1.2,
+    "fillbar_sl_pct": 2.11,
+    "ex_top5_pct": 49.19,
+    "btc_corr": -0.59,
+    "funding_pnl_unit": -0.0316
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 264.87,
+    "sharpe": 1.03,
+    "mdd_pct": -38.69,
+    "n_trades": 1628,
+    "win_rate_pct": 55.22,
+    "pf": 1.21,
+    "fillbar_sl_pct": 2.52,
+    "ex_top5_pct": 313.77,
+    "btc_corr": -0.499,
+    "funding_pnl_unit": -0.0621
+   },
+   "reasons": {
+    "TP": 899,
+    "SL": 688,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352523,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1628,
+   "secs": 3.4
+  },
+  "H54-A|skip_top5_symbols": {
+   "IS_2023_2024": {
+    "net_ret_pct": 35.79,
+    "sharpe": 0.61,
+    "mdd_pct": -30.0,
+    "n_trades": 606,
+    "win_rate_pct": 53.63,
+    "pf": 1.14,
+    "fillbar_sl_pct": 2.31,
+    "ex_top5_pct": 37.25,
+    "btc_corr": -0.391,
+    "funding_pnl_unit": 0.0145
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 94.39,
+    "sharpe": 1.07,
+    "mdd_pct": -24.82,
+    "n_trades": 1001,
+    "win_rate_pct": 54.65,
+    "pf": 1.18,
+    "fillbar_sl_pct": 2.7,
+    "ex_top5_pct": 107.38,
+    "btc_corr": -0.616,
+    "funding_pnl_unit": -0.101
+   },
+   "Y2023": {
+    "net_ret_pct": 40.22,
+    "sharpe": 1.1,
+    "mdd_pct": -25.12,
+    "n_trades": 309,
+    "win_rate_pct": 56.63,
+    "pf": 1.29,
+    "fillbar_sl_pct": 3.56,
+    "ex_top5_pct": 37.65,
+    "btc_corr": -0.348,
+    "funding_pnl_unit": 0.0118
+   },
+   "Y2024": {
+    "net_ret_pct": -3.16,
+    "sharpe": 0.1,
+    "mdd_pct": -30.0,
+    "n_trades": 297,
+    "win_rate_pct": 50.51,
+    "pf": 1.01,
+    "fillbar_sl_pct": 1.01,
+    "ex_top5_pct": -5.25,
+    "btc_corr": -0.432,
+    "funding_pnl_unit": 0.0027
+   },
+   "Y2025": {
+    "net_ret_pct": 44.74,
+    "sharpe": 0.97,
+    "mdd_pct": -17.97,
+    "n_trades": 490,
+    "win_rate_pct": 54.9,
+    "pf": 1.19,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 41.94,
+    "btc_corr": -0.617,
+    "funding_pnl_unit": -0.0434
+   },
+   "MTM_2026": {
+    "net_ret_pct": 33.95,
+    "sharpe": 1.07,
+    "mdd_pct": -24.82,
+    "n_trades": 511,
+    "win_rate_pct": 54.4,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.35,
+    "ex_top5_pct": 38.81,
+    "btc_corr": -0.62,
+    "funding_pnl_unit": -0.0576
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 163.08,
+    "sharpe": 0.84,
+    "mdd_pct": -36.91,
+    "n_trades": 1607,
+    "win_rate_pct": 54.26,
+    "pf": 1.17,
+    "fillbar_sl_pct": 2.55,
+    "ex_top5_pct": 199.95,
+    "btc_corr": -0.497,
+    "funding_pnl_unit": -0.0865
+   },
+   "reasons": {
+    "TP": 873,
+    "SL": 693,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 352735,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1607,
+   "secs": 3.4
+  },
+  "H54-B|skip_top5_trades": {
+   "IS_2023_2024": {
+    "net_ret_pct": 49.56,
+    "sharpe": 0.92,
+    "mdd_pct": -17.32,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 41.91,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0189
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 94.31,
+    "sharpe": 1.35,
+    "mdd_pct": -21.57,
+    "n_trades": 720,
+    "win_rate_pct": 53.47,
+    "pf": 1.22,
+    "fillbar_sl_pct": 4.03,
+    "ex_top5_pct": 92.46,
+    "btc_corr": -0.448,
+    "funding_pnl_unit": -0.1867
+   },
+   "Y2023": {
+    "net_ret_pct": 5.57,
+    "sharpe": 0.34,
+    "mdd_pct": -15.3,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.08,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": 1.11,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0109
+   },
+   "Y2024": {
+    "net_ret_pct": 41.67,
+    "sharpe": 1.46,
+    "mdd_pct": -17.32,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.37,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 32.75,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": -0.008
+   },
+   "Y2025": {
+    "net_ret_pct": 18.37,
+    "sharpe": 0.69,
+    "mdd_pct": -21.57,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 13.59,
+    "btc_corr": -0.463,
+    "funding_pnl_unit": -0.0933
+   },
+   "MTM_2026": {
+    "net_ret_pct": 65.31,
+    "sharpe": 2.2,
+    "mdd_pct": -16.19,
+    "n_trades": 393,
+    "win_rate_pct": 54.96,
+    "pf": 1.31,
+    "fillbar_sl_pct": 4.83,
+    "ex_top5_pct": 60.14,
+    "btc_corr": -0.432,
+    "funding_pnl_unit": -0.0934
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 189.25,
+    "sharpe": 1.14,
+    "mdd_pct": -21.57,
+    "n_trades": 1130,
+    "win_rate_pct": 53.36,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.63,
+    "ex_top5_pct": 189.13,
+    "btc_corr": -0.387,
+    "funding_pnl_unit": -0.2055
+   },
+   "reasons": {
+    "TP": 604,
+    "SL": 485,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358844,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1130,
+   "secs": 3.4
+  },
+  "H54-B|skip_top10_trades": {
+   "IS_2023_2024": {
+    "net_ret_pct": 49.56,
+    "sharpe": 0.92,
+    "mdd_pct": -17.32,
+    "n_trades": 410,
+    "win_rate_pct": 53.17,
+    "pf": 1.22,
+    "fillbar_sl_pct": 2.93,
+    "ex_top5_pct": 41.91,
+    "btc_corr": -0.334,
+    "funding_pnl_unit": -0.0189
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 93.8,
+    "sharpe": 1.34,
+    "mdd_pct": -21.57,
+    "n_trades": 718,
+    "win_rate_pct": 53.48,
+    "pf": 1.22,
+    "fillbar_sl_pct": 4.04,
+    "ex_top5_pct": 92.29,
+    "btc_corr": -0.447,
+    "funding_pnl_unit": -0.1863
+   },
+   "Y2023": {
+    "net_ret_pct": 5.57,
+    "sharpe": 0.34,
+    "mdd_pct": -15.3,
+    "n_trades": 195,
+    "win_rate_pct": 50.26,
+    "pf": 1.08,
+    "fillbar_sl_pct": 4.1,
+    "ex_top5_pct": 1.11,
+    "btc_corr": -0.3,
+    "funding_pnl_unit": -0.0109
+   },
+   "Y2024": {
+    "net_ret_pct": 41.67,
+    "sharpe": 1.46,
+    "mdd_pct": -17.32,
+    "n_trades": 215,
+    "win_rate_pct": 55.81,
+    "pf": 1.37,
+    "fillbar_sl_pct": 1.86,
+    "ex_top5_pct": 32.75,
+    "btc_corr": -0.362,
+    "funding_pnl_unit": -0.008
+   },
+   "Y2025": {
+    "net_ret_pct": 18.37,
+    "sharpe": 0.69,
+    "mdd_pct": -21.57,
+    "n_trades": 327,
+    "win_rate_pct": 51.68,
+    "pf": 1.13,
+    "fillbar_sl_pct": 3.06,
+    "ex_top5_pct": 13.59,
+    "btc_corr": -0.463,
+    "funding_pnl_unit": -0.0933
+   },
+   "MTM_2026": {
+    "net_ret_pct": 64.87,
+    "sharpe": 2.16,
+    "mdd_pct": -16.19,
+    "n_trades": 391,
+    "win_rate_pct": 54.99,
+    "pf": 1.31,
+    "fillbar_sl_pct": 4.86,
+    "ex_top5_pct": 59.99,
+    "btc_corr": -0.429,
+    "funding_pnl_unit": -0.0931
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 188.49,
+    "sharpe": 1.13,
+    "mdd_pct": -21.57,
+    "n_trades": 1128,
+    "win_rate_pct": 53.37,
+    "pf": 1.22,
+    "fillbar_sl_pct": 3.63,
+    "ex_top5_pct": 188.86,
+    "btc_corr": -0.386,
+    "funding_pnl_unit": -0.2052
+   },
+   "reasons": {
+    "TP": 603,
+    "SL": 484,
+    "SL_FILLBAR": 41
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 358868,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1128,
+   "secs": 3.7
+  },
+  "H54-B|skip_top5_symbols": {
+   "IS_2023_2024": {
+    "net_ret_pct": 29.47,
+    "sharpe": 0.64,
+    "mdd_pct": -18.66,
+    "n_trades": 400,
+    "win_rate_pct": 51.5,
+    "pf": 1.14,
+    "fillbar_sl_pct": 3.0,
+    "ex_top5_pct": 22.86,
+    "btc_corr": -0.335,
+    "funding_pnl_unit": -0.0105
+   },
+   "OOS_2025_2026": {
+    "net_ret_pct": 80.0,
+    "sharpe": 1.24,
+    "mdd_pct": -21.46,
+    "n_trades": 696,
+    "win_rate_pct": 53.16,
+    "pf": 1.21,
+    "fillbar_sl_pct": 3.45,
+    "ex_top5_pct": 79.41,
+    "btc_corr": -0.442,
+    "funding_pnl_unit": -0.1604
+   },
+   "Y2023": {
+    "net_ret_pct": -7.06,
+    "sharpe": -0.19,
+    "mdd_pct": -16.47,
+    "n_trades": 187,
+    "win_rate_pct": 47.06,
+    "pf": 0.95,
+    "fillbar_sl_pct": 4.28,
+    "ex_top5_pct": -11.09,
+    "btc_corr": -0.295,
+    "funding_pnl_unit": -0.01
+   },
+   "Y2024": {
+    "net_ret_pct": 39.3,
+    "sharpe": 1.4,
+    "mdd_pct": -18.66,
+    "n_trades": 213,
+    "win_rate_pct": 55.4,
+    "pf": 1.35,
+    "fillbar_sl_pct": 1.88,
+    "ex_top5_pct": 30.68,
+    "btc_corr": -0.367,
+    "funding_pnl_unit": -0.0004
+   },
+   "Y2025": {
+    "net_ret_pct": 14.47,
+    "sharpe": 0.59,
+    "mdd_pct": -21.46,
+    "n_trades": 312,
+    "win_rate_pct": 51.28,
+    "pf": 1.11,
+    "fillbar_sl_pct": 2.56,
+    "ex_top5_pct": 9.44,
+    "btc_corr": -0.456,
+    "funding_pnl_unit": -0.0823
+   },
+   "MTM_2026": {
+    "net_ret_pct": 58.09,
+    "sharpe": 2.06,
+    "mdd_pct": -14.63,
+    "n_trades": 384,
+    "win_rate_pct": 54.69,
+    "pf": 1.29,
+    "fillbar_sl_pct": 4.17,
+    "ex_top5_pct": 54.94,
+    "btc_corr": -0.427,
+    "funding_pnl_unit": -0.078
+   },
+   "FULL_2023_2026": {
+    "net_ret_pct": 131.95,
+    "sharpe": 0.95,
+    "mdd_pct": -21.46,
+    "n_trades": 1096,
+    "win_rate_pct": 52.55,
+    "pf": 1.18,
+    "fillbar_sl_pct": 3.28,
+    "ex_top5_pct": 133.33,
+    "btc_corr": -0.385,
+    "funding_pnl_unit": -0.1709
+   },
+   "reasons": {
+    "TP": 577,
+    "SL": 483,
+    "SL_FILLBAR": 36
+   },
+   "stats": {
+    "fine_missing_subbars": 0,
+    "fine_bars": 0,
+    "elig_bars": 359121,
+    "cooldown_blocks": 0
+   },
+   "n_trades_total": 1096,
+   "secs": 3.4
+  }
+ },
+ "rc": {
+  "elig_symbol_bars_bear_regime": 374091,
+  "signal_bars_A": 25948,
+  "signal_bars_B": 7216,
+  "p_A": 0.06936280209895453,
+  "p_B": 0.019289424231002616,
+  "H54-A": {
+   "seeds": 100,
+   "rand_ret_pct": {
+    "IS_2023_2024": {
+     "mean": 28.66,
+     "p50": 27.2,
+     "p95": 65.48,
+     "p99": 115.08,
+     "max": 126.7,
+     "frac_ge_strategy": 0.21,
+     "strategy": 48.58
+    },
+    "OOS_2025_2026": {
+     "mean": 122.62,
+     "p50": 119.64,
+     "p95": 236.8,
+     "p99": 279.28,
+     "max": 286.0,
+     "frac_ge_strategy": 0.24,
+     "strategy": 156.82
+    },
+    "FULL_2023_2026": {
+     "mean": 184.14,
+     "p50": 163.21,
+     "p95": 362.09,
+     "p99": 468.08,
+     "max": 486.98,
+     "frac_ge_strategy": 0.2,
+     "strategy": 280.29
+    }
+   },
+   "rand_sharpe": {
+    "IS_2023_2024": {
+     "mean": 0.49,
+     "p95": 0.83,
+     "p99": 1.11,
+     "strategy": 0.72
+    },
+    "OOS_2025_2026": {
+     "mean": 1.08,
+     "p95": 1.56,
+     "p99": 1.69,
+     "strategy": 1.36
+    },
+    "FULL_2023_2026": {
+     "mean": 0.79,
+     "p95": 1.07,
+     "p99": 1.18,
+     "strategy": 1.05
+    }
+   },
+   "rand_wr_full": {
+    "mean": 53.81,
+    "p95": 55.13,
+    "strategy": 55.34
+   },
+   "rand_trades_full_mean": 2010.0
+  },
+  "H54-B": {
+   "seeds": 100,
+   "rand_ret_pct": {
+    "IS_2023_2024": {
+     "mean": -1.36,
+     "p50": -4.31,
+     "p95": 34.15,
+     "p99": 55.27,
+     "max": 55.57,
+     "frac_ge_strategy": 0.02,
+     "strategy": 49.56
+    },
+    "OOS_2025_2026": {
+     "mean": 76.59,
+     "p50": 77.48,
+     "p95": 145.41,
+     "p99": 155.07,
+     "max": 161.13,
+     "frac_ge_strategy": 0.25,
+     "strategy": 106.15
+    },
+    "FULL_2023_2026": {
+     "mean": 74.19,
+     "p50": 67.66,
+     "p95": 179.85,
+     "p99": 219.71,
+     "max": 234.96,
+     "frac_ge_strategy": 0.03,
+     "strategy": 206.87
+    }
+   },
+   "rand_sharpe": {
+    "IS_2023_2024": {
+     "mean": 0.15,
+     "p95": 0.58,
+     "p99": 0.78,
+     "strategy": 0.92
+    },
+    "OOS_2025_2026": {
+     "mean": 0.89,
+     "p95": 1.32,
+     "p99": 1.4,
+     "strategy": 1.45
+    },
+    "FULL_2023_2026": {
+     "mean": 0.53,
+     "p95": 0.86,
+     "p99": 0.94,
+     "strategy": 1.19
+    }
+   },
+   "rand_wr_full": {
+    "mean": 50.48,
+    "p95": 52.07,
+    "strategy": 53.61
+   },
+   "rand_trades_full_mean": 1578.0
+  }
+ }
+}

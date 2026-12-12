@@ -1,0 +1,38 @@
+SELF-TEST PASS: H54 Short-Only Post-Bounce Limit OCO | strict_fill | fillbar_sl_only | sl_before_tp
+Loaded 282 altcoins (causal ADV30 >= $5M) | 4H grid=8800
+
+=== H54-A ===
+  IS_2023_2024   | 1x: Ret= +48.58% Sh=+0.72 MDD=-32.00% N= 601 WR= 54.4% PF=1.18 fbSL= 2.5% exT5= +49.89% BTCr=-0.399 | 2x Ret= +40.76%
+  OOS_2025_2026  | 1x: Ret=+156.82% Sh=+1.36 MDD=-26.18% N=1027 WR= 55.9% PF=1.24 fbSL= 2.5% exT5=+172.78% BTCr=-0.612 | 2x Ret=+139.98%
+  Y2023          | 1x: Ret= +45.34% Sh=+1.16 MDD=-22.60% N= 313 WR= 57.2% PF=1.31 fbSL= 3.5% exT5= +42.74% BTCr=-0.357 | 2x Ret= +40.46%
+  Y2024          | 1x: Ret=  +2.22% Sh=+0.25 MDD=-32.00% N= 288 WR= 51.4% PF=1.04 fbSL= 1.4% exT5=  -0.21% BTCr=-0.444 | 2x Ret=  +0.21%
+  Y2025          | 1x: Ret= +67.89% Sh=+1.26 MDD=-16.85% N= 506 WR= 56.3% PF=1.26 fbSL= 3.0% exT5= +66.81% BTCr=-0.632 | 2x Ret= +62.80%
+  MTM_2026       | 1x: Ret= +52.33% Sh=+1.36 MDD=-26.18% N= 521 WR= 55.5% PF=1.22 fbSL= 2.1% exT5= +55.36% BTCr=-0.593 | 2x Ret= +46.80%
+  FULL_2023_2026 | 1x: Ret=+280.29% Sh=+1.05 MDD=-38.69% N=1628 WR= 55.3% PF=1.22 fbSL= 2.5% exT5=+330.88% BTCr=-0.500 | 2x Ret=+236.66%
+  RC1000 (1x): IS={'n': 601, 'boot_pos_pct': 97.4, 'sign_perm_pval': 0.023} | OOS={'n': 1027, 'boot_pos_pct': 99.9, 'sign_perm_pval': 0.002} | FULL={'n': 1628, 'boot_pos_pct': 100.0, 'sign_perm_pval': 0.001}
+
+=== H54-B ===
+  IS_2023_2024   | 1x: Ret= +49.56% Sh=+0.92 MDD=-17.32% N= 410 WR= 53.2% PF=1.22 fbSL= 2.9% exT5= +41.91% BTCr=-0.334 | 2x Ret= +44.59%
+  OOS_2025_2026  | 1x: Ret=+106.15% Sh=+1.45 MDD=-21.57% N= 726 WR= 53.9% PF=1.24 fbSL= 4.0% exT5=+105.50% BTCr=-0.450 | 2x Ret= +98.07%
+  Y2023          | 1x: Ret=  +5.57% Sh=+0.34 MDD=-15.30% N= 195 WR= 50.3% PF=1.08 fbSL= 4.1% exT5=  +1.11% BTCr=-0.300 | 2x Ret=  +3.47%
+  Y2024          | 1x: Ret= +41.67% Sh=+1.46 MDD=-17.32% N= 215 WR= 55.8% PF=1.37 fbSL= 1.9% exT5= +32.75% BTCr=-0.362 | 2x Ret= +39.74%
+  Y2025          | 1x: Ret= +18.37% Sh=+0.69 MDD=-21.57% N= 327 WR= 51.7% PF=1.13 fbSL= 3.1% exT5= +13.59% BTCr=-0.463 | 2x Ret= +16.29%
+  MTM_2026       | 1x: Ret= +75.38% Sh=+2.43 MDD=-16.19% N= 399 WR= 55.6% PF=1.34 fbSL= 4.8% exT5= +70.98% BTCr=-0.436 | 2x Ret= +71.51%
+  FULL_2023_2026 | 1x: Ret=+206.87% Sh=+1.19 MDD=-21.57% N=1136 WR= 53.6% PF=1.23 fbSL= 3.6% exT5=+208.71% BTCr=-0.388 | 2x Ret=+185.05%
+  RC1000 (1x): IS={'n': 410, 'boot_pos_pct': 97.2, 'sign_perm_pval': 0.028} | OOS={'n': 726, 'boot_pos_pct': 99.8, 'sign_perm_pval': 0.001} | FULL={'n': 1136, 'boot_pos_pct': 100.0, 'sign_perm_pval': 0.001}
+
+=== H54-AB ===
+  IS_2023_2024   | 1x: Ret= +32.99% Sh=+0.58 MDD=-32.13% N= 630 WR= 52.7% PF=1.13 fbSL= 3.8% exT5= +33.47% BTCr=-0.418 | 2x Ret= +25.91%
+  OOS_2025_2026  | 1x: Ret=+130.71% Sh=+1.31 MDD=-23.57% N= 970 WR= 55.0% PF=1.22 fbSL= 3.0% exT5=+141.96% BTCr=-0.573 | 2x Ret=+116.82%
+  Y2023          | 1x: Ret= +30.90% Sh=+0.88 MDD=-20.64% N= 335 WR= 54.6% PF=1.21 fbSL= 4.8% exT5= +28.34% BTCr=-0.384 | 2x Ret= +26.41%
+  Y2024          | 1x: Ret=  +1.60% Sh=+0.23 MDD=-32.13% N= 295 WR= 50.5% PF=1.04 fbSL= 2.7% exT5=  -1.60% BTCr=-0.459 | 2x Ret=  -0.40%
+  Y2025          | 1x: Ret= +44.57% Sh=+1.06 MDD=-20.27% N= 466 WR= 54.7% PF=1.21 fbSL= 3.9% exT5= +44.19% BTCr=-0.581 | 2x Ret= +40.52%
+  MTM_2026       | 1x: Ret= +59.10% Sh=+1.61 MDD=-17.27% N= 504 WR= 55.2% PF=1.24 fbSL= 2.2% exT5= +58.79% BTCr=-0.568 | 2x Ret= +53.83%
+  FULL_2023_2026 | 1x: Ret=+205.80% Sh=+0.94 MDD=-40.06% N=1600 WR= 54.1% PF=1.18 fbSL= 3.3% exT5=+241.54% BTCr=-0.490 | 2x Ret=+172.10%
+  RC1000 (1x): IS={'n': 630, 'boot_pos_pct': 93.1, 'sign_perm_pval': 0.0709} | OOS={'n': 970, 'boot_pos_pct': 100.0, 'sign_perm_pval': 0.001} | FULL={'n': 1600, 'boot_pos_pct': 100.0, 'sign_perm_pval': 0.001}
+
+Saved -> <WORK>/rerun_out/h54_short_limit_oco_v1_results.json
+
+real	0m32.971s
+user	0m32.355s
+sys	0m0.815s
