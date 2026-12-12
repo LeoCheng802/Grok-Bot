@@ -1,0 +1,26 @@
+=== S10 單元測試（7 項） ===
+  [PASS] T1: 擾動 >=e0 K線，ATR14[i0] 與 SL 逐位不變
+  [PASS] T2: b=e0 多空首棒觸發皆精準按 SL 成交（無跳空）
+  [PASS] T3: b>e0 跳空穿價正確以 min(O[b],SL)/max(O[b],SL) 成交
+  [PASS] T4: 事件級資金費 (T_e0, T_b] 精確排除 T_e0、T_b+1h 與 T_e1
+  [PASS] T5: 停損腿不重複收出場費，隔日重進場按 0->w 全額收 5.6bp
+  [PASS] T6: ATR 缺值／<=0 嚴格 fail-closed 不進場且不重新歸一
+  [PASS] T7: RC 與策略共用同一停損函式且 RNG 抽樣次序一致
+
+=== S9 回歸錨點檢驗（對照 H49 v1 V0_EW） ===
+  重現結果: IS=+30.48% (Sh 0.60) | OOS=+239.05% (Sh 1.70) | FULL MDD=-38.48%
+  [PASS] S9 逐位重現 H49 v1 V0_EW 基準！
+
+=== 正式執行 H49b（Trial #103，因果 3.0×ATR14 盤中硬停損，drift） ===
+執行公平零成本 RC1000（同 3×ATR14 硬停損，seed=20261212）...
+執行無停損診斷基準與無停損零成本 RC1000...
+
+=== H49b (Trial #103) 最終判定：FAIL_PERMANENT_CLOSE ===
+  G1 IS Taker  : Ret=+1.47%, Sh=0.18, MDD=-37.73% -> FAIL
+  G2 OOS Taker : Ret=+219.80%, Sh=1.65, 2x=+140.60% -> PASS
+  G3 RC1000 0bp: Real Sh=2.01 vs p99=1.584 (beat 99.9%) -> PASS
+  G4 Neutral   : OOS BTC_corr=-0.136 -> PASS
+  G5 IS exTop5 : Net=-45.69% (Gross=-18.61%) -> FAIL
+  G6 4H MTM MDD: Full=-38.07% (HL worst=-39.40%) -> FAIL
+  Stop stats   : L_rate=6.28%, S_rate=8.59%, avg_dist=12.34%, whipsaw=57.87%, max_net_dev=0.5
+  Saved JSON   : <out-dir>/h49b_trial103_results.json

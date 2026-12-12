@@ -1,0 +1,2 @@
+Grok rerun vs Gemini trial103_out JSON: leaves=558 diffs=1
+('/meta/generated_utc', '2026-12-12T09:28:43Z', '2026-12-12T09:04:50Z')

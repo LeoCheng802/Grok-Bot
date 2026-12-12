@@ -1,0 +1,47 @@
+{
+ "atr_cells_compared": 1346780,
+ "atr_max_abs_rel_diff": 1.547399381430956e-11,
+ "atr_nan_mismatch": 0,
+ "indep_IS": {
+  "ret": 1.47,
+  "sh": 0.18,
+  "days": 700
+ },
+ "indep_OOS": {
+  "ret": 219.8,
+  "sh": 1.65,
+  "days": 693
+ },
+ "indep_stops": {
+  "L": 875,
+  "S": 1197,
+  "whip": 1199
+ },
+ "indep_legs": {
+  "L": 13930,
+  "S": 13930
+ },
+ "indep_total_stops": 2072,
+ "indep_long_rate": 6.28,
+ "indep_short_rate": 8.59,
+ "indep_whipsaw_rate": 57.87,
+ "stop_value_vs_hold_to_e1_weightsum": {
+  "IS": {
+   "stop_price_pnl_pct": -484.65,
+   "hold_counterfactual_pct": -468.95,
+   "n": 1081
+  },
+  "OOS": {
+   "stop_price_pnl_pct": -559.17,
+   "hold_counterfactual_pct": -558.08,
+   "n": 991
+  }
+ },
+ "full_daily_mdd": {
+  "pct": -37.73,
+  "peak_day": "2024-05-28",
+  "trough_day": "2024-11-05"
+ },
+ "daily_net_max_abs_diff_vs_locked": 4.163336342344337e-17,
+ "daily_n": 1393
+}
