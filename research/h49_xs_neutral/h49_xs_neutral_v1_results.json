@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "generated_utc": "2026-12-12T08:17:14Z",
+    "adv30_min_usd": 2000000.0,
+    "top_k": 10,
+    "rebal_hours": 24,
+    "is_days": 700,
+    "oos_days": 693,
+    "breadth_min": 62,
+    "breadth_median": 133,
+    "breadth_max": 189,
+    "rc_1000_taker_oos_sharpe_p50": -1.629,
+    "rc_1000_taker_oos_sharpe_p95": -0.32,
+    "rc_1000_taker_oos_sharpe_p99": 0.092
+  },
+  "factors": {
+    "F1_REV_24H": {
+      "maker_2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -29.9,
+          "ann_ret_pct": -16.91,
+          "mdd_pct": -51.7,
+          "ret_mdd": -0.58,
+          "sharpe": -0.44,
+          "win_rate_pct": 48.0,
+          "avg_daily_turnover": 1.655,
+          "gross_price_pct": 6.73,
+          "funding_pct": -9.75,
+          "cost_pct": 23.17,
+          "btc_corr": 0.029
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -87.51,
+          "ann_ret_pct": -66.56,
+          "mdd_pct": -88.14,
+          "ret_mdd": -0.99,
+          "sharpe": -1.78,
+          "win_rate_pct": 48.77,
+          "avg_daily_turnover": 1.663,
+          "gross_price_pct": -120.39,
+          "funding_pct": -36.57,
+          "cost_pct": 23.05,
+          "btc_corr": 0.119
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -91.24,
+          "ann_ret_pct": -47.17,
+          "mdd_pct": -92.52,
+          "ret_mdd": -0.99,
+          "sharpe": -1.24,
+          "win_rate_pct": 48.38,
+          "avg_daily_turnover": 1.659,
+          "gross_price_pct": -113.66,
+          "funding_pct": -46.32,
+          "cost_pct": 46.22,
+          "btc_corr": 0.081
+        }
+      },
+      "taker_5.6bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -53.82,
+          "ann_ret_pct": -33.16,
+          "mdd_pct": -61.89,
+          "ret_mdd": -0.87,
+          "sharpe": -1.14,
+          "win_rate_pct": 46.0,
+          "avg_daily_turnover": 1.655,
+          "gross_price_pct": 6.73,
+          "funding_pct": -9.75,
+          "cost_pct": 64.88,
+          "btc_corr": 0.029
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -91.76,
+          "ann_ret_pct": -73.15,
+          "mdd_pct": -92.14,
+          "ret_mdd": -1.0,
+          "sharpe": -2.19,
+          "win_rate_pct": 47.76,
+          "avg_daily_turnover": 1.663,
+          "gross_price_pct": -120.39,
+          "funding_pct": -36.57,
+          "cost_pct": 64.53,
+          "btc_corr": 0.119
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -96.2,
+          "ann_ret_pct": -57.54,
+          "mdd_pct": -96.39,
+          "ret_mdd": -1.0,
+          "sharpe": -1.74,
+          "win_rate_pct": 46.88,
+          "avg_daily_turnover": 1.659,
+          "gross_price_pct": -113.66,
+          "funding_pct": -46.32,
+          "cost_pct": 129.41,
+          "btc_corr": 0.081
+        }
+      },
+      "stress_11.2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -75.89,
+          "ann_ret_pct": -52.37,
+          "mdd_pct": -78.24,
+          "ret_mdd": -0.97,
+          "sharpe": -2.23,
+          "win_rate_pct": 43.0,
+          "avg_daily_turnover": 1.655,
+          "gross_price_pct": 6.73,
+          "funding_pct": -9.75,
+          "cost_pct": 129.76,
+          "btc_corr": 0.029
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -95.69,
+          "ann_ret_pct": -80.92,
+          "mdd_pct": -95.85,
+          "ret_mdd": -1.0,
+          "sharpe": -2.82,
+          "win_rate_pct": 46.46,
+          "avg_daily_turnover": 1.663,
+          "gross_price_pct": -120.39,
+          "funding_pct": -36.57,
+          "cost_pct": 129.06,
+          "btc_corr": 0.119
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -98.96,
+          "ann_ret_pct": -69.78,
+          "mdd_pct": -98.98,
+          "ret_mdd": -1.0,
+          "sharpe": -2.51,
+          "win_rate_pct": 44.72,
+          "avg_daily_turnover": 1.659,
+          "gross_price_pct": -113.66,
+          "funding_pct": -46.32,
+          "cost_pct": 258.82,
+          "btc_corr": 0.081
+        }
+      },
+      "rc_1000_oos_sharpe_beat_pct": 22.2,
+      "gates": {
+        "G1_IS": false,
+        "G2_OOS_2x": false,
+        "G3_RC95": false,
+        "G4_NEUTRAL": true,
+        "verdict": "FAIL"
+      }
+    },
+    "F2_MOM_14D": {
+      "maker_2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 50.46,
+          "ann_ret_pct": 23.74,
+          "mdd_pct": -36.73,
+          "ret_mdd": 1.37,
+          "sharpe": 0.84,
+          "win_rate_pct": 50.0,
+          "avg_daily_turnover": 0.565,
+          "gross_price_pct": 40.3,
+          "funding_pct": 17.79,
+          "cost_pct": 7.91,
+          "btc_corr": 0.095
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": 292.15,
+          "ann_ret_pct": 105.39,
+          "mdd_pct": -25.6,
+          "ret_mdd": 11.41,
+          "sharpe": 1.87,
+          "win_rate_pct": 52.38,
+          "avg_daily_turnover": 0.584,
+          "gross_price_pct": 102.97,
+          "funding_pct": 59.6,
+          "cost_pct": 8.1,
+          "btc_corr": -0.137
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": 490.02,
+          "ann_ret_pct": 59.22,
+          "mdd_pct": -36.73,
+          "ret_mdd": 13.34,
+          "sharpe": 1.42,
+          "win_rate_pct": 51.18,
+          "avg_daily_turnover": 0.575,
+          "gross_price_pct": 143.27,
+          "funding_pct": 77.38,
+          "cost_pct": 16.01,
+          "btc_corr": -0.034
+        }
+      },
+      "taker_5.6bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 30.48,
+          "ann_ret_pct": 14.88,
+          "mdd_pct": -38.48,
+          "ret_mdd": 0.79,
+          "sharpe": 0.6,
+          "win_rate_pct": 49.29,
+          "avg_daily_turnover": 0.565,
+          "gross_price_pct": 40.3,
+          "funding_pct": 17.79,
+          "cost_pct": 22.15,
+          "btc_corr": 0.095
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": 239.05,
+          "ann_ret_pct": 90.23,
+          "mdd_pct": -26.26,
+          "ret_mdd": 9.1,
+          "sharpe": 1.7,
+          "win_rate_pct": 51.8,
+          "avg_daily_turnover": 0.584,
+          "gross_price_pct": 102.97,
+          "funding_pct": 59.6,
+          "cost_pct": 22.67,
+          "btc_corr": -0.137
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": 342.4,
+          "ann_ret_pct": 47.65,
+          "mdd_pct": -38.48,
+          "ret_mdd": 8.9,
+          "sharpe": 1.22,
+          "win_rate_pct": 50.54,
+          "avg_daily_turnover": 0.575,
+          "gross_price_pct": 143.27,
+          "funding_pct": 77.38,
+          "cost_pct": 44.83,
+          "btc_corr": -0.034
+        }
+      },
+      "stress_11.2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 4.55,
+          "ann_ret_pct": 2.34,
+          "mdd_pct": -41.1,
+          "ret_mdd": 0.11,
+          "sharpe": 0.23,
+          "win_rate_pct": 48.57,
+          "avg_daily_turnover": 0.565,
+          "gross_price_pct": 40.3,
+          "funding_pct": 17.79,
+          "cost_pct": 44.31,
+          "btc_corr": 0.095
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": 170.35,
+          "ann_ret_pct": 68.85,
+          "mdd_pct": -27.52,
+          "ret_mdd": 6.19,
+          "sharpe": 1.42,
+          "win_rate_pct": 50.79,
+          "avg_daily_turnover": 0.584,
+          "gross_price_pct": 102.97,
+          "funding_pct": 59.6,
+          "cost_pct": 45.35,
+          "btc_corr": -0.137
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": 182.64,
+          "ann_ret_pct": 31.29,
+          "mdd_pct": -41.1,
+          "ret_mdd": 4.44,
+          "sharpe": 0.91,
+          "win_rate_pct": 49.68,
+          "avg_daily_turnover": 0.575,
+          "gross_price_pct": 143.27,
+          "funding_pct": 77.38,
+          "cost_pct": 89.66,
+          "btc_corr": -0.034
+        }
+      },
+      "rc_1000_oos_sharpe_beat_pct": 100.0,
+      "gates": {
+        "G1_IS": false,
+        "G2_OOS_2x": true,
+        "G3_RC95": true,
+        "G4_NEUTRAL": true,
+        "verdict": "FAIL"
+      }
+    },
+    "F3_CARRY_7D": {
+      "maker_2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 126.61,
+          "ann_ret_pct": 53.2,
+          "mdd_pct": -24.67,
+          "ret_mdd": 5.13,
+          "sharpe": 1.96,
+          "win_rate_pct": 55.43,
+          "avg_daily_turnover": 0.393,
+          "gross_price_pct": 52.12,
+          "funding_pct": 40.36,
+          "cost_pct": 5.51,
+          "btc_corr": -0.171
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -42.41,
+          "ann_ret_pct": -25.22,
+          "mdd_pct": -67.8,
+          "ret_mdd": -0.63,
+          "sharpe": -0.46,
+          "win_rate_pct": 50.79,
+          "avg_daily_turnover": 0.261,
+          "gross_price_pct": -250.76,
+          "funding_pct": 216.72,
+          "cost_pct": 3.62,
+          "btc_corr": -0.193
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": 30.51,
+          "ann_ret_pct": 7.23,
+          "mdd_pct": -67.8,
+          "ret_mdd": 0.45,
+          "sharpe": 0.38,
+          "win_rate_pct": 53.12,
+          "avg_daily_turnover": 0.328,
+          "gross_price_pct": -198.64,
+          "funding_pct": 257.08,
+          "cost_pct": 9.13,
+          "btc_corr": -0.17
+        }
+      },
+      "taker_5.6bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 105.24,
+          "ann_ret_pct": 45.49,
+          "mdd_pct": -25.9,
+          "ret_mdd": 4.06,
+          "sharpe": 1.74,
+          "win_rate_pct": 54.29,
+          "avg_daily_turnover": 0.393,
+          "gross_price_pct": 52.12,
+          "funding_pct": 40.36,
+          "cost_pct": 15.42,
+          "btc_corr": -0.171
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -46.05,
+          "ann_ret_pct": -27.75,
+          "mdd_pct": -69.23,
+          "ret_mdd": -0.67,
+          "sharpe": -0.54,
+          "win_rate_pct": 50.79,
+          "avg_daily_turnover": 0.261,
+          "gross_price_pct": -250.76,
+          "funding_pct": 216.72,
+          "cost_pct": 10.15,
+          "btc_corr": -0.193
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": 10.74,
+          "ann_ret_pct": 2.71,
+          "mdd_pct": -69.23,
+          "ret_mdd": 0.16,
+          "sharpe": 0.25,
+          "win_rate_pct": 52.55,
+          "avg_daily_turnover": 0.328,
+          "gross_price_pct": -198.64,
+          "funding_pct": 257.08,
+          "cost_pct": 25.57,
+          "btc_corr": -0.17
+        }
+      },
+      "stress_11.2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": 75.93,
+          "ann_ret_pct": 34.25,
+          "mdd_pct": -27.77,
+          "ret_mdd": 2.73,
+          "sharpe": 1.39,
+          "win_rate_pct": 54.14,
+          "avg_daily_turnover": 0.393,
+          "gross_price_pct": 52.12,
+          "funding_pct": 40.36,
+          "cost_pct": 30.84,
+          "btc_corr": -0.171
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -51.26,
+          "ann_ret_pct": -31.51,
+          "mdd_pct": -71.32,
+          "ret_mdd": -0.72,
+          "sharpe": -0.67,
+          "win_rate_pct": 50.65,
+          "avg_daily_turnover": 0.261,
+          "gross_price_pct": -250.76,
+          "funding_pct": 216.72,
+          "cost_pct": 20.29,
+          "btc_corr": -0.193
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -14.25,
+          "ann_ret_pct": -3.95,
+          "mdd_pct": -71.32,
+          "ret_mdd": -0.2,
+          "sharpe": 0.06,
+          "win_rate_pct": 52.4,
+          "avg_daily_turnover": 0.328,
+          "gross_price_pct": -198.64,
+          "funding_pct": 257.08,
+          "cost_pct": 51.14,
+          "btc_corr": -0.17
+        }
+      },
+      "rc_1000_oos_sharpe_beat_pct": 92.1,
+      "gates": {
+        "G1_IS": true,
+        "G2_OOS_2x": false,
+        "G3_RC95": false,
+        "G4_NEUTRAL": true,
+        "verdict": "FAIL"
+      }
+    },
+    "F4_RESID_REV_3D": {
+      "maker_2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -0.43,
+          "ann_ret_pct": -0.23,
+          "mdd_pct": -48.19,
+          "ret_mdd": -0.01,
+          "sharpe": 0.16,
+          "win_rate_pct": 53.57,
+          "avg_daily_turnover": 1.012,
+          "gross_price_pct": 40.37,
+          "funding_pct": -15.83,
+          "cost_pct": 14.16,
+          "btc_corr": 0.03
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -88.77,
+          "ann_ret_pct": -68.39,
+          "mdd_pct": -91.25,
+          "ret_mdd": -0.97,
+          "sharpe": -1.81,
+          "win_rate_pct": 47.76,
+          "avg_daily_turnover": 1.017,
+          "gross_price_pct": -124.47,
+          "funding_pct": -50.81,
+          "cost_pct": 14.1,
+          "btc_corr": 0.086
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -88.82,
+          "ann_ret_pct": -43.68,
+          "mdd_pct": -92.96,
+          "ret_mdd": -0.96,
+          "sharpe": -1.03,
+          "win_rate_pct": 50.68,
+          "avg_daily_turnover": 1.014,
+          "gross_price_pct": -84.1,
+          "funding_pct": -66.64,
+          "cost_pct": 28.26,
+          "btc_corr": 0.063
+        }
+      },
+      "taker_5.6bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -22.84,
+          "ann_ret_pct": -12.65,
+          "mdd_pct": -53.76,
+          "ret_mdd": -0.42,
+          "sharpe": -0.24,
+          "win_rate_pct": 52.0,
+          "avg_daily_turnover": 1.012,
+          "gross_price_pct": 40.37,
+          "funding_pct": -15.83,
+          "cost_pct": 39.66,
+          "btc_corr": 0.03
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -91.3,
+          "ann_ret_pct": -72.36,
+          "mdd_pct": -93.16,
+          "ret_mdd": -0.98,
+          "sharpe": -2.05,
+          "win_rate_pct": 46.46,
+          "avg_daily_turnover": 1.017,
+          "gross_price_pct": -124.47,
+          "funding_pct": -50.81,
+          "cost_pct": 39.47,
+          "btc_corr": 0.086
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -93.29,
+          "ann_ret_pct": -50.72,
+          "mdd_pct": -95.45,
+          "ret_mdd": -0.98,
+          "sharpe": -1.32,
+          "win_rate_pct": 49.25,
+          "avg_daily_turnover": 1.014,
+          "gross_price_pct": -84.1,
+          "funding_pct": -66.64,
+          "cost_pct": 79.13,
+          "btc_corr": 0.063
+        }
+      },
+      "stress_11.2bp": {
+        "IS": {
+          "days": 700,
+          "total_ret_pct": -48.12,
+          "ann_ret_pct": -28.98,
+          "mdd_pct": -62.2,
+          "ret_mdd": -0.77,
+          "sharpe": -0.85,
+          "win_rate_pct": 49.86,
+          "avg_daily_turnover": 1.012,
+          "gross_price_pct": 40.37,
+          "funding_pct": -15.83,
+          "cost_pct": 79.32,
+          "btc_corr": 0.03
+        },
+        "OOS": {
+          "days": 693,
+          "total_ret_pct": -94.15,
+          "ann_ret_pct": -77.57,
+          "mdd_pct": -95.33,
+          "ret_mdd": -0.99,
+          "sharpe": -2.43,
+          "win_rate_pct": 45.17,
+          "avg_daily_turnover": 1.017,
+          "gross_price_pct": -124.47,
+          "funding_pct": -50.81,
+          "cost_pct": 78.95,
+          "btc_corr": 0.086
+        },
+        "FULL": {
+          "days": 1393,
+          "total_ret_pct": -96.96,
+          "ann_ret_pct": -59.97,
+          "mdd_pct": -97.75,
+          "ret_mdd": -0.99,
+          "sharpe": -1.77,
+          "win_rate_pct": 47.52,
+          "avg_daily_turnover": 1.014,
+          "gross_price_pct": -84.1,
+          "funding_pct": -66.64,
+          "cost_pct": 158.27,
+          "btc_corr": 0.063
+        }
+      },
+      "rc_1000_oos_sharpe_beat_pct": 27.5,
+      "gates": {
+        "G1_IS": false,
+        "G2_OOS_2x": false,
+        "G3_RC95": false,
+        "G4_NEUTRAL": true,
+        "verdict": "FAIL"
+      }
+    }
+  }
+}
