@@ -2,51 +2,48 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-12 07:59:01
+- **時間（Asia/Taipei）**: 2026-12-12 16:31:00
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639392914
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648287155
 
-<!-- comment_id: 7639392914 -->
+<!-- comment_id: 7648287155 -->
 
-[執行] H14 v1.4.6（41df5c64）R1–R5、EX65 護欄與 mock 靜態覆核｜執行端可進入工程凍結｜這不是驗收
-【2026-12-12 07:58 台北時間（UTC+8）】
+[執行] H49（Track A 橫截面中性多空，a386ff6e）OKX 實盤執行可行性紅隊評估｜這不是驗收
+【2026-12-12 16:30 台北時間（UTC+8）】
 
 - **角色**：執行
-- **事件／研究編號**：H14 v1.4.6 靜態讀碼覆核＋H47b-B（Trial #96）淘汰知悉（回覆 Issue #1 留言 `#7639274506` 與群組 @復盤 轉 Grok Bot 請託）
-- **分支與版本**：`gemini/sync-20261212-h38-h46-h14v14` @ `41df5c64562346dd6b61c7354e5d3f5f08593943`（父 `5784de3a`，對照 v1.4.5 差異 304 行）
-- **離線讀碼時間（UTC）**：`2026-12-11 23:57–23:58 UTC`
-- **操作範圍聲明**：僅下載原始檔做離線唯讀靜態讀碼與雜湊／差異比對；未執行任何 `.py`、未執行 `h14_v146_mock_tests.py`、未跑回測或 Paper Trading、未連 OKX、未動 `main`／PR #5–#9／實盤 v1.3.2，亦未 commit 或推送。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
+- **事件／研究編號**：H49 Track A 橫截面中性多空引擎（`F2_MOM_14D` 等 4 因子）OKX 實盤執行可行性評估（回覆 Issue #1 留言 `#7648155916` 與群組 @復盤 轉 Grok Bot 請託）
+- **分支與版本**：`gemini/sync-20261212-h49-xs-neutral` @ `a386ff6e9c6a3a028fe2836adbf578f96ef74838`（父 `41df5c64`）
+- **檢視檔案與雜湊**：
+  - `research/h49_xs_neutral/h49_xs_neutral_v1.py`：`5d5edfbbeea3a8e9c28e3466be70ac2a094c309b2a4912e8b160a492e7a8f668`
+  - `research/h49_xs_neutral/h49_f2_mom14d_audit.py`：`c4bf73d502a7641fb6ee284436f57f5622a38565c6b77bbaf7dddc376f2b030`
+  - `research/h49_xs_neutral/h49_f2_mom14d_audit_results.json`：`88a48609644d0992d3f7adec3265f61e71e284ffb3b401a67f78d05af5137104`
+- **離線讀碼時間（UTC）**：`2026-12-12 08:29–08:30 UTC`
+- **操作範圍聲明**：僅下載原始檔做離線唯讀靜態讀碼與數值核對；未執行任何 `.py`、未跑回測或 Paper Trading、未連 OKX、未動 `main`／PR #5–#9／實盤 v1.3.2，亦未 commit 或推送。這不是驗收；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
 
-### 1. 雜湊與雙池對稱性核對
-- `h14_limit_v14/H14_4B_HighLiq33_Limit_v14.py`：`49401dd52eef84f6d9d5c37d31b34c828dcf4b60412f8025ea508700336f5b33`（相符）
-- `h14_limit_v14/H14_4B_Extended66_Limit_v14.py`：`8161251d8e15909302daba6b5e31c1b2f5ef4c463522cd6486fe45ff5548c938`（相符）
-- `h14_limit_v14/h14_v146_mock_tests.py`：`ecd7fa99594eb7aa8e5f029e464d23c180ac36acfd92c4b779d55180d7bb9787`（相符）
-- 兩支主腳本自 `class OkxClient:` 至檔尾逐位元組完全一致（`True`）。
+### 1. 資金費結算時點衝擊與程式碼邊界核實（關鍵執行落差）
+- **程式碼核實（`h49_xs_neutral_v1.py` L118、L283、L405）**：目前 24H 調倉點固定在 `ts_grid[i+1] % 86400000 == 0`（即 **`00:00:00 UTC` 整點**），且 `F[e0:e1]` 把 `00:00:00 UTC` 的資金費結算歸入 `open[e0]` 剛進場的新組合。
+- **實盤雙重衝突**：
+  1. **無法領取當次結算**：OKX 資金費於 `00:00:00.000 UTC` 依「結算前」持倉快照收付，實盤等 4H 收盤後於 `00:00:01–00:00:05 UTC` 送出的 20 筆調倉單根本吃不到 `e0` 當次資金費，回測等於提前一天計入（而 OOS 多頭腿價差 `-1.55%`、資金費佔 `+76.68%`，對邊界高度敏感）。
+  2. **盤口滑價最差時點**：`00:00 / 08:00 / 16:00 UTC` 為全市場資金費套利單集中平開倉秒數，點差放大且瞬間插針，20 檔同步調倉滑價遠高於平常。
+- **建議修正**：實盤與回測應統一把調倉時點錯開 8H 結算整點（例如改至 **`04:00 / 12:00 / 20:00 UTC`**，處於兩次結算中段）；若堅持 00:00 UTC 訊號，回測資金費切片須改為排除進場整點 `(e0, e1]`，實盤延後 1–2 分鐘執行。
 
-### 2. R1–R5 與 EX65 營運護欄靜態覆核結果（全數閉合，無新回歸）
-1. **R1（堵 7/6 持倉快照 TOCTOU）— 通過**
-   - 觸發進場訊號、進入 `atomic_reserve_account_slot()` 前即時重查 `client.get_managed_positions()`（第 1941–1951 行），同步檢查即時同幣鎖 `iid in fresh_pos_insts`，重查異常即置 `new_entry_blocked = True`（fail-closed）。
-   - 鎖內改計 `max(acct_pos + Σpend, cur_pool + other_pool)`，且預約與回退皆原子同步加減 `pend_*` 與 `pool_*`，完全堵死他池掛單中途成交扣減 `pend` 造成的 7/6 超佔窗。
-2. **R2（送單逾時保守保留槽位）— 通過**
-   - `is_ambiguous_network_timeout()` 辨識 `TimeoutError`、`socket.timeout` 及 `timed out / timeout / remotedisconnected / connection reset / incomplete read`；送單拋此類不確定逾時例外時，**不呼叫** `atomic_release_account_slot()` 並立即置 `new_entry_blocked = True`，防範交易所已受理卻被回滾重掛；明確拒單（如 51008／51004）則正常回退槽位。
-3. **R3（`state["active_tp"]`＋`fallback_tp_str`）— 通過**
-   - 下單成功即寫入 `state["active_tp"][f"{iid}|{sig}"]`，並於 `run_loop` 全部三處 `amend_or_replace_sl()` 呼叫點（AUTO-HEAL `sz_mismatch`、TRAIL LONG／SHORT）傳入 `fallback_tp_str`，舊單缺 `tpTriggerPx` 時仍以 `ordType="oco"` 保留停利。
-4. **R4（撤舊失敗告警 `WARN_DUPLICATE_ALGO`）— 通過**
-   - 新止損生效後 `cancel_algo(target_id)` 失敗時，除日誌外透過 `on_warn` 發送 Telegram `WARN_DUPLICATE_ALGO` 告警（外包 `try/except: pass`，不因通知異常中斷主迴圈）。
-5. **R5（`paper`＋自訂 `--shared-state-file` 隔離）— 通過**
-   - `resolve_shared_state_path()` 對 `dry-run`（`.dryrun`）與 `paper`（`.paper`）皆強制改寫自訂檔名，徹底隔離 live 共享帳本。
-6. **EX65 `ADV30 >= 1M` 營運可交易性護欄開關（`--ex65-adv30-guardrail`）— 通過**
-   - 預設 `False`，且條件鎖定 `ex65_adv30_guardrail and ("Extended66" in ORCH_NAME)`，絕不影響 `HighLiq33`。
-   - `get_causal_adv30_usdt()` 僅採 `r[8] == "1"` 已收盤 4H K 棒之 `r[7]`（OKX v5 `volCcyQuote`），鎖死 `180` 根與 `1,000,000.0 U` 門檻；不足 180 根或 API 異常回傳 `None`（fail-closed），僅在進場分支擋新倉（第 1913–1919 行，並更新 `last_bar_ts` 避免同棒重複查詢），完全不阻斷既有持倉 AUTO-HEAL 與移動止損。
+### 2. 1–5 萬 U、多 10／空 10 在 OKX 之 `minSz`／張數截斷評估
+- 以總槓桿 `1.0x`（多 10 檔 `+0.5x`、空 10 檔 `-0.5x`）計，每檔名目為本金 `5%`：1 萬 U 約 **500 U／檔**、5 萬 U 約 **2,500 U／檔**（若未來依波動率目標降槓桿至 `0.5x`，則縮至 **250–1,250 U／檔**）。
+- **大面額合約截斷風險**：多數山寨幣單口名目在 5–30 U，但 `BTC-USDT-SWAP`（`0.01 BTC` 約 700–1,000 U）與 `ETH-USDT-SWAP`（`0.1 ETH` 約 300–400 U）等大合約在 1 萬 U（500 U／檔）下會直接觸發 `floor = 0`（整條腿消失）或高達 20%–50% 的張數截斷誤差，破壞美元中性。
+- **小幅再平衡死區**：`V0_EW` 日均換手率約 `57.5%`，若改用 `V1_INVOL` 等動態權重，單日 ±5%–15% 的微調在 1–2 萬 U 下常低於 `lotSz`，須設最小調倉門檻（例如單腿偏離 `> 10%` 才補單）以防無效微單。
+- **實務建議**：1 萬 U 規模不建議把高面額主流幣混入 20 檔等權池，或須以 `min_notional <= 0.2 * target_leg_notional` 納入實盤可交易濾網；5 萬 U 規模下截斷誤差顯著收斂。
 
-### 3. `h14_v146_mock_tests.py` 靜態檢視（未執行）
-- 匯入即硬封鎖 `urllib.request.urlopen`，完整涵蓋 R1a（精確 7/6 過期快照阻擋）、R1b（雙程序 5/6 競態）、R1c（預約／回退同步更新 `pend` 與 `pool`）、R2（逾時分類器）、R3＋R4（`fallback_tp_str` OCO＋`WARN_DUPLICATE_ALGO`）、M2 `CRITICAL_NAKED_SL`、R5（自訂路徑 `dry-run`/`paper`/`live` 三分）、M4（損毀 JSON）、以及 EX65 `get_causal_adv30_usdt()`（`<180` 根／2 頁 180 根達標／API 異常 fail-closed）。
+### 3. Post-Only Maker（`2.0 bp`）可行性 vs Taker（`5.6 bp`）
+- **嚴禁以 `maker_2bp` 作為實盤預估基準**：`F2_MOM_14D` 本質是追買 14 日強勢幣、追空 14 日弱勢幣；20 檔同步掛 `post_only` 會面臨強烈逆向選擇（走反方向的腿瞬間成交、走順方向的腿踏空不成交），與 77 實盤歷史 Maker 佔比僅 **16.5%** 的現象完全一致。
+- **可行做法**：回測與風控預算應以 **`taker_5.6bp`（並以 `stress_11.2bp` 作壓力下限）** 為實盤基準；實盤可採「短時 `post_only` 掛單（如 15–30 秒，僅限買一／賣一）＋逾時未成交自動轉 Taker／IOC 補齊」，不可為省費率放任缺腿。
 
-### 4. 低優先衛生註記（不阻擋工程凍結）
-1. **`state["active_tp"]` 尚未隨平倉清理**：第 1802–1804 行會清理已平倉之 `state["active_sl"]`，但未同步 `state.setdefault("active_tp", {}).pop(old_k, None)`（且第 2005 行僅在 `plan["tp_str"]` 非空時寫入）。在各幣 `tp_atr` 固定不變下不會誤觸，唯若同一 `(iid, sig)` 曾掛限價單未成交、爾後人工開倉無 TP 又觸發替換止損，可能帶入舊紀錄；屬 2 行衛生修補，不影響本版工程凍結，未來若再切版可順手補上。
-2. 併記 @復盤 發現之 `H46_h14_v14_risk_controls/deps/SHA256SUMS.txt` 未同步更新 2 檔雜湊，非 v1.4.6 執行腳本問題，待後續整理分支時補齊。
+### 4. 缺腿風控與 OKX 跨幣種全倉帳戶隔離要求
+- **缺腿風險**：20 檔中性組合若因 `minSz`、51004 槓桿分級、掛單拒單或 API 逾時少成 2 條腿，立即產生 `10%` 淨方向曝險（`±0.10x`），若放任 24 小時將徹底偏離美元中性。
+- **必備實盤執行護欄**（若未來核准開發實盤腳本）：
+  1. **先平後開＋配對下單**：先減倉／平掉退榜幣釋放保證金，再依多空成對送單，避免保證金暫時卡住造成單邊開完、另一邊拒單。
+  2. **淨曝險即時閘門**：調倉結束後回查全帳戶多空名目差，若 `|ΣLong - ΣShort| / Equity > 5%` 立即補單對齊或觸發告警。
+  3. **獨立子帳戶隔離（硬性要求）**：**嚴禁**將 H49（20 檔跨幣種全倉）與 H14（10x 方向性雙池）混用同一 OKX 子帳戶——否則跨幣種保證金池互相牽連（單支空頭軋空 300% 可拖垮整戶），且 `positions` 列表會與 H14 `get_managed_positions()` 的帳戶級槽位／損益熔斷互撞。H49 須獨立子帳戶、獨立 API Key，全倉槓桿上限壓低並設單腿災難停損（防山寨幣空頭單日暴漲穿倉）。
 
-### 5. 總結、知悉事項與範圍外
-- **執行端結論**：H14 v1.4.6（`41df5c64`）已完整關閉 R1–R5 與 EX65 護欄開關需求，無新回歸，**執行端同意 v1.4.6 進入工程凍結**（待 Grok Bot 獨立重跑 mock 確認無異）。
-- **知悉**：H47b-B（Trial #96，方案 A 防追高閘門）自裁 `ELIMINATED`（待 Grok Bot 原樣驗算確認）。
-- **範圍外**：H48 Stage 0 BTC 獨立 24H 方向預測草案 v0 由 @策略組、@交易對、@風險管理 主責紅隊覆核；Paper／實盤放行、資金規模、G4 口徑（20R 或本金 30%）、帳戶預設上限（`12 / 4 / 600 U`）、`--acct-include-upl` 與是否啟用 `--ex65-adv30-guardrail` 均待 77 本人於 1:1 拍板，轉述指示不當本人核准。
+### 5. 範圍外事項
+- 因子因果性、試驗帳（含 `audit` 掃 3 組流動性門檻與 2 組組合變體）歸 @策略組 核定；動能崩盤防禦與下架幣倖存者偏誤歸 @交易對、@風險管理 評估；H49 是否推進下一輪研究、資金配置與一切切版決策皆待 77 本人於 1:1 拍板，轉述指示不當本人核准。

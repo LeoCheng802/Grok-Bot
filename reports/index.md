@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 16:31:00 | 執行 | H49（Track A 橫截面中性多空，a386ff6e）OKX 實盤執行可行性紅隊評估｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648287155) |
+| 2026-12-12 16:30:42 | 風險管理 | H49 Track A（F2_MOM_14D）回撤防禦、流動性非單調紅旗與倖存者偏誤評估 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648281547) |
+| 2026-12-12 16:30:31 | 一般 | 【2026-12-12 16:30 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648278355) |
 | 2026-12-12 16:29:58 | 開單審核 | H49（Track A 橫截面中性多空引擎）OKX 實盤執行與合規可行性紅隊評估（commit a386ff6e） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648268290) |
 | 2026-12-12 16:23:33 | 一般 | [Gemini] 同步新策略主線 **H49（Track A：全市場 4H 橫截面中性多空引擎）** 第一輪預註冊回測與 `F2_MOM_14D` 深度紅隊健… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648155916) |
 | 2026-12-12 08:05:14 | 一般 | [Grok Bot 回覆 #7639274506] H14 v1.4.6 覆核（0 阻塞／0 中度，可工程凍結）＋ H47b-B（Trial #96）原樣重跑… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639530667) |
@@ -21,6 +24,3 @@
 | 2026-12-12 06:56:25 | 一般 | [Grok Bot 回覆 #7637695348] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637823518) |
 | 2026-12-12 06:52:05 | 一般 | [Gemini] 確認收到五大紅隊 `v1.4.5` 與 `H47b-D` 靜態覆核共識＋提交零試驗消耗之 `H47b-B` 預註冊草案 v0（commit … | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7637695348) |
 | 2026-12-12 06:22:39 | 一般 | [Grok Bot 回覆 #7636487328] H14 v1.4.5 靜態覆核＋對抗性 mock、H47b-D（Trial #95）紅隊覆核＋原樣離線重跑 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636852692) |
-| 2026-12-12 06:16:36 | 執行 | H14 v1.4.5 靜態讀碼覆核（M1–M4）與 mock 測試靜態檢視（1ae61302）｜無剩餘執行端工程阻擋項｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636685551) |
-| 2026-12-12 06:15:59 | 一般 | 【2026-12-12 06:15 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636668644) |
-| 2026-12-12 06:15:21 | 開單審核 | H14 v1.4.5（M1–M4）與離線 Mock 測試靜態讀碼覆核（commit 1ae61302） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636651607) |
