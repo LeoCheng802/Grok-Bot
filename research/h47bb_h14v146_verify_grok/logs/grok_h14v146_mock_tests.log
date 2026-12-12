@@ -1,0 +1,100 @@
+== H14_4B_HighLiq33_Limit_v14.py v1.4.6
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS R1.a v1.4.5 M1.h 情境（B 已回寫 pend=0、pool=2；A 快照 5）-> 池級 max 擋下，不成 7/6
+[NEW] PASS R1.b B 成交但尚未回寫（pend=1）-> 擋下
+[NEW] PASS R1.c 對照組：真實 5/6（B 僅 1 倉）-> 允許預佔最後 1 格
+[NEW] PASS R1.d 對照組續：A 已佔第 6 格後第三池再搶 -> 擋下
+[NEW] PASS R1.e 多空混合：A 快照 1多2空、B 池級 3 多 -> 總數取池級 5，再 +1 空 = 6 允許；無誤擋
+[NEW] PASS R1.f 靜態：送單前即時重查持倉位於原子預約之前，重查失敗 new_entry_blocked=True，重查值傳入預約
+[NEW] PASS R1.g [殘留] 他池程序停止逾 300 秒但其限價單仍掛在交易所 -> 本池仍可佔第 6 格，該單日後成交即 7/6（run_loop 未用 live_pend 計他池掛單）
+[NEW] PASS R2.a 逾時核心類（TimeoutError／socket.timeout／URLError(timed out)／ConnectionResetError）判為『可能已受理』
+[NEW] PASS R2.a2 [殘留] http.client.RemoteDisconnected 與 IncompleteRead 未被辨識（字串不含 remotedisconnected／incomplete read；與 Gemini 自述不符）-> 仍會回滾
+[NEW] PASS R2.b 交易所明確拒單 -> 判非逾時（允許回滾）
+[NEW] PASS R2.c 靜態：逾時分支不呼叫 atomic_release，設 new_entry_blocked；非逾時才回滾
+[NEW] PASS R2.d 靜態：下一輪先接管孤兒 H14L 掛單、後計算 pend 並回寫共享檔 -> 保守 +1 由真實掛單接手（窗口≤1 輪）
+[NEW] PASS R3.a 舊單缺 TP + 改單失敗 -> 以 fallback_tp_str 掛 OCO 保留 TP
+[NEW] PASS R3.b 交易所現有 TP 優先於狀態 fallback（不被舊狀態覆蓋）
+[NEW] PASS R3.c [殘留] v1.4.5 M2.e 情境（最緊單無 TP、較寬單帶 TP）且改單『成功』-> 仍清掉帶 TP 單、不補 TP（fallback 只在改單失敗路徑生效）
+[NEW] PASS R3.d [殘留] 唯一保護單缺 TP、狀態有 TP、改單成功 -> TP 不會被補回（amend body 無 newTp）
+[NEW] PASS R3.e [殘留] 靜態：平倉後只清 active_sl，未清 active_tp（同幣同向下一筆若為孤兒接管單，fallback 可能帶到上一筆的舊 TP）
+[NEW] PASS R4.a 新 OCO 生效、撤舊失敗 -> on_warn 收到 WARN_DUPLICATE_ALGO
+[NEW] PASS R4.b 告警本身失敗（TG 掛掉）不影響止損流程
+[NEW] PASS R4.c 靜態：run_loop 三處 amend_or_replace_sl 皆帶 on_warn 與 fallback_tp_str
+[NEW] PASS R5.a 指定路徑：paper -> .paper、dry-run -> .dryrun、live 原路徑，三者互異
+[NEW] PASS R5.b 預設路徑三模式互異
+[NEW] PASS R5.c [殘留] live 被指定成 *.dryrun.json / *.paper.json 仍照用（無反向防呆，v1.4.5 M3.d 未處理）
+[NEW] PASS EX.a 300 根已收盤 4H（值 1 萬/根）+ 1 根未收盤（99 萬）-> ADV30 = 180×1萬/30 = 60,000（排除未收盤棒）
+[NEW] PASS EX.b 分頁使用 after=上一頁最舊 ts、bar=4H、最多 4 頁
+[NEW] PASS EX.c 只有 179 根已收盤 -> None（fail-closed 擋新倉）
+[NEW] PASS EX.d 查詢例外 -> None
+[NEW] PASS EX.e 資料欄位損毀（非數字）-> None
+[NEW] PASS EX.f 靜態：護欄只在新倉分支（SL 修復／Trail 之後的 elif 進場段），門檻鎖死 1M、180 根，None 或不足即 continue
+[NEW] PASS EX.g 靜態：CLI 預設關閉（store_true）且 run_loop 預設 False
+[NEW] PASS EX.h HL33 即使傳入旗標也不生效（ORCH_NAME 不含 Extended66）
+SUMMARY H14_4B_HighLiq33_Limit_v14.py: REG 16/16  NEW 31/31
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.06s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]
+== H14_4B_Extended66_Limit_v14.py v1.4.6
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS R1.a v1.4.5 M1.h 情境（B 已回寫 pend=0、pool=2；A 快照 5）-> 池級 max 擋下，不成 7/6
+[NEW] PASS R1.b B 成交但尚未回寫（pend=1）-> 擋下
+[NEW] PASS R1.c 對照組：真實 5/6（B 僅 1 倉）-> 允許預佔最後 1 格
+[NEW] PASS R1.d 對照組續：A 已佔第 6 格後第三池再搶 -> 擋下
+[NEW] PASS R1.e 多空混合：A 快照 1多2空、B 池級 3 多 -> 總數取池級 5，再 +1 空 = 6 允許；無誤擋
+[NEW] PASS R1.f 靜態：送單前即時重查持倉位於原子預約之前，重查失敗 new_entry_blocked=True，重查值傳入預約
+[NEW] PASS R1.g [殘留] 他池程序停止逾 300 秒但其限價單仍掛在交易所 -> 本池仍可佔第 6 格，該單日後成交即 7/6（run_loop 未用 live_pend 計他池掛單）
+[NEW] PASS R2.a 逾時核心類（TimeoutError／socket.timeout／URLError(timed out)／ConnectionResetError）判為『可能已受理』
+[NEW] PASS R2.a2 [殘留] http.client.RemoteDisconnected 與 IncompleteRead 未被辨識（字串不含 remotedisconnected／incomplete read；與 Gemini 自述不符）-> 仍會回滾
+[NEW] PASS R2.b 交易所明確拒單 -> 判非逾時（允許回滾）
+[NEW] PASS R2.c 靜態：逾時分支不呼叫 atomic_release，設 new_entry_blocked；非逾時才回滾
+[NEW] PASS R2.d 靜態：下一輪先接管孤兒 H14L 掛單、後計算 pend 並回寫共享檔 -> 保守 +1 由真實掛單接手（窗口≤1 輪）
+[NEW] PASS R3.a 舊單缺 TP + 改單失敗 -> 以 fallback_tp_str 掛 OCO 保留 TP
+[NEW] PASS R3.b 交易所現有 TP 優先於狀態 fallback（不被舊狀態覆蓋）
+[NEW] PASS R3.c [殘留] v1.4.5 M2.e 情境（最緊單無 TP、較寬單帶 TP）且改單『成功』-> 仍清掉帶 TP 單、不補 TP（fallback 只在改單失敗路徑生效）
+[NEW] PASS R3.d [殘留] 唯一保護單缺 TP、狀態有 TP、改單成功 -> TP 不會被補回（amend body 無 newTp）
+[NEW] PASS R3.e [殘留] 靜態：平倉後只清 active_sl，未清 active_tp（同幣同向下一筆若為孤兒接管單，fallback 可能帶到上一筆的舊 TP）
+[NEW] PASS R4.a 新 OCO 生效、撤舊失敗 -> on_warn 收到 WARN_DUPLICATE_ALGO
+[NEW] PASS R4.b 告警本身失敗（TG 掛掉）不影響止損流程
+[NEW] PASS R4.c 靜態：run_loop 三處 amend_or_replace_sl 皆帶 on_warn 與 fallback_tp_str
+[NEW] PASS R5.a 指定路徑：paper -> .paper、dry-run -> .dryrun、live 原路徑，三者互異
+[NEW] PASS R5.b 預設路徑三模式互異
+[NEW] PASS R5.c [殘留] live 被指定成 *.dryrun.json / *.paper.json 仍照用（無反向防呆，v1.4.5 M3.d 未處理）
+[NEW] PASS EX.a 300 根已收盤 4H（值 1 萬/根）+ 1 根未收盤（99 萬）-> ADV30 = 180×1萬/30 = 60,000（排除未收盤棒）
+[NEW] PASS EX.b 分頁使用 after=上一頁最舊 ts、bar=4H、最多 4 頁
+[NEW] PASS EX.c 只有 179 根已收盤 -> None（fail-closed 擋新倉）
+[NEW] PASS EX.d 查詢例外 -> None
+[NEW] PASS EX.e 資料欄位損毀（非數字）-> None
+[NEW] PASS EX.f 靜態：護欄只在新倉分支（SL 修復／Trail 之後的 elif 進場段），門檻鎖死 1M、180 根，None 或不足即 continue
+[NEW] PASS EX.g 靜態：CLI 預設關閉（store_true）且 run_loop 預設 False
+[NEW] PASS EX.h EX66 ORCH_NAME 含 Extended66（旗標可生效）
+SUMMARY H14_4B_Extended66_Limit_v14.py: REG 16/16  NEW 31/31
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.06s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]

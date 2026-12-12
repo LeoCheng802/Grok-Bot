@@ -1,0 +1,15 @@
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] BTC-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=125.0）再撤舊單 OLD1: amend failed
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] WARN_DUPLICATE_ALGO BTC-USDT-SWAP (LONG) 新止損已生效，但撤銷舊單 OLD1 失敗（下輪自動清理）: cancel failed
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] BTC-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=120.0）再撤舊單 OLD2: exchange rejected
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] BTC-USDT-SWAP 先掛新單失敗，改採撤舊單 OLD2 後重掛: exchange rejected
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] [原子槽位預約失敗 FAIL-CLOSED] 無法鎖定或讀寫 /tmp/tmp9o0p_tce/bad.json，立即停止本輪開新倉: shared state JSON 缺少合法 pools 字典
+[2026-12-12 07:56:43 UTC+8] [H14-4B-HighLiq33 v1.4.6] [EX65 營運流動性護欄查詢失敗 FAIL-CLOSED] TEST-USDT-SWAP: network error
+PASS ALL v1.4.6 OFFLINE MOCK TESTS: H14_4B_HighLiq33_Limit_v14.py
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] BTC-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=125.0）再撤舊單 OLD1: amend failed
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] WARN_DUPLICATE_ALGO BTC-USDT-SWAP (LONG) 新止損已生效，但撤銷舊單 OLD1 失敗（下輪自動清理）: cancel failed
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] BTC-USDT-SWAP 改單 SL 失敗，嘗試先掛新單（保留 TP=120.0）再撤舊單 OLD2: exchange rejected
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] BTC-USDT-SWAP 先掛新單失敗，改採撤舊單 OLD2 後重掛: exchange rejected
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] [原子槽位預約失敗 FAIL-CLOSED] 無法鎖定或讀寫 /tmp/tmp9fgzhsdh/bad.json，立即停止本輪開新倉: shared state JSON 缺少合法 pools 字典
+[2026-12-12 07:56:43 UTC+8] [H14-4B-Extended66 v1.4.6] [EX65 營運流動性護欄查詢失敗 FAIL-CLOSED] TEST-USDT-SWAP: network error
+PASS ALL v1.4.6 OFFLINE MOCK TESTS: H14_4B_Extended66_Limit_v14.py
+ALL H14 v1.4.6 MOCK TESTS PASSED (ZERO NETWORK CALLS).

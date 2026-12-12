@@ -1,0 +1,34 @@
+[H47b-B] Loading 98 coins (H47a real OKX specs), architectures, and causal ATR14_prev...
+Prepared 98 coins across 34212 synchronized 1H bars (2023-01-01 ~ 2026-11-26).
+
+=== H47b-B (TRIAL #96) ANTI-CHASE DIRECTIONAL BODY > 2.0*ATR14_PREV RESULTS ===
+  2x_5bp  IS_2023_2024   | BASE:  770tr +24287.5U PF 1.386 MDD 3830.9U(25.5R) R/M  6.34 LongDD 141.0d | GATED(-21.1%):  731tr +22188.2U PF 1.368 MDD 4041.7U(26.9R) R/M  5.49 LongDD 229.9d
+  2x_5bp  OOS_2025_2026  | BASE:  689tr +17876.1U PF 1.320 MDD 4326.8U(28.9R) R/M  4.13 LongDD 113.0d | GATED(-13.4%):  732tr +14265.5U PF 1.237 MDD 3712.0U(24.8R) R/M  3.84 LongDD 111.2d
+  2x_5bp  FULL_2023_2026 | BASE: 1455tr +41711.7U PF 1.352 MDD 4326.8U(28.9R) R/M  9.64 LongDD 141.0d | GATED(-17.4%): 1464tr +36761.6U PF 1.305 MDD 4041.7U(26.9R) R/M  9.10 LongDD 229.9d
+  1x_5bp  IS_2023_2024   | BASE:  769tr +28143.0U PF 1.450 MDD 3704.1U(24.7R) R/M  7.60 LongDD 135.2d | GATED(-21.1%):  731tr +25601.2U PF 1.426 MDD 3925.3U(26.2R) R/M  6.52 LongDD 225.5d
+  1x_5bp  OOS_2025_2026  | BASE:  689tr +21378.3U PF 1.384 MDD 4192.3U(27.9R) R/M  5.10 LongDD  61.6d | GATED(-13.4%):  732tr +17992.7U PF 1.300 MDD 3408.3U(22.7R) R/M  5.28 LongDD 107.5d
+  1x_5bp  FULL_2023_2026 | BASE: 1454tr +49031.8U PF 1.417 MDD 4192.3U(27.9R) R/M 11.70 LongDD 135.2d | GATED(-17.4%): 1464tr +43908.9U PF 1.366 MDD 3925.3U(26.2R) R/M 11.19 LongDD 225.5d
+  2x_20bp IS_2023_2024   | BASE:  750tr +14805.8U PF 1.230 MDD 4731.2U(31.5R) R/M  3.13 LongDD 179.8d | GATED(-21.6%):  709tr +14223.8U PF 1.233 MDD 4474.0U(29.8R) R/M  3.18 LongDD 232.1d
+  2x_20bp OOS_2025_2026  | BASE:  670tr +16553.0U PF 1.298 MDD 3764.9U(25.1R) R/M  4.40 LongDD 116.6d | GATED(-12.5%):  691tr +13314.9U PF 1.231 MDD 3754.3U(25.0R) R/M  3.55 LongDD  95.7d
+  2x_20bp FULL_2023_2026 | BASE: 1416tr +30906.8U PF 1.259 MDD 4731.2U(31.5R) R/M  6.53 LongDD 241.9d | GATED(-17.2%): 1401tr +27579.0U PF 1.233 MDD 4474.0U(29.8R) R/M  6.16 LongDD 239.0d
+
+PER-ARCHITECTURE VETO BREAKDOWN (FULL 2x 5bp):
+  Donchian_Trail      : eligible= 581 | vetoed=223 (38.38%)
+  EMA_Cross_Trail     : eligible=1376 | vetoed=131 ( 9.52%)
+  RSI_Trend_Pullback  : eligible=  92 | vetoed=  2 ( 2.17%)
+
+STRATIFIED DIAGNOSTICS (2x 5bp, OOS_2025_2026):
+  HL33           : BASE  312tr +10210.9U MDD 2507.6U R/M  4.07 | GATED  308tr  +9061.6U MDD 1968.9U R/M  4.60
+  EX65           : BASE  377tr  +7665.2U MDD 3868.7U R/M  1.98 | GATED  424tr  +5203.9U MDD 3164.3U R/M  1.64
+  EX65_ADV30>=1M : BASE  350tr +11919.6U MDD 1830.5U R/M  6.51 | GATED  397tr  +8469.3U MDD 2305.3U R/M  3.67
+
+RC-100 MATCHED-RATE RANDOM VETO CONTROL (PRIMARY COMBINED 2x 5bp):
+  OOS_2025_2026  (p=13.45%): Net beat 6.0% | MDD beat 45.0% | Ret/MDD beat 11.0% (RC med Net +18105.2U, MDD 3619.0U, R/M 5.03)
+  FULL_2023_2026 (p=17.37%): Net beat 43.0% | MDD beat 67.0% | Ret/MDD beat 56.0% (RC med Net +37549.6U, MDD 4189.0U, R/M 8.75)
+
+VERDICT: {'veto_rate_of_eligible_pct': 17.37, 'veto_count_vs_base_trades_pct': 24.47, 'G0_power_floor_ge_2pct': True, 'G1_is_improve': False, 'G1_oos_improve': False, 'G1_full_net_ge_90pct': False, 'G1_pass': False, 'G2_rc100_full_and_oos_ge_95pct': False, 'G3_cost_stress_1x_2x_20bp_oos_mdd_and_rm': False, 'status': 'ELIMINATED'} (elapsed 124.6s)
+
+real	2m5.329s
+user	2m2.999s
+sys	0m2.328s
+rc=0

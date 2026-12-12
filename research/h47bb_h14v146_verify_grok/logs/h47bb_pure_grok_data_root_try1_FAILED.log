@@ -1,0 +1,17 @@
+[H47b-B] Loading 98 coins (H47a real OKX specs), architectures, and causal ATR14_prev...
+Traceback (most recent call last):
+  File "<WORK>/runcopy_pure/h38_h46_h14_v14/H47bB_anti_chase_gate/h47bb_anti_chase_gate.py", line 804, in <module>
+    main()
+    ~~~~^^
+  File "<WORK>/runcopy_pure/h38_h46_h14_v14/H47bB_anti_chase_gate/h47bb_anti_chase_gate.py", line 603, in main
+    coins, master_ts = sim.prepare_98_coins()
+                       ~~~~~~~~~~~~~~~~~~~~^^
+  File "<WORK>/runcopy_pure/h38_h46_h14_v14/H46_h14_v14_risk_controls/deps/run_h14_98coins_bar_by_bar_sim.py", line 84, in prepare_98_coins
+    vol_maps = load_rolling_30d_daily_vol_map()
+  File "<WORK>/runcopy_pure/h38_h46_h14_v14/H46_h14_v14_risk_controls/deps/run_h14_98coins_bar_by_bar_sim.py", line 57, in load_rolling_30d_daily_vol_map
+    conn = sqlite3.connect(f"file:{VOL_DB}?mode=ro", uri=True)
+sqlite3.OperationalError: unable to open database file
+
+real	0m0.258s
+user	0m0.918s
+sys	0m0.061s

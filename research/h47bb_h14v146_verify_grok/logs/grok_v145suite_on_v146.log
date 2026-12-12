@@ -1,0 +1,88 @@
+== H14_4B_HighLiq33_Limit_v14.py
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS M1.a v1.4.4 N5 交錯情境重放：A 預佔成功、B 被攔、帳戶 6/6 不超額
+[NEW] PASS M1.b 8 程序同時搶 5/6 最後 1 格 × 20 回合：每回合恰 1 勝、0 IO 失敗
+[NEW] PASS M1.c 下單失敗回滾 pend-1，重複回滾不變負數
+[NEW] PASS M1.d 回滾後他池可取得該格
+[NEW] PASS M1.e 共享檔損毀時回滾回傳 False（呼叫端設 new_entry_blocked）
+[NEW] PASS M1.f crash 殘留預佔：300 秒內他池保守攔截，逾 300 秒自動失效（無逐筆 pending_reservations TTL，為池級 ts_ms）
+[NEW] PASS M1.g [與 Gemini 自述不符] 原碼無 pending_reservations 結構，預佔為池級 pend_long/pend_short 計數
+[NEW] PASS M1.h [殘留] 持倉快照過期 TOCTOU：真實 6/6 時 A 仍以舊快照 5 預佔成功 -> 7/6
+[NEW] PASS M1.i [殘留] 送單逾時但實際成交：回滾後他池取得同格 -> 真實 7/6（下一輪接管孤兒單前）
+[NEW] PASS M1.j [殘留] 他池同日熔斷但 ts 逾 300 秒 -> 預佔不繼承其熔斷（與 v1.4.4 sync 一致，屬既有設計）
+[NEW] PASS M1.k 他池同日 acct_day_pnl <= -acct_daily_halt_u -> 預佔攔截 other_pool_halted
+[NEW] PASS M2.a (hedge) 改單失敗 -> 先掛 OCO(保留 TP 原字串, tpOrdPx/slOrdPx=-1, posSide) 再撤舊單
+[NEW] PASS M2.a (net) 改單失敗 -> 先掛 OCO(保留 TP 原字串, tpOrdPx/slOrdPx=-1, reduceOnly) 再撤舊單
+[NEW] PASS M2.b 先掛失敗 -> 撤舊後重掛仍為 OCO 並保留 TP
+[NEW] PASS M2.c 原單無 TP -> 退回 conditional、不帶 tp 欄位
+[NEW] PASS M2.d [殘留] 新 OCO 已掛但撤舊失敗 -> 兩張保護單共存至下次改單清理（已記 log，無 TG 告警）
+[NEW] PASS M2.e [殘留] 最緊單無 TP、較寬單帶 TP 時：清理較寬單後改單成功路徑不補 TP -> TP 遺失（僅舊版或人工留下的狀態會觸發）
+[NEW] PASS M3.a 預設路徑三模式互異（live/.paper/.dryrun）
+[NEW] PASS M3.b 指定 --shared-state-file 時 dry-run 仍強制 .dryrun
+[NEW] FAIL M3.c [殘留] 指定 --shared-state-file 時 paper 與 live 同一檔（未加 .paper） | /tmp/x/s.paper.json
+[NEW] PASS M3.d [殘留] live 若被指定成 *.dryrun.json 也照用（無反向防呆）
+[NEW] PASS M4.a 靜態：下單後回寫 wb_ok=False -> new_entry_blocked=True
+[NEW] FAIL M4.b 靜態：預佔 io_ok=False 與回滾失敗 -> new_entry_blocked=True
+[NEW] PASS M4.c 靜態：new_entry_blocked 每輪依 halted/pend_q_ok/shared_blocked 重算 -> 共享檔恢復即自動解除；損毀檔持續 fail-closed 需人工刪檔
+[NEW] PASS M4.d 行為：共享目錄不可寫 -> sync 回傳 ok=False 並記 FAIL-CLOSED log（非靜默）
+SUMMARY H14_4B_HighLiq33_Limit_v14.py: REG 16/16  NEW 23/25
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.05s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]
+== H14_4B_Extended66_Limit_v14.py
+[REG] PASS T1 positions-history 0 筆 -> (0.0, 0.0)
+[REG] PASS T2 今日剛好 100 筆 + 次頁空 -> (-100, -100)
+[REG] PASS T3 今日 200 筆整倍數 -> (-400, -400)
+[REG] PASS T4 positions-history API 錯誤 -> (None, None) fail-closed
+[REG] PASS T5 缺 uTime -> (None, None)
+[REG] PASS T6 超過 500 筆仍未達今日起點 -> (None, None)
+[REG] PASS T7 posId 去重 -> (-7, -7)
+[REG] PASS T8 orders-algo-pending 失敗 -> query_ok=False
+[REG] PASS T9 orders-pending 滿頁缺 ordId -> query_ok=False
+[REG] PASS T10a fmt_step(10.0, 1) == '10'
+[REG] PASS T10b fmt_step(1e-05, 1e-05) == '0.00001'
+[REG] PASS T10c fmt_step(0.30000000000000004, 0.1) == '0.3'
+[REG] PASS T11a LONG 最緊=最高 SL (L2)
+[REG] PASS T11b SHORT 最緊=最低 SL (S2)
+[REG] PASS T12 amend 失敗 -> order-algo 先於 cancel-algos
+[REG] PASS T12b [缺口] 退回路徑撤掉 OCO 後新單只有 SL、無 TP（TP 遺失）
+[NEW] PASS M1.a v1.4.4 N5 交錯情境重放：A 預佔成功、B 被攔、帳戶 6/6 不超額
+[NEW] PASS M1.b 8 程序同時搶 5/6 最後 1 格 × 20 回合：每回合恰 1 勝、0 IO 失敗
+[NEW] PASS M1.c 下單失敗回滾 pend-1，重複回滾不變負數
+[NEW] PASS M1.d 回滾後他池可取得該格
+[NEW] PASS M1.e 共享檔損毀時回滾回傳 False（呼叫端設 new_entry_blocked）
+[NEW] PASS M1.f crash 殘留預佔：300 秒內他池保守攔截，逾 300 秒自動失效（無逐筆 pending_reservations TTL，為池級 ts_ms）
+[NEW] PASS M1.g [與 Gemini 自述不符] 原碼無 pending_reservations 結構，預佔為池級 pend_long/pend_short 計數
+[NEW] PASS M1.h [殘留] 持倉快照過期 TOCTOU：真實 6/6 時 A 仍以舊快照 5 預佔成功 -> 7/6
+[NEW] PASS M1.i [殘留] 送單逾時但實際成交：回滾後他池取得同格 -> 真實 7/6（下一輪接管孤兒單前）
+[NEW] PASS M1.j [殘留] 他池同日熔斷但 ts 逾 300 秒 -> 預佔不繼承其熔斷（與 v1.4.4 sync 一致，屬既有設計）
+[NEW] PASS M1.k 他池同日 acct_day_pnl <= -acct_daily_halt_u -> 預佔攔截 other_pool_halted
+[NEW] PASS M2.a (hedge) 改單失敗 -> 先掛 OCO(保留 TP 原字串, tpOrdPx/slOrdPx=-1, posSide) 再撤舊單
+[NEW] PASS M2.a (net) 改單失敗 -> 先掛 OCO(保留 TP 原字串, tpOrdPx/slOrdPx=-1, reduceOnly) 再撤舊單
+[NEW] PASS M2.b 先掛失敗 -> 撤舊後重掛仍為 OCO 並保留 TP
+[NEW] PASS M2.c 原單無 TP -> 退回 conditional、不帶 tp 欄位
+[NEW] PASS M2.d [殘留] 新 OCO 已掛但撤舊失敗 -> 兩張保護單共存至下次改單清理（已記 log，無 TG 告警）
+[NEW] PASS M2.e [殘留] 最緊單無 TP、較寬單帶 TP 時：清理較寬單後改單成功路徑不補 TP -> TP 遺失（僅舊版或人工留下的狀態會觸發）
+[NEW] PASS M3.a 預設路徑三模式互異（live/.paper/.dryrun）
+[NEW] PASS M3.b 指定 --shared-state-file 時 dry-run 仍強制 .dryrun
+[NEW] FAIL M3.c [殘留] 指定 --shared-state-file 時 paper 與 live 同一檔（未加 .paper） | /tmp/x/s.paper.json
+[NEW] PASS M3.d [殘留] live 若被指定成 *.dryrun.json 也照用（無反向防呆）
+[NEW] PASS M4.a 靜態：下單後回寫 wb_ok=False -> new_entry_blocked=True
+[NEW] FAIL M4.b 靜態：預佔 io_ok=False 與回滾失敗 -> new_entry_blocked=True
+[NEW] PASS M4.c 靜態：new_entry_blocked 每輪依 halted/pend_q_ok/shared_blocked 重算 -> 共享檔恢復即自動解除；損毀檔持續 fail-closed 需人工刪檔
+[NEW] PASS M4.d 行為：共享目錄不可寫 -> sync 回傳 ok=False 並記 FAIL-CLOSED log（非靜默）
+SUMMARY H14_4B_Extended66_Limit_v14.py: REG 16/16  NEW 23/25
+CONCURRENCY [('T13 並發 2 程序×200 次鎖寫：無失敗、JSON 合法、兩池皆在', True, 'fail=0 0.06s'), ('T14 共享檔損毀 -> fail-closed (ok=False)', True, ''), ('T14b [缺口] 損毀後下一輪仍 fail-closed（無自動復原，需人工刪檔）', True, ''), ('T15 [揭露] 他池 >300s 未更新即自匯總剔除（其未成交掛單不再計入總槽位）', True, '')]

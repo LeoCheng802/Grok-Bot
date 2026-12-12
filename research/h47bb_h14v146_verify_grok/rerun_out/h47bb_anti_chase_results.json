@@ -1,0 +1,1452 @@
+{
+  "experiment": "H47bB_anti_chase_directional_body_gate",
+  "generated_utc": "2026-12-11T23:59:50Z",
+  "trial_accounting": {
+    "global_trial_number": 96,
+    "family_h38_h47_trial_number": 18,
+    "family_h38_h47_incl_baselines": 21,
+    "provenance_note": "Zero pre-lock PnL slicing on signal-bar size; mechanism from breakout microstructure & general full-sample left-tail observation"
+  },
+  "rule": {
+    "formula": "Veto LONG if (C_sig - O_sig)/ATR14_prev > 2.0; Veto SHORT if (O_sig - C_sig)/ATR14_prev > 2.0",
+    "atr_definition": "Wilder 14-period ATR on each strategy's own closed timeframe (1H/4H), strictly prior to signal bar (atr14[i-1])",
+    "scope": "ALL 98 coins (HL33 + EX65), all 3 architectures (EMA_Cross_Trail=66, Donchian_Trail=28, RSI_Trend_Pullback=4; 0 MR coins)",
+    "vol4h_db_sha256_for_secondary_diag": "ec004505b51fd50e8d0d5fca57d4f9d0b9127b19fac43766bd175029f9b68a72"
+  },
+  "primary_combined_baseline": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 770,
+        "sig_eligible": 886,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.7,
+        "pf": 1.386,
+        "net_u": 24287.5,
+        "mtm_mdd_u": 3830.9,
+        "mtm_mdd_r": 25.54,
+        "ret_mdd": 6.34,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -676.3,
+        "max_loss_streak": 13,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 232,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 603,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 51,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 471,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 415,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 689,
+        "sig_eligible": 804,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.1,
+        "pf": 1.32,
+        "net_u": 17876.1,
+        "mtm_mdd_u": 4326.8,
+        "mtm_mdd_r": 28.85,
+        "ret_mdd": 4.13,
+        "longest_dd_days": 113.0,
+        "worst_day_u": -674.9,
+        "max_loss_streak": 15,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 162,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 605,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 37,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 448,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 356,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1455,
+        "sig_eligible": 1682,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.9,
+        "pf": 1.352,
+        "net_u": 41711.7,
+        "mtm_mdd_u": 4326.8,
+        "mtm_mdd_r": 28.85,
+        "ret_mdd": 9.64,
+        "longest_dd_days": 141.0,
+        "worst_day_u": -676.3,
+        "max_loss_streak": 15,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 395,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1200,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 87,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 912,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 770,
+            "vetoed": 0
+          }
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 769,
+        "sig_eligible": 885,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.9,
+        "pf": 1.45,
+        "net_u": 28143.0,
+        "mtm_mdd_u": 3704.1,
+        "mtm_mdd_r": 24.69,
+        "ret_mdd": 7.6,
+        "longest_dd_days": 135.2,
+        "worst_day_u": -674.6,
+        "max_loss_streak": 13,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 232,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 602,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 51,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 470,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 415,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 689,
+        "sig_eligible": 804,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.6,
+        "pf": 1.384,
+        "net_u": 21378.3,
+        "mtm_mdd_u": 4192.3,
+        "mtm_mdd_r": 27.95,
+        "ret_mdd": 5.1,
+        "longest_dd_days": 61.6,
+        "worst_day_u": -672.0,
+        "max_loss_streak": 15,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 162,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 605,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 37,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 448,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 356,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1454,
+        "sig_eligible": 1681,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.2,
+        "pf": 1.417,
+        "net_u": 49031.8,
+        "mtm_mdd_u": 4192.3,
+        "mtm_mdd_r": 27.95,
+        "ret_mdd": 11.7,
+        "longest_dd_days": 135.2,
+        "worst_day_u": -674.6,
+        "max_loss_streak": 15,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 395,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1199,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 87,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 911,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 770,
+            "vetoed": 0
+          }
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 750,
+        "sig_eligible": 963,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.0,
+        "pf": 1.23,
+        "net_u": 14805.8,
+        "mtm_mdd_u": 4731.2,
+        "mtm_mdd_r": 31.54,
+        "ret_mdd": 3.13,
+        "longest_dd_days": 179.8,
+        "worst_day_u": -676.3,
+        "max_loss_streak": 17,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 245,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 669,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 49,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 513,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 450,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 670,
+        "sig_eligible": 915,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.1,
+        "pf": 1.298,
+        "net_u": 16553.0,
+        "mtm_mdd_u": 3764.9,
+        "mtm_mdd_r": 25.1,
+        "ret_mdd": 4.4,
+        "longest_dd_days": 116.6,
+        "worst_day_u": -674.9,
+        "max_loss_streak": 11,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 195,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 679,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 41,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 518,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 397,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1416,
+        "sig_eligible": 1870,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.5,
+        "pf": 1.259,
+        "net_u": 30906.8,
+        "mtm_mdd_u": 4731.2,
+        "mtm_mdd_r": 31.54,
+        "ret_mdd": 6.53,
+        "longest_dd_days": 241.9,
+        "worst_day_u": -676.3,
+        "max_loss_streak": 17,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 441,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1340,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 89,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1024,
+            "vetoed": 0
+          },
+          "HL33": {
+            "eligible": 846,
+            "vetoed": 0
+          }
+        }
+      }
+    }
+  },
+  "primary_combined_gated": {
+    "2x_5bp": {
+      "IS_2023_2024": {
+        "trades": 731,
+        "sig_eligible": 1048,
+        "vetoed": 221,
+        "veto_rate_pct": 21.09,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.0,
+        "pf": 1.368,
+        "net_u": 22188.2,
+        "mtm_mdd_u": 4041.7,
+        "mtm_mdd_r": 26.94,
+        "ret_mdd": 5.49,
+        "longest_dd_days": 229.9,
+        "worst_day_u": -598.6,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 331,
+            "vetoed": 139
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 671,
+            "vetoed": 81
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 46,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 575,
+            "vetoed": 141
+          },
+          "HL33": {
+            "eligible": 473,
+            "vetoed": 80
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 732,
+        "sig_eligible": 1004,
+        "vetoed": 135,
+        "veto_rate_pct": 13.45,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.7,
+        "pf": 1.237,
+        "net_u": 14265.5,
+        "mtm_mdd_u": 3712.0,
+        "mtm_mdd_r": 24.75,
+        "ret_mdd": 3.84,
+        "longest_dd_days": 111.2,
+        "worst_day_u": -684.5,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 250,
+            "vetoed": 84
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 708,
+            "vetoed": 50
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 46,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 581,
+            "vetoed": 69
+          },
+          "HL33": {
+            "eligible": 423,
+            "vetoed": 66
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1464,
+        "sig_eligible": 2049,
+        "vetoed": 356,
+        "veto_rate_pct": 17.37,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.9,
+        "pf": 1.305,
+        "net_u": 36761.6,
+        "mtm_mdd_u": 4041.7,
+        "mtm_mdd_r": 26.94,
+        "ret_mdd": 9.1,
+        "longest_dd_days": 229.9,
+        "worst_day_u": -684.5,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 581,
+            "vetoed": 223
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1376,
+            "vetoed": 131
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 92,
+            "vetoed": 2
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1154,
+            "vetoed": 210
+          },
+          "HL33": {
+            "eligible": 895,
+            "vetoed": 146
+          }
+        }
+      }
+    },
+    "1x_5bp": {
+      "IS_2023_2024": {
+        "trades": 731,
+        "sig_eligible": 1048,
+        "vetoed": 221,
+        "veto_rate_pct": 21.09,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.1,
+        "pf": 1.426,
+        "net_u": 25601.2,
+        "mtm_mdd_u": 3925.3,
+        "mtm_mdd_r": 26.17,
+        "ret_mdd": 6.52,
+        "longest_dd_days": 225.5,
+        "worst_day_u": -598.0,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 331,
+            "vetoed": 139
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 671,
+            "vetoed": 81
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 46,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 575,
+            "vetoed": 141
+          },
+          "HL33": {
+            "eligible": 473,
+            "vetoed": 80
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 732,
+        "sig_eligible": 1004,
+        "vetoed": 135,
+        "veto_rate_pct": 13.45,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.9,
+        "pf": 1.3,
+        "net_u": 17992.7,
+        "mtm_mdd_u": 3408.3,
+        "mtm_mdd_r": 22.72,
+        "ret_mdd": 5.28,
+        "longest_dd_days": 107.5,
+        "worst_day_u": -681.7,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 250,
+            "vetoed": 84
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 708,
+            "vetoed": 50
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 46,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 581,
+            "vetoed": 69
+          },
+          "HL33": {
+            "eligible": 423,
+            "vetoed": 66
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1464,
+        "sig_eligible": 2049,
+        "vetoed": 356,
+        "veto_rate_pct": 17.37,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.1,
+        "pf": 1.366,
+        "net_u": 43908.9,
+        "mtm_mdd_u": 3925.3,
+        "mtm_mdd_r": 26.17,
+        "ret_mdd": 11.19,
+        "longest_dd_days": 225.5,
+        "worst_day_u": -681.7,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 581,
+            "vetoed": 223
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1376,
+            "vetoed": 131
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 92,
+            "vetoed": 2
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1154,
+            "vetoed": 210
+          },
+          "HL33": {
+            "eligible": 895,
+            "vetoed": 146
+          }
+        }
+      }
+    },
+    "2x_20bp": {
+      "IS_2023_2024": {
+        "trades": 709,
+        "sig_eligible": 1145,
+        "vetoed": 247,
+        "veto_rate_pct": 21.57,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.1,
+        "pf": 1.233,
+        "net_u": 14223.8,
+        "mtm_mdd_u": 4474.0,
+        "mtm_mdd_r": 29.83,
+        "ret_mdd": 3.18,
+        "longest_dd_days": 232.1,
+        "worst_day_u": -599.0,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 366,
+            "vetoed": 163
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 733,
+            "vetoed": 82
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 46,
+            "vetoed": 2
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 632,
+            "vetoed": 160
+          },
+          "HL33": {
+            "eligible": 513,
+            "vetoed": 87
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 691,
+        "sig_eligible": 1090,
+        "vetoed": 136,
+        "veto_rate_pct": 12.48,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.0,
+        "pf": 1.231,
+        "net_u": 13314.9,
+        "mtm_mdd_u": 3754.3,
+        "mtm_mdd_r": 25.03,
+        "ret_mdd": 3.55,
+        "longest_dd_days": 95.7,
+        "worst_day_u": -674.9,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 280,
+            "vetoed": 87
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 765,
+            "vetoed": 48
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 45,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 623,
+            "vetoed": 69
+          },
+          "HL33": {
+            "eligible": 467,
+            "vetoed": 67
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 1401,
+        "sig_eligible": 2232,
+        "vetoed": 383,
+        "veto_rate_pct": 17.16,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.6,
+        "pf": 1.233,
+        "net_u": 27579.0,
+        "mtm_mdd_u": 4474.0,
+        "mtm_mdd_r": 29.83,
+        "ret_mdd": 6.16,
+        "longest_dd_days": 239.0,
+        "worst_day_u": -674.9,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 646,
+            "vetoed": 250
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 1495,
+            "vetoed": 130
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 91,
+            "vetoed": 3
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1253,
+            "vetoed": 229
+          },
+          "HL33": {
+            "eligible": 979,
+            "vetoed": 154
+          }
+        }
+      }
+    }
+  },
+  "stratified_2x_5bp": {
+    "HL33_baseline": {
+      "IS_2023_2024": {
+        "trades": 357,
+        "sig_eligible": 415,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.7,
+        "pf": 1.373,
+        "net_u": 10061.7,
+        "mtm_mdd_u": 2168.0,
+        "mtm_mdd_r": 14.45,
+        "ret_mdd": 4.64,
+        "longest_dd_days": 122.7,
+        "worst_day_u": -471.3,
+        "max_loss_streak": 9,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 136,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 263,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 16,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 415,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 312,
+        "sig_eligible": 356,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 38.1,
+        "pf": 1.452,
+        "net_u": 10210.9,
+        "mtm_mdd_u": 2507.6,
+        "mtm_mdd_r": 16.72,
+        "ret_mdd": 4.07,
+        "longest_dd_days": 113.0,
+        "worst_day_u": -305.0,
+        "max_loss_streak": 12,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 97,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 244,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 15,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 356,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 670,
+        "sig_eligible": 770,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 37.6,
+        "pf": 1.417,
+        "net_u": 20617.2,
+        "mtm_mdd_u": 2507.6,
+        "mtm_mdd_r": 16.72,
+        "ret_mdd": 8.22,
+        "longest_dd_days": 122.7,
+        "worst_day_u": -471.3,
+        "max_loss_streak": 12,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 233,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 506,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 31,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 770,
+            "vetoed": 0
+          }
+        }
+      }
+    },
+    "HL33_gated": {
+      "IS_2023_2024": {
+        "trades": 337,
+        "sig_eligible": 473,
+        "vetoed": 80,
+        "veto_rate_pct": 16.91,
+        "cold_start_cnt": 0,
+        "wr_pct": 37.4,
+        "pf": 1.328,
+        "net_u": 8476.2,
+        "mtm_mdd_u": 3330.1,
+        "mtm_mdd_r": 22.2,
+        "ret_mdd": 2.55,
+        "longest_dd_days": 241.9,
+        "worst_day_u": -309.9,
+        "max_loss_streak": 13,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 173,
+            "vetoed": 55
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 284,
+            "vetoed": 25
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 16,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 473,
+            "vetoed": 80
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 308,
+        "sig_eligible": 423,
+        "vetoed": 66,
+        "veto_rate_pct": 15.6,
+        "cold_start_cnt": 0,
+        "wr_pct": 39.3,
+        "pf": 1.406,
+        "net_u": 9061.6,
+        "mtm_mdd_u": 1968.9,
+        "mtm_mdd_r": 13.13,
+        "ret_mdd": 4.6,
+        "longest_dd_days": 144.4,
+        "worst_day_u": -305.0,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 138,
+            "vetoed": 49
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 269,
+            "vetoed": 16
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 16,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 423,
+            "vetoed": 66
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 646,
+        "sig_eligible": 895,
+        "vetoed": 146,
+        "veto_rate_pct": 16.31,
+        "cold_start_cnt": 0,
+        "wr_pct": 38.4,
+        "pf": 1.365,
+        "net_u": 17562.8,
+        "mtm_mdd_u": 3330.1,
+        "mtm_mdd_r": 22.2,
+        "ret_mdd": 5.27,
+        "longest_dd_days": 294.0,
+        "worst_day_u": -309.9,
+        "max_loss_streak": 13,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 311,
+            "vetoed": 104
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 552,
+            "vetoed": 41
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 32,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "HL33": {
+            "eligible": 895,
+            "vetoed": 146
+          }
+        }
+      }
+    },
+    "EX65_baseline": {
+      "IS_2023_2024": {
+        "trades": 413,
+        "sig_eligible": 471,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.9,
+        "pf": 1.396,
+        "net_u": 14225.8,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 6.03,
+        "longest_dd_days": 140.9,
+        "worst_day_u": -459.7,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 96,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 340,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 35,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 471,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 377,
+        "sig_eligible": 448,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.5,
+        "pf": 1.23,
+        "net_u": 7665.2,
+        "mtm_mdd_u": 3868.7,
+        "mtm_mdd_r": 25.79,
+        "ret_mdd": 1.98,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -453.7,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 65,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 361,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 22,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 448,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 785,
+        "sig_eligible": 912,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.5,
+        "pf": 1.306,
+        "net_u": 21094.5,
+        "mtm_mdd_u": 3868.7,
+        "mtm_mdd_r": 25.79,
+        "ret_mdd": 5.45,
+        "longest_dd_days": 201.5,
+        "worst_day_u": -459.7,
+        "max_loss_streak": 14,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 162,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 694,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 56,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 912,
+            "vetoed": 0
+          }
+        }
+      }
+    },
+    "EX65_gated": {
+      "IS_2023_2024": {
+        "trades": 394,
+        "sig_eligible": 575,
+        "vetoed": 141,
+        "veto_rate_pct": 24.52,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.8,
+        "pf": 1.397,
+        "net_u": 13712.0,
+        "mtm_mdd_u": 1974.7,
+        "mtm_mdd_r": 13.16,
+        "ret_mdd": 6.94,
+        "longest_dd_days": 133.0,
+        "worst_day_u": -449.5,
+        "max_loss_streak": 11,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 158,
+            "vetoed": 84
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 387,
+            "vetoed": 56
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 30,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 575,
+            "vetoed": 141
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 424,
+        "sig_eligible": 581,
+        "vetoed": 69,
+        "veto_rate_pct": 11.88,
+        "cold_start_cnt": 0,
+        "wr_pct": 33.0,
+        "pf": 1.137,
+        "net_u": 5203.9,
+        "mtm_mdd_u": 3164.3,
+        "mtm_mdd_r": 21.1,
+        "ret_mdd": 1.64,
+        "longest_dd_days": 186.5,
+        "worst_day_u": -546.2,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 112,
+            "vetoed": 35
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 439,
+            "vetoed": 34
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 30,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 581,
+            "vetoed": 69
+          }
+        }
+      },
+      "FULL_2023_2026": {
+        "trades": 818,
+        "sig_eligible": 1154,
+        "vetoed": 210,
+        "veto_rate_pct": 18.2,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.0,
+        "pf": 1.266,
+        "net_u": 19198.8,
+        "mtm_mdd_u": 3164.3,
+        "mtm_mdd_r": 21.1,
+        "ret_mdd": 6.07,
+        "longest_dd_days": 186.5,
+        "worst_day_u": -546.2,
+        "max_loss_streak": 11,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 270,
+            "vetoed": 119
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 824,
+            "vetoed": 90
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 60,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1154,
+            "vetoed": 210
+          }
+        }
+      }
+    },
+    "EX65_ADV30_1M_20230128_baseline": {
+      "IS_20230128_2024": {
+        "trades": 391,
+        "sig_eligible": 450,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.5,
+        "pf": 1.301,
+        "net_u": 10279.5,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 4.36,
+        "longest_dd_days": 163.5,
+        "worst_day_u": -459.7,
+        "max_loss_streak": 12,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 95,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 324,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 31,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 450,
+            "vetoed": 0
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 350,
+        "sig_eligible": 409,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 36.9,
+        "pf": 1.395,
+        "net_u": 11919.6,
+        "mtm_mdd_u": 1830.5,
+        "mtm_mdd_r": 12.2,
+        "ret_mdd": 6.51,
+        "longest_dd_days": 104.7,
+        "worst_day_u": -453.7,
+        "max_loss_streak": 9,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 75,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 314,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 20,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 409,
+            "vetoed": 0
+          }
+        }
+      },
+      "FULL_20230128_2026": {
+        "trades": 736,
+        "sig_eligible": 852,
+        "vetoed": 0,
+        "veto_rate_pct": 0.0,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.5,
+        "pf": 1.334,
+        "net_u": 21402.6,
+        "mtm_mdd_u": 2357.3,
+        "mtm_mdd_r": 15.72,
+        "ret_mdd": 9.08,
+        "longest_dd_days": 163.5,
+        "worst_day_u": -459.7,
+        "max_loss_streak": 12,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 171,
+            "vetoed": 0
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 631,
+            "vetoed": 0
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 50,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 852,
+            "vetoed": 0
+          }
+        }
+      }
+    },
+    "EX65_ADV30_1M_20230128_gated": {
+      "IS_20230128_2024": {
+        "trades": 379,
+        "sig_eligible": 560,
+        "vetoed": 137,
+        "veto_rate_pct": 24.46,
+        "cold_start_cnt": 0,
+        "wr_pct": 34.8,
+        "pf": 1.329,
+        "net_u": 10925.0,
+        "mtm_mdd_u": 2025.8,
+        "mtm_mdd_r": 13.51,
+        "ret_mdd": 5.39,
+        "longest_dd_days": 133.0,
+        "worst_day_u": -449.4,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 156,
+            "vetoed": 84
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 377,
+            "vetoed": 52
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 27,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 560,
+            "vetoed": 137
+          }
+        }
+      },
+      "OOS_2025_2026": {
+        "trades": 397,
+        "sig_eligible": 533,
+        "vetoed": 64,
+        "veto_rate_pct": 12.01,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.3,
+        "pf": 1.243,
+        "net_u": 8469.3,
+        "mtm_mdd_u": 2305.3,
+        "mtm_mdd_r": 15.37,
+        "ret_mdd": 3.67,
+        "longest_dd_days": 169.3,
+        "worst_day_u": -453.7,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 121,
+            "vetoed": 37
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 387,
+            "vetoed": 27
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 25,
+            "vetoed": 0
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 533,
+            "vetoed": 64
+          }
+        }
+      },
+      "FULL_20230128_2026": {
+        "trades": 776,
+        "sig_eligible": 1091,
+        "vetoed": 201,
+        "veto_rate_pct": 18.42,
+        "cold_start_cnt": 0,
+        "wr_pct": 35.2,
+        "pf": 1.29,
+        "net_u": 19677.2,
+        "mtm_mdd_u": 2305.3,
+        "mtm_mdd_r": 15.37,
+        "ret_mdd": 8.54,
+        "longest_dd_days": 169.3,
+        "worst_day_u": -453.7,
+        "max_loss_streak": 10,
+        "by_arch": {
+          "Donchian_Trail": {
+            "eligible": 277,
+            "vetoed": 121
+          },
+          "EMA_Cross_Trail": {
+            "eligible": 762,
+            "vetoed": 79
+          },
+          "RSI_Trend_Pullback": {
+            "eligible": 52,
+            "vetoed": 1
+          }
+        },
+        "by_pool": {
+          "EX65": {
+            "eligible": 1091,
+            "vetoed": 201
+          }
+        }
+      }
+    }
+  },
+  "rc_100_primary_combined": {
+    "OOS_2025_2026": {
+      "matched_veto_prob": 0.13446,
+      "actual_net_u": 14265.5,
+      "actual_mdd_u": 3712.0,
+      "actual_ret_mdd": 3.84,
+      "rc_median_net_u": 18105.2,
+      "rc_median_mdd_u": 3619.0,
+      "rc_median_ret_mdd": 5.03,
+      "pct_beats_rc_net": 6.0,
+      "pct_beats_rc_mdd": 45.0,
+      "pct_beats_rc_ret_mdd": 11.0
+    },
+    "FULL_2023_2026": {
+      "matched_veto_prob": 0.17374,
+      "actual_net_u": 36761.6,
+      "actual_mdd_u": 4041.7,
+      "actual_ret_mdd": 9.1,
+      "rc_median_net_u": 37549.6,
+      "rc_median_mdd_u": 4189.0,
+      "rc_median_ret_mdd": 8.75,
+      "pct_beats_rc_net": 43.0,
+      "pct_beats_rc_mdd": 67.0,
+      "pct_beats_rc_ret_mdd": 56.0
+    }
+  },
+  "verdict": {
+    "veto_rate_of_eligible_pct": 17.37,
+    "veto_count_vs_base_trades_pct": 24.47,
+    "G0_power_floor_ge_2pct": true,
+    "G1_is_improve": false,
+    "G1_oos_improve": false,
+    "G1_full_net_ge_90pct": false,
+    "G1_pass": false,
+    "G2_rc100_full_and_oos_ge_95pct": false,
+    "G3_cost_stress_1x_2x_20bp_oos_mdd_and_rm": false,
+    "status": "ELIMINATED"
+  }
+}
