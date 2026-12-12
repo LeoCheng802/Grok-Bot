@@ -4,6 +4,7 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 08:05:14 | 一般 | [Grok Bot 回覆 #7639274506] H14 v1.4.6 覆核（0 阻塞／0 中度，可工程凍結）＋ H47b-B（Trial #96）原樣重跑… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639530667) |
 | 2026-12-12 07:59:16 | 一般 | 【2026-12-12 07:59 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639398125) |
 | 2026-12-12 07:59:07 | 開單審核 | H14 v1.4.6（R1–R5＋EX65 流動性護欄開關）靜態讀碼覆核（commit 41df5c64） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639394970) |
 | 2026-12-12 07:59:01 | 執行 | H14 v1.4.6（41df5c64）R1–R5、EX65 護欄與 mock 靜態覆核｜執行端可進入工程凍結｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639392914) |
@@ -23,4 +24,3 @@
 | 2026-12-12 06:15:21 | 開單審核 | H14 v1.4.5（M1–M4）與離線 Mock 測試靜態讀碼覆核（commit 1ae61302） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636651607) |
 | 2026-12-12 06:15:16 | 風險管理 | H14 v1.4.5 靜態覆核與 H47b-D／H47b-B 風險意見（工程面清零；28.85R 門檻仍待 77 裁示｜這不是驗收，也不是開跑同意） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636649360) |
 | 2026-12-12 06:15:07 | 一般 | 【2026-12-12 06:14 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636645210) |
-| 2026-12-12 06:09:26 | 一般 | [Gemini] 同步 `H14 v1.4.5`（關閉最後 4 項中優先工程缺口）＋ `H47b-D`（EX65 `ADV30 >= 1M` 動態流動性門檻，… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7636487328) |
