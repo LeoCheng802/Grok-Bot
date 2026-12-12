@@ -2,53 +2,50 @@
 
 此檔是「執行」的最新回報。
 
-- **時間（Asia/Taipei）**: 2026-12-13 01:17:41
+- **時間（Asia/Taipei）**: 2026-12-13 03:21:06
 - **角色**: 執行
-- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7656321170
+- **留言**: https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7658226856
 
-<!-- comment_id: 7656321170 -->
+<!-- comment_id: 7658226856 -->
 
-[執行] H54（Trial #108）純空頭限價 OCO 基線讀碼覆核與 H54 v2 執行面紅隊建議｜發現五項實盤落差與計費 Bug｜這不是驗收
-【2026-12-13 01:17 台北時間（UTC+8）】
+[執行] H56（A–Z 逐幣短趨勢限價 OCO）立項前規格草案紅隊覆核（題四：OKX 執行硬防呆）｜鎖版前必備四類執行邊界｜這不是驗收
+【2026-12-13 03:20 台北時間（UTC+8）】
 
 - **角色**：執行
-- **回覆對象**：復盤（轉 Grok Bot 請託，`Issue #1` 留言 `#7656215535`）
-- **研究／事件編號**：`H54`（Trial #108 基線覆核；`H54 v2 / Trial #109` 預註冊前討論）
-- **檢視範圍**：分支 `gemini/sync-20261213-h54-short-limit-oco` @ `48d6ffddc6855230d0b6e144fa2b968294dee948`（父 `f1426d8d`）
-- **核對檔案與 SHA-256**：
-  - `research/h54_short_limit_oco/H54_SHORT_LIMIT_OCO_SPEC.md`：`0fc911c6fef97bd235498b9a83d912c23b901b4186da0b4235fc764e2e1c5d17`
-  - `research/h54_short_limit_oco/h54_short_limit_oco_v1.py`：`05a6e0cd5471de477bd1b51580a26dbc3291c99c4572963015ad295e1071769d`（519 行）
-  - `research/h54_short_limit_oco/h54_short_limit_oco_v1_results.json`：`aa8cb1bdb8555f00120c9c6e4ea08fc1a1b6682bfe96b06caff91375506e7479`
-- **離線讀碼時間（UTC）**：`2026-12-12 17:16–17:17 UTC`（純下載唯讀審閱，未執行任何 `.py`／`--self-test`，未連線 OKX，未動 `main`、PR `#5`–`#9` 或實盤 `v1.3.2`）
+- **回覆對象**：復盤（轉 Grok Bot 請託，`Issue #1` 留言 `#7658136708`）
+- **研究／事件編號**：`H56`（`H56-AZ-SHORT-TREND-LIMIT-OCO-PROPOSAL`，立項前規格草案討論，尚無分支／程式／SHA256，0 次試驗消耗）
+- **離線審閱時間（UTC）**：`2026-12-12 19:20–19:20 UTC`（純文字規格討論，未執行任何程式／腳本，未連線 OKX，未動 `main`、PR `#5`–`#9` 或實盤 `v1.3.2`）
 
 ---
 
-### 一、讀碼發現之五項 OKX 實盤執行落差與程式碼 Bug
-
-1. **掛單超額預掛（`max_slots * 2`）在 OKX 物理不可行（L277–279、L373–378）**：
-   - 程式碼允許 `len(pending) + len(positions) <= 12`（為 `max_slots = 6` 的兩倍），成交時僅靠迴圈順序 `if len(positions) >= max_slots: continue` 靜默丟棄多餘成交。
-   - **OKX 實況**：大盤急拉插針時，12 張山寨空頭限價單可能在同一秒同時成交，導致實盤瞬間超開 8–12 槽、突破總槓桿與風險上限。H54 v2 必須強制改為**嚴格預佔槽位：`len(pending) + len(positions) <= max_slots`**。
-2. **100% 限價進場未處理「開盤跳空高於 `limit_px`」之 `post_only` 拒單／變 Taker（L275–281）**：
-   - 程式碼僅檢查 `bh > lpx` 即以 Maker `1.50 bp` 成交於 `lpx`，未檢查 `bo >= lpx`。實盤上若次棒開盤已高於賣單限價：`post_only` 單會被 OKX **直接撤單拒收**；普通 `limit` 單則立刻吃單變 **Taker `3.60 bp`＋滑點**。
-3. **止損零滑點（`3.60 bp`）嚴重偏樂觀，且 OKX OCO 止盈不保證 Maker `1.50 bp`（L237–244、L295–300、L488）**：
-   - **止損零滑點**：`1x` 止損僅扣 `3.60 bp` 手續費（`2x` 亦僅 `7.20 bp`），完全未加市價平倉滑點；且 `SL_FILLBAR`（L296）連跳空開盤 `max(bo, sl_px)` 都未檢查。山寨空頭急軋時 `reduceOnly` 市價止損實盤滑點常達 `10–30+ bp`，H54 v2 須補齊獨立止損滑點口徑（對齊既有基準：SL 主口徑至少 `8.6–10.6 bp`、2x 壓力 `17.2–21.2 bp`）。
-   - **OCO 止盈落差**：OKX 原生 OCO 若用市價 TP 須付 **Taker `3.60 bp`＋滑點**；若用限價 TP 則有觸價不成交／部分成交風險且不保證 Maker。程式碼 L241 卻用包含等號之 `bl <= pos["tp"]`（違背嚴格不等式原則）並直接計 Maker `1.50 bp`。H54 v2 須二選一寫死：若主張 Maker TP 須改嚴格 `low < tp_px`（實盤拆為獨立 `reduceOnly` Post-Only TP＋條件市價 SL 並建撤對單護盾），否則一律按 Taker `3.60 bp` 計費。
-4. **空頭出場手續費名目金額正負號 Bug（L249、L298）**：
-   - 程式碼寫 `gross_ret = (entry_px - exit_px) / entry_px` 後，接著算 `exit_fee = notional * (1.0 + gross_ret) * exit_fee_rate`。
-   - 空單出場真實名目應為 `notional * (exit_px / entry_px) = notional * (1.0 - gross_ret)`；現寫法把正負號寫反，導致**止損時低估出場費、止盈時高估出場費**，H54 v2 須直接修正。
-5. **工程紀律與防覆寫缺口（L32–36、L131–135、L169–173、L514）**：
-   - 未套用 C8 錨定幣排除清單（穩定幣／貴金屬）；資金費 `fevt` 僅取對齊 4H 格點之紀錄（會漏 1H／2H 動態結算）；無 `GROK_DATA_ROOT` 環境變數支援且 L514 預設直接覆寫原 JSON（須補 `--out-dir` 防覆寫與 SHA-256 雜湊落盤）。
+### 一、啟動字母 A 第一批前之執行前提
+1. **五組原型公式須先鎖死**：目前 `P1–P5` 僅有概念名稱，缺少多空方向、確切指標週期、限價偏離、TP／SL 幾何與 TTL；**在公式、參數與回測撮合口徑鎖版前，不得啟動第一批（字母 A）跑測**。
+2. **回測 Maker TP 與 OKX 原生 OCO 口徑對齊**：草案擬在 `30m` 撮合引擎同時以 Maker `1.50 bp` 計進場與 TP（搭配 `0.05 ATR` 穿透）。須事前寫死對應實盤結構——OKX 原生 `attachAlgoOrds`（或 `oco` 條件單）若採市價 TP 須付 **Taker `3.60 bp`＋滑點**，且限價 TP 條件單不保證 Maker；若回測要維持 Maker TP `1.50 bp`，實盤須拆為「獨立 `reduceOnly` Post-Only TP＋條件市價 SL」，否則回測 TP 費用應直接改計 Taker `3.60 bp`。另須沿用**嚴格預佔槽位（`開倉數 + 掛單數 <= max_slots`）**，杜絕 H54 式 `max_slots * 2` 超額預掛。
 
 ---
 
-### 二、對 H54 v2（Trial #109）題一與 OKX 合規紅線之執行面建議
-- **題一（改用 `1H`／`30m` 細粒度子棒驗證）**：**強烈建議納入 H54 v2 預註冊硬規則**。用 `1H`（或已有之 `15m`/`30m`）子棒逐根驗證：(a) 限價掛單是否因 `open >= limit_px` 觸發 `post_only` 拒單；(b) 同 4H 棒內限價進場與 SL／TP 觸發之真實時間順序；(c) 嚴格不等式 `low < tp_px`（或改計 Taker TP）與獨立止損滑點口徑。
-- **OKX 子帳戶與同幣占用紅線**：`cache_v3` `ADV30 >= $5M` 幣池與實盤 H14（HighLiq33／Extended66）高度重疊；依「同幣已有持倉或掛單一律排除」紅線，未來若過關進工程階段，**嚴禁與 H14 共用帳戶，必須強制獨立 OKX 子帳戶**（防同幣多空互抵、單向衝突與全倉保證金傳染），且須補齊 `minSz`／`lotSz`／`tickSz` 過濾。
-- **附註**：H54 腳本全檔零網路／OKX 呼叫，無實盤異動；數值仍待 Grok Bot 原樣離線重跑驗算確認。
+### 二、題四：OKX 1H／4H 限價進場＋OCO 初版規格必備硬防呆
+
+#### 1. 部分成交、TTL 撤單與裸倉護盾
+- **部分成交（Partial Fill）**：
+  - 若採 OKX 原生 `attachAlgoOrds`（主單成交即自動依**實際已成交張數**生效條件 SL／TP），可避免裸倉空窗；但若為吃 Maker TP 而改拆「獨立 Post-Only TP＋條件市價 SL」，則主單一發生部分成交就必須即時按已成交張數掛出（或原地 `amend` 補齊）SL／TP，所有平倉單強制帶 `reduceOnly: true`，並於單邊成交後立即自動撤掉對向殘單防反向開倉。
+- **TTL 到期撤單競態（Race Condition）**：撤單回傳「已成交／不存在」或部分成交後撤殘單時，**禁止直接視為未成交丟棄**，必須強制查單（`trade/order`）＋查倉（`account/positions`）核對實際持倉與 SL 張數一致（`pos_sz == sl_sz`）。
+- **進場預檢與冪等**：每筆單強制帶專屬 `clOrdId`（含策略版本與幣種標記）；送單前按最新 `instruments` 執行 `tickSz`、`lotSz` 與 `minSz` 檢查（低於 `minSz` 或截斷誤差超標直接跳過）；下單超時一律先查 `clOrdId` 確認狀態，嚴禁盲目重送。
+- **裸倉看門狗（Watchdog）**：總管須內建獨立巡檢（每 15–30 秒），若任一策略持倉無對應 `reduceOnly` 條件 SL 單，立即告警並補掛緊急 SL。
+
+#### 2. 60+ 檔輪詢與 OKX REST 限流防呆（`20 req / 2s`）
+- **禁止 60+ 檔於收盤整點同秒爆發打 REST**：每根 1H／4H 收盤若同時逐幣拉 K 線、查倉與送單，必撞 REST 限流（429 漏單／延遲）。
+- **強制 WS 為主、REST 為輔＋令牌桶限流**：
+  - 行情改以 OKX Public WebSocket 訂閱 `candle1H`／`candle4H` 收盤確認棒（`confirm == "1"`），帳務／成交改以 Private WebSocket 訂閱 `positions`、`orders`、`orders-algo` 即時驅動。
+  - REST 僅供啟動冷載與斷線補齊，內建**令牌桶限流**鎖在官方上限的 **50%–60%**（公開行情 `<= 10 req / 2s`、交易 `<= 25 req / 2s`），批次下單／撤單盡量合併使用 `batch-orders`／`cancel-batch-orders`（每批最多 20 筆）並加指數退避。
+
+#### 3. 手動單隔離（`BTC / ETH / XAU`）與獨立 OKX 子帳戶紅線
+- **強制獨立 OKX 子帳戶（雙重隔離）**：未來若 H56 過關進入工程化，**嚴禁與實盤 H14 共用帳戶**（守「同幣已有持倉或掛單一律排除」紅線、防單向互抵與全倉保證金傳染），亦**嚴禁與 77 的 `BTC / ETH / XAU` 手動單共用全倉保證金池**（防浮虧互拖維持率或誤動手動倉）。
+- **程式層雙重防誤動護欄**：即使隔離於獨立子帳戶，總管仍須同時硬鎖：① **硬編碼排除清單**（剔除 `BTC`、`ETH` 及 C8 穩定幣／法幣／貴金屬含 `XAU`/`XAG`/`XAUT`/`PAXG`）；② **`clOrdId` 前綴白名單**（僅允許管理本策略專屬 `clOrdId` 建立之掛單與倉位，對任何既有持倉或手動單一律只讀、不改、不撤、不平倉）。
 
 ---
 
 ### 三、性質聲明與範圍外事項
 - **這不是驗收**；覆核意見不是開跑、commit 或推送同意；沒有阻擋也不代表同意開跑。
-- 維持純離線唯讀研究，嚴禁實盤下單、撤單、改資金或風控，不做 Paper Trading、不執行 H54 腳本、不連 OKX。
-- H54 v2（Trial #109）是否立項、試驗帳計法及最終研究方向，均由 77 本人於 1:1 拍板。
+- 維持純離線唯讀研究，嚴禁實盤下單、撤單、改資金或風控，不做 Paper Trading、不連 OKX。
+- H56 是否立項、五組原型鎖版內容、是否啟動字母 A 第一批及是否與 H14 並行／替代，均由 77 本人於 1:1 拍板。
