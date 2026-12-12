@@ -1,0 +1,211 @@
+{
+ "selected_USDC-USDT-SWAP": {
+  "long": 0,
+  "short": 0
+ },
+ "eligible_bars_USDC-USDT-SWAP": 0,
+ "selected_RVN-USDT-SWAP": {
+  "long": 0,
+  "short": 0
+ },
+ "eligible_bars_RVN-USDT-SWAP": 0,
+ "missing_exit_open_positions": 0,
+ "missing_exit_sample": [],
+ "top10_abs_single_period_coin_ret": [
+  [
+   269.9,
+   "2026-10-23",
+   "IRYS-USDT-SWAP",
+   "L"
+  ],
+  [
+   213.0,
+   "2026-04-09",
+   "RAVE-USDT-SWAP",
+   "L"
+  ],
+  [
+   186.7,
+   "2026-04-12",
+   "RAVE-USDT-SWAP",
+   "L"
+  ],
+  [
+   154.6,
+   "2025-10-24",
+   "H-USDT-SWAP",
+   "L"
+  ],
+  [
+   148.5,
+   "2026-04-16",
+   "ORDI-USDT-SWAP",
+   "L"
+  ],
+  [
+   103.1,
+   "2024-01-19",
+   "UMA-USDT-SWAP",
+   "L"
+  ],
+  [
+   102.4,
+   "2025-05-13",
+   "JELLYJELLY-USDT-SWAP",
+   "S"
+  ],
+  [
+   100.9,
+   "2026-04-14",
+   "RAVE-USDT-SWAP",
+   "L"
+  ],
+  [
+   100.5,
+   "2025-08-09",
+   "SOON-USDT-SWAP",
+   "L"
+  ],
+  [
+   95.5,
+   "2026-06-06",
+   "ALLO-USDT-SWAP",
+   "L"
+  ]
+ ],
+ "n_unique_long": 264,
+ "n_unique_short": 270,
+ "funding_boundary": {
+  "orig_[e0,e1)": {
+   "IS": {
+    "days": 700,
+    "total_ret_pct": 30.48,
+    "ann_ret_pct": 14.88,
+    "mdd_pct": -38.48,
+    "ret_mdd": 0.79,
+    "sharpe": 0.6,
+    "win_rate_pct": 49.29,
+    "avg_daily_turnover": 0.565,
+    "gross_price_pct": 40.3,
+    "funding_pct": 17.79,
+    "cost_pct": 22.15,
+    "btc_corr": 0.095
+   },
+   "OOS": {
+    "days": 693,
+    "total_ret_pct": 239.05,
+    "ann_ret_pct": 90.23,
+    "mdd_pct": -26.26,
+    "ret_mdd": 9.1,
+    "sharpe": 1.7,
+    "win_rate_pct": 51.8,
+    "avg_daily_turnover": 0.584,
+    "gross_price_pct": 102.97,
+    "funding_pct": 59.6,
+    "cost_pct": 22.67,
+    "btc_corr": -0.137
+   }
+  },
+  "strict_(e0,e1]": {
+   "IS": {
+    "days": 700,
+    "total_ret_pct": 28.36,
+    "ann_ret_pct": 13.9,
+    "mdd_pct": -38.51,
+    "ret_mdd": 0.74,
+    "sharpe": 0.57,
+    "win_rate_pct": 49.43,
+    "avg_daily_turnover": 0.565,
+    "gross_price_pct": 40.3,
+    "funding_pct": 16.18,
+    "cost_pct": 22.15,
+    "btc_corr": 0.096
+   },
+   "OOS": {
+    "days": 693,
+    "total_ret_pct": 231.3,
+    "ann_ret_pct": 87.93,
+    "mdd_pct": -26.38,
+    "ret_mdd": 8.77,
+    "sharpe": 1.67,
+    "win_rate_pct": 51.8,
+    "avg_daily_turnover": 0.584,
+    "gross_price_pct": 102.97,
+    "funding_pct": 57.29,
+    "cost_pct": 22.67,
+    "btc_corr": -0.137
+   }
+  }
+ },
+ "rc_zero_cost": {
+  "f2_oos_sharpe_cost0": 1.97,
+  "rc_p50": 0.008,
+  "rc_p95": 1.292,
+  "rc_p99": 1.735,
+  "beat_pct": 99.4
+ },
+ "avg_turnover": {
+  "f2_oos": 0.584
+ },
+ "no_funding_IS": {
+  "days": 700,
+  "total_ret_pct": 9.23,
+  "ann_ret_pct": 4.71,
+  "mdd_pct": -38.91,
+  "ret_mdd": 0.24,
+  "sharpe": 0.3,
+  "win_rate_pct": 48.43,
+  "avg_daily_turnover": 0.565,
+  "gross_price_pct": 40.3,
+  "funding_pct": 0.0,
+  "cost_pct": 22.15,
+  "btc_corr": 0.095
+ },
+ "no_funding_OOS": {
+  "days": 693,
+  "total_ret_pct": 87.79,
+  "ann_ret_pct": 39.36,
+  "mdd_pct": -31.57,
+  "ret_mdd": 2.78,
+  "sharpe": 0.99,
+  "win_rate_pct": 50.65,
+  "avg_daily_turnover": 0.584,
+  "gross_price_pct": 102.97,
+  "funding_pct": 0.0,
+  "cost_pct": 22.67,
+  "btc_corr": -0.137
+ },
+ "dd_2024_07_11_legs_sum_pct": {
+  "long_gross": -4.66,
+  "long_fund": 0.76,
+  "short_gross": -35.33,
+  "short_fund": -0.06
+ },
+ "dd_2024_07_11_btc_pct": 40.86,
+ "worst_day_pct": -8.1,
+ "best_day_pct": 11.44,
+ "worst_day_date": "2025-11-01",
+ "ann_vol_full_pct": 37.82,
+ "first_rebalances_breadth": [
+  [
+   "2023-02-01",
+   62
+  ],
+  [
+   "2023-02-02",
+   63
+  ],
+  [
+   "2023-02-03",
+   63
+  ],
+  [
+   "2023-02-04",
+   64
+  ],
+  [
+   "2023-02-05",
+   65
+  ]
+ ]
+}

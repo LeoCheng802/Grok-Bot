@@ -1,0 +1,60 @@
+載入對齊 4H 面板進行 F2_MOM_14D 深度紅隊健檢...
+
+=== 1. F2_MOM_14D (EW, $2M) 分年拆解 ===
+  2023: Taker Ret=  -0.2%, MDD= -18.9%, Sh= 0.13, WR=50.0% | 2x Ret= -10.2% (Price=+0.1%, Fund=+13.5%)
+  2024: Taker Ret= +30.8%, MDD= -38.5%, Sh= 0.94, WR=48.6% | 2x Ret= +16.4% (Price=+40.2%, Fund=+4.3%)
+  2025: Taker Ret=+147.0%, MDD= -11.6%, Sh= 2.52, WR=52.0% | 2x Ret=+120.3% (Price=+82.7%, Fund=+26.8%)
+  2026: Taker Ret= +37.3%, MDD= -26.3%, Sh= 0.97, WR=51.5% | 2x Ret= +22.7% (Price=+20.3%, Fund=+32.8%)
+
+=== 2. 多頭腿 vs 空頭腿獨立貢獻（未扣費，純價差+資金費累計） ===
+  IS_2023_2024: Long(價差+104.3% + 費+9.2% = +113.4%) | Short(價差-64.0% + 費+8.6% = -55.4%) | BTC現貨同期 +304.5%
+  OOS_2025_2026: Long(價差-1.5% + 費+76.7% = +75.1%) | Short(價差+104.5% + 費-17.1% = +87.4%) | BTC現貨同期 -36.1%
+
+=== 3. 單幣集中度檢驗（Top-5 貢獻幣種與剔除後殘餘毛利） ===
+  IS: 總毛利(含費)=+58.1% | 剔除Top1=+38.6%, 剔除Top3=+16.5%, 剔除Top5=-0.2%
+    Top5: [('TRB-USDT-SWAP', 19.44), ('TURBO-USDT-SWAP', 11.46), ('PEPE-USDT-SWAP', 10.69), ('AR-USDT-SWAP', 8.99), ('ADA-USDT-SWAP', 7.67)]
+  OOS: 總毛利(含費)=+162.6% | 剔除Top1=+138.2%, 剔除Top3=+103.0%, 剔除Top5=+77.0%
+    Top5: [('RAVE-USDT-SWAP', 24.41), ('LAB-USDT-SWAP', 18.98), ('BEAT-USDT-SWAP', 16.15), ('PENGU-USDT-SWAP', 15.07), ('SOON-USDT-SWAP', 11.0)]
+
+=== 4. 流動性門檻敏感度（檢驗倖存者偏差與可執行容量） ===
+  ADV30 >= $ 2M: IS= +30.5% (Sh 0.60, MDD -38.5%) | OOS=+239.1% (Sh 1.70, MDD -26.3%) | OOS_2x=+170.3%
+  ADV30 >= $ 5M: IS= +28.4% (Sh 0.57, MDD -36.8%) | OOS=+109.2% (Sh 1.13, MDD -38.7%) | OOS_2x= +68.9%
+  ADV30 >= $10M: IS= +20.2% (Sh 0.47, MDD -38.5%) | OOS= +86.0% (Sh 1.03, MDD -48.3%) | OOS_2x= +52.5%
+  ADV30 >= $20M: IS= +55.2% (Sh 0.88, MDD -33.9%) | OOS=+262.4% (Sh 1.92, MDD -30.3%) | OOS_2x=+203.6%
+<WORK>/runcopy/h49_f2_mom14d_audit.py:246: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  p_date = datetime.datetime.utcfromtimestamp(ts_arr[pi] / 1000).strftime("%Y-%m-%d")
+<WORK>/runcopy/h49_f2_mom14d_audit.py:247: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  t_date = datetime.datetime.utcfromtimestamp(ts_arr[ti] / 1000).strftime("%Y-%m-%d")
+<WORK>/runcopy/h49_f2_mom14d_audit.py:248: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  r_date = datetime.datetime.utcfromtimestamp(ts_arr[ri] / 1000).strftime("%Y-%m-%d") if ri is not None else "UNRECOVERED"
+
+=== 5. F2_MOM_14D (EW) 全期最深 3 次回撤 ===
+  MDD -38.5% | 2024-07-05 -> 2024-11-10 -> 回血 2025-07-17
+  MDD -26.3% | 2026-02-05 -> 2026-03-15 -> 回血 2026-04-13
+  MDD -25.6% | 2026-06-06 -> 2026-08-19 -> 回血 2026-10-23
+
+=== 6. 組合建構升級驗證（V1_INVOL & V2_INVOL_BUF，ADV30 >= $2M） ===
+
+[V0_EW] -> FAIL (RC1000: 100.0%)
+  IS   (Taker 5.6bp): Ret= +30.5%, MDD= -38.5%, Sh= 0.60, TO=0.56
+  OOS  (Maker 2.0bp): Ret=+292.1%, MDD= -25.6%, Sh= 1.87, WR=52.4%
+  OOS  (Taker 5.6bp): Ret=+239.1%, MDD= -26.3%, Sh= 1.70, WR=51.8%, BTC_corr=-0.14
+  OOS  (Stress 2x)  : Ret=+170.3%, MDD= -27.5%, Sh= 1.42
+  FULL (Taker 5.6bp): Ret=+342.4%, MDD= -38.5%, Sh= 1.22, Ret/MDD=8.90
+
+[V1_INVOL] -> FAIL (RC1000: 100.0%)
+  IS   (Taker 5.6bp): Ret=  +6.3%, MDD= -37.0%, Sh= 0.25, TO=0.63
+  OOS  (Maker 2.0bp): Ret=+239.7%, MDD= -19.8%, Sh= 1.96, WR=53.4%
+  OOS  (Taker 5.6bp): Ret=+187.5%, MDD= -20.7%, Sh= 1.71, WR=52.2%, BTC_corr=-0.15
+  OOS  (Stress 2x)  : Ret=+121.7%, MDD= -23.7%, Sh= 1.34
+  FULL (Taker 5.6bp): Ret=+205.6%, MDD= -37.0%, Sh= 1.07, Ret/MDD=5.55
+
+[V2_INVOL_BUF] -> FAIL (RC1000: 100.0%)
+  IS   (Taker 5.6bp): Ret= +25.7%, MDD= -29.9%, Sh= 0.59, TO=0.30
+  OOS  (Maker 2.0bp): Ret=+116.7%, MDD= -18.1%, Sh= 1.38, WR=50.6%
+  OOS  (Taker 5.6bp): Ret= +99.1%, MDD= -18.6%, Sh= 1.25, WR=50.5%, BTC_corr=-0.15
+  OOS  (Stress 2x)  : Ret= +74.5%, MDD= -19.4%, Sh= 1.04
+  FULL (Taker 5.6bp): Ret=+150.2%, MDD= -29.9%, Sh= 0.95, Ret/MDD=5.03
+
+已輸出深度健檢結果至 <WORK>/runcopy/h49_f2_mom14d_audit_results.json
+EXIT=0
