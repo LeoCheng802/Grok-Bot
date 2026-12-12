@@ -1,0 +1,2 @@
+93472874f0d4e1982d24feeabdbbfbdd8c420825a73ffb684089ade597f6b72d  H56_PREREG_SPEC_v1.md
+2ee93bb54d6e6e2095bf4e8c32d6cc3fbce2c78f863e807c90b3ba56a0833479  h56_universe_batches_v1.json
