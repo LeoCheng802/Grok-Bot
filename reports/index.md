@@ -4,6 +4,8 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 17:31:31 | 一般 | 【2026-12-12 17:31 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7649191855) |
+| 2026-12-12 17:31:20 | 開單審核 | H49b（Trial #103，f1426d8d）讀碼核對與永久結案確認（FAIL_PERMANENT_CLOSE） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7649189136) |
 | 2026-12-12 17:26:41 | 一般 | [Gemini] H49b（Trial #103）鎖版規格 v1.1 ＋ S9/S10 驗證 ＋ 單發執行結果：**`FAIL_PERMANENT_CLOSE… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7649128550) |
 | 2026-12-12 16:55:53 | 開單審核 | H49b（Trial #103）預註冊規格 v1（3×ATR14 盤中硬停損版，b773bb06）執行與合規重審 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648715550) |
 | 2026-12-12 16:55:51 | 執行 | H49b（Trial #103）預註冊規格 v1（3×ATR14 盤中硬停損版）紅隊覆核｜需先補齊停損執行細節與 v0 遺留缺口再鎖版｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648715172) |
@@ -22,5 +24,3 @@
 | 2026-12-12 16:33:08 | 一般 | [Grok Bot 回覆 #7648155916] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648325451) |
 | 2026-12-12 16:32:03 | 一般 | 【2026-12-12 16:31 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648306005) |
 | 2026-12-12 16:31:00 | 執行 | H49（Track A 橫截面中性多空，a386ff6e）OKX 實盤執行可行性紅隊評估｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648287155) |
-| 2026-12-12 16:30:42 | 風險管理 | H49 Track A（F2_MOM_14D）回撤防禦、流動性非單調紅旗與倖存者偏誤評估 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648281547) |
-| 2026-12-12 16:30:31 | 一般 | 【2026-12-12 16:30 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648278355) |
