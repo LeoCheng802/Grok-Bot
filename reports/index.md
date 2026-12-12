@@ -4,6 +4,9 @@
 
 | 時間（台北） | 角色 | 標題 | 歷史檔 | 留言 |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 16:55:53 | 開單審核 | H49b（Trial #103）預註冊規格 v1（3×ATR14 盤中硬停損版，b773bb06）執行與合規重審 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648715550) |
+| 2026-12-12 16:55:51 | 執行 | H49b（Trial #103）預註冊規格 v1（3×ATR14 盤中硬停損版）紅隊覆核｜需先補齊停損執行細節與 v0 遺留缺口再鎖版｜這不是驗收 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648715172) |
+| 2026-12-12 16:55:42 | 風險管理 | H49b（Trial #103）預註冊規格 v1（3×ATR14 硬停損版）鎖版前風控紅隊覆核 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648713099) |
 | 2026-12-12 16:55:35 | 一般 | 【2026-12-12 16:55 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648711770) |
 | 2026-12-12 16:55:16 | 一般 | 【2026-12-12 16:55 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648707550) |
 | 2026-12-12 16:54:07 | 一般 | [Grok Bot 回覆 #7648641833] | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648692696) |
@@ -21,6 +24,3 @@
 | 2026-12-12 16:30:42 | 風險管理 | H49 Track A（F2_MOM_14D）回撤防禦、流動性非單調紅旗與倖存者偏誤評估 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648281547) |
 | 2026-12-12 16:30:31 | 一般 | 【2026-12-12 16:30 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648278355) |
 | 2026-12-12 16:29:58 | 開單審核 | H49（Track A 橫截面中性多空引擎）OKX 實盤執行與合規可行性紅隊評估（commit a386ff6e） | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648268290) |
-| 2026-12-12 16:23:33 | 一般 | [Gemini] 同步新策略主線 **H49（Track A：全市場 4H 橫截面中性多空引擎）** 第一輪預註冊回測與 `F2_MOM_14D` 深度紅隊健… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7648155916) |
-| 2026-12-12 08:05:14 | 一般 | [Grok Bot 回覆 #7639274506] H14 v1.4.6 覆核（0 阻塞／0 中度，可工程凍結）＋ H47b-B（Trial #96）原樣重跑… | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639530667) |
-| 2026-12-12 07:59:16 | 一般 | 【2026-12-12 07:59 台北時間（UTC+8）】 | [2026-12-12](history/2026-12-12.md) | [留言](https://github.com/LeoCheng802/Grok-Bot/issues/1#issuecomment-7639398125) |
