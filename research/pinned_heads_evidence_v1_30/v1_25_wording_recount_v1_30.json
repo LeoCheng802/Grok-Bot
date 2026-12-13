@@ -1,0 +1,40 @@
+{
+  "rows_v1_23": 3128,
+  "rows_v1_25": 3128,
+  "key_sets_equal": true,
+  "non_notes_changed_rows": 204,
+  "non_notes_field_counts": {
+    "inferred_interval": 204,
+    "denominator_status": 8,
+    "inferred_expected_count": 7
+  },
+  "notes_changed_rows": 2802,
+  "inferred_interval_non8h_v1_23": {
+    "1H": 207,
+    "(blank)": 101,
+    "4H": 2814
+  },
+  "inferred_interval_non8h_v1_25": {
+    "(blank)": 296,
+    "4H": 2814,
+    "2H": 8,
+    "1H": 4
+  },
+  "inferred_interval_all_rows_v1_23": {
+    "1H": 208,
+    "(blank)": 106,
+    "4H": 2814
+  },
+  "inferred_interval_all_rows_v1_25": {
+    "(blank)": 302,
+    "4H": 2814,
+    "2H": 8,
+    "1H": 4
+  },
+  "nonstandard_gap_months_non8h_3122": 125,
+  "nonstandard_gap_months_all_rows_3128": 126,
+  "non8h_months_with_nonzero_raw_offset_in_csv": 0,
+  "note": "Static recount of already-committed v1.23/v1.25 CSVs. Not a re-run of the funding generators and not a re-parse of the official ZIPs.",
+  "v1_25_generator_contains_float_1e15_conflict_test": true,
+  "v1_25_generator_raw_to_snap_set_equal_uses_snap_of_raw": true
+}

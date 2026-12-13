@@ -1,0 +1,85 @@
+{
+  "research_id": "BACKTEST-READINESS-01",
+  "version": "v1.30",
+  "batch": "pinned_heads_evidence_v1_30",
+  "start_utc": "2026-11-28T16:27:42Z",
+  "end_utc": "2026-11-28T16:36:43Z",
+  "mode": "offline_readonly_from_public_repo_and_already_saved_evidence",
+  "no_suite_rerun": true,
+  "no_refetch": true,
+  "no_backtest": true,
+  "no_private_snapshot_contents": true,
+  "pr7_commit": "2d8390a04553cbffe6424f5c7791e69ca0659c26",
+  "pr7_parent": "0b81ae8b76e859d710c6b45ff529b0f2d54edc58",
+  "pr8_commit": "71ebc39d4b989de71d6b482709f565d91770dd04",
+  "pr8_parent": "3280b7a6975d272c24238476af80820c9668b6c7",
+  "published_sha_mismatch_count": 0,
+  "long_struct_only_on_pr7_count": 37,
+  "long_struct_common_different": [
+    "research/long_struct_01/code/FIB_4H_Long_v3.py",
+    "research/long_struct_01/code/RETEST24_R1_R2_Switchable_v1_5_auditfix.py",
+    "research/long_struct_01/code/run_l1_tp_study.py"
+  ],
+  "status_cited": "PRELIMINARY_INCOMPLETE_DATA",
+  "same_basis_claim_allowed": false,
+  "rule": "v1.30 register of pinned heads, static dependencies, documented commands and already-saved evidence. FIB-4H-LONG-V3 remains NO-GO; live_approved is false. Both PRs stay draft.",
+  "files": {
+    "CHANGELOG.md": {
+      "bytes": 1959,
+      "sha256": "dab2c54de5068e06d0c466a195ee0600224b691ad45ddbbcee1b5bd8d5ce676a"
+    },
+    "build_pinned_heads_evidence_v1_30_public.py": {
+      "bytes": 25465,
+      "sha256": "6d5a321064947f046201fa0da492cc284f9160e508f208f81033302530969844"
+    },
+    "dependencies_ast_v1_30.csv": {
+      "bytes": 6703,
+      "sha256": "686079da6f205696e146fbda8c183195695823b9081ac1c56cc9e6324247d8f0"
+    },
+    "dependencies_summary_v1_30.json": {
+      "bytes": 2253,
+      "sha256": "97fb9f13c3338b3e805d9c7b774af03708225dd57c1e9e86e2ee495850ddd2dc"
+    },
+    "documented_commands_v1_30.md": {
+      "bytes": 6119,
+      "sha256": "3d578d879b2cc62c77523fc7f9e02089ebbe443433654a7c7aa36de7ebfa95b7"
+    },
+    "evidence_index_v1_30.csv": {
+      "bytes": 8335,
+      "sha256": "1b7fb67b8d504a3eda6749759de3ec3235a14b173362437216ec43f22ff31698"
+    },
+    "open_limitations_and_deferred_notes_v1_30.md": {
+      "bytes": 6202,
+      "sha256": "ed720e5400dc56897838b3fe7824e8abf04e6d5f82a7f4318717639b8c85ddf8"
+    },
+    "pinned_heads_evidence_v1_30.md": {
+      "bytes": 10299,
+      "sha256": "1b865118a845925ea19a35174a25a1ade9fd370052355586200db9f446176925"
+    },
+    "pinned_heads_files_v1_30.csv": {
+      "bytes": 15737,
+      "sha256": "c2a35bf3bd874dd4aff4ad87cd187c7ad4266172b9f4cf8504a613da49b22105"
+    },
+    "tree_compare_and_heads_v1_30.json": {
+      "bytes": 3699,
+      "sha256": "898ea86538d63e6784fcb9e19b3b4fe69f1a9c22a5cc1ee70d7d21e340d0ee03"
+    },
+    "v1_25_wording_recount_v1_30.json": {
+      "bytes": 1076,
+      "sha256": "c26d9e92c42b286ce93e98345fa578ed615ec1ea8415457ca1390ce74dc064b1"
+    }
+  },
+  "inputs": {
+    "pr7_commit": "2d8390a04553cbffe6424f5c7791e69ca0659c26",
+    "pr8_commit": "71ebc39d4b989de71d6b482709f565d91770dd04"
+  },
+  "not_verified": [
+    "Suites, backtests and official ZIP/REST re-parses were not run in this compilation.",
+    "ChatGPT v1.30 audit SHA 8686595b…7510 and private result SHA 2ddfb3f5…8937 are cited only; the files are not on these PRs and were not opened here.",
+    "Private snapshot contents, signals.pkl, Long02.py and OPT01_Short.py are not in the public repo and are not published.",
+    "Team review logs a56b6806…e741 and 6f918acd…b65c are cited only; they are not in the public repo.",
+    "Frozen DB 23ebdab5… is a b3b/b3c manifest reference only and was not re-opened here.",
+    "Python/NumPy versions used by ChatGPT (3.12.14 / 2.3.5) are a local measurement, not a pin and not full-OS certification; they do not match requirements.txt.",
+    "same_basis_claim_allowed remains false; complete entry execution is not complete net performance, OOS or live approval."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "pr7": {
+    "number": 7,
+    "commit": "2d8390a04553cbffe6424f5c7791e69ca0659c26",
+    "parent": "0b81ae8b76e859d710c6b45ff529b0f2d54edc58",
+    "branch": "research/retest24-bounded-adapter-and-opt01-draft",
+    "draft": true,
+    "state": "open"
+  },
+  "pr8": {
+    "number": 8,
+    "commit": "71ebc39d4b989de71d6b482709f565d91770dd04",
+    "parent": "3280b7a6975d272c24238476af80820c9668b6c7",
+    "branch": "research/ex-usdc-286-manifests-draft",
+    "draft": true,
+    "state": "open"
+  },
+  "tree_compare_long_struct_01": {
+    "files_only_on_pr7": [
+      "research/long_struct_01/BACKTEST_READINESS_01_REPORT.md",
+      "research/long_struct_01/CANDIDATE_REGISTRATION_L02_K3_OPT01_D06_v1.0.json",
+      "research/long_struct_01/COMBO_L02_OPT01_SHARED_PREREG_v1.0.json",
+      "research/long_struct_01/COMBO_L02_OPT01_SHARED_PREREG_v1.1_DIFF.json",
+      "research/long_struct_01/COMBO_SIGNAL_SNAPSHOT_SCHEMA_v1.0.json",
+      "research/long_struct_01/RETEST24_OPT_01_PREREG_v1.0.json",
+      "research/long_struct_01/RETEST24_OPT_01_PROPOSAL_v1.0.md",
+      "research/long_struct_01/V1_17_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_19_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_20_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_21_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_23_STRATEGY_DELIVERABLE.md",
+      "research/long_struct_01/V1_24_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_27_DELIVERY_NOTES.md",
+      "research/long_struct_01/V1_2_AUTONOMOUS_DELIVERY_NOTES.md",
+      "research/long_struct_01/code/OFFLINE_HARDENING_DRAFT_DESIGN.md",
+      "research/long_struct_01/code/SYNTHETIC_HARDENING_VERIFICATION_SUMMARY.md",
+      "research/long_struct_01/code/SYN_DB_03_REVERIFY_RESULT.json",
+      "research/long_struct_01/code/SYN_DB_03_REVERIFY_SUMMARY.md",
+      "research/long_struct_01/code/offline_static_check.py",
+      "research/long_struct_01/code/old_result_impact_scope_v1_17.py",
+      "research/long_struct_01/code/old_result_impact_scope_v1_19.py",
+      "research/long_struct_01/code/run_combo_l02_opt01_shared_backtest.py",
+      "research/long_struct_01/code/run_l1_bounded_backtest.py",
+      "research/long_struct_01/code/run_long_struct_bounded_backtest.py",
+      "research/long_struct_01/code/run_retest24_bounded_backtest.py",
+      "research/long_struct_01/code/run_syn_db_03_reverify.py",
+      "research/long_struct_01/code/run_synthetic_hardening_verification.py",
+      "research/long_struct_01/code/test_combo_l02_opt01_shared_synthetic.py",
+      "research/long_struct_01/code/test_combo_signal_snapshot_v1_24_synthetic.py",
+      "research/long_struct_01/code/test_combo_signal_snapshot_v1_27_synthetic.py",
+      "research/long_struct_01/code/test_combo_v1_23_alignment_synthetic.py",
+      "research/long_struct_01/code/test_l1_bounded_main_synthetic.py",
+      "research/long_struct_01/code/test_long_struct_bounded_synthetic.py",
+      "research/long_struct_01/code/test_old_result_impact_scope_v1_17.py",
+      "research/long_struct_01/code/test_old_result_impact_scope_v1_19.py",
+      "research/long_struct_01/code/test_retest24_bounded_synthetic.py"
+    ],
+    "files_only_on_pr8": [],
+    "common_identical": 12,
+    "common_different": [
+      "research/long_struct_01/code/FIB_4H_Long_v3.py",
+      "research/long_struct_01/code/RETEST24_R1_R2_Switchable_v1_5_auditfix.py",
+      "research/long_struct_01/code/run_l1_tp_study.py"
+    ],
+    "note": "The accepted v1.27 runner, loader, schema and tests live on PR #7 only. PR #8 has a partial older long_struct_01 tree and must not be used as the pinned runner."
+  },
+  "published_sha_mismatches": [],
+  "published_sha_mismatch_count": 0
+}
