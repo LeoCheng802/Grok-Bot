@@ -48,21 +48,44 @@
       background: rgba(15, 23, 42, 0.25);
     }
     .back:hover { background: rgba(15, 23, 42, 0.45); color: #fff; }
-    .wrap { padding-top: 22px; padding-bottom: 64px; }
-    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .jump a {
-      text-decoration: none; color: var(--navy); background: #fff; border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700;
+    .wrap { padding-top: 20px; padding-bottom: 64px; }
+    .view[hidden] { display: none !important; }
+    .pillbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; box-shadow: var(--shadow); margin-bottom: 16px;
     }
-    .jump a:hover { border-color: var(--navy); }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .pillbar .lbl { font-size: 0.75rem; font-weight: 600; color: #475569; margin-right: 2px; }
+    .pill {
+      border: 0; border-radius: 8px; padding: 6px 12px; font-size: 0.75rem; font-weight: 600;
+      background: #f1f5f9; color: #334155; cursor: pointer; font-family: inherit;
+    }
+    .pill:hover { background: #e2e8f0; }
+    .pill.on { background: #1B365D; color: #fff; font-weight: 700; }
+    .pill.on:hover { background: #1B365D; }
+    .kpis {
+      display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;
+    }
+    @media (min-width: 640px) { .kpis { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1100px) { .kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .kpi, .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
     }
-    .kpi { padding: 14px 16px; }
-    .kpi .lbl { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
-    .kpi .val { margin-top: 4px; font-size: 1.28rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
-    .kpi .sub { color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
+    .kpi { padding: 16px; }
+    .kpi .lbl { color: #64748b; font-size: 0.75rem; font-weight: 500; }
+    .kpi .val { margin-top: 4px; font-size: 1.5rem; font-weight: 700; color: #1B365D; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi .val.pos { color: #047857; }
+    .kpi .val.neg { color: #e11d48; }
+    .kpi .sub { color: #64748b; font-size: 0.75rem; margin-top: 4px; }
+    .kstrip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    @media (min-width: 900px) { .kstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kitem { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); }
+    .kitem .k { font-size: 0.7rem; color: #64748b; font-weight: 600; }
+    .kitem .s { font-size: 0.95rem; font-weight: 800; margin-top: 2px; }
+    .kitem .d { font-size: 0.7rem; color: #64748b; margin-top: 2px; }
+    details.fold { background: #fff; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    details.fold summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: #1B365D; font-size: 0.88rem; }
+    details.fold .inner { padding: 0 16px 16px; }
     .panel, #kpis, .jump { scroll-margin-top: 132px; }
     .panel { padding: 16px; margin-bottom: 16px; }
     .panel h2 { margin: 0 0 8px; font-size: 1.02rem; color: var(--navy); }
@@ -135,141 +158,91 @@
   </header>
 
   <div class="wrap">
-    <nav class="jump" aria-label="頁內導覽">
-      <a href="#overview">全系列對照</a>
-      <a href="#st04b">ST04-B 消融與紅隊</a>
-      <a href="#st05">ST05 正交多頭</a>
-      <a href="#shadow">B1／B0 前推影子</a>
-    </nav>
+    <div class="pillbar" id="mainPills" role="tablist" aria-label="看板切換">
+      <span class="lbl">檢視：</span>
+      <button type="button" class="pill on" data-tab="b1" role="tab">ST04-B 焦點（B1 唯一候選）</button>
+      <button type="button" class="pill" data-tab="shadow" role="tab">B1／B0 前推影子看板</button>
+      <button type="button" class="pill" data-tab="all" role="tab">ST01–ST05 全系列總覽</button>
+      <button type="button" class="pill" data-tab="st05" role="tab">ST05 多頭積木（NOT_READY）</button>
+    </div>
 
-    <section class="kpis" id="kpis" aria-label="研究摘要"></section>
-
-    <section class="panel" id="overview">
-      <h2>ST01–ST05 全系列離線回測總覽</h2>
-      <p class="lead" id="overviewLead"></p>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>研究</th>
-              <th>決策變體</th>
-              <th>狀態</th>
-              <th>1x 全期報酬</th>
-              <th>2x 全期報酬</th>
-              <th>1x Sharpe</th>
-              <th>交易數（1x）</th>
-              <th>MDD</th>
-              <th>隨機 p99</th>
-              <th>一句結論</th>
-            </tr>
-          </thead>
-          <tbody id="studyBody"></tbody>
-        </table>
+    <section class="view" id="view-b1" role="tabpanel">
+      <div class="pillbar" id="ablateBtns" role="group" aria-label="成本口徑"></div>
+      <div class="kpis" id="kpiB1" aria-label="B1 指標"></div>
+      <div class="panel">
+        <h2 id="ablateTitle">B0／B1／B2 各段報酬</h2>
+        <p class="lead" id="ablateHint"></p>
+        <div class="chart-box"><canvas id="chartAblation"></canvas></div>
       </div>
-      <h3>ST04-A 四個預先登記變體（A1–A4）</h3>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>變體</th><th>週期／方向</th><th>狀態</th><th>1x 全期</th><th>1x Sharpe</th><th>2x 全期</th><th>2x Sharpe</th><th>交易數</th><th>權益 MDD</th><th>對隨機 p99</th><th>檢查通過</th>
-            </tr>
-          </thead>
-          <tbody id="aBody"></tbody>
-        </table>
+      <div class="panel">
+        <h2>目前口徑：三個變體</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>變體</th><th>IS</th><th>VAL 2025</th><th>OOS 2026</th><th>Full</th><th>15m 最壞 MTM</th><th>交易數</th><th>成交率</th>
+              </tr>
+            </thead>
+            <tbody id="modeBody"></tbody>
+          </table>
+        </div>
       </div>
-      <h3>決策變體全期報酬對照（1x 與 2x）</h3>
-      <p class="note" id="costNote"></p>
-      <div class="chart-box"><canvas id="chartStudies"></canvas></div>
-      <p id="chartWarn" class="note rose" hidden>圖表元件未載入。表格數字仍可閱讀。</p>
+      <details class="fold">
+        <summary>四種口徑完整表（attach 1x／2x、split 1x／2x）</summary>
+        <div class="inner">
+          <p class="lead" id="occamLead"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>變體</th><th>口徑</th><th>IS</th><th>VAL 2025</th><th>OOS 2026</th><th>Full</th><th>權益 MDD</th><th>15m 最壞 MTM</th><th>交易數</th><th>成交率</th><th>post-only 跳空拒單</th>
+                </tr>
+              </thead>
+              <tbody id="ablateBody"></tbody>
+            </table>
+          </div>
+          <p class="note" id="postonlyNote"></p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>九項紅隊體檢（8 通過／1 未過）</summary>
+        <div class="inner">
+          <p class="lead" id="redLead"></p>
+          <div class="scores" id="redScores"></div>
+          <div class="note rose" id="r5Box"></div>
+          <div class="note" id="b0Why"></div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>22 檔老幣獨立（attach 1x）</summary>
+        <div class="inner">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th>變體</th><th>IS</th><th>VAL</th><th>OOS</th><th>Full</th><th>全期 Sharpe</th><th>老幣隨機 p95／p99</th><th>seeds ≥ 策略</th></tr>
+              </thead>
+              <tbody id="oldBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>正交性與風險（BTC alpha、H14、自助法、成交）</summary>
+        <div class="inner">
+          <div class="kpis" id="riskKpis"></div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>項目</th><th>B0</th><th>B1</th><th>B2</th></tr></thead>
+              <tbody id="riskBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
-    <section class="panel" id="st04b">
-      <h2>ST04-B 焦點：B1、B0、B2 單變數消融與五組紅隊</h2>
-      <p class="lead" id="occamLead"></p>
-      <div class="btns" id="ablateBtns" role="group" aria-label="消融圖口徑"></div>
-      <div class="chart-box"><canvas id="chartAblation"></canvas></div>
-      <h3>attachAlgoOrds 與 split_post_only</h3>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>變體</th><th>口徑</th><th>IS</th><th>VAL 2025</th><th>OOS 2026</th><th>Full</th><th>權益 MDD</th><th>15m 最壞 MTM</th><th>交易數</th><th>成交率</th><th>post-only 跳空拒單</th>
-            </tr>
-          </thead>
-          <tbody id="ablateBody"></tbody>
-        </table>
-      </div>
-      <p class="note" id="postonlyNote"></p>
-
-      <h3>九項紅隊體檢</h3>
-      <p class="lead" id="redLead"></p>
-      <div class="scores" id="redScores"></div>
-      <div class="note rose" id="r5Box"></div>
-      <div class="note" id="b0Why"></div>
-
-      <h3>22 檔老幣獨立（attach 1x）</h3>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>變體</th><th>IS</th><th>VAL</th><th>OOS</th><th>Full</th><th>全期 Sharpe</th><th>老幣隨機 p95／p99</th><th>seeds ≥ 策略</th></tr>
-          </thead>
-          <tbody id="oldBody"></tbody>
-        </table>
-      </div>
-
-      <h3>正交性與風險（B1 attach 1x，除非另註）</h3>
-      <div class="kpis" id="riskKpis"></div>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>項目</th><th>B0</th><th>B1</th><th>B2</th></tr>
-          </thead>
-          <tbody id="riskBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel" id="st05">
-      <h2>ST05 正交多頭積木（NOT_READY）</h2>
-      <p class="lead" id="st05Lead"></p>
-      <h3>Stage 1：只用 IS（2023–2024）</h3>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>變體</th><th>1x IS</th><th>Sharpe</th><th>2x IS</th><th>筆數</th><th>成交率</th><th>15m 最壞 MTM</th><th>隨機 p95／p99</th><th>閘門</th></tr>
-          </thead>
-          <tbody id="s1Body"></tbody>
-        </table>
-      </div>
-      <h3>Stage 2：只跑 L2（參數未改）</h3>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>區間</th><th>1x 報酬</th><th>Sharpe</th><th>權益 MDD</th><th>2x 報酬</th><th>筆數</th><th>每筆 R</th></tr>
-          </thead>
-          <tbody id="s2Body"></tbody>
-        </table>
-      </div>
-      <div class="kpis" id="st05Kpis"></div>
-      <h3>B1 + L2 的 50/50 每日再平衡</h3>
-      <p class="lead" id="comboMethod"></p>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>口徑</th><th>帳戶</th><th>Full 報酬</th><th>Sharpe</th><th>MDD</th><th>軋空段報酬</th><th>軋空段 MDD</th><th>最長水下</th></tr>
-          </thead>
-          <tbody id="comboBody"></tbody>
-        </table>
-      </div>
-      <div class="split">
-        <div class="note green" id="factsBox"></div>
-        <div class="note amber" id="inferBox"></div>
-      </div>
-    </section>
-
-    <section class="panel" id="shadow">
-      <h2>B1／B0 純只讀前推影子</h2>
-      <p class="lead" id="shadowLead"></p>
+    <section class="view" id="view-shadow" role="tabpanel" hidden>
+      <div class="kpis" id="shadowKpis" aria-label="影子指標"></div>
+      <div class="kstrip" id="kstrip" aria-label="K1 到 K4"></div>
       <div class="pair" style="margin-bottom:12px">
         <label class="filebtn">匯入最新 shadow_status_latest.json
           <input id="shadowFile" type="file" accept="application/json,.json" />
@@ -277,18 +250,120 @@
         <button type="button" class="ghost" id="shadowReset">恢復內嵌 Day-1 快照</button>
       </div>
       <p id="shadowMsg" class="note" aria-live="polite"></p>
-      <div class="kpis" id="killKpis"></div>
-      <h3 id="snapTitle">已核對的 Day-1 公開快照</h3>
-      <div class="kpis" id="snapKpis"></div>
-      <div class="chart-box" style="height:260px"><canvas id="chartShadow"></canvas></div>
-      <h3>未平倉影子部位</h3>
-      <div class="scroll"><table><thead><tr id="posHead"></tr></thead><tbody id="posBody"></tbody></table></div>
-      <h3>已平倉彙總與分層（OLD_22／NEW_36）</h3>
-      <div class="scroll"><table><thead><tr>
-        <th>變體</th><th>狀態</th><th>已平倉</th><th>sum R</th><th>平均 R</th><th>損益 (USD)</th><th>勝率</th><th>OLD_22</th><th>NEW_36</th>
-      </tr></thead><tbody id="closedBody"></tbody></table></div>
-      <h3>凍結規則（只讀紀錄器）</h3>
-      <div class="note" id="frozenBox"></div>
+      <div class="panel">
+        <h2 id="snapTitle">已核對的 Day-1 公開快照</h2>
+        <div class="chart-box" style="height:260px"><canvas id="chartShadow"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>未平倉影子部位</h2>
+        <div class="scroll"><table><thead><tr id="posHead"></tr></thead><tbody id="posBody"></tbody></table></div>
+      </div>
+      <details class="fold">
+        <summary>已平倉彙總與 OLD_22／NEW_36</summary>
+        <div class="inner">
+          <div class="scroll"><table><thead><tr>
+            <th>變體</th><th>狀態</th><th>已平倉</th><th>sum R</th><th>平均 R</th><th>損益 (USD)</th><th>勝率</th><th>OLD_22</th><th>NEW_36</th>
+          </tr></thead><tbody id="closedBody"></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>判停門檻全文與快照細節</summary>
+        <div class="inner">
+          <p class="lead" id="shadowLead"></p>
+          <div class="kpis" id="killKpis"></div>
+          <div class="kpis" id="snapKpis"></div>
+          <h3>凍結規則</h3>
+          <div class="note" id="frozenBox"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="view" id="view-all" role="tabpanel" hidden>
+      <div class="kpis" id="kpiAll" aria-label="全系列指標"></div>
+      <div class="panel">
+        <h2>決策變體全期報酬（1x 與 2x）</h2>
+        <div class="chart-box"><canvas id="chartStudies"></canvas></div>
+        <p id="chartWarn" class="note rose" hidden>圖表元件未載入。表格數字仍可閱讀。</p>
+      </div>
+      <div class="panel">
+        <h2>ST01–ST05 對照</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>研究</th><th>決策變體</th><th>狀態</th><th>1x 全期報酬</th><th>2x 全期報酬</th><th>1x Sharpe</th><th>交易數（1x）</th><th>MDD</th><th>隨機 p99</th><th>一句結論</th>
+              </tr>
+            </thead>
+            <tbody id="studyBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <details class="fold">
+        <summary>ST04-A 的 A1–A4，以及 1x／2x 成本說明</summary>
+        <div class="inner">
+          <p class="lead" id="overviewLead"></p>
+          <p class="note" id="costNote"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>變體</th><th>週期／方向</th><th>狀態</th><th>1x 全期</th><th>1x Sharpe</th><th>2x 全期</th><th>2x Sharpe</th><th>交易數</th><th>權益 MDD</th><th>對隨機 p99</th><th>檢查通過</th>
+                </tr>
+              </thead>
+              <tbody id="aBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="view" id="view-st05" role="tabpanel" hidden>
+      <div class="kpis" id="kpiSt05" aria-label="ST05 指標"></div>
+      <div class="panel">
+        <h2>L2 各段報酬（1x 與 2x）</h2>
+        <div class="chart-box"><canvas id="chartSt05"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>Stage 1 閘門與 Stage 2</h2>
+        <p class="lead" id="st05Lead"></p>
+        <h3>Stage 1：只用 IS（2023–2024）</h3>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>變體</th><th>1x IS</th><th>Sharpe</th><th>2x IS</th><th>筆數</th><th>成交率</th><th>15m 最壞 MTM</th><th>隨機 p95／p99</th><th>閘門</th></tr>
+            </thead>
+            <tbody id="s1Body"></tbody>
+          </table>
+        </div>
+        <h3>Stage 2：只跑 L2</h3>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>區間</th><th>1x 報酬</th><th>Sharpe</th><th>權益 MDD</th><th>2x 報酬</th><th>筆數</th><th>每筆 R</th></tr>
+            </thead>
+            <tbody id="s2Body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="split">
+        <div class="note green" id="factsBox"></div>
+        <div class="note amber" id="inferBox"></div>
+      </div>
+      <details class="fold">
+        <summary>50/50 組合明細、隨機對照與其餘診斷</summary>
+        <div class="inner">
+          <div class="kpis" id="st05Kpis"></div>
+          <p class="lead" id="comboMethod"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th>口徑</th><th>帳戶</th><th>Full 報酬</th><th>Sharpe</th><th>MDD</th><th>軋空段報酬</th><th>軋空段 MDD</th><th>最長水下</th></tr>
+              </thead>
+              <tbody id="comboBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <footer class="foot" id="foot"></footer>
@@ -373,19 +448,64 @@
       return cellPct(ret.total_return_pct) + '<div class="tabular" style="color:#64748b">Sharpe ' + esc(trimNum(ret.sharpe)) + "</div>";
     }
 
-    function renderKpis() {
+    function kpiCard(label, value, sub, toneName) {
+      const cls = toneName === "pos" ? " pos" : (toneName === "neg" ? " neg" : "");
+      return '<article class="kpi"><div class="lbl">' + esc(label) + '</div><div class="val' + cls + ' tabular">' + esc(value) + '</div><div class="sub">' + esc(sub) + "</div></article>";
+    }
+    function toneOf(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n === 0) return "";
+      return n > 0 ? "pos" : "neg";
+    }
+    function renderB1Kpis() {
+      const node = DATA.ablation.B1[ablateMode];
+      const checks = DATA.meta.readiness_checks;
+      const passed = Object.keys(checks).filter(function (k) { return checks[k]; }).length;
+      document.getElementById("kpiB1").innerHTML = [
+        kpiCard("全期報酬", pct(node.Full.total_return_pct), MODE_LABEL[ablateMode] + " · B1", toneOf(node.Full.total_return_pct)),
+        kpiCard("Sharpe", trimNum(node.Full.sharpe), "全期", ""),
+        kpiCard("15m 最壞 MTM", pct(node.risk.mtm15_worst_case_mdd_pct), "棒內最壞", "neg"),
+        kpiCard("交易數", Number(node.Full.trades).toLocaleString("en-US"), "成交率 " + rate(node.fill_rate_pct), ""),
+        kpiCard("紅隊", passed + " / " + Object.keys(checks).length, "判定 CONDITIONAL_SHADOW_ONLY", "")
+      ].join("");
+      const hint = document.getElementById("ablateHint");
+      if (hint) hint.textContent = "圖與下表只顯示「" + MODE_LABEL[ablateMode] + "」。其餘口徑、紅隊與老幣獨立在下方展開。";
+    }
+    function fillModeTable() {
+      const rows = ["B0", "B1", "B2"].map(function (name) {
+        const node = DATA.ablation[name][ablateMode];
+        const hl = name === "B1" ? " class='hl'" : "";
+        return "<tr" + hl + "><td class='mono'>" + name + "</td><td>" + rs(node.IS) + "</td><td>" + rs(node.VAL) + "</td><td>" + rs(node.OOS) + "</td><td>" + rs(node.Full) + "</td><td>" + cellPct(node.risk.mtm15_worst_case_mdd_pct) + "</td><td class='tabular'>" + esc(node.Full.trades) + "</td><td class='tabular'>" + esc(rate(node.fill_rate_pct)) + "</td></tr>";
+      });
+      document.getElementById("modeBody").innerHTML = rows.join("");
+    }
+    function renderOverviewKpis() {
       const m = DATA.meta;
-      const b1 = DATA.studies.filter(function (s) { return s.code === "ST04-B"; })[0];
       const nVar = Object.keys(m.variant_counts).reduce(function (a, k) { return a + m.variant_counts[k]; }, 0);
-      const cards = [
-        ["純山寨範圍", "58 檔", "OLD 22 ＋ PARTIAL_IS 3 ＋ NEW_2025 33。ST04-B／ST05 排除 BTC-USDT-SWAP 與 ETH-USDT-SWAP。影子設定另排除 XAU 等商品與股票合約。"],
-        ["樣本與引擎", "2023-01-01 – 2026-12-13", "ST04-B 網格 " + m.st04b_grid_first + " 至 " + m.st04b_grid_last + " UTC+8。ST01–ST03 為 15m 網格 " + m.n_15m_bars.toLocaleString("en-US") + " 根，起點 " + m.st01_grid_first + " UTC+8。"],
-        ["唯一影子候選", "ST04-B B1", pct(b1.ret_1x) + " 1x ／ " + pct(b1.ret_2x) + " 2x ／ Sharpe " + trimNum(b1.sharpe_1x) + " ／ 15m 最壞 MTM " + pct(b1.mtm15_worst) + " ／ " + b1.verdict],
-        ["假說進度", "ST01–ST05", nVar + " 組預先登記變體（ST01 六、ST02 六、ST03 六、ST04-A 四、ST04-B 三、ST05 二）。進入只讀影子者只有 B1。"]
-      ];
-      document.getElementById("kpis").innerHTML = cards.map(function (c) {
-        return '<article class="kpi"><div class="lbl">' + esc(c[0]) + '</div><div class="val">' + esc(c[1]) + '</div><div class="sub">' + esc(c[2]) + "</div></article>";
-      }).join("");
+      const eliminated = DATA.studies.filter(function (s) { return s.verdict === "ELIMINATED"; });
+      let best = DATA.studies[0];
+      DATA.studies.forEach(function (s) { if (s.ret_2x > best.ret_2x) best = s; });
+      document.getElementById("kpiAll").innerHTML = [
+        kpiCard("預先登記變體", String(nVar), "ST01 六、ST02 六、ST03 六、ST04-A 四、ST04-B 三、ST05 二", ""),
+        kpiCard("唯一影子候選", "B1", "ST04-B · CONDITIONAL_SHADOW_ONLY", ""),
+        kpiCard("整項淘汰", String(eliminated.length), eliminated.map(function (s) { return s.code; }).join("、"), ""),
+        kpiCard("乾淨母體", "58 檔", "22 老幣 + 36 新幣，排除 BTC／ETH／XAU", ""),
+        kpiCard("最佳 2x 全期", pct(best.ret_2x), best.code + " " + best.primary + " attach 2x", toneOf(best.ret_2x))
+      ].join("");
+    }
+    function renderSt05Kpis() {
+      const l2 = DATA.st05.L2.stage2.attach_1x;
+      const l2x = DATA.st05.L2.stage2.attach_2x;
+      const g1 = DATA.st05.L1.stage1.gate.pass;
+      const g2 = DATA.st05.L2.stage1.gate.pass;
+      const mdd = DATA.st05.combo.attach_1x.combo_50_50.Full.mdd_pct;
+      document.getElementById("kpiSt05").innerHTML = [
+        kpiCard("Stage 1 閘門", (g1 ? "L1 過" : "L1 未過") + " / " + (g2 ? "L2 過" : "L2 未過"), "只用 2023–2024", ""),
+        kpiCard("L2 VAL 2025", pct(l2.VAL.total_return_pct), "Sharpe " + trimNum(l2.VAL.sharpe), toneOf(l2.VAL.total_return_pct)),
+        kpiCard("L2 OOS 2026", pct(l2.OOS.total_return_pct), "Sharpe " + trimNum(l2.OOS.sharpe), toneOf(l2.OOS.total_return_pct)),
+        kpiCard("L2 2x 全期", pct(l2x.Full.total_return_pct), "Sharpe " + trimNum(l2x.Full.sharpe), toneOf(l2x.Full.total_return_pct)),
+        kpiCard("B1+L2 50/50 MDD", pct(mdd), "1x 每日再平衡", toneOf(mdd))
+      ].join("");
     }
 
     function renderStudies() {
@@ -470,11 +590,17 @@
         document.getElementById("chartWarn").hidden = false;
         return;
       }
-      const labels = DATA.studies.map(function (s) { return s.code + " " + s.primary; });
+      drawAblation();
+    }
+    function ensureStudyChart() {
+      if (charts.studies || typeof Chart === "undefined") {
+        if (charts.studies) charts.studies.resize();
+        return;
+      }
       charts.studies = new Chart(document.getElementById("chartStudies"), {
         type: "bar",
         data: {
-          labels: labels,
+          labels: DATA.studies.map(function (s) { return s.code + " " + s.primary; }),
           datasets: [
             { label: "1x 全期報酬 %", data: DATA.studies.map(function (s) { return s.ret_1x; }), backgroundColor: "#1B365D" },
             { label: "2x 全期報酬 %", data: DATA.studies.map(function (s) { return s.ret_2x; }), backgroundColor: "#94a3b8" }
@@ -482,7 +608,26 @@
         },
         options: chartBase()
       });
-      drawAblation();
+    }
+    function ensureSt05Chart() {
+      if (charts.st05 || typeof Chart === "undefined") {
+        if (charts.st05) charts.st05.resize();
+        return;
+      }
+      const x = DATA.st05.L2.stage2.attach_1x;
+      const y = DATA.st05.L2.stage2.attach_2x;
+      const order = ["IS", "VAL", "OOS", "Full"];
+      charts.st05 = new Chart(document.getElementById("chartSt05"), {
+        type: "bar",
+        data: {
+          labels: ["IS 2023–2024", "VAL 2025", "OOS 2026", "Full"],
+          datasets: [
+            { label: "L2 1x", data: order.map(function (p) { return x[p].total_return_pct; }), backgroundColor: "#1B365D" },
+            { label: "L2 2x", data: order.map(function (p) { return y[p].total_return_pct; }), backgroundColor: "#94a3b8" }
+          ]
+        },
+        options: chartBase()
+      });
     }
 
     function series(mode) {
@@ -521,18 +666,22 @@
         "。重現檢查：B1 加回 ETH、沿用 ST04-A 成本，Full " + pct(DATA.meta.repro.full_return_pct) +
         "／Sharpe " + trimNum(DATA.meta.repro.full_sharpe) + "，與 ST04-A 一致（match = " + DATA.meta.repro.match + "）。";
 
-      document.getElementById("ablateBtns").innerHTML = Object.keys(MODE_LABEL).map(function (key) {
-        return '<button type="button" class="btn' + (key === ablateMode ? " on" : "") + '" data-mode="' + key + '">' + MODE_LABEL[key] + "</button>";
+      document.getElementById("ablateBtns").innerHTML = '<span class="lbl">口徑：</span>' + Object.keys(MODE_LABEL).map(function (key) {
+        return '<button type="button" class="pill' + (key === ablateMode ? " on" : "") + '" data-mode="' + key + '">' + MODE_LABEL[key] + "</button>";
       }).join("");
       document.getElementById("ablateBtns").onclick = function (ev) {
         const btn = ev.target.closest("button");
         if (!btn) return;
         ablateMode = btn.getAttribute("data-mode");
-        document.querySelectorAll("#ablateBtns .btn").forEach(function (b) {
+        document.querySelectorAll("#ablateBtns .pill").forEach(function (b) {
           b.classList.toggle("on", b.getAttribute("data-mode") === ablateMode);
         });
         drawAblation();
+        fillModeTable();
+        renderB1Kpis();
       };
+      fillModeTable();
+      renderB1Kpis();
 
       const rows = [];
       ["B0", "B1", "B2"].forEach(function (name) {
@@ -771,6 +920,7 @@
       const b1 = snap.variants && snap.variants.B1;
       const b0 = snap.variants && snap.variants.B0;
       if (!b1 || !b0) throw new Error("schema");
+      renderShadowHero(snap);
       document.getElementById("snapTitle").textContent = label;
       document.getElementById("shadowLead").textContent =
         "凍結於 " + DATA.kill.created_tpe + "。前推起點 " + (snap.forward_start_tpe || DATA.kill.forward_start_tpe) +
@@ -843,8 +993,34 @@
       drawShadow(snap);
     }
 
+    function renderShadowHero(snap) {
+      const b1 = snap.variants.B1;
+      const k = DATA.kill;
+      const status = safeText(b1.status || snap.overall_status || "—");
+      document.getElementById("shadowKpis").innerHTML = [
+        kpiCard("收盤權益", plainUsd(b1.equity_close_usd), "報酬 " + pct(b1.return_pct, 4), ""),
+        kpiCard("15m MTM MDD", pct(b1.mtm15_worst_case_mdd_pct_window, 3), "前推窗口最壞", "neg"),
+        kpiCard("成交率", rate(b1.fill_rate_pct_resolved, 1), "掛單 " + b1.orders_placed + " · 成交 " + b1.orders_filled, ""),
+        kpiCard("未平／已平", b1.open_positions + " / " + b1.closed_trades, "B1 部位與已平倉", ""),
+        kpiCard("判停狀態", status, "整體 " + safeText(snap.overall_status || "—"), "")
+      ].join("");
+      const k2ready = b1.orders_placed >= k.K2_min_orders;
+      const k3ready = b1.orders_placed >= k.K3_min_orders;
+      const k4ready = b1.closed_trades >= k.K4_after;
+      const items = [
+        ["K1 15m 最壞 MTM", pct(b1.mtm15_worst_case_mdd_pct_window, 3), "門檻低於 " + pct(k.K1, 1) + (Number(b1.mtm15_worst_case_mdd_pct_window) < k.K1 ? " · 已低於門檻" : " · 未低於門檻")],
+        ["K2 成交率", rate(b1.fill_rate_pct_resolved, 1), k2ready ? "門檻低於 " + rate(k.K2, 1) : "掛單 " + b1.orders_placed + "，未達 " + k.K2_min_orders + " 筆"],
+        ["K3 拒單率", rate(b1.post_only_reject_rate_pct_backtest_rule, 1), k3ready ? "門檻高於 " + rate(k.K3, 1) : "樣本未達 " + k.K3_min_orders + " 筆"],
+        ["K4 老幣", b1.closed_trades + " / " + k.K4_after, k4ready ? "已進入審查" : "未滿 60 筆，尚未進入"]
+      ];
+      document.getElementById("kstrip").innerHTML = items.map(function (c) {
+        return '<div class="kitem"><div class="k">' + esc(c[0]) + '</div><div class="s tabular">' + esc(c[1]) + '</div><div class="d">' + esc(c[2]) + "</div></div>";
+      }).join("");
+    }
     function drawShadow(snap) {
+      charts._shadowSnap = snap;
       if (typeof Chart === "undefined") return;
+      if (document.getElementById("view-shadow").hidden) return;
       const start = Number(DATA.kill.init_equity);
       const b1 = snap.variants.B1;
       const b0 = snap.variants.B0;
@@ -915,7 +1091,31 @@
       document.getElementById("shadowFile").value = "";
     });
 
-    renderKpis();
+    function showTab(id) {
+      document.querySelectorAll(".view").forEach(function (view) {
+        view.hidden = view.id !== "view-" + id;
+      });
+      document.querySelectorAll("#mainPills .pill").forEach(function (btn) {
+        btn.classList.toggle("on", btn.getAttribute("data-tab") === id);
+      });
+      requestAnimationFrame(function () {
+        if (id === "all") ensureStudyChart();
+        if (id === "st05") ensureSt05Chart();
+        if (id === "shadow") {
+          drawShadow(charts._shadowSnap || DEFAULT_SHADOW);
+          if (charts.shadow) charts.shadow.resize();
+        }
+        if (id === "b1" && charts.ablation) charts.ablation.resize();
+      });
+    }
+    document.getElementById("mainPills").addEventListener("click", function (ev) {
+      const btn = ev.target.closest("button");
+      if (!btn) return;
+      showTab(btn.getAttribute("data-tab"));
+    });
+
+    renderOverviewKpis();
+    renderSt05Kpis();
     renderStudies();
     renderAblation();
     renderRedTeam();
@@ -924,6 +1124,7 @@
     renderShadow(DEFAULT_SHADOW, "已核對的 Day-1 公開快照（2026-12-13 00:00–21:00 UTC+8）");
     renderFoot();
     renderCharts();
+    showTab("b1");
   </script>
 </body>
 </html>
