@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "spec_version": "H56_ADDENDUM_v1_2",
+    "live_approved": false,
+    "dry_run_only": true,
+    "generated_utc": "2026-12-21 20:46:27 UTC",
+    "executed_batches": [
+      "B1",
+      "B2"
+    ],
+    "not_executed_batches": [
+      "B3"
+    ],
+    "tested_coins": 64,
+    "tested_variants": 320,
+    "not_executed_variants": 160,
+    "bh_fdr_m_denominator": 480,
+    "bh_fdr_q_threshold": 0.1,
+    "input_sha256": {
+      "combiner_script": "6e36ea52027a24d88020004c8bf99aacba4daaf627e49d1ec9f2c1a8517f80c6",
+      "spec_v1_1": "6d41e4c388a041e06161169a2dd8479ea08dd25cc51df865f9f025dc28587bd8",
+      "addendum_v1_2": "537a92b3bf7c72d93ab246293c5ff2af76f59578301dd9a3bfef7a724a6e1b58",
+      "batch_results": {
+        "B1": "fb1df8a0f806d9da52e015837695dbcc200514094e6e95b800c7e9fc5b654885",
+        "B2": "4c5b168be1a9ce33022614151502d98bc8fc21636bb3aa29d1c017e7b7f48adf"
+      }
+    }
+  },
+  "verdict": "FAIL_EARLY_STOP_B2_ZERO",
+  "next_action": "CLOSE_H56_PERMANENTLY_DO_NOT_RUN_B3",
+  "counts": {
+    "is_pass_coins": 7,
+    "val_pre_fdr_pass_coins": 0,
+    "final_val_fdr_survivors": 0
+  },
+  "survivors": [],
+  "all_is_passing_candidates": [
+    {
+      "batch": "B1",
+      "symbol": "1INCH-USDT-SWAP",
+      "selected_proto": "P5_FUNDING_TREND_4H",
+      "variant_id": 125,
+      "val_n": 120,
+      "val_1x_net_pct": -2.1483,
+      "val_1x_sharpe": -0.2714,
+      "val_1x_pf": 0.9387,
+      "val_1x_wr_pct": 52.5,
+      "val_1x_mdd30_pct": -8.6615,
+      "val_2x_net_pct": -4.5378,
+      "val_raw_p": 0.40519,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B1",
+      "symbol": "ARB-USDT-SWAP",
+      "selected_proto": "P5_FUNDING_TREND_4H",
+      "variant_id": 170,
+      "val_n": 131,
+      "val_1x_net_pct": -8.3539,
+      "val_1x_sharpe": -1.2509,
+      "val_1x_pf": 0.7882,
+      "val_1x_wr_pct": 48.09,
+      "val_1x_mdd30_pct": -10.0411,
+      "val_2x_net_pct": -9.7027,
+      "val_raw_p": 0.788423,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B1",
+      "symbol": "BCH-USDT-SWAP",
+      "selected_proto": "P3_SUPERTREND_PB_4H",
+      "variant_id": 203,
+      "val_n": 73,
+      "val_1x_net_pct": -2.764,
+      "val_1x_sharpe": -0.5392,
+      "val_1x_pf": 0.8765,
+      "val_1x_wr_pct": 50.68,
+      "val_1x_mdd30_pct": -5.8486,
+      "val_2x_net_pct": -3.8445,
+      "val_raw_p": 0.463074,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B2",
+      "symbol": "HBAR-USDT-SWAP",
+      "selected_proto": "P3_SUPERTREND_PB_4H",
+      "variant_id": 338,
+      "val_n": 66,
+      "val_1x_net_pct": -4.0268,
+      "val_1x_sharpe": -0.9255,
+      "val_1x_pf": 0.8053,
+      "val_1x_wr_pct": 48.48,
+      "val_1x_mdd30_pct": -6.2524,
+      "val_2x_net_pct": -4.8879,
+      "val_raw_p": 0.876248,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B2",
+      "symbol": "IOST-USDT-SWAP",
+      "selected_proto": "P3_SUPERTREND_PB_4H",
+      "variant_id": 358,
+      "val_n": 62,
+      "val_1x_net_pct": -0.9485,
+      "val_1x_sharpe": -0.1924,
+      "val_1x_pf": 0.9479,
+      "val_1x_wr_pct": 53.23,
+      "val_1x_mdd30_pct": -4.7795,
+      "val_2x_net_pct": -2.3548,
+      "val_raw_p": 0.499002,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B2",
+      "symbol": "LUNA-USDT-SWAP",
+      "selected_proto": "P5_FUNDING_TREND_4H",
+      "variant_id": 395,
+      "val_n": 105,
+      "val_1x_net_pct": 1.2041,
+      "val_1x_sharpe": 0.2728,
+      "val_1x_pf": 1.0412,
+      "val_1x_wr_pct": 55.24,
+      "val_1x_mdd30_pct": -6.5662,
+      "val_2x_net_pct": -0.7314,
+      "val_raw_p": 0.335329,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    },
+    {
+      "batch": "B2",
+      "symbol": "MEME-USDT-SWAP",
+      "selected_proto": "P3_SUPERTREND_PB_4H",
+      "variant_id": 413,
+      "val_n": 67,
+      "val_1x_net_pct": 1.151,
+      "val_1x_sharpe": 0.2706,
+      "val_1x_pf": 1.0625,
+      "val_1x_wr_pct": 55.22,
+      "val_1x_mdd30_pct": -3.6346,
+      "val_2x_net_pct": 0.4135,
+      "val_raw_p": 0.461078,
+      "val_pre_fdr_pass": false,
+      "bh_fdr_q_m480": 1.0,
+      "final_val_fdr_pass": false
+    }
+  ],
+  "eod_force_close_sensitivity": [
+    {
+      "batch": "B1",
+      "symbol": "1INCH-USDT-SWAP",
+      "val_eod_count": 1,
+      "max_possible_slip_impact_pct": 0.0375
+    },
+    {
+      "batch": "B1",
+      "symbol": "ARB-USDT-SWAP",
+      "val_eod_count": 1,
+      "max_possible_slip_impact_pct": 0.0375
+    }
+  ]
+}
